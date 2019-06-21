@@ -1,0 +1,11 @@
+<div class="sidebarNav">
+  <a href="#" class="link hover" {{action "showSection" "dashboards"}}>
+    <div class="icon">
+      D
+    </div>
+  </a>
+</div>
+
+{{#if subSection}}
+  {{sidebar/sub-nav section=subSection}}
+{{/if}}

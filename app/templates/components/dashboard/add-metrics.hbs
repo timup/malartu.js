@@ -1,0 +1,16 @@
+<div class="addMetrics">
+  {{#if (eq type "integration")}}
+    {{dashboard/metrics/by-integration addMetric=(action "addMetric") setType=(action "setType")}}
+  {{else}}
+    <div class="metricNav">
+      <a href="#" {{action "setParentType" null}}>Browse</a>
+      >
+      <a href="#" {{action "setParentType" "metrics"}}>Data</a>
+    </div>
+    <a href="#" {{action "setType" "integration"}}>
+      <div class="metricType">
+        By Data Source
+      </div>
+    </a>
+  {{/if}}
+</div>

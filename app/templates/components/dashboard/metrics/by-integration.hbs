@@ -1,0 +1,38 @@
+{{#if (eq source null)}}
+  <div class="metricNav">
+    <a href="#" {{action "setParentType" null}}>Browse</a>
+    >
+    <a href="#" {{action "setSource" source}}>Data Source</a>
+    >
+    <a href="#" {{action "setSource" source}}>{{source}}</a>
+  </div>
+  {{#each schedules as |schedule|}}
+    <a href="#" {{action "setSource" schedule.integration}}>
+      <div class="metricSource">{{schedule.name}}</div>
+    </a>
+  {{/each}}
+{{else}}
+  {{#if (eq report null)}}
+    <div class="metricNav">
+      <a href="#" {{action "setParentType" null}}>Browse</a>
+      >
+      <a href="#" {{action "setSource" null}}>Data Source</a>
+      >
+      <a href="#" {{action "setSource" source}}>{{source}}</a>
+    </div>
+    {{#each reports as |report|}}
+      <a href="#" {{action "setReport" report}}>
+        <div class="metricSource">{{report}}</div>
+      </a>
+    {{/each}}
+  {{else}}
+    {{dashboard/metrics/by-report
+      report=report
+      source=source
+      addMetric=(action "addMetric")
+      setType=(action "setParentType")
+      setSource=(action "setSource")
+      setReport=(action "setReport")
+    }}
+  {{/if}}
+{{/if}}

@@ -1,0 +1,47 @@
+<div class="optionEditor">
+  <h3>Table Options</h3>
+  <div class="title">Name</div>
+  <input type="text" class="malartu-input bottom full" value="{{object.name}}" onchange={{action "setName" value="target.value"}}>
+
+  {{#if (not-eq object.kind "sheet")}}
+    <div class="title">Type</div>
+    <select class="malartu-input bottom full" onchange={{action "setKind" value="target.value"}}>
+      <option value='bar' selected={{eq object.kind 'bar'}}><span>Bar</span></option>
+      {{#if (gt object.rows.length 1)}}
+        <option value='funnel' selected={{eq object.kind 'funnel'}}><span>Bar Funnel</span></option>
+        <option value='stacked' selected={{eq object.kind 'stacked'}}><span>Stacked</span></option>
+      {{/if}}
+      <option value='line' selected={{eq object.kind 'line'}}><span>Line</span></option>
+      {{#if (gt object.rows.length 1)}}
+        <option value='pie' selected={{eq object.kind 'pie'}}><span>Pie</span></option>
+        <option value='scatter' selected={{eq object.kind 'scatter'}}><span>Scatter</span></option>
+      {{else}}
+        <option value='dial' selected={{eq object.kind 'dial'}}><span>Dial</span></option>
+        <option value='number' selected={{eq object.kind 'number'}}><span>Number</span></option>
+      {{/if}}
+      <option value='table' selected={{eq object.kind 'table'}}><span>Table</span></option>
+    </select>
+  {{/if}}
+
+  <div class="title">Display Increments</div>
+  <select class="malartu-input bottom full" onchange={{action "setIncrement" value="target.value"}}>
+    <option value="month" selected={{eq object.display_increment "month"}}>Month</option>
+    <option value="year" selected={{eq object.display_increment "year"}}>Year</option>
+  </select>
+
+  <div class="title">Period</div>
+  <select class="malartu-input bottom full" onchange={{action "setPeriod" value="target.value"}}>
+    <option value="last_month" selected={{eq object.period "last_month"}}>Prior Month</option>
+    <option value="last_year" selected={{eq object.period "last_year"}}>Prior Year</option>
+    <option value="year_to_date" selected={{eq object.period "year_to_date"}}>Year to Date</option>
+  </select>
+
+  <div class="rows">
+    <h5>Metrics</h5>
+
+    {{#each object.rows as |row|}}
+      <div class="row">{{row.name}}</div>
+    {{/each}}
+  </div>
+
+</div>

@@ -1,0 +1,58 @@
+$topNavHeight: 45px;
+$rightSideNavWidth: 250px;
+.rightSideNav {
+  background-color: $lightergray;
+  position: absolute;
+  top: 0px; right: 0px;
+  height: 100%;
+  width: $rightSideNavWidth;
+
+  &.topNav-open {
+    top: $topNavHeight;
+    height: calc(100% - #{$topNavHeight});
+  }
+
+  .codeEditor {
+    background-color: white;
+    margin: 5px 10px;
+    overflow: auto;
+    padding: 0px 5px 0px 0px;
+  }
+  padding: 10px 5px;
+  .malartu-input {
+    margin: 10px 0px;
+  }
+}
+
+$sidebarWidth: 50px;
+.sidebarNav {
+  width: $sidebarWidth;
+  height: 100%;
+  position: fixed;
+  left: 0; top: 0;
+  background-color: $green;
+  a.link {
+    color: white;
+    .icon {
+      width: 100%;
+      padding: 5px 0px;
+      text-align: center;
+      font-size: 25px;
+    }
+  }
+}
+$subNavWidth: 200px;
+.sidebarSubNav {
+  position: fixed;
+  left: $sidebarWidth;
+  top: $topNavHeight;
+  height: calc(100% - #{$topNavHeight});
+  width: $subNavWidth;
+  background-color: $lightergray;
+  h4 { margin: 0px 0px 10px 0px; }
+  padding: 15px 0px;
+  h4, a { padding: 0px 5px;}
+  .link {
+    div { padding: 10px 5px; }
+  }
+}

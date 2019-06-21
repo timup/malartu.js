@@ -1,0 +1,63 @@
+.dashboardView{
+  position: relative;
+  padding: 25px;
+  .dashboardName {
+    .name {
+      font-size: 25px;
+      padding: 5px;
+    }
+    input { font-size: 20px; }
+  }
+  .actions {
+    position: absolute;
+    top: 25px; right: 35px;
+    .action {
+      border: 1px solid $lightgray;
+      color: $gray;
+      padding: 2px 5px;
+      &.last {
+        border-top-right-radius: 5px;
+        border-bottom-right-radius: 5px;
+      }
+      &.first {
+        border-top-left-radius: 5px;
+        border-bottom-left-radius: 5px;
+      }
+    }
+  }
+}
+
+
+.addObjects, .addMetrics {
+  .metricType {
+    padding: 25px;
+
+  }
+  .metricNav {
+    padding: 0px 10px;
+    margin-bottom: 10px;
+  }
+}
+
+.optionEditor {
+  h3 { margin: 0px 0px 10px 0px;; font-size: 16px;}
+  padding: 10px;
+  h5 { margin: 15px 0px; }
+  .title {
+    color: $gray;
+    margin: 0px;
+    font-size: 12px;
+    margin: 5px 0px 0px 0px;
+  }
+  .malartu-input.full.bottom { margin: 0px 0px 10px 0px; }
+  .rows {
+    .row{
+      background-color: white;
+      border: 1px solid $lightgray;
+      padding: 4px 5px;
+      margin: 5px 0px;
+      white-space: nowrap;
+      font-size: 12px;
+    }
+  }
+}

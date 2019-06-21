@@ -1,0 +1,18 @@
+input.malartu-input, select.malartu-input, textarea.malartu-input{
+  font-size: 14px;
+  border-radius: 5px;
+  border: 1px solid $lightgray;
+  padding: 8px 10px;
+  background-color: white;
+  &.full { width: 100%; }
+  &.square {
+    border-radius: 0px;
+    option { border-radius: 0px; }
+  }
+  &.thin { padding: 4px 5px; }
+  &.no-border { border: 0px; }
+  &.integer { width: 45px; &.wide { width: 65px; }}
+  &.in-line { display: inline-block; }
+}
+input.malartu-input.full { width: calc(100% - 20px); }
+select.malartu-input{ height: 38px; }

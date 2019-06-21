@@ -1,0 +1,27 @@
+<div class="metricNav">
+  <a href="#" {{action "setParentType" null}}>Browse</a>
+  >
+  <a href="#" {{action "setParentSource" null}}>Data Source</a>
+  >
+  <a href="#" {{action "setParentSource" source}}>{{source}}</a>
+  >
+  <a href="#" {{action "setParentReport" report}}>{{report}}</a>
+  {{#if (gt cache.length 0)}}
+    {{#each cache as |cache i|}}
+      >
+      <a href="#" {{action "dropBackTo" i}}>{{cache.metric.name}}</a>
+    {{/each}}
+  {{/if}}
+</div>
+
+{{#each metrics as |metric|}}
+  {{#if (eq metric.kind "section")}}
+    <a href="#" {{action "showSection" metric}}>
+      <div class="metricSection">{{metric.name}}</div>
+    </a>
+  {{else}}
+    <a href="#" {{action "addMetric" metric}}>
+      <div class="metric">{{metric.name}}</div>
+    </a>
+  {{/if}}
+{{/each}}

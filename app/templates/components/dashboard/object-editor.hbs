@@ -1,0 +1,14 @@
+{{#if (eq windowView.rightSideNav "open")}}
+  <div class="rightSideNav topNav-{{windowView.topNav}}">
+    {{#if (eq view "JSON")}}
+      {{dashboard/object/code-editor dashboard=dashboard object=object}}
+    {{else}}
+      {{dashboard/object/option-editor dashboard=dashboard object=object}}
+    {{/if}}
+    <!-- <div class="flipEdit">
+      <a href="#" {{action "flipEdit"}}>
+        View {{if (eq view "JSON") "options" "JSON"}}
+      </a>
+    </div> -->
+  </div>
+{{/if}}

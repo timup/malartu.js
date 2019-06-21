@@ -1,0 +1,31 @@
+{{dashboard/object-editor dashboard=dashboard object=editingObject}}
+<button {{action "addNewObject"}} name="button">New Object</button>
+{{#if (eq mode "edit")}}
+  {{dashboard/add-object dashboard=dashboard object=editingObject}}
+{{/if}}
+
+<div class="dashboardView">
+  <div class="dashboardName">
+    {{#if (eq mode "edit")}}
+      <input class="dashboardName malartu-input" value={{dashboard.name}} onchange={{action "setName" value="target.value"}}>
+    {{else}}
+      <div class="name">{{dashboard.name}}</div>
+    {{/if}}
+  </div>
+  <div class="actions hide-on-small-and-down">
+    <a href="#" class="action first" {{action "toggleMode"}}>{{if (eq mode "edit") "View" "Edit"}}</a>
+  </div>
+
+  {{#if loaded}}
+
+    {{#each dashboard.objects as |object|}}
+      <div>
+        "{{object.name}}"
+        {{object.period}}
+        <a href="#" {{action "editObject" object.id}}>Edit</a>
+      </div>
+    {{/each}}
+  {{else}}
+    Loading...
+  {{/if}}
+</div>

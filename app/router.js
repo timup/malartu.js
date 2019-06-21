@@ -7,6 +7,12 @@ const Router = EmberRouter.extend({
 });
 
 Router.map(function() {
+  this.route('dashboard');
+  this.route('dashboard/show', {path: "dashboards/:sid"});
+  this.route('login');
+  this.route('home');
+
+  this.route('schedules/show', {path: "schedules/:integration"});
 });
 
 export default Router;
