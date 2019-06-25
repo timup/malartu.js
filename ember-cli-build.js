@@ -6,6 +6,13 @@ const EmberApp = require('ember-cli/lib/broccoli/ember-app');
 module.exports = function(defaults) {
   let app = new EmberApp(defaults, {
     // Add options here
+    fontawesome: {
+      icons: {
+        'free-solid-svg-icons': 'all',
+        'free-regular-svg-icons': 'all',
+      }
+    },
+    defaultPrefix: 'fas'
   });
 
   // Use `app.import` to add additional libraries to the generated

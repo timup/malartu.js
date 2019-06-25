@@ -1,5 +1,6 @@
 import Component from '@ember/component';
 import { inject as service } from '@ember/service';
+import { set } from '@ember/object';
 
 export default Component.extend({
   ajax: service(),
@@ -12,8 +13,12 @@ export default Component.extend({
     });
   },
   actions: {
-    addMetric: function(metric) { this.sendAction("addMetric", metric); },
-    setParentType: function() { this.sendAction("setType") },
+    addMetric: function(metric) {
+      set(metric, "metric", true); // metric fireld used only in Custom Metric building
+      this.sendAction("addMetric", metric);
+    },
+    setParentType: function(type) { this.sendAction("setType", type); },
+    setParentParentType: function(type) { this.sendAction("setParentType", type); },
     setReport: function(report) {
       this.set("report", report);
     },

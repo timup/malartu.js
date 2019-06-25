@@ -1,0 +1,17 @@
+.container {
+  padding: 5px 5%;
+}
+
+
+.containerElement {
+  border: 1px solid $lightgray;
+  border-radius: $borderRadius;
+  overflow: hidden;
+  margin: 25px 0px 15px 0px;
+  .top {
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    color: white;
+  }
+}

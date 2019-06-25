@@ -1,0 +1,57 @@
+$fixedColumnWidth: 85px;
+$subColumnWidth: 55px;
+.malartuTable {
+  white-space: nowrap;
+  position: relative;
+
+  .tableFrozen {
+    position: absolute;
+    top: 0px; left: 0px;
+    width: $fixedColumnWidth;
+    .malartuRow {
+      .malartuColumn {
+        min-width:$fixedColumnWidth;
+      }
+    }
+  }
+  .tableContent {
+    display: inline-block;
+    width: 100%;
+    &.frozen {
+      overflow-x: auto;
+      width: calc(100% - #{$fixedColumnWidth});
+      margin-left: $fixedColumnWidth;
+    }
+  }
+  .malartuRow{
+    display: grid;
+    grid-auto-flow: column;
+    grid-gap: 0px;
+    // grid-template-columns: auto;
+    &.lg { font-size: 16px; padding: 5px 0px ;}
+    background-color: white;
+    &.striped:nth-of-type(2n) {
+      .malartuColumn { background-color: $lightergray; }
+
+    }
+    &.header { font-weight: bold; &.dark { background-color: $lightergray; } }
+    .malartuColumn{
+      padding: 5px 5px;
+      font-size: 12px;
+      min-width: 75px;
+      height: 15px;
+
+      display: inline-block;
+      display: grid;
+      grid-auto-flow: column;
+      grid-gap: 0px;
+      grid-template-columns: auto;
+      &.bordered-left { border-left: 1px solid $lightgray; }
+    }
+    @for $i from 2 through 8 {
+      &.columns#{$i} .malartuColumn{
+        min-width: $subColumnWidth * $i;
+      }
+    }
+  }
+}

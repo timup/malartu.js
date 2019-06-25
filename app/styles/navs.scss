@@ -2,10 +2,12 @@ $topNavHeight: 45px;
 $rightSideNavWidth: 250px;
 .rightSideNav {
   background-color: $lightergray;
+  z-index: $zindex1;
   position: absolute;
   top: 0px; right: 0px;
   height: 100%;
   width: $rightSideNavWidth;
+  overflow-y: auto;
 
   &.topNav-open {
     top: $topNavHeight;
@@ -18,41 +20,90 @@ $rightSideNavWidth: 250px;
     overflow: auto;
     padding: 0px 5px 0px 0px;
   }
-  padding: 10px 5px;
   .malartu-input {
     margin: 10px 0px;
   }
+  .done { display: block; text-align: center; margin: 10px auto;}
+  .delete {
+    display: block;
+    text-align: right;
+    margin: 35px 0px;
+    padding: 0px 5px;
+  }
+
+  .optionGroup {
+    display: inline-block;
+    margin: 0px 40px 5px 0px;
+    a.option {
+      vertical-align: top;
+      display: inline-block;
+      color: $gray;
+      margin: 0px 5px;
+      font-size: 14px;
+      &.small { font-size: 10px; }
+    }
+  }
+}
+.rightSideNavBackground {
+  position: fixed;
+  top: 0px; left: 0px;
+  background-color: $background;
+  z-index: $zindex1;
+  width: 100%; height: 100%;
 }
 
-$sidebarWidth: 50px;
+$sidebarWidth: 55px;
 .sidebarNav {
   width: $sidebarWidth;
   height: 100%;
   position: fixed;
   left: 0; top: 0;
-  background-color: $green;
-  a.link {
-    color: white;
-    .icon {
-      width: 100%;
-      padding: 5px 0px;
-      text-align: center;
-      font-size: 25px;
+  background-color: $gray;
+  a.accountIcon {
+    display: block;
+    margin: 15px auto;
+    width: 40px;
+    height: 40px;
+    border: 1px solid $lightergray;
+    border-radius: $borderRadius;
+    box-shadow: $mdepth-4;
+    position: relative;
+    &.active:after {
+      content: '';
+      position: absolute;
+      top: -1px; right: 45px;
+      background-color: white;;
+      height: 42px; width: 5px;
     }
   }
 }
-$subNavWidth: 200px;
+$subNavWidth: 150px;
 .sidebarSubNav {
   position: fixed;
   left: $sidebarWidth;
-  top: $topNavHeight;
-  height: calc(100% - #{$topNavHeight});
+  top: 0px;
+  height: 100%;
   width: $subNavWidth;
   background-color: $lightergray;
-  h4 { margin: 0px 0px 10px 0px; }
   padding: 15px 0px;
-  h4, a { padding: 0px 5px;}
+  h4 {
+    margin: 10px 0px 0px 0px;
+    padding: 0px 15px;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: $lightgray;
+    a {
+      float: right;
+      color: $lightgray;
+    }
+  }
+
   .link {
-    div { padding: 10px 5px; }
+    display: block;
+    padding: 5px 15px;
+    min-height: 15px;
+    color: $gray;
+    font-size: 14px;
+    // span {  width: 100%; display: block; }
   }
 }

@@ -8,12 +8,16 @@ export default Service.extend({
   secret: null,
   loggedIn: false,
   loaded: false,
+  filter: null,
   initializeFromCookie: function() {
     this.setKeys(this.fetchCookie('malartuToken'), this.fetchCookie('malartuSecret'));
     this.isLoggedIn();
     if(!this.get("verified")){
       this.get('ajax').request('/i2/me').then((resp) => {
+        this.set("account", resp.account);
+        this.set("customer", resp.customer);
         this.set("customer_id", resp.user.customer_id);
+        this.set("theme", resp.user.theme);
         this.set("loaded", true);
       }, ()=> {
         this.set("loaded", true);
@@ -42,6 +46,14 @@ export default Service.extend({
   removeSession: function() {
     this.deleteCookie("token");
     this.deleteCookie("secret");
+  },
+  setAccountFilter: function(filter) {
+    this.set("filter", filter);
+    if(filter){
+      document.cookie = "accountFilter="+filter+"; path=/;";
+    }else{
+      this.deleteCookie("accountFilter");
+    }
   },
   setKeys: function(token, secret) {
     this.set('token', token);

@@ -1,11 +1,20 @@
-<div class="sidebarNav">
-  <a href="#" class="link hover" {{action "showSection" "dashboards"}}>
-    <div class="icon">
-      D
-    </div>
-  </a>
-</div>
+{{#if user.loggedIn}}
+  <div class="sidebarNav">
+    <a href="#" class="accountIcon {{if (eq user.filter null) "active"}}" {{action "setAccountFilter" null}}>
+      {{user.customer.name}}
+    </a>
 
-{{#if subSection}}
+
+    <!-- Dashboards -->
+    <!-- <a href="#" class="link hover" {{action "showSection" "dashboards"}}>
+      {{fa-icon "chart-bar" prefix='far'}}
+    </a> -->
+
+    <!-- Settings -->
+    <!-- <a href="#" class="link hover" {{action "showSection" "settings"}}>
+      {{fa-icon "cog"}}
+    </a> -->
+  </div>
+
   {{sidebar/sub-nav section=subSection}}
 {{/if}}

@@ -16,3 +16,15 @@ input.malartu-input, select.malartu-input, textarea.malartu-input{
 }
 input.malartu-input.full { width: calc(100% - 20px); }
 select.malartu-input{ height: 38px; }
+
+
+.inputGrouped {
+  input {
+    + button {
+      height: 35px;
+      // margin-left: -15px;
+      border-radius: 5px;
+      padding: 5px 5px;
+    }
+  }
+}

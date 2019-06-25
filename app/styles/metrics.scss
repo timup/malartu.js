@@ -1,0 +1,123 @@
+.addObjects {
+  position: relative;
+  z-index: $zindex1;
+  background-color: white;
+  border-bottom: 1px solid $lightergray;
+  padding: 15px $outputPadding;
+}
+
+.addObjects, .addMetrics {
+  .metricType {
+    padding: 25px;
+    display: inline-block;
+  }
+  .metricNav {
+    padding: 0px 10px 0px 0px;
+    margin-bottom: 10px;
+  }
+  .metricSelect{
+    background-color: white;
+    box-shadow: $mdepth-3;
+    padding: 5px 10px;
+    border: 1px solid $lightgray;
+    border-radius: $borderRadius;
+    display: block;
+    position: relative;
+    .actions {
+      position: absolute;
+      right: 5px;
+      top: 5px;
+    }
+  }
+  a { color: $gray; }
+
+  .formulaEditor{
+    position: relative;
+    margin: 15px 0px;
+    .function{
+      width: 45px;
+      min-height: 25px;
+      height: calc(100% - 12px);
+      display: inline-block;
+      position: absolute;
+      font-size: 20px;
+      line-height: 20px;
+      text-align: center;
+      left: 0px; top: 0;
+      padding-top: 10px;
+      vertical-align: middle;
+      border: 1px solid $lightgray;
+      border-top-left-radius: 5px;
+      border-bottom-left-radius: 5px;
+      color: white;
+    }
+    #formulaEditor {
+      display: inline-block;
+      background-color: white;
+      min-height: 45px;
+      border: 1px solid $lightgray;
+      border-left: 0px;
+      border-top-right-radius: $borderRadius;
+      border-bottom-right-radius: $borderRadius;
+      width: calc(100% - 45px - 95px);
+      margin-left: 45px;
+
+      &.disabled { }
+      &.full {
+        margin-left: 0px;
+        width: calc(100% - 95px);
+        border: 1px solid $lightgray;
+        border-radius: $borderRadius;
+      }
+      .metric {
+        display: inline-block;
+        border: 1px solid $lightgray;
+        box-shadow: $mdepth-3;
+        background-color: $lightestgray;
+        padding: 5px 15px 5px 10px;
+        border-radius: $borderRadius;
+        margin: 5px 1px 0px 1px;
+      }
+    }
+
+    .save { display: inline-block; }
+  }
+}
+
+.option{
+  a.type {
+    display: block;
+    color: black;
+    border: 1px solid $lightgray;
+    padding: 2px 5px;
+    margin: 5px 2px 5px 0px;;
+    border-radius: $borderRadius;
+  }
+  position: relative;
+  display: inline-block;
+  .optionWindow{
+    background-color: white;
+    border: 1px solid $lightgray;
+    padding: 5px 10px;
+    position: absolute;
+    left: 105%;
+    top: 2px;
+    z-index: $zindex1;
+    width: 210px;
+    .optionBtn{
+      display: inline-block;
+      padding: 5px 10px;
+      border: 1px solid $lightgray;
+      background-color: white;
+      margin: 2px;
+      border-radius: $borderRadius;
+    }
+  }
+  .optionWindowBackground {
+    position: fixed;
+    top: 0px; left: 0px;
+    background-color: $background;
+    z-index: $zindex1;
+    width: 100%; height: 100%;
+  }
+}

@@ -6,6 +6,7 @@ export default Component.extend({
   ajax: service(),
   router: service(),
   dashboards: service(),
+  user: service(),
   windowView: service(),
   loaded: false,
 
@@ -16,43 +17,67 @@ export default Component.extend({
       return d.sid == component.get("sid");
     })[0];
     if(dashboard){
-      this.set("dashboard", dashboard);
-      this.get('ajax').request('/i2/dashboards/'+dashboard.sid+'/objects').then((response) => {
-        set(this.get("dashboard"), "objects", response.objects);
-        this.set("loaded", true);
-      }, (error)=> {
-        console.warn(error);
-        this.set("loaded", true);
+      this.get("ajax").request("/i2/dashboards/"+dashboard.sid).then((response) => {
+        this.set("dashboard", response.dashboard);
+        // Update the current theme to the Dashboard Owners
+        this.get("user").set("theme", response.theme);
+
+        this.get('ajax').request('/i2/dashboards/'+dashboard.sid+'/objects').then((response) => {
+          set(this.get("dashboard"), "objects", response.objects);
+          this.set("loaded", true);
+          this.getMetrics();
+        }, (error)=> {
+          console.warn(error);
+          this.set("loaded", true);
+        });
+      }, ()=> {
       });
     }else{
       console.warn("No Dashboard found", component.get("sid"));
     }
   },
+  getMetrics: function() {
+    this.get('ajax').request('/i2/dashboards/'+this.get("dashboard.sid")+'/metrics').then((response) => {
+      this.set("dashboardData", response.data)
+    }, (error)=> {
+      console.warn(error);
+    });
+  },
   actions: {
-    addNewObject: function() {
-      var sid = this.get("dashboard.sid");
-      this.get('ajax').post('/i2/dashboards/'+sid+'/objects').then((response) => {
-        var object = response.object;
-        this.get("dashboard.objects").pushObject(object);
-        this.set("editingObject", object);
-        this.get("windowView").open("rightSideNav");
-      }, (error)=> {
-        console.warn(error);
-      });
+    addMetric: function(metric) {
+      var row = { name: metric.name, metric: metric };
+      if(this.get("editingObject")){
+        this.get("editingObject.rows").pushObject(row);
+        this.get("ajax").put("/i2/dashboards/"+this.get("dashboard.sid")+"/objects/"+this.get("editingObject.id"), {object: this.get("editingObject")}).then((r) => {
+        }, ()=> {
+        });
+      }else{
+        var sid = this.get("dashboard.sid");
+        var params = { object: { rows: [row], name: metric.name} };
+        this.get('ajax').post('/i2/dashboards/'+sid+'/objects', params).then((response) => {
+          var object = response.object;
+          this.get("dashboard.objects").pushObject(object);
+          this.set("editingObject", object);
+          this.get("windowView").open("rightSideNav");
+        }, (error)=> {
+          console.warn(error);
+        });
+      }
+    },
+    doneEditingObject: function() {
+      this.set("editingObject", null);
+      this.get("windowView").close("rightSideNav");
     },
     editObject: function(id) {
       var object = this.get("dashboard.objects").filter(function(o) {
         return id == o.id;
       })[0];
-      console.log(object);
       this.set("editingObject", object);
       this.get("windowView").open("rightSideNav");
     },
-
     setName: function(name) {
       if(this.get("dashboard.name") != name) {
         this.get('ajax').put("/i2/dashboards/"+this.get("dashboard.sid"), { name: name }).then((response) => {
-console.log(response);
           this.get("dashboards").update(this.get("dashboard"), response.dashboard);
         }, ()=> {
         });
@@ -60,7 +85,11 @@ console.log(response);
     },
     toggleMode: function() {
       var mode = "view";
-      if(this.get("mode") == "view") { mode = "edit"; }
+      if(this.get("mode") == "view") {
+        mode = "edit";
+      }else{
+        this.send("doneEditingObject");
+      }
       this.set("mode", mode);
     },
   }

@@ -1,10 +1,10 @@
 <div class="sidebarSubNav">
-  {{#if (eq section "dashboards")}}
-    <h4>Dashboards</h4>
+  {{#link-to "dashboard" class="hover link"}}{{fa-icon "home"}} &nbsp; Home{{/link-to}}
+    <h4>Boards <a href="#" {{action "createDashboard"}} class="hover">{{fa-icon "plus-circle"}}</a></h4>
     {{#each dashboards.dashboards as |dashboard|}}
-      {{#link-to "dashboard/show" dashboard.sid class="hover"}}<div>{{dashboard.name}}</div>{{/link-to}}
+      {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
     {{/each}}
 
-    <a href="#" {{action "createDashboard"}} class="hover"><div>+ New Dashboard</div></a>
-  {{/if}}
+    <h4>Admin</h4>
+    {{#link-to "settings" class="hover link"}}Settings{{/link-to}}
 </div>

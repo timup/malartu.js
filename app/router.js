@@ -13,6 +13,7 @@ Router.map(function() {
   this.route('home');
 
   this.route('schedules/show', {path: "schedules/:integration"});
+  this.route('settings');
 });
 
 export default Router;

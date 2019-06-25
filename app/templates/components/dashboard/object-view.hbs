@@ -1,0 +1,28 @@
+<div class="malartuObject mode-{{mode}} size-{{object.size}}">
+  {{#if (eq mode "edit")}}
+    <a href="#" class="edit" style="color: {{user.theme.html.primary}}" {{action "editObject" object.id}}>{{fa-icon "pencil-alt"}}</a>
+  {{/if}}
+  <h4>{{object.name}}</h4>
+  <div class="displayPeriod">{{object.period}}</div>
+
+  {{#if data}}
+    {{#if (eq object.kind "table")}}
+      {{dashboard/object/table-view object=object objectData=data}}
+    {{else if (or (eq object.kind "bar") (eq object.kind "line") (eq object.kind "stacked") (eq object.kind "pie") (eq object.kind "scatter"))}}
+      {{dashboard/object/chart-view object=object objectData=data}}
+    {{else}}
+      Loading..
+    {{/if}}
+  {{else}}
+    Loading..
+  {{/if}}
+
+  {{#if (eq mode "edit")}}
+    <div class="sizes">
+      <a href="#" {{action "sizeDown"}}>{{fa-icon "minus"}}</a>
+      <a href="#" {{action "sizeUp"}}>{{fa-icon "plus"}}</a>
+    </div>
+
+    <!-- <a href="#" class="poisitioning">{{fa-icon "arrows-alt"}}</a> -->
+  {{/if}}
+</div>

@@ -1,4 +1,5 @@
 {{#if (eq windowView.rightSideNav "open")}}
+  <div class="rightSideNavBackground" {{action "done"}}></div>
   <div class="rightSideNav topNav-{{windowView.topNav}}">
     {{#if (eq view "JSON")}}
       {{dashboard/object/code-editor dashboard=dashboard object=object}}
@@ -10,5 +11,7 @@
         View {{if (eq view "JSON") "options" "JSON"}}
       </a>
     </div> -->
+    <button class="done mbtn md" style="background-color: {{user.theme.html.primary}}" href="#" {{action "done"}}>Done</button>
+    <a class="delete" href="#" {{action "deleteObject"}}>Delete</a>
   </div>
 {{/if}}

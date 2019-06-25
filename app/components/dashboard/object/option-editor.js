@@ -4,7 +4,9 @@ import { set } from '@ember/object';
 
 export default Component.extend({
   ajax: service(),
+  user: service(),
   actions: {
+    setField: function(field, value) { this.saveField(field, value); },
     setKind: function(value) { this.saveField('kind', value); },
     setName: function(value) { this.saveField('name', value); },
     setPeriod: function(value) { this.saveField('period', value); },
@@ -15,10 +17,8 @@ export default Component.extend({
     var object = {};
     object[field] = value;
     var data = { object: object };
-    console.log(object);
     this.get('ajax').put('/i2/dashboards/'+sid+'/objects/'+this.get("object.id"), data).then((response) => {
       set(this.get("object"), field, response.object[field]);
-      console.log(this.get("object"));
     }, ()=> {
     });
   },

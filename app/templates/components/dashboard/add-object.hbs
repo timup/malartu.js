@@ -1,10 +1,13 @@
-<div class="addObjects">
+<div class="addObjects no-select">
   {{#if (eq type null)}}
     <div class="metricNav">
       <a href="#" {{action "setType" null}}>Browse</a>
     </div>
     <a href="#" {{action "setType" "metrics"}}><div class="addObject">Data</div></a>
   {{else if (eq type "metrics")}}
-    {{dashboard/add-metrics dashboard=dashboard object=object setType=(action "setType")}}
+    {{dashboard/add-metrics
+      dataLevel=false
+      addMetric=(action "addMetric")
+      setType=(action "setType")}}
   {{/if}}
 </div>

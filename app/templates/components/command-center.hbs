@@ -1,0 +1,30 @@
+<div class="containerElement">
+  <div class="top" style="background-color: {{user.theme.html.primary}}">Client Details</div>
+  <div class="malartuTable">
+    <div class="malartuRow lg header dark">
+      <div class="malartuColumn"> Account </div>
+      <div class="malartuColumn"> Plan </div>
+      <div class="malartuColumn"> Status </div>
+      <div class="malartuColumn"> Owner </div>
+    </div>
+
+    {{#if (gt client.length 0)}}
+      {{#each clients as |client|}}
+        <div class="malartuRow lg header dark">
+          <div class="malartuColumn">{{client.name}}</div>
+          <div class="malartuColumn">{{client.plan.name}}</div>
+          <div class="malartuColumn">{{client.status}}</div>
+          <div class="malartuColumn">{{client.ownder}}</div>
+        </div>
+      {{/each}}
+    {{else}}
+      <div class="malartuRow lg">
+        <div class="malartuColumn"> No clients yet...</div>
+      </div>
+    {{/if}}
+  </div>
+</div>
+
+<button class="addClient mbtn full" style="background-color: {{user.theme.html.primary}}">
+  Add Company to Portfolio
+</button>

@@ -1,0 +1,29 @@
+$outputPadding: 2%;
+$borderRadius: 5px;
+
+$marginY: 5px;
+
+
+$link-color: color("light-blue", "darken-1") !default;
+a {
+  text-decoration: none !important;
+  color: $link-color;
+  // Gets rid of tap active state
+  -webkit-tap-highlight-color: transparent;
+  &.hover:hover{
+    background-color: rgba(255,255,255,0.5);
+  }
+  &.block { display: block; }
+}
+a:link, a:visited {
+  color: blue;
+}
+
+
+$zindex5: 100000;
+$zindex4: 10000;
+$zindex3: 1000;
+$zindex2: 100;
+$zindex1: 10; // use if need to make sure seen.
+
+$background: rgba(255,255,255,0.2);

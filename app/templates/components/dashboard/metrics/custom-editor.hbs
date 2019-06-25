@@ -1,0 +1,88 @@
+{{#if editing}}
+  <div class="metricNav">
+    {{#if (not dataLevel)}}
+      <a href="#" {{action "setParentParentType" null}}>Browse</a>
+      >
+    {{/if}}
+    <a href="#" {{action "setParentType" null}}>Data</a>
+    >
+    <a href="#" {{action "stopEditing"}}>Custom Metrics</a>
+    >
+    <a href="#">{{editin.name}}</a>
+  </div>
+  <h4>New Custom Metric</h4>
+  <input class="malartu-input" type="text" value="{{editingCM.name}}" id="CMname" placeholder="Metric Name">
+
+  <div class="formulaEditor">
+    {{#if (not-eq editingCM.function "eval")}}
+      <div class="function" style="background-color: {{user.theme.html.primary}}">{{editingCM.function}}</div>
+    {{/if}}
+    <div id="formulaEditor" class="{{if (eq editingCM.function "eval") "full"}}">
+      {{#each editingCM.formula as |metric|}}
+        <div class="metric">{{metric.name}}</div>
+      {{/each}}
+    </div>
+
+    <div class="save">
+      <button type="button" class="mbtn lg" {{action "save"}} style="background-color: {{user.theme.html.primary}}">Save</button>
+    </div>
+  </div>
+
+  <div class="option">
+    <a href="#" class="type" {{action "add" "operator"}}>Operators</a>
+    {{#if (eq adding "operator")}}
+      <div class="optionWindowBackground" {{action "stopAdding"}}></div>
+      <div class="optionWindow">
+        <a href="#" class="optionBtn" style="color: {{user.theme.html.primary}}" {{action "addOperator" "+"}}>+</a>
+        <a href="#" class="optionBtn" style="color: {{user.theme.html.primary}}" {{action "addOperator" "-"}}>-</a>
+        <a href="#" class="optionBtn" style="color: {{user.theme.html.primary}}" {{action "addOperator" "*"}}>*</a>
+        <a href="#" class="optionBtn" style="color: {{user.theme.html.primary}}" {{action "addOperator" "/"}}>/</a>
+        <a href="#" class="optionBtn" style="color: {{user.theme.html.primary}}" {{action "addOperator" "("}}>(</a>
+        <a href="#" class="optionBtn" style="color: {{user.theme.html.primary}}" {{action "addOperator" ")"}}>)</a>
+      </div>
+    {{/if}}
+  </div>
+
+  <div class="option">
+    <a href="#" class="type" {{action "add" "number"}}>Numbers</a>
+    {{#if (eq adding "number")}}
+      <div class="optionWindowBackground" {{action "stopAdding"}}></div>
+      <div class="optionWindow">
+        <div class="inputGrouped">
+          <input class="malartu-input" type="number" placeholder="1" id="CMnumber">
+          <button type="button" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addNumber"}}>{{fa-icon "check"}}</button>
+        </div>
+      </div>
+    {{/if}}
+  </div>
+
+
+  {{dashboard/add-metrics
+    dataLevel=true
+    addMetric=(action "addMetricInto")}}
+{{else}}
+  <div class="metricNav">
+    {{#if (not dataLevel)}}
+      <a href="#" {{action "setParentParentType" null}}>Browse</a>
+      >
+    {{/if}}
+    <a href="#" {{action "setParentType" null}}>Data</a>
+    >
+    <a href="#">Custom Metrics</a>
+  </div>
+  {{#if (not dataLevel)}}
+    <a href="#" {{action "createNew"}} class="block">+ Create Custom Metric</a>
+  {{/if}}
+  {{#each custom_metrics as |metric|}}
+    <a href="#"  {{action "addMetric" metric}}>
+      <div class="metricSelect">
+        {{metric.name}}
+        {{#if (not dataLevel)}}
+          <div class="actions">
+            <a href="#" {{action "editMetric" metric bubbles=false}}>{{fa-icon "pencil-alt"}}</a>
+          </div>
+        {{/if}}
+      </div>
+    </a>
+  {{/each}}
+{{/if}}

@@ -1,0 +1,5 @@
+<h4>Themes</h4>
+{{#each themes as |theme|}}
+  <a href="#" {{action "updateTheme" theme.id}} class="themeColor {{if (eq theme.id user.theme.id) "active"}}" style="background-color: {{{theme.html.primary}}}">
+  </a>
+{{/each}}

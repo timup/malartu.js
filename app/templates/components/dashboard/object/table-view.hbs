@@ -1,0 +1,33 @@
+<div class="malartuTable striped">
+  <div class="tableFrozen">
+    <div class="malartuRow title">
+      <div class="malartuColumn">{{row.name}}</div>
+    </div>
+    {{#each object.rows as |row|}}
+      <div class="malartuRow title">
+        <div class="malartuColumn">{{row.name}}</div>
+      </div>
+    {{/each}}
+  </div>
+  <div class="tableContent frozen">
+    <div class="malartuRow header columns{{max}}">
+      {{#each data.dates as |date|}}
+        <div class="malartuColumn">{{date}}</div>
+      {{/each}}
+    </div>
+    {{#each object.rows as |row|}}
+      <div class="malartuRow columns{{max}}">
+        {{#each data.dates as |date|}}
+          <div class="malartuColumn {{if (gt max 1) "bordered-left"}}">
+            {{#if row.metric}}
+              <div class="subColumn">{{data-helper row=row date=date data=data}}</div>
+            {{/if}}
+            {{#if row.budget}}
+              <div class="subColumn">{{data-helper row=row date=date data=data field="budget"}}</div>
+            {{/if}}
+          </div>
+        {{/each}}
+      </div>
+    {{/each}}
+  </div>
+</div>

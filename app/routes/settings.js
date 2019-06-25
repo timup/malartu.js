@@ -1,0 +1,13 @@
+import Route from '@ember/routing/route';
+import { inject as service } from '@ember/service';
+import NotLoggedIn from 'frontend/mixins/notloggedin';
+
+export default Route.extend(NotLoggedIn, {
+  ajax: service(),
+  model: function() {
+    return this.get("ajax").request("/i2/customer").then((r) => {
+      return r;
+    }, ()=> {
+    });
+  },
+});

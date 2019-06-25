@@ -1,9 +1,17 @@
 @import "colors";
+@import "buttons";
 @import "responsive";
+@import "variables";
+
 
 @import "dashboard";
+@import "elements";
 @import "forms";
+@import "metrics";
 @import "navs";
+@import "sizes";
+@import "settings";
+@import "table";
 
 @import url(https://fonts.googleapis.com/css?family=Lato:900,700,400,300);
 $font-primary: 'Lato', sans-serif;
@@ -18,15 +26,8 @@ h1, h2, h3, h4, h5, h6{
   font-weight: 400;
 }
 
-a {
-  text-decoration: none !important;
-  &.hover:hover{
-    div { background-color: green; }
-  }
-}
-
-
 .outlet {
+  // padding: 15px 2%; // no padding so other elements don't have to deal with it
   margin-top: $topNavHeight;
   margin-left: $sidebarWidth;
   &.sidebarSubNav-open { margin-left: $sidebarWidth + $subNavWidth; }
@@ -38,4 +39,13 @@ a {
       width: calc(100% - #{$rightSideNavWidth} - #{$sidebarWidth} - #{$subNavWidth});
     }
   }
+}
+
+.no-select {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
 }

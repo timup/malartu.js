@@ -6,6 +6,7 @@ import { set } from '@ember/object';
 export default Service.extend({
   ajax: service(),
   loaded: false,
+  dashboards: [],
   init: function() {
     console.log('dashboards init');
     this.get('ajax').request('/i2/dashboards').then((response) => {

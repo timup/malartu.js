@@ -1,0 +1,222 @@
+import Component from '@ember/component';
+import { later } from '@ember/runloop';
+import { inject as service } from '@ember/service';
+import { observer } from '@ember/object';
+
+export default Component.extend({
+  user: service(),
+  didInsertElement: function() {
+    this.run();
+  },
+  changes: observer("object.kind", "object.barType", "object.numberType", function() {
+    this.run();
+  }),
+  run: function() {
+    var chart = this;
+    var colors = this.get("user.theme.rgb.charts");
+    var colorCount = colors.length;
+    var type = chart.chartJSType(chart.get("object"), chart.get("object"));
+    var datasets = this.get("object.rows").map(function(row, i) {
+      var data = chart.get("objectData.rows").filter(function(r) { return r.id == row.id; })[0];
+      var colorInt = (i + 1) % colorCount;
+      var set = {
+        label: row.name,
+        type: chart.chartJSType(row, chart.get("object")) || type,
+        data: data.values.mapBy("metric"),
+        backgroundColor: colors[colorInt],
+        borderColor: colors[colorInt],
+        showLine: true
+      };
+
+      if(chart.get("object.kind") == "scatter"){
+        set.pointStyle = 'circle';
+        set.showLine = false;
+        set.pointRadius = 3;
+        set.pointBorderWidth = 3;
+        set.pointHoverRadius = 3;
+        set.pointHoverBorderWidth = 3;
+        set.pointBorderColor = null;
+      }
+      return set;
+    });
+    later((function() {
+      chart.chart(chart.get("objectData.dates"), datasets);
+    }), 200);
+  },
+  chartJSType: function(object, parent) {
+    switch(object.kind || parent.kind){
+      case "bar":
+        if(parent.barType == "horizontalBar"){
+          return "horizontalBar";
+        }else{
+          return "bar";
+        }
+      case "line":
+        return "line";
+      case "stacked":
+        return "bar";
+      case "pie":
+        return "doughnut";
+      case "scatter":
+        return "line";
+    }
+  },
+  chart: function(labels, datasets) {
+    var opts = this.options(this.get("object.kind"));
+    var ctx = document.getElementById("chart"+this.get("object.id"));
+    console.log(datasets);
+    new Chart(ctx, {
+      type: this.chartJSType(this.get("object"), this.get("object")),
+      data: {
+        labels: labels,
+        datasets: datasets
+      },
+      options: opts
+    });
+  },
+
+  options: function(type) {
+    var chart = this;
+    return {
+      responsive: true,
+      maintainAspectRatio: false,
+      legend: {
+        display: true,
+        position: 'top',
+        labels: {
+          fontSize: 10,
+          padding: 5,
+          usePointStyle: true
+        }
+      },
+      scales: {
+        xAxes: [{
+          stacked: type == "stacked",
+          gridLines: {
+            display: true,
+            color: "rgba(0, 0, 0, 0)",
+          },
+          ticks: {
+            beginAtZero: chart.get("object.beginAtZero") == true,
+            // display: gridLines,
+            userCallback: function(value) {
+              return chart.dateDisplay(value, chart.get("object"));
+            }
+          }
+        }],
+        yAxes: [{
+          display: true,
+          stacked: type == "stacked",
+          ticks: {
+            beginAtZero: chart.get("object.beginAtZero") == true,
+            userCallback: function(value) {
+              var number = chart.numberKDisplay(value);
+              return chart.numberTextWithType(number, chart.get("object.numberType"));
+            }
+          },
+        }]
+      },
+      tooltips: {
+      mode: 'nearest',
+      callbacks: {
+        title: function(tooltip, data) {
+          var t = tooltip[0].index;
+          var s = tooltip[0].datasetIndex;
+          if(data.datasets[s].labels && data.datasets[s].labels[t]){
+            return data.datasets[s].labels[t];
+          }else{
+            return data.labels[t];
+          }
+        },
+        label: function(tooltipItem, data) {
+          var datasetLabel = data.datasets[tooltipItem.datasetIndex].label || '';
+          var rawNumber = data.datasets[tooltipItem.datasetIndex].data[tooltipItem.index];
+          var number = chart.numberWithDecimalPlaces(rawNumber, chart.get("object.decimalPlaces"));
+          var label = chart.numberTextWithType(number, chart.get("object.numberType"));
+          if(chart.get("object.kind") === "stacked"){
+            var indexData = data.datasets.map(function(set) { return set.data[tooltipItem.index]; });
+            var indexTotal = indexData.reduce(function(total, num) {
+              return total + num;
+            });
+            var indexPercent = Math.round(rawNumber / indexTotal * 10000) / 100;
+            return datasetLabel + ': ' + label + " (" + indexPercent + "%)";
+          }else if(chart.get("object.kind") === 'pie'){
+            var total = data.datasets[tooltipItem.datasetIndex].data.reduce(function(total, num) {
+              return total + num;
+            });
+            var percent = Math.round(rawNumber / total * 10000) / 100;
+            return data.datasets[tooltipItem.datasetIndex].labels[tooltipItem.index] + ': ' + label + " (" + percent + "%)";
+          }else{
+            return datasetLabel + ': ' + label;
+          }
+        }
+      }
+    }
+    };
+  },
+
+  dateDisplay: function(date, output) {
+    if((typeof date) == 'number') { return date; }
+    var display_increment = output.display_increment;
+    var year = '';
+    var month = '';
+    if(display_increment == 'year'){
+      date = date.substring(0,4);
+    }else if(display_increment == 'quarter'){
+      year = date.substring(2,4);
+      month = Number(date.substring(5,7));
+      var quarter = Math.ceil(month / 3);
+      date = 'Q'+quarter+"'"+year;
+    }else if(display_increment == 'month' || display_increment == 'ttm'){
+      year = date.substring(2,4);
+      var months = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'June', 'July', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      month = Number(date.substring(5,7));
+      date = months[month] + " '" + year;
+
+    }else if(display_increment == 'week' || display_increment == 'day'){
+      year = date.substring(2,4);
+      month = date.substring(5,7);
+      var day = date.substring(8,10);
+      date = month+'-'+day+'-'+year;
+    }
+    return date;
+  },
+  numberTextWithType: function(number, type) {
+    if(type == 'dollar'){
+      return '$'+ number;
+    }else if(type == 'percent'){
+      return String(+(number * 100).toFixed(8)) + '%';
+    }else{
+      return number;
+    }
+  },
+  numberKDisplay: function(number) {
+    var negativeHelper = 1;
+    if(number < 0) { negativeHelper = -1; }
+    var abs = Math.abs(number);
+    if(abs < 1000) {
+      return number.toLocaleString();
+    }else if(1000 <= abs  && abs < 1000000){
+      return (Math.ceil(abs / 10) / 100 * negativeHelper) + 'k';
+    }else if(1000000 <= abs){
+      return (Math.ceil(abs / 10000) / 100 * negativeHelper) + 'M';
+    }
+    return number.toLocaleString();
+  },
+  numberWithDecimalPlaces: function(number, decimals) {
+    decimals = decimals || 0;
+    var n = Number(number);
+    var pow = Math.pow(10, Number(decimals));
+    n = Math.round(n * pow) / pow;
+    var string = n.toLocaleString();
+    var decimalPlaces = string.split('.')[1];
+    if(decimals > 0){
+      if(!decimalPlaces || decimalPlaces.length == 0) { string += '.'; decimalPlaces = ''; }
+      var toAdd = (decimals - decimalPlaces.length);
+      for (var i = 0; i < toAdd; i++) {
+        string += '0';
+      }
+    }
+    return string;
+  },
+});

@@ -1,10 +1,12 @@
 {{#if (eq source null)}}
   <div class="metricNav">
-    <a href="#" {{action "setParentType" null}}>Browse</a>
+    {{#if (not dataLevel)}}
+      <a href="#" {{action "setParentParentType" null}}>Browse</a>
+      >
+    {{/if}}
+    <a href="#" {{action "setParentType" null}}>Data</a>
     >
     <a href="#" {{action "setSource" source}}>Data Source</a>
-    >
-    <a href="#" {{action "setSource" source}}>{{source}}</a>
   </div>
   {{#each schedules as |schedule|}}
     <a href="#" {{action "setSource" schedule.integration}}>
@@ -14,8 +16,10 @@
 {{else}}
   {{#if (eq report null)}}
     <div class="metricNav">
-      <a href="#" {{action "setParentType" null}}>Browse</a>
-      >
+      {{#if (not dataLevel)}}
+        <a href="#" {{action "setParentParentType" null}}>Browse</a>
+        >
+      {{/if}}
       <a href="#" {{action "setSource" null}}>Data Source</a>
       >
       <a href="#" {{action "setSource" source}}>{{source}}</a>

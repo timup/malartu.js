@@ -1,16 +1,17 @@
+$dashboardPaddingX: 25px;
 .dashboardView{
   position: relative;
-  padding: 25px;
+  padding: $dashboardPaddingX;
   .dashboardName {
     .name {
       font-size: 25px;
       padding: 5px;
     }
-    input { font-size: 20px; }
+    input { font-size: 20px; margin-left: 5px; }
   }
   .actions {
     position: absolute;
-    top: 25px; right: 35px;
+    top: 25px; right: calc(#{$dashboardPaddingX} + 5px);
     .action {
       border: 1px solid $lightgray;
       color: $gray;
@@ -24,18 +25,6 @@
         border-bottom-left-radius: 5px;
       }
     }
-  }
-}
-
-
-.addObjects, .addMetrics {
-  .metricType {
-    padding: 25px;
-
-  }
-  .metricNav {
-    padding: 0px 10px;
-    margin-bottom: 10px;
   }
 }
 
