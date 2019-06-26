@@ -1,14 +1,17 @@
 @import "colors";
+@import "variables";
 @import "buttons";
 @import "responsive";
-@import "variables";
+@import "elements";
+@import "pikaday";
 
 
 @import "dashboard";
-@import "elements";
 @import "forms";
 @import "metrics";
+@import "modal";
 @import "navs";
+@import "schedules";
 @import "sizes";
 @import "settings";
 @import "table";

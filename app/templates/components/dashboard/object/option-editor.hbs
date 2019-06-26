@@ -56,7 +56,10 @@
     <h5>Metrics</h5>
 
     {{#each object.rows as |row|}}
-      <div class="row">{{row.name}}</div>
+      <div class="row">
+        <a href="#" class="remove" {{action "removeRow" row.id}}>{{fa-icon "times"}}</a>
+        {{row.name}}
+      </div>
     {{/each}}
   </div>
 

@@ -12,6 +12,7 @@ export default Service.extend({
   initializeFromCookie: function() {
     this.setKeys(this.fetchCookie('malartuToken'), this.fetchCookie('malartuSecret'));
     this.isLoggedIn();
+    this.setAccoutFromCookies();
     if(!this.get("verified")){
       this.get('ajax').request('/i2/me').then((resp) => {
         this.set("account", resp.account);
@@ -50,10 +51,15 @@ export default Service.extend({
   setAccountFilter: function(filter) {
     this.set("filter", filter);
     if(filter){
-      document.cookie = "accountFilter="+filter+"; path=/;";
+      document.cookie = "accountFilter="+btoa(filter)+"; path=/;";
     }else{
       this.deleteCookie("accountFilter");
     }
+    this.get("dashboards").fetch();
+  },
+  setAccoutFromCookies: function() {
+    var filter = this.fetchCookie("accountFilter");
+    if(filter) { this.set("filter", filter); }
   },
   setKeys: function(token, secret) {
     this.set('token', token);

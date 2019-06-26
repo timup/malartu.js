@@ -26,8 +26,7 @@ export default Component.extend({
           set(this.get("dashboard"), "objects", response.objects);
           this.set("loaded", true);
           this.getMetrics();
-        }, (error)=> {
-          console.warn(error);
+        }, ()=> {
           this.set("loaded", true);
         });
       }, ()=> {
@@ -39,8 +38,7 @@ export default Component.extend({
   getMetrics: function() {
     this.get('ajax').request('/i2/dashboards/'+this.get("dashboard.sid")+'/metrics').then((response) => {
       this.set("dashboardData", response.data)
-    }, (error)=> {
-      console.warn(error);
+    }, ()=> {
     });
   },
   actions: {

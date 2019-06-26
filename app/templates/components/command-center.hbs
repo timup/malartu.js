@@ -8,13 +8,13 @@
       <div class="malartuColumn"> Owner </div>
     </div>
 
-    {{#if (gt client.length 0)}}
+    {{#if (gt clients.length 0)}}
       {{#each clients as |client|}}
-        <div class="malartuRow lg header dark">
+        <div class="malartuRow lg">
           <div class="malartuColumn">{{client.name}}</div>
           <div class="malartuColumn">{{client.plan.name}}</div>
-          <div class="malartuColumn">{{client.status}}</div>
-          <div class="malartuColumn">{{client.ownder}}</div>
+          <div class="malartuColumn">{{if client.active "Active" "Deactivated"}}</div>
+          <div class="malartuColumn">{{client.owner}}</div>
         </div>
       {{/each}}
     {{else}}
@@ -28,3 +28,10 @@
 <button class="addClient mbtn full" style="background-color: {{user.theme.html.primary}}">
   Add Company to Portfolio
 </button>
+
+
+{{#if addingClient}}
+  <div class="modalBackground" {{action "stopAdding"}}></div>
+  <div class="modal" id="newClientModal">
+  </div>
+{{/if}}

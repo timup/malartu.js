@@ -1,0 +1,14 @@
+<div style="color: {{user.theme.html.primary}}">
+  {{fa-icon 'calendar' }}
+  <input
+    type="text"
+    name="{{name}}"
+    class='datepicker default-input'
+    id='{{inputID}}'
+    value='{{formatedValue}}'
+    style='font-size: 12px !important; width:75px; height: 30px !important;'
+    placeholder='{{placeholder}}'
+    autocomplete="off"
+    {{action 'selectDate' on="change"}}
+  >
+</div>

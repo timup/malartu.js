@@ -1,7 +1,7 @@
 import { moduleForComponent, test } from 'ember-qunit';
 import hbs from 'htmlbars-inline-precompile';
 
-moduleForComponent('schedule-view', 'Integration | Component | schedule view', {
+moduleForComponent('schedules/index-view', 'Integration | Component | schedules/index view', {
   integration: true
 });
 
@@ -9,15 +9,15 @@ test('it renders', function(assert) {
   // Set any properties with this.set('myProperty', 'value');
   // Handle any actions with this.on('myAction', function(val) { ... });
 
-  this.render(hbs`{{schedule-view}}`);
+  this.render(hbs`{{schedules/index-view}}`);
 
   assert.equal(this.$().text().trim(), '');
 
   // Template block usage:
   this.render(hbs`
-    {{#schedule-view}}
+    {{#schedules/index-view}}
       template block text
-    {{/schedule-view}}
+    {{/schedules/index-view}}
   `);
 
   assert.equal(this.$().text().trim(), 'template block text');

@@ -1,0 +1,26 @@
+<div class="container">
+
+  <img src="{{asset-helper integration=schedule.integration}}" alt="">
+  <div>Active: {{schedule.active}}</div>
+
+  {{#if schedule.active}}
+  {{else}}
+    <a href="{{schedule.authentication_url}}"> Activate </a>
+  {{/if}}
+  <div class="stackedBars elementMargin">
+    <div class="stackedBar {{if (eq bar "schedule") "open"}}">
+      <div class="top" {{action "openBar" "schedule"}}> Data Schedule </div>
+      <div class="body">
+        {{schedules/schedule-interface schedule=schedule}}
+
+      </div>
+    </div>
+
+    <div class="stackedBar closed {{if (eq bar "repull") "open"}}">
+      <div class="top" {{action "openBar" "repull"}}> Manual Repull </div>
+      <div class="body">
+        {{schedules/repull-interface}}
+      </div>
+    </div>
+  </div>
+</div>

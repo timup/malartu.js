@@ -12,6 +12,7 @@ Router.map(function() {
   this.route('login');
   this.route('home');
 
+  this.route('schedules', {path: "schedules"});
   this.route('schedules/show', {path: "schedules/:integration"});
   this.route('settings');
 });

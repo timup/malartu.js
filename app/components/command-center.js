@@ -6,18 +6,11 @@ export default Component.extend({
   user: service(),
   didInsertElement: function() {
     this.clients();
-    this.plans();
   },
   clients: function() {
     this.get("ajax").request("/i2/clients").then((response) => {
       this.set("clients", response.clients);
     }, ()=> {
     });
-  },
-  plans: function() {
-    this.get("ajax").request("/i2/client/plans").then((response) => {
-      this.set("plans", response.plans);
-    }, ()=> {
-    });
-  },
+  }
 });

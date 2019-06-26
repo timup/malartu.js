@@ -6,6 +6,9 @@ export default Component.extend({
   actions: {
     setAccountFilter: function(filter) {
       this.get("user").setAccountFilter(filter);
+      if(window.location.pathname.includes('/dashboards/')){
+        window.location = '/dashboard';
+      }
     },
   }
 });

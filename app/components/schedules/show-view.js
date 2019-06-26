@@ -1,0 +1,30 @@
+import Component from '@ember/component';
+import { inject as service } from '@ember/service';
+import { observer } from '@ember/object';
+
+export default Component.extend({
+  ajax: service(),
+  user: service(),
+  bar: "schedule",
+  clientChange: observer('user.filter', function() {
+    this.fetchSchedule();
+  }),
+  didInsertElement: function() {
+    this.fetchSchedule();
+  },
+  fetchSchedule: function() {
+    this.get('ajax').request('/i2/schedules/'+this.get("integration")+"?"+this.get("user.filter")).then((resp) => {
+      this.set("schedule", resp.schedule);
+    }, ()=> {
+    });
+  },
+  actions: {
+    openBar: function(bar) {
+      if(this.get("bar") == bar) {
+        this.set("bar", null);
+      }else{
+        this.set("bar", bar);
+      }
+    },
+  }
+});

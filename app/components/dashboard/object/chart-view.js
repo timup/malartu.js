@@ -18,7 +18,7 @@ export default Component.extend({
     var type = chart.chartJSType(chart.get("object"), chart.get("object"));
     var datasets = this.get("object.rows").map(function(row, i) {
       var data = chart.get("objectData.rows").filter(function(r) { return r.id == row.id; })[0];
-      var colorInt = (i + 1) % colorCount;
+      var colorInt = (i) % colorCount;
       var set = {
         label: row.name,
         type: chart.chartJSType(row, chart.get("object")) || type,

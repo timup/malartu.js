@@ -7,7 +7,6 @@ export default Component.extend({
       this.sendAction("addMetric", metric);
     },
     setType: function(type) {
-      console.log(type);
       this.set("type", type);
     },
   },

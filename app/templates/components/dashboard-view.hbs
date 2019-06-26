@@ -3,7 +3,7 @@
   {{dashboard/add-object dashboard=dashboard object=editingObject addMetric=(action "addMetric")}}
 {{/if}}
 
-<div class="dashboardView container">
+<div class="container dashboardTop">
   <div class="dashboardName">
     {{#if (eq mode "edit")}}
       <input class="dashboardName malartu-input" value={{dashboard.name}} onchange={{action "setName" value="target.value"}}>
@@ -15,16 +15,19 @@
   <div class="actions hide-on-small-and-down">
     <a href="#" class="action first" {{action "toggleMode"}}>{{if (eq mode "edit") "View" "Edit"}}</a>
   </div>
-
+</div>
+<div class="dashboardView">
   {{#if loaded}}
-    {{#each dashboard.objects as |object| ~}}<!--
-    -->{{dashboard/object-view
-          object=object
-          mode=mode
-          dashboard=dashboard
-          dashboardData=dashboardData
-          editObject=(action "editObject")}}<!--
-    -->{{~/each}}
+    <div class="objectGrid">
+      {{#each dashboard.objects as |object| ~}}<!--
+      -->{{dashboard/object-view
+            object=object
+            mode=mode
+            dashboard=dashboard
+            dashboardData=dashboardData
+            editObject=(action "editObject")}}<!--
+      -->{{~/each}}
+    </div>
   {{else}}
     Loading...
   {{/if}}

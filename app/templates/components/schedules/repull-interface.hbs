@@ -1,0 +1,40 @@
+<div class="repullInterface">
+  {{#if (eq pickBy 'days')}}
+    <div class="pull-by-days">
+      For how many days?
+      <div class="days" id='days' style="color: {{user.theme.html.primary}}">
+        {{#if (gt current 1)}}
+          <div class="prev" {{action 'numberTo' prev}}>{{prev}}</div>
+        {{/if}}
+        <div class="current ">
+          <input value='{{current}}' id='day' {{action 'numberFromInput' on='change'}}/>
+        </div>
+        {{#if (lt current 365)}}
+          <div class="next" {{action 'numberTo' next}}>{{next}}</div>
+        {{/if}}
+      </div>
+
+      <div class="pickBy"><a href='#' {{action 'changeTo' 'calendar'}}>Or pick by dates</a></div>
+    </div>
+  {{else}}
+    <div class="pull-by-calendar">
+      For which dates?
+      <div class="calendar">
+        {{date-picker
+          inputID="pullStart"
+          placeholder="Start Date"}}
+      </div>
+      <div class="calendar">
+        {{date-picker
+          inputID="pullEnd"
+          placeholder="End Date"}}
+      </div>
+
+      <div class="pickBy"><a href='#' {{action 'changeTo' 'days'}}>Or pick by days</a></div>
+    </div>
+  {{/if}}
+  <div class="submit"><button class='mbtn' {{action 'requestRepull'}} style="background-color: {{user.theme.html.primary}}">Submit</button></div>
+  {{#if limit}}
+    <div class='limit'>You are limited to request {{limit}} days in a single day</div>
+  {{/if}}
+</div>

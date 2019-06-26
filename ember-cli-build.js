@@ -15,6 +15,8 @@ module.exports = function(defaults) {
     defaultPrefix: 'fas'
   });
 
+  app.import('vendor/pikaday.min.js');
+
   // Use `app.import` to add additional libraries to the generated
   // output files.
   //

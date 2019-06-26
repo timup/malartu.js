@@ -1,8 +1,14 @@
 {{#if user.loggedIn}}
-  <div class="sidebarNav">
+  <div class="sidebarNav" style="background-color: {{user.theme.html.primary}}">
     <a href="#" class="accountIcon {{if (eq user.filter null) "active"}}" {{action "setAccountFilter" null}}>
-      {{user.customer.name}}
+      {{first-letter-helper user.customer.name}}
     </a>
+
+    {{#each user.account.accounts as |account|}}
+      <a href="#" class="accountIcon {{if (eq user.filter (concat "client_id=" account.id)) "active"}}" {{action "setAccountFilter" (concat "client_id=" account.id)}}>
+        {{first-letter-helper account.name}}
+      </a>
+    {{/each}}
 
 
     <!-- Dashboards -->

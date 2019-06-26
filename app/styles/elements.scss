@@ -1,7 +1,7 @@
+$containerPadding: 5%;
 .container {
-  padding: 5px 5%;
+  padding: 5px $containerPadding;
 }
-
 
 .containerElement {
   border: 1px solid $lightgray;
@@ -9,9 +9,48 @@
   overflow: hidden;
   margin: 25px 0px 15px 0px;
   .top {
-    height: 30px;
-    line-height: 30px;
+    height: $elementHeaderHeight;
+    line-height: $elementHeaderHeight;
     text-align: center;
     color: white;
   }
 }
+
+
+.stackedBars {
+  width: 100%;
+  .stackedBar {
+    width: 100%;
+    .top {
+      width: calc(100% - 20px);
+      height: $elementHeaderHeight;
+      line-height: $elementHeaderHeight;
+      background-color: $lightergray;
+      border: 1px solid $lightgray;
+      padding: 0px 10px;
+      position: relative;
+      cursor: pointer;
+      &:after {
+        content: '+';
+        position: absolute;
+        right: 10px;
+        top: 0px;
+      }
+    }
+    &.open .top:after {  content: '-'; right: 12px;}
+
+    .body {
+      min-height: 25px;
+      width: calc(100% - 20px);
+      padding: 10px;
+      background-color: white;
+      border-left: 1px solid $lightgray;
+      border-bottom: 1px solid $lightgray;
+      border-right: 1px solid $lightgray;
+      display: none;
+    }
+    &.open .body { display: block; }
+  }
+}
+
+.elementMargin { margin-top: 35px; margin-bottom: 35px;}

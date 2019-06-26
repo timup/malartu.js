@@ -5,16 +5,18 @@ import { set } from '@ember/object';
 
 export default Service.extend({
   ajax: service(),
+  user: service(),
   loaded: false,
   dashboards: [],
   init: function() {
     console.log('dashboards init');
-    this.get('ajax').request('/i2/dashboards').then((response) => {
+    this.fetch();
+  },
+  fetch: function() {
+    this.get('ajax').request('/i2/dashboards?'+this.get("user.filter")).then((response) => {
       this.set("dashboards", response.dashboards);
-      console.log(response.dashboards);
       this.set("loaded", true);
-    }, (error)=> {
-      console.warn(error);
+    }, ()=> {
     });
   },
   add: function(dashboard) {
