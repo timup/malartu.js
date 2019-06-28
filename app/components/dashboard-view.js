@@ -66,6 +66,18 @@ export default Component.extend({
         });
       }
     },
+    addTable: function() {
+      var sid = this.get("dashboard.sid");
+      var params = { object: { rows: [], name: "", kind: "table"} };
+      this.get('ajax').post('/i2/dashboards/'+sid+'/objects', params).then((response) => {
+        var object = response.object;
+        this.get("dashboard.objects").pushObject(object);
+        this.set("editingObject", object);
+        this.get("windowView").open("rightSideNav");
+      }, (error)=> {
+        console.warn(error);
+      });
+    },
     doneEditingObject: function() {
       this.set("editingObject", null);
       this.get("windowView").close("rightSideNav");

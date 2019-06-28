@@ -9,7 +9,6 @@
   {{#if editor}}
     {{metric-editor editingMetric=editingMetric stopEditing=(action "stopEditor")}}
   {{else}}
-
     {{#if (eq step.name "Custom Metric")}}
       <a href="#" {{action "startEditor" "custom" bubbles=false}}> + Create Custom Metric</a>
     {{else if (eq step.name "User Defined Metric")}}
@@ -23,6 +22,9 @@
         </a>
       {{else if element.kind}}
         <a href="#" class="element {{element.kind}}" {{action "stepToMetric" element}}>
+          {{#if (eq element.kind "section")}}
+            {{fa-icon "angle-double-right"}}&nbsp;
+          {{/if}}
           {{element.name}}
         </a>
       {{else if (or element.custom element.user_defined)}}

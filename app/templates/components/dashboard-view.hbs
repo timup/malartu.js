@@ -1,7 +1,10 @@
 {{#if (eq mode "edit")}}
   {{dashboard/object-editor dashboard=dashboard object=editingObject doneEditingObject=(action "doneEditingObject")}}
   <div class="dashboardAddObjects">
-    {{dashboard/add-object addMetric=(action "addMetric")}}
+    {{dashboard/add-object
+      addMetric=(action "addMetric")
+      addTable=(action "addTable")
+    }}
   </div>
 {{/if}}
 

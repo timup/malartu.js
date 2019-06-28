@@ -1,7 +1,7 @@
 .objectGrid {
   .malartuObject {
     display: inline-block;
-    float: left;
+    // float: left;
     // 5px -2x margin
     // 1px -2x border
     &.size-1 { width: calc(33.3% - 10px - 2px);; }

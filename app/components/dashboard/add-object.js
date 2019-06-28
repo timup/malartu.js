@@ -27,16 +27,20 @@ export default Component.extend({
       this.send("stopEditor");
     },
     stepTo: function (element) {
-      this.get("ajax").request(element.url).then((response) => {
-        var elements = response.elements || response.schedules ||
-                        response.metrics || response.custom_metrics ||
-                        response.user_defined_metrics;
-        var step = {name: element.name, url: element.url, elements: elements};
-        this.set("step", step);
-        this.get("steps").pushObject(step);
-        this.set("elements", elements);
-      }, ()=> {
-      });
+      if(element.url){
+        this.get("ajax").request(element.url).then((response) => {
+          var elements = response.elements || response.schedules ||
+                          response.metrics || response.custom_metrics ||
+                          response.user_defined_metrics;
+          var step = {name: element.name, url: element.url, elements: elements};
+          this.set("step", step);
+          this.get("steps").pushObject(step);
+          this.set("elements", elements);
+        }, ()=> {
+        });
+      }else if(element.action){
+        this.sendAction(element.action);
+      }
     },
     stepToIntegration: function(element) {
       this.get("ajax").request("/i2/"+element.integration+"/reports").then((response) => {
@@ -58,6 +62,24 @@ export default Component.extend({
       if(element.kind == "section"){
         element.url = "/i2/"+element.source+"/metrics?report="+element.report+"&metric_id="+element.id;
         this.get("ajax").request(element.url).then((response) => {
+          console.log(response);
+          var step = {name: element.name, url: element.url, elements: response.metrics};
+          this.set("step", step);
+          this.get("steps").pushObject(step);
+          this.set("elements", response.metrics);
+        }, ()=> {
+        });
+      }else if(element.column){
+        console.log('HERE', element);
+        var data = {
+          report: element.report,
+          name: element.name,
+          source: element.source
+        };
+        var params = "?report="+element.report+"&name="+element.name+"&source="+element.source;
+        element.url = "/i2/"+element.source+"/columns"+params;
+        this.get("ajax").request(element.url).then((response) => {
+          console.log(response);
           var step = {name: element.name, url: element.url, elements: response.metrics};
           this.set("step", step);
           this.get("steps").pushObject(step);
