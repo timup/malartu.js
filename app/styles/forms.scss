@@ -9,14 +9,17 @@ input.malartu-input, select.malartu-input, textarea.malartu-input{
     border-radius: 0px;
     option { border-radius: 0px; }
   }
-  &.thin { padding-top: 4px; padding-bottom: 4px; }
+  &.thin { padding-top: 5px; padding-bottom: 5px; }
   &.short { padding-left: 5px; padding-right: 5px; }
   &.no-border { border: 0px; }
   &.integer { width: 45px; &.wide { width: 65px; }}
   &.in-line { display: inline-block; }
 }
 input.malartu-input.full { width: calc(100% - 20px); }
-select.malartu-input{ height: 38px; }
+select.malartu-input{
+  height: 35px;
+  &.thin, &.short { height: 29px; }
+}
 
 
 .inputGrouped {

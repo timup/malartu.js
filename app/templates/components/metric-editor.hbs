@@ -1,24 +1,13 @@
-{{#if editing}}
-  <div class="metricNav">
-    {{#if (not dataLevel)}}
-      <a href="#" {{action "setParentParentType" null}}>Browse</a>
-      >
-    {{/if}}
-    <a href="#" {{action "setParentType" null}}>Data</a>
-    >
-    <a href="#" {{action "stopEditing"}}>Custom Metrics</a>
-    >
-    <a href="#">{{editin.name}}</a>
-  </div>
-  <h4>New Custom Metric</h4>
-  <input class="malartu-input" type="text" value="{{editingCM.name}}" id="CMname" placeholder="Metric Name">
+{{#if editingMetric.custom}}
+  <h4>Custom Metric Editor</h4>
+  <input class="malartu-input" type="text" value="{{editingMetric.name}}" id="CMname" placeholder="Metric Name">
 
   <div class="formulaEditor">
-    {{#if (not-eq editingCM.function "eval")}}
-      <div class="function" style="background-color: {{user.theme.html.primary}}">{{editingCM.function}}</div>
+    {{#if (not-eq editingMetric.function "eval")}}
+      <div class="function" style="background-color: {{user.theme.html.primary}}">{{editingMetric.function}}</div>
     {{/if}}
-    <div id="formulaEditor" class="{{if (eq editingCM.function "eval") "full"}}">
-      {{#each editingCM.formula as |metric|}}
+    <div id="formulaEditor" class="{{if (eq editingMetric.function "eval") "full"}}">
+      {{#each editingMetric.formula as |metric|}}
         <div class="metric">{{metric.name}}</div>
       {{/each}}
     </div>
@@ -56,33 +45,19 @@
     {{/if}}
   </div>
 
-
-  {{dashboard/add-metrics
-    dataLevel=true
+  {{dashboard/add-object
+    steps=steps
     addMetric=(action "addMetricInto")}}
-{{else}}
-  <div class="metricNav">
-    {{#if (not dataLevel)}}
-      <a href="#" {{action "setParentParentType" null}}>Browse</a>
-      >
-    {{/if}}
-    <a href="#" {{action "setParentType" null}}>Data</a>
-    >
-    <a href="#">Custom Metrics</a>
-  </div>
-  {{#if (not dataLevel)}}
-    <a href="#" {{action "createNew"}} class="block">+ Create Custom Metric</a>
-  {{/if}}
-  {{#each custom_metrics as |metric|}}
-    <a href="#"  {{action "addMetric" metric}}>
-      <div class="metricSelect">
-        {{metric.name}}
-        {{#if (not dataLevel)}}
-          <div class="actions">
-            <a href="#" {{action "editMetric" metric bubbles=false}}>{{fa-icon "pencil-alt"}}</a>
-          </div>
-        {{/if}}
-      </div>
-    </a>
-  {{/each}}
+
+{{else if editingMetric.user_defined}}
+  <h4>User Defined Metric</h4>
+  <input class="malartu-input" type="text" value="{{editingMetric.name}}" id="name" placeholder="Metric Name">
+  <input class="malartu-input" type="text" value="{{editingMetric.description}}" id="description" placeholder="Metric Purpose">
+  <select class="malartu-input" id="aggregate">
+    <option value="average" selected={{eq editingMetric.aggregate "average"}}>Average</option>
+    <option value="last" selected={{eq editingMetric.aggregate "last"}}>Last</option>
+    <option value="mode" selected={{eq editingMetric.aggregate "mode"}}>Mode</option>
+    <option value="sum" selected={{eq editingMetric.aggregate "sum"}}>Sum</option>
+  </select>
+  <button type="button" class="mbtn lg" {{action "save"}} style="background-color: {{user.theme.html.primary}}">Save</button>
 {{/if}}

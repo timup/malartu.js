@@ -1,19 +1,27 @@
 {{#if (eq mode "edit")}}
   {{dashboard/object-editor dashboard=dashboard object=editingObject doneEditingObject=(action "doneEditingObject")}}
-  {{dashboard/add-object dashboard=dashboard object=editingObject addMetric=(action "addMetric")}}
+  <div class="dashboardAddObjects">
+    {{dashboard/add-object addMetric=(action "addMetric")}}
+  </div>
 {{/if}}
 
+{{#if (and showPermissions (not-eq mode "edit"))}}
+  {{dashboard/permisison-view dashboard=dashboard done=(action "togglePermissions")}}
+{{/if}}
 <div class="container dashboardTop">
   <div class="dashboardName">
     {{#if (eq mode "edit")}}
       <input class="dashboardName malartu-input" value={{dashboard.name}} onchange={{action "setName" value="target.value"}}>
     {{else}}
-      <div class="name">{{dashboard.name}}</div>
+      <h2>{{dashboard.name}}</h2>
     {{/if}}
   </div>
 
-  <div class="actions hide-on-small-and-down">
-    <a href="#" class="action first" {{action "toggleMode"}}>{{if (eq mode "edit") "View" "Edit"}}</a>
+  <div class="actions hide-on-medium-and-down">
+    {{#if (not-eq mode "edit")}} <a href="#" class="action circle" {{action "togglePermissions"}}>{{fa-icon "users"}}</a>{{/if}}
+    <a href="#" class="action first" {{action "toggleMode"}}>{{if (eq mode "edit") "View" "Edit"}}</a><!--
+     --><a href="#" class="action">{{fa-icon "camera"}}</a><!--
+     --><a href="#" class="action last">{{fa-icon "file" prefix="far"}}</a>
   </div>
 </div>
 <div class="dashboardView">

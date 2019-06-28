@@ -29,3 +29,31 @@
   }
   .pickBy { margin-top: 25px; }
 }
+
+.schedules {
+  .schedule {
+    display: inline-block;
+    div {
+      img { width: 100px; }
+      border: 1px solid $lightgray;
+      border-radius: $borderRadius;
+      padding: 5px 2px;
+    }
+  }
+}
+
+.scheduleView{
+  img { width: 200px; }
+  vertical-align: top;
+
+  .info {
+    vertical-align: top;
+    display: inline-block;
+    margin: 15px 25px;
+  }
+}
+
+.dataPulls {
+  .datePicker { display: inline-block; }
+  .pulls { margin: 15px 0px; }
+}

@@ -1,18 +1,16 @@
 .dashboardTop{
   position: relative;
   .dashboardName {
-    .name {
-      font-size: 25px;
-    }
-    input { font-size: 20px; }
+    input { font-size: 20px; margin-top: 15px; }
   }
   .actions {
     position: absolute;
-    top: 10px; right: $containerPadding;
+    top: 25px; right: $containerPadding;
     .action {
+      display: inline-block;
       border: 1px solid $lightgray;
       color: $gray;
-      padding: 2px 5px;
+      padding: 5px 10px;
       &.last {
         border-top-right-radius: 5px;
         border-bottom-right-radius: 5px;
@@ -21,12 +19,25 @@
         border-top-left-radius: 5px;
         border-bottom-left-radius: 5px;
       }
+      &.circle {
+        padding: 5px;
+        border-radius: 50px;
+      }
     }
   }
 }
 .dashboardView{
   margin-left: calc(#{$containerPadding} - 5px);
   margin-right: calc(#{$containerPadding} - 5px);
+}
+.dashboardAddObjects {
+  z-index: $zindex1;
+  position: relative;
+  border-bottom: 1px solid $lightergray;
+  padding: 5px 20px 15px 20px;
+  max-height: 300px;
+  overflow-x: auto;;
+  background-color: white;
 }
 
 .optionEditor {
@@ -55,5 +66,18 @@
         right: 5px;
       }
     }
+  }
+}
+
+.permissionView{
+  background-color: white;
+  border-bottom: 1px solid $lightgray;
+  padding: 25px 10px;
+  .top {
+    margin-bottom: 15px;
+  }
+  .permission {
+    text-align: center;
+    display: inline-block;
   }
 }

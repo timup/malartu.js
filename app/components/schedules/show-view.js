@@ -6,14 +6,14 @@ export default Component.extend({
   ajax: service(),
   user: service(),
   bar: "schedule",
-  clientChange: observer('user.filter', function() {
+  clientChange: observer("user.filter", function() {
     this.fetchSchedule();
   }),
   didInsertElement: function() {
     this.fetchSchedule();
   },
   fetchSchedule: function() {
-    this.get('ajax').request('/i2/schedules/'+this.get("integration")+"?"+this.get("user.filter")).then((resp) => {
+    this.get("ajax").request("/i2/schedules/"+this.get("integration")+"?"+this.get("user.filter")).then((resp) => {
       this.set("schedule", resp.schedule);
     }, ()=> {
     });
@@ -25,6 +25,15 @@ export default Component.extend({
       }else{
         this.set("bar", bar);
       }
+    },
+    updateField: function(field) {
+      console.log(this.get("schedule")[field]);
+      var data = {};
+      data[field] = this.get("schedule")[field];
+      this.get("ajax").put("/i2/schedules/"+this.get("integration")+"?"+this.get("user.filter"), data).then((response) => {
+        console.log(response);
+      }, ()=> {
+      });
     },
   }
 });

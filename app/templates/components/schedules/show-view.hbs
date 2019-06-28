@@ -1,7 +1,6 @@
-<div class="container">
-
+<div class="container scheduleView">
   <img src="{{asset-helper integration=schedule.integration}}" alt="">
-  <div>Active: {{schedule.active}}</div>
+  <div class="info">Active: {{schedule.active}}</div>
 
   {{#if schedule.active}}
   {{else}}
@@ -11,8 +10,7 @@
     <div class="stackedBar {{if (eq bar "schedule") "open"}}">
       <div class="top" {{action "openBar" "schedule"}}> Data Schedule </div>
       <div class="body">
-        {{schedules/schedule-interface schedule=schedule}}
-
+        {{schedules/schedule-interface schedule=schedule updateSchedule=(action "updateField")}}
       </div>
     </div>
 
@@ -20,6 +18,15 @@
       <div class="top" {{action "openBar" "repull"}}> Manual Repull </div>
       <div class="body">
         {{schedules/repull-interface}}
+      </div>
+    </div>
+
+    <div class="stackedBar closed {{if (eq bar "pulls") "open"}}">
+      <div class="top" {{action "openBar" "pulls"}}> Data Pulls </div>
+      <div class="body">
+        {{#if (eq bar "pulls")}}
+          {{schedules/data-pulls schedule=schedule}}
+        {{/if}}
       </div>
     </div>
   </div>

@@ -1,0 +1,20 @@
+<div class="dataPulls">
+  From
+  {{date-picker formatedValue=from inputID="dataPullFrom" selectDate=(action "updatedFrom")}}
+  to
+  {{date-picker formatedValue=to inputID="dataPullTo" selectDate=(action "updatedTo")}}
+  <div class="pulls">
+    {{#if (gt pulls.length 0)}}
+      {{#each pulls as |pull|}}
+        <div class="dataPull">
+          {{pull.date}}
+          {{pull.status}}
+          {{pull.timeframe}}
+          {{pull.created_at}}
+        </div>
+      {{/each}}
+    {{else}}
+      <div>No data pulls found from {{from}} to {{to}}</div>
+    {{/if}}
+  </div>
+</div>

@@ -1,5 +1,35 @@
 $topNavHeight: 45px;
 $rightSideNavWidth: 250px;
+$sidebarWidth: 55px;
+$subNavWidth: 150px;
+
+nav.navBar {
+  z-index: $zindex2;
+  background-color: white;
+  position: fixed;
+  top: 0px;
+  height: $topNavHeight;
+  border-bottom: 1px solid $lightergray;
+  box-shadow: $mdepth-1;
+  left: 0px;
+  // padding: 15px 2%; // no padding so other elements don't have to deal with it
+  left: $sidebarWidth;
+  width: 100%;
+  &.sidebarSubNav-open {
+    left: $sidebarWidth + $subNavWidth;
+    width: calc(100% - #{$sidebarWidth} - #{$subNavWidth});
+  }
+  a.brand {
+    display: inline-block;
+    width: 100px;
+    margin-left: 10px;
+    svg {
+      g path.colored { fill: $lightgray; }
+    }
+  }
+}
+
+
 .rightSideNav {
   background-color: $lightergray;
   z-index: $zindex1;
@@ -52,7 +82,6 @@ $rightSideNavWidth: 250px;
   width: 100%; height: 100%;
 }
 
-$sidebarWidth: 55px;
 .sidebarNav {
   width: $sidebarWidth;
   height: 100%;
@@ -82,7 +111,6 @@ $sidebarWidth: 55px;
     }
   }
 }
-$subNavWidth: 150px;
 .sidebarSubNav {
   position: fixed;
   left: $sidebarWidth;

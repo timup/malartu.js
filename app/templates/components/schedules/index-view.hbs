@@ -1,1 +1,13 @@
-{{yield}}
+<div class="container schedules">
+  <h2>Data Sources</h2>
+  {{#each-in integrationGroups as |group integrations|}}
+    <h3>{{group}}</h3>
+    {{#each integrations as |integration|}}
+      {{#link-to "schedules/show" integration.uid class="schedule"}}
+        <div class="schedule" style={{if (contains-helper activeSchedules integration.uid) (concat "background-color: " user.theme.rgb.primarySoft)}}>
+          <img src="{{asset-helper integration=integration.uid}}" alt="">
+        </div>
+      {{/link-to}}
+    {{/each}}
+  {{/each-in}}
+</div>

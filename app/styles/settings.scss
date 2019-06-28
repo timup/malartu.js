@@ -1,19 +1,11 @@
 .settings {
-  h4 { font-size: 15px; margin: 5px 0px; font-weight: bold; }
   .themeColor {
     width: 50px;
     height: 20px;
     border: 1px solid $lightgray;
     display: inline-block;
     &.active {
-      border: 1px solid red;
+      border: 1px solid $orange;
     }
-  }
-
-  .containerBlock {
-    border: 1px solid $lightgray;
-    border-radius: 5px;
-    box-shadow: $mdepth-3;
-    padding: 10px 20px 15px 20px;
   }
 }

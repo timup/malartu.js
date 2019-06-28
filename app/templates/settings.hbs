@@ -1,8 +1,20 @@
 <div class="container">
   <h2>Settings</h2>
   <div class="settings">
-    <div class="containerBlock">
-      {{settings/theme-view}}
+    {{#if (eq user.filter null)}}
+      <div class="containerElement">
+        <div class="top" style="background-color: {{user.theme.html.primary}}">Themes</div>
+        <div class="body padded">
+          {{settings/theme-view}}
+        </div>
+      </div>
+    {{/if}}
+
+    <div class="containerElement">
+      <div class="top" style="background-color: {{user.theme.html.primary}}">Stats</div>
+      <div class="body padded">
+        {{settings/stat-view}}
+      </div>
     </div>
   </div>
 </div>

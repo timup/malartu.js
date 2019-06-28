@@ -1,5 +1,5 @@
-<div style="color: {{user.theme.html.primary}}">
-  {{fa-icon 'calendar' }}
+<div class="datePicker" style="color: {{user.theme.html.primary}}">
+  {{fa-icon 'calendar-alt'}}
   <input
     type="text"
     name="{{name}}"
@@ -9,6 +9,6 @@
     style='font-size: 12px !important; width:75px; height: 30px !important;'
     placeholder='{{placeholder}}'
     autocomplete="off"
-    {{action 'selectDate' on="change"}}
+    {{action 'selectDate' value="target.value" on="change"}}
   >
 </div>

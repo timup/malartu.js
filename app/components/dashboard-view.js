@@ -1,6 +1,6 @@
 import Component from '@ember/component';
 import { inject as service } from '@ember/service';
-import { set } from '@ember/object';
+import { observer, set } from '@ember/object';
 
 export default Component.extend({
   ajax: service(),
@@ -9,9 +9,12 @@ export default Component.extend({
   user: service(),
   windowView: service(),
   loaded: false,
-
+  showPermissions: false,
   mode: "view", // view or edit
   didInsertElement: function() {
+    this.fetchDashboard();
+  },
+  fetchDashboard: function() {
     var component = this;
     var dashboard = this.get("dashboards.dashboards").filter(function(d) {
       return d.sid == component.get("sid");
@@ -43,6 +46,7 @@ export default Component.extend({
   },
   actions: {
     addMetric: function(metric) {
+      metric.metric_id = metric.id;
       var row = { name: metric.name, metric: metric };
       if(this.get("editingObject")){
         this.get("editingObject.rows").pushObject(row);
@@ -89,6 +93,9 @@ export default Component.extend({
         this.send("doneEditingObject");
       }
       this.set("mode", mode);
+    },
+    togglePermissions: function() {
+      this.set("showPermissions", !this.get("showPermissions"))
     },
   }
 });

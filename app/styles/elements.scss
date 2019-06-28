@@ -8,11 +8,16 @@ $containerPadding: 5%;
   border-radius: $borderRadius;
   overflow: hidden;
   margin: 25px 0px 15px 0px;
+  box-shadow: $mdepth-4;
   .top {
     height: $elementHeaderHeight;
     line-height: $elementHeaderHeight;
     text-align: center;
     color: white;
+  }
+  .body {
+    &.padded { padding: 15px 25px;}
+    background-color: white;
   }
 }
 
@@ -54,3 +59,18 @@ $containerPadding: 5%;
 }
 
 .elementMargin { margin-top: 35px; margin-bottom: 35px;}
+
+
+
+.stat {
+  display: inline-block;
+  width: 180px;
+  text-align: center;
+  border-radius: $borderRadius;
+  margin: 5px 15px 5px 0px;
+  box-shadow: $mdepth-4;
+  .number { font-size: 25px; margin-bottom: 10px;}
+  .name { font-size: 12px; }
+  color: white;
+  padding: 25px 0px;
+}

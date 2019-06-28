@@ -1,18 +1,20 @@
-.mbtn {
+.mbtn, a.mbtn {
   padding: 5px 15px;
   font-size: 14px;
   box-shadow: $mdepth-4;
   color: white;
-  border-radius: 2px;
+  border-radius: $borderRadius;
   cursor: pointer;
   &.rounded { border-radius: 25px; }
   &.full { width: 100%; text-align: center; }
   &.md { padding: 10px 20px; font-size: 15px; }
-  &.lg { padding: 10px 25px; font-size: 16px; }
+  &.lg { padding: 8px 25px; font-size: 16px; }
   // &.tall { padding: 14px 15px; font-size: 15px; }
 
   &.hover:hover { opacity: 0.8; }
   &.no-hover
+  &.white, &.white { background-color: white; color: black; }
+  &.border-lightgray { border: 1px solid $lightgray; }
 
   &.disabled {
     background-color: $lightgray;

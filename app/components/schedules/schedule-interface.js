@@ -19,8 +19,8 @@ export default Component.extend({
       var input = document.getElementById(field+i);
       if(input){
         set(pullSchedule, field, input.value);
+        this.sendAction("updateSchedule", "pull_schedule");
       }
-
     },
   }
 });

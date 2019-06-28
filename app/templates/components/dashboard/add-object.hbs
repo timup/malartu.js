@@ -1,13 +1,47 @@
-<div class="addObjects no-select container">
-  {{#if (eq type null)}}
-    <div class="metricNav">
-      <a href="#" {{action "setType" null}}>Browse</a>
-    </div>
-    <a href="#" {{action "setType" "metrics"}}><div class="addObject">Data</div></a>
-  {{else if (eq type "metrics")}}
-    {{dashboard/add-metrics
-      dataLevel=false
-      addMetric=(action "addMetric")
-      setType=(action "setType")}}
+<div class="addObjects">
+  <div class="metricNav">
+    {{#each steps as |step i|}}
+      {{#if (gt i 0)}} > {{/if}}
+      <a href="#" {{action "stepBackTo" i}}>{{step.name}}</a>
+    {{/each}}
+  </div>
+
+  {{#if editor}}
+    {{metric-editor editingMetric=editingMetric stopEditing=(action "stopEditor")}}
+  {{else}}
+
+    {{#if (eq step.name "Custom Metric")}}
+      <a href="#" {{action "startEditor" "custom" bubbles=false}}> + Create Custom Metric</a>
+    {{else if (eq step.name "User Defined Metric")}}
+      <a href="#" {{action "startEditor" "user_defined" bubbles=false}}> + Create User Defined Metric</a>
+    {{/if}}
+
+    {{#each elements as |element|}}
+      {{#if element.integration}}
+        <a href="#" class="element integration" {{action "stepToIntegration" element}}>
+          <img src="{{asset-helper integration=element.integration}}" alt="{{element.name}}">
+        </a>
+      {{else if element.kind}}
+        <a href="#" class="element {{element.kind}}" {{action "stepToMetric" element}}>
+          {{element.name}}
+        </a>
+      {{else if (or element.custom element.user_defined)}}
+        <a href="#" class="element custom" {{action "stepToMetric" element}}>
+          {{element.name}}
+          <div class="actions">
+            <a href="#" {{action "startEditor" element bubbles=false}} style="color: {{user.theme.html.primary}}">{{fa-icon "pencil-alt"}}</a>
+          </div>
+        </a>
+      {{else}}
+        <a href="#" class="element {{element.type}}" {{action "stepTo" element}}>
+          {{#if (eq element.type "block")}}
+            <div class="icon" style="color: {{user.theme.html.primary}}">{{fa-icon element.icon}}</div>
+          {{else if (eq element.type "dropdown")}}
+            {{fa-icon "angle-double-right"}}&nbsp;
+          {{/if}}
+          {{element.name}}
+        </a>
+      {{/if}}
+    {{/each}}
   {{/if}}
 </div>
