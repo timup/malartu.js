@@ -6,15 +6,24 @@ export default Component.extend({
   user: service(),
   windowView: service(),
   view: "options",
+  didInsertElement: function () {
+    var editor = this;
+    document.onkeyup = function(e) {
+      console.log(e);
+      if(e.key == "Escape"){ editor.send("done"); }
+    };
+  },
+
   actions: {
     done: function() {
       this.sendAction("doneEditingObject");
+      document.onkeyup = null;
     },
     deleteObject: function () {
       if(!confirm('Are you sure? This action can not be undone')) { return true; } else{
         this.get("ajax").delete("/i2/dashboards/"+this.get("dashboard.sid")+"/objects/"+this.get("object.id")).then((response) => {
           this.set("dashboard.objects", response.objects);
-          this.sendAction("doneEditingObject");
+          this.send("done");
         }, ()=> {
         });
       }

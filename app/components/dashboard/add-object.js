@@ -10,7 +10,6 @@ export default Component.extend({
   didInsertElement: function() {
     var initialStep = this.get("steps")[0];
     this.get("ajax").request(initialStep.url).then((response) => {
-      console.log(response);
       this.set("elements", response.elements);
       initialStep.elements = response.elements;
       this.set("steps", [initialStep]);
@@ -26,13 +25,15 @@ export default Component.extend({
       this.set("steps", steps);
       this.send("stopEditor");
     },
-    stepTo: function (element) {
+    stepTo: function (element, extraParams) {
       if(element.url){
-        this.get("ajax").request(element.url).then((response) => {
+        var url = element.url;
+        if(extraParams) { url = url + extraParams; }
+        this.get("ajax").request(url).then((response) => {
           var elements = response.elements || response.schedules ||
                           response.metrics || response.custom_metrics ||
                           response.user_defined_metrics;
-          var step = {name: element.name, url: element.url, elements: elements};
+          var step = {name: element.name, url: url, elements: elements};
           this.set("step", step);
           this.get("steps").pushObject(step);
           this.set("elements", elements);
@@ -46,9 +47,10 @@ export default Component.extend({
       this.get("ajax").request("/i2/"+element.integration+"/reports").then((response) => {
         var elements = response.reports.map(function(report) {
           return {
-            name: report,
+            name: report.name,
+            filters: report.filters,
             type: "dropdown",
-            url: "/i2/"+element.integration+"/metrics?report="+report
+            url: "/i2/"+element.integration+"/metrics?report="+report.name
           };
         });
         var step = {name: element.name, url: element.url, elements: elements};
@@ -60,9 +62,10 @@ export default Component.extend({
     },
     stepToMetric: function(element) {
       if(element.kind == "section"){
-        element.url = "/i2/"+element.source+"/metrics?report="+element.report+"&metric_id="+element.id;
+        var params = "report="+element.report+"&metric_id="+element.id;
+        if(element.fitler) { params = params +"&filter="+element.filter; }
+        element.url = "/i2/"+element.source+"/metrics?"+params;
         this.get("ajax").request(element.url).then((response) => {
-          console.log(response);
           var step = {name: element.name, url: element.url, elements: response.metrics};
           this.set("step", step);
           this.get("steps").pushObject(step);
@@ -70,16 +73,10 @@ export default Component.extend({
         }, ()=> {
         });
       }else if(element.column){
-        console.log('HERE', element);
-        var data = {
-          report: element.report,
-          name: element.name,
-          source: element.source
-        };
-        var params = "?report="+element.report+"&name="+element.name+"&source="+element.source;
+        var params = "?report="+element.report+"&name="+element.name+"&source="+element.sourcex;
+        if(element.filter){ params = params+"&filter="+element.filter; }
         element.url = "/i2/"+element.source+"/columns"+params;
         this.get("ajax").request(element.url).then((response) => {
-          console.log(response);
           var step = {name: element.name, url: element.url, elements: response.metrics};
           this.set("step", step);
           this.get("steps").pushObject(step);
@@ -100,7 +97,6 @@ export default Component.extend({
       }else if (element == "user_defined"){
         element = {user_defined: true};
       }
-      console.log(element);
       this.set("editor", true);
       this.set("editingMetric", element || {});
     },
@@ -108,6 +104,16 @@ export default Component.extend({
       this.set("editor", false);
       // this.set("editingMetric", {});
       this.refresh();
+    },
+
+
+    // Filters
+    showFilters: function(id) {
+      if(this.get("viewingFiltersFor") == id) {
+        this.set("viewingFiltersFor", null);
+      }else{
+        this.set("viewingFiltersFor", id);
+      }
     },
   },
   refresh: function() {
@@ -122,15 +128,4 @@ export default Component.extend({
     }, ()=> {
     });
   },
-
-
-  // type: null,
-  // actions: {
-  //   addMetric: function(metric) {
-  //     this.sendAction("addMetric", metric);
-  //   },
-  //   setType: function(type) {
-  //     this.set("type", type);
-  //   },
-  // },
 });

@@ -13,6 +13,9 @@ export default Component.extend({
   pickBy: 'days', // days or calendar
   didInsertElement: function() {
     this.listener();
+    var timeframes = this.get("schedule.pull_schedule").mapBy("timeframe").uniq();
+    this.set("timeframe", timeframes[0]);
+    this.set("timeframes", )
   },
   actions: {
     toggle: function() {
@@ -28,48 +31,43 @@ export default Component.extend({
       later((function() { repull.listener(); }), 200);
     },
     numberTo: function(i) {
-      if(i <= 365 && i >= 1){
+      var max = 365;
+      if(this.get("timeframe") == "month") { max = 15; }
+      if(i <= max && i >= 1){
         i = Number(i);
         this.set('prev', i - 1);
         this.set('current', i);
         var input = document.getElementById("day");
         if(input) { input.value = i; }
         this.set('next', i + 1);
-      }else if(i > 365){
-        this.send('numberTo', 365);
+      }else if(i > max){
+        this.send('numberTo', max);
       }else if(i < 1){
         this.send('numberTo', 1);
       }
     },
     numberFromInput: function() {
-      var i = Number($('#day').val());
+      var i = Number(document.getElementById("day").value);
       this.send('numberTo', i);
     },
     requestRepull: function() {
-      var type = this.get('type');
       var data;
       if(this.get('pickBy') == 'days'){
-        data = { days: this.get('current') };
+        data = { days: this.get('current'), timeframe: this.get("timeframe") };
       }else{
         data = {
           from: document.getElementById('pullStart').value,
-          to: document.getElementById('pullEnd').value
+          to: document.getElementById('pullEnd').values
         };
       }
-      this.get('ajaxer').post('kpi/schedules/'+this.get('uid')+'/'+type.toLowerCase(), data).then((r) => {
-        var msg = type + 'ing your data for ' + r.days + ' day(s)';
-        this.get('toast').toast({msg: msg});
-        this.set('limit', r.limit);
-        $('#repullDaysModal.modal').modal('close');
-        this.sendAction('finishedRepull');
-      }, (err) => {
-        if(err.status == 422 && err.responseJSON && err.responseJSON.message){
-          this.set('limit', err.responseJSON.limit);
-          this.get('toast').toast({msg: err.responseJSON.message, time: 7500});
-        }else{
-          this.get('toast').toast({respone: err});
-        }
+      this.get('ajax').post('/i2/schedules'+this.get('schedule.integraton')+'/repull', data).then(() => {
+      }, () => {
       });
+    },
+    timeframeUpdate: function() {
+      var timeframe = document.getElementById("timeframe").value;
+      this.set("timeframe", timeframe);
+      this.send("numberTo", this.get("current"));
     },
   },
   listener: function() {

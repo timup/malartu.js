@@ -33,4 +33,10 @@ export default Service.extend({
       set(dashboard, "name", params.name);
     }
   },
+  remove: function(dashboard) {
+    this.set("loaded", false);
+    this.get("dashboards").removeObject(dashboard);
+    var service = this;
+    later((function() { service.set("loaded", true); }), 200);
+  },
 });

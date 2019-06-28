@@ -1,5 +1,7 @@
 {{#if (eq mode "edit")}}
-  {{dashboard/object-editor dashboard=dashboard object=editingObject doneEditingObject=(action "doneEditingObject")}}
+  {{#if editingObject}}
+    {{dashboard/object-editor dashboard=dashboard object=editingObject doneEditingObject=(action "doneEditingObject")}}
+  {{/if}}
   <div class="dashboardAddObjects">
     {{dashboard/add-object
       addMetric=(action "addMetric")
@@ -23,8 +25,9 @@
   <div class="actions hide-on-medium-and-down">
     {{#if (not-eq mode "edit")}} <a href="#" class="action circle" {{action "togglePermissions"}}>{{fa-icon "users"}}</a>{{/if}}
     <a href="#" class="action first" {{action "toggleMode"}}>{{if (eq mode "edit") "View" "Edit"}}</a><!--
-     --><a href="#" class="action">{{fa-icon "camera"}}</a><!--
-     --><a href="#" class="action last">{{fa-icon "file" prefix="far"}}</a>
+     --><a href="#" class="action" {{action "snapshot"}}>{{fa-icon "camera"}}</a><!--
+     -->{{#if (not-eq mode "edit")}}<a href="#" class="action">{{fa-icon "file" prefix="far"}}</a>{{/if}}<!--
+     -->{{#if (eq mode "edit")}}<a href="#" class="action last" {{action "delete"}}>{{fa-icon "trash"}}</a>{{/if}}
   </div>
 </div>
 <div class="dashboardView">

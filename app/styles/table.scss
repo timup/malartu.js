@@ -11,6 +11,7 @@ $subColumnWidth: 55px;
     .malartuRow {
       .malartuColumn {
         width:$fixedColumnWidth;
+        overflow-y:auto;
       }
     }
   }

@@ -42,6 +42,19 @@
             {{fa-icon "angle-double-right"}}&nbsp;
           {{/if}}
           {{element.name}}
+
+          {{#if (gt element.filters.length 0)}}
+            <div class="actions">
+              <a href="#" {{action "showFilters" element.name bubbles=false}}>{{fa-icon "ellipsis-h"}}</a>
+              {{#if (eq viewingFiltersFor element.name)}}
+                <div class="filters">
+                  {{#each element.filters as |filter|}}
+                    <a href="#" {{action "stepTo" element (concat "&filter=" filter) bubbles=false}}>{{filter}}</a>
+                  {{/each}}
+                </div>
+              {{/if}}
+            </div>
+          {{/if}}
         </a>
       {{/if}}
     {{/each}}

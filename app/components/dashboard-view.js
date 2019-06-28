@@ -78,6 +78,14 @@ export default Component.extend({
         console.warn(error);
       });
     },
+    delete: function() {
+      var sid = this.get("dashboard.sid");
+      this.get('ajax').delete('/i2/dashboards/'+sid).then(() => {
+        this.get("dashboards").remove(this.get("dashboard"));
+      }, (error)=> {
+        console.warn(error);
+      });
+    },
     doneEditingObject: function() {
       this.set("editingObject", null);
       this.get("windowView").close("rightSideNav");
@@ -96,6 +104,16 @@ export default Component.extend({
         }, ()=> {
         });
       }
+    },
+    snapshot: function() {
+      var data = {
+        data: this.get("dashboardData"),
+        objects: this.get("dashboard.objects"),
+      };
+      this.get('ajax').post("/i2/dashboards/"+this.get("dashboard.sid")+"/snapshot", data).then((response) => {
+        console.log(response);
+      }, ()=> {
+      });
     },
     toggleMode: function() {
       var mode = "view";
