@@ -13,22 +13,25 @@ export default Service.extend({
     this.setKeys(this.fetchCookie('malartuToken'), this.fetchCookie('malartuSecret'));
     this.isLoggedIn();
     this.setAccoutFromCookies();
-    if(!this.get("verified")){
-      this.get('ajax').request('/i2/me').then((resp) => {
-        this.set("account", resp.account);
-        this.set("customer", resp.customer);
-        this.set("customer_id", resp.user.customer_id);
-        this.set("theme", resp.user.theme);
-        this.set("loaded", true);
-      }, ()=> {
-        this.set("loaded", true);
-      });
-    }
+    if(!this.get("verified")){ this.setUser(); }
   }.on('init'),
   logIn: function(user) {
+    console.log(user);
     this.setKeys(atob(user.token), atob(user.secret));
     this.set("customer_id", user.email);
     this.set("customer_id", user.customer_id);
+    this.setUser();
+  },
+  setUser: function() {
+    this.get('ajax').request('/i2/me').then((resp) => {
+      this.set("account", resp.account);
+      this.set("customer", resp.customer);
+      this.set("customer_id", resp.user.customer_id);
+      this.set("theme", resp.user.theme);
+      this.set("loaded", true);
+    }, ()=> {
+      this.set("loaded", true);
+    });
   },
   deleteCookie: function(token) {
     document.cookie = token+"=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
@@ -45,8 +48,8 @@ export default Service.extend({
     }
   },
   removeSession: function() {
-    this.deleteCookie("token");
-    this.deleteCookie("secret");
+    this.deleteCookie("malartuToken");
+    this.deleteCookie("malartuSecret");
   },
   setAccountFilter: function(filter) {
     this.set("filter", filter);
@@ -64,6 +67,7 @@ export default Service.extend({
   setKeys: function(token, secret) {
     this.set('token', token);
     this.set('secret', secret);
+
     var d = new Date();
     var day = d.getDate();
     d.setDate(day + 5); // Exipes in 5 days
@@ -75,5 +79,12 @@ export default Service.extend({
       document.cookie = "malartuSecret="+btoa(secret)+"; expires="+expiry+"; path=/;";
     }
     this.isLoggedIn();
+  },
+  stringFilter: function() {
+    if(this.get("filter")){
+      return this.get("filter");
+    }else{
+      return "";
+    }
   },
 });

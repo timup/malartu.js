@@ -49,7 +49,7 @@
               {{#if (eq viewingFiltersFor element.name)}}
                 <div class="filters">
                   {{#each element.filters as |filter|}}
-                    <a href="#" {{action "stepTo" element (concat "&filter=" filter) bubbles=false}}>{{filter}}</a>
+                    <a href="#" {{action "stepTo" element (concat "filter=" filter) bubbles=false}}>{{filter}}</a>
                   {{/each}}
                 </div>
               {{/if}}

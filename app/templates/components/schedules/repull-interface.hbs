@@ -2,10 +2,15 @@
   {{#if (eq pickBy 'days')}}
     <div class="pull-by-days">
       For how many
-      <select class="browser-default" id="timeframe" {{action "timeframeUpdate" on="change"}} style="width: 150px; height: 25px; font-size: 14px;display: inline-block">
-        <option value="day" selected={{eq pull.schedule 'day'}}>days</option>
-        <option value="month" selected={{eq pull.schedule 'month'}}>months</option>
-      </select>
+      {{#if (gt timeframes.length 1)}}
+        <select class="browser-default" id="timeframe" {{action "timeframeUpdate" on="change"}} style="width: 150px; height: 25px; font-size: 14px;display: inline-block">
+          {{#each timeframes as |tf|}}
+            <option value="{{tf}}" selected={{eq pull.schedule tf}}>{{tf}}s</option>
+          {{/each}}
+        </select>
+      {{else}}
+        {{timeframe}}s
+      {{/if}}
       ?
       <div class="days" id='days' style="color: {{user.theme.html.primary}}">
         {{#if (gt current 1)}}

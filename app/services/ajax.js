@@ -12,7 +12,11 @@ export default Ember.Service.extend({
       var http = new XMLHttpRequest();   // new HttpRequest instance
       http.open("GET", url+path);
       http.onload = function() {
-        resolve(JSON.parse(http.responseText));
+        if(http.status >= 200 && http.status <= 205){
+          resolve(JSON.parse(http.responseText));
+        }else{
+          reject(JSON.parse(http.responseText));
+        }
       };
       http.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
       http.setRequestHeader("Malartu-Web-Token", ajax.fetchCookie("malartuToken"));
@@ -29,7 +33,11 @@ export default Ember.Service.extend({
       var http = new XMLHttpRequest();   // new HttpRequest instance
       http.open("POST", url+path);
       http.onload = function() {
-        resolve(JSON.parse(http.responseText));
+        if(http.status >= 200 && http.status <= 205){
+          resolve(JSON.parse(http.responseText));
+        }else{
+          reject(JSON.parse(http.responseText));
+        }
       };
       http.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
       http.setRequestHeader("Malartu-Web-Token", ajax.fetchCookie("malartuToken"));
@@ -46,7 +54,11 @@ export default Ember.Service.extend({
       var http = new XMLHttpRequest();   // new HttpRequest instance
       http.open("PUT", url+path);
       http.onload = function() {
-        resolve(JSON.parse(http.responseText));
+        if(http.status >= 200 && http.status <= 205){
+          resolve(JSON.parse(http.responseText));
+        }else{
+          reject(JSON.parse(http.responseText));
+        }
       };
       http.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
       http.setRequestHeader("Malartu-Web-Token", ajax.fetchCookie("malartuToken"));
@@ -63,7 +75,11 @@ export default Ember.Service.extend({
       var http = new XMLHttpRequest();   // new HttpRequest instance
       http.open("DELETE", url+path);
       http.onload = function() {
-        resolve(JSON.parse(http.responseText));
+        if(http.status >= 200 && http.status <= 205){
+          resolve(JSON.parse(http.responseText));
+        }else{
+          reject(JSON.parse(http.responseText));
+        }
       };
       http.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
       http.setRequestHeader("Malartu-Web-Token", ajax.fetchCookie("malartuToken"));

@@ -2,4 +2,10 @@
   <a href="/" class="brand">
     {{icons/malartu-logo height=45}}
   </a>
+
+  {{#if user.loggedIn}}
+    <div class="rightSide">
+      <a href="#" {{action "signOut"}}>Sign Out</a>
+    </div>
+  {{/if}}
 </nav>

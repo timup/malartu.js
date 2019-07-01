@@ -48,9 +48,9 @@ export default Component.extend({
     addMetric: function(metric) {
       metric.metric_id = metric.id;
       var row = { name: metric.name, metric: metric };
-      if(this.get("editingObject")){
-        this.get("editingObject.rows").pushObject(row);
-        this.get("ajax").put("/i2/dashboards/"+this.get("dashboard.sid")+"/objects/"+this.get("editingObject.id"), {object: this.get("editingObject")}).then((r) => {
+      if(this.get("editingObject.id")){
+        this.get("ajax").post("/i2/dashboards/"+this.get("dashboard.sid")+"/objects/"+this.get("editingObject.id")+"/rows", {row: row}).then((r) => {
+          this.get("editingObject.rows").pushObject(r.object.rows[r.object.rows.length - 1]);
         }, ()=> {
         });
       }else{

@@ -28,7 +28,8 @@ export default Component.extend({
     stepTo: function (element, extraParams) {
       if(element.url){
         var url = element.url;
-        if(extraParams) { url = url + extraParams; }
+        url = url + "?" +this.get("user").stringFilter();
+        if(extraParams) { url = url + "&" + extraParams; }
         this.get("ajax").request(url).then((response) => {
           var elements = response.elements || response.schedules ||
                           response.metrics || response.custom_metrics ||
@@ -44,13 +45,14 @@ export default Component.extend({
       }
     },
     stepToIntegration: function(element) {
-      this.get("ajax").request("/i2/"+element.integration+"/reports").then((response) => {
+      var component = this;
+      this.get("ajax").request("/i2/"+element.integration+"/reports?"+this.get("user").stringFilter()).then((response) => {
         var elements = response.reports.map(function(report) {
           return {
             name: report.name,
             filters: report.filters,
             type: "dropdown",
-            url: "/i2/"+element.integration+"/metrics?report="+report.name
+            url: "/i2/"+element.integration+"/metrics?report="+report.name + "&"+component.get("user").stringFilter()
           };
         });
         var step = {name: element.name, url: element.url, elements: elements};
@@ -61,10 +63,12 @@ export default Component.extend({
       });
     },
     stepToMetric: function(element) {
+      var params = "report="+element.report+"&metric_id="+element.id + "&"+this.get("user").stringFilter();
       if(element.kind == "section"){
-        var params = "report="+element.report+"&metric_id="+element.id;
-        if(element.fitler) { params = params +"&filter="+element.filter; }
+        console.log(element);
+        if(element.filter) { params = params +"&filter="+element.filter; }
         element.url = "/i2/"+element.source+"/metrics?"+params;
+        console.log(params);
         this.get("ajax").request(element.url).then((response) => {
           var step = {name: element.name, url: element.url, elements: response.metrics};
           this.set("step", step);
@@ -73,10 +77,10 @@ export default Component.extend({
         }, ()=> {
         });
       }else if(element.column){
-        var params = "?report="+element.report+"&name="+element.name+"&source="+element.sourcex;
+        params = "?report="+element.report+"&name="+element.name+"&source="+element.source + "&"+this.get("user").stringFilter();
         if(element.filter){ params = params+"&filter="+element.filter; }
         element.url = "/i2/"+element.source+"/columns"+params;
-        this.get("ajax").request(element.url).then((response) => {
+        this.get("ajax").request(element.url+params).then((response) => {
           var step = {name: element.name, url: element.url, elements: response.metrics};
           this.set("step", step);
           this.get("steps").pushObject(step);

@@ -9,9 +9,9 @@ export default Component.extend({
     later((function() { sideBar.keyBindings(); }), 2000);
   },
   keyBindings: function() {
-    for (var i = 0; i < this.get("user.account.accounts").length; i++) {
-      // TODO: Keyshortcuts
-    }
+    // for (var i = 0; i < this.get("user.account.accounts").length; i++) {
+    //   // TODO: Keyshortcuts
+    // }
   },
   actions: {
     setAccountFilter: function(filter) {

@@ -21,7 +21,16 @@
       {{/if}}
       <option value='table' selected={{eq object.kind 'table'}}><span>Table</span></option>
     </select>
-    <div class="optionGroup">
+    {{#if (eq object.kind "table")}}
+      <div class="optionGroup marginRightLG">
+        <a href="#" class="option" {{action "setField" "alignment" "left"}} style="{{if (eq object.alignment "left") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-left"}}</a>
+        <a href="#" class="option" {{action "setField" "alignment" "left-ident"}} style="{{if (eq object.alignment "left-ident") (concat "color:" user.theme.html.primary)}}">{{fa-icon "indent"}}</a>
+        <a href="#" class="option" {{action "setField" "alignment" "center"}} style="{{if (eq object.alignment "center") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-justify"}}</a>
+        <a href="#" class="option" {{action "setField" "alignment" "right"}} style="{{if (eq object.alignment "right") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-right"}}</a>
+      </div>
+    {{/if}}
+
+    <div class="optionGroup marginRightLG">
       <a href="#" class="option" {{action "setField" "numberType" "number"}} style="{{if (eq object.numberType "number") (concat "color:" user.theme.html.primary)}}">{{fa-icon "hashtag"}}</a>
       <a href="#" class="option" {{action "setField" "numberType" "dollar"}} style="{{if (eq object.numberType "dollar") (concat "color:" user.theme.html.primary)}}">{{fa-icon "dollar-sign"}}</a>
       <a href="#" class="option" {{action "setField" "numberType" "percent"}} style="{{if (eq object.numberType "percent") (concat "color:" user.theme.html.primary)}}">{{fa-icon "percent"}}</a>
@@ -54,13 +63,41 @@
 
   <div class="rows">
     <h5>Metrics</h5>
+    <div id="objectRows">
+      {{#each object.rows as |row|}}
+        <div class="objectRow">
+          <div class="row">
+            <a href="#" class="remove" {{action "removeRow" row.id}}>{{fa-icon "times"}}</a>
+            {{row.name}}
+          </div>
+          {{#if (eq object.kind "table")}}
+            <div class="optionGroup marginRight">
+              <a href="#" class="option small" {{action "setRowField" row.id "bold" (not row.bold)}} style="{{if row.bold (concat "color:" user.theme.html.primary)}}">{{fa-icon "bold"}}</a>
+              <a href="#" class="option small" {{action "setRowField" row.id "italic" (not row.italic)}} style="{{if row.italic (concat "color:" user.theme.html.primary)}}">{{fa-icon "italic"}}</a>
+              <a href="#" class="option small" {{action "setRowField" row.id "underlined" (not row.underlined)}} style="{{if row.underlined (concat "color:" user.theme.html.primary)}}">{{fa-icon "underline"}}</a>
+            </div>
 
-    {{#each object.rows as |row|}}
-      <div class="row">
-        <a href="#" class="remove" {{action "removeRow" row.id}}>{{fa-icon "times"}}</a>
-        {{row.name}}
-      </div>
-    {{/each}}
+            <div class="optionGroup marginRight">
+              <a href="#" class="option small" {{action "setRowField" row.id "alignment" "left"}} style="{{if (eq row.alignment "left") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-left"}}</a>
+              <a href="#" class="option small" {{action "setRowField" row.id "alignment" "left-indent"}} style="{{if (eq row.alignment "left-indent") (concat "color:" user.theme.html.primary)}}">{{fa-icon "indent"}}</a>
+              <a href="#" class="option small" {{action "setRowField" row.id "alignment" "center"}} style="{{if (eq row.alignment "center") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-justify"}}</a>
+              <a href="#" class="option small" {{action "setRowField" row.id "alignment" "right"}} style="{{if (eq row.alignment "right") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-right"}}</a>
+            </div>
+
+            <div class="optionGroup">
+              <a href="#" class="option small" {{action "setRowField" row.id "numberType" "number"}} style="{{if (eq row.numberType "number") (concat "color:" user.theme.html.primary)}}">{{fa-icon "hashtag"}}</a>
+              <a href="#" class="option small" {{action "setRowField" row.id "numberType" "dollar"}} style="{{if (eq row.numberType "dollar") (concat "color:" user.theme.html.primary)}}">{{fa-icon "dollar-sign"}}</a>
+              <a href="#" class="option small" {{action "setRowField" row.id "numberType" "percent"}} style="{{if (eq row.numberType "percent") (concat "color:" user.theme.html.primary)}}">{{fa-icon "percent"}}</a>
+            </div>
+          {{else if (eq object.kind "bar")}}
+            <div class="optionGroup marginRight">
+              <a href="#" class="option" {{action "setRowField" row.id "chartType" "bar"}} style="{{if (eq row.chartType "bar") (concat "color:" user.theme.html.primary)}}">{{fa-icon "chart-bar"}}</a>
+              <a href="#" class="option" {{action "setRowField" row.id "chartType" "line"}} style="{{if (eq row.chartType "line") (concat "color:" user.theme.html.primary)}}">{{fa-icon "chart-line"}}</a>
+            </div>
+          {{/if}}
+        </div>
+      {{/each}}
+    </div>
   </div>
 
 </div>

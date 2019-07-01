@@ -15,5 +15,4 @@ export default Component.extend({
     }).sort();
     return columns[columns.length - 1];
   })
-
 });

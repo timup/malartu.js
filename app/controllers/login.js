@@ -10,16 +10,16 @@ export default Controller.extend({
       var email = document.getElementById("email");
       var password = document.getElementById("password");
       if(email && password) {
-        this.get('ajax').post('/users/sign_in', {user: { email: email.value, password: password.value }}, true).then((response) => {
-          console.log(response);
+        document.getElementById("button").innerHTML = "loading.."
+        this.get('ajax').post('/leaf/users/sign_in', {user: { email: email.value, password: password.value }}, true).then((response) => {
           this.get("user").logIn(response.user);
           if(this.get("to")){
             this.transitionToRoute(this.get("to"));
           }else{
             this.transitionToRoute("dashboard");
           }
-        }, (error)=> {
-          console.warn(error);
+        }, ()=> {
+          document.getElementById("button").innerHTML = "Login"
         });
       }
     },

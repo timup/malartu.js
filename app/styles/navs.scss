@@ -27,6 +27,15 @@ nav.navBar {
       g path.colored { fill: $lightgray; }
     }
   }
+  .rightSide{
+    float: right;
+    a {
+      display: inline-block;
+      height: $topNavHeight;
+      line-height: $topNavHeight;
+      margin: 0px 15px;
+    }
+  }
 }
 
 
@@ -63,14 +72,16 @@ nav.navBar {
 
   .optionGroup {
     display: inline-block;
-    margin: 0px 40px 5px 0px;
+    margin: 0px 0px 0px 0px;
+    &.marginRight { margin: 0px 15px 0px 0px; }
+    &.marginRightLG { margin: 0px 40px 5px 0px; }
     a.option {
       vertical-align: top;
       display: inline-block;
       color: $gray;
-      margin: 0px 5px;
+      margin: 0px 2px;
       font-size: 14px;
-      &.small { font-size: 10px; }
+      &.small { font-size: 11px; }
     }
   }
 }
@@ -110,6 +121,9 @@ nav.navBar {
       height: 42px; width: 5px;
     }
   }
+  &.cartoon {
+    background-color: $green;
+  }
 }
 .sidebarSubNav {
   position: fixed;
@@ -141,5 +155,25 @@ nav.navBar {
     color: $gray;
     font-size: 14px;
     // span {  width: 100%; display: block; }
+  }
+  &.cartoon {
+    .topBar {
+      border-radius: $borderRadius;
+      margin: 5px 10px;
+      width: calc(100% - 20px);
+      height: 15px;
+      background-color: $lightgray;
+      margin-bottom: 25px;
+    }
+
+    .bar {
+      border-radius: $borderRadius;
+      margin: 5px 10px;
+      width: calc(50%);
+      &.long { width: 80%; }
+      height: 10px;
+      background-color: $lightgray;
+      &.mtop { margin-top: 55px; }
+    }
   }
 }

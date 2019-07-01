@@ -12,6 +12,23 @@ $subColumnWidth: 55px;
       .malartuColumn {
         width:$fixedColumnWidth;
         overflow-y:auto;
+        &::-webkit-scrollbar {
+          height: 2px !important;
+        }
+        /* Track */
+        &::-webkit-scrollbar-track {
+          background: #f1f1f1;
+        }
+
+        /* Handle */
+        &::-webkit-scrollbar-thumb {
+          background: #888;
+        }
+
+        /* Handle on hover */
+        &::-webkit-scrollbar-thumb:hover {
+          background: #555;
+        }
       }
     }
   }
@@ -55,6 +72,18 @@ $subColumnWidth: 55px;
       &.columns#{$i} .malartuColumn{
         min-width: $subColumnWidth * $i;
       }
+    }
+  }
+  &.dynamic {
+    .malartuRow {
+      border-bottom: 1px solid rgba(255,255,255,0.5); // Used to allow border for underlined
+      &.bold-true  { font-weight: bold; }
+      &.italic-true { font-style: italic; }
+      &.underlined-true { border-bottom: 1px solid black;}
+      &.align-left{ padding-left: 0px; text-align: left; }
+      &.align-left-indent{ text-align: left; .malartuColumn{ padding-left: 10px; } }
+      &.align-center{ text-align: center; }
+      &.align-right{ text-align: right; }
     }
   }
 }

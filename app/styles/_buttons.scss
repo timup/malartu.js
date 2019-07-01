@@ -14,6 +14,7 @@
   &.hover:hover { opacity: 0.8; }
   &.no-hover
   &.white, &.white { background-color: white; color: black; }
+  &.green, &.green { background-color: $green; color: white; }
   &.border-lightgray { border: 1px solid $lightgray; }
 
   &.disabled {

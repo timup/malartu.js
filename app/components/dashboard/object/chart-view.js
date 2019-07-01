@@ -8,7 +8,7 @@ export default Component.extend({
   didInsertElement: function() {
     this.run();
   },
-  changes: observer("object.kind", "object.barType", "object.numberType", function() {
+  changes: observer("object.kind", "object.barType", "object.numberType", "object.reload", function() {
     this.run();
   }),
   run: function() {
@@ -44,21 +44,25 @@ export default Component.extend({
     }), 200);
   },
   chartJSType: function(object, parent) {
-    switch(object.kind || parent.kind){
-      case "bar":
-        if(parent.barType == "horizontalBar"){
-          return "horizontalBar";
+    var objectKind = object.kind || parent.kind;
+    if(parent.kind == "bar"){
+      if(parent.barType == "horizontalBar"){
+        return "horizontalBar";
+      }else{
+        if(object.chartType == "line"){
+          return "line";
         }else{
           return "bar";
         }
-      case "line":
-        return "line";
-      case "stacked":
-        return "bar";
-      case "pie":
-        return "doughnut";
-      case "scatter":
-        return "line";
+      }
+    }else if(objectKind == "line") {
+      return "line";
+    } else if(objectKind ==  "stacked") {
+      return "bar";
+    } else if(objectKind ==  "pie") {
+      return "doughnut";
+    } else if(objectKind ==  "scatter") {
+      return "line";
     }
   },
   chart: function(labels, datasets) {

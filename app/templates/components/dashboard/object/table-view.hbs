@@ -1,4 +1,4 @@
-<div class="malartuTable striped">
+<div class="malartuTable striped dynamic">
   <div class="tableFrozen">
     <div class="malartuRow title">
       <div class="malartuColumn">{{row.name}}</div>
@@ -16,14 +16,14 @@
       {{/each}}
     </div>
     {{#each object.rows as |row|}}
-      <div class="malartuRow columns{{max}}">
+      <div class="malartuRow columns{{max}} bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}} align-{{row.alignment}}">
         {{#each data.dates as |date|}}
           <div class="malartuColumn {{if (gt max 1) "bordered-left"}}">
             {{#if row.metric}}
-              <div class="subColumn">{{data-helper row=row date=date data=data}}</div>
+              <div class="subColumn">{{data-helper row=row date=date data=data type=row.numberType}}</div>
             {{/if}}
             {{#if row.budget}}
-              <div class="subColumn">{{data-helper row=row date=date data=data field="budget"}}</div>
+              <div class="subColumn">{{data-helper row=row date=date data=data field="budget" type=row.numberType}}</div>
             {{/if}}
           </div>
         {{/each}}

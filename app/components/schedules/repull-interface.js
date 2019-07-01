@@ -15,7 +15,7 @@ export default Component.extend({
     this.listener();
     var timeframes = this.get("schedule.pull_schedule").mapBy("timeframe").uniq();
     this.set("timeframe", timeframes[0]);
-    this.set("timeframes", )
+    this.set("timeframes", timeframes);
   },
   actions: {
     toggle: function() {
@@ -60,7 +60,9 @@ export default Component.extend({
           to: document.getElementById('pullEnd').values
         };
       }
-      this.get('ajax').post('/i2/schedules'+this.get('schedule.integraton')+'/repull', data).then(() => {
+      console.log(data);
+      this.get('ajax').post('/i2/schedules/'+this.get('schedule.integration')+'/repull', data).then((response) => {
+        console.log(response);
       }, () => {
       });
     },
