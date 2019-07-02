@@ -1,6 +1,7 @@
+import { Promise } from 'rsvp';
 import Service from '@ember/service';
 
-export default Ember.Service.extend({
+export default Service.extend({
   url: "http://localhost:4000",
   leaf: "http://localhost:3000",
   request: function(path, params = {}, leaf = false) {
@@ -8,7 +9,7 @@ export default Ember.Service.extend({
     var url = this.get("url");
     if(leaf) { url = this.get("leaf"); }
 
-    return new Ember.RSVP.Promise((resolve, reject) => {
+    return new Promise((resolve, reject) => {
       var http = new XMLHttpRequest();   // new HttpRequest instance
       http.open("GET", url+path);
       http.onload = function() {
@@ -29,7 +30,7 @@ export default Ember.Service.extend({
     var url = this.get("url");
     if(leaf) { url = this.get("leaf"); }
 
-    return new Ember.RSVP.Promise((resolve, reject) => {
+    return new Promise((resolve, reject) => {
       var http = new XMLHttpRequest();   // new HttpRequest instance
       http.open("POST", url+path);
       http.onload = function() {
@@ -50,7 +51,7 @@ export default Ember.Service.extend({
     var url = this.get("url");
     if(leaf) { url = this.get("leaf"); }
 
-    return new Ember.RSVP.Promise((resolve, reject) => {
+    return new Promise((resolve, reject) => {
       var http = new XMLHttpRequest();   // new HttpRequest instance
       http.open("PUT", url+path);
       http.onload = function() {
@@ -71,7 +72,7 @@ export default Ember.Service.extend({
     var url = this.get("url");
     if(leaf) { url = this.get("leaf"); }
 
-    return new Ember.RSVP.Promise((resolve, reject) => {
+    return new Promise((resolve, reject) => {
       var http = new XMLHttpRequest();   // new HttpRequest instance
       http.open("DELETE", url+path);
       http.onload = function() {
