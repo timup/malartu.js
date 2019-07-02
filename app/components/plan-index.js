@@ -5,9 +5,9 @@ import { computed } from '@ember/object';
 export default Component.extend({
   ajax: service(),
   essential: computed("plans", function() {
-    this.get("plans").filter(function(plan) {
+    return this.get("plans").filter(function(plan) {
       return plan.name == "Essential";
-    });
+    })[0];
   }),
   team: computed("plans", function() {
     this.get("plans").filter(function(plan) {
@@ -20,4 +20,9 @@ export default Component.extend({
     }, ()=> {
     });
   },
+  actions: {
+    showPlan: function(id) {
+      this.set("showingPlan", id);
+    },
+  }
 });

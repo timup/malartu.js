@@ -1,5 +1,14 @@
 <div class="plans">
-  <h2>Choose a plan</h2>
+  {{#if (not customer.id)}}
+    <h2>Unlock the full potential of the Malartu platform</h2>
+    <div class="trial">
+      Start Free Now with our Essential plan!
+      <button class="mbtn green" {{action "showPlan" essential.id}}>Start 14-day Trial</button>
+    </div>
+  {{else}}
+    <h2>Unlock the full potential of the Malartu platform</h2>
+  {{/if}}
+
   <div class="plan">
     <div class="planIcon">
       Essential
@@ -33,3 +42,10 @@
     </div>
   </div>
 </div>
+
+{{#if showingPlan}}
+  <div class="modalBackground" {{action "showPlan" null}}></div>
+  <div class="modal">
+    {{plan-view id=showingPlan customer=customer}}
+  </div>
+{{/if}}
