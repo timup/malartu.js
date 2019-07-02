@@ -1,0 +1,13 @@
+<div class="permissionView">
+  <div class="top">
+    <input class="malartu-input thin" placeholder="Search Snapshots">
+    <a href="#" {{action "done"}} class="mbtn" style="background-color: {{user.theme.html.primary}}">Done</a>
+  </div>
+
+  {{#each snapshots as |snapshot|}}
+    {{#link-to "snapshot" dashboard.sid snapshot.sid class="snapshot"}}
+      {{snapshot.name}}
+      {{snapshot.created_at}}
+    {{/link-to}}
+  {{/each}}
+</div>

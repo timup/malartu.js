@@ -15,6 +15,8 @@ Router.map(function() {
   this.route('schedules', {path: "schedules"});
   this.route('schedules/show', {path: "schedules/:integration"});
   this.route('settings');
+  this.route('snapshot', {path: "dashboards/:sid/s/:id"});
+  this.route('signup');
 });
 
 export default Router;

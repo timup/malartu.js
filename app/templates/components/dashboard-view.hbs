@@ -2,17 +2,24 @@
   {{#if editingObject}}
     {{dashboard/object-editor dashboard=dashboard object=editingObject doneEditingObject=(action "doneEditingObject")}}
   {{/if}}
-  <div class="dashboardAddObjects">
+  <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
     {{dashboard/add-object
       addMetric=(action "addMetric")
       addTable=(action "addTable")
     }}
+  </div>
+  <div class="addObjectSpacer" id="addObjectSpacer">
   </div>
 {{/if}}
 
 {{#if (and showPermissions (not-eq mode "edit"))}}
   {{dashboard/permisison-view dashboard=dashboard done=(action "togglePermissions")}}
 {{/if}}
+{{#if (and showSnapshots (not-eq mode "edit"))}}
+  {{dashboard/snapshots-view dashboard=dashboard done=(action "toggleSnapshots")}}
+{{/if}}
+
+
 <div class="container dashboardTop">
   <div class="dashboardName">
     {{#if (eq mode "edit")}}
@@ -23,11 +30,11 @@
   </div>
 
   <div class="actions hide-on-medium-and-down">
-    {{#if (not-eq mode "edit")}} <a href="#" class="action circle" {{action "togglePermissions"}}>{{fa-icon "users"}}</a>{{/if}}
-    <a href="#" class="action first" {{action "toggleMode"}}>{{if (eq mode "edit") "View" "Edit"}}</a><!--
-     --><a href="#" class="action" {{action "snapshot"}}>{{fa-icon "camera"}}</a><!--
-     -->{{#if (not-eq mode "edit")}}<a href="#" class="action">{{fa-icon "file" prefix="far"}}</a>{{/if}}<!--
-     -->{{#if (eq mode "edit")}}<a href="#" class="action last" {{action "delete"}}>{{fa-icon "trash"}}</a>{{/if}}
+    {{#if (and (not-eq mode "edit") (view-helper "admin" view))}} <a href="#" class="action circle" {{action "togglePermissions"}}>{{fa-icon "users"}}</a>{{/if}}
+    {{#if (view-helper "write" view)}}<a href="#" class="action first" {{action "toggleMode"}}>{{if (eq mode "edit") "View" "Edit"}}</a><!--
+     --><a href="#" class="action" {{action "snapshot"}}>{{fa-icon "camera"}}</a>{{/if}}<!--
+     -->{{#if (not-eq mode "edit")}}<a href="#" class="action last" {{action "toggleSnapshots"}}>{{fa-icon "file" prefix="far"}}</a>{{/if}}<!--
+     -->{{#if (and (eq mode "edit") (view-helper "admin" view))}}<a href="#" class="action last" {{action "delete"}}>{{fa-icon "trash"}}</a>{{/if}}
   </div>
 </div>
 <div class="dashboardView">

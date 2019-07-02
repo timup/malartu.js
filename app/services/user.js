@@ -16,7 +16,6 @@ export default Service.extend({
     if(!this.get("verified")){ this.setUser(); }
   }.on('init'),
   logIn: function(user) {
-    console.log(user);
     this.setKeys(atob(user.token), atob(user.secret));
     this.set("customer_id", user.email);
     this.set("customer_id", user.customer_id);
@@ -48,8 +47,14 @@ export default Service.extend({
     }
   },
   removeSession: function() {
-    this.deleteCookie("malartuToken");
-    this.deleteCookie("malartuSecret");
+    console.log('HERE');
+    this.get("ajax").delete("/i2/me").then((r) => {
+      console.log(r);
+      this.deleteCookie("malartuToken");
+      this.deleteCookie("malartuSecret");
+      window.location = "/";
+    }, ()=> {
+    });
   },
   setAccountFilter: function(filter) {
     this.set("filter", filter);

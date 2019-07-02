@@ -1,0 +1,21 @@
+<div class="signUp">
+  <h2>Get your Malartu account now</h2>
+  <div class="logIn">
+    <form>
+      <img src="/assets/images/malartu.png" alt="">
+      <input type="text" class="malartu-input full" placeholder="Email" id="email" {{action "verify" on="keyup"}}>
+      <input type="password" class="malartu-input full" placeholder="Password" id="password" {{action "verify" on="keyup"}}>
+      <input type="password" class="malartu-input full" placeholder="Confirm Password" id="password_confirmation" {{action "verify" on="keyup"}}>
+
+      {{input type="checkbox" id="agree" checked=agree}}
+      <label for="agree">
+        I have read and agree to the Malartu
+        <a href='https://www.malartu.co/terms-conditions/' target="_blank" rel="noopener noreferrer">Terms of Use</a>
+        and
+        <a href='https://www.malartu.co/privacy-policy/' target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      </label>
+
+      <button type="button" id="button" class="mbtn green full" disabled={{disabled}} {{action "signUp"}}>Sign Up</button>
+    </form>
+  </div>
+</div>

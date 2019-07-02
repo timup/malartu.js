@@ -15,9 +15,10 @@
   &.no-hover
   &.white, &.white { background-color: white; color: black; }
   &.green, &.green { background-color: $green; color: white; }
+  &.orange, &.orange { background-color: $orange; color: white; }
   &.border-lightgray { border: 1px solid $lightgray; }
 
-  &.disabled {
+  &:disabled {
     background-color: $lightgray;
     &:hover { opacity: 1; cursor: not-allowed;}
   }

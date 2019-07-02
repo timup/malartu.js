@@ -1,6 +1,9 @@
 <div class="container">
-  <h4>Welcome back!</h4>
-  {{#if user.account.plan.client}}
-    {{command-center}}
+  {{#if user.customer.id}}
+    {{#if user.account.plan.client}}
+      {{command-center}}
+    {{/if}}
+  {{else}}
+    {{plan-index}}
   {{/if}}
 </div>

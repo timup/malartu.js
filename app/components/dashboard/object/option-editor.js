@@ -70,22 +70,27 @@ export default Component.extend({
   },
   sortRowsObserver: observer("object.rows", "object", function() { this.sortRows(); }),
   sortRows: function() {
-    console.log("HERE");
+    var sid = this.get("dashboard.sid");
     var objectRows = document.getElementById("objectRows");
-    console.log(objectRows);
+    var editor = this;
     if(objectRows){
-      console.log(objectRows);
       Sortable.create(objectRows, {
         animation: 150,
         sort: true,
-        onUpdate: function(e) {
-          console.log(e);
-          // Ember.run.later((function() {
-          //   comp.updateGroup(e.from.getAttribute('data-group-id'));
-          // }), 605);
+        onUpdate: function() {
+          var rows = document.getElementsByClassName("objectRow");
+          var batch = [];
+          for (var i = 0; i < rows.length; i++) {
+            var row = rows[i];
+            batch.pushObject({id: row.getAttribute("data-row-id"), order: i + 1});
+          }
+          var data = { rows: batch };
+          editor.get("ajax").put("/i2/dashboards/"+sid+"/objects/"+editor.get("object.id")+"/rows", data).then((response) => {
+            set(editor.get("object"), "rows", response.object.rows);
+          }, ()=> {
+          });
         }
       });
     }
   }
-
 });

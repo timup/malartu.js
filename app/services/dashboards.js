@@ -35,7 +35,12 @@ export default Service.extend({
   },
   remove: function(dashboard) {
     this.set("loaded", false);
-    this.get("dashboards").removeObject(dashboard);
+    dashboard = this.get("dashboards").filter(function(d) {
+      return d.sid == dashboard.sid;
+    })[0];
+    if(dashboard){
+      this.get("dashboards").removeObject(dashboard);
+    }
     var service = this;
     later((function() { service.set("loaded", true); }), 200);
   },

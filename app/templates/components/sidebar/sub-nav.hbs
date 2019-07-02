@@ -9,6 +9,8 @@
     {{/each}}
   </div>
 
-  {{#link-to "schedules" class="hover link"}}{{fa-icon "database"}} &nbsp; Data Sources{{/link-to}}
-  {{#link-to "settings" class="hover link"}}{{fa-icon "cog"}} &nbsp; Admin{{/link-to}}
+  {{#if user.customer.id}}
+    {{#link-to "schedules" class="hover link"}}{{fa-icon "database"}} &nbsp; Data Sources{{/link-to}}
+    {{#link-to "settings" class="hover link"}}{{fa-icon "cog"}} &nbsp; Admin{{/link-to}}
+  {{/if}}
 </div>

@@ -19,6 +19,14 @@ export default Component.extend({
     });
   },
   actions: {
+    deactivate: function() {
+      if(!confirm('Are you sure?')) { return true; } else{
+        this.get("ajax").delete("/i2/schedules/"+this.get("integration")+"?"+this.get("user.filter")).then((resp) => {
+          this.set("schedule", resp.schedule);
+        }, ()=> {
+        });
+      }
+    },
     openBar: function(bar) {
       if(this.get("bar") == bar) {
         this.set("bar", null);

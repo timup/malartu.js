@@ -1,0 +1,40 @@
+{{#if loaded}}
+  {{#if snapshot.id}}
+    <div class="container dashboardTop">
+      {{#if user.loggedIn}}
+        {{#link-to "dashboard/show" model.sid}}
+          {{fa-icon "angle-left"}} Dashboard
+        {{/link-to}}
+      {{/if}}
+      <div class="dashboardName">
+        {{#if (eq mode "edit")}}
+          <input class="dashboardName malartu-input" value={{snapshot.name}} onchange={{action "setName" value="target.value"}}>
+        {{else}}
+          <h2>{{snapshot.name}}</h2>
+        {{/if}}
+      </div>
+
+      {{#if (eq view "admin")}}
+        <div class="actions hide-on-medium-and-down">
+          <a href="#" class="action first" {{action "makePublic" (not snapshot.public)}}>{{#if snapshot.public}}{{fa-icon "lock"}}{{else}}{{fa-icon "share-alt"}}{{/if}}</a><!--
+          --><a href="#" class="action last" {{action "delete"}}>{{fa-icon "trash"}}</a>
+        </div>
+      {{/if}}
+    </div>
+    <div class="dashboardView">
+        <div class="objectGrid">
+          {{#each snapshot.objects as |object| ~}}<!--
+          -->{{dashboard/object-view
+                object=object
+                mode="view"
+                dashboard=snapshot
+                dashboardData=snapshot.data}}<!--
+          -->{{~/each}}
+        </div>
+    </div>
+  {{else}}
+    Snapshot Not Found....
+  {{/if}}
+{{else}}
+  Loading....
+{{/if}}

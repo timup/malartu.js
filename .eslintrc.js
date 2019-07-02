@@ -11,6 +11,7 @@ module.exports = {
   rules: {
   },
   globals: {
-    "Mousetrap": true
+    "Mousetrap": true,
+    "Sortable": true
   }
 };
