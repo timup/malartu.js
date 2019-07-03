@@ -6,7 +6,7 @@ import layout from '../templates/components/malartu-text-container';
 const allowedSpacings = ['tight', 'loose'];
 
 /**
- * Undocumented Polaris text container component.
+ * Undocumented Malartu text container component.
  */
 export default Component.extend({
   classNames: ['Malartu-TextContainer'],
