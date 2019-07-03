@@ -1,8 +1,3 @@
-$topNavHeight: 45px;
-$rightSideNavWidth: 250px;
-$sidebarWidth: 55px;
-$subNavWidth: 150px;
-
 nav.navBar {
   z-index: $zindex2;
   background-color: white;
@@ -42,7 +37,7 @@ nav.navBar {
 .rightSideNav {
   background-color: $lightergray;
   z-index: $zindex1;
-  position: absolute;
+  position: fixed;
   top: 0px; right: 0px;
   height: 100%;
   width: $rightSideNavWidth;
@@ -64,10 +59,11 @@ nav.navBar {
   }
   .done { display: block; text-align: center; margin: 10px auto;}
   .delete {
-    display: block;
+    float: right;
     text-align: right;
     margin: 35px 0px;
     padding: 0px 5px;
+    color: $orange;
   }
 
   .optionGroup {
@@ -132,9 +128,19 @@ nav.navBar {
   height: 100%;
   width: $subNavWidth;
   background-color: $lightergray;
-  padding: 15px 0px;
+  padding: 0px 0px 5px 0px;
   .group {
     margin: 10px 0px 25px 0px;
+  }
+  h3 {
+    white-space: nowrap;
+    overflow-x: auto;
+    font-size: calc(#{$topNavHeight} - 30px);
+    line-height: calc(#{$topNavHeight} - 30px);
+    text-align: left;
+    padding: 14px 15px;
+    margin: 0px;
+    border-bottom: 2px solid $lightestgray;
   }
   h4 {
     margin: 10px 0px 0px 0px;

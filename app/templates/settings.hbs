@@ -10,6 +10,23 @@
       </div>
     {{/if}}
 
+    {{#if (not user.account.client)}}
+      <div class="containerElement">
+        <div class="top" style="background-color: {{user.theme.html.primary}}">Billing</div>
+        <div class="body padded">
+          Current Plan: <b>{{model.customer.plan.name}}</b>
+
+          <div>
+            <small style="font-size: 10px;">
+              Need to cancel your account?
+              Not a problem, just email <a href="mailto:support@malartu.co">support@malartu.co</a>
+              and we'll take care of it.
+            </small>
+          </div>
+        </div>
+      </div>
+    {{/if}}
+
     <div class="containerElement">
       <div class="top" style="background-color: {{user.theme.html.primary}}">Stats</div>
       <div class="body padded">

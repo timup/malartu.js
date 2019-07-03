@@ -8,7 +8,7 @@ export default Component.extend({
   user: service(),
   actions: {
     createDashboard: function() {
-      this.get('ajax').post('/i2/dashboards?'+this.get('user.filter')).then((response) => {
+      this.get('ajax').post('/i2/dashboards').then((response) => {
         this.get("dashboards").add(response.dashboard);
         this.get("router").transitionTo("dashboard/show", response.dashboard.sid);
       }, (error)=> {

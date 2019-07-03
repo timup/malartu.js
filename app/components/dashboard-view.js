@@ -4,8 +4,8 @@ import { observer, set } from '@ember/object';
 
 export default Component.extend({
   ajax: service(),
-  router: service(),
   dashboards: service(),
+  router: service(),
   user: service(),
   windowView: service(),
   loaded: false,
@@ -24,6 +24,7 @@ export default Component.extend({
         this.set("dashboard", response.dashboard);
         // Update the current theme to the Dashboard Owners
         this.get("user").set("theme", response.theme);
+        this.set("view", response.view);
 
         this.get('ajax').request('/i2/dashboards/'+dashboard.sid+'/objects').then((response) => {
           set(this.get("dashboard"), "objects", response.objects);
@@ -79,12 +80,15 @@ export default Component.extend({
       });
     },
     delete: function() {
-      var sid = this.get("dashboard.sid");
-      this.get('ajax').delete('/i2/dashboards/'+sid).then(() => {
-        this.get("dashboards").remove(this.get("dashboard"));
-      }, (error)=> {
-        console.warn(error);
-      });
+      if(!confirm('Are you sure? This action can not be undone')) { return true; } else{
+        var sid = this.get("dashboard.sid");
+        this.get('ajax').delete('/i2/dashboards/'+sid).then(() => {
+          this.get("dashboards").remove(this.get("dashboard"));
+          this.get("router").transitionTo("dashboard");
+        }, (error)=> {
+          console.warn(error);
+        });
+      }
     },
     doneEditingObject: function() {
       this.set("editingObject", null);
@@ -112,6 +116,7 @@ export default Component.extend({
       };
       this.get('ajax').post("/i2/dashboards/"+this.get("dashboard.sid")+"/snapshot", data).then((response) => {
         console.log(response);
+        this.get("router").transitionTo("/dashboards/"+this.get("dashboard.sid")+"/s/"+response.snapshot.sid);
       }, ()=> {
       });
     },
@@ -125,7 +130,36 @@ export default Component.extend({
       this.set("mode", mode);
     },
     togglePermissions: function() {
-      this.set("showPermissions", !this.get("showPermissions"))
+      this.set("showPermissions", !this.get("showPermissions"));
     },
+    toggleSnapshots: function() {
+      this.set("showSnapshots", !this.get("showSnapshots"));
+    },
+  },
+  sortObjectsObserver: observer("dashboard.objects", function() { this.sortObjects(); }),
+  sortObjects: function() {
+    var sid = this.get("dashboard.sid");
+    var objectRows = document.getElementById("objectRows");
+    var editor = this;
+    if(objectRows){
+      Sortable.create(objectRows, {
+        animation: 150,
+        sort: true,
+        onUpdate: function() {
+          console.log("HERE");
+          // var rows = document.getElementsByClassName("objectRow");
+          // var batch = [];
+          // for (var i = 0; i < rows.length; i++) {
+          //   var row = rows[i];
+          //   batch.pushObject({id: row.getAttribute("data-row-id"), order: i + 1});
+          // }
+          // var data = { rows: batch };
+          // editor.get("ajax").put("/i2/dashboards/"+sid+"/objects/"+editor.get("object.id")+"/rows", data).then((response) => {
+          //   set(editor.get("object"), "rows", response.object.rows);
+          // }, ()=> {
+          // });
+        }
+      });
+    }
   }
 });

@@ -1,0 +1,48 @@
+<div class="container admin">
+  <h2>{{model.customer.name}}</h2>
+  Plan Name: {{model.customer.plan.name}}<br>
+  &nbsp; &nbsp; &nbsp; Client: {{model.customer.plan.client}}<br>
+  &nbsp; &nbsp; &nbsp; Consolidate: {{model.customer.plan.consolidate}}
+
+  <div class="mtop">
+    {{#if model.customer.sales}}
+      Malartu Rep: {{model.customer.sales.email}}
+      {{#if (eq model.customer.sales.email user.user.email)}}
+        {{#if model.customer.plan.client}}
+          <div class="mtop">
+            <button class="mbtn green" {{action "showPlans"}}>Show Client Plans</button>
+
+            {{#if showingPlans}}
+              <div class="modalBackground" {{action "showPlans"}}></div>
+              <div class="modal">
+                <h4>Client Plans</h4>
+                {{#each malartuPlans as |plan i|}}
+                  <div class="plan {{if plan.plan "active"}}">
+                    <h5>{{plan.name}}</h5>
+                    <div>
+                      {{#if plan.plan}}
+                        Price (in cents)
+                        <input type="number" class="malarut-input" name="" value="{{plan.plan.price}}" id="updatePrice{{i}}" {{action "updatePlan" i on="change"}}>
+                        Trial Length
+                        <input type="number" class="malarut-input" name="" value="{{plan.plan.trial}}" id="updateTrial{{i}}" {{action "updatePlan" i on="change"}}>
+                        <button {{action "removePlan" plan.plan.id i}}>Remove</button>
+                      {{else}}
+                        Price (in cents)
+                        <input type="number" class="malarut-input" name="" value="{{plan.price}}" id="createPrice{{i}}">
+                        Trial Length
+                        <input type="number" class="malarut-input" name="" value="{{plan.trial}}" id="createTrial{{i}}">
+                        <button type="submit" {{action "createPlan" i}}>Activate</button>
+                      {{/if}}
+                    </div>
+                  </div>
+                {{/each}}
+              </div>
+            {{/if}}
+          </div>
+        {{/if}}
+      {{/if}}
+    {{else}}
+      <button class="mbtn green" {{action "claimCustomer"}}>Claim as Account Support Owner</button>
+    {{/if}}
+  </div>
+</div>

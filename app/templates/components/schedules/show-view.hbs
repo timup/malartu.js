@@ -3,10 +3,11 @@
   <div class="info">Active: {{schedule.active}}</div>
 
   {{#if schedule.active}}
+    <a {{action "deactivate"}} class="mbtn orange"> Deactivate </a>
   {{else}}
-    <a href="{{schedule.authentication_url}}"> Activate </a>
+    <a href="{{schedule.authentication_url}}" class="mbtn" style="background-color: {{user.theme.html.primary}}"> Activate </a>
   {{/if}}
-  {{#if schedule}}
+  {{#if schedule.active}}
     <div class="stackedBars elementMargin">
       <div class="stackedBar {{if (eq bar "schedule") "open"}}">
         <div class="top" {{action "openBar" "schedule"}}> Data Schedule </div>

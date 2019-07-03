@@ -16,7 +16,6 @@ export default Service.extend({
     if(!this.get("verified")){ this.setUser(); }
   }.on('init'),
   logIn: function(user) {
-    console.log(user);
     this.setKeys(atob(user.token), atob(user.secret));
     this.set("customer_id", user.email);
     this.set("customer_id", user.customer_id);
@@ -24,7 +23,11 @@ export default Service.extend({
   },
   setUser: function() {
     this.get('ajax').request('/i2/me').then((resp) => {
+      console.log(resp);
       this.set("account", resp.account);
+      this.set("accounts", resp.accounts);
+      this.set("user", resp.user);
+      this.set("email", resp.account);
       this.set("customer", resp.customer);
       this.set("customer_id", resp.user.customer_id);
       this.set("theme", resp.user.theme);
@@ -48,21 +51,31 @@ export default Service.extend({
     }
   },
   removeSession: function() {
-    this.deleteCookie("malartuToken");
-    this.deleteCookie("malartuSecret");
+    this.get("ajax").delete("/i2/me").then((r) => {
+      console.log(r);
+      this.deleteCookie("malartuToken");
+      this.deleteCookie("malartuSecret");
+      window.location = "/";
+    }, ()=> {
+    });
   },
   setAccountFilter: function(filter) {
     this.set("filter", filter);
+    this.get("ajax").set("filter", filter);
     if(filter){
       document.cookie = "accountFilter="+btoa(filter)+"; path=/;";
     }else{
       this.deleteCookie("accountFilter");
     }
+    this.setUser();
     this.get("dashboards").fetch();
   },
   setAccoutFromCookies: function() {
     var filter = this.fetchCookie("accountFilter");
-    if(filter) { this.set("filter", filter); }
+    if(filter) {
+      this.set("filter", filter);
+      this.get("ajax").set("filter", filter);
+    }
   },
   setKeys: function(token, secret) {
     this.set('token', token);

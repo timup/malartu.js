@@ -13,12 +13,20 @@ export default Component.extend({
     this.fetchSchedule();
   },
   fetchSchedule: function() {
-    this.get("ajax").request("/i2/schedules/"+this.get("integration")+"?"+this.get("user.filter")).then((resp) => {
+    this.get("ajax").request("/i2/schedules/"+this.get("integration")).then((resp) => {
       this.set("schedule", resp.schedule);
     }, ()=> {
     });
   },
   actions: {
+    deactivate: function() {
+      if(!confirm('Are you sure?')) { return true; } else{
+        this.get("ajax").delete("/i2/schedules/"+this.get("integration")).then((resp) => {
+          this.set("schedule", resp.schedule);
+        }, ()=> {
+        });
+      }
+    },
     openBar: function(bar) {
       if(this.get("bar") == bar) {
         this.set("bar", null);
@@ -30,7 +38,7 @@ export default Component.extend({
       console.log(this.get("schedule")[field]);
       var data = {};
       data[field] = this.get("schedule")[field];
-      this.get("ajax").put("/i2/schedules/"+this.get("integration")+"?"+this.get("user.filter"), data).then((response) => {
+      this.get("ajax").put("/i2/schedules/"+this.get("integration"), data).then((response) => {
         console.log(response);
       }, ()=> {
       });

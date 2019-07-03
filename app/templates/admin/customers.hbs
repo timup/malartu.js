@@ -1,0 +1,14 @@
+<div class="container">
+  <button class="mbtn green" {{action "filterBy" null}}>Open Accounts</button>
+  <button class="mbtn green" {{action "filterBy" "mine"}}>My Accounts</button>
+
+  <div style="margin: 55px 0px">
+    {{#each customers as |customer|}}
+      {{#link-to "admin.customers/show" customer.id}}
+        <div class="">
+          {{customer.name}}
+        </div>
+      {{/link-to}}
+    {{/each}}
+  </div>
+</div>

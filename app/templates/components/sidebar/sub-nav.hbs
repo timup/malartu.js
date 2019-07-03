@@ -1,5 +1,5 @@
 <div class="sidebarSubNav">
-  <h3>{{user.accountName}}</h3>
+  <h3 class="smallScrollX">{{user.account.name}}</h3>
   {{#link-to "dashboard" class="hover link"}}{{fa-icon "home"}} &nbsp; Home{{/link-to}}
 
   <div class="group">
@@ -9,6 +9,8 @@
     {{/each}}
   </div>
 
-  {{#link-to "schedules" class="hover link"}}{{fa-icon "database"}} &nbsp; Data Sources{{/link-to}}
-  {{#link-to "settings" class="hover link"}}{{fa-icon "cog"}} &nbsp; Admin{{/link-to}}
+  {{#if user.customer.id}}
+    {{#link-to "schedules" class="hover link"}}{{fa-icon "database"}} &nbsp; Data Sources{{/link-to}}
+    {{#link-to "settings" class="hover link"}}{{fa-icon "cog"}} &nbsp; Admin{{/link-to}}
+  {{/if}}
 </div>

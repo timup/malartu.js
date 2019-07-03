@@ -3,6 +3,7 @@ import { inject as service } from '@ember/service';
 
 export default Component.extend({
   ajax: service(),
+  user: service(),
   from: null,
   to: null,
   pulls: [],
@@ -11,12 +12,9 @@ export default Component.extend({
 
   },
   fetchPulls: function(from, to) {
-    console.log(from, to);
-    var data = "";
-    if(from && to) { data = "?from="+from+"&to="+to; }
-    console.log(data);
-    return this.get("ajax").request("/i2/schedules/"+this.get("schedule.integration")+"/pulls"+data).then((response) => {
-      console.log(response);
+    var data;
+    if(from && to) { data = "from="+from+"&to="+to; }
+    return this.get("ajax").request("/i2/schedules/"+this.get("schedule.integration")+"/pulls?"+data).then((response) => {
       this.get("pulls").pushObjects(response.pulls);
       this.set('to', response.to);
       this.set('from', response.from);

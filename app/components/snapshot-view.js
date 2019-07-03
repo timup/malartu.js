@@ -1,0 +1,39 @@
+import Component from '@ember/component';
+import { inject as service } from '@ember/service';
+import { set } from '@ember/object';
+
+export default Component.extend({
+  ajax: service(),
+  router: service(),
+  user: service(),
+  loaded: false,
+  didInsertElement: function() {
+    this.get("ajax").request("/i2/dashboards/"+this.get("model.sid")+"/snapshots/"+this.get("model.id")).then((response) => {
+      this.set("snapshot", response.snapshot);
+      this.set("view", response.view);
+      console.log(response.theme);
+      this.get("user").set("theme", response.theme);
+      this.set("loaded", true);
+    }, ()=> {
+      this.set("loaded", true);
+    });
+  },
+  actions: {
+    delete: function() {
+      if(!confirm('Are you sure? This action can not be undone')) { return true; } else{
+        var path = "/i2/dashboards/"+this.get("model.sid")+"/snapshots/"+this.get("model.id");
+        this.get("ajax").delete(path).then(() => {
+          this.get("router").transitionTo("/dashboards/"+this.get("model.sid"));
+        }, ()=> {
+        });
+      }
+    },
+    makePublic: function(isPublic) {
+      var path = "/i2/dashboards/"+this.get("model.sid")+"/snapshots/"+this.get("model.id");
+      this.get("ajax").put(path, {snapshot: {public: isPublic}}).then((response) => {
+        set(this.get("snapshot"), "public", response.snapshot.public);
+      }, ()=> {
+      });
+    },
+  }
+});

@@ -8,7 +8,6 @@ export default Component.extend({
   actions: {
     signOut: function() {
       this.get("user").removeSession();
-      window.location = "/";
     },
   }
 });

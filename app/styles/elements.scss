@@ -76,6 +76,16 @@ $containerPadding: 5%;
 }
 
 
+.signUp {
+  position: absolute;
+  left: calc(50% - 100px);
+  display: inline-block;
+  top: $topNavHeight; left: 0px;
+  width: 100%;
+  h2 {
+    text-align: center;
+  }
+}
 .logIn {
   width: 200px;
   border-radius: $borderRadius;
@@ -93,5 +103,14 @@ $containerPadding: 5%;
   input { margin-bottom: 5px; }
   button {
     margin-top: 25px;
+  }
+  input[type="checkbox"] {
+    display:inline-block;
+  }
+  label {
+    text-align: center;
+    font-size: 10px;
+    box-sizing: inherit;
+    line-height: 1.5;
   }
 }

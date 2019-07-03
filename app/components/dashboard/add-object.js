@@ -1,6 +1,7 @@
 import Component from '@ember/component';
 import { inject as service } from '@ember/service';
 import { set } from '@ember/object';
+import { later } from '@ember/runloop';
 
 export default Component.extend({
   ajax: service(),
@@ -13,6 +14,7 @@ export default Component.extend({
       this.set("elements", response.elements);
       initialStep.elements = response.elements;
       this.set("steps", [initialStep]);
+      this.setSpacerHeight();
     }, ()=> {
     });
   },
@@ -24,12 +26,12 @@ export default Component.extend({
       this.set("step", step);
       this.set("steps", steps);
       this.send("stopEditor");
+      this.setSpacerHeight();
     },
     stepTo: function (element, extraParams) {
       if(element.url){
         var url = element.url;
-        url = url + "?" +this.get("user").stringFilter();
-        if(extraParams) { url = url + "&" + extraParams; }
+        if(extraParams) { url = url + "?" + extraParams; }
         this.get("ajax").request(url).then((response) => {
           var elements = response.elements || response.schedules ||
                           response.metrics || response.custom_metrics ||
@@ -43,41 +45,42 @@ export default Component.extend({
       }else if(element.action){
         this.sendAction(element.action);
       }
+      this.setSpacerHeight();
     },
     stepToIntegration: function(element) {
       var component = this;
-      this.get("ajax").request("/i2/"+element.integration+"/reports?"+this.get("user").stringFilter()).then((response) => {
+      this.get("ajax").request("/i2/"+element.integration+"/reports").then((response) => {
         var elements = response.reports.map(function(report) {
           return {
             name: report.name,
             filters: report.filters,
             type: "dropdown",
-            url: "/i2/"+element.integration+"/metrics?report="+report.name + "&"+component.get("user").stringFilter()
+            url: "/i2/"+element.integration+"/metrics?report="+report.name
           };
         });
         var step = {name: element.name, url: element.url, elements: elements};
         this.set("step", step);
         this.get("steps").pushObject(step);
         this.set("elements", elements);
+        this.setSpacerHeight();
       }, ()=> {
       });
     },
     stepToMetric: function(element) {
-      var params = "report="+element.report+"&metric_id="+element.id + "&"+this.get("user").stringFilter();
+      var params = "report="+element.report+"&metric_id="+element.id;
       if(element.kind == "section"){
-        console.log(element);
         if(element.filter) { params = params +"&filter="+element.filter; }
         element.url = "/i2/"+element.source+"/metrics?"+params;
-        console.log(params);
         this.get("ajax").request(element.url).then((response) => {
           var step = {name: element.name, url: element.url, elements: response.metrics};
           this.set("step", step);
           this.get("steps").pushObject(step);
           this.set("elements", response.metrics);
+          this.setSpacerHeight();
         }, ()=> {
         });
       }else if(element.column){
-        params = "?report="+element.report+"&name="+element.name+"&source="+element.source + "&"+this.get("user").stringFilter();
+        params = "?report="+element.report+"&name="+element.name+"&source="+element.source;
         if(element.filter){ params = params+"&filter="+element.filter; }
         element.url = "/i2/"+element.source+"/columns"+params;
         this.get("ajax").request(element.url+params).then((response) => {
@@ -85,6 +88,7 @@ export default Component.extend({
           this.set("step", step);
           this.get("steps").pushObject(step);
           this.set("elements", response.metrics);
+          this.setSpacerHeight();
         }, ()=> {
         });
       }else{
@@ -103,6 +107,7 @@ export default Component.extend({
       }
       this.set("editor", true);
       this.set("editingMetric", element || {});
+      this.setSpacerHeight();
     },
     stopEditor: function() {
       this.set("editor", false);
@@ -119,6 +124,8 @@ export default Component.extend({
         this.set("viewingFiltersFor", id);
       }
     },
+
+
   },
   refresh: function() {
     var steps = this.get("steps");
@@ -131,5 +138,16 @@ export default Component.extend({
       this.set("elements", elements);
     }, ()=> {
     });
+  },
+  setSpacerHeight: function() {
+    later((function() {
+      var spacer = document.getElementById("addObjectSpacer");
+      var addObjects = document.getElementById("dashboardAddObjects");
+      if(spacer && addObjects){
+        if(addObjects.offsetHeight){
+          spacer.style.height = addObjects.offsetHeight + 'px';
+        }
+      }
+    }), 100);
   },
 });

@@ -11,7 +11,7 @@ export default Component.extend({
     this.fetchStats();
   },
   fetchStats: function() {
-    this.get("ajax").request("/i2/customer/stats?"+this.get("user.filter")).then((response) => {
+    this.get("ajax").request("/i2/customer/stats").then((response) => {
       console.log(response);
       this.set("stats", response);
     }, ()=> {

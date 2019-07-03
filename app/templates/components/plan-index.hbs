@@ -1,0 +1,51 @@
+<div class="plans">
+  {{#if (not customer.id)}}
+    <h2>Unlock the full potential of the Malartu platform</h2>
+    <div class="trial">
+      Start Free Now with our Essential plan!
+      <button class="mbtn green" {{action "showPlan" essential.id}}>Start 14-day Trial</button>
+    </div>
+  {{else}}
+    <h2>Unlock the full potential of the Malartu platform</h2>
+  {{/if}}
+
+  <div class="plan">
+    <div class="planIcon">
+      Essential
+    </div>
+    <div class="planDescription">
+      Any 1 integration, Malartu Document Reader, and Zapier Data Connections
+      <br>
+      <small>Unlimited Users, Unlimited Metrics, Unlimited Dashboards</small>
+    </div>
+  </div>
+
+  <div class="plan">
+    <div class="planIcon">
+      Team
+    </div>
+    <div class="planDescription">
+      Any 5 team integrations, Malartu Document Reader, and Zapier Data Connections
+      <br>
+      <small>Unlimited Users, Unlimited Metrics, Unlimited Dashboards</small>
+    </div>
+  </div>
+
+  <div class="plan">
+    <div class="planIcon">
+      Growth
+    </div>
+    <div class="planDescription">
+      Any integrations including Salesforce, Salesloft, and the Malartu API
+      <br>
+      <small>Unlimited Users, Unlimited Metrics, Unlimited Dashboards</small>
+    </div>
+  </div>
+</div>
+
+{{#if showingPlan}}
+  <div class="modalBackground" {{action "showPlan" null}}></div>
+  <div class="modal center">
+    {{plan-view id=showingPlan customer=customer}}
+  </div>
+{{/if}}

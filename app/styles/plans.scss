@@ -1,0 +1,38 @@
+.plans {
+  margin: 0px auto;
+  position: relative;
+  .trial {
+    text-align: left;
+    font-size: 20px;
+    margin: 15px 0px 40px 0px;
+    color: $gray;
+    button { margin-left: 15px; }
+  }
+  .plan {
+    margin: 25px 0px 25px 0px;
+
+    .planIcon {
+      width: 200px;
+      background-color: $green;
+      display: inline-block;
+      color: white;
+      font-size: 25px;
+      text-align: center;
+      padding: 55px 0px;;
+      border-radius: $borderRadius;
+      &.sm {
+        width: 150px;
+        font-size: 18px;
+        padding: 30px 0px;
+
+      }
+    }
+    .planDescription {
+      padding: 15px 25px;;
+      display: inline-block;
+      vertical-align: top;
+      small { color: $gray; }
+    }
+    overflow: hidden;
+  }
+}

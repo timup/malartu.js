@@ -8,12 +8,11 @@
   {{#each permissions as |permission|}}
     <div class="permission">
       <div class="email">{{permission.email}}</div>
-      <select class="malartu-input thin" name="" {{action "updatePermission" permission.id}} id="permission{{permission.id}}">
+      <select class="malartu-input thin" name="" {{action "updatePermission" permission.id on="change"}} id="permission{{permission.id}}">
         <option value="admin" selected={{eq permission.view "admin"}}>Admin</option>
         <option value="write" selected={{eq permission.view "write"}}>Write</option>
         <option value="read" selected={{eq permission.view "read"}}>Read</option>
       </select>
     </div>
   {{/each}}
-
 </div>
