@@ -7,7 +7,11 @@
       description="Upload types: CSV, Excel formats (xlsx, xlsm), PDF, PNG & JPG"
     }}
       <p>Section 1 content here</p>
-      {{malartu-drop-zone}}
+      {{#malartu-drop-zone
+        as |dropZone|
+      }}
+        {{dropZone.fileUpload}}
+      {{/malartu-drop-zone}}
     {{/layout.annotatedSection}}
   {{/malartu-layout}}
 {{/malartu-page}}
