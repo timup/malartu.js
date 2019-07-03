@@ -1,0 +1,16 @@
+{{!-- TODO: support url --}}
+{{#if (or icon disclosure)}}
+  <span class="Malartu-Header-Action__ActionContent">
+    {{#if icon}}
+      {{malartu-page/action-icon icon=icon}}
+    {{/if}}
+
+    <span>{{text}}</span>
+
+    {{#if disclosure}}
+      {{malartu-page/action-icon icon="caret-down"}}
+    {{/if}}
+  </span>
+{{else}}
+  {{text}}
+{{/if}}

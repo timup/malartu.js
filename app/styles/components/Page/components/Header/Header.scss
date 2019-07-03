@@ -1,0 +1,143 @@
+$action-horizontal-padding: (1.5 * spacing(tight));
+
+.Malartu-Page-Header {
+  @include page-header-layout;
+}
+
+.Malartu-Page-Header__Header--hasPagination,
+.Malartu-Page-Header__Header--hasBreadcrumbs,
+.Malartu-Page-Header__Header--hasRollup {
+  @include page-header-has-navigation;
+}
+
+.Malartu-Page-Header__Header--hasSecondaryActions {
+  @include page-header-has-secondary-actions;
+}
+
+.Malartu-Page-Header__Header--hasSeparator {
+  padding-bottom: spacing();
+  border-bottom: border();
+
+  + .Malartu-Page-Header__Content {
+    margin-top: spacing(loose);
+  }
+}
+
+.Malartu-Page-Header__Header--hasRollup {
+  .Malartu-Page-Header__SecondaryActions {
+    display: none;
+  }
+
+  .Malartu-Page-Header__IndividualActions {
+    display: none;
+  }
+
+  .Malartu-Page-Header__Pagination {
+    display: none;
+  }
+
+  @include page-content-when-not-partially-condensed {
+    .Malartu-Page-Header__Rollup {
+      display: none;
+    }
+
+    .Malartu-Page-Header__SecondaryActions {
+      display: flex;
+    }
+
+    .Malartu-Page-Header__IndividualActions {
+      display: flex;
+    }
+
+    .Malartu-Page-Header__Pagination {
+      display: flex;
+    }
+  }
+}
+
+.Malartu-Page-Header__Title--hidden {
+  @include visually-hidden;
+}
+
+.Malartu-Page-Header__PrimaryAction {
+  display: flex;
+  align-items: center;
+
+  .Malartu-Page-Header__MainContent > & {
+    display: none;
+    margin-left: spacing(loose);
+  }
+
+  @include page-content-when-not-partially-condensed {
+    display: none;
+
+    .Malartu-Page-Header__MainContent > & {
+      display: flex;
+    }
+  }
+}
+
+.Malartu-Page-Header__Rollup {
+  margin-top: spacing(extra-tight);
+}
+
+.Malartu-Page-Header__Pagination {
+  margin-left: auto;
+  line-height: 1;
+}
+
+.Malartu-Page-Header__Actions {
+  @include page-actions-layout;
+}
+
+.Malartu-Page-Header__Navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: spacing(extra-tight);
+}
+
+.Malartu-Page-Header__MainContent {
+  display: flex;
+  align-items: center;
+}
+
+.Malartu-Page-Header__TitleAndRollup {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+
+  .Malartu-Page-Header__Rollup {
+    @include page-header-without-navigation;
+  }
+}
+
+.Malartu-Page-Header__TitleAndActions {
+  flex: 1 1 0%;
+}
+
+.Malartu-Page-Header__Title {
+  @include page-title-layout;
+}
+
+.Malartu-Page-Header__SecondaryActions {
+  flex: 1;
+}
+
+.Malartu-Page-Header__IndividualActions {
+  display: flex;
+  align-items: center;
+
+  > .Malartu-Page-Header__IndividualAction {
+    display: inline-flex;
+
+    &:first-child {
+      // Compensates for the fact that we push the icon slightly to the left
+      margin-left: -1 * $action-horizontal-padding;
+    }
+
+    &:last-child {
+      margin-right: -1 * $action-horizontal-padding;
+    }
+  }
+}

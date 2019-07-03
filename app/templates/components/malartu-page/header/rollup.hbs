@@ -1,0 +1,20 @@
+{{#if hasRollup}}
+  <div class="Malartu-Page-Header__Rollup">
+    {{#malartu-popover as |popover|}}
+      {{#popover.activator}}
+        {{malartu-button
+          plain=true
+          icon="horizontal-dots"
+        }}
+      {{/popover.activator}}
+
+      {{#popover.content}}
+        {{malartu-action-list
+          items=secondaryActions
+          sections=actionGroupSections
+          onActionAnyItem=(action popover.close)
+        }}
+      {{/popover.content}}
+    {{/malartu-popover}}
+  </div>
+{{/if}}

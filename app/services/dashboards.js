@@ -23,6 +23,7 @@ export default Service.extend({
   init: function() {
     this._super();
     this.fetch();
+    this._super(...arguments);
   },
   fetch: function() {
     this.get('ajax').request('/i2/dashboards').then((response) => {
