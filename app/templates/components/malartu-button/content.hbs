@@ -1,0 +1,36 @@
+{{#if loading}}
+  <span class="Malartu-Button__Spinner">
+    {{malartu-spinner
+      size="small"
+      color=spinnerColor
+      accessibilityLabel="Loading"
+    }}
+  </span>
+{{/if}}
+
+{{#if icon}}
+  <span class="Malartu-Button__Icon">
+    {{#if (is-component-definition icon)}}
+      {{render-content icon}}
+    {{else}}
+      {{malartu-icon source=(if loading "placeholder" icon)}}
+    {{/if}}
+  </span>
+{{/if}}
+
+{{#if (or text hasBlock)}}
+  {{!-- TODO: prevent rendering empty span here if block is empty. --}}
+  <span class="Malartu-Button__Text">
+    {{#if hasBlock}}
+      {{yield}}
+    {{else}}
+      {{text}}
+    {{/if}}
+  </span>
+{{/if}}
+
+{{#if disclosure}}
+  <span class="Malartu-Button__Icon">
+    {{malartu-icon source=(if loading "placeholder" "caret-down")}}
+  </span>
+{{/if}}
