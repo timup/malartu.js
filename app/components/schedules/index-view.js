@@ -13,7 +13,7 @@ export default Component.extend({
     this.fetchSchedules();
   },
   fetchSchedules: function() {
-    this.get("ajax").request("/i2/schedules?"+this.get("user.filter")).then((resp) => {
+    this.get("ajax").request("/i2/schedules").then((resp) => {
       this.set("schedules", resp.schedules);
       var active = resp.schedules.filter(function(s) { return s.active; });
       this.set("activeSchedules", active.mapBy("integration"));

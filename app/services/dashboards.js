@@ -13,7 +13,7 @@ export default Service.extend({
     this.fetch();
   },
   fetch: function() {
-    this.get('ajax').request('/i2/dashboards?'+this.get("user.filter")).then((response) => {
+    this.get('ajax').request('/i2/dashboards').then((response) => {
       this.set("dashboards", response.dashboards);
       this.set("loaded", true);
     }, ()=> {

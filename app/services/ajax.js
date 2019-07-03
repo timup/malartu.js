@@ -8,6 +8,11 @@ export default Service.extend({
     var ajax = this;
     var url = this.get("url");
     if(leaf) { url = this.get("leaf"); }
+    if(this.get("filter")){
+      var char = "?";
+      if(path.includes("?")) { char = "&"; }
+      path = path + char + this.get("filter");
+    }
 
     return new Promise((resolve, reject) => {
       var http = new XMLHttpRequest();   // new HttpRequest instance
@@ -29,6 +34,12 @@ export default Service.extend({
     var ajax = this;
     var url = this.get("url");
     if(leaf) { url = this.get("leaf"); }
+    if(this.get("filter")){
+      var filter = this.get("filter").split("=");
+      if(filter.length == 2){
+        params[filter[0]] = filter[1];
+      }
+    }
 
     return new Promise((resolve, reject) => {
       var http = new XMLHttpRequest();   // new HttpRequest instance
@@ -50,6 +61,12 @@ export default Service.extend({
     var ajax = this;
     var url = this.get("url");
     if(leaf) { url = this.get("leaf"); }
+    if(this.get("filter")){
+      var filter = this.get("filter").split("=");
+      if(filter.length == 2){
+        params[filter[0]] = filter[1];
+      }
+    }
 
     return new Promise((resolve, reject) => {
       var http = new XMLHttpRequest();   // new HttpRequest instance
@@ -71,6 +88,12 @@ export default Service.extend({
     var ajax = this;
     var url = this.get("url");
     if(leaf) { url = this.get("leaf"); }
+    if(this.get("filter")){
+      var filter = this.get("filter").split("=");
+      if(filter.length == 2){
+        params[filter[0]] = filter[1];
+      }
+    }
 
     return new Promise((resolve, reject) => {
       var http = new XMLHttpRequest();   // new HttpRequest instance

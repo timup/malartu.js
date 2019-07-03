@@ -1,0 +1,14 @@
+.admin {
+  .mtop {
+    margin-top: 25px;
+  }
+
+  .plan {
+    h5 { margin: 5px 0px;}
+    &.active { border: 1px solid $green; }
+    border-radius: $borderRadius;
+    padding: 5px 25px;
+    margin: 5px 0px;
+    box-shadow: $mdepth-4;
+  }
+}

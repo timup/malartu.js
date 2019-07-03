@@ -128,9 +128,19 @@ nav.navBar {
   height: 100%;
   width: $subNavWidth;
   background-color: $lightergray;
-  padding: 15px 0px;
+  padding: 0px 0px 5px 0px;
   .group {
     margin: 10px 0px 25px 0px;
+  }
+  h3 {
+    white-space: nowrap;
+    overflow-x: auto;
+    font-size: calc(#{$topNavHeight} - 30px);
+    line-height: calc(#{$topNavHeight} - 30px);
+    text-align: left;
+    padding: 14px 15px;
+    margin: 0px;
+    border-bottom: 2px solid $lightestgray;
   }
   h4 {
     margin: 10px 0px 0px 0px;

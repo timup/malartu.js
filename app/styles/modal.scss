@@ -18,7 +18,7 @@
   background: white;
   box-shadow: $mdepth-4;
   padding: 5px 15px 25px 15px;
-  text-align: center;
+  &.center { text-align: center; }
 
   &.small { width: 400px; }
   &.no-padding { padding: 0px; }

@@ -31,8 +31,7 @@ export default Component.extend({
     stepTo: function (element, extraParams) {
       if(element.url){
         var url = element.url;
-        url = url + "?" +this.get("user").stringFilter();
-        if(extraParams) { url = url + "&" + extraParams; }
+        if(extraParams) { url = url + "?" + extraParams; }
         this.get("ajax").request(url).then((response) => {
           var elements = response.elements || response.schedules ||
                           response.metrics || response.custom_metrics ||
@@ -50,13 +49,13 @@ export default Component.extend({
     },
     stepToIntegration: function(element) {
       var component = this;
-      this.get("ajax").request("/i2/"+element.integration+"/reports?"+this.get("user").stringFilter()).then((response) => {
+      this.get("ajax").request("/i2/"+element.integration+"/reports").then((response) => {
         var elements = response.reports.map(function(report) {
           return {
             name: report.name,
             filters: report.filters,
             type: "dropdown",
-            url: "/i2/"+element.integration+"/metrics?report="+report.name + "&"+component.get("user").stringFilter()
+            url: "/i2/"+element.integration+"/metrics?report="+report.name
           };
         });
         var step = {name: element.name, url: element.url, elements: elements};
@@ -68,7 +67,7 @@ export default Component.extend({
       });
     },
     stepToMetric: function(element) {
-      var params = "report="+element.report+"&metric_id="+element.id + "&"+this.get("user").stringFilter();
+      var params = "report="+element.report+"&metric_id="+element.id;
       if(element.kind == "section"){
         if(element.filter) { params = params +"&filter="+element.filter; }
         element.url = "/i2/"+element.source+"/metrics?"+params;
@@ -81,7 +80,7 @@ export default Component.extend({
         }, ()=> {
         });
       }else if(element.column){
-        params = "?report="+element.report+"&name="+element.name+"&source="+element.source + "&"+this.get("user").stringFilter();
+        params = "?report="+element.report+"&name="+element.name+"&source="+element.source;
         if(element.filter){ params = params+"&filter="+element.filter; }
         element.url = "/i2/"+element.source+"/columns"+params;
         this.get("ajax").request(element.url+params).then((response) => {

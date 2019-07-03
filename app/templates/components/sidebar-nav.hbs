@@ -4,7 +4,7 @@
       {{first-letter-helper user.customer.name}}
     </a>
 
-    {{#each user.account.accounts as |account|}}
+    {{#each user.accounts as |account|}}
       <a href="#" class="accountIcon {{if (eq user.filter (concat "client_id=" account.id)) "active"}}" {{action "setAccountFilter" (concat "client_id=" account.id)}}>
         {{first-letter-helper account.name}}
       </a>
