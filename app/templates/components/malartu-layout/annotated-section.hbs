@@ -1,0 +1,11 @@
+<div class="Malartu-Layout__AnnotationWrapper">
+  {{malartu-layout/annotation title=title description=description}}
+
+  {{#malartu-layout/annotation-content}}
+    {{#if hasBlock}}
+      {{yield}}
+    {{else}}
+      {{text}}
+    {{/if}}
+  {{/malartu-layout/annotation-content}}
+</div>

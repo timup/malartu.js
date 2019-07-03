@@ -1,5 +1,13 @@
 {{#malartu-page
-  title='Document Reader'
+  title="Document Reader"
 }}
-  {{outlet}}
+  {{#malartu-layout as |layout|}}
+    {{#layout.annotatedSection
+      title="Upload A Document"
+      description="Upload types: CSV, Excel formats (xlsx, xlsm), PDF, PNG & JPG"
+    }}
+      <p>Section 1 content here</p>
+      {{malartu-drop-zone}}
+    {{/layout.annotatedSection}}
+  {{/malartu-layout}}
 {{/malartu-page}}
