@@ -4,11 +4,25 @@
   {{#malartu-layout as |layout|}}
     {{#layout.annotatedSection
       title="Upload A Document"
-      description="Upload types: CSV, Excel formats (xlsx, xlsm), PDF, PNG & JPG"
+      description="Upload types: CSV, Excel formats (XLSX, XLSM), PDF, PNG & JPG"
     }}
-      {{#malartu-drop-zone as |dropZone|}}
-        {{dropZone.fileUpload}}
+      {{#malartu-drop-zone 
+        accept=accceptedFileTypes
+        allowMultiple=false
+        dropOnPage=true
+        type="file"
+        onDrop=(action "handleFileDrop")
+        as |dropZone|
+      }}
+        {{#if (eq this.status "start")}}
+          {{dropZone.fileUpload}}
+        {{/if}}
+
+        {{#if (eq this.status "uploading")}}
+          Stuff
+        {{/if}}
       {{/malartu-drop-zone}}
+      
     {{/layout.annotatedSection}}
   {{/malartu-layout}}
 {{/malartu-page}}

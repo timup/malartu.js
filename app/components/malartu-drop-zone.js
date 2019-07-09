@@ -18,7 +18,7 @@ import {
 } from '../utils/drop-zone';
 
 const iconDragDrop = "drag-drop_major_monotone";
-const iconAlertCircle = 'alert-circle';
+const iconAlertCircle = 'circle-alert_major_monotone';
 
 export default Component.extend(ContextBoundEventListenersMixin, {
   layout,

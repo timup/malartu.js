@@ -1,0 +1,111 @@
+/// Adjusts the spacing for the stack and contained items.
+/// @param {String} $spacing - The spacing variant to use.
+
+@mixin stack-spacing($spacing: base) {
+  margin-top: -1 * spacing($spacing);
+  margin-left: -1 * spacing($spacing);
+
+  > .Malartu-Stack__Item {
+    margin-top: spacing($spacing);
+    margin-left: spacing($spacing);
+    max-width: 100%;
+  }
+}
+
+.Malartu-Stack {
+  @include stack-spacing;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+.Malartu-Stack--noWrap {
+  flex-wrap: nowrap;
+}
+
+.Malartu-Stack--spacingNone {
+  @include stack-spacing(none);
+}
+
+.Malartu-Stack--spacingExtraTight {
+  @include stack-spacing(extra-tight);
+}
+
+.Malartu-Stack--spacingTight {
+  @include stack-spacing(tight);
+}
+
+.Malartu-Stack--spacingLoose {
+  @include stack-spacing(loose);
+}
+
+.Malartu-Stack--spacingExtraLoose {
+  @include stack-spacing(extra-loose);
+}
+
+.Malartu-Stack--distributionLeading {
+  justify-content: flex-start;
+}
+
+.Malartu-Stack--distributionTrailing {
+  justify-content: flex-end;
+}
+
+.Malartu-Stack--distributionCenter {
+  justify-content: center;
+}
+
+.Malartu-Stack--distributionEqualSpacing {
+  justify-content: space-between;
+}
+
+.Malartu-Stack--distributionFill > .Malartu-Stack__Item {
+  flex: 1 1 auto;
+}
+
+.Malartu-Stack--distributionFillEvenly > .Malartu-Stack__Item {
+  flex: 1 1 auto;
+
+  @supports (min-width: fit-content) {
+    flex: 1 0 0%;
+    min-width: fit-content;
+  }
+}
+
+.Malartu-Stack--alignmentLeading {
+  align-items: flex-start;
+}
+
+.Malartu-Stack--alignmentTrailing {
+  align-items: flex-end;
+}
+
+.Malartu-Stack--alignmentCenter {
+  align-items: center;
+}
+
+.Malartu-Stack--alignmentFill {
+  align-items: stretch;
+}
+
+.Malartu-Stack--alignmentBaseline {
+  align-items: baseline;
+}
+
+.Malartu-Stack--vertical {
+  flex-direction: column;
+  margin-left: spacing(none);
+
+  > .Malartu-Stack__Item {
+    margin-left: spacing(none);
+  }
+}
+
+.Malartu-Stack__Item {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.Malartu-Stack__Item--fill {
+  flex: 1 1 auto;
+}

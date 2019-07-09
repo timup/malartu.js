@@ -1,0 +1,245 @@
+$stacking-order: (
+  backdrop: 1,
+  icon: 2,
+);
+
+@mixin color-icon($value, $hue: base) {
+  svg {
+    fill: color($value, $hue);
+  }
+
+  img {
+    filter: filter($value, $hue);
+  }
+}
+
+.Malartu-Icon {
+  display: block;
+  height: rem(20px);
+  width: rem(20px);
+  max-height: 100%;
+  max-width: 100%;
+  margin: auto;
+}
+
+.Malartu-Icon--hasBackdrop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: spacing(extra-tight);
+
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: z-index(backdrop, $stacking-order);
+    top: -1 * spacing(extra-tight);
+    bottom: -1 * spacing(extra-tight);
+    left: -1 * spacing(extra-tight);
+    right: -1 * spacing(extra-tight);
+    border-radius: 50%;
+  }
+}
+
+.Malartu-Icon--isColored {
+  color: color('white');
+}
+
+.Malartu-Icon--colorWhite {
+  @include color-icon('white');
+  color: transparent;
+}
+
+.Malartu-Icon--colorBlack {
+  @include color-icon('black');
+}
+
+.Malartu-Icon--colorSkyLighter {
+  @include color-icon('sky', 'lighter');
+}
+
+.Malartu-Icon--colorSkyLight {
+  @include color-icon('sky', 'light');
+}
+
+.Malartu-Icon--colorSky {
+  @include color-icon('sky');
+}
+
+.Malartu-Icon--colorSkyDark {
+  @include color-icon('sky', 'dark');
+}
+
+.Malartu-Icon--colorInkLightest {
+  @include color-icon('ink', 'lightest');
+}
+
+.Malartu-Icon--colorInkLighter {
+  @include color-icon('ink', 'lighter');
+
+  &::after {
+    background-color: color('sky');
+  }
+}
+
+.Malartu-Icon--colorInkLight {
+  @include color-icon('ink', 'light');
+}
+
+.Malartu-Icon--colorInk {
+  @include color-icon('ink');
+
+  &::after {
+    background-color: color('sky');
+  }
+}
+
+.Malartu-Icon--colorBlueLighter {
+  @include color-icon('blue', 'lighter');
+}
+
+.Malartu-Icon--colorBlueLight {
+  @include color-icon('blue', 'light');
+}
+
+.Malartu-Icon--colorBlue {
+  @include color-icon('blue');
+}
+
+.Malartu-Icon--colorBlueDark {
+  @include color-icon('blue', 'dark');
+
+  &::after {
+    background-color: color('blue', 'light');
+  }
+}
+
+.Malartu-Icon--colorBlueDarker {
+  @include color-icon('blue', 'darker');
+}
+
+.Malartu-Icon--colorIndigoLighter {
+  @include color-icon('indigo', 'lighter');
+}
+
+.Malartu-Icon--colorIndigoLight {
+  @include color-icon('indigo', 'light');
+}
+
+.Malartu-Icon--colorIndigo {
+  @include color-icon('indigo');
+}
+
+.Malartu-Icon--colorIndigoDark {
+  @include color-icon('indigo', 'dark');
+}
+
+.Malartu-Icon--colorIndigoDarker {
+  @include color-icon('indigo', 'darker');
+}
+
+.Malartu-Icon--colorTealLighter {
+  @include color-icon('teal', 'lighter');
+}
+
+.Malartu-Icon--colorTealLight {
+  @include color-icon('teal', 'light');
+}
+
+.Malartu-Icon--colorTeal {
+  @include color-icon('teal');
+
+  &::after {
+    background-color: color('white');
+  }
+}
+
+.Malartu-Icon--colorTealDark {
+  @include color-icon('teal', 'dark');
+
+  &::after {
+    background-color: color('teal', 'light');
+  }
+}
+
+.Malartu-Icon--colorTealDarker {
+  @include color-icon('teal', 'darker');
+}
+
+.Malartu-Icon--colorGreenLighter {
+  @include color-icon('green', 'lighter');
+}
+
+.Malartu-Icon--colorGreen {
+  @include color-icon('green');
+
+  &::after {
+    background-color: color('green', 'lighter');
+  }
+}
+
+.Malartu-Icon--colorGreenDark {
+  @include color-icon('green', 'dark');
+
+  &::after {
+    background-color: color('green', 'light');
+  }
+}
+
+.Malartu-Icon--colorYellowLighter {
+  @include color-icon('yellow', 'lighter');
+}
+
+.Malartu-Icon--colorYellow {
+  @include color-icon('yellow');
+}
+
+.Malartu-Icon--colorYellowDark {
+  @include color-icon('yellow', 'dark');
+
+  &::after {
+    background-color: color('yellow', 'light');
+  }
+}
+
+.Malartu-Icon--colorOrange {
+  @include color-icon('orange');
+}
+
+.Malartu-Icon--colorOrangeDark {
+  @include color-icon('orange', 'dark');
+}
+
+.Malartu-Icon--colorRedLighter {
+  @include color-icon('red', 'lighter');
+}
+
+.Malartu-Icon--colorRed {
+  @include color-icon('red');
+}
+
+.Malartu-Icon--colorRedDark {
+  @include color-icon('red', 'dark');
+
+  &::after {
+    background-color: color('red', 'light');
+  }
+}
+
+.Malartu-Icon--colorPurple {
+  @include color-icon('purple');
+}
+
+.Malartu-Icon__Svg,
+.Malartu-Icon__Img {
+  position: relative;
+  z-index: z-index(icon, $stacking-order);
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.Malartu-Icon__Placeholder {
+  padding-bottom: 100%;
+  background: currentColor;
+}

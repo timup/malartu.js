@@ -9,6 +9,12 @@ module.exports = function(defaults) {
       includePolyfill: true
     },
     svgJar: {
+      inline: {
+        stripPath: false,
+        optimizer: {
+          removeDimensions: true,
+        },
+      },
       sourceDirs: [
         'node_modules/@shopify/polaris-icons/images/'
       ]
