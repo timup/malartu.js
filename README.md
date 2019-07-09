@@ -26,8 +26,8 @@ You will need the following things properly installed on your computer.
 
 #### SVG Jar
 
-* SVG Preview using [ember-svg-jar](https://github.com/ivanvotti/ember-svg-jar)
-* Available at [http://localhost:4200/ember-svg-jar/index.html](http://localhost:4200/ember-svg-jar/index.html)
+* SVG handling using [ember-svg-jar](https://github.com/ivanvotti/ember-svg-jar)
+* Asset Viewer available at [http://localhost:4200/ember-svg-jar/index.html](http://localhost:4200/ember-svg-jar/index.html) when running in development.
 
 ### Code Generators
 
