@@ -1,5 +1,16 @@
 {{#malartu-page
   title="Document Reader"
+  separator=true
+  secondaryActions=(array
+    (hash
+      text="Previous Uploads"
+      onAction=(action "showPreviousUploads")
+    )
+    (hash
+      text="More Info"
+      onAction=(action "getMoreInfo")
+    )
+  )
 }}
   {{#malartu-layout as |layout|}}
     {{#layout.annotatedSection

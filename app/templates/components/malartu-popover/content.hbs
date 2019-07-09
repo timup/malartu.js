@@ -1,0 +1,42 @@
+{{#if contentComponent}}
+  {{#component contentComponent class="Malartu-PositionedOverlay"}}
+    <div
+      data-malartu-overlay="true"
+      class="
+        Malartu-Popover
+        {{if fullWidth "Malartu-Popover--fullWidth"}}
+      "
+    >
+      <div class="Malartu-Popover__Tip"></div>
+      <div class="Malartu-Popover__FocusTracker" tabindex="0"></div>
+      <div class="Malartu-Popover__Wrapper">
+        <div
+          tabindex="-1"
+          class="Malartu-Popover__Content {{if fullHeight "Malartu-Popover__Content--fullHeight"}}"
+        >
+          <div
+            class="Malartu-Popover__Pane Malartu-Scrollable Malartu-Scrollable--vertical"
+            data-malartu-scrollable="true"
+          >
+            {{#if sectioned}}
+              <div class="Malartu-Popover__Section">
+                {{#if hasBlock}}
+                  {{yield}}
+                {{else}}
+                  {{text}}
+                {{/if}}
+              </div>
+            {{else}}
+              {{#if hasBlock}}
+                {{yield}}
+              {{else}}
+                {{text}}
+              {{/if}}
+            {{/if}}
+          </div>
+        </div>
+      </div>
+      <div class="Malartu-Popover__FocusTracker" tabindex="0"></div>
+    </div>
+  {{/component}}
+{{/if}}

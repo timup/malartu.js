@@ -8,6 +8,9 @@ export default Controller.extend({
                       .pdf",
   status: 'start', // start, uploading, read, confirmed, mapped, imported
   actions: {
+    getMoreInfo() {
+      alert('stuff!');
+    },
     handleFileDrop(event) {
       if (event.length > 0) {
         let file = event[0]
@@ -26,6 +29,9 @@ export default Controller.extend({
         let msg = 'File could not be uploaded.';
         alert(msg)
       }
+    },
+    showPreviousUploads() {
+      alert('previous uploads');
     }
   },
   uploadFile(file) {
