@@ -10,10 +10,8 @@ module.exports = function(defaults) {
     },
     svgJar: {
       inline: {
-        stripPath: false,
-        optimizer: {
-          removeDimensions: true,
-        },
+        copypastaGen: (assetId) => `{{malartu-icon "${assetId}"}}`,
+        optimizer: {}
       },
       sourceDirs: [
         'node_modules/@shopify/polaris-icons/images/'

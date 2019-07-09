@@ -4,7 +4,7 @@ import { readOnly } from '@ember/object/computed';
 import { classify } from '@ember/string';
 import layout from '../../templates/components/malartu-drop-zone/file-upload';
 
-const iconDragDrop = 'drag-drop';
+const iconDragDrop = "drag-drop_major_monotone";
 
 const fileUpload = '/assets/images/file-upload.svg';
 const imageUpload = '/assets/images/image-upload.svg';
