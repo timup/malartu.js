@@ -21,7 +21,12 @@
     >
       {{#if showDragOverlay}}
         <div data-test-drop-zone-overlay class="Malartu-DropZone__Overlay">
-          {{#malartu-stack vertical=true spacing="tight"}}
+          {{#malartu-stack 
+            alignment="center"
+            distribution="center"
+            vertical=true 
+            spacing="tight"
+          }}
             {{malartu-icon color="indigo" source=iconDragDrop}}
 
             {{#if (eq state.size "extraLarge")}}

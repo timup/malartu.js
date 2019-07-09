@@ -1,17 +1,32 @@
 {{#if (eq size "small")}}
-  {{#malartu-stack vertical=true spacing="tight"}}
+  {{#malartu-stack 
+    alignment="center"
+    distribution="center"
+    vertical=true 
+    spacing="tight"
+  }}
     {{malartu-icon
       color="inkLightest"
       source=iconDragDrop
     }}
   {{/malartu-stack}}
 {{else if (eq size "medium")}}
-  {{#malartu-stack vertical=true spacing="tight"}}
+  {{#malartu-stack 
+    alignment="center"
+    distribution="center"
+    vertical=true 
+    spacing="tight"
+  }}
     {{malartu-link text=actionTitle}}
     {{malartu-caption text=actionHint}}
   {{/malartu-stack}}
 {{else if (eq size "large")}}
-  {{#malartu-stack vertical=true spacing="tight"}}
+  {{#malartu-stack 
+    alignment="center"
+    distribution="center"
+    vertical=true 
+    spacing="tight"
+  }}
     {{#if (eq type "file")}}
       <img class={{imageClasses}} src={{fileUpload}} alt="">
     {{/if}}
@@ -27,7 +42,11 @@
     {{/malartu-caption}}
   {{/malartu-stack}}
 {{else if (eq size "extraLarge")}}
-  {{#malartu-stack vertical=true}}
+  {{#malartu-stack 
+    alignment="center"
+    distribution="center"
+    vertical=true
+  }}
     {{#if (eq type "file")}}
       <img class={{imageClasses}} src={{fileUpload}} alt="">
     {{/if}}
