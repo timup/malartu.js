@@ -24,6 +24,11 @@ You will need the following things properly installed on your computer.
 * Visit your app at [http://localhost:4200](http://localhost:4200).
 * Visit your tests at [http://localhost:4200/tests](http://localhost:4200/tests).
 
+#### SVGJar
+
+* SVG Preview using [ember-svg-jar](https://github.com/ivanvotti/ember-svg-jar)
+* Available at `http://localhost:4200/ember-svg-jar/index.html`
+
 ### Code Generators
 
 Make use of the many generators for code, try `ember help generate` for more details
