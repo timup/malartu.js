@@ -17,7 +17,7 @@ import {
   largeSizeWidthLimit,
 } from '../utils/drop-zone';
 
-const iconDragDrop = 'drag-drop';
+const iconDragDrop = "drag-drop_major_monotone";
 const iconAlertCircle = 'alert-circle';
 
 export default Component.extend(ContextBoundEventListenersMixin, {

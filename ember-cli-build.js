@@ -7,6 +7,11 @@ module.exports = function(defaults) {
   let app = new EmberApp(defaults, {
     'ember-cli-babel': {
       includePolyfill: true
+    },
+    svgJar: {
+      sourceDirs: [
+        'node_modules/@shopify/polaris-icons/images/'
+      ]
     }
   });
 
