@@ -11,7 +11,7 @@ export default Component.extend({
 
   layout,
 
-  // Properties passed down from parent polaris-button component.
+  // Properties passed down from parent malartu-button component.
   text: null,
   primary: false,
   destructive: false,

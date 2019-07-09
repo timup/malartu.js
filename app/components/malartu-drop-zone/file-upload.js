@@ -6,8 +6,8 @@ import layout from '../../templates/components/malartu-drop-zone/file-upload';
 
 const iconDragDrop = 'drag-drop';
 
-const fileUpload = '/images/file-upload.svg';
-const imageUpload = '/images/image-upload.svg';
+const fileUpload = '/assets/images/file-upload.svg';
+const imageUpload = '/assets/images/image-upload.svg';
 
 const fileUploadStrings = {
   actionTitleFile: 'Add file',

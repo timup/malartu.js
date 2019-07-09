@@ -4,7 +4,7 @@ import { classify } from '@ember/string';
 import layout from '../templates/components/malartu-display-text';
 
 /**
- * Polaris display text component.
+ * Malartu display text component.
  * See https://polaris.shopify.com/components/titles-and-text/display-text
  *
  * Default inline usage:

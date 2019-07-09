@@ -3,7 +3,7 @@ import { or } from '@ember/object/computed';
 import layout from '../templates/components/malartu-page';
 
 /**
- * Polaris page component.
+ * Malartu page component.
  * See https://polaris.shopify.com/components/structure/page
  */
 export default Component.extend({
