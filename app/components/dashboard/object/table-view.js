@@ -1,7 +1,8 @@
 import Component from '@ember/component';
-import { computed } from '@ember/object';
+import { computed, set } from '@ember/object';
 
 export default Component.extend({
+  displayRows: [],
   data: computed("objectData", function() {
     return this.get("objectData");
   }),
@@ -14,5 +15,13 @@ export default Component.extend({
       return columns;
     }).sort();
     return columns[columns.length - 1];
-  })
+  }),
+  actions: {
+    dropdown: function(rowID) {
+      var row = this.get("object.rows").filter(function(r) {
+        return r.id == rowID;
+      })[0];
+      set(row, "showChildren", !row.showChildren);
+    },
+  },
 });

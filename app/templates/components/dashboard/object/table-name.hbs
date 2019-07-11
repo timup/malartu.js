@@ -1,0 +1,19 @@
+{{#each children as |child|}}
+  <div class="malartuRow title">
+    <div class="malartuColumn indent{{indent}}">
+      {{#if (gt child.formula.length 0)}}
+        <a href="#" class="dropdown" {{action "dropdown" child}}>
+          {{#if child.showChildren}}
+            {{fa-icon "caret-down"}}
+          {{else}}
+            {{fa-icon "caret-right"}}
+          {{/if}}
+        </a>
+      {{/if}}
+      {{child.name}}
+    </div>
+  </div>
+  {{#if child.showChildren}}
+    {{dashboard/object/table-name row=row children=child.formula indent=(math-helper indent 1)}}
+  {{/if}}
+{{/each}}

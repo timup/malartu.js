@@ -9,4 +9,7 @@ export default Route.extend({
     }, ()=> {
     });
   },
+  afterModel: function() {
+    this.controllerFor("admin.customers/show").setMalartuPlans();
+  },
 });

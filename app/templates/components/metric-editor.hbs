@@ -6,11 +6,18 @@
     {{#if (not-eq editingMetric.function "eval")}}
       <div class="function" style="background-color: {{user.theme.html.primary}}">{{editingMetric.function}}</div>
     {{/if}}
-    <div id="formulaEditor" class="{{if (eq editingMetric.function "eval") "full"}}">
-      {{#each editingMetric.formula as |metric|}}
-        <div class="metric">{{metric.name}}</div>
-      {{/each}}
-    </div>
+    {{#if (not reloading)}}
+      <div id="formulaEditor" class="{{if (eq editingMetric.function "eval") "full"}}">
+        {{#each editingMetric.formula as |metric i |}}
+          <div class="metric" data-type="{{metric.type}}" data-name="{{metric.name}}" data-id={{metric.id}}>
+            <a class="remove" href="#" {{action "deleteMe" i}}>{{fa-icon "times"}}</a>
+            {{metric.name}}
+          </div>
+        {{/each}}
+      </div>
+    {{else}}
+      <div id="formulaEditor" class="{{if (eq editingMetric.function "eval") "full"}}"></div>
+    {{/if}}
 
     <div class="save">
       <button type="button" class="mbtn lg" {{action "save"}} style="background-color: {{user.theme.html.primary}}">Save</button>
@@ -38,8 +45,10 @@
       <div class="optionWindowBackground" {{action "stopAdding"}}></div>
       <div class="optionWindow">
         <div class="inputGrouped">
-          <input class="malartu-input" type="number" placeholder="1" id="CMnumber">
-          <button type="button" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addNumber"}}>{{fa-icon "check"}}</button>
+          <form>
+            <input class="malartu-input" type="number" placeholder="1" id="CMnumber">
+            <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addNumber"}}>{{fa-icon "check"}}</button>
+          </form>
         </div>
       </div>
     {{/if}}

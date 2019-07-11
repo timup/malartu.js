@@ -4,7 +4,12 @@
 
   <div class="group">
     <h4>Boards <a href="#" {{action "createDashboard"}} class="hover">{{fa-icon "plus-circle"}}</a></h4>
-    {{#each dashboards.dashboards as |dashboard|}}
+    {{#each dashboards.owned as |dashboard|}}
+      {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
+    {{/each}}
+
+    <h4>Shared with Me</h4>
+    {{#each dashboards.shared as |dashboard|}}
       {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
     {{/each}}
   </div>
@@ -12,5 +17,6 @@
   {{#if user.customer.id}}
     {{#link-to "schedules" class="hover link"}}{{fa-icon "database"}} &nbsp; Data Sources{{/link-to}}
     {{#link-to "settings" class="hover link"}}{{fa-icon "cog"}} &nbsp; Admin{{/link-to}}
+    {{#link-to "team" class="hover link"}}{{fa-icon "users"}} &nbsp; Team{{/link-to}}
   {{/if}}
 </div>

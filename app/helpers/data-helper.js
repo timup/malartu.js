@@ -1,7 +1,7 @@
 import { helper } from '@ember/component/helper';
 
 export function dataHelper(params, hash) {
-  var field = hash.field || "metric";
+  var field = hash.field || "value";
   var row = hash.row;
   var date = hash.date;
   var data = hash.data;

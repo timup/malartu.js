@@ -5,12 +5,29 @@
     </div>
     {{#each object.rows as |row|}}
       <div class="malartuRow title">
-        <div class="malartuColumn">{{row.name}}</div>
+        <div class="malartuColumn">
+          {{#if (child-data-helper row=row data=data presence=true)}}
+            <a href="#" class="dropdown" {{action "dropdown" row.id}}>
+              {{#if row.showChildren}}
+                {{fa-icon "caret-down"}}
+              {{else}}
+                {{fa-icon "caret-right"}}
+              {{/if}}
+            </a>
+          {{/if}}
+          {{row.name}}
+        </div>
       </div>
+      {{#if row.showChildren}}
+      {{dashboard/object/table-name
+        row=row
+        indent=1
+        children=(child-data-helper row=row data=data)}}
+      {{/if}}
     {{/each}}
   </div>
   <div class="tableContent frozen">
-    <div class="malartuRow header columns{{max}}">
+    <div class="malartuRow header columns{{max}} align-{{object.alignment}}">
       {{#each data.dates as |date|}}
         <div class="malartuColumn">{{date}}</div>
       {{/each}}
@@ -28,6 +45,13 @@
           </div>
         {{/each}}
       </div>
+      {{#if row.showChildren}}
+        {{dashboard/object/table-row
+          row=row
+          children=(child-data-helper row=row data=data)
+          data=data
+          max=max}}
+      {{/if}}
     {{/each}}
   </div>
 </div>

@@ -1,6 +1,26 @@
 <div class="container admin">
   <h2>{{model.customer.name}}</h2>
-  Plan Name: {{model.customer.plan.name}}<br>
+  <!-- Customer Plans -->
+  Plan Name: {{#if (not model.customer.stripe_id)}}
+    <select class="malartu-input" id="planID" onchange={{action "setCustomerPlan" value="target.value"}}>
+      {{#each malartuPlans as |plan|}}
+        <option value={{plan.id}} selected={{eq model.customer.plan_id plan.id}}>{{plan.name}}</option>
+      {{/each}}
+    </select>
+  {{else}}
+    {{model.customer.plan.name}}
+  {{/if}}
+  <br>
+  <!-- Active Customer -->
+  &nbsp; &nbsp; &nbsp; Active: {{#if (not model.customer.stripe_id)}}
+    <select class="malartu-input" id="planID" onchange={{action "setCustomerActive" value="target.value"}}>
+      <option value="true" selected={{model.customer.active}}>True</option>
+      <option value="false" selected={{not model.customer.active}}>False</option>
+    </select>
+  {{else}}
+    {{model.customer.active}}
+  {{/if}}
+  <br>
   &nbsp; &nbsp; &nbsp; Client: {{model.customer.plan.client}}<br>
   &nbsp; &nbsp; &nbsp; Consolidate: {{model.customer.plan.consolidate}}
 
@@ -8,6 +28,7 @@
     {{#if model.customer.sales}}
       Malartu Rep: {{model.customer.sales.email}}
       {{#if (eq model.customer.sales.email user.user.email)}}
+        <!-- Customer Clients -->
         {{#if model.customer.plan.client}}
           <div class="mtop">
             <button class="mbtn green" {{action "showPlans"}}>Show Client Plans</button>
@@ -39,7 +60,10 @@
               </div>
             {{/if}}
           </div>
-        {{/if}}
+        {{/if}} <!-- Customer Clients -->
+
+        <div><a href="#" {{action "actAs"}}>Act As Customer</a></div>
+        <div><a href="#" {{action "clearCache"}}>Clear Cache</a></div>
       {{/if}}
     {{else}}
       <button class="mbtn green" {{action "claimCustomer"}}>Claim as Account Support Owner</button>

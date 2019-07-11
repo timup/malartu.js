@@ -3,7 +3,7 @@
 
 module.exports = function(environment) {
   let ENV = {
-    modulePrefix: 'frontend',
+    modulePrefix: 'malartu-frontend',
     environment,
     rootURL: '/',
     locationType: 'auto',

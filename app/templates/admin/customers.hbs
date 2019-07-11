@@ -2,6 +2,18 @@
   <button class="mbtn green" {{action "filterBy" null}}>Open Accounts</button>
   <button class="mbtn green" {{action "filterBy" "mine"}}>My Accounts</button>
 
+  <div class="">
+    <h5>Create a Customer</h5>
+    <input type="text" name="" class="malartu-input" id="customerName">
+    <select class="malartu-input" id="planID">
+      {{#each plans as |plan|}}
+        <option value="{{plan.id}}">{{plan.name}}</option>
+      {{/each}}
+
+    </select>
+    <button class="mbtn green lg" {{action "createCustomer"}}>Create</button>
+  </div>
+
   <div style="margin: 55px 0px">
     {{#each customers as |customer|}}
       {{#link-to "admin.customers/show" customer.id}}

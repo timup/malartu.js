@@ -1,5 +1,6 @@
 .objectGrid {
   .malartuObject {
+    min-height: 25px;
     display: inline-block;
     float: left;
     // 5px -2x margin
@@ -24,7 +25,7 @@
     border: 1px solid $lightergray;
     border-radius: $borderRadius;
 
-    h4 { font-size: 14px; margin: 0px 0px 2px 0px; text-align: center;}
+    h4 { font-size: 14px; margin: 5px 0px 2px 0px; text-align: center;}
     .displayPeriod {
       font-size: 10px; color: $lightgray;
       text-align: center;
@@ -33,7 +34,7 @@
     position: relative;
 
     &.mode-edit{
-      padding: 5px 0px 20px 0px;
+      padding: 0px 0px 20px 0px;
     }
 
     .sizes, .poisitioning, .edit {

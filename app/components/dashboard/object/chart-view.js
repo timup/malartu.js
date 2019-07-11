@@ -22,7 +22,7 @@ export default Component.extend({
       var set = {
         label: row.name,
         type: chart.chartJSType(row, chart.get("object")) || type,
-        data: data.values.mapBy("metric"),
+        data: data.values.mapBy("value"),
         backgroundColor: colors[colorInt],
         borderColor: colors[colorInt],
         showLine: true
@@ -68,7 +68,6 @@ export default Component.extend({
   chart: function(labels, datasets) {
     var opts = this.options(this.get("object.kind"));
     var ctx = document.getElementById("chart"+this.get("object.id"));
-    console.log(datasets);
     new Chart(ctx, {
       type: this.chartJSType(this.get("object"), this.get("object")),
       data: {

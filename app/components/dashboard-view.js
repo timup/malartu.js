@@ -79,6 +79,16 @@ export default Component.extend({
         console.warn(error);
       });
     },
+    addText: function() {
+      var sid = this.get("dashboard.sid");
+      var params = { object: { kind: "text" } };
+      this.get('ajax').post('/i2/dashboards/'+sid+'/objects', params).then((response) => {
+        var object = response.object;
+        this.get("dashboard.objects").pushObject(object);
+      }, (error)=> {
+        console.warn(error);
+      });
+    },
     delete: function() {
       if(!confirm('Are you sure? This action can not be undone')) { return true; } else{
         var sid = this.get("dashboard.sid");
@@ -136,28 +146,28 @@ export default Component.extend({
       this.set("showSnapshots", !this.get("showSnapshots"));
     },
   },
-  sortObjectsObserver: observer("dashboard.objects", function() { this.sortObjects(); }),
+  sortObjectsObserver: observer("dashboard.objects", "mode", function() { this.sortObjects(); }),
   sortObjects: function() {
     var sid = this.get("dashboard.sid");
-    var objectRows = document.getElementById("objectRows");
+    var objectRows = document.getElementById("objectGrid");
     var editor = this;
     if(objectRows){
       Sortable.create(objectRows, {
         animation: 150,
         sort: true,
+        handle: ".poisitioning",
         onUpdate: function() {
-          console.log("HERE");
-          // var rows = document.getElementsByClassName("objectRow");
-          // var batch = [];
-          // for (var i = 0; i < rows.length; i++) {
-          //   var row = rows[i];
-          //   batch.pushObject({id: row.getAttribute("data-row-id"), order: i + 1});
-          // }
-          // var data = { rows: batch };
-          // editor.get("ajax").put("/i2/dashboards/"+sid+"/objects/"+editor.get("object.id")+"/rows", data).then((response) => {
-          //   set(editor.get("object"), "rows", response.object.rows);
-          // }, ()=> {
-          // });
+          var rows = document.getElementsByClassName("malartuObject");
+          var batch = [];
+          for (var i = 0; i < rows.length; i++) {
+            var row = rows[i];
+            batch.pushObject({id: row.getAttribute("data-id"), order: i + 1});
+          }
+          var data = { objects: batch };
+          editor.get("ajax").put("/i2/dashboards/"+sid+"/objects", data).then((response) => {
+            // set(editor.get("object"), "rows", response.object.rows);
+          }, ()=> {
+          });
         }
       });
     }

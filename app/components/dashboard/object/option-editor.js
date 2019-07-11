@@ -18,13 +18,19 @@ export default Component.extend({
     setPeriod: function(value) { this.saveField('period', value); },
     setIncrement: function(value) { this.saveField('display_increment', value); },
     removeRow: function(id) {
-      var row = this.get("object.rows").filter(function(o) {
-        return o.id == id;
-      })[0];
-      if(row) {
-        this.get("object.rows").removeObject(row);
-        this.saveField("rows", this.get("object.rows"));
+      if(!confirm('Are you sure? This action cannot be undone.')) { return true; } else{
+        var sid = this.get("dashboard.sid");
+        this.get('ajax').delete('/i2/dashboards/'+sid+'/objects/'+this.get("object.id")+"/rows/"+id).then(() => {
+          var row = this.get("object.rows").filter(function(o) {
+            return o.id == id;
+          })[0];
+          if(row) {
+            this.get("object.rows").removeObject(row);
+          }
+        }, () => {
+        });
       }
+
     },
     setRowField: function(id, field, value) { this.saveRowField(id, field, value); },
   },
