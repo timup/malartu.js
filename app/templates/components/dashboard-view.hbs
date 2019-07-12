@@ -1,6 +1,11 @@
 {{#if (eq mode "edit")}}
   {{#if editingObject}}
-    {{dashboard/object-editor dashboard=dashboard object=editingObject doneEditingObject=(action "doneEditingObject")}}
+    {{dashboard/object-editor
+      dashboard=dashboard
+      object=editingObject
+      doneEditingObject=(action "doneEditingObject")
+      getMetrics=(action "getMetrics")
+    }}
   {{/if}}
   <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
     {{dashboard/add-object

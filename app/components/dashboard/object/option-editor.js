@@ -49,7 +49,14 @@ export default Component.extend({
     var data = { object: object };
     var overrides = ["alignment", "barType", "decimalPlaces", "numberType", "showGoal"];
     this.get('ajax').put('/i2/dashboards/'+sid+'/objects/'+this.get("object.id"), data).then((response) => {
+      var bincr = this.get("object.display_increment");
+      if(bincr != response.object.display_increment) {
+        // Reload Metrics
+        console.log("HERE");
+        this.getMetrics(this.get("object.id"));
+      }
       set(this.get("object"), field, response.object[field]);
+
       this.get("object.rows").map(function(row) {
         var responseRow = response.object.rows.filter(function(r) {
           return r.id == row.id;

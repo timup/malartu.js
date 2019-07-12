@@ -35,5 +35,6 @@ export default Component.extend({
         this.set("view", "options");
       }
     },
+    getMetrics: function(filter) { this.getMetrics(filter); },
   }
 });

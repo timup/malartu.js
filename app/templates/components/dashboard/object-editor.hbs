@@ -4,7 +4,7 @@
     {{#if (eq view "JSON")}}
       {{dashboard/object/code-editor dashboard=dashboard object=object}}
     {{else}}
-      {{dashboard/object/option-editor dashboard=dashboard object=object}}
+      {{dashboard/object/option-editor dashboard=dashboard object=object getMetrics=(action "getMetrics")}}
     {{/if}}
     <!-- <div class="flipEdit">
       <a href="#" {{action "flipEdit"}}>

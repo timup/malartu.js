@@ -17,7 +17,7 @@
           <option value='pie' selected={{eq object.kind 'pie'}}><span>Pie</span></option>
           <option value='scatter' selected={{eq object.kind 'scatter'}}><span>Scatter</span></option>
         {{else}}
-          <option value='dial' selected={{eq object.kind 'dial'}}><span>Dial</span></option>
+          <!-- <option value='dial' selected={{eq object.kind 'dial'}}><span>Dial</span></option> -->
           <option value='number' selected={{eq object.kind 'number'}}><span>Number</span></option>
         {{/if}}
         <option value='table' selected={{eq object.kind 'table'}}><span>Table</span></option>
@@ -110,8 +110,8 @@
               {{/if}}
             </div>
           {{/each}}
-          <a href="#" {{action "add" "columns"}} style="color: {{user.theme.html.primary}}">+ Add Column</a>
         </div>
+        <a href="#" {{action "add" "columns"}} style="color: {{user.theme.html.primary}}">+ Add Column</a>
       </div>
     {{/if}}
 
@@ -151,10 +151,10 @@
             {{/if}}
           </div>
         {{/each}}
-        {{#if (eq object.kind "sheet")}}
-          <a href="#" {{action "add" "rows"}} style="color: {{user.theme.html.primary}}">+ Add Row</a>
-        {{/if}}
       </div>
+      {{#if (eq object.kind "sheet")}}
+        <a href="#" {{action "add" "rows"}} style="color: {{user.theme.html.primary}}">+ Add Row</a>
+      {{/if}}
     </div>
   {{else}} <!-- Text -->
     <textarea type="text" class="malartu-input full" value="{{object.text}}" onchange={{action (action "setField" "text") value="target.value"}}></textarea>

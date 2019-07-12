@@ -39,8 +39,8 @@ export default Component.extend({
       console.warn("No Dashboard found", component.get("sid"));
     }
   },
-  getMetrics: function() {
-    this.get('ajax').request('/i2/dashboards/'+this.get("dashboard.sid")+'/metrics').then((response) => {
+  getMetrics: function(filter = "") {
+    this.get('ajax').request('/i2/dashboards/'+this.get("dashboard.sid")+'/metrics?filter='+filter).then((response) => {
       this.set("dashboardData", response.data)
     }, ()=> {
     });
@@ -49,24 +49,26 @@ export default Component.extend({
     addMetric: function(metric) {
       metric.metric_id = metric.id;
       var row = { name: metric.name, metric: metric };
+      var base;
       if(this.get("editingCell.rowID") && this.get("editingCell.columnID")) {
-        var base = "/i2/dashboards/"+this.get("dashboard.sid")+"/objects/"+this.get("editingCell.objectID");
+        base = "/i2/dashboards/"+this.get("dashboard.sid")+"/objects/"+this.get("editingCell.objectID");
         var rowID = this.get("editingCell.rowID");
         var columnID = this.get("editingCell.columnID");
         this.get("ajax").put(base+"/cells/"+rowID+"/"+columnID, { metric: metric }).then((response) => {
-          console.log(response);
           var object = this.get("dashboard.objects").filter(function(o) {
             return o.id == response.object.id;
           })[0];
+          this.getMetrics(this.get("editingCell.objectID")); // fetch object
           if(object){
             set(object, "cells", response.object.cells);
           }
         }, ()=> {
         });
       }else if(this.get("editingObject.id") && !["sheet", "text"].includes(this.get("editingObject.kind"))) {
-        var base = "/i2/dashboards/"+this.get("dashboard.sid")+"/objects/"+this.get("editingObject.id");
+        base = "/i2/dashboards/"+this.get("dashboard.sid")+"/objects/"+this.get("editingObject.id");
         this.get("ajax").post(base+"/rows", {row: row}).then((r) => {
           this.get("editingObject.rows").pushObject(r.object.rows[r.object.rows.length - 1]);
+          this.getMetrics(this.get("editingObject.id")); // fetch object
         }, ()=> {
         });
       }else{
@@ -77,6 +79,7 @@ export default Component.extend({
           this.get("dashboard.objects").pushObject(object);
           this.set("editingObject", object);
           this.get("windowView").open("rightSideNav");
+          this.getMetrics(this.get("editingObject.id")); // fetch object
         }, (error)=> {
           console.warn(error);
         });
@@ -146,6 +149,9 @@ export default Component.extend({
       })[0];
       this.set("editingObject", object);
       this.get("windowView").open("rightSideNav");
+    },
+    getMetrics: function(filter) {
+      this.getMetrics(filter);
     },
     setName: function(name) {
       if(this.get("dashboard.name") != name) {

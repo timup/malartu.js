@@ -1,5 +1,17 @@
 .objectGrid {
   .malartuObject {
+    .numberView {
+      height: 123.5px;
+      position: relative;
+      overflow: hidden;
+      .number {
+        text-align: center;
+        font-size: 5vw;
+        position: absolute;
+        top: calc(70% - 5vw);
+        width: 100%;
+      }
+    }
     min-height: 25px;
     display: inline-block;
     float: left;
@@ -34,7 +46,7 @@
     position: relative;
 
     &.mode-edit{
-      padding: 0px 0px 20px 0px;
+      // padding: 0px 0px 20px 0px;
     }
 
     .sizes, .poisitioning, .edit {
