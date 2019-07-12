@@ -49,27 +49,80 @@
       {{/if}}
     {{/if}}
 
-    <div class="title">Display Increments</div>
-    <select class="malartu-input bottom full" onchange={{action "setIncrement" value="target.value"}}>
-      <option value="month" selected={{eq object.display_increment "month"}}>Month</option>
-      <option value="year" selected={{eq object.display_increment "year"}}>Year</option>
-    </select>
+    {{#if (and (not-eq object.kind "sheet") (not-eq object.kind "number"))}}
+      <div class="title">Display Increments</div>
+      <select class="malartu-input bottom full" onchange={{action "setIncrement" value="target.value"}}>
+        <option value="month" selected={{eq object.display_increment "month"}}>Month</option>
+        <option value="year" selected={{eq object.display_increment "year"}}>Year</option>
+      </select>
+    {{/if}}
 
     <div class="title">Period</div>
     <select class="malartu-input bottom full" onchange={{action "setPeriod" value="target.value"}}>
-      <option value="last_month" selected={{eq object.period "last_month"}}>Prior Month</option>
-      <option value="last_year" selected={{eq object.period "last_year"}}>Prior Year</option>
-      <option value="year_to_date" selected={{eq object.period "year_to_date"}}>Year to Date</option>
+      <option value="yesterday" selected={{eq object.period "yesterday"}}>{{period-helper period="yesterday"}}</option>
+      <option value="this_week" selected={{eq object.period "this_week"}}>{{period-helper period="this_week"}}</option>
+      <option value="month_to_date" selected={{eq object.period "month_to_date"}}>{{period-helper period="month_to_date"}}</option>
+      <option value="quarter_to_date" selected={{eq object.period "quarter_to_date"}}>{{period-helper period="quarter_to_date"}}</option>
+      <option value="year_to_date" selected={{eq object.period "year_to_date"}}>{{period-helper period="year_to_date"}}</option>
+      <option value="last_week" selected={{eq object.period "last_week"}}>{{period-helper period="last_week"}}</option>
+      <option value="last_month" selected={{eq object.period "last_month"}}>{{period-helper period="last_month"}}</option>
+      <option value="last_6_months" selected={{eq object.period "last_6_months"}}>{{period-helper period="last_6_months"}}</option>
+      <option value="last_12_months" selected={{eq object.period "last_12_months"}}>{{period-helper period="last_12_months"}}</option>
+      <option value="last_quarter" selected={{eq object.period "last_quarter"}}>{{period-helper period="last_quarter"}}</option>
+      <option value="last_year" selected={{eq object.period "last_year"}}>{{period-helper period="last_year"}}</option>
+      <option value="last_30_days" selected={{eq object.period "last_30_days"}}>{{period-helper period="last_30_days"}}</option>
+      <option value="last_60_days" selected={{eq object.period "last_60_days"}}>{{period-helper period="last_60_days"}}</option>
+      <option value="last_90_days" selected={{eq object.period "last_90_days"}}>{{period-helper period="last_90_days"}}</option>
+      <option value="last_3_years" selected={{eq object.period "last_3_years"}}>{{period-helper period="last_3_years"}}</option>
+      <option value="last_5_years" selected={{eq object.period "last_5_years"}}>{{period-helper period="last_5_years"}}</option>
+      <option value="year_to_last_month" selected={{eq object.period "year_to_last_month"}}>{{period-helper period="year_to_last_month"}}</option>
     </select>
 
+    {{#if (and (eq object.kind "sheet") (not reload))}}
+      <div class="columns">
+        <h5>Columns</h5>
+        <div id="objectColumns">
+          {{#each object.columns as |column|}}
+            <div class="objectColumn" data-column-id="{{column.id}}">
+              <div class="column">
+                <a href="#" class="remove" {{action "removeColumn" column.id}}>{{fa-icon "times"}}</a>
+                {{input type="text" name="column"  class="malartu-input full" value=column.name change=(action "setColumnField" column.id "name" column.name)}}
+              </div>
+              {{#if (eq object.kind "table")}}
+                <div class="optionGroup marginRight">
+                  <a href="#" class="option small" {{action "setColumnField" column.id "bold" (not column.bold)}} style="{{if column.bold (concat "color:" user.theme.html.primary)}}">{{fa-icon "bold"}}</a>
+                  <a href="#" class="option small" {{action "setColumnField" column.id "italic" (not column.italic)}} style="{{if column.italic (concat "color:" user.theme.html.primary)}}">{{fa-icon "italic"}}</a>
+                  <a href="#" class="option small" {{action "setColumnField" column.id "underlined" (not column.underlined)}} style="{{if column.underlined (concat "color:" user.theme.html.primary)}}">{{fa-icon "underline"}}</a>
+                </div>
+
+                <div class="optionGroup marginRight">
+                  <a href="#" class="option small" {{action "setColumnField" column.id "alignment" "left"}} style="{{if (eq column.alignment "left") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-left"}}</a>
+                  <a href="#" class="option small" {{action "setColumnField" column.id "alignment" "left-indent"}} style="{{if (eq column.alignment "left-indent") (concat "color:" user.theme.html.primary)}}">{{fa-icon "indent"}}</a>
+                  <a href="#" class="option small" {{action "setColumnField" column.id "alignment" "center"}} style="{{if (eq column.alignment "center") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-justify"}}</a>
+                  <a href="#" class="option small" {{action "setColumnField" column.id "alignment" "right"}} style="{{if (eq column.alignment "right") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-right"}}</a>
+                </div>
+
+                <div class="optionGroup">
+                  <a href="#" class="option small" {{action "setColumnField" column.id "numberType" "number"}} style="{{if (eq column.numberType "number") (concat "color:" user.theme.html.primary)}}">{{fa-icon "hashtag"}}</a>
+                  <a href="#" class="option small" {{action "setColumnField" column.id "numberType" "dollar"}} style="{{if (eq column.numberType "dollar") (concat "color:" user.theme.html.primary)}}">{{fa-icon "dollar-sign"}}</a>
+                  <a href="#" class="option small" {{action "setColumnField" column.id "numberType" "percent"}} style="{{if (eq column.numberType "percent") (concat "color:" user.theme.html.primary)}}">{{fa-icon "percent"}}</a>
+                </div>
+              {{/if}}
+            </div>
+          {{/each}}
+          <a href="#" {{action "add" "columns"}} style="color: {{user.theme.html.primary}}">+ Add Column</a>
+        </div>
+      </div>
+    {{/if}}
+
     <div class="rows">
-      <h5>Metrics</h5>
+      <h5>Rows</h5>
       <div id="objectRows">
         {{#each object.rows as |row|}}
           <div class="objectRow" data-row-id="{{row.id}}">
             <div class="row">
               <a href="#" class="remove" {{action "removeRow" row.id}}>{{fa-icon "times"}}</a>
-              {{row.name}}
+              {{input type="text" name="row" class="malartu-input full" value=row.name autocomplete="off" change=(action "setRowField" row.id "name" row.name)}}
             </div>
             {{#if (eq object.kind "table")}}
               <div class="optionGroup marginRight">
@@ -98,6 +151,9 @@
             {{/if}}
           </div>
         {{/each}}
+        {{#if (eq object.kind "sheet")}}
+          <a href="#" {{action "add" "rows"}} style="color: {{user.theme.html.primary}}">+ Add Row</a>
+        {{/if}}
       </div>
     </div>
   {{else}} <!-- Text -->

@@ -5,6 +5,7 @@
   <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
     {{dashboard/add-object
       addMetric=(action "addMetric")
+      addSheet=(action "addSheet")
       addTable=(action "addTable")
       addText=(action "addText")
     }}
@@ -47,6 +48,8 @@
             mode=mode
             dashboard=dashboard
             dashboardData=dashboardData
+            editingCell=editingCell
+            editCell=(action "editCell")
             editObject=(action "editObject")}}<!--
       -->{{~/each}}
     </div>

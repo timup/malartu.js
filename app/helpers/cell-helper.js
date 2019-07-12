@@ -1,0 +1,25 @@
+import { helper } from '@ember/component/helper';
+
+// Cell Helper
+export function viewHelper(params, hash) {
+  var row = hash.row;
+  var column = hash.column;
+  var cells = hash.cells;
+  var cell = cells.filter(function(cell) {
+    return cell.row_id == row.id && cell.column_id == column.id;
+  })[0];
+
+  if(cell && hash.return == "name") {
+    return cell.metric.name;
+  }else if(cell && hash.return == "data") {
+    var cellData = hash.data.cells.filter(function(c) {
+      return c.id == cell.id;
+    })[0];
+    console.log(cellData);
+    if(cellData) { return cellData.values[0].value; }
+  }else{
+    return cell;
+  }
+}
+
+export default helper(viewHelper);

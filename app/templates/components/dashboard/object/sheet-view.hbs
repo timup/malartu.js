@@ -1,0 +1,44 @@
+<div class="malartuTable striped dynamic">
+  <div class="tableFrozen">
+    <div class="malartuRow title">
+      <div class="malartuColumn">{{row.name}}</div>
+    </div>
+    {{#each object.rows as |row|}}
+      <div class="malartuRow title">
+        <div class="malartuColumn"> {{row.name}} </div>
+      </div>
+    {{/each}}
+  </div>
+  <div class="tableContent frozen">
+    <div class="malartuRow header columns{{max}} align-{{object.alignment}}">
+      {{#each object.columns as |column|}}
+        <div class="malartuColumn">{{column.name}}</div>
+      {{/each}}
+    </div>
+    {{#each object.rows as |row|}}
+      <div class="malartuRow columns{{max}} bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}} align-{{row.alignment}}">
+        {{#each object.columns as |column|}}
+          <div class="malartuColumn {{if (gt max 1) "bordered-left"}}">
+            {{cell-helper row=row column=column cells=object.cells data=data return="data"}}
+            {{#if (eq mode "edit")}}
+              {{#if (and (eq editingCell.rowID row.id) (eq editingCell.columnID column.id))}}
+                <!-- Editing This Cell -->
+                <a href="#" {{action "stopEditingCell"}}>{{fa-icon "times"}}</a>
+              {{else}}
+                <!-- Edit -->
+                {{#if (cell-helper row=row column=column cells=object.cells)}}
+                  <div class="editCell">
+                    {{cell-helper row=row column=column cells=object.cells return="name"}}
+                    <a href="#" {{action "editCell" object row column}}>{{fa-icon "pencil-alt"}}</a>
+                  </div>
+                {{else}}
+                  <a href="#" {{action "editCell" object row column}}>{{fa-icon "plus"}}</a>
+                {{/if}}
+              {{/if}}
+            {{/if}}
+          </div>
+        {{/each}}
+      </div>
+    {{/each}}
+  </div>
+</div>

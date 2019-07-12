@@ -79,6 +79,12 @@ $subColumnWidth: 55px;
         display: inline-block;
         width: 10px;
       }
+      position: relative;
+      .editCell {
+        font-size: 10px;
+        position: absolute;
+        right: 0px; bottom: 0px;
+      }
     }
     @for $i from 2 through 8 {
       &.columns#{$i} .malartuColumn{

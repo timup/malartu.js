@@ -49,8 +49,23 @@ export default Component.extend({
     addMetric: function(metric) {
       metric.metric_id = metric.id;
       var row = { name: metric.name, metric: metric };
-      if(this.get("editingObject.id")){
-        this.get("ajax").post("/i2/dashboards/"+this.get("dashboard.sid")+"/objects/"+this.get("editingObject.id")+"/rows", {row: row}).then((r) => {
+      if(this.get("editingCell.rowID") && this.get("editingCell.columnID")) {
+        var base = "/i2/dashboards/"+this.get("dashboard.sid")+"/objects/"+this.get("editingCell.objectID");
+        var rowID = this.get("editingCell.rowID");
+        var columnID = this.get("editingCell.columnID");
+        this.get("ajax").put(base+"/cells/"+rowID+"/"+columnID, { metric: metric }).then((response) => {
+          console.log(response);
+          var object = this.get("dashboard.objects").filter(function(o) {
+            return o.id == response.object.id;
+          })[0];
+          if(object){
+            set(object, "cells", response.object.cells);
+          }
+        }, ()=> {
+        });
+      }else if(this.get("editingObject.id") && !["sheet", "text"].includes(this.get("editingObject.kind"))) {
+        var base = "/i2/dashboards/"+this.get("dashboard.sid")+"/objects/"+this.get("editingObject.id");
+        this.get("ajax").post(base+"/rows", {row: row}).then((r) => {
           this.get("editingObject.rows").pushObject(r.object.rows[r.object.rows.length - 1]);
         }, ()=> {
         });
@@ -66,6 +81,20 @@ export default Component.extend({
           console.warn(error);
         });
       }
+      this.set("editingCell", null);
+    },
+    addSheet: function() {
+      var sid = this.get("dashboard.sid");
+      var params = { object: { columns: [], rows: [], name: "", kind: "sheet"} };
+      this.get('ajax').post('/i2/dashboards/'+sid+'/objects', params).then((response) => {
+        var object = response.object;
+        this.get("dashboard.objects").pushObject(object);
+        this.set("editingObject", object);
+        this.get("windowView").open("rightSideNav");
+      }, (error)=> {
+        console.warn(error);
+      });
+      this.set("editingCell", null);
     },
     addTable: function() {
       var sid = this.get("dashboard.sid");
@@ -78,6 +107,7 @@ export default Component.extend({
       }, (error)=> {
         console.warn(error);
       });
+      this.set("editingCell", null);
     },
     addText: function() {
       var sid = this.get("dashboard.sid");
@@ -88,6 +118,7 @@ export default Component.extend({
       }, (error)=> {
         console.warn(error);
       });
+      this.set("editingCell", null);
     },
     delete: function() {
       if(!confirm('Are you sure? This action can not be undone')) { return true; } else{
@@ -102,6 +133,11 @@ export default Component.extend({
     },
     doneEditingObject: function() {
       this.set("editingObject", null);
+      this.get("windowView").close("rightSideNav");
+    },
+    editCell: function(cellRef) {
+      console.log(cellRef);
+      this.set("editingCell", cellRef);
       this.get("windowView").close("rightSideNav");
     },
     editObject: function(id) {

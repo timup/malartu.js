@@ -4,13 +4,15 @@
   {{/if}}
   {{#if (not-eq object.kind "text")}}
     <h4>{{object.name}}</h4>
-    <div class="displayPeriod">{{object.period}}</div>
+    <div class="displayPeriod">{{period-helper period=object.period}}</div>
 
     {{#if data}}
       {{#if (eq object.kind "table")}}
         {{dashboard/object/table-view object=object objectData=data}}
       {{else if (or (eq object.kind "bar") (eq object.kind "line") (eq object.kind "stacked") (eq object.kind "pie") (eq object.kind "scatter"))}}
         {{dashboard/object/chart-view object=object objectData=data}}
+      {{else if (eq object.kind "sheet")}}
+        {{dashboard/object/sheet-view object=object objectData=data mode=mode editingCell=editingCell editCell=(action "editCell")}}
       {{else}}
         Loading..
       {{/if}}
