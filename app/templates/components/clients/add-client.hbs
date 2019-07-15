@@ -1,0 +1,20 @@
+<div class="modalBackground" {{action "addClient"}}></div>
+<div class="modal center" id="newClientModal">
+  <div class="plans">
+    <h3>Add a client</h3>
+    <input class="malartu-input" id="newClientName" placeholder="Client Name">
+    {{#if (gt plans.length 1)}}
+      <select class="malartu-input" id="newClientPlan" onchange={{action "updateSelected" value="target.value"}}>
+        {{#each plans as |plan|}}
+          <option value="{{plan.id}}">{{plan.name}} - $ {{plan.price}}</option>
+        {{/each}}
+      </select>
+    {{/if}}
+    {{#if (gt trialDays 0)}}
+      Trial for <input type="number" class="malartu-input" id="trialDays" value="{{trialDays}}"> days
+    {{/if}}
+    <button class="mbtn" style="background-color: {{user.theme.html.primary}}" type="submit" {{action "createClient"}}>
+      Create
+    </button>
+  </div>
+</div>

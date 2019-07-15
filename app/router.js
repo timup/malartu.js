@@ -24,6 +24,7 @@ Router.map(function() {
   });
   this.route('team');
   this.route('invite');
+  this.route('consolidate');
 });
 
 export default Router;

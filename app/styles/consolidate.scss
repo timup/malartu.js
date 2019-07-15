@@ -1,0 +1,87 @@
+.consolidate {
+  position: relative;
+  padding-top: 55px;
+  .modes {
+    position: absolute;
+    top: 15px; right: 5%;
+    .mode {
+      border: 1px solid $lightergray;
+      font-size: 12px;
+      padding: 2px 5px;
+      color: $lightgray;
+      &.first { border-top-left-radius: $borderRadius; border-bottom-left-radius: $borderRadius; }
+      &.last { border-top-right-radius: $borderRadius; border-bottom-right-radius: $borderRadius; }
+    }
+  }
+  .chartOfAccounts {
+    margin: 0px 50px 50px 0px; vertical-align: top;
+    .moveTo {
+      position: relative;
+      display: inline-block;
+      .groupTitles {
+        position: absolute;
+        top: 10px;
+        left: 105%;
+        width: 125px;
+        background-color: white;
+        box-shadow: $mdepth-4;
+        border: 1px solid $lightgray;
+        border-radius: $borderRadius;
+        z-index: $zindex3;
+        padding: 10px 15px;
+        a { display: block; }
+      }
+    }
+
+  }
+  .clientView, .chartOfAccounts {
+    display: inline-block;
+    width: 150px;
+    vertical-align: top;
+    .schedule {
+      img { width: 100px; margin: 0 auto; position: relative;}
+      height: 70px;
+      border: 1px solid $lightgray;
+      &.mode-grouping{
+        margin-bottom: 41px;
+      }
+    }
+    .metrics {
+      margin-top: 20px;
+      vertical-align: top;
+      .metric{
+        .name{
+          border: 1px solid $lightgray;
+          height: 30px;
+          line-height: 30px;
+          white-space: nowrap;
+          overflow-x: auto;
+          overflow-y: hidden;
+          input {
+            height: 29px;
+            vertical-align: top;
+            font-size: 15px;
+            width: calc(100% - 2px);
+            border: 0px;
+          }
+        }
+        position: relative;
+        .groupCheckbox {
+          position: absolute;
+          left: -25px;
+          top: 5px;
+          width: 15px;
+          height: 15px;
+          border-radius: 50px;
+          border: 1px solid $gray;
+        }
+      }
+    }
+    .addMetric {
+      border: 1px solid $lightgray;
+      height: 30px;
+      line-height: 30px;
+      display: block;
+    }
+  }
+}

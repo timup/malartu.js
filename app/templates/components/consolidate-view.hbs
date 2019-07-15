@@ -1,0 +1,56 @@
+<div class="chartOfAccounts">
+  <div class="schedule">{{filter}}</div>
+  {{#if (eq mode "grouping")}}
+    <div class="moveTo">
+      <button type="button" {{action "toggleGroupTitles"}}>Move to Group</button>
+      {{#if showGroupTitles}}
+        <div class="modalBackground" {{action "toggleGroupTitles"}}> </div>
+        <div class="groupTitles">
+          {{#each customMetrics as |custom|}}
+            {{consolidate/nested-title-view
+              metric=custom
+              mode=mode
+              index=1
+              editing=editing
+            }}
+          {{/each}}
+        </div>
+      {{/if}}
+    </div>
+  {{/if}}
+
+  <div class="metrics">
+    {{#each customMetrics as |custom|}}
+      {{consolidate/nested-view
+        metric=custom
+        mode=mode
+        editing=editing
+        toggleMetricEditing=(action "toggleMetricEditing")
+        updateName=(action "updateName")
+      }}
+    {{/each}}
+  </div>
+  <a href="#" {{action "createCustomMetric"}} class="addMetric">Add Metric</a>
+</div>
+
+{{#each clients as |client index|}}
+  {{consolidate/client-view
+    client=client
+    editingClient=editingClient
+    customMetrics=customMetrics
+    filter=filter
+    index=index
+    mode=mode
+    addAsCustomMetric=(action "addAsCustomMetric")
+    updateCustomMetric=(action "updateCustomMetric")
+    forClient=(action "forClient")
+  }}
+{{/each}}
+
+<div class="clientView">
+  <div class="schedule"><a href="#" {{action "addClient"}}>Add Client</a></div>
+</div>
+
+{{#if addingClient}}
+  {{clients/add-client addClient=(action "addClient") clients=clients}}
+{{/if}}

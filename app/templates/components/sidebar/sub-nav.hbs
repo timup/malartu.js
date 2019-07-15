@@ -15,7 +15,10 @@
   </div>
 
   {{#if user.customer.id}}
-    {{#link-to "schedules" class="hover link"}}{{fa-icon "database"}} &nbsp; Data Sources{{/link-to}}
+    {{#link-to "schedules" (query-params filter=null) class="hover link"}}{{fa-icon "database"}} &nbsp; Data Sources{{/link-to}}
+    {{#if user.customer.plan.consolidate}}
+      {{#link-to "consolidate" class="hover link"}}{{fa-icon "th-large"}} &nbsp; Consolidate{{/link-to}}
+    {{/if}}
     {{#link-to "settings" class="hover link"}}{{fa-icon "cog"}} &nbsp; Admin{{/link-to}}
     {{#link-to "team" class="hover link"}}{{fa-icon "users"}} &nbsp; Team{{/link-to}}
   {{/if}}

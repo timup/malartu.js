@@ -57,6 +57,8 @@ export default Service.extend({
       this.deleteCookie("malartuSecret");
       window.location = "/";
     }, ()=> {
+      this.deleteCookie("malartuToken");
+      this.deleteCookie("malartuSecret");
     });
   },
   setAccountFilter: function(filter) {

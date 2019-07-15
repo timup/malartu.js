@@ -6,14 +6,14 @@ export default Component.extend({
   ajax: service(),
   user: service(),
   bar: "schedule",
-  clientChange: observer("user.filter", function() {
+  clientChange: observer("user.filter", "filter", function() {
     this.fetchSchedule();
   }),
   didInsertElement: function() {
     this.fetchSchedule();
   },
   fetchSchedule: function() {
-    this.get("ajax").request("/i2/schedules/"+this.get("integration")).then((resp) => {
+    this.get("ajax").request("/i2/schedules/"+this.get("integration")+this.filterParam()).then((resp) => {
       this.set("schedule", resp.schedule);
     }, ()=> {
     });
@@ -21,7 +21,7 @@ export default Component.extend({
   actions: {
     deactivate: function() {
       if(!confirm('Are you sure?')) { return true; } else{
-        this.get("ajax").delete("/i2/schedules/"+this.get("integration")).then((resp) => {
+        this.get("ajax").delete("/i2/schedules/"+this.get("integration")+this.filterParam()).then((resp) => {
           this.set("schedule", resp.schedule);
         }, ()=> {
         });
@@ -35,13 +35,17 @@ export default Component.extend({
       }
     },
     updateField: function(field) {
-      console.log(this.get("schedule")[field]);
       var data = {};
       data[field] = this.get("schedule")[field];
-      this.get("ajax").put("/i2/schedules/"+this.get("integration"), data).then((response) => {
+      this.get("ajax").put("/i2/schedules/"+this.get("integration")+this.filterParam(), data).then((response) => {
         console.log(response);
       }, ()=> {
       });
     },
-  }
+  },
+  filterParam: function() {
+    var filter = "";
+    if(this.get("filter") && this.get("filter").length > 0) { filter = "?"+this.get("filter"); }
+    return filter;
+  },
 });

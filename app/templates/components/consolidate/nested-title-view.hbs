@@ -1,0 +1,11 @@
+{{#if (not seletedInEditing)}}
+  <a href="#" {{action "moveTo" metric}}>{{metric.name}}</a>
+  {{#each customMetrics as |custom|}}
+    {{consolidate/nested-title-view
+      metric=custom
+      mode=mode
+      index=(math-hepler index 1)
+      editing=editing
+    }}
+  {{/each}}
+{{/if}}

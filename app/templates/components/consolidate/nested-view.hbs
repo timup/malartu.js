@@ -1,0 +1,12 @@
+<div class="metric">
+  {{#if (eq mode "grouping")}}
+    {{input type="checkbox" class="groupCheckbox" checked=seletedInEditing change=(action "toggleMetricEditing" metric)}}
+  {{/if}}
+  <div class="name smallScrollX">{{input type="text" value=metric.name change=(action "updateName" metric)}}</div>
+</div>
+
+{{#each metric.formula as |formula|}}
+  {{#if (eq formula.type "custom")}}
+    {{formula.name}}
+  {{/if}}
+{{/each}}

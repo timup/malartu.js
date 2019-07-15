@@ -19,7 +19,7 @@
       <div class="stackedBar closed {{if (eq bar "repull") "open"}}">
         <div class="top" {{action "openBar" "repull"}}> Manual Repull </div>
         <div class="body">
-          {{schedules/repull-interface schedule=schedule}}
+          {{schedules/repull-interface schedule=schedule filter=filter}}
         </div>
       </div>
 
@@ -27,7 +27,7 @@
         <div class="top" {{action "openBar" "pulls"}}> Data Pulls </div>
         <div class="body">
           {{#if (eq bar "pulls")}}
-            {{schedules/data-pulls schedule=schedule}}
+            {{schedules/data-pulls schedule=schedule filter=filter}}
           {{/if}}
         </div>
       </div>

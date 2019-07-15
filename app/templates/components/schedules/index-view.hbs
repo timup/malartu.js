@@ -3,7 +3,7 @@
   {{#each-in integrationGroups as |group integrations|}}
     <h3>{{group}}</h3>
     {{#each integrations as |integration|}}
-      {{#link-to "schedules/show" integration.uid class="schedule"}}
+      {{#link-to "schedules/show" integration.uid (query-params filter=filter) class="schedule" }}
         <div class="schedule" style={{if (array-contains activeSchedules integration.uid) (concat "background-color: " user.theme.rgb.primarySoft)}}>
           <img src="{{asset-helper integration=integration.uid}}" alt="">
         </div>

@@ -12,11 +12,14 @@ export function viewHelper(params, hash) {
   if(cell && hash.return == "name") {
     return cell.metric.name;
   }else if(cell && hash.return == "data") {
-    var cellData = hash.data.cells.filter(function(c) {
-      return c.id == cell.id;
-    })[0];
-    console.log(cellData);
-    if(cellData) { return cellData.values[0].value; }
+    if(hash.data) {
+      var cellData = hash.data.cells.filter(function(c) {
+        return c.id == cell.id;
+      })[0];
+      if(cellData) { return cellData.values[0].value; }
+    }else{
+      return "";
+    }
   }else{
     return cell;
   }

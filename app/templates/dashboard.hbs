@@ -1,6 +1,6 @@
 <div class="container">
   {{#if user.customer.id}}
-    {{#if (not user.account.client)}}
+    {{#if user.customer.plan.client}}
       {{command-center}}
     {{/if}}
   {{else}}
