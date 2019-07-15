@@ -6,72 +6,50 @@ export default Controller.extend({
                       application/vnd.ms-excel,\
                       image/*,\
                       .pdf",
-  status: 'start', // start, uploading, read, confirmed, mapped, imported
-  fileData: null,
+  status: 'start',
   actions: {
-    getMoreInfo() {
-      alert('stuff!');
-    },
     handleFileDrop(event) {
+      let msg;
+
       if (event[0]) {
-        console.log('save', event[0]);
+        let file = event[0]
+        if (file.size < 50000000) {
+          var formData = new FormData;
+          formData.append("file", file);
 
-        var formData = new FormData;
-        formData.append("file", event[0]);
-        this.set('formData', formData)
-        this.uploadFile()
+          this.uploadFile(formData);
 
-        // NOTES - One attempt at file encoding using FileReader
-        // 
-        // var reader = new FileReader();
-        // reader.onload = function (e) {
-        //   var data = e.target.result;
-        //   that.set('fileData', data);
-        //   that.uploadFile();
-        // };
-        // reader.readAsDataURL(event[0]);
-        
+        } else {
+          msg = 'File is too large.';
+          if(file.name.includes('.xlsx')) {
+            msg += ' Try converting your Excel file to a CSV.';
+          }
+          alert(msg)
+        }
+      } else {
+        msg = 'File could not be uploaded.';
+        alert(msg)
       }
-
-      // NOTES - original malartu implementation of error handling
-      // 
-      // if (event.length > 0) {
-      //   let file = event[0]
-      //   if (file.size < 50000000) {
-      //     this.uploadFile(event[0])
-      //   } else {
-      //     let msg = 'File is too large.';
-
-      //     if(file.name.includes('.xlsx')) {
-      //       msg += ' Try converting your Excel file to a CSV.';
-      //     }
-
-      //     alert(msg)
-      //   }
-      // } else {
-      //   let msg = 'File could not be uploaded.';
-      //   alert(msg)
-      // }
     },
     showPreviousUploads() {
       alert('previous uploads');
     }
   },
-  uploadFile() {
-    this.set('status', 'uploading');
-
+  uploadFile(formData) {
+    var self = this;
+    self.set('status', 'uploading');
     var uploadToServer = Ember.$.ajax({
       url: 'http://localhost:3000/documents',
-      data: this.get('formData'),
+      data: formData,
       cache: false,
       contentType: false,
       processData: false,
       dataType: 'json',
       type: 'POST'
     });
-
     uploadToServer.then((data) => {
-      console.log('uploaded data', data);
+      self.transitionToRoute('document-reader.confirm');
+      self.set('status', 'read');
     });
   },
   getDocumentReaderStatus() {
@@ -80,5 +58,4 @@ export default Controller.extend({
   fetchMetrics() {
 
   },
-  
 });

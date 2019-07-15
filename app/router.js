@@ -25,7 +25,9 @@ Router.map(function() {
   this.route('team');
   this.route('invite');
   this.route('consolidate');
-  this.route('document-reader');
+  this.route('document-reader', function () {
+    this.route('confirm');
+  });
 });
 
 export default Router;
