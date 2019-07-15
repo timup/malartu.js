@@ -1,0 +1,9 @@
+{{#each row as |cellText cellIndex|}}
+  {{malartu-data-table/cell
+    height=(get bodyCellHeights index)
+    text=cellText
+    contentType=(get contentTypes cellIndex)
+    fixed=(eq cellIndex 0)
+    truncate=truncate
+  }}
+{{/each}}
