@@ -1,0 +1,95 @@
+<div class="container team">
+  {{user.account.name}} Team
+
+  <div class="teamView">
+    <div class="name">Email</div>
+    <div class="view">Permission</div>
+    <div class="edit"></div>
+  </div>
+  {{#each model.permissions as |permission|}}
+    <div class="teamView">
+      <div class="name">{{permission.email}}</div>
+      <div class="view">{{permission.view}}</div>
+      <a class="edit" href="#" {{action "editUser" permission}}>Edit</a>
+    </div>
+  {{/each}}
+
+  <div class="addUser">
+    <input type="text" class="malartu-input" placeholder="Email" onkeyup={{action "findUsers" value="target.value"}}>
+    {{#each users as |user|}}
+      <div class="">
+        {{user.email}}
+        <select class="malartu-input" id="userView{{user.id}}">
+          <option value="admin">Admin</option>
+          <option value="write">Write</option>
+          <option value="read" selected=true>Read</option>
+        </select>
+        <button type="submit" name="button" {{action "addUser" user}}>Add</button>
+      </div>
+    {{/each}}
+  </div>
+
+  {{#if editingPermission}}
+    <div class="modalBackground" {{action "editUser" null}}></div>
+    <div class="modal">
+      <h4>Editing {{editingPermission.email}}</h4>
+
+      {{#if (not user.account.client)}}
+        <!-- Only show Client & Dashboards when account level -->
+        {{user.account.name}}
+        {{#if (view-helper 'owner' editingPermission.view)}}
+          <select class="malartu-input">
+            <option value="owner" selected=true>Owner</option>
+          </select>
+        {{else}}
+          <select class="malartu-input" onchange={{action (action "setCustomerPermission" editingPermission) value="target.value"}}>
+            <option value="admin" selected={{eq editingPermission.view "admin"}}>Admin</option>
+            <option value="write" selected={{eq editingPermission.view "write"}}>Write</option>
+            <option value="read" selected={{eq editingPermission.view "read"}}>Read</option>
+            <option value="none" selected={{not editingPermission.view}}>None</option>
+          </select>
+        {{/if}}
+
+        {{#if (gt clients.length 0)}}
+          <h5>Clients</h5>
+          {{#each clients as |client|}}
+            <div class="teamView">
+              <div class="name">{{client.name}}</div>
+              {{#if (view-helper 'owner' client.view)}}
+                <select class="malartu-input">
+                  <option value="owner" selected=true>Owner</option>
+                </select>
+              {{else}}
+                <select class="malartu-input" onchange={{action (action "setClientPermission" editingPermission.email client) value="target.value"}}>
+                  <option value="admin" selected={{eq client.permission.view "admin"}}>Admin</option>
+                  <option value="write" selected={{eq client.permission.view "write"}}>Write</option>
+                  <option value="read" selected={{eq client.permission.view "read"}}>Read</option>
+                  <option value="none" selected={{not client.permission.view}}>None</option>
+                </select>
+              {{/if}}
+            </div>
+          {{/each}}
+        {{/if}} <!-- clients.lenght -->
+      {{/if}} <!-- user.account.client -->
+
+      <h5>Dashboards</h5>
+      {{#each dashboards as |dashboard|}}
+        <div class="teamView">
+          <div class="name">{{dashboard.name}}</div>
+          {{#if (view-helper 'owner' dashboard.view)}}
+            <select class="malartu-input">
+              <option value="owner" selected=true>Owner</option>
+            </select>
+          {{else}}
+            <select class="malartu-input" onchange={{action (action "setDashboardPermission" editingPermission.email dashboard) value="target.value"}}>
+              <option value="admin" selected={{eq dashboard.permission.view "admin"}}>Admin</option>
+              <option value="write" selected={{eq dashboard.permission.view "write"}}>Write</option>
+              <option value="read" selected={{eq dashboard.permission.view "read"}}>Read</option>
+              <option value="none" selected={{not dashboard.permission.view}}>None</option>
+            </select>
+          {{/if}}
+        </div>
+      {{/each}}
+    </div>
+  {{/if}}
+</div>

@@ -1,0 +1,50 @@
+<div class="container invite">
+  <h4>Add User Information</h4>
+  <input type="text" class="malartu-input" value="" placeholder="Email" id="email">
+
+  <h4>Select Access</h4>
+  <a class="inviteAccess" {{action "add" "Customer" user.account.id}} style="{{if (array-contains permissions user.account.id property="id") (concat "background-color: " user.theme.rgb.primarySoft)}}" href="#" >
+    <div class="name">{{user.account.name}}</div>
+
+    <select class="malartu-input" id="customerLevel" {{action "prevent" bubbles=false}}>
+      <option value="read">Read</option>
+      <option value="write">Write</option>
+      <option value="admin">Admin</option>
+    </select>
+  </a>
+
+
+  {{#if (array-contains permissions user.account.id property="id")}}
+    <h4>Clients you Manage:</h4>
+    <!-- Only show the other account when given access to the top account -->
+    {{#each user.accounts as |account|}}
+      <a class="inviteAccess" href="#" {{action "add" "Client" account.id}} style="{{if (array-contains permissions account.id property="id") (concat "background-color: " user.theme.rgb.primarySoft)}}">
+        <div class="name">{{account.name}}</div>
+
+        <select class="malartu-input" id="clientLevel{{account.id}}" {{action "prevent" bubbles=false}}>
+          <option value="read">Read</option>
+          <option value="write">Write</option>
+          <option value="admin">Admin</option>
+        </select>
+      </a>
+    {{/each}}
+  {{/if}}
+
+  <h4>Your Dashboards:</h4>
+  {{#each dashboards.owned as |dashboard|}}
+    <a class="inviteAccess" href="#" {{action "add" "Dashboard" dashboard.id}} style="{{if (array-contains permissions dashboard.id property="id") (concat "background-color: " user.theme.rgb.primarySoft)}}">
+      <div class="name">{{dashboard.name}}</div>
+
+      <select class="malartu-input" id="dashboardLevel{{dashboard.id}}" {{action "prevent" bubbles=false}}>
+        <option value="read">Read</option>
+        <option value="write">Write</option>
+        <option value="admin">Admin</option>
+      </select>
+    </a>
+  {{/each}}
+
+
+  <div class="">
+    <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "invite"}}>Invite</button>
+  </div>
+</div>

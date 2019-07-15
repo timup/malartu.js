@@ -48,7 +48,6 @@ export default Component.extend({
       this.setSpacerHeight();
     },
     stepToIntegration: function(element) {
-      var component = this;
       this.get("ajax").request("/i2/"+element.integration+"/reports").then((response) => {
         var elements = response.reports.map(function(report) {
           return {
@@ -66,9 +65,10 @@ export default Component.extend({
       }, ()=> {
       });
     },
-    stepToMetric: function(element) {
+    stepToMetric: function(element, override = false) {
+      this.send("showFilters", null);
       var params = "report="+element.report+"&metric_id="+element.id;
-      if(element.kind == "section"){
+      if(element.kind == "section" && !override){
         if(element.filter) { params = params +"&filter="+element.filter; }
         element.url = "/i2/"+element.source+"/metrics?"+params;
         this.get("ajax").request(element.url).then((response) => {
@@ -79,7 +79,7 @@ export default Component.extend({
           this.setSpacerHeight();
         }, ()=> {
         });
-      }else if(element.column){
+      }else if(element.column && !override){
         params = "?report="+element.report+"&name="+element.name+"&source="+element.source;
         if(element.filter){ params = params+"&filter="+element.filter; }
         element.url = "/i2/"+element.source+"/columns"+params;
@@ -113,6 +113,7 @@ export default Component.extend({
       this.set("editor", false);
       // this.set("editingMetric", {});
       this.refresh();
+      this.setSpacerHeight();
     },
 
 

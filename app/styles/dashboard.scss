@@ -72,20 +72,28 @@
     margin: 5px 0px 0px 0px;
   }
   .malartu-input.full.bottom { margin: 0px 0px 10px 0px; }
-  .rows {
-    .row{
+  .rows, .columns {
+    .row, .column{
       background-color: white;
-      border: 1px solid $lightgray;
-      padding: 4px 5px;
+      // border: 1px solid $lightgray;
+      padding: 0px;
       margin: 5px 0px;
       white-space: nowrap;
       font-size: 12px;
       position: relative;
+      min-height: 15px;
       a.remove {
         position: absolute;
         top: 2px;
         color: $orange;
         right: 5px;
+      }
+      .malartu-input {
+        margin: 0px;
+        font-size: 12px;
+        padding: 2px 5px;
+        border-radius: 0px;
+        width: calc(100% - 10px);
       }
     }
   }

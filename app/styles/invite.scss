@@ -1,0 +1,11 @@
+.invite {
+  .inviteAccess {
+    display: block;
+    padding: 15px 20px 25px 25px;;
+    border: 1px solid $lightgray;
+    border-radius: $borderRadius;
+    color: $gray;
+    .name { display: inline-block; }
+    select { float: right; }
+  }
+}

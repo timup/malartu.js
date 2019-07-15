@@ -17,15 +17,14 @@ export default Component.extend({
     }
   }),
   actions: {
+    editCell: function(cellRef) { this.editCell(cellRef); },
     editObject: function(id) { this.sendAction("editObject", id); },
     sizeUp: function() {
       var size = this.get("object.size");
-      console.log(size);
       if (size < 5) { this.saveField("size", size + 1); }
     },
     sizeDown: function() {
       var size = this.get("object.size");
-      console.log(size);
       if (size > 1) { this.saveField("size", size - 1); }
     },
   },
@@ -35,7 +34,6 @@ export default Component.extend({
     object[field] = value;
     var data = { object: object };
     this.get('ajax').put('/i2/dashboards/'+sid+'/objects/'+this.get("object.id"), data).then((response) => {
-      console.log(response);
       set(this.get("object"), field, response.object[field]);
     }, ()=> {
     });

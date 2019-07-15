@@ -1,5 +1,18 @@
 .objectGrid {
   .malartuObject {
+    .numberView {
+      height: 123.5px;
+      position: relative;
+      overflow: hidden;
+      .number {
+        text-align: center;
+        font-size: 5vw;
+        position: absolute;
+        top: calc(70% - 5vw);
+        width: 100%;
+      }
+    }
+    min-height: 25px;
     display: inline-block;
     float: left;
     // 5px -2x margin
@@ -24,7 +37,7 @@
     border: 1px solid $lightergray;
     border-radius: $borderRadius;
 
-    h4 { font-size: 14px; margin: 0px 0px 2px 0px; text-align: center;}
+    h4 { font-size: 14px; margin: 5px 0px 2px 0px; text-align: center;}
     .displayPeriod {
       font-size: 10px; color: $lightgray;
       text-align: center;
@@ -33,7 +46,7 @@
     position: relative;
 
     &.mode-edit{
-      padding: 5px 0px 20px 0px;
+      // padding: 0px 0px 20px 0px;
     }
 
     .sizes, .poisitioning, .edit {
@@ -43,7 +56,7 @@
       a { display: inline-block; color: black; margin: 2px 5px; cursor: pointer; }
     }
     .edit { top: 5px; right: 10px; }
-    .poisitioning { bottom: 2px; left: 8px; display: inline-block; color: black; }
+    .poisitioning { bottom: 2px; left: 8px; display: inline-block; width: 15px ;color: black; }
   }
 }
 

@@ -1,15 +1,27 @@
 import Service from '@ember/service';
 import { inject as service } from '@ember/service';
 import { later } from '@ember/runloop';
-import { set } from '@ember/object';
+import { computed, set } from '@ember/object';
 
 export default Service.extend({
   ajax: service(),
   user: service(),
   loaded: false,
   dashboards: [],
+  owned: computed('dashboards', function() {
+    var accountID = this.get("user.account.id");
+    return this.get("dashboards").filter(function(d) {
+      return d.customer_id == accountID;
+    });
+  }),
+  shared: computed('dashboards', function() {
+    var accountID = this.get("user.account.id");
+    return this.get("dashboards").filter(function(d) {
+      return d.customer_id != accountID;
+    });
+  }),
   init: function() {
-    console.log('dashboards init');
+    this._super();
     this.fetch();
   },
   fetch: function() {

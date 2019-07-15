@@ -6,6 +6,19 @@ export default Controller.extend({
   ajax: service(),
   user: service(),
   actions: {
+    actAs: function() {
+      this.get("ajax").put("/i2/admin/customers/"+this.get("model.customer.id")+"/act").then(() => {
+        window.location.reload();
+      }, ()=> {
+      });
+    },
+    clearCache: function() {
+      var id = btoa(btoa(String(this.get("model.customer.id"))));
+      this.get("ajax").delete("/i2/cache/"+id).then(() => {
+        // TODO: toast
+      }, ()=> {
+      });
+    },
     createPlan: function (index) {
       var plan = this.get("malartuPlans")[index];
       var price = document.getElementById("createPrice"+index).value;
@@ -66,5 +79,25 @@ export default Controller.extend({
         });
       }
     },
+    setCustomerActive: function(value) {
+      var data = { customer: { active: value } };
+      this.get("ajax").put("/i2/admin/customers/"+this.get("model.customer.id"), data).then(() => {
+        window.location.reload();
+      }, ()=> {
+      });
+    },
+    setCustomerPlan: function(value) {
+      var data = { customer: { plan_id: value } };
+      this.get("ajax").put("/i2/admin/customers/"+this.get("model.customer.id"), data).then(() => {
+        window.location.reload();
+      }, ()=> {
+      });
+    },
+  },
+  setMalartuPlans: function () {
+    this.get("ajax").request("/i2/plans").then((response) => {
+      this.set("malartuPlans", response.plans);
+    }, ()=> {
+    });
   }
 });

@@ -1,5 +1,5 @@
 import EmberObject from '@ember/object';
-import NotloggedinMixin from 'frontend/mixins/notloggedin';
+import NotloggedinMixin from 'malartu-frontend/mixins/notloggedin';
 import { module, test } from 'qunit';
 
 module('Unit | Mixin | notloggedin', function() {

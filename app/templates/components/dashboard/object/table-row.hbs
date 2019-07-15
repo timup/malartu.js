@@ -1,0 +1,12 @@
+{{#each children as |child|}}
+  <div class="malartuRow columns{{max}} bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}} align-{{row.alignment}}">
+    {{#each child.values as |value|}}
+      <div class="malartuColumn {{if (gt max 1) "bordered-left"}}">
+        <div class="subColumn">{{get value 1}}</div>
+      </div>
+    {{/each}}
+  </div>
+  {{#if child.showChildren}}
+    {{dashboard/object/table-row row=row children=child.formula data=data max=max}}
+  {{/if}}
+{{/each}}

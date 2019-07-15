@@ -1,11 +1,18 @@
 {{#if (eq mode "edit")}}
   {{#if editingObject}}
-    {{dashboard/object-editor dashboard=dashboard object=editingObject doneEditingObject=(action "doneEditingObject")}}
+    {{dashboard/object-editor
+      dashboard=dashboard
+      object=editingObject
+      doneEditingObject=(action "doneEditingObject")
+      getMetrics=(action "getMetrics")
+    }}
   {{/if}}
   <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
     {{dashboard/add-object
       addMetric=(action "addMetric")
+      addSheet=(action "addSheet")
       addTable=(action "addTable")
+      addText=(action "addText")
     }}
   </div>
   <div class="addObjectSpacer" id="addObjectSpacer">
@@ -39,13 +46,15 @@
 </div>
 <div class="dashboardView">
   {{#if loaded}}
-    <div class="objectGrid">
+    <div class="objectGrid" id="objectGrid">
       {{#each dashboard.objects as |object| ~}}<!--
       -->{{dashboard/object-view
             object=object
             mode=mode
             dashboard=dashboard
             dashboardData=dashboardData
+            editingCell=editingCell
+            editCell=(action "editCell")
             editObject=(action "editObject")}}<!--
       -->{{~/each}}
     </div>

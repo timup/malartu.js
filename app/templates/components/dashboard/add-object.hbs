@@ -24,6 +24,15 @@
         <a href="#" class="element {{element.kind}}" {{action "stepToMetric" element}}>
           {{#if (eq element.kind "section")}}
             {{fa-icon "angle-double-right"}}&nbsp;
+
+            <div class="actions">
+              <a href="#" {{action "showFilters" element.name bubbles=false}}>{{fa-icon "ellipsis-h"}}</a>
+              {{#if (eq viewingFiltersFor element.name)}}
+                <div class="filters">
+                  <a href="#" {{action "stepToMetric" element true bubbles=false}}>Add Section</a>
+                </div>
+              {{/if}}
+            </div>
           {{/if}}
           {{element.name}}
         </a>

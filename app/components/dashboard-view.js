@@ -39,8 +39,8 @@ export default Component.extend({
       console.warn("No Dashboard found", component.get("sid"));
     }
   },
-  getMetrics: function() {
-    this.get('ajax').request('/i2/dashboards/'+this.get("dashboard.sid")+'/metrics').then((response) => {
+  getMetrics: function(filter = "") {
+    this.get('ajax').request('/i2/dashboards/'+this.get("dashboard.sid")+'/metrics?filter='+filter).then((response) => {
       this.set("dashboardData", response.data)
     }, ()=> {
     });
@@ -49,9 +49,26 @@ export default Component.extend({
     addMetric: function(metric) {
       metric.metric_id = metric.id;
       var row = { name: metric.name, metric: metric };
-      if(this.get("editingObject.id")){
-        this.get("ajax").post("/i2/dashboards/"+this.get("dashboard.sid")+"/objects/"+this.get("editingObject.id")+"/rows", {row: row}).then((r) => {
+      var base;
+      if(this.get("editingCell.rowID") && this.get("editingCell.columnID")) {
+        base = "/i2/dashboards/"+this.get("dashboard.sid")+"/objects/"+this.get("editingCell.objectID");
+        var rowID = this.get("editingCell.rowID");
+        var columnID = this.get("editingCell.columnID");
+        this.get("ajax").put(base+"/cells/"+rowID+"/"+columnID, { metric: metric }).then((response) => {
+          var object = this.get("dashboard.objects").filter(function(o) {
+            return o.id == response.object.id;
+          })[0];
+          this.getMetrics(this.get("editingCell.objectID")); // fetch object
+          if(object){
+            set(object, "cells", response.object.cells);
+          }
+        }, ()=> {
+        });
+      }else if(this.get("editingObject.id") && !["sheet", "text"].includes(this.get("editingObject.kind"))) {
+        base = "/i2/dashboards/"+this.get("dashboard.sid")+"/objects/"+this.get("editingObject.id");
+        this.get("ajax").post(base+"/rows", {row: row}).then((r) => {
           this.get("editingObject.rows").pushObject(r.object.rows[r.object.rows.length - 1]);
+          this.getMetrics(this.get("editingObject.id")); // fetch object
         }, ()=> {
         });
       }else{
@@ -62,10 +79,25 @@ export default Component.extend({
           this.get("dashboard.objects").pushObject(object);
           this.set("editingObject", object);
           this.get("windowView").open("rightSideNav");
+          this.getMetrics(this.get("editingObject.id")); // fetch object
         }, (error)=> {
           console.warn(error);
         });
       }
+      this.set("editingCell", null);
+    },
+    addSheet: function() {
+      var sid = this.get("dashboard.sid");
+      var params = { object: { columns: [], rows: [], name: "", kind: "sheet"} };
+      this.get('ajax').post('/i2/dashboards/'+sid+'/objects', params).then((response) => {
+        var object = response.object;
+        this.get("dashboard.objects").pushObject(object);
+        this.set("editingObject", object);
+        this.get("windowView").open("rightSideNav");
+      }, (error)=> {
+        console.warn(error);
+      });
+      this.set("editingCell", null);
     },
     addTable: function() {
       var sid = this.get("dashboard.sid");
@@ -78,6 +110,18 @@ export default Component.extend({
       }, (error)=> {
         console.warn(error);
       });
+      this.set("editingCell", null);
+    },
+    addText: function() {
+      var sid = this.get("dashboard.sid");
+      var params = { object: { kind: "text" } };
+      this.get('ajax').post('/i2/dashboards/'+sid+'/objects', params).then((response) => {
+        var object = response.object;
+        this.get("dashboard.objects").pushObject(object);
+      }, (error)=> {
+        console.warn(error);
+      });
+      this.set("editingCell", null);
     },
     delete: function() {
       if(!confirm('Are you sure? This action can not be undone')) { return true; } else{
@@ -94,12 +138,20 @@ export default Component.extend({
       this.set("editingObject", null);
       this.get("windowView").close("rightSideNav");
     },
+    editCell: function(cellRef) {
+      console.log(cellRef);
+      this.set("editingCell", cellRef);
+      this.get("windowView").close("rightSideNav");
+    },
     editObject: function(id) {
       var object = this.get("dashboard.objects").filter(function(o) {
         return id == o.id;
       })[0];
       this.set("editingObject", object);
       this.get("windowView").open("rightSideNav");
+    },
+    getMetrics: function(filter) {
+      this.getMetrics(filter);
     },
     setName: function(name) {
       if(this.get("dashboard.name") != name) {
@@ -136,28 +188,28 @@ export default Component.extend({
       this.set("showSnapshots", !this.get("showSnapshots"));
     },
   },
-  sortObjectsObserver: observer("dashboard.objects", function() { this.sortObjects(); }),
+  sortObjectsObserver: observer("dashboard.objects", "mode", function() { this.sortObjects(); }),
   sortObjects: function() {
     var sid = this.get("dashboard.sid");
-    var objectRows = document.getElementById("objectRows");
+    var objectRows = document.getElementById("objectGrid");
     var editor = this;
     if(objectRows){
       Sortable.create(objectRows, {
         animation: 150,
         sort: true,
+        handle: ".poisitioning",
         onUpdate: function() {
-          console.log("HERE");
-          // var rows = document.getElementsByClassName("objectRow");
-          // var batch = [];
-          // for (var i = 0; i < rows.length; i++) {
-          //   var row = rows[i];
-          //   batch.pushObject({id: row.getAttribute("data-row-id"), order: i + 1});
-          // }
-          // var data = { rows: batch };
-          // editor.get("ajax").put("/i2/dashboards/"+sid+"/objects/"+editor.get("object.id")+"/rows", data).then((response) => {
-          //   set(editor.get("object"), "rows", response.object.rows);
-          // }, ()=> {
-          // });
+          var rows = document.getElementsByClassName("malartuObject");
+          var batch = [];
+          for (var i = 0; i < rows.length; i++) {
+            var row = rows[i];
+            batch.pushObject({id: row.getAttribute("data-id"), order: i + 1});
+          }
+          var data = { objects: batch };
+          editor.get("ajax").put("/i2/dashboards/"+sid+"/objects", data).then((response) => {
+            // set(editor.get("object"), "rows", response.object.rows);
+          }, ()=> {
+          });
         }
       });
     }

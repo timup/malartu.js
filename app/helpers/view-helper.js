@@ -4,17 +4,18 @@ import { helper } from '@ember/component/helper';
 // view-helper "admin" "write" => false
 // view-helper "write" "write" => true
 export function viewHelper(params) {
-  console.log(params);
   var isView = params[0];
   var view = params[1];
-  if(isView == "admin") {
-    return view == "admin";
+  if(isView == "owner") {
+    return view == "owner";
+  }else if(isView == "admin") {
+    return ["owner", "admin", "sales"].includes(view);
   }else if(isView == "write"){
-    return ["admin", "write"].includes(view);
+    return ["owner", "admin", "write", "sales"].includes(view);
   }else if(isView == "read"){
-    return ["admin", "write", "read"].includes(view);
+    return ["owner", "admin", "write", "read", "sales"].includes(view);
   }else{
-    return false
+    return false;
   }
 }
 

@@ -1,51 +1,60 @@
 {{#if allowed}}
-  <div class="containerElement">
-    <div class="top" style="background-color: {{user.theme.html.primary}}">Client Details</div>
-    <div class="malartuTable">
-      <div class="malartuRow lg header dark">
-        <div class="malartuColumn"> Account </div>
-        <div class="malartuColumn"> Plan </div>
-        <div class="malartuColumn"> Status </div>
-        <div class="malartuColumn"> Owner </div>
-      </div>
-
-      {{#if (gt clients.length 0)}}
-        {{#each clients as |client|}}
-          <div class="malartuRow lg">
-            <div class="malartuColumn">{{client.name}}</div>
-            <div class="malartuColumn">{{client.plan.name}}</div>
-            <div class="malartuColumn">{{if client.active "Active" "Deactivated"}}</div>
-            <div class="malartuColumn">{{client.owner}}</div>
-          </div>
-        {{/each}}
-      {{else}}
-        <div class="malartuRow lg">
-          <div class="malartuColumn"> No clients yet...</div>
+  {{#if (view-helper 'read' user.account.view)}}
+    <div class="containerElement">
+      <div class="top" style="background-color: {{user.theme.html.primary}}">Client Details</div>
+      <div class="malartuTable">
+        <div class="malartuRow lg header dark">
+          <div class="malartuColumn"> Account </div>
+          <div class="malartuColumn"> Plan </div>
+          <div class="malartuColumn"> Status </div>
+          <div class="malartuColumn"> Trial </div>
+          <div class="malartuColumn"> Owner </div>
         </div>
-      {{/if}}
-    </div>
-  </div>
 
-  <button class="addClient mbtn full" style="background-color: {{user.theme.html.primary}}" {{action "addClient"}}>
-    Add Company to Portfolio
-  </button>
-
-
-  {{#if addingClient}}
-    <div class="modalBackground" {{action "addClient"}}></div>
-    <div class="modal center" id="newClientModal">
-      <div class="plans">
-        <h3>Add a client</h3>
-        <input class="malartu-input" id="newClientName" placeholder="Client Name">
-        <select class="malartu-input" id="newClientPlan">
-          {{#each plans as |plan|}}
-            <option value="{{plan.id}}">{{plan.name}} - $ {{plan.price}}</option>
+        {{#if (gt clients.length 0)}}
+          {{#each clients as |client|}}
+            <div class="malartuRow lg">
+              <div class="malartuColumn">{{client.name}}</div>
+              <div class="malartuColumn">{{client.plan.name}}</div>
+              <div class="malartuColumn">{{if client.active "Active" "Deactivated"}}</div>
+              <div class="malartuColumn">{{client.trial_end_at}}</div>
+              <div class="malartuColumn">{{client.owner}}</div>
+            </div>
           {{/each}}
-        </select>
-        <button class="mbtn" style="background-color: {{user.theme.html.primary}}" type="submit" {{action "createClient"}}>
-          Create
-        </button>
+        {{else}}
+          <div class="malartuRow lg">
+            <div class="malartuColumn"> No clients yet...</div>
+          </div>
+        {{/if}}
       </div>
     </div>
+  {{/if}}
+
+  {{#if (view-helper 'admin' user.account.view)}}
+    <button class="addClient mbtn full" style="background-color: {{user.theme.html.primary}}" {{action "addClient"}}>
+      Add Company to Portfolio
+    </button>
+
+
+    {{#if addingClient}}
+      <div class="modalBackground" {{action "addClient"}}></div>
+      <div class="modal center" id="newClientModal">
+        <div class="plans">
+          <h3>Add a client</h3>
+          <input class="malartu-input" id="newClientName" placeholder="Client Name">
+          <select class="malartu-input" id="newClientPlan" onchange={{action "updateSelected" value="target.value"}}>
+            {{#each plans as |plan|}}
+              <option value="{{plan.id}}">{{plan.name}} - $ {{plan.price}}</option>
+            {{/each}}
+          </select>
+          {{#if (gt trialDays 0)}}
+            Trial for <input type="number" class="malartu-input" id="trialDays" value="{{trialDays}}"> days
+          {{/if}}
+          <button class="mbtn" style="background-color: {{user.theme.html.primary}}" type="submit" {{action "createClient"}}>
+            Create
+          </button>
+        </div>
+      </div>
+    {{/if}}
   {{/if}}
 {{/if}}

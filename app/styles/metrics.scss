@@ -17,7 +17,7 @@
       font-size: 12px; line-height: 12px;
       text-align: center;
       vertical-align: top;
-      margin: 0px 5px;
+      margin: 0px 5px 5px 5px;
       padding: 15px 25px;
       font-size: 15px;
       vertical-align: middle;
@@ -113,6 +113,14 @@
         padding: 5px 15px 5px 10px;
         border-radius: $borderRadius;
         margin: 5px 1px 5px 1px;
+        position: relative;
+        .remove {
+          position: absolute;
+          top: -5px; right: -2px;
+          font-size: 10px;
+          display: none;
+        }
+        &:hover .remove { display: block; }
       }
     }
 

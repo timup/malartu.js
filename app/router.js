@@ -20,10 +20,10 @@ Router.map(function() {
 
   this.route('admin', function() {
     this.route('customers/show', {path: "customers/:id"});
-    this.route('customers', function() {
-      // this.route('show', {path: "/:id"});
-    });
+    this.route('customers');
   });
+  this.route('team');
+  this.route('invite');
 });
 
 export default Router;

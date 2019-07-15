@@ -137,6 +137,7 @@ nav.navBar {
     overflow-x: auto;
     font-size: calc(#{$topNavHeight} - 30px);
     line-height: calc(#{$topNavHeight} - 30px);
+    min-height: calc(#{$topNavHeight} - 30px);
     text-align: left;
     padding: 14px 15px;
     margin: 0px;
@@ -165,11 +166,10 @@ nav.navBar {
   &.cartoon {
     .topBar {
       border-radius: $borderRadius;
-      margin: 5px 10px;
+      margin: 15px 10px 25px 10px;
       width: calc(100% - 20px);
       height: 15px;
       background-color: $lightgray;
-      margin-bottom: 25px;
     }
 
     .bar {
