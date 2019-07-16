@@ -1,0 +1,37 @@
+<div class={{if labelHidden "Malartu-Labelled--hidden"}} data-test-labelled={{dataTestLabelled}}>
+  {{#if label}}
+    <div class="Malartu-Labelled__LabelWrapper">
+      {{#malartu-label
+        id=id
+        hidden=false
+      }}
+        {{label}}
+      {{/malartu-label}}
+
+      {{#if action}}
+        {{malartu-button
+          plain=true
+          text=action.text
+          disabled=action.disabled
+          loading=action.loading
+          accessibilityLabel=action.accessibilityLabel
+          onClick=(action action.onAction)
+        }}
+      {{/if}}
+    </div>
+  {{/if}}
+
+  {{yield}}
+
+  {{#if shouldRenderError}}
+    <div data-test-labelled-error class="Malartu-Labelled__Error">
+      {{malartu-inline-error message=error fieldID=id}}
+    </div>
+  {{/if}}
+
+  {{#if helpText}}
+    <div data-test-label-help-text id={{helpTextId}} class="Malartu-Labelled__HelpText">
+      {{render-content helpText}}
+    </div>
+  {{/if}}
+</div>

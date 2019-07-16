@@ -42,7 +42,7 @@
       onclick={{action onClick}}
     >
       {{#if editing}}
-        <input type="text" />
+        <input type="text" value={{text}} />
       {{else}}
         {{render-content text}}
       {{/if}}
