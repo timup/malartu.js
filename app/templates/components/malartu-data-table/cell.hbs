@@ -35,10 +35,24 @@
     </th>
   {{/if}}
 {{else}}
-  <td
-    class={{cellClassNames}}
-    style={{style}}
-  >
-    {{render-content text}}
-  </td>
+  {{#if editable}}
+    <td
+      class={{cellClassNames}}
+      style={{style}}
+      onclick={{action onClick}}
+    >
+      {{#if editing}}
+        <input type="text" />
+      {{else}}
+        {{render-content text}}
+      {{/if}}
+    </td>
+  {{else}}
+    <td
+      class={{cellClassNames}}
+      style={{style}}
+    >
+      {{render-content text}}
+    </td>
+  {{/if}}
 {{/if}}

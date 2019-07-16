@@ -59,6 +59,13 @@ export default Component.extend({
    */
   truncate: false,
 
+  /**
+   * @property editable
+   * @type {boolean[]}
+   * @public
+   */
+  editable: null,
+
   'data-test-data-table-row': true,
 
   /**

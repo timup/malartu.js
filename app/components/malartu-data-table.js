@@ -96,6 +96,16 @@ export default Component.extend(
     sortable: null,
 
     /**
+     * List of booleans, which maps to whether editing is enabled or not for each column.
+     * Defaults to false for all columns.
+     *
+     * @property editable
+     * @type {boolean[]}
+     * @public
+     */
+    editable: null,
+
+    /**
      * The direction to sort the table rows on first click or keypress of a sortable column heading.
      * Defaults to ascending.
      *

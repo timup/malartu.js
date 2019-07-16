@@ -71,6 +71,22 @@ export default Component.extend({
   footer: false,
 
   /**
+   * @property editable
+   * @type {boolean}
+   * @default false
+   * @public
+   */
+  editable: false,
+
+  /**
+   * @property editing
+   * @type {boolean}
+   * @default false
+   * @public
+   */
+  editing: false,
+
+  /**
    * @property sorted
    * @type {boolean}
    * @default false
@@ -109,11 +125,22 @@ export default Component.extend({
   onSort() {},
 
   /**
+   * @property onClick
+   * @type {function}
+   * @public
+   */
+  onClick: function(event) {
+    this.set('editing', true);
+    return event.stopPropagation();
+  },
+
+  /**
    * @property cellClassNames
    * @type {String}
    * @private
    */
   cellClassNames: computed(
+    'editable',
     'fixed',
     'truncate',
     'header',
@@ -126,6 +153,7 @@ export default Component.extend({
       let classNames = ['Malartu-DataTable__Cell'];
 
       let {
+        editable,
         fixed,
         truncate,
         header,
@@ -135,6 +163,7 @@ export default Component.extend({
         sorted,
         sortable,
       } = this.getProperties(
+        'editable',
         'fixed',
         'truncate',
         'header',
@@ -144,6 +173,10 @@ export default Component.extend({
         'sorted',
         'sortable'
       );
+
+      if (editable) {
+        classNames.push('Malartu-DataTable__Cell--editable');
+      }
 
       if (fixed) {
         classNames.push('Malartu-DataTable__Cell--fixed');
@@ -271,4 +304,29 @@ export default Component.extend({
       return `sort by ${sorted ? oppositeDirection : direction}`;
     }
   ).readOnly(),
+
+  /**
+   * @property innerTextField
+   * @type {Component}
+   * @public
+   */
+  innerTextField: Ember.TextField.extend({
+    typeBinding: 'parentView.type',
+    valueBinding: 'parentView.text',
+    didInsertElement: function() {
+      return this.$().focus();
+    },
+    focusOut: function() {
+      return this.set('parentView.editing', false);
+    }
+  }),
+
+  /**
+   * @property onRowContentDidChange
+   * @type {Function}
+   * @public
+   */
+  // onRowContentDidChange: Ember.observer(function() {
+  //   return this.set('editing', false);
+  // }).observes('row.content'),
 });
