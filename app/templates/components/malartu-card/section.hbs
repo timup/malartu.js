@@ -1,0 +1,15 @@
+{{#with (component "malartu-card/section-header") as |headerComponent|}}
+  {{#if title}}
+    {{component headerComponent title=title}}
+  {{/if}}
+
+  {{#if hasBlock}}
+    {{yield
+      (hash
+        header=headerComponent
+      )
+    }}
+  {{else}}
+    {{text}}
+  {{/if}}
+{{/with}}
