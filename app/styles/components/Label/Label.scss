@@ -1,0 +1,15 @@
+.Malartu-Label {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.Malartu-Label--hidden {
+  @include visually-hidden;
+}
+
+.Malartu-Label__Text {
+  @include text-style-body;
+  display: block;
+  flex: 1 1 auto;
+  color: currentColor;
+  -webkit-tap-highlight-color: transparent;
+}
