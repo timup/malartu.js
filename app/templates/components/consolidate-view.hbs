@@ -1,12 +1,12 @@
 <div class="chartOfAccounts">
   <div class="schedule" style="background-color: {{user.theme.html.primary}}"><h4>{{filter}}</h4></div>
-  {{#if (eq mode "grouping")}}
-    <div class="moveTo">
+  <div class="moveTo">
+    {{#if (eq mode "grouping")}}
       <button type="button" {{action "toggleGroupTitles"}}>Move to Group</button>
       {{#if showGroupTitles}}
         <div class="modalBackground" {{action "toggleGroupTitles"}}></div>
-        <div class="groupTitles">
-          <a href="#" {{action "moveTo" null}}>Top Level</a>
+        <div class="groupTitles smallScrollX">
+          <a href="#" {{action "moveTo" null}} class="in-gray">Top Level</a>
           {{#each sortedCustomMetrics as |custom|}}
             {{consolidate/nested-title-view
               customMetrics=customMetrics
@@ -19,8 +19,8 @@
           {{/each}}
         </div>
       {{/if}}
-    </div>
-  {{/if}}
+    {{/if}}
+  </div>
 
   <div class="metrics">
     {{#each sortedCustomMetrics as |custom formulaIndex|}}
@@ -50,6 +50,8 @@
     filter=filter
     index=index
     mode=mode
+    reloadSort=reloadSort
+    reloadUnmapped=reloadUnmapped
     addAsCustomMetric=(action "addAsCustomMetric")
     updateCustomMetric=(action "updateCustomMetric")
     forClient=(action "forClient")

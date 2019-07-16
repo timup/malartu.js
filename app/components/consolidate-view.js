@@ -6,6 +6,7 @@ import { computed, set } from '@ember/object';
 export default Component.extend({
   ajax: service(),
   random: service(),
+  spacer: service(),
   user: service(),
   editing: [],
   steps: [],
@@ -22,23 +23,37 @@ export default Component.extend({
     });
   },
   actions: {
-    addAsCustomMetric: function(metric) {
+    addAsCustomMetric: function(metric, index) {
+      var last = this.get("sortedCustomMetrics").sortBy("order")[this.get("sortedCustomMetrics").length - 1] || {order: 0};
+      var formula = [];
+      for (var i = 0; i < this.get("clients").length; i++) {
+        if(index == i) {
+          var client = this.get("clients")[i];
+          formula.pushObject({
+            id: metric.id,
+            name: client.name + " " +metric.name,
+            type: "metric"
+          });
+        }else{
+          formula.pushObject({
+            name: "0",
+            type: "number"
+          });
+        }
+      }
       var customMetric = {
         name: metric.name,
         function: "sum",
-        formula: [{
-          id: metric.id,
-          name: metric.name,
-          type: "metric"
-        }]
+        formula: formula,
+        order: last.order + 1
       };
-      this.create(customMetric)
+      this.create(customMetric);
     },
     addClient: function() {
       this.set("addingClient", !this.get("addingClient"));
     },
     createCustomMetric: function() {
-      var last = this.get("customMetrics").sortBy("order")[this.get("customMetrics").length - 1] || {order: 0};
+      var last = this.get("sortedCustomMetrics").sortBy("order")[this.get("sortedCustomMetrics").length - 1] || {order: 0};
       var customMetric = {
         name: "",
         function: "sum",
@@ -49,7 +64,7 @@ export default Component.extend({
     },
     forClient: function(client) {
       this.set("editingClient", client);
-      this.setSpacerHeight();
+      this.get("spacer").setHeight();
     },
     // Move Editing metrics into metric
     // metric - can be null for top level
@@ -103,8 +118,8 @@ export default Component.extend({
           this.save(metric);
           set(before, "order", currentOrder);
           this.save(before);
-          this.set("reloadSort", this.get("random").hex(10));
         }
+        this.set("reloadSort", this.get("random").hex(10));
       }
     },
     moveDown: function(metric) {
@@ -157,10 +172,8 @@ export default Component.extend({
           }
         }
       }
-      this.get("ajax").put("/i2/custom_metrics/"+customMetric.id+"?consolidate="+this.get("filter"), {function: customMetric.function, formula: formula}).then((response) => {
-        set(customMetric, "formula", response.custom_metric.formula);
-      }, ()=> {
-      });
+      set(customMetric, "formula", formula);
+      this.save(customMetric);
     },
     updateName: function(customMetric) {
       var data = {name: customMetric.name, function: customMetric.function, formula: customMetric.formula}
@@ -186,20 +199,8 @@ export default Component.extend({
     this.get("ajax").put("/i2/custom_metrics/"+customMetric.id+"?consolidate="+this.get("filter"), customMetric).then((response) => {
       set(customMetric, "formula", response.custom_metric.formula);
       set(customMetric, "formulaString", response.custom_metric.formulaString);
+      this.set("reloadUnmapped", this.get("random").hex(10));
     }, ()=> {
     });
-  },
-  setSpacerHeight: function() {
-    later((function() {
-      var spacer = document.getElementById("addObjectSpacer");
-      var addObjects = document.getElementById("dashboardAddObjects");
-      if(spacer){
-        if(addObjects && addObjects.offsetHeight){
-          spacer.style.height = addObjects.offsetHeight + 'px';
-        }else{
-          spacer.style.height = '10px';
-        }
-      }
-    }), 100);
   },
 });

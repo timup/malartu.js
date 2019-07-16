@@ -3,11 +3,9 @@
     <div class="name grayedout smallScrollX" data-metric={{metric.name}}></div>
   </div>
 {{else}}
-  <a href="#" {{action "editMetricFor" customMetric}}>
-    <div class="metric">
-      <div class="name smallScrollX" id="formula{{client.id}}m{{metric.id}}" data-name={{consolidate-helper formula=customMetric.formula index=index}} data-id={{consolidate-helper formula=customMetric.formula index=index return="id"}}>
-        {{consolidate-helper formula=customMetric.formula index=index}}
-      </div>
+  <a href="#" {{action "editMetricFor" customMetric}} class="metric hover">
+    <div class="name smallScrollX" id="formula{{client.id}}m{{metric.id}}" data-name={{consolidate-helper formula=customMetric.formula index=index}} data-id={{consolidate-helper formula=customMetric.formula index=index return="id"}}>
+      {{consolidate-helper formula=customMetric.formula index=index}}
     </div>
   </a>
 {{/if}}

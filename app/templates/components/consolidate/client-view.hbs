@@ -1,11 +1,26 @@
 {{#if (and (eq editingClient.id client.id) (gt steps.length 0))}}
-  <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
-    {{dashboard/add-object
-      steps=steps
-      addMetric=(action "addMetric")
-      filter=(concat "client_id=" client.id)
-    }}
-  </div>
+  {{#if showUnmapped}}
+    <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
+      <div class="addObjects" id="addObjects">
+        <h4 style="margin: 0">Unmapped Metrics</h4>
+        {{#each allMetrics as |metric|}}
+          {{#if (array-contains unmapped metric)}}
+            <a href="#" class="element metric" {{action "addMetric" metric}}>
+              {{metric.name}}
+            </a>
+          {{/if}}
+        {{/each}}
+      </div>
+    </div>
+  {{else}}
+    <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
+      {{dashboard/add-object
+        steps=steps
+        addMetric=(action "addMetric")
+        filter=(concat "client_id=" client.id)
+      }}
+    </div>
+  {{/if}}
 {{/if}}
 
 <div class="clientView">
@@ -19,15 +34,23 @@
       {{#link-to "schedules" (query-params filter=(concat "client_id=" client.id))}}Add Schedule{{/link-to}}
     {{/if}}
   </div>
+  <a class="unmapped" href="#" {{action "toggleUnmappedMetrics"}}>
+    {{#if (gt unmapped.length 0)}}
+      {{fa-icon "stop-circle" class="in-orange"}} {{unmapped.length}} unmapped metrics
+    {{else}}
+      {{fa-icon "check" style=(concat "color: " user.theme.html.primary)}}
+    {{/if}}
+  </a>
+
   <div class="metrics">
     {{#each sortedCustomMetrics as |custom|}}
       {{#if custom.top_level}}
         {{consolidate/nested-formula-view
           client=client
           customMetrics=customMetrics
+          index=index
           metric=custom
           mode=mode
-          index=index
           editMetricFor=(action "editMetricFor")
         }}
       {{/if}}

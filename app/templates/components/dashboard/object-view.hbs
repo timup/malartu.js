@@ -32,11 +32,13 @@
   {{/if}}
 
   {{#if (eq mode "edit")}}
-    <div class="sizes">
-      <a href="#" {{action "sizeDown"}}>{{fa-icon "minus"}}</a>
-      <a href="#" {{action "sizeUp"}}>{{fa-icon "plus"}}</a>
+    <div class="actions">
+      <a href="#" class="poisitioning">{{fa-icon "arrows-alt"}}</a>
+      
+      <div class="sizes">
+        <a href="#" {{action "sizeDown"}}>{{fa-icon "minus"}}</a>
+        <a href="#" {{action "sizeUp"}}>{{fa-icon "plus"}}</a>
+      </div>
     </div>
-
-    <a href="#" class="poisitioning">{{fa-icon "arrows-alt"}}</a>
   {{/if}}
 </div>

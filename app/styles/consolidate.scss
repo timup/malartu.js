@@ -17,12 +17,13 @@
   .chartOfAccounts {
     margin: 0px 50px 50px 0px; vertical-align: top;
     .moveTo {
+      height: 32px;
+      overflow: visible;
       position: relative;
-      display: inline-block;
       .groupTitles {
         position: absolute;
         top: 10px;
-        left: 105%;
+        left: 65%;
         width: 125px;
         background-color: white;
         box-shadow: $mdepth-4;
@@ -30,8 +31,10 @@
         border-radius: $borderRadius;
         z-index: $zindex3;
         padding: 10px 15px;
+        overflow-x: auto;
         .title {
           display: block;
+          white-space: nowrap;
           @for $i from 2 through 18 {
             &.indent#{$i} {
               padding-left: ($i - 1) * $indent;
@@ -61,13 +64,22 @@
       color: white;
       a { color: white; }
       &.mode-grouping{
-        margin-bottom: 41px;
+        // margin-bottom: 41px;
       }
     }
+    .unmapped {
+      display: block;
+      height: 16px;
+      white-space: nowrap;
+      font-size: 12px;
+      border: 1px solid $lightgray;
+      padding: 7px 0px;
+      text-align: center;
+    }
     .metrics {
-      margin-top: 20px;
       vertical-align: top;
       .metric{
+        display: block;
         .name{
           border: 1px solid $lightgray;
           height: 30px;

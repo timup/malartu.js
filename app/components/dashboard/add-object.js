@@ -22,7 +22,7 @@ export default Component.extend({
   elementsFrom: function(response) {
     return response.elements || response.schedules ||
             response.metrics || response.custom_metrics ||
-            response.user_defined_metrics
+            response.user_defined_metrics || response.sections;
   },
   actions: {
     stepBackTo: function(index) {
@@ -54,6 +54,7 @@ export default Component.extend({
       this.setSpacerHeight();
     },
     stepToIntegration: function(element) {
+      var addObject = this;
       var url = this.withFilter("/i2/"+element.integration+"/reports");
       this.get("ajax").request(url).then((response) => {
         var elements = response.reports.map(function(report) {
@@ -61,10 +62,10 @@ export default Component.extend({
             name: report.name,
             filters: report.filters,
             type: "dropdown",
-            url: this.withFilter("/i2/"+element.integration+"/metrics?report="+report.name)
+            url: addObject.withFilter("/i2/"+element.integration+"/metrics?report="+report.name)
           };
         });
-        var step = {name: element.name, url: this.withFilter(element.url), elements: elements};
+        var step = {name: element.name, url: addObject.withFilter(element.url), elements: elements};
         this.set("step", step);
         this.get("steps").pushObject(step);
         this.set("elements", elements);
@@ -139,9 +140,7 @@ export default Component.extend({
     var steps = this.get("steps");
     var step = steps[steps.length - 1];
     this.get("ajax").request(step.url).then((response) => {
-      var elements = response.elements || response.schedules ||
-                      response.metrics || response.custom_metrics ||
-                      response.user_defined_metrics;
+      var elements = this.elementsFrom(response);
       set(step, "elements", elements);
       this.set("elements", elements);
     }, ()=> {
@@ -159,8 +158,12 @@ export default Component.extend({
     }), 100);
   },
   withFilter: function(url) {
-    var char = "?";
-    if(url.includes("?")) { char = "&"; }
-    return url+char+this.get("filter");
+    if(url) {
+      var char = "?";
+      if(url.includes("?")) { char = "&"; }
+      return url+char+this.get("filter");
+    } else {
+      return "";
+    }
   },
 });

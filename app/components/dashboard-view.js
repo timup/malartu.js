@@ -6,6 +6,7 @@ export default Component.extend({
   ajax: service(),
   dashboards: service(),
   router: service(),
+  spacer: service(),
   user: service(),
   windowView: service(),
   loaded: false,
@@ -181,6 +182,7 @@ export default Component.extend({
         this.send("doneEditingObject");
       }
       this.set("mode", mode);
+      this.get("spacer").setHeight();
     },
     togglePermissions: function() {
       this.set("showPermissions", !this.get("showPermissions"));
