@@ -11,7 +11,6 @@ export default Component.extend({
     this.get("ajax").request("/i2/dashboards/"+this.get("model.sid")+"/snapshots/"+this.get("model.id")).then((response) => {
       this.set("snapshot", response.snapshot);
       this.set("view", response.view);
-      console.log(response.theme);
       this.get("user").set("theme", response.theme);
       this.set("loaded", true);
     }, ()=> {

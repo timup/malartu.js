@@ -62,9 +62,7 @@ export default Component.extend({
       }
       var filter = "";
       if(this.get("filter") && this.get("filter").length > 0) { filter = "?"+this.get("filter"); }
-      console.log(data, filter);
       this.get('ajax').post('/i2/schedules/'+this.get('schedule.integration')+'/repull'+filter, data).then((response) => {
-        console.log(response);
       }, () => {
       });
     },

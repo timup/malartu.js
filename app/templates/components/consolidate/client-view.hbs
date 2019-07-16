@@ -9,22 +9,28 @@
 {{/if}}
 
 <div class="clientView">
-  <div class="schedule mode-{{mode}}">
+  <div class="schedule mode-{{mode}}" style="background-color: {{user.theme.html.primary}}">
     {{#if schedule}}
       {{#link-to "schedules/show" schedule.integration (query-params filter=(concat "client_id=" client.id))}}
         <img src="{{asset-helper integration=schedule.integration}}" alt="">
+        <div class="">{{client.name}}</div>
       {{/link-to}}
     {{else}}
       {{#link-to "schedules" (query-params filter=(concat "client_id=" client.id))}}Add Schedule{{/link-to}}
     {{/if}}
   </div>
   <div class="metrics">
-    {{#each customMetrics as |custom|}}
-      <a href="#" {{action "editMetricFor" custom}}>
-        <div class="metric">
-          <div class="name smallScrollX">{{consolidate-helper formula=custom.formula index=index}}</div>
-        </div>
-      </a>
+    {{#each sortedCustomMetrics as |custom|}}
+      {{#if custom.top_level}}
+        {{consolidate/nested-formula-view
+          client=client
+          customMetrics=customMetrics
+          metric=custom
+          mode=mode
+          index=index
+          editMetricFor=(action "editMetricFor")
+        }}
+      {{/if}}
     {{/each}}
   </div>
 </div>

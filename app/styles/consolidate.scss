@@ -1,4 +1,5 @@
 .consolidate {
+  $indent: 15px;
   position: relative;
   padding-top: 55px;
   .modes {
@@ -29,8 +30,22 @@
         border-radius: $borderRadius;
         z-index: $zindex3;
         padding: 10px 15px;
-        a { display: block; }
+        .title {
+          display: block;
+          @for $i from 2 through 18 {
+            &.indent#{$i} {
+              padding-left: ($i - 1) * $indent;
+            }
+          }
+        }
       }
+    }
+    .ordering {
+      a { display: inline-block; }
+      width: 50px;
+      position: absolute;
+      top: 5px;
+      left: 105%;
     }
 
   }
@@ -39,9 +54,12 @@
     width: 150px;
     vertical-align: top;
     .schedule {
-      img { width: 100px; margin: 0 auto; position: relative;}
+      img { width: 70px; margin: 0 auto; position: relative;}
       height: 70px;
       border: 1px solid $lightgray;
+      text-align: center;
+      color: white;
+      a { color: white; }
       &.mode-grouping{
         margin-bottom: 41px;
       }
@@ -64,6 +82,7 @@
             width: calc(100% - 2px);
             border: 0px;
           }
+          &.grayedout { background-color: $lightergray; cursor: not-allowed;}
         }
         position: relative;
         .groupCheckbox {
@@ -74,6 +93,12 @@
           height: 15px;
           border-radius: 50px;
           border: 1px solid $gray;
+        }
+        @for $i from 2 through 18 {
+          &.indent#{$i} .name input {
+            padding-left: ($i - 1) * $indent;
+            width: calc(146px - ((#{$i} - 1) * #{$indent}));
+          }
         }
       }
     }

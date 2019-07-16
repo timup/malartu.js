@@ -1,17 +1,20 @@
 <div class="chartOfAccounts">
-  <div class="schedule">{{filter}}</div>
+  <div class="schedule" style="background-color: {{user.theme.html.primary}}"><h4>{{filter}}</h4></div>
   {{#if (eq mode "grouping")}}
     <div class="moveTo">
       <button type="button" {{action "toggleGroupTitles"}}>Move to Group</button>
       {{#if showGroupTitles}}
-        <div class="modalBackground" {{action "toggleGroupTitles"}}> </div>
+        <div class="modalBackground" {{action "toggleGroupTitles"}}></div>
         <div class="groupTitles">
-          {{#each customMetrics as |custom|}}
+          <a href="#" {{action "moveTo" null}}>Top Level</a>
+          {{#each sortedCustomMetrics as |custom|}}
             {{consolidate/nested-title-view
+              customMetrics=customMetrics
               metric=custom
               mode=mode
-              index=1
+              indent=1
               editing=editing
+              moveTo=(action "moveTo")
             }}
           {{/each}}
         </div>
@@ -20,17 +23,23 @@
   {{/if}}
 
   <div class="metrics">
-    {{#each customMetrics as |custom|}}
+    {{#each sortedCustomMetrics as |custom formulaIndex|}}
       {{consolidate/nested-view
+        customMetrics=customMetrics
         metric=custom
         mode=mode
         editing=editing
+        indent=1
+        currentIndex=formulaIndex
+        saveMetric=(action "saveMetric")
+        sendMoveDown=(action "moveDown")
+        sendMoveUp=(action "moveUp")
         toggleMetricEditing=(action "toggleMetricEditing")
         updateName=(action "updateName")
       }}
     {{/each}}
   </div>
-  <a href="#" {{action "createCustomMetric"}} class="addMetric">Add Metric</a>
+  <a href="#" {{action "createCustomMetric"}} class="addMetric center">+ Add Metric</a>
 </div>
 
 {{#each clients as |client index|}}
@@ -48,7 +57,7 @@
 {{/each}}
 
 <div class="clientView">
-  <div class="schedule"><a href="#" {{action "addClient"}}>Add Client</a></div>
+  <div class="schedule"><a href="#" {{action "addClient"}} style="color:black"><h4>+ Add Client</h4></a></div>
 </div>
 
 {{#if addingClient}}

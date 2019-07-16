@@ -1,5 +1,6 @@
 import Component from '@ember/component';
 import { inject as service } from '@ember/service';
+import { computed } from '@ember/object';
 
 export default Component.extend({
   ajax: service(),
@@ -19,6 +20,10 @@ export default Component.extend({
     }, ()=> {
     });
   },
+  sortedCustomMetrics: computed("customMetrics", "customMetrics.length", function() {
+    var cms = this.get("customMetrics") || [];
+    return cms.filter(function(cm) { return cm.top_level; }).sortBy("order");
+  }),
   actions: {
     addMetric: function(metric) {
       if(this.get("editingCustomMetric")){

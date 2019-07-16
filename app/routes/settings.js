@@ -6,7 +6,6 @@ export default Route.extend(NotLoggedIn, {
   ajax: service(),
   model: function() {
     return this.get("ajax").request("/i2/customer").then((r) => {
-      console.log(r);
       return r;
     }, ()=> {
     });

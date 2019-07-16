@@ -38,7 +38,6 @@ export default Component.extend({
       var data = {};
       data[field] = this.get("schedule")[field];
       this.get("ajax").put("/i2/schedules/"+this.get("integration")+this.filterParam(), data).then((response) => {
-        console.log(response);
       }, ()=> {
       });
     },

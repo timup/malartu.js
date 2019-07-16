@@ -142,7 +142,6 @@ export default Component.extend({
       this.get("windowView").close("rightSideNav");
     },
     editCell: function(cellRef) {
-      console.log(cellRef);
       this.set("editingCell", cellRef);
       this.get("windowView").close("rightSideNav");
     },
@@ -170,7 +169,6 @@ export default Component.extend({
         objects: this.get("dashboard.objects"),
       };
       this.get('ajax').post("/i2/dashboards/"+this.get("dashboard.sid")+"/snapshot", data).then((response) => {
-        console.log(response);
         this.get("router").transitionTo("/dashboards/"+this.get("dashboard.sid")+"/s/"+response.snapshot.sid);
       }, ()=> {
       });

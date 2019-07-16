@@ -52,7 +52,6 @@ export default Component.extend({
       var bincr = this.get("object.display_increment");
       if(bincr != response.object.display_increment) {
         // Reload Metrics
-        console.log("HERE");
         this.getMetrics(this.get("object.id"));
       }
       set(this.get("object"), field, response.object[field]);
