@@ -138,6 +138,16 @@ export default Component.extend(
     onSort(/* headingIndex, direction */) {},
 
     /**
+     * Callback fired when an editable cell changes
+     * 
+     * @property onSort
+     * @type {function}
+     * @default no-op
+     * @public
+     */
+    onCellChange() {},
+
+    /**
      * @property collapsed
      * @type {boolean}
      * @default false

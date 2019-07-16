@@ -66,6 +66,14 @@ export default Component.extend({
    */
   editable: null,
 
+  /**
+   * @property onSort
+   * @type {function}
+   * @default no-op
+   * @public
+   */
+  onCellChange() {},
+
   'data-test-data-table-row': true,
 
   /**

@@ -42,7 +42,12 @@
       onclick={{action onClick}}
     >
       {{#if editing}}
-        <input type="text" value={{text}} />
+        {{malartu-text-field 
+          label=text
+          labelHidden=true
+          value=text
+          onChange=(action onCellChange)
+        }}
       {{else}}
         {{render-content text}}
       {{/if}}

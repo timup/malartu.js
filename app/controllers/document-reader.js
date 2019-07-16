@@ -33,6 +33,9 @@ export default Controller.extend({
     },
     showPreviousUploads() {
       alert('previous uploads');
+    },
+    testAction() {
+      console.log('test fired');
     }
   },
   uploadFile(formData) {

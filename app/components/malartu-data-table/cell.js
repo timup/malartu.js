@@ -125,6 +125,14 @@ export default Component.extend({
   onSort() {},
 
   /**
+   * @property onSort
+   * @type {function}
+   * @default no-op
+   * @public
+   */
+  onCellChange() {},
+
+  /**
    * @property onClick
    * @type {function}
    * @public
