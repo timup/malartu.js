@@ -50,7 +50,8 @@ export default Component.extend({
     var overrides = ["alignment", "barType", "decimalPlaces", "numberType", "showGoal"];
     this.get('ajax').put('/i2/dashboards/'+sid+'/objects/'+this.get("object.id"), data).then((response) => {
       var bincr = this.get("object.display_increment");
-      if(bincr != response.object.display_increment) {
+      var bperiod = this.get("object.period");
+      if(bincr != response.object.display_increment || bperiod != response.object.period) {
         // Reload Metrics
         this.getMetrics(this.get("object.id"));
       }

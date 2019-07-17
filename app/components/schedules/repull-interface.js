@@ -57,7 +57,7 @@ export default Component.extend({
       }else{
         data = {
           from: document.getElementById('pullStart').value,
-          to: document.getElementById('pullEnd').values
+          to: document.getElementById('pullEnd').value
         };
       }
       var filter = "";

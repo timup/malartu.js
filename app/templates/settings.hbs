@@ -14,7 +14,12 @@
       <div class="containerElement">
         <div class="top" style="background-color: {{user.theme.html.primary}}">Billing</div>
         <div class="body padded">
-          Current Plan: <b>{{model.customer.plan.name}}</b>
+          <div>Current Plan: <b>{{model.plan.name}}</b></div>
+          <div>
+            <small style="font-size: 12px;">
+            Current Monthly Cost: ${{math-helper model.today 100 operator ="/"}}
+          </small>
+          </div>
 
           <div>
             <small style="font-size: 10px;">

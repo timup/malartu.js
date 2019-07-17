@@ -8,13 +8,13 @@ export default Service.extend({
   user: service(),
   loaded: false,
   dashboards: [],
-  owned: computed('dashboards', function() {
+  owned: computed('dashboards.length', function() {
     var accountID = this.get("user.account.id");
     return this.get("dashboards").filter(function(d) {
       return d.customer_id == accountID;
     });
   }),
-  shared: computed('dashboards', function() {
+  shared: computed('dashboards.length', function() {
     var accountID = this.get("user.account.id");
     return this.get("dashboards").filter(function(d) {
       return d.customer_id != accountID;

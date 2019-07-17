@@ -3,13 +3,14 @@ $subColumnWidth: 55px;
 .malartuTable {
   white-space: nowrap;
   position: relative;
+  &.full { width: 100%; }
 
   .tableFrozen {
     position: absolute;
     top: 0px; left: 0px;
     width: $fixedColumnWidth;
-    .malartuRow {
-      .malartuColumn {
+    .malartuRow, tr {
+      .malartuColumn, td {
         width:$fixedColumnWidth;
         overflow-x: auto;
         overflow-y: hidden;
@@ -50,27 +51,24 @@ $subColumnWidth: 55px;
     }
   }
   &.striped {
-    .malartuRow:nth-of-type(2n){
-      .malartuColumn { background-color: $lightergray; }
+    .malartuRow:nth-of-type(2n), tr:nth-of-type(2n - 1){
+      .malartuColumn, td { background-color: $lightergray; }
     }
   }
-  .malartuRow{
+  div.malartuRow {
     display: grid;
     grid-auto-flow: column;
     grid-gap: 0px;
-    // grid-template-columns: auto;
+  }
+  .malartuRow, tr{
     &.lg { font-size: 16px; padding: 5px 0px ;}
     background-color: white;
-
     &.header { font-weight: bold; &.dark { background-color: $lightergray; } }
-    .malartuColumn{
+    .malartuColumn, td, th{
       padding: 5px 5px;
       font-size: 12px;
       min-width: 65px;
       height: 15px;
-
-      // display: inline-block;
-      // display: grid;
       grid-auto-flow: column;
       grid-gap: 0px;
       grid-template-columns: auto;
@@ -91,7 +89,6 @@ $subColumnWidth: 55px;
         min-width: $subColumnWidth * $i;
       }
     }
-
   }
   &.dynamic {
     .malartuRow {

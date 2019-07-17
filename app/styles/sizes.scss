@@ -52,7 +52,6 @@
     .actions, .edit {
       position: absolute;
       font-size: 14px;
-      left: 8px;
       a { display: inline-block; color: black; margin: 2px 5px; cursor: pointer; }
     }
     .edit { top: 5px; right: 10px; }
@@ -74,20 +73,3 @@
     // .poisitioning { top: 100%; left: 8px; display: inline-block; width: 15px ;color: black; }
   }
 }
-
-
-
-
-// .malartuObject {
-//   $margin: 5px;
-//   $dashboardMargin: 0px;
-//   margin: $margin 0px;
-//
-//   border: 1px solid $lightergray;
-//   border-radius: $borderRadius;
-//
-//   display: inline-block;
-//   vertical-align: top;
-//   padding: 5px 0px 10px 0px;
-//
-// }

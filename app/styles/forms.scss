@@ -21,6 +21,10 @@ select.malartu-input{
   height: 35px;
   &.thin, &.short { height: 29px; }
 }
+label {
+  display: block;
+  font-size: 12px;
+}
 
 
 .inputGrouped {
