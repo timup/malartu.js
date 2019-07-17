@@ -1,0 +1,5 @@
+<div class="toasts no-select">
+  {{#each toast.toasts as |toast|}}
+    <div class="toast" {{action "removeToast" toast.id}}>{{toast.message}}</div>
+  {{/each}}
+</div>
