@@ -7,6 +7,7 @@
 
 
 @import "admin";
+@import "consolidate";
 @import "dashboard";
 @import "forms";
 @import "invite";
@@ -54,4 +55,8 @@ h1, h2, h3, h4, h5, h6{
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
+}
+
+.center {
+  text-align: center;
 }

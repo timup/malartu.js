@@ -11,7 +11,7 @@ a {
   // Gets rid of tap active state
   -webkit-tap-highlight-color: transparent;
   &.hover:hover{
-    background-color: rgba(255,255,255,0.5);
+    background-color: rgba(222,222,222,0.5);
   }
   &.block { display: block; }
 }

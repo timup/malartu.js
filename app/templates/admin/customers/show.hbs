@@ -29,7 +29,7 @@
       Malartu Rep: {{model.customer.sales.email}}
       {{#if (eq model.customer.sales.email user.user.email)}}
         <!-- Customer Clients -->
-        {{#if model.customer.plan.client}}
+        {{#if (or model.customer.plan.client model.customer.plan.consolidate)}}
           <div class="mtop">
             <button class="mbtn green" {{action "showPlans"}}>Show Client Plans</button>
 

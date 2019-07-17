@@ -34,7 +34,7 @@ $subColumnWidth: 55px;
         @for $i from 1 through 8 {
           &.indent#{$i} {
             padding-left: 10px * $i;
-            width: calc(#{$fixedColumnWidth} - (10px * #{$i}));
+            width: calc(#{$fixedColumnWidth} - (5px * #{$i}));
           }
         }
       }

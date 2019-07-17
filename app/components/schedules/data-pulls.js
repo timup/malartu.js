@@ -14,7 +14,9 @@ export default Component.extend({
   fetchPulls: function(from, to) {
     var data;
     if(from && to) { data = "from="+from+"&to="+to; }
-    return this.get("ajax").request("/i2/schedules/"+this.get("schedule.integration")+"/pulls?"+data).then((response) => {
+    var filter = "";
+    if(this.get("filter") && this.get("filter").length > 0) { filter = "&"+this.get("filter"); }
+    return this.get("ajax").request("/i2/schedules/"+this.get("schedule.integration")+"/pulls?"+data+filter).then((response) => {
       this.get("pulls").pushObjects(response.pulls);
       this.set('to', response.to);
       this.set('from', response.from);

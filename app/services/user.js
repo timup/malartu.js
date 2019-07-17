@@ -52,11 +52,12 @@ export default Service.extend({
   },
   removeSession: function() {
     this.get("ajax").delete("/i2/me").then((r) => {
-      console.log(r);
       this.deleteCookie("malartuToken");
       this.deleteCookie("malartuSecret");
       window.location = "/";
     }, ()=> {
+      this.deleteCookie("malartuToken");
+      this.deleteCookie("malartuSecret");
     });
   },
   setAccountFilter: function(filter) {

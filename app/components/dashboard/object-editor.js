@@ -9,7 +9,6 @@ export default Component.extend({
   didInsertElement: function () {
     var editor = this;
     document.onkeyup = function(e) {
-      console.log(e);
       if(e.key == "Escape"){ editor.send("done"); }
     };
   },

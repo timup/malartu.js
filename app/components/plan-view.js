@@ -13,9 +13,7 @@ export default Component.extend({
   },
   actions: {
     verifyNewOrg: function() {
-      console.log("HERE!@");
       var org = document.getElementById("newOrgID");
-      console.log(org, org.value, org.value.length);
       if(org && org.value && org.value.length > 1) {
         this.set("newOrgDisabled", false);
       }
@@ -24,7 +22,6 @@ export default Component.extend({
       var name = document.getElementById("newOrgID").value;
       var data = { customer: { name: name } };
       this.get("ajax").put("/i2/plans/"+this.get("id"), data).then((response) => {
-        console.log(response);
         window.location.reload();
       }, ()=> {
       });

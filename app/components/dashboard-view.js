@@ -6,6 +6,7 @@ export default Component.extend({
   ajax: service(),
   dashboards: service(),
   router: service(),
+  spacer: service(),
   user: service(),
   windowView: service(),
   loaded: false,
@@ -40,7 +41,10 @@ export default Component.extend({
     }
   },
   getMetrics: function(filter = "") {
-    this.get('ajax').request('/i2/dashboards/'+this.get("dashboard.sid")+'/metrics?filter='+filter).then((response) => {
+    // var params = "";
+    // if(filter && filter.length > 1) { params = "?filter="+filter}
+    // // TODO: params
+    this.get('ajax').request('/i2/dashboards/'+this.get("dashboard.sid")+'/metrics').then((response) => {
       this.set("dashboardData", response.data)
     }, ()=> {
     });
@@ -139,7 +143,6 @@ export default Component.extend({
       this.get("windowView").close("rightSideNav");
     },
     editCell: function(cellRef) {
-      console.log(cellRef);
       this.set("editingCell", cellRef);
       this.get("windowView").close("rightSideNav");
     },
@@ -167,7 +170,6 @@ export default Component.extend({
         objects: this.get("dashboard.objects"),
       };
       this.get('ajax').post("/i2/dashboards/"+this.get("dashboard.sid")+"/snapshot", data).then((response) => {
-        console.log(response);
         this.get("router").transitionTo("/dashboards/"+this.get("dashboard.sid")+"/s/"+response.snapshot.sid);
       }, ()=> {
       });
@@ -180,6 +182,7 @@ export default Component.extend({
         this.send("doneEditingObject");
       }
       this.set("mode", mode);
+      this.get("spacer").setHeight();
     },
     togglePermissions: function() {
       this.set("showPermissions", !this.get("showPermissions"));

@@ -1,0 +1,13 @@
+{{#if (and (not seletedInEditing) (eq metric.type "custom"))}}
+  <a href="#" class="title indent{{indent}}"{{action "moveTo" customMetric}} style="color: {{user.theme.html.primary}}">{{metric.name}}</a>
+  {{#each customMetric.formula as |metric|}}
+    {{consolidate/nested-title-view
+      customMetrics=customMetrics
+      metric=metric
+      mode=mode
+      indent=(math-helper indent 1)
+      editing=editing
+      moveTo=(action "moveTo")
+    }}
+  {{/each}}
+{{/if}}

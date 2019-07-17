@@ -6,14 +6,16 @@ export default Component.extend({
   ajax: service(),
   user: service(),
   bar: "schedule",
-  clientChange: observer("user.filter", function() {
+  clientChange: observer("user.filter", "filter", function() {
     this.fetchSchedules();
   }),
   didInsertElement: function() {
     this.fetchSchedules();
   },
   fetchSchedules: function() {
-    this.get("ajax").request("/i2/schedules").then((resp) => {
+    var filter = "";
+    if(this.get("filter") && this.get("filter").length > 0) { filter = "?"+this.get("filter"); }
+    this.get("ajax").request("/i2/schedules"+filter).then((resp) => {
       this.set("schedules", resp.schedules);
       var active = resp.schedules.filter(function(s) { return s.active; });
       this.set("activeSchedules", active.mapBy("integration"));

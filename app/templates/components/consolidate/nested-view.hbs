@@ -1,0 +1,34 @@
+<div class="metric indent{{indent}}">
+  {{#if (eq mode "grouping")}}
+    {{input type="checkbox" class="groupCheckbox" checked=seletedInEditing change=(action "toggleMetricEditing" customMetric parentID)}}
+  {{/if}}
+  <div class="name smallScrollX">{{input type="text" value=metric.name change=(action "updateName" metric)}}</div>
+
+  {{#if (eq mode "grouping")}}
+    <div class="ordering">
+      {{#if (gt currentIndex 0)}}<a href="#" {{action "sendMoveUp" customMetric currentIndex}}>{{fa-icon "caret-up"}}</a>{{/if}}
+      <a href="#" {{action "sendMoveDown" customMetric currentIndex}}>{{fa-icon "caret-down"}}</a>
+    </div>
+  {{/if}}
+</div>
+
+{{#each customMetric.formula as |formula formulaIndex|}}
+  {{#if (eq formula.type "custom")}}
+    {{consolidate/nested-view
+      customMetrics=customMetrics
+      metric=formula
+      mode=mode
+      editing=editing
+      parentID=customMetric.id
+      indent=(math-helper indent 1)
+      currentIndex=formulaIndex
+
+      saveMetric=(action "saveMetric")
+      sendMoveDown=(action "moveDown")
+      sendMoveUp=(action "moveUp")
+
+      toggleMetricEditing=(action "toggleMetricEditing")
+      updateName=(action "updateName")
+    }}
+  {{/if}}
+{{/each}}
