@@ -1,6 +1,8 @@
 import Controller from '@ember/controller';
+import { inject as service } from '@ember/service';
 
 export default Controller.extend({
+  ajax: service(),
   acceptedFileTypes: ".csv,\
                       application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,\
                       application/vnd.ms-excel,\
@@ -42,16 +44,8 @@ export default Controller.extend({
   uploadFile(formData) {
     var self = this;
     self.set('status', 'uploading');
-    var uploadToServer = Ember.$.ajax({
-      url: 'http://localhost:3000/documents',
-      data: formData,
-      cache: false,
-      contentType: false,
-      processData: false,
-      dataType: 'json',
-      type: 'POST'
-    });
-    uploadToServer.then((data) => {
+
+    this.get("ajax").post("/i2/documents/", formData).then((response) => {
       self.transitionToRoute('document-reader.confirm');
       self.set('status', 'read');
     });

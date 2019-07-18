@@ -54,6 +54,11 @@ export default Service.extend({
       http.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
       http.setRequestHeader("Malartu-Web-Token", ajax.fetchCookie("malartuToken"));
       http.setRequestHeader("Malartu-Web-Secret", ajax.fetchCookie("malartuSecret"));
+
+      if (params instanceof FormData) {
+        params = Object.fromEntries(params)
+      }
+
       http.send(JSON.stringify(params));
     });
   },
