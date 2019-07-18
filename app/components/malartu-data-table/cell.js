@@ -1,5 +1,5 @@
 import Component from '@ember/component';
-import { computed } from '@ember/object';
+import { computed, observer } from '@ember/object';
 import { htmlSafe } from '@ember/string';
 import { isNone } from '@ember/utils';
 import layout from '../../templates/components/malartu-data-table/cell';
@@ -314,27 +314,12 @@ export default Component.extend({
   ).readOnly(),
 
   /**
-   * @property innerTextField
-   * @type {Component}
-   * @public
-   */
-  innerTextField: Ember.TextField.extend({
-    typeBinding: 'parentView.type',
-    valueBinding: 'parentView.text',
-    didInsertElement: function() {
-      return this.$().focus();
-    },
-    focusOut: function() {
-      return this.set('parentView.editing', false);
-    }
-  }),
-
-  /**
-   * @property onRowContentDidChange
+   * @property onCellContentDidChange
    * @type {Function}
    * @public
    */
-  // onRowContentDidChange: Ember.observer(function() {
-  //   return this.set('editing', false);
-  // }).observes('row.content'),
+  onCellContentDidChange: observer('text', function() {
+    console.log('text change');
+    return this.set('editing', false);
+  })
 });

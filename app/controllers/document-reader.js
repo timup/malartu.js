@@ -34,7 +34,8 @@ export default Controller.extend({
     showPreviousUploads() {
       alert('previous uploads');
     },
-    testAction() {
+    testAction(args, value, id) {
+      // debugger;
       console.log('test fired');
     }
   },
