@@ -1,0 +1,19 @@
+<div class="container">
+  <h3>{{model.plan.name}}</h3>
+  {{#each model.costs as |cost|}}
+    <div class="">
+      ${{math-helper cost.price 100 operator="/"}} -
+      {{cost.description}}
+    </div>
+  {{/each}}
+
+  <div class="">
+    Due today: ${{math-helper model.today 100 operator="/"}}
+  </div>
+
+  {{stripe-checkout
+    checkoutCall=(if (gt model.today 0) (concat "Pay $" (math-helper model.today 100 operator="/")) "Save")
+    expectedPrice=model.today
+    completedCheckout=(action "complete")
+  }}
+</div>

@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 export default Service.extend({
   dashboards: service(),
   ajax: service(),
+  router: service(),
   token: null,
   secret: null,
   loggedIn: false,
@@ -23,18 +24,28 @@ export default Service.extend({
   },
   setUser: function() {
     this.get('ajax').request('/i2/me').then((resp) => {
-      console.log(resp);
-      this.set("account", resp.account);
-      this.set("accounts", resp.accounts);
-      this.set("user", resp.user);
-      this.set("email", resp.account);
-      this.set("customer", resp.customer);
-      this.set("customer_id", resp.user.customer_id);
-      this.set("theme", resp.user.theme);
+      this.userAttrs(resp);
+    }, (e)=> {
+      if(e.status == 402) {
+        this.userAttrs(e.body);
+        if(!window.location.href.includes("/admin/")) { this.get("router").transitionTo("plan"); }
+      }else{
+        console.warn(e);
+      }
       this.set("loaded", true);
-    }, ()=> {
-      this.set("loaded", true);
+
     });
+  },
+  userAttrs: function(resp) {
+    console.log(resp);
+    this.set("account", resp.account);
+    this.set("accounts", resp.accounts);
+    this.set("user", resp.user);
+    this.set("email", resp.account);
+    this.set("customer", resp.customer);
+    this.set("customer_id", resp.user.customer_id);
+    this.set("theme", resp.user.theme);
+    this.set("loaded", true);
   },
   deleteCookie: function(token) {
     document.cookie = token+"=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
@@ -58,6 +69,7 @@ export default Service.extend({
     }, ()=> {
       this.deleteCookie("malartuToken");
       this.deleteCookie("malartuSecret");
+      window.location = "/";
     });
   },
   setAccountFilter: function(filter) {

@@ -1,0 +1,32 @@
+<form action='{{ajax.url}}/i2/pay' method="post" id="stripe-checkout">
+  {{#if showEmail}}
+    <div class="form-row inline">
+      <label for="email">
+        Email Address
+      </label>
+      <input id="email" name="email" type="email" value="{{user.user.email}}" class="malartu-input" required>
+    </div>
+  {{/if}}
+
+  <div class="form-row">
+    <label for="card-element">
+      Credit or debit card
+    </label>
+    <div id="card-element">
+      <!-- A Stripe Element will be inserted here. -->
+    </div>
+
+    <!-- Used to display form errors. -->
+    <div id="card-errors" role="alert"></div>
+  </div>
+
+  {{#if loading}}
+    <button class="mbtn full" style="background-color: {{user.theme.html.primary}}">
+      loading...
+    </button>
+  {{else}}
+    <button class="mbtn full" {{action 'checkout'}} style="background-color: {{user.theme.html.primary}}">
+      {{checkoutCall}}
+    </button>
+  {{/if}}
+</form>

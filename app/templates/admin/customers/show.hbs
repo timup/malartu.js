@@ -64,6 +64,7 @@
 
         <div><a href="#" {{action "actAs"}}>Act As Customer</a></div>
         <div><a href="#" {{action "clearCache"}}>Clear Cache</a></div>
+        <div><a href="https://dashboard.stripe.com/customers/{{user.customer.stripe_id}}" target="_blank">Stripe Customer</a></div>
       {{/if}}
     {{else}}
       <button class="mbtn green" {{action "claimCustomer"}}>Claim as Account Support Owner</button>

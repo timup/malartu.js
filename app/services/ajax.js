@@ -21,7 +21,7 @@ export default Service.extend({
         if(http.status >= 200 && http.status <= 205){
           resolve(JSON.parse(http.responseText));
         }else{
-          reject(JSON.parse(http.responseText));
+          reject({status: http.status, body: JSON.parse(http.responseText)});
         }
       };
       http.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
@@ -48,7 +48,7 @@ export default Service.extend({
         if(http.status >= 200 && http.status <= 205){
           resolve(JSON.parse(http.responseText));
         }else{
-          reject(JSON.parse(http.responseText));
+          reject({status: http.status, body: JSON.parse(http.responseText)});
         }
       };
       http.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
@@ -75,7 +75,7 @@ export default Service.extend({
         if(http.status >= 200 && http.status <= 205){
           resolve(JSON.parse(http.responseText));
         }else{
-          reject(JSON.parse(http.responseText));
+          reject({status: http.status, body: JSON.parse(http.responseText)});
         }
       };
       http.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
@@ -102,7 +102,7 @@ export default Service.extend({
         if(http.status >= 200 && http.status <= 205){
           resolve(JSON.parse(http.responseText));
         }else{
-          reject(JSON.parse(http.responseText));
+          reject({status: http.status, body: JSON.parse(http.responseText)});
         }
       };
       http.setRequestHeader("Content-Type", "application/json;charset=UTF-8");

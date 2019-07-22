@@ -8,6 +8,8 @@ export function viewHelper(params, hash) {
     return Number(one) + Number(two);
   }else if (operator == "-") {
     return Number(one) - Number(two);
+  }else if (operator == "/") {
+    return Number(one) / Number(two);
   }
 }
 
