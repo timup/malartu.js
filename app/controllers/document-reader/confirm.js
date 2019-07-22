@@ -14,9 +14,15 @@ export default Controller.extend({
   dates: computed('model.dates', function() {
     return this.model.dates
   }),
+  rows: computed('model.rows', function() {
+    return this.model.rows.map(function(row) {
+      // Adds suggested metric as duplicate metric title, suggested should come from back end
+      row.splice(1, 0, row[0])
+      return row
+    })
+  }),
   columnContentTypes: computed('dates', function() {
     let metricColumnTypes = ["text", "text"]
-    let dateColumnCount = this.get('dates').length
     let dateColumnTypes = this.get('dates').map((date) => {return "text"})
     return metricColumnTypes.concat(dateColumnTypes)
   }),

@@ -12,6 +12,7 @@ export default Model.extend({
   config: attr(),
   metricData: attr(),
   dates: attr(),
+  rows: attr(),
   customer: belongsTo('customer'),
   createdAt: attr('date'),
   updatedAt: attr('date')
