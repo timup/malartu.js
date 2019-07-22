@@ -26,7 +26,7 @@ Router.map(function() {
   this.route('invite');
   this.route('consolidate');
   this.route('document-reader', function () {
-    this.route('confirm');
+    this.route('confirm', {path: ":id/confirm"});
   });
 });
 

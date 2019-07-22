@@ -55,10 +55,6 @@ export default Service.extend({
       http.setRequestHeader("Malartu-Web-Token", ajax.fetchCookie("malartuToken"));
       http.setRequestHeader("Malartu-Web-Secret", ajax.fetchCookie("malartuSecret"));
 
-      if (params instanceof FormData) {
-        params = Object.fromEntries(params)
-      }
-
       http.send(JSON.stringify(params));
     });
   },
@@ -119,6 +115,26 @@ export default Service.extend({
   fetchCookie: function(name) {
     var match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
     if (match) return atob(match[2]);
+  },
+  file: function(path, form, leaf = false) {
+    var ajax = this;
+    var url = this.get("url");
+    if(leaf) { url = this.get("leaf"); }
+
+    return new Promise((resolve, reject) => {
+      var http = new XMLHttpRequest();
+      http.open("POST", url+path);
+      http.onload = function() {
+        if(http.status >= 200 && http.status <= 205){
+          resolve(JSON.parse(http.responseText));
+        }else{
+          reject(JSON.parse(http.responseText));
+        }
+      };
+      http.setRequestHeader("Malartu-Web-Token", ajax.fetchCookie("malartuToken"));
+      http.setRequestHeader("Malartu-Web-Secret", ajax.fetchCookie("malartuSecret"));
+      http.send(form);
+    });
   },
 
 });

@@ -9,8 +9,8 @@
     )
   )
 }}
-  {{#malartu-layout as |layout|}}
-    {{#if (or (eq this.status "start") (eq this.status "uploading"))}}
+  {{#if (or (eq this.status "start") (eq this.status "uploading"))}}
+    {{#malartu-layout as |layout|}}
       {{#layout.annotatedSection
         title="Upload A Document"
         description="Upload types: CSV, Excel formats (XLSX, XLSM), PDF, PNG & JPG"
@@ -42,30 +42,10 @@
         {{/malartu-drop-zone}}
         
       {{/layout.annotatedSection}}
-    {{/if}}
+    {{/malartu-layout}}
+  {{/if}}
 
-    {{#if (eq status 'read')}}
-      {{#layout.annotatedSection title="Confirm Upload" description="Check to make sure the document reader correctly entered your data. Click any cell to enter a new metric amount."}}
-        {{#malartu-drop-zone 
-          disabled=true
-          as |dropZone|
-        }}
-        {{/malartu-drop-zone}}
-      {{/layout.annotatedSection}}
-      {{#layout.section}}
-        {{malartu-data-table
-          columnContentTypes=(array "text" "numeric" "numeric" "numeric" "numeric" "numeric" "numeric")
-          editable=(array true true true true true true true)
-          headings=(array "Metric Title" "07/14/2019" "07/15/2019" "07/16/2019" "07/17/2019" "07/18/2019" "07/19/2019")
-          rows=(array
-            (array "Kittens" 5 4 3 5 4 3)
-            (array "Puppies" 3 6 1 3 5 4)
-            (array "Raptors" 3 47 1 3 19 4)
-          )
-          onCellChange=(action "testAction")
-        }}
-      {{/layout.section}}
-    {{/if}}
+  {{outlet}}
 
-  {{/malartu-layout}}
 {{/malartu-page}}
+

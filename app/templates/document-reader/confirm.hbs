@@ -1,0 +1,18 @@
+{{#malartu-layout as |layout|}}
+  {{#layout.annotatedSection title="Confirm Upload" description="Check to make sure the document reader correctly entered your data. Click any cell to enter a new metric amount."}}
+    {{#malartu-drop-zone 
+      disabled=true
+      as |dropZone|
+    }}
+    {{/malartu-drop-zone}}
+  {{/layout.annotatedSection}}
+  {{#layout.section}}
+    {{malartu-data-table
+      columnContentTypes=columnContentTypes
+      editable=editableColumns
+      headings=headings
+      rows=(array (array 1 2 3 2 ) (array 1 3 5 2) )
+      onCellChange=(action "testAction")
+    }}
+  {{/layout.section}}
+{{/malartu-layout}}

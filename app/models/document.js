@@ -8,9 +8,11 @@ export default Model.extend({
   submitted: attr('boolean'),
   fileUploadedAt: attr('date'),
   metricsUploadedAt: attr('date'),
-  config: attr('string'),
+  status: attr('string'),
+  config: attr(),
+  metricData: attr(),
+  dates: attr(),
   customer: belongsTo('customer'),
   createdAt: attr('date'),
-  updatedAt: attr('date'),
-  file: attr('string')
+  updatedAt: attr('date')
 });

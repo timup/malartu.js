@@ -37,7 +37,6 @@ export default Controller.extend({
       alert('previous uploads');
     },
     testAction(args, value, id) {
-      // debugger;
       console.log('test fired');
     }
   },
@@ -45,9 +44,9 @@ export default Controller.extend({
     var self = this;
     self.set('status', 'uploading');
 
-    this.get("ajax").post("/i2/documents/", formData).then((response) => {
-      self.transitionToRoute('document-reader.confirm');
-      self.set('status', 'read');
+    this.get("ajax").file("/i2/documents/", formData).then((response) => {
+      let { data } = response;
+      self.transitionToRoute('document-reader.confirm', data.attributes.id);
     });
   },
   getDocumentReaderStatus() {

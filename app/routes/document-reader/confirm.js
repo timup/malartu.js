@@ -1,6 +1,16 @@
 import Route from '@ember/routing/route';
-import NotLoggedIn from 'malartu-frontend/mixins/notloggedin';
 
-export default Route.extend(NotLoggedIn, {
-  model: function(params) { return params; },
+export default Route.extend({
+  model(params) {
+    return this.get('store').find('document', params.id);
+  },
+  afterModel(model) {
+    this.controllerFor('document-reader').set('status', model.status)
+  },
+  actions: {
+    error: function(error) {
+      // TODO - route error callback handling here. Necessary?
+      alert(error)
+    }
+  }
 });
