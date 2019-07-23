@@ -6,7 +6,9 @@
 @import "pikaday";
 
 
+@import "add-user";
 @import "admin";
+@import "command-center";
 @import "consolidate";
 @import "dashboard";
 @import "forms";
@@ -22,6 +24,7 @@
 @import "stripe";
 @import "table";
 @import "toast";
+@import "tooltip";
 
 @import url(https://fonts.googleapis.com/css?family=Lato:900,700,400,300);
 $font-primary: 'Lato', sans-serif;

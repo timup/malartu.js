@@ -5,19 +5,20 @@ import { computed, set } from '@ember/object';
 
 export default Service.extend({
   ajax: service(),
+  random: service(),
   user: service(),
   loaded: false,
   dashboards: [],
-  owned: computed('dashboards.length', function() {
+  owned: computed('dashboards.length', 'refreshID', function() {
     var accountID = this.get("user.customer.id");
+    var userFilter = this.get("user.filter");
     return this.get("dashboards").filter(function(d) {
-      return d.customer_id == accountID;
+      return d.customer_id == accountID && userFilter == d.filter;
     });
   }),
-  shared: computed('dashboards.length', function() {
+  shared: computed('dashboards.length', 'refreshID', function() {
     var accountID = this.get("user.customer.id");
     return this.get("dashboards").filter(function(d) {
-      console.log(d.customer_id, accountID);
       return d.customer_id != accountID;
     });
   }),
@@ -45,6 +46,12 @@ export default Service.extend({
     if(dashboard) {
       set(dashboard, "name", params.name);
     }
+  },
+  // Refreshes the computed dashboard properties
+  // ie when session filter changes
+  refresh: function () {
+    this.set("refreshID", this.get("random").hex(20));
+    return true;
   },
   remove: function(dashboard) {
     this.set("loaded", false);

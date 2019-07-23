@@ -11,6 +11,7 @@ export default Controller.extend({
       var contains = this.get("permissions").map(function(p) {
         return p.object+p.id;
       }).includes(object+id);
+      console.log(object, id);
       if(contains){
         if(object == "Customer") {
           this.set("permissions", []);

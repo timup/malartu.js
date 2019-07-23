@@ -4,6 +4,7 @@ import { set } from '@ember/object';
 
 export default Controller.extend({
   ajax: service(),
+  dashboardsService: service('dashboards'),
   user: service(),
   actions: {
     addUser: function(user) {
@@ -16,9 +17,18 @@ export default Controller.extend({
     editUser: function(permission) {
       this.set("editingPermission", permission);
       if(permission) {
+        var current = this.get("dashboardsService").get("owned").mapBy("id");
+        console.log(current);
         this.get("ajax").request("/i2/team/"+permission.for_id).then((response) => {
           this.set("clients", response.clients);
-          this.set("dashboards", response.dashboards);
+          // Filter out all dashboards with in client via
+          var dashboards = response.dashboards;
+          if(this.get("user.account.client")){
+            dashboards = dashboards.filter(function(d){
+              return current.includes(d.id);
+            });
+          }
+          this.set("dashboards", dashboards);
         }, ()=> {
         });
       }

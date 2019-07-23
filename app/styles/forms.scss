@@ -20,6 +20,7 @@ textarea.malartu-input.full { max-width: calc(100% - 20px); }
 select.malartu-input{
   height: 35px;
   &.thin, &.short { height: 29px; }
+  &.w150 { width: 150px; }
 }
 label {
   display: block;

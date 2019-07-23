@@ -5,8 +5,9 @@
     </a>
 
     {{#each user.accounts as |account|}}
-      <a href="#" class="accountIcon {{if (eq user.filter (concat "client_id=" account.id)) "active"}}" {{action "setAccountFilter" (concat "client_id=" account.id)}}>
+      <a href="#" class="accountIcon tooltip right {{if (eq user.filter (concat "client_id=" account.id)) "active"}}" {{action "setAccountFilter" (concat "client_id=" account.id)}}>
         {{first-letter-helper account.name}}
+        <div class="tip">{{account.name}}</div>
       </a>
     {{/each}}
   </div>

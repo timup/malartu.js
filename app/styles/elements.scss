@@ -18,6 +18,9 @@ $containerPadding: 5%;
   .body {
     &.padded { padding: 15px 25px;}
     background-color: white;
+    .section {
+      margin: 5px 0px;
+    }
   }
 }
 

@@ -95,6 +95,8 @@ nav.navBar {
   position: fixed;
   left: 0; top: 0;
   background-color: $lightgray;
+  overflow: visible;
+  z-index: $zindex1;
   a.accountIcon {
     display: block;
     margin: 15px auto;
@@ -116,6 +118,7 @@ nav.navBar {
       background-color: white;;
       height: 42px; width: 5px;
     }
+    .tip { top: 5px;}
   }
   &.cartoon {
     background-color: $green;
