@@ -1,52 +1,53 @@
-{{#malartu-page
-  title="Document reader"
-  separator=true
-  fullWidth=true
-  secondaryActions=(array
-    (hash
-      icon="note_minor"
-      text="Previous Uploads"
-      onAction=(action "showPreviousUploads")
+<div class="Malartu-Document-Reader">
+  {{#malartu-page
+    title="Document reader"
+    separator=true
+    fullWidth=true
+    secondaryActions=(array
+      (hash
+        icon="note_minor"
+        text="Previous Uploads"
+        onAction=(action "showPreviousUploads")
+      )
     )
-  )
-}}
-  {{#if (or (eq this.status "start") (eq this.status "uploading"))}}
-    {{#malartu-layout as |layout|}}
-      {{#layout.annotatedSection
-        title="Upload A Document"
-        description="Upload types: CSV, Excel formats (XLSX, XLSM), PDF, PNG & JPG"
-      }}
-        {{#malartu-drop-zone 
-          accept=accceptedFileTypes
-          allowMultiple=false
-          dropOnPage=true
-          type="file"
-          onDrop=(action "handleFileDrop")
-          as |dropZone|
+  }}
+    {{#if (or (eq this.status "start") (eq this.status "uploading"))}}
+      {{#malartu-layout as |layout|}}
+        {{#layout.annotatedSection
+          title="Upload A Document"
+          description="Upload types: CSV, Excel formats (XLSX, XLSM), PDF, PNG & JPG"
         }}
-          {{#if (eq this.status "start")}}
-            {{dropZone.fileUpload}}
-          {{/if}}
+          {{#malartu-drop-zone 
+            accept=accceptedFileTypes
+            allowMultiple=false
+            dropOnPage=true
+            type="file"
+            onDrop=(action "handleFileDrop")
+            as |dropZone|
+          }}
+            {{#if (eq this.status "start")}}
+              {{dropZone.fileUpload}}
+            {{/if}}
 
-          {{#if (eq this.status "uploading")}}
-            {{#malartu-stack 
-              alignment="center"
-              distribution="center"
-            }}
-              <div style="height:100%;">
-                {{malartu-spinner
-                  accessibilityLabel="uploading document"
-                }}
-              </div>
-            {{/malartu-stack}}
-          {{/if}}
-        {{/malartu-drop-zone}}
-        
-      {{/layout.annotatedSection}}
-    {{/malartu-layout}}
-  {{/if}}
+            {{#if (eq this.status "uploading")}}
+              {{#malartu-stack 
+                alignment="center"
+                distribution="center"
+              }}
+                <div style="height:100%;">
+                  {{malartu-spinner
+                    accessibilityLabel="uploading document"
+                  }}
+                </div>
+              {{/malartu-stack}}
+            {{/if}}
+          {{/malartu-drop-zone}}
+          
+        {{/layout.annotatedSection}}
+      {{/malartu-layout}}
+    {{/if}}
 
-  {{outlet}}
+    {{outlet}}
 
-{{/malartu-page}}
-
+  {{/malartu-page}}
+</div>

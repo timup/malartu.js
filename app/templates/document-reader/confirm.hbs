@@ -5,19 +5,20 @@
       disabled=true
       as |dropZone|
     }}
-      {{model.title}}.{{model.extension}}
+      {{#malartu-stack 
+        alignment="center"
+        distribution="center"
+        vertical=true
+      }}
+        <img class="Malartu-DropZone-FileUpload--size-large" src={{fileUpload}} alt="">
+        {{model.title}}.{{model.extension}}
+        {{malartu-button text="Remove" onClick=(action "removeDocument")}}
+      {{/malartu-stack}}
     {{/malartu-drop-zone}}
   {{/layout.annotatedSection}}
 
   {{#layout.section}}
     {{#malartu-card 
-      title="Read document data" 
-      headerActions=(array
-        (hash
-          text="Re-read document"
-          onAction=(action "consoleLog")
-        )
-      )
     }}
       {{malartu-data-table
         columnContentTypes=columnContentTypes
@@ -30,8 +31,8 @@
           props=(hash
             plain=true
             text="My data is incorrect"
+            onClick=(action "consoleLog" "footer clicked")
           )
-          onClick=(action "consoleLog" "footer click")
         )
       }}
     {{/malartu-card}}

@@ -11,6 +11,10 @@ export default Route.extend({
     error: function(error) {
       // TODO - route error callback handling here. Necessary?
       alert(error)
+    },
+    resetDocumentReader() {
+      this.controllerFor('document-reader').set('status', 'start');
+      this.transitionTo('document-reader');
     }
   }
 });
