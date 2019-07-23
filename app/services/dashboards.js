@@ -9,14 +9,15 @@ export default Service.extend({
   loaded: false,
   dashboards: [],
   owned: computed('dashboards.length', function() {
-    var accountID = this.get("user.account.id");
+    var accountID = this.get("user.customer.id");
     return this.get("dashboards").filter(function(d) {
       return d.customer_id == accountID;
     });
   }),
   shared: computed('dashboards.length', function() {
-    var accountID = this.get("user.account.id");
+    var accountID = this.get("user.customer.id");
     return this.get("dashboards").filter(function(d) {
+      console.log(d.customer_id, accountID);
       return d.customer_id != accountID;
     });
   }),

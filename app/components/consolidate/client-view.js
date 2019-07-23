@@ -58,11 +58,24 @@ export default Component.extend({
     editMetricFor: function(customMetric) {
       this.forClient(this.get("client"));
       this.set("showUnmapped", false);
-      this.set("editingCustomMetric", customMetric);
+      this.setEditingCM(customMetric);
+    },
+    stopEditing: function() {
+      this.forClient(null);
+      this.set("showUnmapped", false);
+      this.setEditingCM(null);
     },
     toggleUnmappedMetrics: function() {
       this.forClient(this.get("client"));
       this.set("showUnmapped", !this.get("showUnmapped"));
+    },
+
+    // Clear formula metric with a 0
+    clearMetric: function(customMetric, index) {
+      // this.updateCustomMetric(this.get("editingCustomMetric"), client, metric)
+      customMetric.formula.replace(index, 1, [{name: "0", type: "number"}]);
+      console.log(customMetric, index);
+      this.saveMetric(customMetric);
     },
   }
 });

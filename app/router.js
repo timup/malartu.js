@@ -26,6 +26,7 @@ Router.map(function() {
   this.route('invite');
   this.route('consolidate');
   this.route('plan');
+  this.route('grouping');
 });
 
 export default Router;

@@ -37,12 +37,27 @@
           {{element.name}}
         </a>
       {{else if (or element.custom element.user_defined)}}
-        <a href="#" class="element custom" {{action "stepToMetric" element}}>
-          {{element.name}}
-          <div class="actions">
-            <a href="#" {{action "startEditor" element bubbles=false}} style="color: {{user.theme.html.primary}}">{{fa-icon "pencil-alt"}}</a>
-          </div>
-        </a>
+        {{#if (or (eq step.name "Custom Metric") (eq step.name "User Defined Metric"))}}
+          <a href="#" class="element custom" {{action "stepToMetric" element}}>
+            {{element.name}}
+            <div class="actions">
+              <a href="#" {{action "startEditor" element bubbles=false}} style="color: {{user.theme.html.primary}}">{{fa-icon "pencil-alt"}}</a>
+            </div>
+          </a>
+        {{else}}
+          <!-- Groupings -->
+          <a href="#" class="element custom" {{action "stepIntoMetric" element}}>
+            {{fa-icon "angle-double-right"}}&nbsp; {{element.name}}
+            <div class="actions">
+              <a href="#" {{action "showFilters" element.name bubbles=false}}>{{fa-icon "ellipsis-h"}}</a>
+              {{#if (eq viewingFiltersFor element.name)}}
+                <div class="filters">
+                  <a href="#" {{action "stepToMetric" element true bubbles=false}}>Add as Group</a>
+                </div>
+              {{/if}}
+            </div>
+          </a>
+        {{/if}}
       {{else}}
         <a href="#" class="element {{element.type}}" {{action "stepTo" element}}>
           {{#if (eq element.type "block")}}

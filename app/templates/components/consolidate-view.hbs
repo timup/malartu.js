@@ -26,11 +26,15 @@
     {{#each sortedCustomMetrics as |custom formulaIndex|}}
       {{consolidate/nested-view
         customMetrics=customMetrics
+        editingCustomMetric=editingCustomMetric
         metric=custom
         mode=mode
         editing=editing
         indent=1
         currentIndex=formulaIndex
+        filter=filter
+
+        removeCustomMetric=(action "removeCustomMetric")
         saveMetric=(action "saveMetric")
         sendMoveDown=(action "moveDown")
         sendMoveUp=(action "moveUp")
@@ -46,6 +50,7 @@
   {{consolidate/client-view
     client=client
     editingClient=editingClient
+    editingCustomMetric=editingCustomMetric
     customMetrics=customMetrics
     filter=filter
     index=index
@@ -55,6 +60,8 @@
     addAsCustomMetric=(action "addAsCustomMetric")
     updateCustomMetric=(action "updateCustomMetric")
     forClient=(action "forClient")
+    saveMetric=(action "saveMetric")
+    setEditingCM=(action "setEditingCM")
   }}
 {{/each}}
 
