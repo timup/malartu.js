@@ -11,7 +11,7 @@
         vertical=true
       }}
         <img class="Malartu-DropZone-FileUpload--size-large" src={{fileUpload}} alt="">
-        {{model.title}}.{{model.extension}}
+        {{malartu-text-style variation="subdued" text="filename.csv - 283 kb"}}
         {{malartu-button text="Remove" onClick=(action "removeDocument")}}
       {{/malartu-stack}}
     {{/malartu-drop-zone}}
