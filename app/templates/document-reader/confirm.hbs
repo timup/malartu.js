@@ -1,18 +1,39 @@
 {{#malartu-layout as |layout|}}
+
   {{#layout.annotatedSection title="Confirm Upload" description="Check to make sure the document reader correctly entered your data. Click any cell to enter a new metric amount."}}
     {{#malartu-drop-zone 
       disabled=true
       as |dropZone|
     }}
+      {{model.title}}.{{model.extension}}
     {{/malartu-drop-zone}}
   {{/layout.annotatedSection}}
+
   {{#layout.section}}
-    {{malartu-data-table
-      columnContentTypes=columnContentTypes
-      editable=editableColumns
-      headings=headings
-      rows=rows
-      onCellChange=(action "testAction")
+    {{#malartu-card 
+      title="Read document data" 
+      headerActions=(array
+        (hash
+          text="Re-read document"
+          onAction=(action "consoleLog")
+        )
+      )
     }}
+      {{malartu-data-table
+        columnContentTypes=columnContentTypes
+        editable=editableColumns
+        headings=headings
+        rows=rows
+        onCellChange=(action "handleCellEdit")
+        footerContent=(hash
+          componentName="malartu-button"
+          props=(hash
+            plain=true
+            text="My data is incorrect"
+          )
+          onClick=(action "consoleLog" "footer click")
+        )
+      }}
+    {{/malartu-card}}
   {{/layout.section}}
 {{/malartu-layout}}

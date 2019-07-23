@@ -18,7 +18,7 @@ module.exports = function(defaults) {
       ]
     }
   });
-
+  app.import('vendor/ember/ember-template-compiler.js');
   app.import('vendor/pikaday.min.js');
   app.import("node_modules/sortablejs/Sortable.min.js");
 
