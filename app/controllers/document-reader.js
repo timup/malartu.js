@@ -34,6 +34,7 @@ export default Controller.extend({
       alert('previous uploads');
     },
     testAction(args, value, id) {
+      // TODO - remove for prod
       console.log('test fired');
     }
   },

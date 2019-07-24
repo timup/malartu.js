@@ -15,11 +15,11 @@ export default Controller.extend({
     },
     handleCellBlur(args, event) {
       console.log(args);
-      debugger;
       this.setEditingTarget(event.target);
       this.updateRow(event);
     },
     consoleLog(args) {
+      // TODO - remove for prod
       console.log(args);
     },
     removeDocument() {
@@ -89,7 +89,7 @@ export default Controller.extend({
     let document = this.get("model");
     document.rows[rowIndex][cellIndex] = value;
     let newRows = document.rows;
-    
+
     document.set("rows", newRows);
     document.saveWithoutPersist();
   }
