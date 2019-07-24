@@ -72,9 +72,7 @@ export default Component.extend({
 
     // Clear formula metric with a 0
     clearMetric: function(customMetric, index) {
-      // this.updateCustomMetric(this.get("editingCustomMetric"), client, metric)
       customMetric.formula.replace(index, 1, [{name: "0", type: "number"}]);
-      console.log(customMetric, index);
       this.saveMetric(customMetric);
     },
   }

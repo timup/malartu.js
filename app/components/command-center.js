@@ -44,11 +44,9 @@ export default Component.extend({
       }
     },
     updateClient: function(clientID, field, value) {
-      console.log(clientID, field, value);
       var data = {};
       data[field] = value;
       this.get("ajax").put("/i2/clients/"+clientID, data).then((r) => {
-        console.log(r);
       }, (e)=> {
         this.get("toast").toast({response: e});
       });

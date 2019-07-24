@@ -14,12 +14,10 @@ export default Component.extend({
     this.fetchSections();
   },
   clientChange: observer("user.filter", function() {
-    console.log("HERE");
     this.fetchSections();
   }),
   fetchSections: function() {
     this.get("ajax").request("/i2/custom_metrics/pluck?by=grouping").then((response) => {
-      console.log(response);
       this.set("sections", response.sections);
     }, (e)=> {
       this.get('toast').toast({reponse: e});
@@ -39,7 +37,6 @@ export default Component.extend({
       }
     },
     editSection: function(name) {
-      console.log(name);
       this.set("sectionEditing", name);
     },
     nameSection: function() {

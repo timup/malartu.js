@@ -14,10 +14,6 @@ export default Component.extend({
   },
   actions: {
     addUser: function(user) {
-//       email: "test@test.com"
-// for_id: 1
-// id: 12
-// view: "read"
       this.get("ajax").post("/i2/dashboards/"+this.get("dashboard.sid")+"/permissions", { email: user.email, view: "read" }).then((response) => {
         var permission = response.permission;
         permission.email = user.email;

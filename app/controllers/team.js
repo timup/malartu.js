@@ -18,7 +18,6 @@ export default Controller.extend({
       this.set("editingPermission", permission);
       if(permission) {
         var current = this.get("dashboardsService").get("owned").mapBy("id");
-        console.log(current);
         this.get("ajax").request("/i2/team/"+permission.for_id).then((response) => {
           this.set("clients", response.clients);
           // Filter out all dashboards with in client via
