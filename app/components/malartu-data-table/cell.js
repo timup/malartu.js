@@ -125,12 +125,20 @@ export default Component.extend({
   onSort() {},
 
   /**
-   * @property onSort
+   * @property onCellChange
    * @type {function}
    * @default no-op
    * @public
    */
   onCellChange() {},
+
+  /**
+   * @property onCellBlur
+   * @type {function}
+   * @default no-op
+   * @public
+   */
+  onCellBlur() {},
 
   /**
    * @property onClick
@@ -140,6 +148,13 @@ export default Component.extend({
   onClick: function(event) {
     this.set('editing', true);
     return event.stopPropagation();
+  },
+
+  actions: {
+    handleCellBlur(args, value) {
+      this.set('editing', false);
+      this.onCellBlur(args, value);
+    }
   },
 
   /**
@@ -321,5 +336,5 @@ export default Component.extend({
   onCellContentDidChange: observer('text', function() {
     console.log('text change');
     return this.set('editing', false);
-  })
+  }),
 });

@@ -11,6 +11,10 @@
   .Malartu-DataTable {
     td {
       vertical-align: middle;
+
+      .Malartu-TextField__Input {
+        text-align: right;
+      }
     }
   }
 }

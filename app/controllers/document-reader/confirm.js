@@ -1,54 +1,63 @@
-import Controller from '@ember/controller';
-import { inject as service } from '@ember/service';
-import { computed } from '@ember/object';
+import Controller from "@ember/controller";
+import { inject as service } from "@ember/service";
+import { computed } from "@ember/object";
 
-const fileUpload = '/assets/images/file-upload.svg';
+const fileUpload = "/assets/images/file-upload.svg";
 
 export default Controller.extend({
   componentService: service(),
+  editingRowIndex: null,
+  editingCellIndex: null,
   fileUpload,
   actions: {
     handleCellEdit(args, value, id) {
       console.log(value);
     },
+    handleCellBlur(args, event) {
+      console.log(args);
+      debugger;
+      this.setEditingTarget(event.target);
+      this.updateRow(event);
+    },
     consoleLog(args) {
-      console.log(args)
+      console.log(args);
     },
     removeDocument() {
-      this.send('resetDocumentReader');
+      this.send("resetDocumentReader");
     }
   },
-  dates: computed('model.dates', function() {
-    return this.model.dates
+  dates: computed("model.dates", function() {
+    return this.model.dates;
   }),
-  rows: computed('model.rows', function() {
+  rows: computed("model.@each.rows.[]", function() {
     let self = this;
     if (self.model) {
       return self.model.rows.map(function(row) {
         // adds button to select metric
         return self.buildRowArray(row);
-      })
-    } 
+      });
+    }
   }),
-  columnContentTypes: computed('dates', function() {
-    let metricColumnTypes = ["text", "text"]
-    let dateColumnTypes = this.get('dates').map((date) => {return "numeric"})
-    return metricColumnTypes.concat(dateColumnTypes)
+  columnContentTypes: computed("dates", function() {
+    let metricColumnTypes = ["text", "text"];
+    let dateColumnTypes = this.get("dates").map(() => {
+      return "numeric";
+    });
+    return metricColumnTypes.concat(dateColumnTypes);
   }),
-  editableColumns: computed('dates', function() {
-    let metricEditableColumns = [false, false]
-    let dateEditableColumns = this.get('dates').map((date) => {return true})
-    return metricEditableColumns.concat(dateEditableColumns)
+  editableColumns: computed("dates", function() {
+    let metricEditableColumns = [false, false];
+    let dateEditableColumns = this.get("dates").map(() => {
+      return true;
+    });
+    return metricEditableColumns.concat(dateEditableColumns);
   }),
-  headings: computed('dates', function() {
-    let metricColumns = ["Metric Title", "Map To Metric"]
-    return metricColumns.concat(this.get('dates'));
+  headings: computed("dates", function() {
+    let metricColumns = ["Metric Title", "Map To Metric"];
+    return metricColumns.concat(this.get("dates"));
   }),
-  updateRow: function() {
-
-  },
   buildRowArray: function(row) {
-    const context = this.getProperties('actions')
+    const context = this.getProperties("actions");
     context.row = row;
 
     const buttonTemplate = `{{malartu-button 
@@ -58,10 +67,30 @@ export default Controller.extend({
                       }}`;
     const button = this.componentService.render(buttonTemplate, context);
 
-    const cellContent = document.createElement('span');
+    const cellContent = document.createElement("span");
     button.appendTo(cellContent);
 
     row.splice(1, 0, cellContent);
-    return row
+    return row;
+  },
+  setEditingTarget(target) {
+    // subtract out the dom heading row index
+    const targetCellIndex = target.closest("td").cellIndex;
+    const targetRowIndex = target.closest("tr").rowIndex - 1;
+
+    this.set("editingCellIndex", targetCellIndex);
+    this.set("editingRowIndex", targetRowIndex);
+  },
+  updateRow(event) {
+    const value = event.target.value;
+    const cellIndex = this.get("editingCellIndex");
+    const rowIndex = this.get("editingRowIndex");
+
+    let document = this.get("model");
+    document.rows[rowIndex][cellIndex] = value;
+    let newRows = document.rows;
+    
+    document.set("rows", newRows);
+    document.saveWithoutPersist();
   }
 });

@@ -1,7 +1,9 @@
 import DS from 'ember-data';
+import PreventSaveModel from '../mixins/prevent-save-model'
+
 const { Model, attr, belongsTo } = DS;
 
-export default Model.extend({
+export default Model.extend(PreventSaveModel, {
   sid: attr('string'),
   extension: attr('string'),
   correct: attr('boolean'),

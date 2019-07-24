@@ -67,7 +67,15 @@ export default Component.extend({
   editable: null,
 
   /**
-   * @property onSort
+   * @property onCellBlur
+   * @type {function}
+   * @default no-op
+   * @public
+   */
+  onCellBlur() {},
+
+  /**
+   * @property onCellChange
    * @type {function}
    * @default no-op
    * @public

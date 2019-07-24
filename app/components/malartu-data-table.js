@@ -140,12 +140,22 @@ export default Component.extend(
     /**
      * Callback fired when an editable cell changes
      * 
-     * @property onSort
+     * @property onCellChange
      * @type {function}
      * @default no-op
      * @public
      */
     onCellChange() {},
+
+    /**
+     * Callback fired when an editable cell loses focus
+     * 
+     * @property onCellBlur
+     * @type {function}
+     * @default no-op
+     * @public
+     */
+    onCellBlur() {},
 
     /**
      * @property collapsed

@@ -12,15 +12,12 @@ export default Controller.extend({
   actions: {
     handleFileDrop(event) {
       let msg;
-
       if (event[0]) {
         let file = event[0]
         if (file.size < 50000000) {
           var formData = new FormData;
           formData.append("file", file);
-
           this.uploadFile(formData);
-
         } else {
           msg = 'File is too large.';
           if(file.name.includes('.xlsx')) {
@@ -48,11 +45,5 @@ export default Controller.extend({
       let { data } = response;
       self.transitionToRoute('document-reader.confirm', data.attributes.id);
     });
-  },
-  getDocumentReaderStatus() {
-
-  },
-  fetchMetrics() {
-
   },
 });
