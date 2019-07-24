@@ -1,0 +1,57 @@
+.groupings {
+  .section {
+    $indent: 15px;
+    margin: 0px 0px 25px 0px;
+    .top {
+      display: block;
+      padding: 2px 2px;;
+      font-size: 12px;
+      color: white;
+    }
+    .moveTo {
+      height: 32px;
+      overflow: visible;
+      position: relative;
+      .groupTitles {
+        position: absolute;
+        top: 10px;
+        left: 225px;;
+        width: 125px;
+        background-color: white;
+        box-shadow: $mdepth-4;
+        border: 1px solid $lightgray;
+        border-radius: $borderRadius;
+        z-index: $zindex3;
+        padding: 10px 15px;
+        overflow-x: auto;
+        .title {
+          display: block;
+          white-space: nowrap;
+          @for $i from 2 through 18 {
+            &.indent#{$i} {
+              padding-left: ($i - 1) * $indent;
+            }
+          }
+        }
+      }
+    }
+    .groupings {
+      .grouping, .metric {
+        position: relative;
+        margin: 5px 0px;
+        @for $i from 2 through 18 {
+          &.indent#{$i} {
+            margin-left: 15px;
+            margin-right: ($i - 1) * $indent;
+          }
+        }
+        .actions {
+          position: absolute;
+          top: 1px;
+          right: 5px;
+          .delete { font-size: 12px; margin-left: 15px; }
+        }
+      }
+    }
+  }
+}

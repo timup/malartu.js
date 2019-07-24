@@ -1,10 +1,11 @@
 .consolidate {
   $indent: 15px;
   position: relative;
-  padding-top: 55px;
+  white-space: nowrap;
+  overflow-x: auto;
   .modes {
     position: absolute;
-    top: 15px; right: 5%;
+    top: 10px; right: 5%;
     .mode {
       border: 1px solid $lightergray;
       font-size: 12px;
@@ -78,8 +79,7 @@
     }
     .metrics {
       vertical-align: top;
-      .metric{
-        display: block;
+      .metric{        display: block;
         .name{
           border: 1px solid $lightgray;
           height: 30px;
@@ -95,6 +95,15 @@
             border: 0px;
           }
           &.grayedout { background-color: $lightergray; cursor: not-allowed;}
+          position: relative;
+          .close {
+            position: absolute;
+            top: 0px; right: 0px;
+            line-height: 10px;
+            font-size: 10px;
+            display: none;
+          }
+          &:hover .close { display: inline-block; }
         }
         position: relative;
         .groupCheckbox {
@@ -112,6 +121,18 @@
             width: calc(146px - ((#{$i} - 1) * #{$indent}));
           }
         }
+        .editingIndicator {
+          position: absolute;
+          right: 102%;
+          top: 5px;
+        }
+        .remove {
+          position: absolute;
+          left: 100%;
+          top: -5px;
+          display: none;
+        }
+        &:hover .remove { display: inline-block; }
       }
     }
     .addMetric {

@@ -19,9 +19,10 @@
 
     {{#if user.customer.id}}
       {{#link-to "schedules" (query-params filter=null) class="hover link"}}{{fa-icon "database"}} &nbsp; Data Sources{{/link-to}}
-      {{#if user.customer.plan.consolidate}}
+      {{#if (and user.customer.plan.consolidate (not user.account.client))}}
         {{#link-to "consolidate" class="hover link"}}{{fa-icon "th-large"}} &nbsp; Consolidate{{/link-to}}
       {{/if}}
+      {{#link-to "grouping" class="hover link"}}{{fa-icon "layer-group"}} &nbsp; Grouping{{/link-to}}
       {{#link-to "settings" class="hover link"}}{{fa-icon "cog"}} &nbsp; Admin{{/link-to}}
       {{#link-to "team" class="hover link"}}{{fa-icon "users"}} &nbsp; Team{{/link-to}}
     {{/if}}

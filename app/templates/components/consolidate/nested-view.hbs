@@ -1,4 +1,12 @@
 <div class="metric indent{{indent}}">
+  {{#if (eq editingCustomMetric.id customMetric.id)}}
+   <div class="editingIndicator" style="color: {{user.theme.html.primary}}">
+     {{fa-icon "caret-right"}}
+   </div>
+  {{/if}}
+
+  <a href="#" class="remove in-orange" {{action "removeCustomMetric" customMetric parentID}}>{{fa-icon "times"}}</a>
+
   {{#if (eq mode "grouping")}}
     {{input type="checkbox" class="groupCheckbox" checked=seletedInEditing change=(action "toggleMetricEditing" customMetric parentID)}}
   {{/if}}
@@ -16,14 +24,16 @@
   {{#if (eq formula.type "custom")}}
     {{consolidate/nested-view
       customMetrics=customMetrics
+      editingCustomMetric=editingCustomMetric
       metric=formula
       mode=mode
       editing=editing
       parentID=customMetric.id
       indent=(math-helper indent 1)
       currentIndex=formulaIndex
+      filter=filter
 
-      saveMetric=(action "saveMetric")
+      removeCustomMetric=(action "removeCustomMetricWithin")
       sendMoveDown=(action "moveDown")
       sendMoveUp=(action "moveUp")
 

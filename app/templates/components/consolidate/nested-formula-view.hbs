@@ -3,8 +3,14 @@
     <div class="name grayedout smallScrollX" data-metric={{metric.name}}></div>
   </div>
 {{else}}
-  <a href="#" {{action "editMetricFor" customMetric}} class="metric hover">
+  <a href="#" {{action "editMetricFor" customMetric}} class="metric hover" style="{{if (and (eq editingCustomMetric.id customMetric.id) editingClient) (concat "border: 1px solid " user.theme.html.primary)}}">
+    {{#if (and (eq editingCustomMetric.id customMetric.id) editingClient)}}
+      <a class="editingIndicator" {{action "stopEditing" null bubbles=false}} style="color: {{user.theme.html.primary}}">
+        {{fa-icon "check-circle"}}
+      </a>
+    {{/if}}
     <div class="name smallScrollX" id="formula{{client.id}}m{{metric.id}}" data-name={{consolidate-helper formula=customMetric.formula index=index}} data-id={{consolidate-helper formula=customMetric.formula index=index return="id"}}>
+      <a href="#" class="close in-orange" {{action "clearMetric" customMetric index bubbles=false}}>{{fa-icon "times"}}</a>
       {{consolidate-helper formula=customMetric.formula index=index}}
     </div>
   </a>
@@ -14,10 +20,14 @@
     {{consolidate/nested-formula-view
       client=client
       customMetrics=customMetrics
+      editingCustomMetric=editingCustomMetric
+      editingClient=editingClient
       metric=formula
       mode=mode
       index=index
+      clearMetric=(action "clearMetric")
       editMetricFor=(action "editMetricFor")
+      stopEditing=(action "stopEditing")
     }}
   {{/if}}
 {{/each}}

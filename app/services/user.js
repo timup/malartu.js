@@ -73,8 +73,8 @@ export default Service.extend({
     });
   },
   setAccountFilter: function(filter) {
-    this.set("filter", filter);
     this.get("ajax").set("filter", filter);
+    this.set("filter", filter);
     if(filter){
       document.cookie = "accountFilter="+btoa(filter)+"; path=/;";
     }else{
