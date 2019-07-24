@@ -1,4 +1,4 @@
-{{#if (and user.customer user.customer.active)}}
+{{#if (or (and user.customer user.customer.active) (not user.customer.plan))}}
   <div class="sidebarSubNav">
     <h3 class="smallScrollX">{{user.account.name}}</h3>
     {{#link-to "dashboard" class="hover link"}}{{fa-icon "home"}} &nbsp; Home{{/link-to}}

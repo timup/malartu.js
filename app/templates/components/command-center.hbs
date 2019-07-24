@@ -5,11 +5,12 @@
       <table class="malartuTable full striped">
         <thead>
           <tr>
+            <th>Icon </th>
             <th>Account </th>
             <th>Plan </th>
             <th>Status </th>
-            <th>Trial </th>
-            <th>Owner </th>
+            <th>Trial</th>
+            <th></th>
           </tr>
         </thead>
 
@@ -17,11 +18,12 @@
           {{#if (gt clients.length 0)}}
             {{#each clients as |client|}}
               <tr class="center">
+                <td></td>
                 <td>{{client.name}}</td>
                 <td>{{client.plan.name}}</td>
                 <td>{{if client.active "Active" "Deactivated"}}</td>
-                <td>{{client.trial_end_at}}</td>
-                <td>{{client.owner}}</td>
+                <td>{{if client.trial_end_at client.trial_end_at "N/A"}}</td>
+                <td><a href="#" {{action "showSettings" client}}>{{fa-icon "ellipsis-h" class="in-gray"}}</a></td>
               </tr>
             {{/each}}
           {{else}}
@@ -36,11 +38,41 @@
 
   {{#if (view-helper 'admin' user.account.view)}}
     <button class="addClient mbtn full" style="background-color: {{user.theme.html.primary}}" {{action "addClient"}}>
-      Add Company to Portfolio
+      Add Client
     </button>
 
     {{#if addingClient}}
       {{clients/add-client addClient=(action "addClient") clients=clients}}
     {{/if}}
   {{/if}}
+{{/if}}
+
+{{#if viewSettingFor}}
+  <div class="modalBackground" {{action "showSettings" null}}></div>
+  <div class="modal small commandCenterSettings">
+    <h3>Settings</h3>
+    <div>
+      Timezone
+      <select class="malartu-input thin w150" name="timezone" onchange={{action (action "updateClient" viewSettingFor.id "timezone") value="target.value"}}>
+        {{#each timezones.all as |timezone|}}
+          <option value="{{timezone}}" selected={{eq viewSettingFor.timezone timezone}}>{{timezone}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div>
+      Week:
+      <select class="malartu-input" name="timezone" onchange={{action (action "updateClient" viewSettingFor.id "week") value="target.value"}}>
+        <option value=0 selected={{eq viewSettingFor.week 0}}>Monday to Sunday</option>
+        <option value=1 selected={{eq viewSettingFor.week 1}}>Sunday to Saturday</option>
+        <option value=2 selected={{eq viewSettingFor.week 2}}>Saturday to Friday</option>
+      </select>
+    </div>
+    <div>
+      {{#if viewSettingFor.active}}
+        <button type="button" class="mbtn status orange" {{action "deactivate" viewSettingFor}}>Deactivate</button>
+      {{else}}
+        <button type="button" class="mbtn status" {{action "activate" viewSettingFor}} style="background-color: {{user.theme.html.primary}}">Activate</button>
+      {{/if}}
+    </div>
+  </div>
 {{/if}}

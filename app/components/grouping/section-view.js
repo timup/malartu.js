@@ -33,7 +33,6 @@ export default Component.extend({
         order: last.order + 1
       };
       this.get("ajax").post("/i2/custom_metrics", customMetric).then((response) => {
-        console.log(response);
         var cm = response.custom_metric;
         cm.top_level = true;
         this.get("customMetrics").pushObject(cm);

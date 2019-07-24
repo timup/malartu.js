@@ -3,6 +3,34 @@
   <div class="settings">
     {{#if (eq user.filter null)}}
       <div class="containerElement">
+        <div class="top" style="background-color: {{user.theme.html.primary}}">Settings</div>
+        <div class="body padded">
+          {{#if user.customer.subdomain}}
+            <div class="section">
+              Subdomain: <input type="text" disabled class="malartu-input" value="{{user.customer.subdomain}}">
+            </div>
+          {{/if}}
+          <div class="section">
+            Timezone:
+            <select class="malartu-input" name="timezone" onchange={{action (action "updateCustomer" "timezone") value="target.value"}}>
+              {{#each timezones.all as |timezone|}}
+                <option value="{{timezone}}" selected={{eq user.customer.timezone timezone}}>{{timezone}}</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="section">
+            Your Week:
+            <select class="malartu-input" name="timezone" onchange={{action (action "updateCustomer" "week") value="target.value"}}>
+              <option value=0 selected={{eq user.customer.week 0}}>Monday to Sunday</option>
+              <option value=1 selected={{eq user.customer.week 1}}>Sunday to Saturday</option>
+              <option value=2 selected={{eq user.customer.week 2}}>Saturday to Friday</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="containerElement">
         <div class="top" style="background-color: {{user.theme.html.primary}}">Themes</div>
         <div class="body padded">
           {{settings/theme-view}}

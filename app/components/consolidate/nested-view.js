@@ -26,8 +26,6 @@ export default Component.extend({
       this.get("grouping").moveUpWithinFormula(metric, this.get("customMetric"), currentIndex, "consolidate="+this.get("filter"));
     },
     removeCustomMetricWithin: function(customMetric, parentID) {
-      console.log(customMetric, parentID);
-      console.log(this.get("customMetric"));
       this.get("grouping").deleteWithin(this.get("customMetric"), customMetric, "consolidate="+this.get("filter"));
     },
     removeCustomMetric: function (customMetric) {

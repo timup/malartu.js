@@ -81,7 +81,7 @@ export default Service.extend({
       this.deleteCookie("accountFilter");
     }
     this.setUser();
-    this.get("dashboards").fetch();
+    this.get("dashboards").refresh();
   },
   setAccoutFromCookies: function() {
     var filter = this.fetchCookie("accountFilter");

@@ -21,7 +21,6 @@ export default Service.extend({
         var parent = customMetrics.filter(function(m) {
           return m.id == toAdd.parentID;
         })[0];
-        console.log(toAdd, parent);
         if(parent){
           var without = parent.formula.reject(function(f) {
             return f.id == toAdd.id && f.type == f.type;

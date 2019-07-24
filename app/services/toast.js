@@ -8,11 +8,21 @@ export default Service.extend({
   toast: function(toast) {
     var defaultDelay = 3000; // ms
     var id = this.get("random").hex(20);
-    toast = {
-      message: toast.message || "",
-      delay: toast.delay || defaultDelay,
-      id: id
-    };
+    if(toast.response){
+      var response = toast.response;
+      console.log("TODO: Report", response);
+      toast = {
+        message: response.body.error || "Something went wrong.",
+        delay: defaultDelay,
+        id: id
+      };
+    }else{
+      toast = {
+        message: toast.message || "",
+        delay: toast.delay || defaultDelay,
+        id: id
+      };
+    }
     this.get("toasts").unshiftObject(toast);
     var service = this;
     later((function() {

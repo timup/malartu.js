@@ -105,7 +105,6 @@ export default Component.extend({
       }
     },
     stepIntoMetric: function(element, override = false) {
-      console.log(element);
       if(element.custom){
         this.get("ajax").request("/i2/custom_metrics/"+element.id).then((response) => {
           var elements = response.custom_metric.formula.reject(function(t) {

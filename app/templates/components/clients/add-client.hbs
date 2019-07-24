@@ -6,7 +6,7 @@
     {{#if (gt plans.length 1)}}
       <select class="malartu-input" id="newClientPlan" onchange={{action "updateSelected" value="target.value"}}>
         {{#each plans as |plan|}}
-          <option value="{{plan.id}}">{{plan.name}} - $ {{plan.price}}</option>
+          <option value="{{plan.id}}">{{plan.name}} - $ {{math-helper plan.price 100 operator="/"}}</option>
         {{/each}}
       </select>
     {{/if}}
