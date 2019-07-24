@@ -23,10 +23,12 @@ export default Controller.extend({
   }),
   rows: computed('model.rows', function() {
     let self = this;
-    return self.model.rows.map(function(row) {
-      // adds button to select metric
-      return self.buildRowArray(row);
-    })
+    if (self.model) {
+      return self.model.rows.map(function(row) {
+        // adds button to select metric
+        return self.buildRowArray(row);
+      })
+    } 
   }),
   columnContentTypes: computed('dates', function() {
     let metricColumnTypes = ["text", "text"]

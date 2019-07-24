@@ -11,10 +11,13 @@ export default Route.extend({
       this.get('reloadDataTask').perform(model)
     }
   },
+  deactivate() {
+    this.controllerFor('document-reader').set('status', 'start')
+  },
   actions: {
     error: function(error) {
       // TODO - route error callback handling here. Necessary?
-      alert(error)
+      console.log(error)
     },
     resetDocumentReader() {
       this.controllerFor('document-reader').set('status', 'start');
@@ -29,5 +32,5 @@ export default Route.extend({
       this.controllerFor('document-reader').set('status', newModel.status)
       this.set('model', newModel)
     }
-  }).cancelOn('deactivate').restartable()
+  }).cancelOn('deactivate')
 });
