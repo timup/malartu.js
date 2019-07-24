@@ -11,7 +11,7 @@
       )
     )
   }}
-    {{#if (or (eq this.status "start") (eq this.status "uploading"))}}
+    {{#if (or (eq this.status "start") (eq this.status "uploading") (eq this.status "reading"))}}
       {{#malartu-layout as |layout|}}
         {{#layout.annotatedSection
           title="Upload A Document"
@@ -29,7 +29,7 @@
               {{dropZone.fileUpload}}
             {{/if}}
 
-            {{#if (eq this.status "uploading")}}
+            {{#if (or (eq this.status "uploading") (eq this.status "reading"))}}
               {{#malartu-stack 
                 alignment="center"
                 distribution="center"
@@ -47,14 +47,15 @@
       {{/malartu-layout}}
     {{/if}}
 
-    {{outlet}}
-
-    {{malartu-page-actions
-      primaryAction=(hash
-        text="Confirm document data"
-        onAction=(action "testAction")
-      )
-    }}
+    {{#if (eq status "read")}}
+      {{outlet}}
+      {{malartu-page-actions
+        primaryAction=(hash
+          text="Confirm document data"
+          onAction=(action "testAction")
+        )
+      }}
+    {{/if}}
 
   {{/malartu-page}}
 

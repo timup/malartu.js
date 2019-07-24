@@ -15,7 +15,6 @@ export default Controller.extend({
       console.log(args)
     },
     removeDocument() {
-      debugger;
       this.send('resetDocumentReader');
     }
   },
