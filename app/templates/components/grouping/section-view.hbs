@@ -23,8 +23,9 @@
 
   {{#if (eq sectionEditing section.name)}}
     <div class="moveTo">
+      {{editing.length}}
       <button href="#" class="mbtn sm" style="background-color: {{user.theme.html.primary}}" {{action "addGrouping"}}>+ Add Grouping</button>
-      <button type="button" class="mbtn sm white"{{action "toggleGroupTitles"}} disabled={{not-eq editing.length 1}}>Move to Group</button>
+      <button type="button" class="mbtn sm white"{{action "toggleGroupTitles"}} disabled={{eq editing.length 0}}>Move to Group</button>
       {{#if showGroupTitles}}
         <div class="modalBackground" {{action "toggleGroupTitles"}}></div>
         <div class="groupTitles smallScrollX">

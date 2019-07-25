@@ -116,4 +116,17 @@ $containerPadding: 5%;
     box-sizing: inherit;
     line-height: 1.5;
   }
+  .actions {
+    position: absolute;
+    top: 105%;
+    left: 0;
+    text-align: center;
+    width: 100%;
+    a {
+      text-align: center;
+      display: block;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+  }
 }

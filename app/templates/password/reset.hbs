@@ -1,0 +1,12 @@
+<div class="signUp">
+  <h2>Reset you passowrd</h2>
+  <div class="logIn">
+    <form>
+      <img src="/assets/images/malartu.png" alt="">
+      <input type="password" class="malartu-input full" placeholder="Password" id="password" onkeyup={{action "verify"}}>
+      <input type="password" class="malartu-input full" placeholder="Confirm Password" id="password_confirmation" onkeyup={{action "verify"}}>
+
+      <button type="button" id="button" class="mbtn green full" disabled={{disabled}} {{action "reset"}}>Reset</button>
+    </form>
+  </div>
+</div>
