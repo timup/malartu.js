@@ -1,5 +1,6 @@
 import Component from '@ember/component';
 import { inject as service } from '@ember/service';
+import config from 'malartu-frontend/config/environment';
 
 export default Component.extend({
   ajax: service(),
@@ -11,7 +12,7 @@ export default Component.extend({
   showEmail: true,
   didInsertElement: function() {
     // Create a Stripe client.
-    var stripe = Stripe('pk_test_t3R2b0n5iOhdvCUan9S9uP7c');
+    var stripe = Stripe(config.APP.stripe_key);
     this.set("stripe", stripe);
     // Create an instance of Elements.
     var elements = stripe.elements();
@@ -57,17 +58,11 @@ export default Component.extend({
     var email = document.getElementById("email");
     if(email) { data.email = email.value; }
     this.get("ajax").put("/i2/customer", data).then((response) => {
-      this.get("toast").toast({message: "Complete!"})
+      this.get("toast").toast({message: "Complete!"});
       this.completedCheckout(response);
     }, (error)=> {
-      this.get("toast").toast({error: error})
+      this.get("toast").toast({error: error});
     });
-    // var hiddenInput = document.createElement('input');
-    // hiddenInput.setAttribute('type', 'hidden');
-    // hiddenInput.setAttribute('name', 'stripeToken');
-    // hiddenInput.setAttribute('value', token.id);
-    // form.appendChild(hiddenInput);
-    // Submit the form
   },
   actions: {
     checkout: function() {

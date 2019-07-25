@@ -12,6 +12,7 @@ module.exports = {
   },
   globals: {
     "Mousetrap": true,
-    "Sortable": true
+    "Sortable": true,
+    "Stripe": true
   }
 };
