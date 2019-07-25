@@ -8,7 +8,7 @@ export default Controller.extend({
   disabled: true,
   queryParams: ['to'],
   agreeO: observer("agree", function() {
-    this.send("verify")
+    this.send("verify");
   }),
   actions: {
     verify: function() {

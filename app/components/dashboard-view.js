@@ -45,7 +45,7 @@ export default Component.extend({
     // if(filter && filter.length > 1) { params = "?filter="+filter}
     // // TODO: params
     this.get('ajax').request('/i2/dashboards/'+this.get("dashboard.sid")+'/metrics').then((response) => {
-      this.set("dashboardData", response.data)
+      this.set("dashboardData", response.data);
     }, ()=> {
     });
   },

@@ -52,10 +52,10 @@
     {{#if (and (not-eq object.kind "sheet") (not-eq object.kind "number"))}}
       <div class="title">Display Increments</div>
       <select class="malartu-input bottom full" onchange={{action "setIncrement" value="target.value"}}>
-        <option value="day" selected={{eq object.display_increment "month"}}>Day</option>
-        <option value="week" selected={{eq object.display_increment "month"}}>Week</option>
+        <option value="day" selected={{eq object.display_increment "day"}}>Day</option>
+        <option value="week" selected={{eq object.display_increment "week"}}>Week</option>
         <option value="month" selected={{eq object.display_increment "month"}}>Month</option>
-        <option value="quarter" selected={{eq object.display_increment "month"}}>Quarter</option>
+        <option value="quarter" selected={{eq object.display_increment "quarter"}}>Quarter</option>
         <option value="year" selected={{eq object.display_increment "year"}}>Year</option>
       </select>
     {{/if}}

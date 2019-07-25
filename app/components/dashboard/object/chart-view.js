@@ -8,7 +8,7 @@ export default Component.extend({
   didInsertElement: function() {
     this.run();
   },
-  changes: observer("object.kind", "object.barType", "object.numberType", "object.reload", function() {
+  changes: observer("object.rows.length", "objectData", "object.kind", "object.barType", "object.numberType", function() {
     this.run();
   }),
   run: function() {
@@ -40,7 +40,10 @@ export default Component.extend({
       return set;
     });
     later((function() {
-      chart.chart(chart.get("objectData.dates"), datasets);
+      // Destroy Existing Chart
+      if(chart.get("chart")){ chart.get("chart").destroy(); }
+      // Create Chart
+      chart.chartIt(chart.get("objectData.dates"), datasets);
     }), 200);
   },
   chartJSType: function(object, parent) {
@@ -65,10 +68,10 @@ export default Component.extend({
       return "line";
     }
   },
-  chart: function(labels, datasets) {
+  chartIt: function(labels, datasets) {
     var opts = this.options(this.get("object.kind"));
     var ctx = document.getElementById("chart"+this.get("object.id"));
-    new Chart(ctx, {
+    var chart = new Chart(ctx, {
       type: this.chartJSType(this.get("object"), this.get("object")),
       data: {
         labels: labels,
@@ -76,8 +79,8 @@ export default Component.extend({
       },
       options: opts
     });
+    this.set("chart", chart);
   },
-
   options: function(type) {
     var chart = this;
     return {
