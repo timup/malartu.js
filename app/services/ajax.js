@@ -1,9 +1,10 @@
 import { Promise } from 'rsvp';
 import Service from '@ember/service';
+import config from 'malartu-frontend/config/environment';
 
 export default Service.extend({
-  url: "http://localhost:4000",
-  leaf: "http://localhost:3000",
+  url: config.APP.backend,
+  leaf: config.APP.leaf,
   request: function(path, params = {}, leaf = false) {
     var ajax = this;
     var url = this.get("url");

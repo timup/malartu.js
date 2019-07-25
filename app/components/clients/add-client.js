@@ -7,9 +7,7 @@ export default Component.extend({
   user: service(),
   didInsertElement: function() {
     this.get("ajax").request("/i2/client/plans").then((response) => {
-      if(response.plans && response.plans.length == 1){
-        this.set("planID", response.plans[0].id);
-      }
+      this.set("planID", response.plans[0].id);
       this.set("plans", response.plans);
       this.set("clientReady", false);
     }, ()=> {
