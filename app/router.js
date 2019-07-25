@@ -27,6 +27,11 @@ Router.map(function() {
   this.route('consolidate');
   this.route('plan');
   this.route('grouping');
+
+  this.route('password', function() {
+    this.route('forgot');
+    this.route('reset');
+  });
 });
 
 export default Router;
