@@ -45,6 +45,8 @@ export default Component.extend({
     // if(filter && filter.length > 1) { params = "?filter="+filter}
     // // TODO: params
     this.get('ajax').request('/i2/dashboards/'+this.get("dashboard.sid")+'/metrics').then((response) => {
+      console.log(response.data);
+
       this.set("dashboardData", response.data);
     }, ()=> {
     });
@@ -159,6 +161,7 @@ export default Component.extend({
     setName: function(name) {
       if(this.get("dashboard.name") != name) {
         this.get('ajax').put("/i2/dashboards/"+this.get("dashboard.sid"), { name: name }).then((response) => {
+          set(this.get("dashboard"), "name", name);
           this.get("dashboards").update(this.get("dashboard"), response.dashboard);
         }, ()=> {
         });

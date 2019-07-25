@@ -11,6 +11,9 @@ export default Component.extend({
     var editor = this;
     later((function() { editor.sortColumns(); editor.sortRows(); }), 200);
   },
+  budget: observer("object.showBudget", function() {
+    this.send("setField", "showBudget", this.get("object.showBudget"));
+  }),
   actions: {
     add: function(plural) {
       var sid = this.get("dashboard.sid");
@@ -47,15 +50,16 @@ export default Component.extend({
     var object = {};
     object[field] = value;
     var data = { object: object };
-    var overrides = ["alignment", "barType", "decimalPlaces", "numberType", "showGoal"];
+    var overrides = ["alignment", "barType", "decimalPlaces", "numberType", "showGoal", "nextTo"];
     this.get('ajax').put('/i2/dashboards/'+sid+'/objects/'+this.get("object.id"), data).then((response) => {
       var bincr = this.get("object.display_increment");
       var bperiod = this.get("object.period");
-      if(bincr != response.object.display_increment || bperiod != response.object.period) {
+      if(bincr != response.object.display_increment || bperiod != response.object.period || ["showBudget"].includes(field)) {
         // Reload Metrics
         this.getMetrics(this.get("object.id"));
       }
       set(this.get("object"), field, response.object[field]);
+      this.set("object.updated", this.get("random").hex(10));
 
       this.get("object.rows").map(function(row) {
         var responseRow = response.object.rows.filter(function(r) {

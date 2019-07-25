@@ -1,8 +1,8 @@
 {{#each children as |child|}}
   <div class="malartuRow title">
-    <div class="malartuColumn indent{{indent}}">
+    <div class="malartuColumn indent{{indent}} align-{{row.nameAlignment}}">
       {{#if (gt child.formula.length 0)}}
-        <a href="#" class="dropdown" {{action "dropdown" child}}>
+        <a href="#" class="dropdown" {{action "dropdown" child}} style="color: {{user.theme.html.primary}}">
           {{#if child.showChildren}}
             {{fa-icon "caret-down"}}
           {{else}}

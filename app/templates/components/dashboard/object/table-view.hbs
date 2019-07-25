@@ -4,10 +4,10 @@
       <div class="malartuColumn">{{row.name}}</div>
     </div>
     {{#each object.rows as |row|}}
-      <div class="malartuRow title">
-        <div class="malartuColumn">
+      <div class="malartuRow title" data-metric-id="{{row.metric.metric_id}}">
+        <div class="malartuColumn align-{{row.nameAlignment}}">
           {{#if (child-data-helper row=row data=data presence=true)}}
-            <a href="#" class="dropdown" {{action "dropdown" row.id}}>
+            <a href="#" class="dropdown" {{action "dropdown" row.id}} style="color: {{user.theme.html.primary}}">
               {{#if row.showChildren}}
                 {{fa-icon "caret-down"}}
               {{else}}
@@ -35,12 +35,12 @@
     {{#each object.rows as |row|}}
       <div class="malartuRow columns{{max}} bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}} align-{{row.alignment}}">
         {{#each data.dates as |date|}}
-          <div class="malartuColumn {{if (gt max 1) "bordered-left"}}">
+          <div class="malartuColumn {{if row.nextTo "subGrid"}} {{if (gt max 1) "bordered-left"}}">
             {{#if row.metric}}
-              <div class="subColumn">{{data-helper row=row date=date data=data type=row.numberType}}</div>
+              <div class="subColumn">{{data-helper row=row date=date data=data type=row.numberType decimalPlaces=row.decimalPlaces}}</div>
             {{/if}}
-            {{#if row.budget}}
-              <div class="subColumn">{{data-helper row=row date=date data=data field="budget" type=row.numberType}}</div>
+            {{#if row.nextTo}}
+              <div class="subColumn">{{data-helper row=row date=date data=data field="nextTo" type=row.numberType decimalPlaces=row.decimalPlaces}}</div>
             {{/if}}
           </div>
         {{/each}}

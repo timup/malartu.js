@@ -9,14 +9,14 @@ export default Service.extend({
   user: service(),
   loaded: false,
   dashboards: [],
-  owned: computed('dashboards.length', 'refreshID', function() {
+  owned: computed('dashboards.length', 'refreshID', 'user.customer.id', function() {
     var accountID = this.get("user.customer.id");
     var userFilter = this.get("user.filter");
     return this.get("dashboards").filter(function(d) {
       return d.customer_id == accountID && userFilter == d.filter;
     });
   }),
-  shared: computed('dashboards.length', 'refreshID', function() {
+  shared: computed('dashboards.length', 'refreshID', 'user.customer.id', function() {
     var accountID = this.get("user.customer.id");
     return this.get("dashboards").filter(function(d) {
       return d.customer_id != accountID;

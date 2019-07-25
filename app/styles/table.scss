@@ -1,4 +1,4 @@
-$fixedColumnWidth: 105px;
+$fixedColumnWidth: 125px;
 $subColumnWidth: 55px;
 .malartuTable {
   white-space: nowrap;
@@ -46,8 +46,8 @@ $subColumnWidth: 55px;
     width: 100%;
     &.frozen {
       overflow-x: auto;
-      width: calc(100% - #{$fixedColumnWidth} - 10px); // padding
-      margin-left: $fixedColumnWidth + 10px; // padding
+      width: calc(100% - #{$fixedColumnWidth} - 5px); // padding
+      margin-left: $fixedColumnWidth + 5px; // padding
     }
   }
   &.striped {
@@ -83,6 +83,13 @@ $subColumnWidth: 55px;
         position: absolute;
         right: 0px; bottom: 0px;
       }
+
+      // Sub Columns
+      &.subGrid{
+        display: grid;
+        grid-auto-flow: column;
+        grid-gap: 0px;
+      }
     }
     @for $i from 2 through 8 {
       &.columns#{$i} .malartuColumn{
@@ -96,10 +103,11 @@ $subColumnWidth: 55px;
       &.bold-true  { font-weight: bold; }
       &.italic-true { font-style: italic; }
       &.underlined-true { border-bottom: 1px solid black;}
-      &.align-left{ padding-left: 0px; text-align: left; }
-      &.align-left-indent{ text-align: left; .malartuColumn{ padding-left: 10px; } }
-      &.align-center{ text-align: center; }
-      &.align-right{ text-align: right; }
+      &.align-left, .malartuColumn.align-left { padding-left: 0px; text-align: left; }
+      &.align-left-indent { text-align: left; .malartuColumn{ padding-left: 30px; } }
+        .malartuColumn.align-left-indent { padding-left: 20px; width: calc(100% - 20px); }
+      &.align-center, .malartuColumn.align-center { text-align: center; }
+      &.align-right, .malartuColumn.align-right { text-align: right; }
     }
   }
 }
