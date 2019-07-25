@@ -333,8 +333,8 @@ export default Component.extend({
    * @type {Function}
    * @public
    */
-  onCellContentDidChange: observer('text', function() {
-    console.log('text change');
-    return this.set('editing', false);
-  }),
+  // onCellContentDidChange: observer('text', function() {
+  //   console.log('text change');
+  //   return this.set('editing', false);
+  // }),
 });
