@@ -8,17 +8,21 @@ const fileUpload = "/assets/images/file-upload.svg";
 export default Controller.extend({
   componentService: service(),
   addedColumns: 2,
+  confirmedData: null,
   editingRowIndex: null,
   editingCellIndex: null,
   fileUpload,
   actions: {
-    handleCellBlur(args, event) {
-      this.setEditingTarget(event.target);
-      this.updateRows(event.target.value);
-    },
     consoleLog(args) {
       // TODO - remove for prod
       console.log(args);
+    },
+    handleBudgetCheck(args, value) {
+      console.log(value);
+    },
+    handleCellBlur(args, event) {
+      this.setEditingTarget(event.target);
+      this.updateRows(event.target.value);
     },
     markAllBudget() {
       console.log('mark all budget')
@@ -80,7 +84,7 @@ export default Controller.extend({
     button.appendTo(cellContent);
     row.replace(1, 0, A([cellContent]));
 
-    const checkBoxTemplate = `<input type="checkbox" />`;
+    const checkBoxTemplate = `{{malartu-checkbox onChange=(action 'handleBudgetCheck' row)}}`;
     const checkBox = this.componentService.render(checkBoxTemplate, context);
     const cellContent2 = document.createElement("span");
     checkBox.appendTo(cellContent2);
