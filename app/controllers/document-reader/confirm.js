@@ -11,9 +11,6 @@ export default Controller.extend({
   editingCellIndex: null,
   fileUpload,
   actions: {
-    // handleCellEdit(args, value) {
-    //   console.log(value);
-    // },
     handleCellBlur(args, event) {
       this.setEditingTarget(event.target);
       this.updateRows(event.target.value);
@@ -29,9 +26,6 @@ export default Controller.extend({
   dates: computed("model.dates", function() {
     return this.get('model.dates');
   }),
-  // rows: computed('model.rows.[]', function() {
-  //   return this.buildRowsArray(this.model.rows)
-  // }),
   columnContentTypes: computed("dates", function() {
     let metricColumnTypes = ["text", "numeric"];
     let dateColumnTypes = this.get("dates").map(() => {
@@ -50,31 +44,35 @@ export default Controller.extend({
     let metricColumns = ["Metric Title", "Map To Metric"];
     return metricColumns.concat(this.get("dates"));
   }),
-  // buildRowsArray: function(rows) {
-  //   let self = this;
-  //   let rowsArray = rows.map(function(row) {
-  //     // adds button to select metric
-  //     return self.buildRowArray(row);
-  //   });
-  //   return rowsArray;
-  // },
-  // buildRowArray: function(row) {
-  //   const context = this.getProperties("actions");
-  //   context.row = row;
+  rowsArray: computed("rows", function() {
+    return this.buildRowsArray(this.get('rows'))
+  }),
+  buildRowsArray: function(rows) {
+    let self = this;
+    if (rows.firstObject.length >= this.get('headings').length) { return rows; }
+    let rowsArray = rows.map(function(row) {
+      // adds button to select metric
+      return self.buildRowArray(row);
+    });
+    return rowsArray;
+  },
+  buildRowArray: function(row) {
+    const context = this.getProperties("actions");
+    context.row = row;
 
-  //   const buttonTemplate = `{{malartu-button 
-  //                       plain=true 
-  //                       text="select" 
-  //                       onClick=(action "consoleLog" row)
-  //                     }}`;
-  //   const button = this.componentService.render(buttonTemplate, context);
+    const buttonTemplate = `{{malartu-button 
+                        plain=true 
+                        text="select" 
+                        onClick=(action "consoleLog" row)
+                      }}`;
+    const button = this.componentService.render(buttonTemplate, context);
 
-  //   const cellContent = document.createElement("span");
-  //   button.appendTo(cellContent);
+    const cellContent = document.createElement("span");
+    button.appendTo(cellContent);
 
-  //   row.splice(1, 0, cellContent);
-  //   return row;
-  // },
+    row.replace(1, 0, A([cellContent]));
+    return row;
+  },
   setEditingTarget(target) {
     const targetCellIndex = target.closest("td").cellIndex;
     // subtract out the dom heading row index
