@@ -12,9 +12,14 @@ export default Component.extend({
   loaded: false,
   showPermissions: false,
   mode: "view", // view or edit
+  dashboard: {},
   didInsertElement: function() {
     this.fetchDashboard();
   },
+  dashboardChange: observer("sid", function() {
+    this.fetchDashboard();
+    console.log("HERE");
+  }),
   fetchDashboard: function() {
     var component = this;
     var dashboard = this.get("dashboards.dashboards").filter(function(d) {
