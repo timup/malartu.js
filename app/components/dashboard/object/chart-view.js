@@ -8,7 +8,8 @@ export default Component.extend({
   didInsertElement: function() {
     this.run();
   },
-  changes: observer("object.rows.length", "objectData", "object.kind", "object.barType", "object.numberType", function() {
+  changes: observer("object.rows.length", "objectData", "object.kind",
+                    "object.barType", "object.lineType", "object.numberType", function() {
     this.run();
   }),
   run: function() {
@@ -31,7 +32,7 @@ export default Component.extend({
         showLine: true
       };
 
-      this.changeFor(chart, set);
+      this.changeFor(chart, row, set);
       datasets.pushObject(set);
 
       if(row.nextTo && data.nextTo) {
@@ -46,7 +47,7 @@ export default Component.extend({
           dates: data.values.mapBy("nextToDate"), // Used in the callback for correct date
           showLine: true
         };
-        this.changeFor(chart, nextTo);
+        this.changeFor(chart, row, nextTo);
         datasets.pushObject(nextTo);
       }
     }
@@ -92,7 +93,7 @@ export default Component.extend({
     });
     this.set("chart", chart);
   },
-  changeFor: function(chart, set) {
+  changeFor: function(chart, row, set) {
     if(chart.get("object.kind") == "scatter"){
       set.pointStyle = 'circle';
       set.showLine = false;
@@ -101,6 +102,14 @@ export default Component.extend({
       set.pointHoverRadius = 3;
       set.pointHoverBorderWidth = 3;
       set.pointBorderColor = null;
+    }else if(chart.get("object.kind") == "line"){
+      console.log(row);
+      if(row.lineType.includes('straight')){
+         set.lineTension = 0;
+      }
+      if(!row.lineType.includes('Solid')){
+        set.backgroundColor = "rgba(255,255,255, 0)";
+      }
     }
   },
 

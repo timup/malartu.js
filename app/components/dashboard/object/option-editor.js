@@ -14,6 +14,12 @@ export default Component.extend({
   budget: observer("object.budget", function() {
     this.send("setField", "budget", this.get("object.budget"));
   }),
+  rowTotals: observer("object.rowTotals", function() {
+    this.send("setField", "rowTotals", this.get("object.rowTotals"));
+  }),
+  columnTotals: observer("object.columnTotals", function() {
+    this.send("setField", "columnTotals", this.get("object.columnTotals"));
+  }),
   variance: observer("object.variance", function() {
     this.send("setField", "variance", this.get("object.variance"));
   }),
@@ -56,7 +62,7 @@ export default Component.extend({
     var object = {};
     object[field] = value;
     var data = { object: object };
-    var overrides = ["alignment", "barType", "decimalPlaces", "numberType", "showGoal", "nextTo"];
+    var overrides = ["alignment", "barType", "decimalPlaces", "lineType", "numberType", "showGoal", "nextTo"];
     this.get('ajax').put('/i2/dashboards/'+sid+'/objects/'+this.get("object.id"), data).then((response) => {
       var bincr = this.get("object.display_increment");
       var bperiod = this.get("object.period");
@@ -71,9 +77,7 @@ export default Component.extend({
         set(this.get("object"), "variance", response.object.variance);
         set(this.get("object"), "variancePercent", response.object.variancePercent);
       }
-      set(this.get("object"), field, response.object[field]);
-      this.set("object.updated", this.get("random").hex(10));
-
+      // Update any row override
       this.get("object.rows").map(function(row) {
         var responseRow = response.object.rows.filter(function(r) {
           return r.id == row.id;
@@ -85,6 +89,9 @@ export default Component.extend({
           }
         }
       });
+      // Set the object value
+      set(this.get("object"), field, response.object[field]);
+      this.set("object.updated", this.get("random").hex(10));
     }, ()=> {
     });
   },

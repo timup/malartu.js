@@ -42,8 +42,10 @@
         </div>
       {{else if (eq object.kind "line")}}
         <div class="optionGroup">
-          <a href="#" class="option">{{fa-icon "chart-bar"}}</a>
-          <a href="#" class="option">{{fa-icon "chart-bar" rotate=90}}</a>
+          <a href="#" class="option" {{action "setField" "lineType" "curve"}}>{{fa-icon "chart-line"}}</a>
+          <a href="#" class="option" {{action "setField" "lineType" "curveSolid"}}>{{fa-icon "chart-line" rotate=90}}</a>
+          <a href="#" class="option" {{action "setField" "lineType" "straight"}}>{{fa-icon "chart-line" rotate=180}}</a>
+          <a href="#" class="option" {{action "setField" "lineType" "straightSolid"}}>{{fa-icon "chart-line" rotate=270}}</a>
         </div>
       {{/if}}
     {{/if}}
@@ -105,7 +107,7 @@
       {{/if}}
 
       {{#if (eq object.kind "table")}}
-        {{#if (or (not-eq object.prior 0))}}
+        {{#if (or object.budget (not-eq object.prior 0))}}
           <div class="checkbox">
             {{input type="checkbox" name="variance" checked=object.variance id="variance"}}
             <label for="variance">Variance</label>
@@ -116,6 +118,16 @@
             <label for="variancePercent">Variance %</label>
           </div>
         {{/if}}
+
+        <div class="checkbox">
+          {{input type="checkbox" name="columnTotals" checked=object.columnTotals id="columnTotals"}}
+          <label for="columnTotals">Show Column Totals</label>
+        </div>
+
+        <div class="checkbox">
+          {{input type="checkbox" name="rowTotals" checked=object.rowTotals id="rowTotals"}}
+          <label for="rowTotals">Show Row Totals</label>
+        </div>
       {{/if}}
 
       <!-- <div class="checkbox">

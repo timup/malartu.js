@@ -40,12 +40,15 @@
             <div class="subColumn">{{date}}</div>
             <div class="subColumn">{{get (get (get (get data.rows 0) "values") i) "nextToDate"}}</div>
             {{#if object.variance}}<div class="subColumn">Variance</div>{{/if}}
-            {{#if object.variancePercent}}<div class="subColumn">Variance %</div>{{/if}}
+            {{#if object.variancePercent}}<div class="subColumn">Var %</div>{{/if}}
           </div>
         {{else}}
           <div class="malartuColumn">{{date}}</div>
         {{/if}}
       {{/each}}
+      {{#if object.rowTotals}}
+        <div class="malartuColumn">Total</div>
+      {{/if}}
     </div>
 
     {{#if object.budget}}
@@ -56,9 +59,12 @@
             <div class="subColumn">Actual</div>
             <div class="subColumn">Budget</div>
             {{#if object.variance}}<div class="subColumn">Variance</div>{{/if}}
-            {{#if object.variancePercent}}<div class="subColumn">Variance %</div>{{/if}}
+            {{#if object.variancePercent}}<div class="subColumn">Var %</div>{{/if}}
           </div>
         {{/each}}
+        {{#if object.rowTotals}}
+          <div class="malartuColumn"></div>
+        {{/if}}
       </div>
     {{/if}}
 
@@ -105,14 +111,39 @@
             {{/if}}
           </div>
         {{/each}}
+        {{#if object.rowTotals}}
+          <!-- Row Totals -->
+          <div class="malartuColumn">
+            {{number-helper (totals-helper row=row data=data for="row") decimals=row.decimalPlaces type=row.numberType}}
+          </div>
+        {{/if}}
       </div>
+
       {{#if row.showChildren}}
         {{dashboard/object/table-row
+          object=object
           row=row
           children=(child-data-helper row=row data=data)
           data=data
           max=max}}
       {{/if}}
     {{/each}}
+    {{#if object.columnTotals}}
+      <div class="malartuRow columns{{max}} bold-true align-{{object.alignment}}">
+        {{#each data.dates as |date i|}}
+          <div class="malartuColumn {{if (or object.budget (not-eq object.prior 0)) "subGrid"}} {{if (gt max 1) "bordered-left"}}">
+            <div class="subColumn">{{number-helper (totals-helper for="column" index=i data=data field="value") type=object.numberType decimals=object.decimalPlaces}}</div>
+            {{#if (or object.budget (not-eq object.prior 0))}}
+              <div class="subColumn">{{number-helper (totals-helper for="column" index=i data=data field="nextTo") type=object.numberType decimals=object.decimalPlaces}}</div>
+              {{#if object.variance}}<div class="subColumn"></div>{{/if}}
+              {{#if object.variancePercent}}<div class="subColumn"></div>{{/if}}
+            {{/if}}
+          </div>
+        {{/each}}
+        {{#if object.rowTotals}}
+          <div class="malartuColumn"></div>
+        {{/if}}
+      </div>
+    {{/if}}
   </div>
 </div>
