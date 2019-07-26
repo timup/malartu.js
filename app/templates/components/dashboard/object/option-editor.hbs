@@ -90,43 +90,52 @@
         <a href="#" {{action "setField" "decimalPlaces" (math-helper object.decimalPlaces 1)}}>{{fa-icon "plus"}}</a>
       </div>
 
-      {{#if (not object.budget)}}
-        <div class="increment">
-          <div class="label">Vs Prior Periods: </div>
-          <a href="#" {{action "setField" "prior" (math-helper object.prior 1 operator="-")}}>{{fa-icon "minus"}}</a>
-          <div class="value">{{object.prior}}</div>
-          <a href="#" {{action "setField" "prior" (math-helper object.prior 1)}}>{{fa-icon "plus"}}</a>
-        </div>
-      {{/if}}
-
-      {{#if (eq object.prior 0)}}
-        <div class="checkbox">
-          {{input type="checkbox" name="budget" checked=object.budget id="budget"}}
-          <label for="budget">Show Budget</label>
-        </div>
-      {{/if}}
-
-      {{#if (eq object.kind "table")}}
-        {{#if (or object.budget (not-eq object.prior 0))}}
-          <div class="checkbox">
-            {{input type="checkbox" name="variance" checked=object.variance id="variance"}}
-            <label for="variance">Variance</label>
-          </div>
-
-          <div class="checkbox">
-            {{input type="checkbox" name="variancePercent" checked=object.variancePercent id="variancePercent"}}
-            <label for="variancePercent">Variance %</label>
+      {{#if (not-eq object.kind "sheet")}}
+        {{#if (not object.budget)}}
+          <div class="increment">
+            <div class="label">Vs Prior Periods: </div>
+            <a href="#" {{action "setField" "prior" (math-helper object.prior 1 operator="-")}}>{{fa-icon "minus"}}</a>
+            <div class="value">{{object.prior}}</div>
+            <a href="#" {{action "setField" "prior" (math-helper object.prior 1)}}>{{fa-icon "plus"}}</a>
           </div>
         {{/if}}
 
-        <div class="checkbox">
-          {{input type="checkbox" name="columnTotals" checked=object.columnTotals id="columnTotals"}}
-          <label for="columnTotals">Show Column Totals</label>
-        </div>
+        {{#if (eq object.prior 0)}}
+          <div class="checkbox">
+            {{input type="checkbox" name="budget" checked=object.budget id="budget"}}
+            <label for="budget">Show Budget</label>
+          </div>
+        {{/if}}
 
+        {{#if (eq object.kind "table")}}
+          {{#if (or object.budget (not-eq object.prior 0))}}
+            <div class="checkbox">
+              {{input type="checkbox" name="variance" checked=object.variance id="variance"}}
+              <label for="variance">Variance</label>
+            </div>
+
+            <div class="checkbox">
+              {{input type="checkbox" name="variancePercent" checked=object.variancePercent id="variancePercent"}}
+              <label for="variancePercent">Variance %</label>
+            </div>
+          {{/if}}
+
+          <div class="checkbox">
+            {{input type="checkbox" name="columnTotals" checked=object.columnTotals id="columnTotals"}}
+            <label for="columnTotals">Show Column Totals</label>
+          </div>
+
+          <div class="checkbox">
+            {{input type="checkbox" name="rowTotals" checked=object.rowTotals id="rowTotals"}}
+            <label for="rowTotals">Show Row Totals</label>
+          </div>
+        {{/if}}
+      {{/if}}
+
+      {{#if (and (not-eq object.kind "table") (not-eq object.kind "sheet"))}}
         <div class="checkbox">
-          {{input type="checkbox" name="rowTotals" checked=object.rowTotals id="rowTotals"}}
-          <label for="rowTotals">Show Row Totals</label>
+          {{input type="checkbox" name="beginAtZero" checked=object.beginAtZero id="beginAtZero"}}
+          <label for="beginAtZero">Begin at Zero</label>
         </div>
       {{/if}}
 

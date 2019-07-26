@@ -11,6 +11,9 @@ export default Component.extend({
     var editor = this;
     later((function() { editor.sortColumns(); editor.sortRows(); }), 200);
   },
+  beginAtZero: observer("object.beginAtZero", function() {
+    this.send("setField", "beginAtZero", this.get("object.beginAtZero"));
+  }),
   budget: observer("object.budget", function() {
     this.send("setField", "budget", this.get("object.budget"));
   }),

@@ -9,9 +9,9 @@ export default Component.extend({
     this.run();
   },
   changes: observer("object.rows.length", "objectData", "object.kind",
-                    "object.barType", "object.lineType", "object.numberType", function() {
-    this.run();
-  }),
+                    "object.barType", "object.lineType", "object.numberType",
+                    "object.beginAtZero",
+                    function() { this.run(); }),
   run: function() {
     var chart = this;
     var colors = this.get("user.theme.rgb.charts");

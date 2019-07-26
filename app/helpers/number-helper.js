@@ -5,12 +5,16 @@ export default Helper.extend({
   numberStyle: service(),
   compute: function(params, hash) {
     var value = params[0];
-    var type = hash.type;
-    var decimals = hash.decimals;
-    var number = this.get("numberStyle").numberWithDecimals(value, decimals);
-    if(type == "percent"){
-      number = this.get("numberStyle").numberWithDecimals(value / 100, decimals);
+    if(value){
+      var type = hash.type;
+      var decimals = hash.decimals;
+      var number = this.get("numberStyle").numberWithDecimals(value, decimals);
+      if(type == "percent"){
+        number = this.get("numberStyle").numberWithDecimals(value / 100, decimals);
+      }
+      return this.get("numberStyle").numberWithFormat(number, type);
+    }else{
+      return "";
     }
-    return this.get("numberStyle").numberWithFormat(number, type);
   }
 });
