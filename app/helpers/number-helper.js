@@ -5,7 +5,9 @@ export default Helper.extend({
   numberStyle: service(),
   compute: function(params, hash) {
     var value = params[0];
-    if(value){
+    if(typeof value === "undefined"){
+      return "";
+    }else {
       var type = hash.type;
       var decimals = hash.decimals;
       var number = this.get("numberStyle").numberWithDecimals(value, decimals);
@@ -13,8 +15,6 @@ export default Helper.extend({
         number = this.get("numberStyle").numberWithDecimals(value / 100, decimals);
       }
       return this.get("numberStyle").numberWithFormat(number, type);
-    }else{
-      return "";
     }
   }
 });

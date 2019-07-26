@@ -1,3 +1,9 @@
 <div class="numberView">
-  <div class="number">{{number}}</div>
+  <div class="number">{{number-helper number type=object.numberType decimals=object.decimalPlaces}}</div>
+  {{#if nextToLabel}}
+    <div class="nextTo">
+      <div class="label"> {{nextToLabel}} </div>
+      {{number-helper nextTo type=object.numberType decimals=object.decimalPlaces}}
+    </div>
+  {{/if}}
 </div>

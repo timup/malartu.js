@@ -103,7 +103,6 @@ export default Component.extend({
       set.pointHoverBorderWidth = 3;
       set.pointBorderColor = null;
     }else if(chart.get("object.kind") == "line"){
-      console.log(row);
       if(row.lineType.includes('straight')){
          set.lineTension = 0;
       }
@@ -161,7 +160,6 @@ export default Component.extend({
         title: function(tooltip, data) {
           var t = tooltip[0].index;
           var s = tooltip[0].datasetIndex;
-          console.log(1,data.datasets[s].dates);
           if(data.datasets[s].dates && data.datasets[s].dates[t]){
             return data.datasets[s].dates[t];
           }else{
