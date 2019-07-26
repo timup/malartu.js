@@ -34,7 +34,7 @@ $subColumnWidth: 55px;
 
         @for $i from 1 through 8 {
           &.indent#{$i} {
-            padding-left: 10px * $i;
+            padding-left: 10px * $i !important;
             width: calc(#{$fixedColumnWidth} - (5px * #{$i}));
           }
         }
@@ -63,7 +63,11 @@ $subColumnWidth: 55px;
   .malartuRow, tr{
     &.lg { font-size: 16px; padding: 5px 0px ;}
     background-color: white;
-    &.header { font-weight: bold; &.dark { background-color: $lightergray; } }
+    &.header {
+      font-weight: bold; &.dark { background-color: $lightergray; }
+      .malartuColumn .subColumn { font-size: 10px }
+    }
+
     .malartuColumn, td, th{
       padding: 5px 5px;
       font-size: 12px;
@@ -86,14 +90,18 @@ $subColumnWidth: 55px;
 
       // Sub Columns
       &.subGrid{
-        display: grid;
-        grid-auto-flow: column;
-        grid-gap: 0px;
+        // display: grid;
+        // grid-auto-flow: column;
+        // grid-gap: 0px;
+        .subColumn { display: inline-block; }
       }
     }
     @for $i from 2 through 8 {
       &.columns#{$i} .malartuColumn{
         min-width: $subColumnWidth * $i;
+        .subColumn {
+          width: calc(100% / #{$i});
+        }
       }
     }
   }

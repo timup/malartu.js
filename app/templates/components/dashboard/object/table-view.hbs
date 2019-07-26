@@ -1,8 +1,13 @@
 <div class="malartuTable striped dynamic">
   <div class="tableFrozen">
     <div class="malartuRow title">
-      <div class="malartuColumn">{{row.name}}</div>
+      <div class="malartuColumn"></div>
     </div>
+    {{#if object.budget}}
+      <div class="malartuRow title">
+        <div class="malartuColumn"></div>
+      </div>
+    {{/if}}
     {{#each object.rows as |row|}}
       <div class="malartuRow title" data-metric-id="{{row.metric.metric_id}}">
         <div class="malartuColumn align-{{row.nameAlignment}}">
@@ -27,11 +32,37 @@
     {{/each}}
   </div>
   <div class="tableContent frozen">
+    <!-- Header Row -->
     <div class="malartuRow header columns{{max}} align-{{object.alignment}}">
-      {{#each data.dates as |date|}}
-        <div class="malartuColumn">{{date}}</div>
+      {{#each data.dates as |date i |}}
+        {{#if (not-eq object.prior 0)}}
+          <div class="malartuColumn subGrid">
+            <div class="subColumn">{{date}}</div>
+            <div class="subColumn">{{get (get (get (get data.rows 0) "values") i) "nextToDate"}}</div>
+            {{#if object.variance}}<div class="subColumn">Variance</div>{{/if}}
+            {{#if object.variancePercent}}<div class="subColumn">Variance %</div>{{/if}}
+          </div>
+        {{else}}
+          <div class="malartuColumn">{{date}}</div>
+        {{/if}}
       {{/each}}
     </div>
+
+    {{#if object.budget}}
+      <!-- Budget Row Titles -->
+      <div class="malartuRow columns{{max}} align-{{object.alignment}}">
+        {{#each data.dates as |date|}}
+          <div class="malartuColumn subGrid">
+            <div class="subColumn">Actual</div>
+            <div class="subColumn">Budget</div>
+            {{#if object.variance}}<div class="subColumn">Variance</div>{{/if}}
+            {{#if object.variancePercent}}<div class="subColumn">Variance %</div>{{/if}}
+          </div>
+        {{/each}}
+      </div>
+    {{/if}}
+
+    <!-- Rows -->
     {{#each object.rows as |row|}}
       <div class="malartuRow columns{{max}} bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}} align-{{row.alignment}}">
         {{#each data.dates as |date|}}
@@ -41,6 +72,36 @@
             {{/if}}
             {{#if row.nextTo}}
               <div class="subColumn">{{data-helper row=row date=date data=data field="nextTo" type=row.numberType decimalPlaces=row.decimalPlaces}}</div>
+              {{#if row.nextTo.variance}}
+                <div class="subColumn">
+                  {{number-helper
+                      (math-helper
+                        (data-helper row=row date=date data=data type="number" decimalPlaces=row.decimalPlaces)
+                        (data-helper row=row date=date data=data field="nextTo" type="number" decimalPlaces=row.decimalPlaces)
+                        operator="-")
+                    decimals=row.decimalPlaces
+                    type=row.numberType
+                  }}
+                </div>
+              {{/if}}
+              {{#if row.nextTo.variancePercent}}
+                <div class="subColumn">
+                  {{number-helper
+                    (math-helper
+                      (math-helper
+                        (math-helper
+                          (data-helper row=row date=date data=data type="number" decimalPlaces=row.decimalPlaces)
+                          (data-helper row=row date=date data=data field="nextTo" type="number" decimalPlaces=row.decimalPlaces)
+                          operator="-")
+                        (data-helper row=row date=date data=data field="nextTo" type="number" decimalPlaces=row.decimalPlaces)
+                        operator="/")
+                      "10000"
+                      operator="*")
+                    decimals=row.decimalPlaces
+                    type="percent"
+                  }}
+                </div>
+              {{/if}}
             {{/if}}
           </div>
         {{/each}}

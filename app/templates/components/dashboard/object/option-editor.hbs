@@ -88,10 +88,35 @@
         <a href="#" {{action "setField" "decimalPlaces" (math-helper object.decimalPlaces 1)}}>{{fa-icon "plus"}}</a>
       </div>
 
-      <div class="checkbox">
-        {{input type="checkbox" name="showBudget" checked=object.showBudget id="showBudget"}}
-        <label for="showBudget">Show Budgets</label>
-      </div>
+      {{#if (not object.budget)}}
+        <div class="increment">
+          <div class="label">Vs Prior Periods: </div>
+          <a href="#" {{action "setField" "prior" (math-helper object.prior 1 operator="-")}}>{{fa-icon "minus"}}</a>
+          <div class="value">{{object.prior}}</div>
+          <a href="#" {{action "setField" "prior" (math-helper object.prior 1)}}>{{fa-icon "plus"}}</a>
+        </div>
+      {{/if}}
+
+      {{#if (eq object.prior 0)}}
+        <div class="checkbox">
+          {{input type="checkbox" name="budget" checked=object.budget id="budget"}}
+          <label for="budget">Show Budget</label>
+        </div>
+      {{/if}}
+
+      {{#if (eq object.kind "table")}}
+        {{#if (or (not-eq object.prior 0))}}
+          <div class="checkbox">
+            {{input type="checkbox" name="variance" checked=object.variance id="variance"}}
+            <label for="variance">Variance</label>
+          </div>
+
+          <div class="checkbox">
+            {{input type="checkbox" name="variancePercent" checked=object.variancePercent id="variancePercent"}}
+            <label for="variancePercent">Variance %</label>
+          </div>
+        {{/if}}
+      {{/if}}
 
       <!-- <div class="checkbox">
         {{input type="checkbox" name="showGoal" checked=object.showGoal id="showGoal"}}

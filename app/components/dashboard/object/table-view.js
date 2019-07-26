@@ -11,9 +11,11 @@ export default Component.extend({
   max: computed("object.rows", "object.updated", function() {
     var columns = this.get("object.rows").map(function(r) {
       var columns = 1;
-      if(r.nextTo) { columns += 1; }
-      if(r.vsPrior) { columns += 1; }
-      if(r.variance) { columns += 1; }
+      if(r.nextTo) {
+        columns += 1;
+        if(r.nextTo.variance) { columns += 1; }
+        if(r.nextTo.variancePercent) { columns += 1; }
+      }
       return columns;
     }).sort();
     return columns[columns.length - 1];

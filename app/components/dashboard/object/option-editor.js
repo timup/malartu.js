@@ -11,8 +11,14 @@ export default Component.extend({
     var editor = this;
     later((function() { editor.sortColumns(); editor.sortRows(); }), 200);
   },
-  budget: observer("object.showBudget", function() {
-    this.send("setField", "showBudget", this.get("object.showBudget"));
+  budget: observer("object.budget", function() {
+    this.send("setField", "budget", this.get("object.budget"));
+  }),
+  variance: observer("object.variance", function() {
+    this.send("setField", "variance", this.get("object.variance"));
+  }),
+  variancePercent: observer("object.variancePercent", function() {
+    this.send("setField", "variancePercent", this.get("object.variancePercent"));
   }),
   actions: {
     add: function(plural) {
@@ -54,9 +60,16 @@ export default Component.extend({
     this.get('ajax').put('/i2/dashboards/'+sid+'/objects/'+this.get("object.id"), data).then((response) => {
       var bincr = this.get("object.display_increment");
       var bperiod = this.get("object.period");
-      if(bincr != response.object.display_increment || bperiod != response.object.period || ["showBudget"].includes(field)) {
-        // Reload Metrics
+      // Reload Metrics
+      if(bincr != response.object.display_increment ||
+         bperiod != response.object.period ||
+         ["budget", "prior"].includes(field)) {
         this.getMetrics(this.get("object.id"));
+      }
+      // Update Variance fields from source
+      if (["budget", "prior"].includes(field)) {
+        set(this.get("object"), "variance", response.object.variance);
+        set(this.get("object"), "variancePercent", response.object.variancePercent);
       }
       set(this.get("object"), field, response.object[field]);
       this.set("object.updated", this.get("random").hex(10));

@@ -5,6 +5,33 @@
         <div class="subColumn">{{number-helper (get value 1) decimals=row.decimalPlaces type=row.numberType}}</div>
         {{#if (get child.nextTo i)}}
           <div class="subColumn">{{number-helper (get (get child.nextTo i) 1) decimals=row.decimalPlaces type=row.numberType}}</div>
+          {{#if row.nextTo.variance}}
+            <div class="subColumn">
+              {{number-helper
+                (math-helper (get value 1) (get (get child.nextTo i) 1) operator="-")
+                decimals=row.decimalPlaces type=row.numberType}}
+            </div>
+          {{/if}}
+
+          {{#if row.nextTo.variancePercent}}
+            <div class="subColumn">
+              {{number-helper
+                (math-helper
+                  (math-helper
+                    (number-helper
+                      (math-helper (get value 1) (get (get child.nextTo i) 1) operator="-")
+                      decimals=row.decimalPlaces type=row.numberType)
+                    (get (get child.nextTo i) 1)
+                    operator="/"
+                  )
+                  "10000"
+                  operator="*"
+                )
+                decimals=row.decimalPlaces
+                type="percent"
+              }}
+            </div>
+          {{/if}}
         {{/if}}
       </div>
     {{/each}}
