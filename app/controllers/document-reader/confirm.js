@@ -10,24 +10,35 @@ export default Controller.extend({
   componentService: service(),
   parentController: controller("document-reader"),
   addedColumns: 2,
+  budgetColumnIndex: 2,
   confirmedData: null,
   editingRowIndex: null,
   editingCellIndex: null,
   fileUpload,
-  mappedData: {},
+  mappedData: null,
+  mappingColumnIndex: 1,
   actions: {
     addMetric(metric) {
       console.log(metric);
       const rows = this.get("rows");
       const row = rows.objectAt(this.editingRowIndex);
-      const cell = row.objectAt(this.editingCellIndex);
       const metricKey = row.firstObject;
 
       // 1. add metric to mapped data
-      let newMappedData = this.get("mappedData");
-      newMappedData[metricKey] = {
-        metric: metric
+      let newMappedData = this.get("mappedData") || A([]);
+      let mappedMetric = {
+        data: [],
+        metric: {
+          budget: this.rowIsBudget(row),
+          metric_id: metric.id,
+          user_defined: metric.user_defined
+        },
+        title: metric.name
       };
+      newMappedData.indexOf(mappedMetric) === -1
+        ? newMappedData.push(mappedMetric)
+        : newMappedData;
+
       this.set("mappedData", newMappedData);
 
       // 2. swap cell for button with metric title
@@ -40,12 +51,13 @@ export default Controller.extend({
                                   text="${metric.name}" 
                                   onClick=(action "selectMetric" this)
                                 }}`;
-      let newButton = this.componentService.render(newButtonTemplate, context);  
+      let newButton = this.componentService.render(newButtonTemplate, context);
       const cellContent = document.createElement("span");
       newButton.appendTo(cellContent);
 
-      this.updateRows(cellContent);
       // 3. profit
+      this.updateRows(cellContent);
+      this.parentController.set('isMappingMetric', false)
     },
     consoleLog(args) {
       // TODO - remove for prod
@@ -59,12 +71,8 @@ export default Controller.extend({
       this.updateRows(event.target.value);
     },
     selectMetric(row) {
-      // debugger;
-
       this.get("childController").setEditingTarget(row.element);
       this.get("parentController").send("selectMetric");
-
-      console.log(row);
     },
     markAllBudget() {
       console.log("mark all budget");
@@ -140,6 +148,11 @@ export default Controller.extend({
   },
   getRowValueByIndex(row, index) {
     return row.objectAt(index);
+  },
+  rowIsBudget(row) {
+    const cell = row.objectAt(this.budgetColumnIndex);
+    const input = cell.getElementsByTagName('input')[0];
+    return input.checked
   },
   setEditingTarget(target) {
     const targetCellIndex = target.closest("td").cellIndex;
