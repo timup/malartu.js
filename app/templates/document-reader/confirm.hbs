@@ -18,6 +18,14 @@
 
   {{#layout.section}}
     {{#malartu-card 
+      title="Read metrics"
+      headerActions=(array
+        (hash
+          text="Mark all budget"
+          onAction=(action "markAllBudget")
+        )
+      )
+      sectioned=true
     }}
       {{malartu-data-table
         columnContentTypes=columnContentTypes
