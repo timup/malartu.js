@@ -1,3 +1,10 @@
+{{#if this.isMappingMetric}}
+  <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
+    {{dashboard/add-object addMetric=(action "addMetric")}}
+  </div>
+  <div class="addObjectSpacer" id="addObjectSpacer"></div>
+{{/if}}
+
 <div class="Malartu-Document-Reader">
   {{#malartu-page
     title="Document reader"
@@ -11,6 +18,7 @@
       )
     )
   }}
+
     {{#if (or (eq this.status "start") (eq this.status "uploading") (eq this.status "reading"))}}
       {{#malartu-layout as |layout|}}
         {{#layout.annotatedSection

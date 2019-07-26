@@ -1,5 +1,6 @@
 import Controller from "@ember/controller";
 import { inject as service } from "@ember/service";
+import { inject as controller } from "@ember/controller";
 import { computed } from "@ember/object";
 import { A } from "@ember/array";
 
@@ -7,12 +8,45 @@ const fileUpload = "/assets/images/file-upload.svg";
 
 export default Controller.extend({
   componentService: service(),
+  parentController: controller("document-reader"),
   addedColumns: 2,
   confirmedData: null,
   editingRowIndex: null,
   editingCellIndex: null,
   fileUpload,
+  mappedData: {},
   actions: {
+    addMetric(metric) {
+      console.log(metric);
+      const rows = this.get("rows");
+      const row = rows.objectAt(this.editingRowIndex);
+      const cell = row.objectAt(this.editingCellIndex);
+      const metricKey = row.firstObject;
+
+      // 1. add metric to mapped data
+      let newMappedData = this.get("mappedData");
+      newMappedData[metricKey] = {
+        metric: metric
+      };
+      this.set("mappedData", newMappedData);
+
+      // 2. swap cell for button with metric title
+      const context = this.getProperties("actions");
+      context.parentController = this.parentController;
+      context.childController = this;
+
+      let newButtonTemplate = `{{malartu-button 
+                                  plain=true 
+                                  text="${metric.name}" 
+                                  onClick=(action "selectMetric" this)
+                                }}`;
+      let newButton = this.componentService.render(newButtonTemplate, context);  
+      const cellContent = document.createElement("span");
+      newButton.appendTo(cellContent);
+
+      this.updateRows(cellContent);
+      // 3. profit
+    },
     consoleLog(args) {
       // TODO - remove for prod
       console.log(args);
@@ -24,13 +58,22 @@ export default Controller.extend({
       this.setEditingTarget(event.target);
       this.updateRows(event.target.value);
     },
+    selectMetric(row) {
+      // debugger;
+
+      this.get("childController").setEditingTarget(row.element);
+      this.get("parentController").send("selectMetric");
+
+      console.log(row);
+    },
     markAllBudget() {
-      console.log('mark all budget')
+      console.log("mark all budget");
     },
     removeDocument() {
       this.send("resetDocumentReader");
     }
   },
+
   dates: computed("model.dates", function() {
     return this.get("model.dates");
   }),
@@ -55,6 +98,7 @@ export default Controller.extend({
   rowsArray: computed("rows", function() {
     return this.buildRowsArray(this.get("rows"));
   }),
+
   buildRowsArray: function(rows) {
     let self = this;
     if (
@@ -64,21 +108,23 @@ export default Controller.extend({
       // prevents adding of additional columns on refresh
       return rows;
     }
-    let rowsArray = rows.map(function(row) {
+    let rowsArray = rows.map(function(row, index) {
       // adds button to select metric
-      return self.buildRowArray(row);
+      return self.buildRowArray(row, index);
     });
     return rowsArray;
   },
-  buildRowArray: function(row) {
+  buildRowArray: function(row, index) {
     const context = this.getProperties("actions");
-    context.row = row;
+    context.parentController = this.parentController;
+    context.childController = this;
 
     const buttonTemplate = `{{malartu-button 
-                        plain=true 
-                        text="select" 
-                        onClick=(action "consoleLog" row)
-                      }}`;
+                              plain=true 
+                              text="select" 
+                              onClick=(action "selectMetric" this)
+                            }}
+                            <input id="mapped-metric-id-row-${index}" value=false hidden />`;
     const button = this.componentService.render(buttonTemplate, context);
     const cellContent = document.createElement("span");
     button.appendTo(cellContent);
@@ -91,6 +137,9 @@ export default Controller.extend({
     row.replace(2, 0, A([cellContent2]));
 
     return row;
+  },
+  getRowValueByIndex(row, index) {
+    return row.objectAt(index);
   },
   setEditingTarget(target) {
     const targetCellIndex = target.closest("td").cellIndex;

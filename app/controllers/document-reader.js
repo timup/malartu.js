@@ -1,15 +1,22 @@
 import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
+import { inject as controller } from '@ember/controller';
 
 export default Controller.extend({
   ajax: service(),
+  childController: controller('document-reader.confirm'),
+  windowView: service(),
   acceptedFileTypes: ".csv,\
                       application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,\
                       application/vnd.ms-excel,\
                       image/*,\
                       .pdf",
+  isMappingMetric: false,
   status: 'start',
   actions: {
+    addMetric(metric) {
+      this.childController.send('addMetric', metric);
+    },
     handleFileDrop(event) {
       let msg;
       if (event[0]) {
@@ -29,6 +36,9 @@ export default Controller.extend({
         msg = 'File could not be uploaded.';
         alert(msg)
       }
+    },
+    selectMetric() {
+      this.set('isMappingMetric', true);
     },
     showPreviousUploads() {
       alert('previous uploads');
