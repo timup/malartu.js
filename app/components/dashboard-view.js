@@ -18,7 +18,6 @@ export default Component.extend({
   },
   dashboardChange: observer("sid", function() {
     this.fetchDashboard();
-    console.log("HERE");
   }),
   fetchDashboard: function() {
     var component = this;
