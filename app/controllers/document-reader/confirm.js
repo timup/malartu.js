@@ -17,6 +17,7 @@ export default Controller.extend({
   fileUpload,
   mappedData: null,
   mappingColumnIndex: 1,
+  showingErrors: false,
   actions: {
     addMetric(metric) {
       console.log(metric);
@@ -33,7 +34,7 @@ export default Controller.extend({
           metric_id: metric.id,
           user_defined: metric.user_defined
         },
-        title: metric.name
+        title: metricKey
       };
       newMappedData.indexOf(mappedMetric) === -1
         ? newMappedData.push(mappedMetric)
@@ -44,7 +45,7 @@ export default Controller.extend({
       // 2. swap cell for button with metric title
       const context = this.getProperties("actions");
       context.parentController = this.parentController;
-      context.childController = this;
+      context.controller = this;
 
       let newButtonTemplate = `{{malartu-button 
                                   plain=true 
@@ -57,21 +58,52 @@ export default Controller.extend({
 
       // 3. profit
       this.updateRows(cellContent);
-      this.parentController.set('isMappingMetric', false)
+      this.parentController.set("isMappingMetric", false);
+    },
+    confirmDocumentData() {
+      // validate all metrics mapped
+      const valid = this.validateMappedData();
+      
+      if (valid) {
+        console.log('valid mapped data');
+        // gather dates
+      // let { dates } = this;
+
+      // gather row values
+      // map to metrics in mappedData
+      // profit
+      } else {
+        this.displayErrors();
+        console.log('invalid mapped data');
+      }
+      
     },
     consoleLog(args) {
       // TODO - remove for prod
       console.log(args);
     },
     handleBudgetCheck(args, value) {
-      console.log(value);
+      this.controller.setEditingTarget(this.element);
+      const row = this.controller.getEditingRow();
+      const mappedData = this.controller.mappedData;
+
+      if (this.controller.rowIsMapped(row)) {
+        console.log(value);
+        const metricKey = row.firstObject;
+        const mappedMetric = mappedData.find(mapping => {
+          return mapping.title == metricKey;
+        });
+        mappedMetric.metric.budget = value;
+      } else {
+        return;
+      }
     },
     handleCellBlur(args, event) {
       this.setEditingTarget(event.target);
       this.updateRows(event.target.value);
     },
     selectMetric(row) {
-      this.get("childController").setEditingTarget(row.element);
+      this.get("controller").setEditingTarget(row.element);
       this.get("parentController").send("selectMetric");
     },
     markAllBudget() {
@@ -107,8 +139,13 @@ export default Controller.extend({
     return this.buildRowsArray(this.get("rows"));
   }),
 
+  allRowsMapped() {
+    return this.rowsArray.every(row => {
+      return this.rowIsMapped(row);
+    });
+  },
   buildRowsArray: function(rows) {
-    let self = this;
+    const self = this;
     if (
       rows.firstObject.length >=
       this.get("dates").length + (this.get("addedColumns") + 1)
@@ -125,14 +162,13 @@ export default Controller.extend({
   buildRowArray: function(row, index) {
     const context = this.getProperties("actions");
     context.parentController = this.parentController;
-    context.childController = this;
+    context.controller = this;
 
     const buttonTemplate = `{{malartu-button 
                               plain=true 
                               text="select" 
                               onClick=(action "selectMetric" this)
-                            }}
-                            <input id="mapped-metric-id-row-${index}" value=false hidden />`;
+                            }}`;
     const button = this.componentService.render(buttonTemplate, context);
     const cellContent = document.createElement("span");
     button.appendTo(cellContent);
@@ -146,13 +182,25 @@ export default Controller.extend({
 
     return row;
   },
-  getRowValueByIndex(row, index) {
-    return row.objectAt(index);
+  displayErrors() {
+    this.set('showingErrors', true);
+  },
+  getEditingRow() {
+    return this.rowsArray.objectAt(this.editingRowIndex);
   },
   rowIsBudget(row) {
     const cell = row.objectAt(this.budgetColumnIndex);
-    const input = cell.getElementsByTagName('input')[0];
-    return input.checked
+    const input = cell.getElementsByTagName("input")[0];
+    return input.checked;
+  },
+  rowIsMapped(row) {
+    if (!this.mappedData) {
+      return false;
+    }
+    const metricKey = row.firstObject;
+    return this.mappedData.any(metric => {
+      return metric.title === metricKey;
+    });
   },
   setEditingTarget(target) {
     const targetCellIndex = target.closest("td").cellIndex;
@@ -161,6 +209,9 @@ export default Controller.extend({
 
     this.set("editingCellIndex", targetCellIndex);
     this.set("editingRowIndex", targetRowIndex);
+  },
+  validateMappedData() {
+    return this.allRowsMapped(); 
   },
   updateRows(value) {
     const cellIndex = this.editingCellIndex;
