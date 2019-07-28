@@ -7,6 +7,7 @@ import { A } from "@ember/array";
 const fileUpload = "/assets/images/file-upload.svg";
 
 export default Controller.extend({
+  ajax: service(),
   componentService: service(),
   parentController: controller("document-reader"),
   addedColumns: 2,
@@ -20,7 +21,6 @@ export default Controller.extend({
   showingErrors: false,
   actions: {
     addMetric(metric) {
-      console.log(metric);
       const rows = this.get("rows");
       const row = rows.objectAt(this.editingRowIndex);
       const metricKey = row.firstObject;
@@ -63,20 +63,21 @@ export default Controller.extend({
     confirmDocumentData() {
       // validate all metrics mapped
       const valid = this.validateMappedData();
-      
-      if (valid) {
-        console.log('valid mapped data');
-        // gather dates
-      // let { dates } = this;
 
-      // gather row values
-      // map to metrics in mappedData
-      // profit
+      if (valid) {
+        console.log("valid mapped data");
+        // map to metrics in mappedData
+        this.mapRowDataToMetrics();
+        // profit
+        this.ajax
+          .post(`/i2/documents/${this.model.id}`, { data: this.mappedData })
+          .then(response => {
+            console.log(response);
+          });
       } else {
         this.displayErrors();
-        console.log('invalid mapped data');
+        console.log("invalid mapped data");
       }
-      
     },
     consoleLog(args) {
       // TODO - remove for prod
@@ -183,10 +184,27 @@ export default Controller.extend({
     return row;
   },
   displayErrors() {
-    this.set('showingErrors', true);
+    this.set("showingErrors", true);
   },
   getEditingRow() {
     return this.rowsArray.objectAt(this.editingRowIndex);
+  },
+  mapRowDataToMetrics() {
+    let self = this;
+
+    this.rowsArray.forEach(row => {
+      const metricKey = row.firstObject;
+      const metric = this.mappedData.find(metric => {
+        return metric.title === metricKey;
+      });
+      let data = self.dates.map((date, index) => {
+        return {
+          date: date,
+          value: row.objectAt(index + self.addedColumns + 1)
+        };
+      });
+      metric.data = data;
+    });
   },
   rowIsBudget(row) {
     const cell = row.objectAt(this.budgetColumnIndex);
@@ -211,7 +229,7 @@ export default Controller.extend({
     this.set("editingRowIndex", targetRowIndex);
   },
   validateMappedData() {
-    return this.allRowsMapped(); 
+    return this.allRowsMapped();
   },
   updateRows(value) {
     const cellIndex = this.editingCellIndex;

@@ -52,7 +52,7 @@ export default Controller.extend({
     var self = this;
     self.set('status', 'uploading');
 
-    this.get("ajax").file("/i2/documents/", formData).then((response) => {
+    this.ajax.file("/i2/documents/", formData).then((response) => {
       let { data } = response;
       self.transitionToRoute('document-reader.confirm', data.attributes.id);
     });
