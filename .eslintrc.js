@@ -17,7 +17,10 @@ module.exports = {
   rules: {
   },
   globals: {
-    "Mousetrap": true
+    "Chart": true,
+    "Mousetrap": true,
+    "Sortable": true,
+    "Stripe": true
   },
   overrides: [
     // node files

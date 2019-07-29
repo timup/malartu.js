@@ -12,9 +12,13 @@ export default Component.extend({
   loaded: false,
   showPermissions: false,
   mode: "view", // view or edit
+  dashboard: {},
   didInsertElement: function() {
     this.fetchDashboard();
   },
+  dashboardChange: observer("sid", function() {
+    this.fetchDashboard();
+  }),
   fetchDashboard: function() {
     var component = this;
     var dashboard = this.get("dashboards.dashboards").filter(function(d) {
@@ -45,7 +49,7 @@ export default Component.extend({
     // if(filter && filter.length > 1) { params = "?filter="+filter}
     // // TODO: params
     this.get('ajax').request('/i2/dashboards/'+this.get("dashboard.sid")+'/metrics').then((response) => {
-      this.set("dashboardData", response.data)
+      this.set("dashboardData", response.data);
     }, ()=> {
     });
   },
@@ -159,6 +163,7 @@ export default Component.extend({
     setName: function(name) {
       if(this.get("dashboard.name") != name) {
         this.get('ajax').put("/i2/dashboards/"+this.get("dashboard.sid"), { name: name }).then((response) => {
+          set(this.get("dashboard"), "name", name);
           this.get("dashboards").update(this.get("dashboard"), response.dashboard);
         }, ()=> {
         });

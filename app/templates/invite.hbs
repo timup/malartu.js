@@ -3,7 +3,7 @@
   <input type="text" class="malartu-input" value="" placeholder="Email" id="email">
 
   <h4>Select Access</h4>
-  <a class="inviteAccess" {{action "add" "Customer" user.account.id}} style="{{if (array-contains permissions user.account.id property="id") (concat "background-color: " user.theme.rgb.primarySoft)}}" href="#" >
+  <a class="inviteAccess" {{action "add" (if user.account.client "Client" "Customer") user.account.id}} style="{{if (and (array-contains permissions (if user.account.client "Client" "Customer") property="object") (array-contains permissions user.account.id property="id")) (concat "background-color: " user.theme.rgb.primarySoft)}}" href="#" >
     <div class="name">{{user.account.name}}</div>
 
     <select class="malartu-input" id="customerLevel" {{action "prevent" bubbles=false}}>
@@ -14,11 +14,11 @@
   </a>
 
 
-  {{#if (array-contains permissions user.account.id property="id")}}
+  {{#if (and (array-contains permissions (if user.account.client "Client" "Customer") property="object") (array-contains permissions user.account.id property="id"))}}
     <h4>Clients you Manage:</h4>
     <!-- Only show the other account when given access to the top account -->
     {{#each user.accounts as |account|}}
-      <a class="inviteAccess" href="#" {{action "add" "Client" account.id}} style="{{if (array-contains permissions account.id property="id") (concat "background-color: " user.theme.rgb.primarySoft)}}">
+      <a class="inviteAccess" href="#" {{action "add" "Client" account.id}} style="{{if (and (array-contains permissions "Client" property="object") (array-contains permissions account.id property="id")) (concat "background-color: " user.theme.rgb.primarySoft)}}">
         <div class="name">{{account.name}}</div>
 
         <select class="malartu-input" id="clientLevel{{account.id}}" {{action "prevent" bubbles=false}}>
@@ -32,7 +32,7 @@
 
   <h4>Your Dashboards:</h4>
   {{#each dashboards.owned as |dashboard|}}
-    <a class="inviteAccess" href="#" {{action "add" "Dashboard" dashboard.id}} style="{{if (array-contains permissions dashboard.id property="id") (concat "background-color: " user.theme.rgb.primarySoft)}}">
+    <a class="inviteAccess" href="#" {{action "add" "Dashboard" dashboard.id}} style="{{if (and (array-contains permissions "Dashboard" property="object") (array-contains permissions dashboard.id property="id")) (concat "background-color: " user.theme.rgb.primarySoft)}}">
       <div class="name">{{dashboard.name}}</div>
 
       <select class="malartu-input" id="dashboardLevel{{dashboard.id}}" {{action "prevent" bubbles=false}}>

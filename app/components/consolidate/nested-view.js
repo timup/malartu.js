@@ -1,8 +1,11 @@
 import Component from '@ember/component';
 import { computed, set } from '@ember/object';
+import { inject as service } from '@ember/service';
 
 export default Component.extend({
   tagName: "",
+  grouping: service(),
+  user: service(),
   seletedInEditing: computed("editing.length", function() {
     var metric = this.get("metric");
     return this.get("editing").filter(function(m) {
@@ -17,39 +20,22 @@ export default Component.extend({
   }),
   actions: {
     moveDown: function(metric, currentIndex) {
-      var parent = this.get("customMetric");
-      var id = metric.type +":"+metric.id;
-      var formulas = parent.formula.map(function(m) {
-        return m.type +":"+ m.id;
-      });
-      var next = formulas[currentIndex + 1];
-      if(next) {
-        formulas[currentIndex] = next;
-        formulas[currentIndex + 1] = id;
-      }
-      this.formulaSort(formulas, parent);
+      this.get("grouping").moveDownWithinFormula(metric, this.get("customMetric"), currentIndex, "consolidate="+this.get("filter"));
     },
     moveUp: function(metric, currentIndex) {
-      var parent = this.get("customMetric");
-      var id = metric.type +":"+metric.id;
-      var formulas = parent.formula.map(function(m) {
-        return m.type +":"+ m.id;
-      });
-      var prev = formulas[currentIndex - 1];
-      if(prev) {
-        formulas[currentIndex] = prev;
-        formulas[currentIndex - 1] = id;
-      }
-      this.formulaSort(formulas, parent);
+      this.get("grouping").moveUpWithinFormula(metric, this.get("customMetric"), currentIndex, "consolidate="+this.get("filter"));
+    },
+    removeCustomMetricWithin: function(customMetric, parentID) {
+      this.get("grouping").deleteWithin(this.get("customMetric"), customMetric, "consolidate="+this.get("filter"));
+    },
+    removeCustomMetric: function (customMetric) {
+      this.removeCustomMetric(customMetric);
     },
     sendMoveDown: function(metric, index) {
       this.sendMoveDown(metric, index);
     },
     sendMoveUp: function(metric, index) {
       this.sendMoveUp(metric, index);
-    },
-    saveMetric: function(metric) {
-      this.saveMetric(metric);
     },
     toggleMetricEditing: function(metric, parentID) {
       set(metric, "parentID", parentID);
@@ -58,15 +44,5 @@ export default Component.extend({
     updateName: function(metric) {
       this.updateName(metric);
     },
-  },
-  formulaSort: function(formulas, parent) {
-    var formula = formulas.map(function(id) {
-      var f = parent.formula.filter(function(m) {
-        return m.type +":"+ m.id == id;
-      })[0];
-      return f;
-    });
-    set(parent, "formula", formula);
-    this.saveMetric(parent);
-  },
+  }
 });

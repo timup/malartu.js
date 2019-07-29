@@ -10,6 +10,6 @@ export default Mixin.create({
       if(!mixin.get('user.user.admin')){
         mixin.transitionTo('dashboard');
       }
-    }), 500);
+    }), 1000);
   }
 });

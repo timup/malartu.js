@@ -18,6 +18,9 @@ $containerPadding: 5%;
   .body {
     &.padded { padding: 15px 25px;}
     background-color: white;
+    .section {
+      margin: 5px 0px;
+    }
   }
 }
 
@@ -113,4 +116,24 @@ $containerPadding: 5%;
     box-sizing: inherit;
     line-height: 1.5;
   }
+  .actions {
+    position: absolute;
+    top: 105%;
+    left: 0;
+    text-align: center;
+    width: 100%;
+    a {
+      text-align: center;
+      display: block;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+  }
+}
+
+.increment {
+  font-size: 14px;
+  .label, .value { display: inline-block; }
+  .label { margin-right: 10px; font-size: 12px; }
+  a { margin: 0px 5px;}
 }

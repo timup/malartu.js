@@ -1,25 +1,45 @@
-<div class="sidebarSubNav">
-  <h3 class="smallScrollX">{{user.account.name}}</h3>
-  {{#link-to "dashboard" class="hover link"}}{{fa-icon "home"}} &nbsp; Home{{/link-to}}
+{{#if (or (and user.customer user.customer.active) (not user.customer.plan))}}
+  <div class="sidebarSubNav">
+    <h3 class="smallScrollX">{{user.account.name}}</h3>
+    {{#link-to "dashboard" class="hover link"}}{{fa-icon "home"}} &nbsp; Home{{/link-to}}
 
-  <div class="group">
-    <h4>Boards <a href="#" {{action "createDashboard"}} class="hover">{{fa-icon "plus-circle"}}</a></h4>
-    {{#each dashboards.owned as |dashboard|}}
-      {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
-    {{/each}}
+    <div class="group">
+      <h4>Boards <a href="#" {{action "createDashboard"}} class="hover">{{fa-icon "plus-circle"}}</a></h4>
+      {{#each dashboards.owned as |dashboard|}}
+        {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
+      {{/each}}
 
-    <h4>Shared with Me</h4>
-    {{#each dashboards.shared as |dashboard|}}
-      {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
-    {{/each}}
-  </div>
+      {{#if (gt dashboards.shared.length 0)}}
+        <h4>Shared with Me</h4>
+        {{#each dashboards.shared as |dashboard|}}
+          {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
+        {{/each}}
+      {{/if}}
+    </div>
 
-  {{#if user.customer.id}}
-    {{#link-to "schedules" (query-params filter=null) class="hover link"}}{{fa-icon "database"}} &nbsp; Data Sources{{/link-to}}
-    {{#if user.customer.plan.consolidate}}
-      {{#link-to "consolidate" class="hover link"}}{{fa-icon "th-large"}} &nbsp; Consolidate{{/link-to}}
+    {{#if user.customer.id}}
+      {{#link-to "schedules" (query-params filter=null) class="hover link"}}{{fa-icon "database"}} &nbsp; Data Sources{{/link-to}}
+      {{#if (and user.customer.plan.consolidate (not user.account.client))}}
+        {{#link-to "consolidate" class="hover link"}}{{fa-icon "th-large"}} &nbsp; Consolidate{{/link-to}}
+      {{/if}}
+      {{#link-to "grouping" class="hover link"}}{{fa-icon "layer-group"}} &nbsp; Grouping{{/link-to}}
+      {{#link-to "settings" class="hover link"}}{{fa-icon "cog"}} &nbsp; Admin{{/link-to}}
+      {{#link-to "team" class="hover link"}}{{fa-icon "users"}} &nbsp; Team{{/link-to}}
     {{/if}}
-    {{#link-to "settings" class="hover link"}}{{fa-icon "cog"}} &nbsp; Admin{{/link-to}}
-    {{#link-to "team" class="hover link"}}{{fa-icon "users"}} &nbsp; Team{{/link-to}}
-  {{/if}}
-</div>
+  </div>
+{{else}}
+  <div class="sidebarSubNav cartoon">
+    <div class="topBar"> </div>
+    <div class="bar long"> </div>
+    <div class="bar"> </div>
+    <div class="bar long"> </div>
+
+    <div class="bar mtop"> </div>
+    <div class="bar long"> </div>
+    <div class="bar"> </div>
+
+    <div class="bar long mtop"> </div>
+    <div class="bar"> </div>
+    <div class="bar long"> </div>
+  </div>
+{{/if}}

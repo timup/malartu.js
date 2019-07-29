@@ -11,6 +11,24 @@ export default Component.extend({
     var editor = this;
     later((function() { editor.sortColumns(); editor.sortRows(); }), 200);
   },
+  beginAtZero: observer("object.beginAtZero", function() {
+    this.send("setField", "beginAtZero", this.get("object.beginAtZero"));
+  }),
+  budget: observer("object.budget", function() {
+    this.send("setField", "budget", this.get("object.budget"));
+  }),
+  rowTotals: observer("object.rowTotals", function() {
+    this.send("setField", "rowTotals", this.get("object.rowTotals"));
+  }),
+  columnTotals: observer("object.columnTotals", function() {
+    this.send("setField", "columnTotals", this.get("object.columnTotals"));
+  }),
+  variance: observer("object.variance", function() {
+    this.send("setField", "variance", this.get("object.variance"));
+  }),
+  variancePercent: observer("object.variancePercent", function() {
+    this.send("setField", "variancePercent", this.get("object.variancePercent"));
+  }),
   actions: {
     add: function(plural) {
       var sid = this.get("dashboard.sid");
@@ -47,15 +65,22 @@ export default Component.extend({
     var object = {};
     object[field] = value;
     var data = { object: object };
-    var overrides = ["alignment", "barType", "decimalPlaces", "numberType", "showGoal"];
+    var overrides = ["alignment", "barType", "decimalPlaces", "lineType", "numberType", "showGoal", "nextTo"];
     this.get('ajax').put('/i2/dashboards/'+sid+'/objects/'+this.get("object.id"), data).then((response) => {
       var bincr = this.get("object.display_increment");
-      if(bincr != response.object.display_increment) {
-        // Reload Metrics
+      var bperiod = this.get("object.period");
+      // Reload Metrics
+      if(bincr != response.object.display_increment ||
+         bperiod != response.object.period ||
+         ["budget", "prior"].includes(field)) {
         this.getMetrics(this.get("object.id"));
       }
-      set(this.get("object"), field, response.object[field]);
-
+      // Update Variance fields from source
+      if (["budget", "prior"].includes(field)) {
+        set(this.get("object"), "variance", response.object.variance);
+        set(this.get("object"), "variancePercent", response.object.variancePercent);
+      }
+      // Update any row override
       this.get("object.rows").map(function(row) {
         var responseRow = response.object.rows.filter(function(r) {
           return r.id == row.id;
@@ -67,6 +92,9 @@ export default Component.extend({
           }
         }
       });
+      // Set the object value
+      set(this.get("object"), field, response.object[field]);
+      this.set("object.updated", this.get("random").hex(10));
     }, ()=> {
     });
   },

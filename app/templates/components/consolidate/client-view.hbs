@@ -15,6 +15,7 @@
   {{else}}
     <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
       {{dashboard/add-object
+        canClose=true
         steps=steps
         addMetric=(action "addMetric")
         filter=(concat "client_id=" client.id)
@@ -51,7 +52,11 @@
           index=index
           metric=custom
           mode=mode
+          editingClient=(eq editingClient.id client.id)
+          editingCustomMetric=editingCustomMetric
+          clearMetric=(action "clearMetric")
           editMetricFor=(action "editMetricFor")
+          stopEditing=(action "stopEditing")
         }}
       {{/if}}
     {{/each}}

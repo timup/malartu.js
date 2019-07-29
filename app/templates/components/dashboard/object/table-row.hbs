@@ -1,12 +1,53 @@
 {{#each children as |child|}}
-  <div class="malartuRow columns{{max}} bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}} align-{{row.alignment}}">
-    {{#each child.values as |value|}}
-      <div class="malartuColumn {{if (gt max 1) "bordered-left"}}">
-        <div class="subColumn">{{get value 1}}</div>
+  <div class="malartuRow  columns{{max}} bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}} align-{{row.alignment}}">
+    {{#each child.values as |value i|}}
+      <div class="malartuColumn subGrid {{if (gt max 1) "bordered-left"}}">
+        <div class="subColumn">{{number-helper (get value 1) decimals=row.decimalPlaces type=row.numberType}}</div>
+        {{#if (get child.nextTo i)}}
+          <div class="subColumn">{{number-helper (get (get child.nextTo i) 1) decimals=row.decimalPlaces type=row.numberType}}</div>
+          {{#if row.nextTo.variance}}
+            <div class="subColumn">
+              {{number-helper
+                (math-helper (get value 1) (get (get child.nextTo i) 1) operator="-")
+                decimals=row.decimalPlaces type=row.numberType}}
+            </div>
+          {{/if}}
+
+          {{#if row.nextTo.variancePercent}}
+            <div class="subColumn">
+              {{number-helper
+                (math-helper
+                  (math-helper
+                    (number-helper
+                      (math-helper (get value 1) (get (get child.nextTo i) 1) operator="-")
+                      decimals=row.decimalPlaces type=row.numberType)
+                    (get (get child.nextTo i) 1)
+                    operator="/"
+                  )
+                  "10000"
+                  operator="*"
+                )
+                decimals=row.decimalPlaces
+                type="percent"
+              }}
+            </div>
+          {{/if}}
+        {{/if}}
       </div>
     {{/each}}
+    {{#if object.rowTotals}}
+      <!-- Row Totals -->
+      <div class="malartuColumn">
+        {{number-helper (totals-helper values=child.values for="subRow") decimals=row.decimalPlaces type=row.numberType}}
+      </div>
+    {{/if}}
   </div>
   {{#if child.showChildren}}
-    {{dashboard/object/table-row row=row children=child.formula data=data max=max}}
+    {{dashboard/object/table-row
+      object=object
+      row=row
+      children=child.formula
+      data=data
+      max=max}}
   {{/if}}
 {{/each}}

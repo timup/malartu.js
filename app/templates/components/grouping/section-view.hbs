@@ -1,0 +1,66 @@
+{{#if (eq sectionEditing section.name)}}
+  {{#if (eq editing.length 1)}}
+    {{#if (eq (get (get editing 0) "type") "custom")}}
+      <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
+        {{dashboard/add-object
+          steps=steps
+          addMetric=(action "addMetric")
+        }}
+      </div>
+    {{/if}}
+  {{/if}}
+{{/if}}
+
+<div class="section">
+  <a href="#" {{action "editSection" (if (eq sectionEditing section.name) null section.name)}} class="top" style="background-color: {{user.theme.html.primary}}">
+    {{#if (eq sectionEditing section.name)}}
+      {{fa-icon "caret-down"}}
+    {{else}}
+      {{fa-icon "caret-right"}}
+    {{/if}}
+    {{section.name}}
+  </a>
+
+  {{#if (eq sectionEditing section.name)}}
+    <div class="moveTo">
+      {{editing.length}}
+      <button href="#" class="mbtn sm" style="background-color: {{user.theme.html.primary}}" {{action "addGrouping"}}>+ Add Grouping</button>
+      <button type="button" class="mbtn sm white"{{action "toggleGroupTitles"}} disabled={{eq editing.length 0}}>Move to Group</button>
+      {{#if showGroupTitles}}
+        <div class="modalBackground" {{action "toggleGroupTitles"}}></div>
+        <div class="groupTitles smallScrollX">
+          <a href="#" {{action "moveTo" null}} class="in-gray">Top Level</a>
+          {{#each topCustomMetrics as |custom|}}
+            {{consolidate/nested-title-view
+              customMetrics=customMetrics
+              metric=custom
+              mode=mode
+              indent=1
+              editing=editing
+              moveTo=(action "moveTo")
+            }}
+          {{/each}}
+        </div>
+      {{/if}}
+    </div>
+
+    <div class="groupings">
+      {{#each topCustomMetrics as |customMetric i|}}
+          {{grouping/nested-view
+            customMetrics=customMetrics
+            metric=customMetric
+            editing=editing
+            indent=1
+            currentIndex=i
+            section=section
+
+            delete=(action "delete")
+            moveDown=(action "moveDown")
+            moveUp=(action "moveUp")
+            saveMetric=(action "saveMetric")
+            toggleMetricEditing=(action "toggleMetricEditing")
+          }}
+      {{/each}}
+    </div>
+    {{/if}}
+</div>

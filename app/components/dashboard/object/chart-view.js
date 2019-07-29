@@ -8,15 +8,18 @@ export default Component.extend({
   didInsertElement: function() {
     this.run();
   },
-  changes: observer("object.kind", "object.barType", "object.numberType", "object.reload", function() {
-    this.run();
-  }),
+  changes: observer("object.rows.length", "objectData", "object.kind",
+                    "object.barType", "object.lineType", "object.numberType",
+                    "object.beginAtZero",
+                    function() { this.run(); }),
   run: function() {
     var chart = this;
     var colors = this.get("user.theme.rgb.charts");
     var colorCount = colors.length;
     var type = chart.chartJSType(chart.get("object"), chart.get("object"));
-    var datasets = this.get("object.rows").map(function(row, i) {
+    var datasets = [];
+    for (var i = 0; i < this.get("object.rows").length; i++) {
+      var row = this.get("object.rows")[i];
       var data = chart.get("objectData.rows").filter(function(r) { return r.id == row.id; })[0];
       var colorInt = (i) % colorCount;
       var set = {
@@ -25,22 +28,34 @@ export default Component.extend({
         data: data.values.mapBy("value"),
         backgroundColor: colors[colorInt],
         borderColor: colors[colorInt],
+        dates: data.values.mapBy("date"), // Used in the callback for correct date
         showLine: true
       };
 
-      if(chart.get("object.kind") == "scatter"){
-        set.pointStyle = 'circle';
-        set.showLine = false;
-        set.pointRadius = 3;
-        set.pointBorderWidth = 3;
-        set.pointHoverRadius = 3;
-        set.pointHoverBorderWidth = 3;
-        set.pointBorderColor = null;
+      this.changeFor(chart, row, set);
+      datasets.pushObject(set);
+
+      if(row.nextTo && data.nextTo) {
+        var name = row.nextTo.name;
+        if(row.nextTo.budget) { name += " Budget"; }
+        var nextTo = {
+          label: name,
+          type: chart.chartJSType(row, chart.get("object")) || type,
+          data: data.values.mapBy("nextTo"),
+          backgroundColor: colors[colorInt],
+          borderColor: colors[colorInt],
+          dates: data.values.mapBy("nextToDate"), // Used in the callback for correct date
+          showLine: true
+        };
+        this.changeFor(chart, row, nextTo);
+        datasets.pushObject(nextTo);
       }
-      return set;
-    });
+    }
     later((function() {
-      chart.chart(chart.get("objectData.dates"), datasets);
+      // Destroy Existing Chart
+      if(chart.get("chart")){ chart.get("chart").destroy(); }
+      // Create Chart
+      chart.chartIt(chart.get("objectData.dates"), datasets);
     }), 200);
   },
   chartJSType: function(object, parent) {
@@ -65,10 +80,10 @@ export default Component.extend({
       return "line";
     }
   },
-  chart: function(labels, datasets) {
+  chartIt: function(labels, datasets) {
     var opts = this.options(this.get("object.kind"));
     var ctx = document.getElementById("chart"+this.get("object.id"));
-    new Chart(ctx, {
+    var chart = new Chart(ctx, {
       type: this.chartJSType(this.get("object"), this.get("object")),
       data: {
         labels: labels,
@@ -76,7 +91,27 @@ export default Component.extend({
       },
       options: opts
     });
+    this.set("chart", chart);
   },
+  changeFor: function(chart, row, set) {
+    if(chart.get("object.kind") == "scatter"){
+      set.pointStyle = 'circle';
+      set.showLine = false;
+      set.pointRadius = 3;
+      set.pointBorderWidth = 3;
+      set.pointHoverRadius = 3;
+      set.pointHoverBorderWidth = 3;
+      set.pointBorderColor = null;
+    }else if(chart.get("object.kind") == "line"){
+      if(row.lineType.includes('straight')){
+         set.lineTension = 0;
+      }
+      if(!row.lineType.includes('Solid')){
+        set.backgroundColor = "rgba(255,255,255, 0)";
+      }
+    }
+  },
+
 
   options: function(type) {
     var chart = this;
@@ -125,8 +160,8 @@ export default Component.extend({
         title: function(tooltip, data) {
           var t = tooltip[0].index;
           var s = tooltip[0].datasetIndex;
-          if(data.datasets[s].labels && data.datasets[s].labels[t]){
-            return data.datasets[s].labels[t];
+          if(data.datasets[s].dates && data.datasets[s].dates[t]){
+            return data.datasets[s].dates[t];
           }else{
             return data.labels[t];
           }

@@ -8,7 +8,7 @@ export default Controller.extend({
   disabled: true,
   queryParams: ['to'],
   agreeO: observer("agree", function() {
-    this.send("verify")
+    this.send("verify");
   }),
   actions: {
     verify: function() {
@@ -19,7 +19,9 @@ export default Controller.extend({
       var valid = email && email.value &&
                   password && password.value && password.value.length >= 6 &&
                   passwordC && passwordC.value && passwordC.value.length >= 6 &&
+                  passwordC.value == password.value &&
                   this.get("agree");
+
       this.set("disabled", !valid);
     },
     signUp: function() {

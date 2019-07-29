@@ -11,10 +11,13 @@
 @import "components";
 @import "pages";
 
+@import "add-user";
 @import "admin";
+@import "command-center";
 @import "consolidate";
 @import "dashboard";
 @import "forms";
+@import "grouping";
 @import "invite";
 @import "metrics";
 @import "modal";
@@ -23,8 +26,10 @@
 @import "schedules";
 @import "sizes";
 @import "settings";
+@import "stripe";
 @import "table";
 @import "toast";
+@import "tooltip";
 
 @import url(https://fonts.googleapis.com/css?family=Lato:900,700,400,300);
 $font-primary: 'Lato', sans-serif;

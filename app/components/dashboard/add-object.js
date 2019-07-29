@@ -5,6 +5,7 @@ import { later } from '@ember/runloop';
 
 export default Component.extend({
   ajax: service(),
+  toast: service(),
   user: service(),
   tagName: '',
   steps: [{name: "Browse", url: "/i2/dashboard/elements"}],
@@ -31,7 +32,7 @@ export default Component.extend({
       this.set("elements", step.elements);
       this.set("step", step);
       this.set("steps", steps);
-      this.send("stopEditor");
+      this.set("editor", false);
       this.setSpacerHeight();
     },
 
@@ -103,6 +104,34 @@ export default Component.extend({
         this.sendAction("addMetric", element);
       }
     },
+    stepIntoMetric: function(element, override = false) {
+      if(element.custom){
+        this.get("ajax").request("/i2/custom_metrics/"+element.id).then((response) => {
+          var elements = response.custom_metric.formula.reject(function(t) {
+            return t.type == "number" || t.type == "operator";
+          }).map(function(f) {
+            var e = {
+              id: f.id,
+              name: f.name,
+              custom: f.type == "custom",
+            };
+            if(e.custom){
+              e.url = "/i2/custom_metrics/"+f.id;
+            }else{
+              e.kind = f.type;
+            }
+            return e;
+          });
+          var step = {name: element.name, elements: elements};
+          this.set("step", step);
+          this.get("steps").pushObject(step);
+          this.set("elements", elements);
+          this.setSpacerHeight();
+        }, (e)=> {
+          this.get("toast").toast({response: e});
+        });
+      }
+    },
     startEditor: function(element) {
       if(element == "custom"){
         element = {
@@ -123,8 +152,6 @@ export default Component.extend({
       this.refresh();
       this.setSpacerHeight();
     },
-
-
     // Filters
     showFilters: function(id) {
       if(this.get("viewingFiltersFor") == id) {
@@ -133,8 +160,6 @@ export default Component.extend({
         this.set("viewingFiltersFor", id);
       }
     },
-
-
   },
   refresh: function() {
     var steps = this.get("steps");

@@ -2,6 +2,7 @@
 'use strict';
 
 module.exports = function(environment) {
+  var deployTarget = process.env.DEPLOY_TARGET;
   let ENV = {
     modulePrefix: 'malartu-frontend',
     environment,
@@ -37,6 +38,9 @@ module.exports = function(environment) {
     // ENV.APP.LOG_TRANSITIONS = true;
     // ENV.APP.LOG_TRANSITIONS_INTERNAL = true;
     // ENV.APP.LOG_VIEW_LOOKUPS = true;
+    ENV.APP.backend = "http://localhost:4000";
+    ENV.APP.leaf = "http://localhost:3000";
+    ENV.APP.stripe_key = "pk_test_t3R2b0n5iOhdvCUan9S9uP7c";
   }
 
   if (environment === 'test') {
@@ -51,8 +55,17 @@ module.exports = function(environment) {
     ENV.APP.autoboot = false;
   }
 
-  if (environment === 'production') {
+  if (deployTarget === 'staging') {
+    ENV.APP.backend = "https://app.staging.malartu.co";
+    ENV.APP.leaf = "https://app.staging.malartu.co";
+    ENV.APP.stripe_key = "pk_test_X2eRqKhxYMiPDxykfK14Fp9G";
+  }
+
+  if (deployTarget === 'production') {
     // here you can enable a production-specific feature
+    ENV.APP.backend = "https://api.v2.malartu.co";
+    ENV.APP.leaf = "https://api.v2.malartu.co";
+    ENV.APP.stripe_key = "pk_live_5lAPwuWKypZbPo7OO72gvLNq";
   }
 
   return ENV;

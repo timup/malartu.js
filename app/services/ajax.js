@@ -1,9 +1,10 @@
 import { Promise } from 'rsvp';
 import Service from '@ember/service';
+import config from 'malartu-frontend/config/environment';
 
 export default Service.extend({
-  url: "http://localhost:4000",
-  leaf: "http://localhost:3000",
+  url: config.APP.backend,
+  leaf: config.APP.leaf,
   request: function(path, params = {}, leaf = false) {
     var ajax = this;
     var url = this.get("url");
@@ -21,7 +22,7 @@ export default Service.extend({
         if(http.status >= 200 && http.status <= 205){
           resolve(JSON.parse(http.responseText));
         }else{
-          reject(JSON.parse(http.responseText));
+          reject({status: http.status, body: JSON.parse(http.responseText)});
         }
       };
       http.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
@@ -48,7 +49,7 @@ export default Service.extend({
         if(http.status >= 200 && http.status <= 205){
           resolve(JSON.parse(http.responseText));
         }else{
-          reject(JSON.parse(http.responseText));
+          reject({status: http.status, body: JSON.parse(http.responseText)});
         }
       };
       http.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
@@ -76,7 +77,7 @@ export default Service.extend({
         if(http.status >= 200 && http.status <= 205){
           resolve(JSON.parse(http.responseText));
         }else{
-          reject(JSON.parse(http.responseText));
+          reject({status: http.status, body: JSON.parse(http.responseText)});
         }
       };
       http.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
@@ -103,7 +104,7 @@ export default Service.extend({
         if(http.status >= 200 && http.status <= 205){
           resolve(JSON.parse(http.responseText));
         }else{
-          reject(JSON.parse(http.responseText));
+          reject({status: http.status, body: JSON.parse(http.responseText)});
         }
       };
       http.setRequestHeader("Content-Type", "application/json;charset=UTF-8");

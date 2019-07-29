@@ -1,10 +1,10 @@
 import Component from '@ember/component';
 import { inject as service } from '@ember/service';
-import { later } from '@ember/runloop';
 import { computed, set } from '@ember/object';
 
 export default Component.extend({
   ajax: service(),
+  grouping: service(),
   random: service(),
   spacer: service(),
   user: service(),
@@ -75,63 +75,30 @@ export default Component.extend({
           return m.type == "custom";
         }));
       }
-      for (var i = 0; i < this.get("editing").length; i++) {
-        // Which metrics you are adding
-        var toAdd = this.get("editing")[i];
-        set(toAdd, 'top_level', false);
-        // Remove from Parent
-        if(toAdd.parentID) {
-          var parent = this.get("customMetrics").filter(function(m) {
-            return m.id == toAdd.parentID;
-          })[0];
-          if(parent){
-            var without = parent.formula.filter(function(f) {
-              return f.id != toAdd.id && f.type == "custom";
-            });
-            set(parent, "formula", without);
-          }
-          this.save(parent); // save updated parent
-        }
-        if(metric){
-          // Do not duplicate
-          var exiting = metric.formula.filter(function(m) {
-            return m.id == toAdd.id && m.type == "custom";
-          });
-          // Add to formula
-          if(exiting.length == 0){
-            metric.formula.pushObject(toAdd);
-          }
-        }else{
-          set(toAdd, "top_level", true);
-        }
-      }
+      // Move To
+      this.get("grouping").moveTo(
+        metric,
+        this.get("editing"),
+        this.get("customMetrics"),
+        "consolidate="+this.get("filter")
+      );
+      this.set("reloadSort", this.get("random").hex(10));
       this.set("editing", []);
-      if(metric) { this.save(metric); }
+    },
+    moveDown: function(metric) {
+      this.get("grouping").moveDown(metric, this.get("sortedCustomMetrics"), "consolidate="+this.get("filter"));
       this.set("reloadSort", this.get("random").hex(10));
     },
     moveUp: function(metric) {
-      var currentOrder = metric.order;
-      if(metric.order > 1){
-        var before = this.get("sortedCustomMetrics")[currentOrder - 2];
-        if(before) {
-          set(metric, "order", currentOrder - 1);
-          this.save(metric);
-          set(before, "order", currentOrder);
-          this.save(before);
-        }
-        this.set("reloadSort", this.get("random").hex(10));
-      }
+      this.get("grouping").moveUp(metric, this.get("sortedCustomMetrics"), "consolidate="+this.get("filter"));
+      this.set("reloadSort", this.get("random").hex(10));
     },
-    moveDown: function(metric) {
-      var currentOrder = metric.order;
-      var next = this.get("sortedCustomMetrics")[currentOrder];
-      if(next) {
-        set(metric, "order", currentOrder + 1);
-        this.save(metric);
-        set(next, "order", currentOrder);
-        this.save(next);
-        this.set("reloadSort", this.get("random").hex(10));
-      }
+    removeCustomMetric: function(customMetric) {
+      this.get("grouping").delete(customMetric);
+      this.get("customMetrics").removeObject(customMetric);
+    },
+    setEditingCM: function(customMetric) {
+      this.set("editingCustomMetric", customMetric);
     },
     toggleGroupTitles: function() {
       this.set("showGroupTitles", !this.get("showGroupTitles"));
@@ -196,11 +163,13 @@ export default Component.extend({
     });
   },
   save: function(customMetric) {
-    this.get("ajax").put("/i2/custom_metrics/"+customMetric.id+"?consolidate="+this.get("filter"), customMetric).then((response) => {
-      set(customMetric, "formula", response.custom_metric.formula);
-      set(customMetric, "formulaString", response.custom_metric.formulaString);
-      this.set("reloadUnmapped", this.get("random").hex(10));
-    }, ()=> {
-    });
+    this.get("grouping").save(customMetric, "consolidate="+this.get("filter"));
+    this.set("reloadUnmapped", this.get("random").hex(10));
+    // this.get("ajax").put("/i2/custom_metrics/"+customMetric.id+"?, customMetric).then((response) => {
+    //   set(customMetric, "formula", response.custom_metric.formula);
+    //   set(customMetric, "formulaString", response.custom_metric.formulaString);
+    //   this.set("reloadUnmapped", this.get("random").hex(10));
+    // }, ()=> {
+    // });
   },
 });

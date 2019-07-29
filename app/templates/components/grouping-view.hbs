@@ -1,0 +1,21 @@
+<div class="" id="addObjectSpacer"></div>
+
+<div class="container groupings">
+  <h2>Metric Groups</h2>
+  {{#each sections as |section|}}
+    {{grouping/section-view
+      editSection=(action "editSection")
+      sectionEditing=sectionEditing
+      section=section
+      steps=steps
+    }}
+  {{/each}}
+  <div style="margin-top: 25px;">
+    <button href="#" class="mbtn lightgray" {{action "nameSection"}}>+ Add Section</button>
+    {{#if naming}}
+      <input type="text" class="malartu-input" placeholder="Section Name" onchange={{action "addSection" value="target.value"}}>
+    {{/if}}
+  </div>
+</div>
+
+<input type="hidden" name="filter" value="{{user.filter}}">

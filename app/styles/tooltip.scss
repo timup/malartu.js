@@ -1,0 +1,56 @@
+.tooltip {
+  position: relative;
+  .tip {
+    position: absolute;
+    color: black;
+    font-size: 12px;
+    line-height: 13px;
+    padding: 5px 10px;
+    border-radius: $borderRadius;
+    background-color: #ffffff;
+    box-shadow: $mdepth-2;
+    border: 1px solid $lightgray;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s ease 0.25s;
+    min-width: 95px;
+    z-index: 1000;
+
+    &:before {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: #ffffff;
+    }
+  }
+  &.bottom .tip {
+    top: 125%;
+    right: 0px;
+    &:before {
+      // bottom: 100%;
+      bottom: calc(100% - 5px);
+      right: 10px;
+      transform: rotate(45deg);
+      border-top: 1px solid $lightgray;
+      border-left: 1px solid $lightgray;
+    }
+  }
+  &.right .tip {
+    // Right
+    top: 0px;
+    left: calc(100% + 10px);
+    &:before {
+      top: 7px;
+      left: -6px;
+      transform: rotate(45deg);
+      border-bottom: 1px solid $lightgray;
+      border-left: 1px solid $lightgray;
+    }
+  }
+
+  &:hover .tip { visibility: visible; opacity: 1; }
+  &.faded {
+    i, svg { opacity: 0.2; }
+  }
+}

@@ -1,7 +1,8 @@
 <div class="permissionView">
   <div class="top">
     <input class="malartu-input thin" placeholder="Search Users">
-    <a href="/invite" class="mbtn white border-lightgray hover">{{fa-icon "plus"}} Invite New User</a>
+    <a href="#" {{action "toggleUserSearch"}} class="mbtn white border-lightgray hover">{{fa-icon "user"}} Add Malartu User</a>
+    <a href="/invite" class="mbtn white border-lightgray hover">{{fa-icon "envelope"}} Invite New User</a>
     <a href="#" {{action "done"}} class="mbtn" style="background-color: {{user.theme.html.primary}}">Done</a>
   </div>
 
@@ -16,3 +17,11 @@
     </div>
   {{/each}}
 </div>
+
+
+{{#if showUserSearch}}
+  <div class="modalBackground" {{action "toggleUserSearch"}}></div>
+  <div class="modal small">
+    {{add-user addUser=(action "addUser")}}
+  </div>
+{{/if}}

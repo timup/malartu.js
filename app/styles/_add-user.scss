@@ -1,0 +1,13 @@
+.addUser {
+  .small { font-size: 10px; line-height: 10px; letter-spacing: 0px; margin: 5px 0px;}
+  .users {
+    border: 1px solid $lightgray;
+    border-radius: $borderRadius;
+    max-height: 200px;
+    overflow-y: auto;
+    .user {
+      display: block;
+      padding: 5px 5px;
+    }
+  }
+}

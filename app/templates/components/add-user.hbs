@@ -1,0 +1,12 @@
+<div class="addUser">
+  <div>Search by email address</div>
+  <div class="small">You’ll only be able to find an existing Malartu user. To invites other onto the platform visit <a href="/invite">here.</a> </div>
+  <input type="text" class="malartu-input full" placeholder="email" onkeyup={{action "search" value="target.value"}}>
+  {{#if (gt users.length 0)}}
+    <div class="users">
+      {{#each users as |u|}}
+        <a href="#" class="user hover" {{action "addUser" u}} style="color: {{user.theme.html.primary}}">{{u.email}}</a>
+      {{/each}}
+    </div>
+  {{/if}}
+</div>
