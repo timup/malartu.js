@@ -69,42 +69,42 @@
   .formulaEditor{
     position: relative;
     margin: 15px 0px;
-    vertical-align: top;
+    vertical-align: middle;
+
+    display: inline-block;
+    background-color: white;
+    min-height: 33px;
+    border: 1px solid $lightgray;
+    border-left: 0px;
+    border-radius: $borderRadius;
+    width: calc(100% - 55px - 95px);
+    padding-left: 55px;
+
+    &.disabled { }
+    &.full {
+      padding-left: 10px;
+      margin-left: 0px;
+      width: calc(100% - 110px);
+      border: 1px solid $lightgray;
+      border-radius: $borderRadius;
+    }
+
     .function{
       width: 45px;
-      min-height: 25px;
-      height: calc(100% - 12px);
-      display: inline-block;
+      height: calc(100% - 10px);
       position: absolute;
       font-size: 20px;
-      line-height: 20px;
+      line-height: 15px;
       text-align: center;
-      left: 0px; top: 0;
+      left: -1px; top: -1px;
       padding-top: 10px;
       vertical-align: middle;
       border: 1px solid $lightgray;
-      border-top-left-radius: 5px;
-      border-bottom-left-radius: 5px;
+      border-top-left-radius: $borderRadius;
+      border-bottom-left-radius: $borderRadius;
       color: white;
     }
     #formulaEditor {
-      display: inline-block;
-      background-color: white;
-      min-height: 33px;
-      border: 1px solid $lightgray;
-      border-left: 0px;
-      border-top-right-radius: $borderRadius;
-      border-bottom-right-radius: $borderRadius;
-      width: calc(100% - 45px - 95px);
-      margin-left: 45px;
-
-      &.disabled { }
-      &.full {
-        margin-left: 0px;
-        width: calc(100% - 95px);
-        border: 1px solid $lightgray;
-        border-radius: $borderRadius;
-      }
       .metric {
         display: inline-block;
         border: 1px solid $lightgray;
@@ -122,10 +122,15 @@
         }
         &:hover .remove { display: block; }
       }
+      .helpText {
+        color: $lightgray;
+        display: inline-block;
+        line-height: 30px;
+      }
     }
-
-    .save { display: inline-block; vertical-align: top;}
   }
+  .save { display: inline-block; vertical-align: middle;}
+
   .option{
     a.type {
       display: block;

@@ -1,7 +1,7 @@
 import Component from '@ember/component';
 import { inject as service } from '@ember/service';
 import { later } from '@ember/runloop';
-import { set } from '@ember/object';
+import { computed, set } from '@ember/object';
 
 export default Component.extend({
   ajax: service(),
@@ -11,6 +11,28 @@ export default Component.extend({
     var t = this;
     later((function() { t.formulaSortable(); }), 500);
   },
+  metricsAllowed: computed("editingMetric.function", function() {
+    var func = this.get("editingMetric.function");
+    if(["avg", "cgr", "gain/loss", "-gain/loss", "sgr"].includes(func)){
+      return 1;
+    }else if(["dso", "ma"].includes(func)){
+      return 2;
+    }else{
+      return 100;
+    }
+  }),
+  formulaInputs: computed("editingMetric.function", "editingMetric.formula.length", function() {
+    var func = this.get("editingMetric.function");
+    console.log(this.get("editingMetric.formula"));
+    if("dso" == func){
+      console.log(["Accounts Receivable", "Net Credit Sales"]);
+      return ["Accounts Receivable", "Net Credit Sales", "N"];
+    }else if("ma" == func){
+      return ["Metric", "N"];
+    }else{
+      return null;
+    }
+  }),
   actions: {
     add: function(type) { this.set("adding", type); },
     stopAdding: function() { this.set("adding", null); },
@@ -35,10 +57,19 @@ export default Component.extend({
       this.get("editingMetric.formula").pushObject({type: "operator", name: operator});
       this.send("stopAdding");
     },
+    addFunction: function(func) {
+      if(this.get("editingMetric.function") == func){
+        set(this.get("editingMetric"), "function", "eval");
+      }else{
+        set(this.get("editingMetric"), "function", func);
+      }
+      this.send("stopAdding");
+    },
     deleteMe: function(index) {
       var item = this.get("editingMetric.formula")[index];
       this.get("editingMetric.formula").removeObject(item);
     },
+
     /////////////////////////////
 
     // Save Function
