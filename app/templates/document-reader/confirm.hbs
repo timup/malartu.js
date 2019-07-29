@@ -27,6 +27,9 @@
       )
       sectioned=true
     }}
+      {{#if showingErrors }}
+        {{malartu-banner text="Please map all metrics" status="warning" withinContentContainer=true}}
+      {{/if}}
       {{malartu-data-table
         columnContentTypes=columnContentTypes
         editable=editableColumns

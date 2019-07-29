@@ -20,7 +20,7 @@ const bannerIcons = {
     color: 'tealDark',
   },
   warning: {
-    iconName: 'circle-alert',
+    iconName: 'circle-alert_major_monotone',
     color: 'yellowDark',
   },
   critical: {
