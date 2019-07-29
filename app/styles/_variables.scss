@@ -15,9 +15,11 @@ a {
   }
   &.block { display: block; }
 }
-a:link, a:visited {
-  color: #039be5;
-}
+// Deprecating in preference of malartu-link
+// 
+// a:link, a:visited {
+//   color: #039be5;
+// }
 
 
 $mdepth-1: 2px 2px 100px rgba(0, 0, 0, 0.07);

@@ -13,8 +13,8 @@ export default Route.extend(notLoggedIn, {
     return {
       goals: [
         {
-          id: 122,
-          customer_id: 664,
+          id: 1,
+          customer_id: 1,
           display_increment: "monthly",
           green: 30000.0,
           metric_uid: "arr-custommetric",
@@ -22,11 +22,11 @@ export default Route.extend(notLoggedIn, {
           operator: "greater",
           red: 20000.0,
           values_set: true,
-          rid: "be8f92effc2fad5ec7a3b3866fb24036",
+          rid: "123456",
           alert: {}
         },
       ],
-      customer: { id: 664 }
+      customer: { id: 1 }
     };
   },
   afterModel: function(model, transition) {
@@ -37,5 +37,7 @@ export default Route.extend(notLoggedIn, {
     // if (params.from) {
     //   this.controllerFor("goals").set("from", params.from);
     // }
+
+    this.controllerFor("goals").set("from", 1);
   }
 });

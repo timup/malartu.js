@@ -1,0 +1,28 @@
+{{#if breadcrumb.url}}
+  {{#malartu-unstyled-link
+    class="Malartu-Breadcrumbs__Breadcrumb"
+    url=breadcrumb.url
+    mouseUp=handleMouseUpByBlurring
+  }}
+    <span data-test-breadcrumb-icon class="Malartu-Breadcrumbs__Icon">
+      {{malartu-icon source="chevron-left_minor"}}
+    </span>
+    <span data-test-breadcrumb-content class="Malartu-Breadcrumbs__Content">
+      {{breadcrumb.content}}
+    </span>
+  {{/malartu-unstyled-link}}
+{{else}}
+  <button
+    class="Malartu-Breadcrumbs__Breadcrumb"
+    type="button"
+    onmouseup={{handleMouseUpByBlurring}}
+    {{action breadcrumb.onAction}}
+  >
+    <span data-test-breadcrumb-icon class="Malartu-Breadcrumbs__Icon">
+      {{malartu-icon source="chevron-left_minor"}}
+    </span>
+    <span data-test-breadcrumb-content class="Malartu-Breadcrumbs__Content">
+      {{breadcrumb.content}}
+    </span>
+  </button>
+{{/if}}
