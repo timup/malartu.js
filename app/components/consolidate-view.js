@@ -164,6 +164,7 @@ export default Component.extend({
   },
   save: function(customMetric) {
     this.get("grouping").save(customMetric, "consolidate="+this.get("filter"));
+    this.set("reloadUnmapped", this.get("random").hex(10));
     // this.get("ajax").put("/i2/custom_metrics/"+customMetric.id+"?, customMetric).then((response) => {
     //   set(customMetric, "formula", response.custom_metric.formula);
     //   set(customMetric, "formulaString", response.custom_metric.formulaString);

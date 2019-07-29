@@ -58,7 +58,7 @@ module.exports = function(deployTarget) {
         var end = new Date();
         var duration = (end - start) / 1000;
         return slack.notify({
-          text: 'Deployed V2 to '+ENV.build.environment+' ('+duration+' seconds)'
+          text: 'Deployed V2 to '+deployTarget+' ('+duration+' seconds)'
         });
       };
     }

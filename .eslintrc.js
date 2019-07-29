@@ -11,6 +11,7 @@ module.exports = {
   rules: {
   },
   globals: {
+    "Chart": true,
     "Mousetrap": true,
     "Sortable": true,
     "Stripe": true

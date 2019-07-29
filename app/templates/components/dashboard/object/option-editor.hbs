@@ -25,7 +25,6 @@
       {{#if (eq object.kind "table")}}
         <div class="optionGroup marginRightLG">
           <a href="#" class="option" {{action "setField" "alignment" "left"}} style="{{if (eq object.alignment "left") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-left"}}</a>
-          <a href="#" class="option" {{action "setField" "alignment" "left-indent"}} style="{{if (eq object.alignment "left-indent") (concat "color:" user.theme.html.primary)}}">{{fa-icon "indent"}}</a>
           <a href="#" class="option" {{action "setField" "alignment" "center"}} style="{{if (eq object.alignment "center") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-justify"}}</a>
           <a href="#" class="option" {{action "setField" "alignment" "right"}} style="{{if (eq object.alignment "right") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-right"}}</a>
         </div>
@@ -43,8 +42,10 @@
         </div>
       {{else if (eq object.kind "line")}}
         <div class="optionGroup">
-          <a href="#" class="option">{{fa-icon "chart-bar"}}</a>
-          <a href="#" class="option">{{fa-icon "chart-bar" rotate=90}}</a>
+          <a href="#" class="option" {{action "setField" "lineType" "curve"}}>{{fa-icon "chart-line"}}</a>
+          <a href="#" class="option" {{action "setField" "lineType" "curveSolid"}}>{{fa-icon "chart-line" rotate=90}}</a>
+          <a href="#" class="option" {{action "setField" "lineType" "straight"}}>{{fa-icon "chart-line" rotate=180}}</a>
+          <a href="#" class="option" {{action "setField" "lineType" "straightSolid"}}>{{fa-icon "chart-line" rotate=270}}</a>
         </div>
       {{/if}}
     {{/if}}
@@ -81,6 +82,69 @@
       <option value="year_to_last_month" selected={{eq object.period "year_to_last_month"}}>{{period-helper period="year_to_last_month"}}</option>
     </select>
 
+    <div class="options">
+      <div class="increment">
+        <div class="label">Decimal Places</div>
+        <a href="#" {{action "setField" "decimalPlaces" (math-helper object.decimalPlaces 1 operator="-")}}>{{fa-icon "minus"}}</a>
+        <div class="value">{{object.decimalPlaces}}</div>
+        <a href="#" {{action "setField" "decimalPlaces" (math-helper object.decimalPlaces 1)}}>{{fa-icon "plus"}}</a>
+      </div>
+
+      {{#if (not-eq object.kind "sheet")}}
+        {{#if (not object.budget)}}
+          <div class="increment">
+            <div class="label">Vs Prior Periods: </div>
+            <a href="#" {{action "setField" "prior" (math-helper object.prior 1 operator="-")}}>{{fa-icon "minus"}}</a>
+            <div class="value">{{object.prior}}</div>
+            <a href="#" {{action "setField" "prior" (math-helper object.prior 1)}}>{{fa-icon "plus"}}</a>
+          </div>
+        {{/if}}
+
+        {{#if (eq object.prior 0)}}
+          <div class="checkbox">
+            {{input type="checkbox" name="budget" checked=object.budget id="budget"}}
+            <label for="budget">Show Budget</label>
+          </div>
+        {{/if}}
+
+        {{#if (eq object.kind "table")}}
+          {{#if (or object.budget (not-eq object.prior 0))}}
+            <div class="checkbox">
+              {{input type="checkbox" name="variance" checked=object.variance id="variance"}}
+              <label for="variance">Variance</label>
+            </div>
+
+            <div class="checkbox">
+              {{input type="checkbox" name="variancePercent" checked=object.variancePercent id="variancePercent"}}
+              <label for="variancePercent">Variance %</label>
+            </div>
+          {{/if}}
+
+          <div class="checkbox">
+            {{input type="checkbox" name="columnTotals" checked=object.columnTotals id="columnTotals"}}
+            <label for="columnTotals">Show Column Totals</label>
+          </div>
+
+          <div class="checkbox">
+            {{input type="checkbox" name="rowTotals" checked=object.rowTotals id="rowTotals"}}
+            <label for="rowTotals">Show Row Totals</label>
+          </div>
+        {{/if}}
+      {{/if}}
+
+      {{#if (and (not-eq object.kind "table") (not-eq object.kind "sheet") (not-eq object.kind "number"))}}
+        <div class="checkbox">
+          {{input type="checkbox" name="beginAtZero" checked=object.beginAtZero id="beginAtZero"}}
+          <label for="beginAtZero">Begin at Zero</label>
+        </div>
+      {{/if}}
+
+      <!-- <div class="checkbox">
+        {{input type="checkbox" name="showGoal" checked=object.showGoal id="showGoal"}}
+        <label for="showGoal">Show Goals</label>
+      </div> -->
+    </div>
+
     {{#if (and (eq object.kind "sheet") (not reload))}}
       <div class="columns">
         <h5>Columns</h5>
@@ -96,13 +160,6 @@
                   <a href="#" class="option small" {{action "setColumnField" column.id "bold" (not column.bold)}} style="{{if column.bold (concat "color:" user.theme.html.primary)}}">{{fa-icon "bold"}}</a>
                   <a href="#" class="option small" {{action "setColumnField" column.id "italic" (not column.italic)}} style="{{if column.italic (concat "color:" user.theme.html.primary)}}">{{fa-icon "italic"}}</a>
                   <a href="#" class="option small" {{action "setColumnField" column.id "underlined" (not column.underlined)}} style="{{if column.underlined (concat "color:" user.theme.html.primary)}}">{{fa-icon "underline"}}</a>
-                </div>
-
-                <div class="optionGroup marginRight">
-                  <a href="#" class="option small" {{action "setColumnField" column.id "alignment" "left"}} style="{{if (eq column.alignment "left") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-left"}}</a>
-                  <a href="#" class="option small" {{action "setColumnField" column.id "alignment" "left-indent"}} style="{{if (eq column.alignment "left-indent") (concat "color:" user.theme.html.primary)}}">{{fa-icon "indent"}}</a>
-                  <a href="#" class="option small" {{action "setColumnField" column.id "alignment" "center"}} style="{{if (eq column.alignment "center") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-justify"}}</a>
-                  <a href="#" class="option small" {{action "setColumnField" column.id "alignment" "right"}} style="{{if (eq column.alignment "right") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-right"}}</a>
                 </div>
 
                 <div class="optionGroup">
@@ -135,10 +192,10 @@
               </div>
 
               <div class="optionGroup marginRight">
-                <a href="#" class="option small" {{action "setRowField" row.id "alignment" "left"}} style="{{if (eq row.alignment "left") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-left"}}</a>
-                <a href="#" class="option small" {{action "setRowField" row.id "alignment" "left-indent"}} style="{{if (eq row.alignment "left-indent") (concat "color:" user.theme.html.primary)}}">{{fa-icon "indent"}}</a>
-                <a href="#" class="option small" {{action "setRowField" row.id "alignment" "center"}} style="{{if (eq row.alignment "center") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-justify"}}</a>
-                <a href="#" class="option small" {{action "setRowField" row.id "alignment" "right"}} style="{{if (eq row.alignment "right") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-right"}}</a>
+                <a href="#" class="option small" {{action "setRowField" row.id "nameAlignment" "left"}} style="{{if (eq row.nameAlignment "left") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-left"}}</a>
+                <a href="#" class="option small" {{action "setRowField" row.id "nameAlignment" "left-indent"}} style="{{if (eq row.nameAlignment "left-indent") (concat "color:" user.theme.html.primary)}}">{{fa-icon "indent"}}</a>
+                <a href="#" class="option small" {{action "setRowField" row.id "nameAlignment" "center"}} style="{{if (eq row.nameAlignment "center") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-justify"}}</a>
+                <a href="#" class="option small" {{action "setRowField" row.id "nameAlignment" "right"}} style="{{if (eq row.nameAlignment "right") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-right"}}</a>
               </div>
 
               <div class="optionGroup">
