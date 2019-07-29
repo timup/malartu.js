@@ -1,0 +1,120 @@
+{{#with (component "malartu-page/header/rollup"
+    hasRollup=hasRollup
+    secondaryActions=secondaryActions
+    actionGroupSections=actionGroupsAsActionListSections
+  )
+  as |rollupComponent|
+}}
+  {{#if hasNavigation}}
+    <div class="Malartu-Page-Header__Navigation">
+      {{#if breadcrumbs}}
+        {{malartu-breadcrumbs breadcrumbs=breadcrumbs}}
+
+        {{component rollupComponent}}
+      {{/if}}
+    </div>
+  {{/if}}
+
+  {{!-- Add a "main content" div if we have a primary action. --}}
+  {{#wrapper-element
+    tagName=(if primaryAction "div" "")
+    class=(if primaryAction "Malartu-Page-Header__MainContent")
+  }}
+    {{!--
+      Create a reusable button component for the primary action if we have one,
+      otherwise create a "no-op" empty component to use in its place.
+      Note that we do not pass the `onClick` action in here because it causes
+      the template to blow up if no primary action is supplied.
+    --}}
+    {{! template-lint-disable attribute-indentation }}
+    {{!-- TODO remove rule above once linter handles this correctly --}}
+    {{#with
+      (if primaryAction
+        (component "malartu-button"
+          primary=shouldRenderPrimaryActionAsPrimary
+          text=primaryAction.text
+          disabled=primaryAction.disabled
+          loading=primaryAction.loading
+          destructive=primaryAction.destructive
+        )
+        (component "wrapper-element" tagName="")
+      )
+      as |primaryActionButton|
+    }}
+      {{!-- Add a "title and actions" wrapper div if we have a primary action. --}}
+      {{#wrapper-element
+        tagName=(if primaryAction "div" "")
+        class=(if primaryAction "Malartu-Page-Header__TitleAndActions")
+      }}
+        <div class="Malartu-Page-Header__TitleAndRollup">
+          <div class="Malartu-Page-Header__Title">
+            <div>
+              {{#malartu-display-text tagName="h1" size="large"}}
+                {{title}}
+              {{/malartu-display-text}}
+            </div>
+
+            <div>
+              {{#if titleMetadata}}
+                {{render-content titleMetadata}}
+              {{/if}}
+            </div>
+          </div>
+
+          {{#unless hasBreadcrumbs}}
+            {{component rollupComponent}}
+          {{/unless}}
+        </div>
+
+        {{#if (or primaryAction hasSecondaryActions hasActionGroups)}}
+          <div class="Malartu-Page-Header__Actions">
+            {{#if (or hasSecondaryActions hasActionGroups)}}
+              <div class="Malartu-Page-Header__SecondaryActions">
+                <div class="Malartu-Page-Header__IndividualActions">
+                  {{#each secondaryActions as |secondaryAction|}}
+                    <div class="Malartu-Page-Header__IndividualAction">
+                      {{malartu-page/action
+                        text=secondaryAction.text
+                        disclosure=secondaryAction.disclosure
+                        url=secondaryAction.url
+                        external=secondaryAction.external
+                        icon=secondaryAction.icon
+                        accessibilityLabel=secondaryAction.accessibilityLabel
+                        disabled=secondaryAction.disabled
+                        onAction=(action secondaryAction.onAction)
+                      }}
+                    </div>
+                  {{/each}}
+
+                  {{#each actionGroups as |actionGroup|}}
+                    <div class="Malartu-Page-Header__IndividualAction">
+                      {{malartu-page/header/action-group
+                        title=actionGroup.title
+                        icon=actionGroup.icon
+                        groupActions=actionGroup.actions
+                        details=actionGroup.details
+                      }}
+                    </div>
+                  {{/each}}
+                </div>
+              </div>
+            {{/if}}
+
+            {{#if primaryAction}}
+              <div class="Malartu-Page-Header__PrimaryAction">
+                {{component primaryActionButton onClick=(action primaryAction.onAction)}}
+              </div>
+            {{/if}}
+          </div>
+        {{/if}}
+      {{/wrapper-element}}
+
+      {{#if primaryAction}}
+        {{!-- Primary action gets rendered twice, with one getting hidden based on media queries. --}}
+        <div class="Malartu-Page-Header__PrimaryAction">
+          {{component primaryActionButton onClick=(action primaryAction.onAction)}}
+        </div>
+      {{/if}}
+    {{/with}}
+  {{/wrapper-element}}
+{{/with}}

@@ -1,0 +1,249 @@
+import Controller from "@ember/controller";
+import { inject as service } from "@ember/service";
+import { inject as controller } from "@ember/controller";
+import { computed } from "@ember/object";
+import { A } from "@ember/array";
+
+const fileUpload = "/assets/images/file-upload.svg";
+
+export default Controller.extend({
+  ajax: service(),
+  componentService: service(),
+  parentController: controller("document-reader"),
+
+  addedColumns: 2,
+  budgetColumnIndex: 2,
+  editingRowIndex: null,
+  editingCellIndex: null,
+  fileUpload,
+  mappedData: null,
+  mappingColumnIndex: 1,
+  showingErrors: false,
+
+  actions: {
+    addMetric(metric) {
+      const rows = this.get("rows");
+      const row = rows.objectAt(this.editingRowIndex);
+      const metricKey = row.firstObject;
+
+      // 1. add metric to mapped data
+      let newMappedData = this.get("mappedData") || A([]);
+      let mappedMetric = {
+        data: [],
+        metric: {
+          budget: this.rowIsBudget(row),
+          metric_id: metric.id,
+          user_defined: metric.user_defined
+        },
+        title: metricKey
+      };
+      newMappedData.indexOf(mappedMetric) === -1
+        ? newMappedData.push(mappedMetric)
+        : newMappedData;
+
+      this.set("mappedData", newMappedData);
+
+      // 2. swap cell for button with metric title
+      // TODO - abstract component creation to component service
+      const context = this.getProperties("actions");
+      context.parentController = this.parentController;
+      context.controller = this;
+
+      let newButtonTemplate = `{{malartu-button 
+                                  plain=true 
+                                  text="${metric.name}" 
+                                  onClick=(action "selectMetric" this)
+                                }}`;
+      let newButton = this.componentService.render(newButtonTemplate, context);
+      const cellContent = document.createElement("span");
+      newButton.appendTo(cellContent);
+
+      // 3. profit
+      this.updateRows(cellContent);
+      this.parentController.set("isMappingMetric", false);
+    },
+    confirmDocumentData() {
+      // validate all metrics mapped
+      const valid = this.validateMappedData();
+
+      if (valid) {
+        // map to metrics in mappedData
+        this.mapRowDataToMetrics();
+        // profit
+        this.ajax
+          .post(`/i2/documents/${this.model.id}`, { data: this.mappedData })
+          .then(response => {
+            console.log(response);
+          });
+      } else {
+        this.displayErrors();
+        console.log("invalid mapped data");
+      }
+    },
+    dataIncorrect() {
+      console.log('my data is incorrect, oh noes!!')
+    },
+    handleBannerDismiss() {
+      this.set('showingErrors', false)
+    },
+    handleBudgetCheck(args, value) {
+      this.controller.setEditingTarget(this.element);
+      const row = this.controller.getEditingRow();
+      const mappedData = this.controller.mappedData;
+
+      if (this.controller.rowIsMapped(row)) {
+        const metricKey = row.firstObject;
+        const mappedMetric = mappedData.find(mapping => {
+          return mapping.title === metricKey;
+        });
+        mappedMetric.metric.budget = value;
+      } else {
+        return;
+      }
+    },
+    handleCellBlur(args, event) {
+      this.setEditingTarget(event.target);
+      this.updateRows(event.target.value);
+    },
+    selectMetric(row) {
+      this.get("controller").setEditingTarget(row.element);
+      this.get("parentController").send("selectMetric");
+    },
+    markAllBudget() {
+      console.log("mark all budget");
+    },
+    removeDocument() {
+      this.send("resetDocumentReader");
+    }
+  },
+
+  dates: computed("model.dates", function() {
+    return this.get("model.dates");
+  }),
+  columnContentTypes: computed("dates", function() {
+    let metricColumnTypes = ["text", "numeric", "numeric"];
+    let dateColumnTypes = this.get("dates").map(() => {
+      return "numeric";
+    });
+    return metricColumnTypes.concat(dateColumnTypes);
+  }),
+  editableColumns: computed("dates", function() {
+    let metricEditableColumns = [false, false, false];
+    let dateEditableColumns = this.get("dates").map(() => {
+      return true;
+    });
+    return metricEditableColumns.concat(dateEditableColumns);
+  }),
+  headings: computed("dates", function() {
+    let metricColumns = ["Title", "Map To", "Budget"];
+    return metricColumns.concat(this.get("dates"));
+  }),
+  rowsArray: computed("rows", function() {
+    return this.buildRowsArray(this.get("rows"));
+  }),
+
+  allRowsMapped() {
+    return this.rowsArray.every(row => {
+      return this.rowIsMapped(row);
+    });
+  },
+  buildRowsArray: function(rows) {
+    const self = this;
+    if (
+      rows.firstObject.length >=
+      this.get("dates").length + (this.get("addedColumns") + 1)
+    ) {
+      // prevents adding of additional columns on refresh
+      return rows;
+    }
+    let rowsArray = rows.map(function(row, index) {
+      // adds button to select metric
+      return self.buildRowArray(row, index);
+    });
+    return rowsArray;
+  },
+  buildRowArray: function(row, index) {
+    // TODO - abstract component creation to component service
+
+    // Setup appended component context
+    const context = this.getProperties("actions");
+    context.parentController = this.parentController;
+    context.controller = this;
+
+    // Add select metric button to rows array
+    const buttonTemplate = `{{malartu-button 
+                              plain=true 
+                              text="select" 
+                              onClick=(action "selectMetric" this)
+                            }}`;
+    const button = this.componentService.render(buttonTemplate, context);
+    const cellContent = document.createElement("span");
+    button.appendTo(cellContent);
+
+    row.replace(1, 0, A([cellContent]));
+
+    // Add budget checkbox to rows array
+    const checkBoxTemplate = `{{malartu-checkbox onChange=(action 'handleBudgetCheck' row)}}`;
+    const checkBox = this.componentService.render(checkBoxTemplate, context);
+    const cellContent2 = document.createElement("span");
+    checkBox.appendTo(cellContent2);
+
+    row.replace(2, 0, A([cellContent2]));
+    return row;
+  },
+  displayErrors() {
+    this.set("showingErrors", true);
+  },
+  getEditingRow() {
+    return this.rowsArray.objectAt(this.editingRowIndex);
+  },
+  mapRowDataToMetrics() {
+    let self = this;
+
+    this.rowsArray.forEach(row => {
+      const metricKey = row.firstObject;
+      const metric = this.mappedData.find(metric => {
+        return metric.title === metricKey;
+      });
+      let data = self.dates.map((date, index) => {
+        return {
+          date: date,
+          value: row.objectAt(index + self.addedColumns + 1)
+        };
+      });
+      metric.data = data;
+    });
+  },
+  rowIsBudget(row) {
+    const cell = row.objectAt(this.budgetColumnIndex);
+    const input = cell.getElementsByTagName("input")[0];
+    return input.checked;
+  },
+  rowIsMapped(row) {
+    if (!this.mappedData) {
+      return false;
+    }
+    const metricKey = row.firstObject;
+    return this.mappedData.any(metric => {
+      return metric.title === metricKey;
+    });
+  },
+  setEditingTarget(target) {
+    const targetCellIndex = target.closest("td").cellIndex;
+    const targetRowIndex = target.closest("tr").rowIndex - 1; // subtract out the dom heading row index
+
+    this.set("editingCellIndex", targetCellIndex);
+    this.set("editingRowIndex", targetRowIndex);
+  },
+  validateMappedData() {
+    return this.allRowsMapped();
+  },
+  updateRows(value) {
+    const cellIndex = this.editingCellIndex;
+    const rowIndex = this.editingRowIndex;
+    const rows = this.rows;
+    const row = rows.objectAt(rowIndex);
+
+    row.replaceContent(cellIndex, 1, A([value]));
+  }
+});

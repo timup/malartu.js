@@ -1,0 +1,19 @@
+.Malartu-DisplayText {
+  margin: 0;
+}
+
+.Malartu-DisplayText--sizeSmall {
+  @include text-style-display-small;
+}
+
+.Malartu-DisplayText--sizeMedium {
+  @include text-style-display-medium;
+}
+
+.Malartu-DisplayText--sizeLarge {
+  @include text-style-display-large;
+}
+
+.Malartu-DisplayText--sizeExtraLarge {
+  @include text-style-display-x-large;
+}

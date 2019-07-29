@@ -1,0 +1,12 @@
+<div
+  data-test-label
+  class="Malartu-Label {{if hidden "Malartu-Label--hidden"}}"
+>
+  <label id={{labelId}} htmlFor={{id}} class="Malartu-Label__Text">
+    {{#if hasBlock}}
+      {{yield}}
+    {{else}}
+      {{render-content text}}
+    {{/if}}
+  </label>
+</div>

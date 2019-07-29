@@ -25,6 +25,11 @@ Router.map(function() {
   this.route('team');
   this.route('invite');
   this.route('consolidate');
+
+  this.route('document-reader', function () {
+    this.route('confirm', {path: ":id/confirm"});
+  });
+  
   this.route('plan');
   this.route('grouping');
 

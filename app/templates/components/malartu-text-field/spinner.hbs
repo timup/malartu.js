@@ -1,0 +1,35 @@
+{{! template-lint-disable invalid-interactive }}
+<div
+  data-test-text-field-spinner
+  class="Malartu-TextField__Spinner"
+  aria-hidden="true"
+  onclick={{action onClick}}
+>
+  <div
+    data-test-text-field-spinner-incr-button
+    role="button"
+    class="Malartu-TextField__Segment"
+    tabindex="-1"
+    onclick={{action onChange 1}}
+    onmousedown={{action "handleMouseDown" (action onChange 1)}}
+    onmouseup={{action onMouseUp}}
+  >
+    <div class="Malartu-TextField__SpinnerIcon">
+      {{malartu-icon source="caret-up"}}
+    </div>
+  </div>
+
+  <div
+    data-test-text-field-spinner-decr-button
+    role="button"
+    class="Malartu-TextField__Segment"
+    tabindex="-1"
+    onclick={{action onChange -1}}
+    onmousedown={{action "handleMouseDown" (action onChange -1)}}
+    onmouseup={{action onMouseUp}}
+  >
+    <div class="Malartu-TextField__SpinnerIcon">
+      {{malartu-icon source="caret-down"}}
+    </div>
+  </div>
+</div>

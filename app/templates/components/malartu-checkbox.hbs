@@ -1,0 +1,37 @@
+{{#malartu-choice
+  inputId=_id
+  label=label
+  labelComponent=labelComponent
+  labelHidden=labelHidden
+  helpText=helpText
+  error=error
+  disabled=disabled
+}}
+  <span class="Malartu-Checkbox {{if error "Malartu"}}">
+    <input
+      data-test-checkbox-input
+      data-test-checkbox-input-checked={{isChecked}}
+      type="checkbox"
+      role="checkbox"
+      id={{_id}}
+      name={{name}}
+      value={{value}}
+      checked={{isChecked}}
+      disabled={{disabled}}
+      class={{checkboxClasses}}
+      aria-checked={{checkedState}}
+      aria-invalid={{if error "true" "false"}}
+      aria-describedby={{describedBy}}
+      indeterminate={{if isIndeterminate "true"}}
+      onchange={{action "handleChange"}}
+      onfocus={{action onFocus}}
+      onblur={{action onBlur}}
+    >
+
+    <span class="Malartu-Checkbox__Backdrop"></span>
+
+    <span class="Malartu-Checkbox__Icon">
+      {{malartu-icon source=(if isIndeterminate "subtract" "tick-small_minor")}}
+    </span>
+  </span>
+{{/malartu-choice}}

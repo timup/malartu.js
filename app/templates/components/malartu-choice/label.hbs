@@ -1,0 +1,11 @@
+<span class="Malartu-Choice__Control">
+  {{yield}}
+</span>
+
+<span class="Malartu-Choice__Label">
+  {{#if labelComponent}}
+    {{component labelComponent}}
+  {{else}}
+    {{render-content label}}
+  {{/if}}
+</span>

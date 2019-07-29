@@ -1,0 +1,62 @@
+{{#if hasDismiss}}
+  <div class="Malartu-Banner__Dismiss">
+    {{malartu-button
+      icon="cancel-small_minor"
+      accessibilityLabel="Dismiss notification"
+      plain=true
+      onClick=(action onDismiss)
+    }}
+  </div>
+{{/if}}
+
+<div class="Malartu-Banner__Ribbon">
+  {{malartu-icon
+    backdrop=true
+    source=iconName
+    color=iconColor
+  }}
+</div>
+
+<div>
+  {{#if title}}
+    <div class="Malartu-Banner__Heading" id={{headingId}}>
+      {{malartu-heading tagName="p" text=title}}
+    </div>
+  {{/if}}
+
+  {{#if (or hasBlock text action)}}
+    <div class="Malartu-Banner__Content" id={{contentId}}>
+      {{#if hasBlock}}
+        {{yield}}
+      {{else}}
+        {{text}}
+      {{/if}}
+
+      {{#if action}}
+        <div class="Malartu-Banner__Actions">
+          {{#malartu-button-group}}
+            <div class="Malartu-Banner__PrimaryAction">
+              {{malartu-button
+                outline=true
+                size=(if withinContentContainer "slim")
+                text=action.text
+                disabled=action.disabled
+                loading=action.loading
+                onClick=(action "triggerAction" action)
+              }}
+            </div>
+
+            {{#if secondaryAction}}
+              <button
+                class="Malartu-Banner__SecondaryAction"
+                onclick={{action "triggerAction" secondaryAction}}
+              >
+                <span class="Malartu-Banner__Text">{{secondaryAction.text}}</span>
+              </button>
+            {{/if}}
+          {{/malartu-button-group}}
+        </div>
+      {{/if}}
+    </div>
+  {{/if}}
+</div>

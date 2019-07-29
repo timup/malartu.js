@@ -1,0 +1,53 @@
+import Component from '@ember/component';
+import { computed } from '@ember/object';
+import { classify } from '@ember/string';
+import layout from '../templates/components/malartu-text-container';
+
+const allowedSpacings = ['tight', 'loose'];
+
+/**
+ * Undocumented Malartu text container component.
+ */
+export default Component.extend({
+  classNames: ['Malartu-TextContainer'],
+
+  classNameBindings: ['spacingClass'],
+
+  layout,
+
+  /**
+   * The text to display.
+   *
+   * This component can be used in block form,
+   * in which case the block content will be used
+   * instead of `text`
+   *
+   * @property text
+   * @type {string}
+   * @default null
+   * @public
+   */
+  text: null,
+
+  /**
+   * The amount of vertical spacing children will get between them.
+   *
+   * @property spacing
+   * @type {string}
+   * @default null
+   * @public
+   */
+  spacing: null,
+
+  /**
+   * @private
+   */
+  spacingClass: computed('spacing', function() {
+    let spacing = this.get('spacing');
+    if (allowedSpacings.indexOf(spacing) > -1) {
+      return `Malartu-TextContainer--spacing${classify(spacing)}`;
+    }
+
+    return null;
+  }).readOnly(),
+});

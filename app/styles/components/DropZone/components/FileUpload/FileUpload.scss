@@ -1,0 +1,16 @@
+$fileupload-padding: rem(15px);
+
+.Malartu-DropZone-FileUpload {
+  padding: $fileupload-padding;
+  text-align: center;
+}
+
+.Malartu-DropZone-FileUpload__Image {
+  &.Malartu-DropZone-FileUpload--sizeExtraLarge {
+    width: 90px;
+  }
+
+  &.Malartu-DropZone-FileUpload--sizeLarge {
+    width: 60px;
+  }
+}

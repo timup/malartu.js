@@ -1,0 +1,22 @@
+{{#if hasHeaderContent}}
+  {{malartu-page/header
+    title=title
+    titleMetadata=titleMetadata
+    titleHidden=titleHidden
+    icon=icon
+    breadcrumbs=breadcrumbs
+    separator=separator
+    secondaryActions=secondaryActions
+    actionGroups=actionGroups
+    primaryAction=primaryAction
+    pagination=pagination
+  }}
+{{/if}}
+
+<div class="Malartu-Page__Content">
+  {{#if hasBlock}}
+    {{yield}}
+  {{else}}
+    {{text}}
+  {{/if}}
+</div>

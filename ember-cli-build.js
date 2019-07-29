@@ -5,9 +5,20 @@ const EmberApp = require('ember-cli/lib/broccoli/ember-app');
 
 module.exports = function(defaults) {
   let app = new EmberApp(defaults, {
-    // Add options here
+    'ember-cli-babel': {
+      includePolyfill: true
+    },
+    svgJar: {
+      inline: {
+        copypastaGen: (assetId) => `{{malartu-icon "${assetId}"}}`,
+        optimizer: {}
+      },
+      sourceDirs: [
+        'node_modules/@shopify/polaris-icons/images/'
+      ]
+    }
   });
-
+  app.import('vendor/ember/ember-template-compiler.js');
   app.import('vendor/pikaday.min.js');
   app.import("node_modules/sortablejs/Sortable.min.js");
 

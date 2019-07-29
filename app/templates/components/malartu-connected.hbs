@@ -1,0 +1,21 @@
+{{#if hasConnection}}
+  <div class="Malartu-Connected" data-test-connected={{dataTestConnected}}>
+    {{#if left}}
+      {{#malartu-connected/item data-test-connected-item="left" position="left"}}
+        {{render-content left}}
+      {{/malartu-connected/item}}
+    {{/if}}
+
+    {{#malartu-connected/item data-test-connected-item="primary" position="primary"}}
+      {{yield}}
+    {{/malartu-connected/item}}
+
+    {{#if right}}
+      {{#malartu-connected/item data-test-connected-item="right" position="right"}}
+        {{render-content right}}
+      {{/malartu-connected/item}}
+    {{/if}}
+  </div>
+{{else}}
+  {{yield}}
+{{/if}}

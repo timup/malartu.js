@@ -1,4 +1,4 @@
-# frontend
+# malartu-frontend
 
 This README outlines the details of collaborating on this Ember application.
 A short introduction of this app could easily go here.
@@ -8,14 +8,14 @@ A short introduction of this app could easily go here.
 You will need the following things properly installed on your computer.
 
 * [Git](https://git-scm.com/)
-* [Node.js](https://nodejs.org/) (with NPM)
+* [Node.js](https://nodejs.org/) (with npm)
 * [Ember CLI](https://ember-cli.com/)
 * [Google Chrome](https://google.com/chrome/)
 
 ## Installation
 
 * `git clone <repository-url>` this repository
-* `cd frontend`
+* `cd malartu-frontend`
 * `npm install`
 
 ## Running / Development
@@ -23,6 +23,11 @@ You will need the following things properly installed on your computer.
 * `ember serve`
 * Visit your app at [http://localhost:4200](http://localhost:4200).
 * Visit your tests at [http://localhost:4200/tests](http://localhost:4200/tests).
+
+#### SVG Jar
+
+* SVG handling using [ember-svg-jar](https://github.com/ivanvotti/ember-svg-jar)
+* Asset Viewer available at [http://localhost:4200/ember-svg-jar/index.html](http://localhost:4200/ember-svg-jar/index.html) when running in development.
 
 ### Code Generators
 

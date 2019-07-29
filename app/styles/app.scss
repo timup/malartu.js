@@ -5,6 +5,11 @@
 @import "elements";
 @import "pikaday";
 
+@import "foundation";
+@import "shared";
+@import "global";
+@import "components";
+@import "pages";
 
 @import "add-user";
 @import "admin";
@@ -29,15 +34,15 @@
 @import url(https://fonts.googleapis.com/css?family=Lato:900,700,400,300);
 $font-primary: 'Lato', sans-serif;
 
-body{
-  margin: 0px;
-  font-family: $font-primary;
-  font-size: 16px;
-}
-h1, h2, h3, h4, h5, h6{
-  font-family: $font-primary;
-  font-weight: 400;
-}
+// body{
+//   margin: 0px;
+//   font-family: $font-primary;
+//   font-size: 16px;
+// }
+// h1, h2, h3, h4, h5, h6{
+//   font-family: $font-primary;
+//   font-weight: 400;
+// }
 
 .outlet {
   // padding: 15px 2%; // no padding so other elements don't have to deal with it

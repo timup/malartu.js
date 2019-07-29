@@ -1,0 +1,39 @@
+{{#with
+  (component "malartu-choice/label"
+    inputId=inputId
+    label=label
+    labelComponent=labelComponent
+    labelHidden=labelHidden
+    disabled=disabled
+  )
+  as |choiceLabelComponent|
+}}
+  {{#if hasDescription}}
+    <div>
+      {{#component choiceLabelComponent}}
+        {{yield}}
+      {{/component}}
+
+      <div class="Malartu-Choice__Descriptions">
+        {{#if shouldRenderError}}
+          <div class="Malartu-Choice__Error">
+            {{malartu-inline-error
+              fieldID=inputId
+              message=error
+            }}
+          </div>
+        {{/if}}
+
+        {{#if helpText}}
+          <div data-test-choice-help-text class="Malartu-Choice__HelpText" id={{helpTextId}}>
+            {{render-content helpText}}
+          </div>
+        {{/if}}
+      </div>
+    </div>
+  {{else}}
+    {{#component choiceLabelComponent}}
+      {{yield}}
+    {{/component}}
+  {{/if}}
+{{/with}}

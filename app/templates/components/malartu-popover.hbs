@@ -1,0 +1,22 @@
+{{#basic-dropdown
+  verticalPosition=verticalPosition
+  onOpen=(action "onOpen")
+  onClose=(action onClose)
+  as |dd|
+}}
+  {{yield
+    (hash
+      activator=(component dd.trigger style=triggerStyle)
+      content=(component "malartu-popover/content"
+        contentComponent=dd.content
+        uniqueId=dd.uniqueId
+        sectioned=sectioned
+        fullWidth=fullWidth
+        fullHeight=fullHeight
+      )
+      open=(action dd.actions.open)
+      close=(action dd.actions.close)
+      toggle=(action dd.actions.toggle)
+    )
+  }}
+{{/basic-dropdown}}

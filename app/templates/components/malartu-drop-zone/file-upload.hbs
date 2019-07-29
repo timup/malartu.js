@@ -1,0 +1,61 @@
+{{#if (eq size "small")}}
+  {{#malartu-stack 
+    alignment="center"
+    distribution="center"
+    vertical=true 
+    spacing="tight"
+  }}
+    {{malartu-icon
+      color="inkLightest"
+      source=iconDragDrop
+    }}
+  {{/malartu-stack}}
+{{else if (eq size "medium")}}
+  {{#malartu-stack 
+    alignment="center"
+    distribution="center"
+    vertical=true 
+    spacing="tight"
+  }}
+    {{malartu-link text=actionTitle}}
+    {{malartu-caption text=actionHint}}
+  {{/malartu-stack}}
+{{else if (eq size "large")}}
+  {{#malartu-stack 
+    alignment="center"
+    distribution="center"
+    vertical=true 
+    spacing="tight"
+  }}
+    {{#if (eq type "file")}}
+      <img class={{imageClasses}} src={{fileUpload}} alt="">
+    {{/if}}
+
+    {{#if (eq type "image")}}
+      <img class={{imageClasses}} src={{imageUpload}} alt="">
+    {{/if}}
+
+    {{malartu-button size="slim" text=actionTitle}}
+
+    {{#malartu-caption}}
+      {{malartu-text-style variation="subdued" text=actionHint}}
+    {{/malartu-caption}}
+  {{/malartu-stack}}
+{{else if (eq size "extraLarge")}}
+  {{#malartu-stack 
+    alignment="center"
+    distribution="center"
+    vertical=true
+  }}
+    {{#if (eq type "file")}}
+      <img class={{imageClasses}} src={{fileUpload}} alt="">
+    {{/if}}
+
+    {{#if (eq type "image")}}
+      <img class={{imageClasses}} src={{imageUpload}} alt="">
+    {{/if}}
+
+    {{malartu-button text=actionTitle}}
+    {{malartu-text-style variation="subdued" text=actionHint}}
+  {{/malartu-stack}}
+{{/if}}

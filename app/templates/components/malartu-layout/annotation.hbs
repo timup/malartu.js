@@ -1,0 +1,15 @@
+{{#malartu-text-container}}
+  {{malartu-heading text=title}}
+
+  {{#if description}}
+    <div data-test-annotation-description class="Malartu-Layout__AnnotationDescription">
+      {{#if hasStringDescription}}
+        <p>
+          {{description}}
+        </p>
+      {{else if description}}
+        {{render-content description}}
+      {{/if}}
+    </div>
+  {{/if}}
+{{/malartu-text-container}}

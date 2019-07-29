@@ -1,0 +1,22 @@
+{{#malartu-popover as |popover|}}
+  {{#popover.activator}}
+    {{malartu-page/action
+      disclosure=true
+      icon=icon
+      text=title
+    }}
+  {{/popover.activator}}
+
+  {{#popover.content}}
+    {{malartu-action-list
+      items=groupActions
+      onActionAnyItem=(action popover.close)
+    }}
+
+    {{#if details}}
+      <div class="Malartu-Header-ActionGroup__Details">
+        {{render-content details}}
+      </div>
+    {{/if}}
+  {{/popover.content}}
+{{/malartu-popover}}

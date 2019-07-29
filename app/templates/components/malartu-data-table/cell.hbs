@@ -1,0 +1,64 @@
+{{#if (or header fixed)}}
+  {{#if header}}
+    <th
+      data-malartu-header-cell="true"
+      scope="col"
+      class={{cellClassNames}}
+      aria-sort={{sortDirection}}
+      style={{style}}
+    >
+      {{#if sortable}}
+        <button
+          class={{headerClassNames}}
+          onclick={{action onSort}}
+        >
+          <span class="Malartu-DataTable__Icon">
+            {{malartu-icon
+              source=source
+              accessibilityLabel=sortAccessibilityLabel
+            }}
+          </span>
+
+          {{render-content text}}
+        </button>
+      {{else}}
+        {{render-content text}}
+      {{/if}}
+    </th>
+  {{else}}
+    <th
+      scope="row"
+      class={{cellClassNames}}
+      style={{style}}
+    >
+      {{render-content text}}
+    </th>
+  {{/if}}
+{{else}}
+  {{#if editable}}
+    <td
+      class={{cellClassNames}}
+      style={{style}}
+      onclick={{action onClick}}
+    >
+      {{#if editing}}
+        {{malartu-text-field 
+          focused=editing
+          label=text
+          labelHidden=true
+          value=text
+          onBlur=(action "handleCellBlur" this)
+        }}
+      {{else}}
+        {{render-content text}}
+      {{/if}}
+    </td>
+  {{else}}
+    <td
+      class={{cellClassNames}}
+      style={{style}}
+    >
+      {{render-content text}}
+    </td>
+  {{/if}}
+{{/if}}

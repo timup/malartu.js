@@ -1,0 +1,13 @@
+{{#if title}}
+  {{#if (is-component-definition title)}}
+    {{render-content title}}
+  {{else}}
+    {{malartu-subheading text=title}}
+  {{/if}}
+{{/if}}
+
+{{#if hasBlock}}
+  {{yield}}
+{{else}}
+  {{text}}
+{{/if}}

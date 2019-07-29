@@ -1,0 +1,64 @@
+{{#if this.isMappingMetric}}
+  <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
+    {{dashboard/add-object addMetric=(action "addMetric")}}
+  </div>
+  <div class="addObjectSpacer" id="addObjectSpacer"></div>
+{{/if}}
+
+<div class="Malartu-Document-Reader">
+  {{#malartu-page
+    title="Document reader"
+    separator=true
+    fullWidth=true
+    secondaryActions=(array
+      (hash
+        icon="note_minor"
+        text="Previous Uploads"
+        onAction=(action "showPreviousUploads")
+      )
+    )
+  }}
+
+    {{#if (or (eq this.status "start") (eq this.status "uploading") (eq this.status "reading"))}}
+      {{#malartu-layout as |layout|}}
+        {{#layout.annotatedSection
+          title="Upload a document"
+          description="Upload types: CSV, Excel formats (XLSX, XLSM), PDF, PNG & JPG"
+        }}
+          {{#malartu-drop-zone 
+            accept=accceptedFileTypes
+            allowMultiple=false
+            dropOnPage=true
+            type="file"
+            onDrop=(action "handleFileDrop")
+            as |dropZone|
+          }}
+            {{#if (eq this.status "start")}}
+              {{dropZone.fileUpload}}
+            {{/if}}
+
+            {{#if (or (eq this.status "uploading") (eq this.status "reading"))}}
+              {{#malartu-stack 
+                alignment="center"
+                distribution="center"
+              }}
+                <div style="height:100%;">
+                  {{malartu-spinner
+                    accessibilityLabel="uploading document"
+                  }}
+                </div>
+              {{/malartu-stack}}
+            {{/if}}
+          {{/malartu-drop-zone}}
+          
+        {{/layout.annotatedSection}}
+      {{/malartu-layout}}
+    {{/if}}
+
+    {{#if (eq status "read")}}
+      {{outlet}}
+    {{/if}}
+
+  {{/malartu-page}}
+
+</div>

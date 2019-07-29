@@ -1,0 +1,21 @@
+.Malartu-Document-Reader {
+  .Malartu-DropZone {
+    .Malartu-Stack {
+      height: 100%;
+
+      .Malartu-DropZone-FileUpload--size-large {
+        height: 50px;
+      }
+    }
+  }
+  .Malartu-DataTable {
+    td {
+      vertical-align: middle;
+
+      .Malartu-TextField__Input {
+        text-align: right;
+      }
+    }
+  }
+}
+

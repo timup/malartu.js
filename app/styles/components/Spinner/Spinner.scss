@@ -1,0 +1,40 @@
+$small-size: rem(20px);
+$large-size: rem(44px);
+
+@keyframes loading {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@mixin spinnerSize($size) {
+  height: $size;
+  width: $size;
+}
+
+.Malartu-Spinner {
+  animation: loading duration(slowest) linear infinite;
+  color: transparent;
+}
+
+.Malartu-Spinner--sizeSmall {
+  @include spinnerSize($small-size);
+}
+
+.Malartu-Spinner--sizeLarge {
+  @include spinnerSize($large-size);
+}
+
+.Malartu-Spinner--colorWhite {
+  filter: filter('white');
+}
+
+.Malartu-Spinner--colorTeal {
+  filter: filter('teal');
+}
+
+.Malartu-Spinner--colorInkLightest {
+  filter: filter('ink', 'lightest');
+}
+
+
