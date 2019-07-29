@@ -2,8 +2,12 @@
   {{#malartu-page
     title="Goals"
     separator=true
-    breadcrumbs=breadcrumbsArray
+    breadcrumbs=(if from (array 
+      (hash
+        content="Back to dashboard"
+        onAction=(action "backToDashboard" from)
+      )
+    ))
   }}
-
   {{/malartu-page}}
 </div>
