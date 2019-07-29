@@ -81,10 +81,10 @@ export default Controller.extend({
       }
     },
     dataIncorrect() {
-      console.log('my data is incorrect, oh noes!!')
+      console.log("my data is incorrect, oh noes!!");
     },
     handleBannerDismiss() {
-      this.set('showingErrors', false)
+      this.set("showingErrors", false);
     },
     handleBudgetCheck(args, value) {
       this.controller.setEditingTarget(this.element);
@@ -149,13 +149,16 @@ export default Controller.extend({
   },
   buildRowsArray: function(rows) {
     const self = this;
+
     if (
+      this.get("dates") &&
       rows.firstObject.length >=
-      this.get("dates").length + (this.get("addedColumns") + 1)
+        this.get("dates").length + (this.get("addedColumns") + 1)
     ) {
       // prevents adding of additional columns on refresh
       return rows;
     }
+
     let rowsArray = rows.map(function(row, index) {
       // adds button to select metric
       return self.buildRowArray(row, index);
