@@ -1,0 +1,143 @@
+<div
+  class="Malartu-ResourceList-BulkActions__Group
+    Malartu-ResourceList-BulkActions__Group--smallScreen
+    {{if selectMode
+      "Malartu-ResourceList-BulkActions__Group--entered"
+      "Malartu-ResourceList-BulkActions__Group--exited"
+    }}
+  "
+>
+  <div class="Malartu-ResourceList-BulkActions__ButtonGroup">
+    {{malartu-resource-list/checkable-button
+      accessibilityLabel=accessibilityLabel
+      label=label
+      selected=selected
+      selectMode=selectMode
+      measuring=measuring
+      disabled=disabled
+      onToggleAll=(action onToggleAll)
+    }}
+
+    {{#if hasActions}}
+      <div class="Malartu-ResourceList-BulkActions__Popover">
+        {{#malartu-popover as |popover|}}
+          {{#popover.activator}}
+            {{malartu-resource-list/bulk-actions/bulk-action-button
+              content="Actions"
+            }}
+          {{/popover.activator}}
+
+          {{#popover.content}}
+            {{malartu-action-list
+              items=promotedActions
+              sections=actionSections
+              onActionAnyItem=(action popover.close)
+            }}
+          {{/popover.content}}
+        {{/malartu-popover}}
+      </div>
+    {{/if}}
+
+    <button
+      class="Malartu-ResourceList-BulkActions__Button Malartu-ResourceList-BulkActions__Button--cancel"
+      onclick={{action "setSelectMode" false}}
+    >
+      Cancel
+    </button>
+  </div>
+
+  {{#if (or paginatedSelectAllAction (and paginatedSelectAllText paginatedSelectAllAction))}}
+    <div class="Malartu-ResourceList-BulkActions__PaginatedSelectAll">
+      {{#if (and paginatedSelectAllText paginatedSelectAllAction)}}
+        <span aria-live="polite">{{paginatedSelectAllText}}</span>
+      {{else}}
+        {{paginatedSelectAllText}}
+      {{/if}}
+
+      {{#if paginatedSelectAllAction}}
+        {{malartu-button
+          plain=true
+          disabled=disabled
+          text=paginatedSelectAllAction.content
+          onClick=(action paginatedSelectAllAction.onAction)
+        }}
+      {{/if}}
+    </div>
+  {{/if}}
+</div>
+
+<div
+  class="Malartu-ResourceList-BulkActions__Group
+    Malartu-ResourceList-BulkActions__Group--largeScreen
+    {{if measuring "Malartu-ResourceList-BulkActions__Group--measuring"}}
+    {{if selectMode
+      "Malartu-ResourceList-BulkActions__Group--entered"
+      "Malartu-ResourceList-BulkActions__Group--exited"
+    }}
+  "
+>
+  <div class="Malartu-ResourceList-BulkActions__ButtonGroup">
+    {{malartu-resource-list/checkable-button
+      accessibilityLabel=accessibilityLabel
+      label=label
+      selected=selected
+      selectMode=selectMode
+      measuring=measuring
+      disabled=disabled
+      onToggleAll=(action onToggleAll)
+    }}
+
+    {{#each promotedActionsToRender as |promotedAction|}}
+      {{malartu-resource-list/bulk-actions/bulk-action-button
+        content=promotedAction.content
+        onAction=(action promotedAction.onAction)
+        handleMeasurement=(action "handleMeasurement")
+      }}
+    {{/each}}
+
+    {{#if shouldRenderActionsPopover}}
+      <div class="Malartu-ResourceList-BulkActions__Popover">
+        {{#malartu-popover as |popover|}}
+          {{#component (if disabled
+            (component "wrapper-element" tagName="")
+            popover.activator
+          )}}
+            {{malartu-resource-list/bulk-actions/bulk-action-button
+              content=activatorLabel
+              disabled=disabled
+            }}
+          {{/component}}
+
+          {{#popover.content}}
+            {{malartu-action-list
+              sections=combinedActions
+              onActionAnyItem=(action popover.close)
+            }}
+          {{/popover.content}}
+        {{/malartu-popover}}
+      </div>
+    {{/if}}
+  </div>
+
+  {{#if (or
+    paginatedSelectAllAction
+    (and paginatedSelectAllText paginatedSelectAllAction)
+  )}}
+    <div class="Malartu-ResourceList-BulkActions__PaginatedSelectAll">
+      {{#if (and paginatedSelectAllText paginatedSelectAllAction)}}
+        <span aria-live="polite">{{paginatedSelectAllText}}</span>
+      {{else}}
+        {{paginatedSelectAllText}}
+      {{/if}}
+
+      {{#if paginatedSelectAllAction}}
+        {{malartu-button
+          plain=true
+          disabled=disabled
+          text=paginatedSelectAllAction.content
+          onClick=(action paginatedSelectAllAction.onAction)
+        }}
+      {{/if}}
+    </div>
+  {{/if}}
+</div>

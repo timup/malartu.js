@@ -1,0 +1,36 @@
+{{#malartu-form-layout}}
+  {{malartu-text-field
+    labelHidden=true
+    connectedLeft=(if filters
+      (component
+        "malartu-resource-list/filter-control/filter-creator"
+        resourceName=context.resourceName
+        filters=filters
+        disabled=context.selectMode
+        onAddFilter=(action handleAddFilter)
+      )
+    )
+    connectedRight=additionalActionButton
+    label=textFieldLabel
+    placeholder=textFieldLabel
+    prefix=(component "malartu-icon" source="search" color="skyDark")
+    value=searchValue
+    focused=focused
+    disabled=context.selectMode
+    onChange=(action onSearchChange)
+    onBlur=(action onSearchBlur)
+  }}
+  {{#if appliedFilters}}
+    <ul class="Malartu-ResourceList-FilterControl__AppliedFilters">
+      {{#each appliedFiltersForRender as |appliedFilterForRender|}}
+        <li class="Malartu-ResourceList-FilterControl__AppliedFilter">
+          {{malartu-tag
+            text=appliedFilterForRender.label
+            disabled=context.selectMode
+            onRemove=(action handleRemoveFilter appliedFilterForRender)
+          }}
+        </li>
+      {{/each}}
+    </ul>
+  {{/if}}
+{{/malartu-form-layout}}

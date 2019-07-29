@@ -1,0 +1,49 @@
+{{#component
+  (if url
+    (component "malartu-unstyled-link"
+      class="Malartu-ResourceList-BulkActions__Button"
+      external=external
+      url=url
+    )
+    (component "wrapper-element"
+      tagName="button"
+      type="button"
+      disabled=disabled
+      class=(concat
+        "Malartu-ResourceList-BulkActions__Button"
+        (if disabled " Malartu-ResourceList-BulkActions--disabled")
+      )
+      click=(action onAction)
+    )
+  )
+  ariaLabel=accessibilityLabel
+  mouseUp=handleMouseUpByBlurring
+}}
+  {{#component
+    (if disclosure
+      (component "wrapper-element"
+        tagName="span"
+        class="Malartu-ResourceList-BulkActions__ActionContent"
+      )
+      (component "wrapper-element"
+        tagName=""
+      )
+    )
+  }}
+    {{#wrapper-element
+      tagName=(if disclosure "span" "")
+    }}
+      {{#if hasBlock}}
+        {{yield}}
+      {{else}}
+        {{render-content content}}
+      {{/if}}
+    {{/wrapper-element}}
+
+    {{#if disclosure}}
+      <span class="Malartu-ResourceList-BulkActions__ActionIcon">
+        {{malartu-icon source="caret-down_minor"}}
+      </span>
+    {{/if}}
+  {{/component}}
+{{/component}}

@@ -1,0 +1,9 @@
+{{#if loading}}
+  <div class="Malartu-ResourceList__SpinnerContainer" style={{spinnerStyle}}>
+    {{malartu-spinner
+      accessibilityLabel="Items are loading"
+      size=spinnerSize
+    }}
+  </div>
+  <div class="Malartu-ResourceList__LoadingOverlay"></div>
+{{/if}}
