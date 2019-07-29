@@ -1,5 +1,6 @@
 .objectGrid {
   .malartuObject {
+    background-color: white;
     .numberView {
       height: 123.5px;
       position: relative;
@@ -55,6 +56,9 @@
 
     &.mode-edit{
       border-bottom-left-radius: 0px;
+      &.editingObject {
+        z-index: $zindex2;
+      }
     }
 
     .actions, .edit {
