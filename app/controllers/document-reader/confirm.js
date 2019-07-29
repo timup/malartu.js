@@ -83,6 +83,9 @@ export default Controller.extend({
     dataIncorrect() {
       console.log('my data is incorrect, oh noes!!')
     },
+    handleBannerDismiss() {
+      this.set('showingErrors', false)
+    },
     handleBudgetCheck(args, value) {
       this.controller.setEditingTarget(this.element);
       const row = this.controller.getEditingRow();
