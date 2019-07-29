@@ -18,7 +18,7 @@
   .chartOfAccounts {
     margin: 0px 50px 50px 0px; vertical-align: top;
     .moveTo {
-      height: 32px;
+      height: 30px;
       overflow: visible;
       position: relative;
       .groupTitles {
@@ -70,7 +70,7 @@
     }
     .unmapped {
       display: block;
-      height: 16px;
+      height: 30px;
       white-space: nowrap;
       font-size: 12px;
       border: 1px solid $lightgray;
@@ -91,7 +91,7 @@
             height: 29px;
             vertical-align: top;
             font-size: 15px;
-            width: calc(100% - 2px);
+            width: 100%;
             border: 0px;
           }
           &.grayedout { background-color: $lightergray; cursor: not-allowed;}
@@ -118,7 +118,7 @@
         @for $i from 2 through 18 {
           &.indent#{$i} .name input {
             padding-left: ($i - 1) * $indent;
-            width: calc(146px - ((#{$i} - 1) * #{$indent}));
+            width: 100%;
           }
         }
         .editingIndicator {

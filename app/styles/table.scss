@@ -9,6 +9,7 @@ $subColumnWidth: 55px;
     position: absolute;
     top: 0px; left: 0px;
     width: $fixedColumnWidth;
+    z-index: 1;
     .malartuRow, tr {
       .malartuColumn, td {
         width:$fixedColumnWidth;
@@ -34,8 +35,7 @@ $subColumnWidth: 55px;
 
         @for $i from 1 through 8 {
           &.indent#{$i} {
-            padding-left: 10px * $i !important;
-            width: calc(#{$fixedColumnWidth} - (5px * #{$i}));
+            padding-left: 10px * $i;
           }
         }
       }
@@ -46,11 +46,11 @@ $subColumnWidth: 55px;
     width: 100%;
     &.frozen {
       overflow-x: auto;
-      width: calc(100% - #{$fixedColumnWidth} - 5px); // padding
-      margin-left: $fixedColumnWidth + 5px; // padding
+      padding-left: $fixedColumnWidth; // padding
     }
   }
   &.striped {
+    background-color: white;
     .malartuRow:nth-of-type(2n), tr:nth-of-type(2n - 1){
       .malartuColumn, td { background-color: $lightergray; }
     }
@@ -59,6 +59,7 @@ $subColumnWidth: 55px;
     display: grid;
     grid-auto-flow: column;
     grid-gap: 0px;
+    border-box: none;
   }
   .malartuRow, tr{
     &.lg { font-size: 16px; padding: 5px 0px ;}
@@ -72,7 +73,7 @@ $subColumnWidth: 55px;
       padding: 5px 5px;
       font-size: 12px;
       min-width: 65px;
-      height: 15px;
+      height: 30px;
       grid-auto-flow: column;
       grid-gap: 0px;
       grid-template-columns: auto;
