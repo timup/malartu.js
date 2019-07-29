@@ -1,6 +1,6 @@
-<div class="Malartu-Document-Reader">
+<div class="Malartu-Goals">
   {{#malartu-page
-    title="Goals"
+    title="Alerts & Goals"
     separator=true
     breadcrumbs=(if from (array 
       (hash
@@ -8,7 +8,20 @@
         onAction=(action "backToDashboard" from)
       )
     ))
+    secondaryActions=(array
+      (hash
+        icon="clock_minor"
+        text="Adjust alert schedule"
+        onAction=(action "showAlertSchedule")
+      )
+    )
   }}
-    
+    {{#malartu-layout as |layout|}}
+      {{#layout.section}}
+        {{#malartu-card}}
+          <p>Section content goes here</p>
+        {{/malartu-card}}
+      {{/layout.section}}
+    {{/malartu-layout}}
   {{/malartu-page}}
 </div>
