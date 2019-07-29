@@ -10,15 +10,16 @@ export default Controller.extend({
   ajax: service(),
   componentService: service(),
   parentController: controller("document-reader"),
+
   addedColumns: 2,
   budgetColumnIndex: 2,
-  confirmedData: null,
   editingRowIndex: null,
   editingCellIndex: null,
   fileUpload,
   mappedData: null,
   mappingColumnIndex: 1,
   showingErrors: false,
+
   actions: {
     addMetric(metric) {
       const rows = this.get("rows");
@@ -43,6 +44,7 @@ export default Controller.extend({
       this.set("mappedData", newMappedData);
 
       // 2. swap cell for button with metric title
+      // TODO - abstract component creation to component service
       const context = this.getProperties("actions");
       context.parentController = this.parentController;
       context.controller = this;
@@ -65,7 +67,6 @@ export default Controller.extend({
       const valid = this.validateMappedData();
 
       if (valid) {
-        console.log("valid mapped data");
         // map to metrics in mappedData
         this.mapRowDataToMetrics();
         // profit
@@ -79,9 +80,8 @@ export default Controller.extend({
         console.log("invalid mapped data");
       }
     },
-    consoleLog(args) {
-      // TODO - remove for prod
-      console.log(args);
+    dataIncorrect() {
+      console.log('my data is incorrect, oh noes!!')
     },
     handleBudgetCheck(args, value) {
       this.controller.setEditingTarget(this.element);
@@ -89,10 +89,9 @@ export default Controller.extend({
       const mappedData = this.controller.mappedData;
 
       if (this.controller.rowIsMapped(row)) {
-        console.log(value);
         const metricKey = row.firstObject;
         const mappedMetric = mappedData.find(mapping => {
-          return mapping.title == metricKey;
+          return mapping.title === metricKey;
         });
         mappedMetric.metric.budget = value;
       } else {
@@ -161,10 +160,14 @@ export default Controller.extend({
     return rowsArray;
   },
   buildRowArray: function(row, index) {
+    // TODO - abstract component creation to component service
+
+    // Setup appended component context
     const context = this.getProperties("actions");
     context.parentController = this.parentController;
     context.controller = this;
 
+    // Add select metric button to rows array
     const buttonTemplate = `{{malartu-button 
                               plain=true 
                               text="select" 
@@ -173,14 +176,16 @@ export default Controller.extend({
     const button = this.componentService.render(buttonTemplate, context);
     const cellContent = document.createElement("span");
     button.appendTo(cellContent);
+
     row.replace(1, 0, A([cellContent]));
 
+    // Add budget checkbox to rows array
     const checkBoxTemplate = `{{malartu-checkbox onChange=(action 'handleBudgetCheck' row)}}`;
     const checkBox = this.componentService.render(checkBoxTemplate, context);
     const cellContent2 = document.createElement("span");
     checkBox.appendTo(cellContent2);
-    row.replace(2, 0, A([cellContent2]));
 
+    row.replace(2, 0, A([cellContent2]));
     return row;
   },
   displayErrors() {
@@ -222,8 +227,7 @@ export default Controller.extend({
   },
   setEditingTarget(target) {
     const targetCellIndex = target.closest("td").cellIndex;
-    // subtract out the dom heading row index
-    const targetRowIndex = target.closest("tr").rowIndex - 1;
+    const targetRowIndex = target.closest("tr").rowIndex - 1; // subtract out the dom heading row index
 
     this.set("editingCellIndex", targetCellIndex);
     this.set("editingRowIndex", targetRowIndex);
