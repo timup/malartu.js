@@ -34,7 +34,7 @@
   .schedule {
     display: inline-block;
     margin: 0px 15px 15px 0px;
-    div {
+    div.schedule {
       img { width: 100px; }
       border: 1px solid $lightgray;
       border-radius: $borderRadius;

@@ -1,6 +1,7 @@
 .addObjects {
   position: relative;
   background-color: white;
+  // z-index: $zindex2;
   .metricNav {
     padding: 0px 10px 0px 0px;
     margin-bottom: 10px;
@@ -77,21 +78,21 @@
     border: 1px solid $lightgray;
     border-left: 0px;
     border-radius: $borderRadius;
-    width: calc(100% - 55px - 95px);
+    width: calc(100% - 100px); // 100 for button
     padding-left: 55px;
 
     &.disabled { }
     &.full {
       padding-left: 10px;
       margin-left: 0px;
-      width: calc(100% - 110px);
+      width: calc(100% - 100px); // 100 for button
       border: 1px solid $lightgray;
       border-radius: $borderRadius;
     }
 
     .function{
       width: 45px;
-      height: calc(100% - 10px);
+      height: calc(100% + 2px); // 2px for border
       position: absolute;
       font-size: 20px;
       line-height: 15px;

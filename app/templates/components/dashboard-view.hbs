@@ -29,7 +29,7 @@
     {{#if (eq mode "edit")}}
       <input class="dashboardName malartu-input" value={{dashboard.name}} onchange={{action "setName" value="target.value"}}>
     {{else}}
-      <h2>{{dashboard.name}}</h2>
+      {{malartu-page/header title=dashboard.name}}
     {{/if}}
   </div>
 
@@ -51,6 +51,7 @@
             dashboard=dashboard
             dashboardData=dashboardData
             editingCell=editingCell
+            editingObject=editingObject
             editCell=(action "editCell")
             editObject=(action "editObject")}}<!--
       -->{{~/each}}

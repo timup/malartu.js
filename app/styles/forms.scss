@@ -15,8 +15,8 @@ input.malartu-input, select.malartu-input, textarea.malartu-input{
   &.integer { width: 45px; &.wide { width: 65px; }}
   &.in-line { display: inline-block; }
 }
-input.malartu-input.full, textarea.malartu-input.full { width: calc(100% - 20px); }
-textarea.malartu-input.full { max-width: calc(100% - 20px); }
+input.malartu-input.full, textarea.malartu-input.full { width: calc(100%); }
+textarea.malartu-input.full { max-width: calc(100%); }
 select.malartu-input{
   height: 35px;
   &.thin, &.short { height: 29px; }

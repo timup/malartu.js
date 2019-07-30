@@ -9,6 +9,7 @@ $subColumnWidth: 55px;
     position: absolute;
     top: 0px; left: 0px;
     width: $fixedColumnWidth;
+    z-index: 1;
     .malartuRow, tr {
       .malartuColumn, td {
         width:$fixedColumnWidth;
@@ -31,13 +32,6 @@ $subColumnWidth: 55px;
         &::-webkit-scrollbar-thumb:hover {
           background: #555;
         }
-
-        @for $i from 1 through 8 {
-          &.indent#{$i} {
-            padding-left: 10px * $i !important;
-            width: calc(#{$fixedColumnWidth} - (5px * #{$i}));
-          }
-        }
       }
     }
   }
@@ -46,11 +40,11 @@ $subColumnWidth: 55px;
     width: 100%;
     &.frozen {
       overflow-x: auto;
-      width: calc(100% - #{$fixedColumnWidth} - 5px); // padding
-      margin-left: $fixedColumnWidth + 5px; // padding
+      padding-left: $fixedColumnWidth; // padding
     }
   }
   &.striped {
+    background-color: white;
     .malartuRow:nth-of-type(2n), tr:nth-of-type(2n - 1){
       .malartuColumn, td { background-color: $lightergray; }
     }
@@ -72,7 +66,7 @@ $subColumnWidth: 55px;
       padding: 5px 5px;
       font-size: 12px;
       min-width: 65px;
-      height: 15px;
+      height: 30px;
       grid-auto-flow: column;
       grid-gap: 0px;
       grid-template-columns: auto;
@@ -111,11 +105,18 @@ $subColumnWidth: 55px;
       &.bold-true  { font-weight: bold; }
       &.italic-true { font-style: italic; }
       &.underlined-true { border-bottom: 1px solid black;}
-      &.align-left, .malartuColumn.align-left { padding-left: 0px; text-align: left; }
+      &.align-left, .malartuColumn.align-left { text-align: left; }
       &.align-left-indent { text-align: left; .malartuColumn{ padding-left: 30px; } }
         .malartuColumn.align-left-indent { padding-left: 20px; width: calc(100% - 20px); }
       &.align-center, .malartuColumn.align-center { text-align: center; }
       &.align-right, .malartuColumn.align-right { text-align: right; }
+    }
+    .malartuColumn {
+      @for $i from 1 through 8 {
+        &.indent#{$i} {
+          padding-left: 10px * $i;
+        }
+      }
     }
   }
 }

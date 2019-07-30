@@ -30,7 +30,7 @@ $containerPadding: 5%;
   .stackedBar {
     width: 100%;
     .top {
-      width: calc(100% - 20px);
+      width: 100%;
       height: $elementHeaderHeight;
       line-height: $elementHeaderHeight;
       background-color: $lightergray;
@@ -49,7 +49,7 @@ $containerPadding: 5%;
 
     .body {
       min-height: 25px;
-      width: calc(100% - 20px);
+      width: 100%;
       padding: 10px;
       background-color: white;
       border-left: 1px solid $lightgray;
@@ -86,6 +86,8 @@ $containerPadding: 5%;
   top: $topNavHeight; left: 0px;
   width: 100%;
   h2 {
+    margin: 25px;
+    font-size: 18px;
     text-align: center;
   }
 }
