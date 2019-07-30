@@ -1,0 +1,33 @@
+<div class="containerElement">
+  <div class="top" style="background-color: {{user.theme.html.primary}}">What's Happening</div>
+  <div class="body">
+    <table class="malartuTable full striped">
+      <thead>
+        <tr>
+          <th>Icon </th>
+          <th>Action </th>
+          <th>Timestamp </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {{#if (gt rows.length 0)}}
+          {{#each rows as |log|}}
+            <tr class="center">
+              <td style= "color: {{user.theme.html.secondary}}">{{fa-icon log.icon }}</td>
+              <td>{{log.message}}</td>
+              <td>{{log.timestamp}}</td>
+            </tr>
+          {{/each}}
+        {{else}}
+          <div class="malartuRow lg">
+            <div class="malartuColumn"> No logs found...</div>
+          </div>
+        {{/if}}
+      </tbody>
+    </table>
+  </div>
+  {{#if (lt rows.length logs.length)}}
+    <button type="button" {{action "showMore"}}>Show More</button>
+  {{/if}}
+</div>

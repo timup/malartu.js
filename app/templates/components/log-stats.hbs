@@ -1,0 +1,28 @@
+<div class="containerElement">
+  <div class="top" style="background-color: {{user.theme.html.primary}}">Top Analyzers</div>
+  <div class="body">
+    <table class="malartuTable full striped">
+      <thead>
+        <tr>
+          <th>Member </th>
+          <th>{{class}} Views </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {{#if (gt stats.length 0)}}
+          {{#each stats as |stat|}}
+            <tr class="center">
+              <td>{{stat.user}}</td>
+              <td>{{stat.count}}</td>
+            </tr>
+          {{/each}}
+        {{else}}
+          <div class="malartuRow lg">
+            <div class="malartuColumn"> No stats yet...</div>
+          </div>
+        {{/if}}
+      </tbody>
+    </table>
+  </div>
+</div>

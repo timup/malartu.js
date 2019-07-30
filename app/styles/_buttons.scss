@@ -19,6 +19,7 @@
   &.orange, &.orange { background-color: $orange; color: white; }
   &.lightgray, &.lightgray { background-color: $lightgray; color: black; }
   &.border-lightgray { border: 1px solid $lightgray; }
+  &.spaced { margin: 24px 0px; }
 
   &:disabled {
     background-color: $lightgray;

@@ -32,6 +32,7 @@ Router.map(function() {
     this.route("forgot");
     this.route("reset");
   });
+  this.route('preview', {path: "preview/:element"});
   this.route("schedules", { path: "schedules" });
   this.route("schedules/show", { path: "schedules/:integration" });
   this.route("settings");

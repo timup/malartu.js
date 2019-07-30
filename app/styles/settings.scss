@@ -1,11 +1,9 @@
-.settings {
-  .themeColor {
-    width: 50px;
-    height: 20px;
-    border: 1px solid $lightgray;
-    display: inline-block;
-    &.active {
-      border: 1px solid $orange;
-    }
+.themeColor {
+  width: 50px;
+  height: 20px;
+  border: 1px solid $lightgray;
+  display: inline-block;
+  &.active {
+    border: 1px solid $orange;
   }
 }

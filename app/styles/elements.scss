@@ -7,7 +7,8 @@ $containerPadding: 5%;
   border: 1px solid $lightgray;
   border-radius: $borderRadius;
   overflow: hidden;
-  margin: 25px 0px 15px 0px;
+
+  // margin: 25px 0px 15px 0px;
   box-shadow: $mdepth-4;
   .top {
     height: $elementHeaderHeight;
@@ -16,6 +17,8 @@ $containerPadding: 5%;
     color: white;
   }
   .body {
+    width: 100%;
+    overflow-x: auto;
     &.padded { padding: 15px 25px;}
     background-color: white;
     .section {
@@ -138,4 +141,13 @@ $containerPadding: 5%;
   .label, .value { display: inline-block; }
   .label { margin-right: 10px; font-size: 12px; }
   a { margin: 0px 5px;}
+}
+
+
+.upsell {
+  padding: 25px;
+  svg { font-size: 25px; color: $green; }
+  h4 { padding: 10px 0px; font-size: 15px; font-weight: 400; }
+  a { margin: 15px 0px 10px 0px; display: inline-block; }
+
 }
