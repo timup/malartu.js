@@ -1,5 +1,17 @@
 <div class="numberView">
-  <div class="number">{{number-helper number type=object.numberType decimals=object.decimalPlaces}}</div>
+  <div class="number">
+    {{number-helper number type=object.numberType decimals=object.decimalPlaces}}
+    {{#if object.variancePercent}}
+      <div class="variance {{if (lte variance 0) "in-gray"}}" style="{{if (gt variance 0) (concat "color: " user.theme.html.primary)}}">
+        {{#if (lt variance 0)}}
+          {{fa-icon "caret-down"}}
+        {{else}}
+          {{fa-icon "caret-up"}}
+        {{/if}}
+        {{variance}} %
+      </div>
+    {{/if}}
+  </div>
   {{#if nextToLabel}}
     <div class="nextTo">
       <div class="label"> {{nextToLabel}} </div>

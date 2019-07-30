@@ -8,8 +8,8 @@ export default Component.extend({
   didInsertElement: function() {
     this.run();
   },
-  changes: observer("object.rows.length", "objectData", "object.kind",
-                    "object.barType", "object.lineType", "object.numberType",
+  changes: observer("objectData.rows.length", "object.updated",
+                    "object.kind", "object.barType", "object.lineType", "object.numberType",
                     "object.beginAtZero",
                     function() { this.run(); }),
   run: function() {
@@ -51,11 +51,22 @@ export default Component.extend({
         datasets.pushObject(nextTo);
       }
     }
+    var labels = chart.get("objectData.dates");
+    // Pie Charts only show "total"
+    if(this.get("object.kind") == "pie") {
+      labels = datasets.map(function(set) { return set.label; });
+      datasets = [{
+        data: datasets.map(function(set) { return set.data[0]; }),
+        labels: datasets.map(function(set) { return set.label; }),
+        backgroundColor: datasets.map(function(set) { return set.backgroundColor; }),
+        borderColor: datasets.map(function(set) { return set.borderColor; }),
+      }];
+    }
     later((function() {
       // Destroy Existing Chart
       if(chart.get("chart")){ chart.get("chart").destroy(); }
       // Create Chart
-      chart.chartIt(chart.get("objectData.dates"), datasets);
+      chart.chartIt(labels, datasets);
     }), 200);
   },
   chartJSType: function(object, parent) {
@@ -91,9 +102,11 @@ export default Component.extend({
       },
       options: opts
     });
+    console.log(datasets, labels);
     this.set("chart", chart);
   },
   changeFor: function(chart, row, set) {
+    console.log(chart.get("object.kind"), row);
     if(chart.get("object.kind") == "scatter"){
       set.pointStyle = 'circle';
       set.showLine = false;
@@ -109,6 +122,8 @@ export default Component.extend({
       if(!row.lineType.includes('Solid')){
         set.backgroundColor = "rgba(255,255,255, 0)";
       }
+    }else if(chart.get("object.kind") == "bar" && row.chartType == "line"){
+      set.backgroundColor = "rgba(255,255,255, 0)";
     }
   },
 

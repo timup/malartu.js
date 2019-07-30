@@ -50,7 +50,7 @@
       {{/if}}
     {{/if}}
 
-    {{#if (and (not-eq object.kind "sheet") (not-eq object.kind "number"))}}
+    {{#if (and (not-eq object.kind "sheet") (not-eq object.kind "number") (not-eq object.kind "pie"))}}
       <div class="title">Display Increments</div>
       <select class="malartu-input bottom full" onchange={{action "setIncrement" value="target.value"}}>
         <option value="day" selected={{eq object.display_increment "day"}}>Day</option>
@@ -85,18 +85,18 @@
     <div class="options">
       <div class="increment">
         <div class="label">Decimal Places</div>
-        <a href="#" {{action "setField" "decimalPlaces" (math-helper object.decimalPlaces 1 operator="-")}}>{{fa-icon "minus"}}</a>
+        <a href="#" {{action "setField" "decimalPlaces" (math-helper object.decimalPlaces 1 operator="-")}} style="color: {{user.theme.html.primary}}">{{fa-icon "minus"}}</a>
         <div class="value">{{object.decimalPlaces}}</div>
-        <a href="#" {{action "setField" "decimalPlaces" (math-helper object.decimalPlaces 1)}}>{{fa-icon "plus"}}</a>
+        <a href="#" {{action "setField" "decimalPlaces" (math-helper object.decimalPlaces 1)}} style="color: {{user.theme.html.primary}}">{{fa-icon "plus"}}</a>
       </div>
 
       {{#if (not-eq object.kind "sheet")}}
         {{#if (not object.budget)}}
           <div class="increment">
             <div class="label">Vs Prior Periods: </div>
-            <a href="#" {{action "setField" "prior" (math-helper object.prior 1 operator="-")}}>{{fa-icon "minus"}}</a>
+            <a href="#" {{action "setField" "prior" (math-helper object.prior 1 operator="-")}} style="color: {{user.theme.html.primary}}">{{fa-icon "minus"}}</a>
             <div class="value">{{object.prior}}</div>
-            <a href="#" {{action "setField" "prior" (math-helper object.prior 1)}}>{{fa-icon "plus"}}</a>
+            <a href="#" {{action "setField" "prior" (math-helper object.prior 1)}} style="color: {{user.theme.html.primary}}">{{fa-icon "plus"}}</a>
           </div>
         {{/if}}
 
@@ -107,19 +107,23 @@
           </div>
         {{/if}}
 
-        {{#if (eq object.kind "table")}}
+        {{#if (or (eq object.kind "table") (eq object.kind "number"))}}
           {{#if (or object.budget (not-eq object.prior 0))}}
-            <div class="checkbox">
-              {{input type="checkbox" name="variance" checked=object.variance id="variance"}}
-              <label for="variance">Variance</label>
-            </div>
+            {{#if (not-eq object.kind "number")}}
+              <div class="checkbox">
+                {{input type="checkbox" name="variance" checked=object.variance id="variance"}}
+                <label for="variance">Variance</label>
+              </div>
+            {{/if}}
 
             <div class="checkbox">
               {{input type="checkbox" name="variancePercent" checked=object.variancePercent id="variancePercent"}}
               <label for="variancePercent">Variance %</label>
             </div>
           {{/if}}
+        {{/if}}
 
+        {{#if (eq object.kind "table")}}
           <div class="checkbox">
             {{input type="checkbox" name="columnTotals" checked=object.columnTotals id="columnTotals"}}
             <label for="columnTotals">Show Column Totals</label>
