@@ -1,7 +1,6 @@
 import DS from "ember-data";
-import PreventSaveAdapter from '../mixins/prevent-save-adapter'
 
-export default DS.JSONAPIAdapter.extend(PreventSaveAdapter, {
+export default DS.RESTAdapter.extend({
   host: "http://localhost:4000/i2/",
   init() {
     this._super(...arguments);

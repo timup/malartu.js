@@ -9,6 +9,7 @@ export default Route.extend({
     return this.get("store").findRecord("document", params.id);
   },
   afterModel(model) {
+    debugger;
     this.controllerFor("document-reader").set("status", model.status);
     if (model.status !== "read") {
       this.get("reloadDataTask").perform(model);

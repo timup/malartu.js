@@ -53,8 +53,8 @@ export default Controller.extend({
     self.set("status", "uploading");
 
     this.ajax.file("/i2/documents/", formData).then(response => {
-      let { data } = response;
-      self.transitionToRoute("document-reader.confirm", data.attributes.id);
+      let { document } = response;
+      self.transitionToRoute("document-reader.confirm", document.sid);
     });
   }
 });
