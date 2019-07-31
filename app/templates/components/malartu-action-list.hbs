@@ -1,0 +1,13 @@
+{{#wrapper-element
+  class="Malartu-ActionList"
+  tagName=(if hasMultipleSections "ul" "div")
+}}
+  {{#each finalSections as |section|}}
+    {{malartu-action-list/section
+      section=section
+      hasMultipleSections=hasMultipleSections
+      actionRole=actionRole
+      onActionAnyItem=(action onActionAnyItem)
+    }}
+  {{/each}}
+{{/wrapper-element}}
