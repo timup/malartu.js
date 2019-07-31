@@ -1,21 +1,24 @@
-<div class="" id="addObjectSpacer"></div>
-
-<div class="container groupings">
-  {{malartu-page/header title="Metric Groups"}}
-  {{#each sections as |section|}}
-    {{grouping/section-view
-      editSection=(action "editSection")
-      sectionEditing=sectionEditing
-      section=section
-      steps=steps
-    }}
-  {{/each}}
-  <div style="margin-top: 25px;">
-    <button href="#" class="mbtn lightgray" {{action "nameSection"}}>+ Add Section</button>
-    {{#if naming}}
-      <input type="text" class="malartu-input" placeholder="Section Name" onchange={{action "addSection" value="target.value"}}>
-    {{/if}}
+{{#malartu-page
+  title="Metric Groups"
+  fullWidth=true
+}}
+  <div class="" id="addObjectSpacer"></div>
+  <div class="groupings">
+    {{#each sections as |section|}}
+      {{grouping/section-view
+        editSection=(action "editSection")
+        sectionEditing=sectionEditing
+        section=section
+        steps=steps
+      }}
+    {{/each}}
+    <div style="margin-top: 25px;">
+      <button href="#" class="mbtn lightgray" {{action "nameSection"}}>+ Add Section</button>
+      {{#if naming}}
+        <input type="text" class="malartu-input" placeholder="Section Name" onchange={{action "addSection" value="target.value"}}>
+      {{/if}}
+    </div>
   </div>
-</div>
 
-<input type="hidden" name="filter" value="{{user.filter}}">
+  <input type="hidden" name="filter" value="{{user.filter}}">
+{{/malartu-page}}

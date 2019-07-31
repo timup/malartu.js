@@ -11,6 +11,10 @@
         position: absolute;
         top: calc(70% - 5vw);
         width: 100%;
+        .variance {
+          display: inline-block;
+          font-size: 12px;
+        }
       }
       .nextTo {
         position: absolute;
@@ -48,7 +52,7 @@
 
     h4 { font-size: 14px; margin: 5px 0px 2px 0px; text-align: center;}
     .displayPeriod {
-      font-size: 10px; color: $lightgray;
+      font-size: 10px; color: $gray;
       text-align: center;
       margin: 0px 0px 5px 0px;
     }

@@ -1,9 +1,72 @@
-<div class="container">
-  {{#if user.customer.id}}
-    {{#if user.customer.plan.client}}
-      {{command-center}}
-    {{/if}}
-  {{else}}
-    {{plan-index customer=user.customer}}
+{{#malartu-page
+  title=(concat "Welcome back, " user.user.email)
+  fullWidth=true
+}}
+  {{#if user.user.id}}
+    {{#malartu-layout as |layout|}}
+      {{#if user.customer.id}}
+        <!-- Belongs to a Customer -->
+        {{#layout.section
+          oneThird=true
+        }}
+          {{log-stats class="Dashboard"}}
+        {{/layout.section}}
+
+        {{#layout.section
+          oneThird=true
+        }}
+          {{log-view}}
+        {{/layout.section}}
+
+        {{#if user.customer.plan.client}}
+        <!-- Has Client -->
+          {{#layout.section
+            fullWidth=true
+          }}
+            {{command-center}}
+          {{/layout.section}}
+        {{/if}}
+      {{else}}
+        <!-- No customer -->
+        {{#layout.section
+          oneThird=true
+        }}
+          <div class="containerElement">
+            <div class="top" style="background-color: {{user.theme.html.primary}}">Boards</div>
+            <div class="body center upsell">
+              {{fa-icon "th"}}
+              <h4>Build custom analytics with your own boards</h4>
+              <p>Leverage the flexibility and power of Malartu boards. Create custom metrics and visualizations from your data.</p>
+              <a href="/preview/data-sources" class="mbtn green">Build more boards</a>
+            </div>
+          </div>
+        {{/layout.section}}
+
+        {{#layout.section
+          oneThird=true
+        }}
+          <div class="containerElement">
+            <div class="top" style="background-color: {{user.theme.html.primary}}">Data Sources</div>
+            <div class="body center upsell">
+              {{fa-icon "database"}}
+              <h4>Unlock deeper insights with more data</h4>
+              <p>Connect the tools you use every day to answer the most important questions in your business.</p>
+              <a href="/preview/data-sources" class="mbtn green">Connect more data sources</a>
+            </div>
+          </div>
+        {{/layout.section}}
+
+        <!-- {{#layout.section
+          fullWidth=true
+        }}
+          <div class="containerElement">
+            <div class="top" style="background-color: {{user.theme.html.primary}}">What's New?</div>
+            <div class="body center upsell">
+            </div>
+          </div>
+        {{/layout.section}} -->
+
+      {{/if}}
+    {{/malartu-layout}}
   {{/if}}
-</div>
+{{/malartu-page}}

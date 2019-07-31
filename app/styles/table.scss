@@ -107,7 +107,7 @@ $subColumnWidth: 55px;
       &.underlined-true { border-bottom: 1px solid black;}
       &.align-left, .malartuColumn.align-left { text-align: left; }
       &.align-left-indent { text-align: left; .malartuColumn{ padding-left: 30px; } }
-        .malartuColumn.align-left-indent { padding-left: 20px; width: calc(100% - 20px); }
+        .malartuColumn.align-left-indent { padding-left: 20px; }
       &.align-center, .malartuColumn.align-center { text-align: center; }
       &.align-right, .malartuColumn.align-right { text-align: right; }
     }

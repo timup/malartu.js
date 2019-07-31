@@ -1,15 +1,18 @@
-{{#if user.account.plan.consolidate}}
-  <div id="addObjectSpacer"></div>
+{{#malartu-page
+  title="Consolidate"
+  fullWidth=true
+}}
+  {{#if user.account.plan.consolidate}}
+    <div id="addObjectSpacer"></div>
 
-  <div class="consolidate container">
-    <div class="modes">
-      <a href="#" {{action "setMode" "consolidate"}} class="mode first" style={{if (eq mode "consolidate") (concat "color: white; background-color: " user.theme.html.primary)}}>Consolidate</a><!--
-      --><a href="#" {{action "setMode" "grouping"}} class="mode last" style={{if (eq mode "grouping") (concat "color: white; background-color: " user.theme.html.primary)}}>Group</a>
+    <div class="consolidate">
+      <div class="modes">
+        <a href="#" {{action "setMode" "consolidate"}} class="mode first" style={{if (eq mode "consolidate") (concat "color: white; background-color: " user.theme.html.primary)}}>Consolidate</a><!--
+        --><a href="#" {{action "setMode" "grouping"}} class="mode last" style={{if (eq mode "grouping") (concat "color: white; background-color: " user.theme.html.primary)}}>Group</a>
+      </div>
+
+      {{consolidate-view filter="ProfitAndLoss" clients=model.clients mode=mode}}
+      {{consolidate-view filter="BalanceSheet" clients=model.clients mode=mode}}
     </div>
-
-    {{malartu-page/header title="Consolidate"}}
-
-    {{consolidate-view filter="ProfitAndLoss" clients=model.clients mode=mode}}
-    {{consolidate-view filter="BalanceSheet" clients=model.clients mode=mode}}
-  </div>
-{{/if}}
+  {{/if}}
+{{/malartu-page}}

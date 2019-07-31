@@ -10,7 +10,7 @@
         {{#if (eq mode "edit")}}
           <input class="dashboardName malartu-input" value={{snapshot.name}} onchange={{action "setName" value="target.value"}}>
         {{else}}
-          <h2>{{snapshot.name}}</h2>
+          {{malartu-page/header title=snapshot.name}}
         {{/if}}
       </div>
 

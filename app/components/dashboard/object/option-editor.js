@@ -112,7 +112,7 @@ export default Component.extend({
       if(directional) { set(directional, field, value); }
       var overrides = ["alignment", "barType", "chartType", "decimalPlaces", "numberType", "showGoal"];
       if(overrides.includes(field)) {
-        set(this.get("object"), "reload", this.get("random").hex(10));
+        set(this.get("object"), "updated", this.get("random").hex(10));
       }
     }, ()=> {
     });

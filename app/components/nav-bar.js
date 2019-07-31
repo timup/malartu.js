@@ -1,13 +1,32 @@
 import Component from '@ember/component';
 import { inject as service } from '@ember/service';
+import { Socket } from '../phoenix.min';
+import { observer } from '@ember/object';
 
 export default Component.extend({
   user: service(),
   windowView: service(),
   tagName: '',
+  userObserver: observer("user.user.id", function() {
+    this.connect();
+  }),
   actions: {
     signOut: function() {
       this.get("user").removeSession();
     },
-  }
+  },
+  connect: function() {
+    const component = this;
+    const socket = new Socket("ws://localhost:4000/socket", {params: {token: this.user.user.id}})
+    socket.connect();
+
+    const channel = socket.channel(`notifications:${this.user.user.id}`);
+    channel.join().receive('ok', () => {
+    });
+
+    channel.on('notification', (response)=> {
+      component.user.addNotification(1);
+      console.log('notification', response);
+    });
+  },
 });

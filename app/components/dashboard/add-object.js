@@ -160,6 +160,35 @@ export default Component.extend({
         this.set("viewingFiltersFor", id);
       }
     },
+
+    // Metric Actions
+    copyMetric: function(element) {
+      var copy = {};
+      copy = Object.assign(copy, element);
+      copy.id = null;
+      this.get("ajax").post("/i2/custom_metrics", copy).then((response) => {
+        this.get("elements").pushObject(response.custom_metric);
+        this.send("startEditor", response.custom_metric);
+      }, (e)=> {
+        this.get("toast").toast({response: e});
+      });
+    },
+    deleteMetric: function(element) {
+      if(!confirm('Are you sure? This action can not be undone')) { return true; } else{
+        var path = "/i2/";
+        if(element.custom) {
+          path = "/i2/custom_metrics/"+element.id;
+        }else if(element.user_defined){
+          path = "/i2/user_defined_metrics/"+element.id;
+        }
+
+        this.get("ajax").delete(path).then(() => {
+          this.get("elements").removeObject(element);
+        }, (e)=> {
+          this.get("toast").toast({response: e});
+        });
+      }
+    },
   },
   refresh: function() {
     var steps = this.get("steps");
