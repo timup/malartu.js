@@ -1,0 +1,40 @@
+<div
+  data-test-id="item-content"
+  class="Malartu-ResourceList-Item__Container"
+  id={{itemId}}
+>
+  <!-- <div class="Malartu-ResourceList-Item__Owned">
+    {{#wrapper-element
+      tagName="div"
+      class="Malartu-ResourceList-Item__Handle"
+      data-test-id="larger-selection-area"
+      click=(action handleLargerSelectionArea)
+    }}
+      {{#wrapper-element
+        tagName="div"
+        class="Malartu-ResourceList-Item__CheckboxWrapper"
+        click=(action stopPropagation)
+      }}
+        {{malartu-checkbox
+          id=checkboxId
+          label=label
+          labelHidden=true
+          checked=isSelected
+          disabled=loading
+          onChange=(action handleSelection)
+        }}
+      {{/wrapper-element}}
+    {{/wrapper-element}}
+
+    {{#if media}}
+      <div class="Malartu-ResourceList-Item__Media" data-test-id="media">
+        {{render-content media}}
+      </div>
+    {{/if}}
+  </div> -->
+
+  <div class="Malartu-ResourceList-Item__Content">
+    <h3>{{item.message}}</h3>
+    <div class="Malartu-TextStyle--variationSubdued">{{item.created_at}}</div>
+  </div>
+</div>

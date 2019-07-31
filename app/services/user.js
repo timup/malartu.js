@@ -1,5 +1,6 @@
 import Service from '@ember/service';
 import { inject as service } from '@ember/service';
+import { set } from '@ember/object';
 
 export default Service.extend({
   dashboards: service(),
@@ -10,6 +11,7 @@ export default Service.extend({
   loggedIn: false,
   loaded: false,
   filter: null,
+  notifications: 0,
   initializeFromCookie: function() {
     this.setKeys(this.fetchCookie('malartuToken'), this.fetchCookie('malartuSecret'));
     this.isLoggedIn();
@@ -36,6 +38,9 @@ export default Service.extend({
 
     });
   },
+  addNotification: function(value) {
+    this.set("notifications", this.get("notifications") + value);
+  },
   userAttrs: function(resp) {
     console.log(resp);
     this.set("account", resp.account);
@@ -44,6 +49,7 @@ export default Service.extend({
     this.set("email", resp.account);
     this.set("customer", resp.customer);
     this.set("customer_id", resp.user.customer_id);
+    this.set("notifications", resp.notifications);
     this.set("theme", resp.user.theme);
     this.set("loaded", true);
   },

@@ -16,17 +16,16 @@ export default Component.extend({
     },
   },
   connect: function() {
+    const component = this;
     const socket = new Socket("ws://localhost:4000/socket", {params: {token: this.user.user.id}})
-    console.log(socket);
     socket.connect();
 
     const channel = socket.channel(`notifications:${this.user.user.id}`);
-    channel.join().receive('ok', (response) => {
-      console.log(response);
-      // do something like display the content of responsePayload.challenge
+    channel.join().receive('ok', () => {
     });
 
     channel.on('notification', (response)=> {
+      component.user.addNotification(1);
       console.log('notification', response);
     });
   },

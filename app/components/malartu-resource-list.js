@@ -299,6 +299,7 @@ export default Component.extend(
         return {
           item,
           id: idForItem(item, index),
+          onClick: item.onClick || this.get("onItemClick")
         };
       });
     }).readOnly(),

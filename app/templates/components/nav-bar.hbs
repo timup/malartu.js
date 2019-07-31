@@ -5,6 +5,14 @@
 
   {{#if user.loggedIn}}
     <div class="rightSide">
+      {{#link-to "notifications" class="notifications hover" style=(if (gt user.notifications 0) (concat "color: " user.theme.html.primary))}}
+        {{#if (gt user.notifications 0)}}
+          <div class="count"> {{user.notifications}} </div>
+        {{/if}}
+        <span style="{{if (gt user.notifications 0) (concat "color: " user.theme.html.primary)}}">
+          {{fa-icon "bell"}}
+        </span>
+      {{/link-to}}
       <a href="#" {{action "signOut"}}>Sign Out</a>
     </div>
   {{else}}
