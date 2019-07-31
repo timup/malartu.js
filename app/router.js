@@ -24,7 +24,9 @@ Router.map(function() {
   });
   this.route("home");
   this.route("invite");
-  this.route("goals");
+  this.route("goals", function() {
+    this.route("edit", { path: ":id/edit" });
+  });
   this.route("grouping");
   this.route("login");
   this.route("plan");

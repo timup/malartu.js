@@ -11,6 +11,9 @@ export default Controller.extend({
     },
     showAlertSchedule() {
       console.log("show alert schedule");
+    },
+    editGoal(goalId) {
+      this.transitionToRoute('goals.edit', goalId)
     }
   }
 });

@@ -1,8 +1,12 @@
 import Component from '@ember/component';
 import { computed } from '@ember/object';
 
+import layout from '../../../templates/components/malartu-resource-list/items/goal';
+
 export default Component.extend({
   tagName: '',
+
+  layout,
 
   // `item` and `itemId` will be passed in by `polaris-resource-list`.
   item: null,
@@ -11,4 +15,14 @@ export default Component.extend({
   accessibilityLabel: computed('item.name', function() {
     return `View details for ${this.get('item.name')}`;
   }).readOnly(),
+
+  url: computed('item', function() {
+    return `/${this.item.id}/edit`
+  }),
+
+  actions: {
+    edit(goalId) {
+      return this.editGoal(goalId)
+    }
+  }
 });

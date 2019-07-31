@@ -48,9 +48,13 @@
                 onAction=(action (mut dummy))
               )
             )
+            editGoal=(action "editGoal")
           }}
         {{/malartu-card}}
       {{/layout.section}}
     {{/malartu-layout}}
+
+    {{outlet}}
+
   {{/malartu-page}}
 </div>
