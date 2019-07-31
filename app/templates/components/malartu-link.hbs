@@ -1,0 +1,26 @@
+{{#if url}}
+  {{#malartu-unstyled-link
+    url=url
+    class=linkClass
+    external=external
+    onClick=(action onClick)
+  }}
+    {{#if hasBlock}}
+      {{yield}}
+    {{else}}
+      {{text}}
+    {{/if}}
+  {{/malartu-unstyled-link}}
+{{else}}
+  <button
+    type="button"
+    class={{linkClass}}
+    {{action (action onClick) bubbles=false}}
+  >
+    {{#if hasBlock}}
+      {{yield}}
+    {{else}}
+      {{text}}
+    {{/if}}
+  </button>
+{{/if}}
