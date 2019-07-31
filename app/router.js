@@ -39,6 +39,7 @@ Router.map(function() {
   this.route("signup");
   this.route("snapshot", { path: "dashboards/:sid/s/:id" });
   this.route("team");
+  this.route('notifications');
 });
 
 export default Router;

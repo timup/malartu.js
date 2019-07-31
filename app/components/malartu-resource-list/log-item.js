@@ -238,7 +238,6 @@ export default Component.extend(context.ConsumerMixin, {
       return;
     }
 
-    console.log("HERE", onClick);
     if (onClick) {
       onClick(itemId);
     }

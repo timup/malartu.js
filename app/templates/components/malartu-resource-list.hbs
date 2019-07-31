@@ -133,7 +133,7 @@
               data-test-item-id={{itemWithId.id}}
             >
               {{itemWithId.location}}
-              {{component itemComponent item=itemWithId.item itemId=itemWithId.id}}
+              {{component itemComponent item=itemWithId.item itemId=itemWithId.id onClick=onItemClick}}
             </li>
           {{/each}}
         </ul>
