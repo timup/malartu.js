@@ -1,11 +1,24 @@
-<div class='Malartu-Modal-Dialog--animateFadeUp'>
-  {{#transition-group transitionClass="Malartu-Modal-Dialog"}}
-    {{#malartu-modal/dialog 
-      onClose=onClose 
-      large=large 
-      title=title
-    }}
-      {{yield}}
-    {{/malartu-modal/dialog}}
-  {{/transition-group}}
-</div>
+{{#transition-group transitionClass="Malartu-Modal-Dialog"}}
+  {{#malartu-modal/dialog 
+    onClose=onClose 
+    large=large 
+    title=title
+  }}
+
+    {{#if loading }}
+      {{#malartu-modal/section}}
+        {{malartu-spinner}}
+      {{/malartu-modal/section}}
+    {{else}}
+      {{#if sectioned}}
+        {{#malartu-modal/section}}
+          {{yield}}
+        {{/malartu-modal/section}}
+      {{else}}
+        {{yield}}
+      {{/if}}
+    {{/if}}
+  {{/malartu-modal/dialog}}
+{{/transition-group}}
+{{malartu-backdrop onClick=onClose }}
+

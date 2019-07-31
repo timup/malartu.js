@@ -27,7 +27,7 @@ export default Component.extend({
   /**
    * Increases the modal width 
    *
-   * @property loading
+   * @property large
    * @type {Boolean}
    * @default false
    * @public
@@ -43,6 +43,26 @@ export default Component.extend({
    * @public
    */
   loading: false,
+
+  /**
+   * Whether the modal is open or not
+   *
+   * @property open
+   * @type {Boolean}
+   * @default false
+   * @public
+   */
+  open: false,
+
+  /**
+   * Replaces modal content with a spinner while a background action is being performed
+   *
+   * @property sectioned
+   * @type {Boolean}
+   * @default false
+   * @public
+   */
+  sectioned: false,
 
   /**
    * Changes the size of the modal

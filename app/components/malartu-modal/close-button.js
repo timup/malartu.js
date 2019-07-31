@@ -15,6 +15,6 @@ export default Component.extend({
   title: false,
 
   withoutTitle: computed('title', function() {
-    return !this.title
+    return this.title
   })
 });

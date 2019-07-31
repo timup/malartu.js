@@ -49,6 +49,45 @@ export default Route.extend(notLoggedIn, {
           rid: "234567",
           alert: {}
         },
+        {
+          id: 2,
+          customer_id: 1,
+          display_increment: "monthly",
+          green: 30000.0,
+          metric_uid: "arr-custommetric",
+          name: "ARR",
+          operator: "greater",
+          red: 20000.0,
+          values_set: true,
+          rid: "234567",
+          alert: {}
+        },
+        {
+          id: 2,
+          customer_id: 1,
+          display_increment: "monthly",
+          green: 30000.0,
+          metric_uid: "arr-custommetric",
+          name: "ARR",
+          operator: "greater",
+          red: 20000.0,
+          values_set: true,
+          rid: "234567",
+          alert: {}
+        },
+        {
+          id: 2,
+          customer_id: 1,
+          display_increment: "monthly",
+          green: 30000.0,
+          metric_uid: "arr-custommetric",
+          name: "ARR",
+          operator: "greater",
+          red: 20000.0,
+          values_set: true,
+          rid: "234567",
+          alert: {}
+        },
       ],
       customer: { id: 1 }
     };
