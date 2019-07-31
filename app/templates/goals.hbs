@@ -19,7 +19,14 @@
     {{#malartu-layout as |layout|}}
       {{#layout.section}}
         {{#malartu-card}}
-          <p>Section content goes here</p>
+          {{malartu-resource-list
+            resourceName=(hash
+              singular="goal"
+              plural="goals"
+            )
+            items=goals
+            itemComponent="malartu-resource-list/items/goal"
+          }}
         {{/malartu-card}}
       {{/layout.section}}
     {{/malartu-layout}}
