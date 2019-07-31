@@ -87,9 +87,17 @@ $large-width: rem(980px);
   // }
 }
 
+// TODO - Using ember-css-transitions for modal animation ... not working as per polaris spec
+
+.Malartu-Modal-Dialog {
+  will-change: transform, opacity;
+  opacity: 1;
+  transform: translateY(0);
+  transition: transform easing() duration(), opacity easing() duration();
+}
+
 .Malartu-Modal-Dialog-enter {
   opacity: 0;
-  transition: opacity 0.5s ease-in;
   transform: translateY($top-offset-slide-in-start);
 }
 
@@ -104,6 +112,5 @@ $large-width: rem(980px);
 
 .Malartu-Modal-Dialog-leave.Malartu-Modal-Dialog-leave-active {
   opacity: 0;
-  transition: opacity 0.5s ease-in;
   transform: translateY($top-offset-slide-in-start);
 }
