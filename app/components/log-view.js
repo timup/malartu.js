@@ -13,9 +13,7 @@ export default Component.extend({
     this.fetchLogs();
   }),
   rows: computed("logs.length", "viewing", function() {
-    return this.get("logs").sort(function(log) {
-      return new Date(log.timestamp);
-    }).reverse().slice(0, this.get("viewing")).map(function(log) {
+    return this.get("logs").slice(0, this.get("viewing")).map(function(log) {
       var icon = "user";
       if(log.action == "viewed") { icon = "eye"; }
       if(log.action == "updated") { icon = "pen"; }
