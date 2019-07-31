@@ -1,0 +1,11 @@
+<div class='Malartu-Modal-Dialog--animateFadeUp'>
+  {{#transition-group transitionClass="Malartu-Modal-Dialog"}}
+    {{#malartu-modal/dialog 
+      onClose=onClose 
+      large=large 
+      title=title
+    }}
+      {{yield}}
+    {{/malartu-modal/dialog}}
+  {{/transition-group}}
+</div>

@@ -46,6 +46,7 @@
     "ember-cli-uglify": "^2.0.0",
     "ember-concurrency": "^1.0.0",
     "ember-context": "^0.1.0",
+    "ember-css-transitions": "^0.1.16",
     "ember-data": "3.10.0",
     "ember-export-application-global": "^2.0.0",
     "ember-inflector": "^3.0.1",
