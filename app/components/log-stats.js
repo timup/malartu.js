@@ -26,7 +26,6 @@ export default Component.extend({
     grouped = Object.keys(grouped).map(function(key) {
       return {user: key, count: grouped[key].length, logs: grouped[key]};
     }).sort(function(log) { return log.count; });
-    console.log(grouped);
     return grouped;
   }),
   groupByUser: function(xs) {

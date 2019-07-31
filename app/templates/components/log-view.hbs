@@ -1,33 +1,23 @@
 <div class="containerElement">
   <div class="top" style="background-color: {{user.theme.html.primary}}">What's Happening</div>
   <div class="body">
-    <table class="malartuTable full striped">
-      <thead>
-        <tr>
-          <th>Icon </th>
-          <th>Action </th>
-          <th>Timestamp </th>
-        </tr>
-      </thead>
-
-      <tbody>
-        {{#if (gt rows.length 0)}}
-          {{#each rows as |log|}}
-            <tr class="center">
-              <td style= "color: {{user.theme.html.secondary}}">{{fa-icon log.icon }}</td>
-              <td>{{log.message}}</td>
-              <td>{{log.timestamp}}</td>
-            </tr>
-          {{/each}}
-        {{else}}
-          <div class="malartuRow lg">
-            <div class="malartuColumn"> No logs found...</div>
-          </div>
-        {{/if}}
-      </tbody>
-    </table>
+    {{#if (gt rows.length 0)}}
+      {{malartu-resource-list
+        items=rows
+        itemComponent="malartu-resource-list/log-item"
+      }}
+    {{else}}
+      {{malartu-resource-list
+        items=(array (hash message="No Logs Found"))
+        itemComponent="malartu-resource-list/log-item"
+      }}
+    {{/if}}
   </div>
   {{#if (lt rows.length logs.length)}}
-    <button type="button" {{action "showMore"}}>Show More</button>
+    {{malartu-button
+      text="Show More"
+      onClick=(action "showMore")
+      plain=true
+    }}
   {{/if}}
 </div>
