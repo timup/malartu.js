@@ -6,10 +6,21 @@ export default Route.extend(notLoggedIn, {
   ajax: service(),
   toast: service(),
   model: function() {
+    // TODO - Remove this 
+    // 
     // return this.ajax.request('kpi/goals?alerts=true').then((response) => {
     //   return response;
     // }, ()=> {
     // });
+
+    // TODO - this is the ember data way to fomr the query above ^
+    // 
+    // return this.store.query('goal', {
+    //   filter: {
+    //     alerts: true
+    //   }
+    // });
+
     return {
       goals: [
         {
@@ -43,6 +54,8 @@ export default Route.extend(notLoggedIn, {
     };
   },
   afterModel: function(model, transition) {
+    // TODO - capture transition params from link-to routes
+    // 
     // var params = transition.queryParams;
     // if (params.sid && params.dashboard) {
     //   this.controllerFor("goals").addGoalsFrom(params.sid, params.dashboard);
