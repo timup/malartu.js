@@ -22,7 +22,7 @@ export default Component.extend({
 
   actions: {
     edit(goalId) {
-      return this.editGoal(goalId)
+      return this.shortcutAction(goalId)
     }
   }
 });
