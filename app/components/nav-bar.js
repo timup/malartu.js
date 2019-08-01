@@ -2,6 +2,7 @@ import Component from '@ember/component';
 import { inject as service } from '@ember/service';
 import { Socket } from '../phoenix.min';
 import { observer } from '@ember/object';
+import config from 'malartu-frontend/config/environment';
 
 export default Component.extend({
   user: service(),
@@ -17,7 +18,7 @@ export default Component.extend({
   },
   connect: function() {
     const component = this;
-    const socket = new Socket("ws://localhost:4000/socket", {params: {token: this.user.user.id}})
+    const socket = new Socket(config.APP.websockets+"/socket", {params: {token: this.user.user.id}})
     socket.connect();
 
     const channel = socket.channel(`notifications:${this.user.user.id}`);

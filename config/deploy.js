@@ -27,7 +27,7 @@ module.exports = function(deployTarget) {
 
   if (deployTarget === 'production') {
     ENV.build.environment = 'production';
-    bucket = "v2.malartu.co";
+    bucket = "beta.malartu.co";
     // configure other plugins for production deploy target here
   }
 
