@@ -1,20 +1,22 @@
+.modes {
+  position: absolute;
+  top: 75px; right: 5%;
+  .mode {
+    position: relative;
+    border: 1px solid $lightergray;
+    font-size: 12px;
+    padding: 5px 5px;
+    color: $lightgray;
+    height: 25px;
+    &.first { border-top-left-radius: $borderRadius; border-bottom-left-radius: $borderRadius; }
+    &.last { border-top-right-radius: $borderRadius; border-bottom-right-radius: $borderRadius; }
+  }
+}
 .consolidate {
   $indent: 15px;
   position: relative;
   white-space: nowrap;
   overflow-x: auto;
-  .modes {
-    position: absolute;
-    top: 10px; right: 5%;
-    .mode {
-      border: 1px solid $lightergray;
-      font-size: 12px;
-      padding: 2px 5px;
-      color: $lightgray;
-      &.first { border-top-left-radius: $borderRadius; border-bottom-left-radius: $borderRadius; }
-      &.last { border-top-right-radius: $borderRadius; border-bottom-right-radius: $borderRadius; }
-    }
-  }
   .chartOfAccounts {
     margin: 0px 50px 50px 0px; vertical-align: top;
     .moveTo {

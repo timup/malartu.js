@@ -33,6 +33,7 @@
       {{/link-to}}
     {{else}}
       {{#link-to "schedules" (query-params filter=(concat "client_id=" client.id))}}Add Schedule{{/link-to}}
+      <div class="">{{client.name}}</div>
     {{/if}}
   </div>
   <a class="unmapped" href="#" {{action "toggleUnmappedMetrics"}}>

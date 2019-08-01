@@ -2,15 +2,13 @@
   title="Consolidate"
   fullWidth=true
 }}
+  <div class="modes">
+    <a href="#" {{action "setMode" "consolidate"}} class="mode first" style={{if (eq mode "consolidate") (concat "color: white; background-color: " user.theme.html.primary)}}>Consolidate</a><!--
+    --><a href="#" {{action "setMode" "grouping"}} class="mode last" style={{if (eq mode "grouping") (concat "color: white; background-color: " user.theme.html.primary)}}>Group</a>
+  </div>
   {{#if user.account.plan.consolidate}}
     <div id="addObjectSpacer"></div>
-
     <div class="consolidate">
-      <div class="modes">
-        <a href="#" {{action "setMode" "consolidate"}} class="mode first" style={{if (eq mode "consolidate") (concat "color: white; background-color: " user.theme.html.primary)}}>Consolidate</a><!--
-        --><a href="#" {{action "setMode" "grouping"}} class="mode last" style={{if (eq mode "grouping") (concat "color: white; background-color: " user.theme.html.primary)}}>Group</a>
-      </div>
-
       {{consolidate-view filter="ProfitAndLoss" clients=model.clients mode=mode}}
       {{consolidate-view filter="BalanceSheet" clients=model.clients mode=mode}}
     </div>
