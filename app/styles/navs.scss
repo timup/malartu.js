@@ -158,6 +158,7 @@ nav.navBar {
   h3 {
     white-space: nowrap;
     overflow-x: auto;
+    overflow-y: hidden;;
     font-size: calc(#{$topNavHeight} - 30px);
     line-height: calc(#{$topNavHeight} - 30px);
     min-height: calc(#{$topNavHeight} - 30px);

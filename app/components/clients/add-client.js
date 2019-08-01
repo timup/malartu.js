@@ -61,7 +61,7 @@ export default Component.extend({
       }
     },
     updateSelected: function (planID) {
-      this.set("planID", planID);
+      this.set("planID", Number(planID));
     }
   },
 });

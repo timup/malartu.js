@@ -39,7 +39,11 @@ export default Component.extend({
     stepTo: function (element, extraParams) {
       if(element.url){
         var url = element.url;
-        if(extraParams) { url = url + "?" + extraParams; }
+        if(extraParams) {
+          var char = "?";
+          if(url.includes("?")) { char = "&"; }
+          url = url + char + extraParams;
+        }
         url = this.withFilter(url);
         this.get("ajax").request(url).then((response) => {
           var elements = this.elementsFrom(response);
