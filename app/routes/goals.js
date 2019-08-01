@@ -43,7 +43,7 @@ export default Route.extend(notLoggedIn, {
           green: 30000.0,
           metric_uid: "arr-custommetric",
           name: "ARR",
-          operator: "greater",
+          operator: "less",
           red: 20000.0,
           values_set: true,
           rid: "234567",

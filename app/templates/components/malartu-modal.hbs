@@ -1,24 +1,25 @@
-{{#transition-group transitionClass="Malartu-Modal-Dialog"}}
-  {{#malartu-modal/dialog 
-    onClose=onClose 
-    large=large 
-    title=title
-  }}
-
-    {{#if loading }}
-      {{#malartu-modal/section}}
-        {{malartu-spinner}}
-      {{/malartu-modal/section}}
-    {{else}}
-      {{#if sectioned}}
+{{#if open}}
+  {{#transition-group transitionClass="Malartu-Modal-Dialog"}}
+    {{#malartu-modal/dialog 
+      onClose=onClose 
+      large=large 
+      title=title
+    }}
+      {{#if loading }}
         {{#malartu-modal/section}}
-          {{yield}}
+          {{malartu-spinner}}
         {{/malartu-modal/section}}
       {{else}}
-        {{yield}}
+        {{#if sectioned}}
+          {{#malartu-modal/section}}
+            {{yield}}
+          {{/malartu-modal/section}}
+        {{else}}
+          {{yield}}
+        {{/if}}
       {{/if}}
-    {{/if}}
-  {{/malartu-modal/dialog}}
-{{/transition-group}}
-{{malartu-backdrop onClick=onClose }}
-
+    {{/malartu-modal/dialog}}
+    
+  {{/transition-group}}
+  {{malartu-backdrop onClick=onClose }}
+{{/if}}

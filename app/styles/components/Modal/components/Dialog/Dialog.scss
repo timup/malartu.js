@@ -68,42 +68,46 @@ $large-width: rem(980px);
   }
 }
 
-.Malartu-Modal-Dialog--animateFadeUp {
-  will-change: transform, opacity;
-  opacity: 1;
-  transform: translateY(0);
-  transition: transform easing() duration(), opacity easing() duration();
+// .Malartu-Modal-Dialog--animateFadeUp {
+//   will-change: transform, opacity;
+//   opacity: 1;
+//   transform: translateY(0);
+//   transition: transform easing() duration(), opacity easing() duration();
 
-  // &.Malartu-Modal-Dialog--entering,
-  // &.Malartu-Modal-Dialog--exiting,
-  // &.Malartu-Modal-Dialog--exited {
-  //   opacity: 0;
-  //   transform: translateY($top-offset-slide-in-start);
-  // }
+//   // &.Malartu-Modal-Dialog--entering,
+//   // &.Malartu-Modal-Dialog--exiting,
+//   // &.Malartu-Modal-Dialog--exited {
+//   //   opacity: 0;
+//   //   transform: translateY($top-offset-slide-in-start);
+//   // }
 
-  // &.Malartu-Modal-Dialog--entered {
-  //   opacity: 1;
-  //   transform: translateY(0);
-  // }
-}
+//   // &.Malartu-Modal-Dialog--entered {
+//   //   opacity: 1;
+//   //   transform: translateY(0);
+//   // }
+// }
 
 // TODO - Using ember-css-transitions for modal animation ... not working as per polaris spec
 
-.Malartu-Modal-Dialog {
-  will-change: transform, opacity;
-  opacity: 1;
-  transform: translateY(0);
-  transition: transform easing() duration(), opacity easing() duration();
-}
+// .Malartu-Modal-Dialog {
+//   will-change: transform, opacity;
+//   opacity: 1;
+//   transform: translateY(0);
+//   transition: transform easing() duration(), opacity easing() duration();
+// }
 
 .Malartu-Modal-Dialog-enter {
-  opacity: 0;
-  transform: translateY($top-offset-slide-in-start);
+  will-change: opacity;
+  opacity: 0.01;
+  // transform: translateY($top-offset-slide-in-start);
+  // transform: translateY(0);
 }
 
 .Malartu-Modal-Dialog-enter.Malartu-Modal-Dialog-enter-active {
+  // will-change: transform, opacity;
   opacity: 1;
-  transform: translateY(0);
+  // transform: translateY(0);
+  // transition: transform easing() duration(), opacity easing() duration();
 }
 
 .Malartu-Modal-Dialog-leave {
@@ -111,6 +115,6 @@ $large-width: rem(980px);
 }
 
 .Malartu-Modal-Dialog-leave.Malartu-Modal-Dialog-leave-active {
-  opacity: 0;
-  transform: translateY($top-offset-slide-in-start);
+  opacity: 0.01;
+  // transform: translateY($top-offset-slide-in-start);
 }

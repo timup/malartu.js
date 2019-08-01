@@ -9,11 +9,28 @@
     )
   )
 }}
-  <h3>
-    {{malartu-text-style
-      variation="strong"
-      text=item.name
-    }}
-  </h3>
-  <div>{{item.display_increment}}</div>
+  {{#malartu-stack alignment="center" distribution="fill"}}
+    <div>
+      <h3>
+        {{malartu-text-style
+          variation="strong"
+          text=item.name
+        }}
+      </h3>
+      id: {{item.metric_uid}}
+    </div>
+    <div>
+      <h3>Previous</h3>
+      {{previous}}
+    </div>
+    <div>
+      <h3>Goal:</h3>
+      {{#if (eq item.operator "greater")}}
+        <p>Above: {{item.green}} Below: {{item.red}}</p>
+      {{else}}
+        <p>Below: {{item.green}} Above: {{item.red}}</p>
+      {{/if}}
+    </div>
+     <div>{{item.display_increment}}</div>
+  {{/malartu-stack}}
 {{/malartu-resource-list/item}}

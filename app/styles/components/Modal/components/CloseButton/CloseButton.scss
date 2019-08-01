@@ -7,7 +7,8 @@
   &:focus,
   &:active {
     border-radius: border-radius(large);
-    background: plain-button-background();
+    // using malartu-button within the close button so no need for this
+    // background: plain-button-background();
   }
 }
 
