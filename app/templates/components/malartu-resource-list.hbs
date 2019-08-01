@@ -131,12 +131,8 @@
               class="Malartu-ResourceList__ItemWrapper"
               data-test-item-id={{itemWithId.id}}
             >
-<<<<<<< HEAD
               {{itemWithId.location}}
-              {{component itemComponent item=itemWithId.item itemId=itemWithId.id onClick=onItemClick}}
-=======
-              {{component itemComponent item=itemWithId.item itemId=itemWithId.id editGoal=editGoal}}
->>>>>>> route to goals edit on goal shortcut action click
+              {{component itemComponent item=itemWithId.item itemId=itemWithId.id onClick=onItemClick editGoal=editGoal}}
             </li>
           {{/each}}
         </ul>
