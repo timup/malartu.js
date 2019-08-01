@@ -4,32 +4,48 @@ import { set } from '@ember/object';
 
 export default Controller.extend({
   ajax: service(),
+  router: service(),
+  toast: service(),
   dashboardsService: service('dashboards'),
   user: service(),
   actions: {
     addUser: function(user) {
-      var view = document.getElementById("userView"+user.id).value;
-      this.get("ajax").post("/i2/customer/permissions", {email: user.email, view: view}).then((response) => {
-        this.get("model.permissions").pushObject({email: user.email, view: response.permission.view});
-      }, ()=> {
+      this.get("ajax").post("/i2/customer/permissions", {email: user.email, view: "read"}).then((response) => {
+        var permission = response.permission;
+        permission.email = user.email;
+        this.get("model.permissions").pushObject(permission);
+      }, (e)=> {
+        this.get('toast').toast({response: e});
       });
     },
-    editUser: function(permission) {
-      this.set("editingPermission", permission);
-      if(permission) {
-        var current = this.get("dashboardsService").get("owned").mapBy("id");
-        this.get("ajax").request("/i2/team/"+permission.for_id).then((response) => {
-          this.set("clients", response.clients);
-          // Filter out all dashboards with in client via
-          var dashboards = response.dashboards;
-          if(this.get("user.account.client")){
+    editUser: function(id) {
+      if(id) {
+        var permission = this.get("model.permissions").filter(function(p) {
+          return p.id == id;
+        })[0];
+        if(permission) {
+          this.set("editingPermission", permission);
+          var current = this.get("dashboardsService").get("owned").mapBy("id");
+          this.get("ajax").request("/i2/team/"+permission.for_id).then((response) => {
+            this.set("clients", response.clients);
+            // Filter out all dashboards with in client via
+            var dashboards = response.dashboards;
+            // Filter only this Customer Dashboards
+            var customerId = this.get("user.customer.id");
             dashboards = dashboards.filter(function(d){
-              return current.includes(d.id);
+              return d.customer_id == customerId;
             });
-          }
-          this.set("dashboards", dashboards);
-        }, ()=> {
-        });
+            if(this.get("user.account.client")){
+              dashboards = dashboards.filter(function(d){
+                return current.includes(d.id);
+              });
+            }
+            this.set("dashboards", dashboards);
+          }, ()=> {
+          });
+        }
+      }else{
+        this.set("editingPermission", null);
       }
     },
     findUsers: function(value) {
@@ -39,6 +55,9 @@ export default Controller.extend({
         }, ()=> {
         });
       }
+    },
+    goToInvites: function() {
+      this.router.transitionTo("invite");
     },
     setClientPermission: function(email, client, view) {
       this.setPermission("/i2/clients/"+client.id+"/permissions", email, client.permission, view, client);

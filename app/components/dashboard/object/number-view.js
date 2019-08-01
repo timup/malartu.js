@@ -23,7 +23,6 @@ export default Component.extend({
 
   variance: computed("number", "nextTo", function() {
     var variance = (this.get("number") - this.get("nextTo")) / this.get("nextTo") * 100;
-    console.log(variance);
     if(isFinite(variance)){
       return Math.round(variance * 100) / 100;
     }else{

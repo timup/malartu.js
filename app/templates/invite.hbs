@@ -1,50 +1,65 @@
-<div class="container invite">
-  <h4>Add User Information</h4>
-  <input type="text" class="malartu-input" value="" placeholder="Email" id="email">
+<div class="invite">
+  {{#malartu-page
+    title="Invite"
+    fullWidth=true
+  }}
+    {{#malartu-layout as |layout|}}
+      {{#layout.section fullWidth=true}}
+        {{malartu-heading tagName="h5" text="Add User Information"}}
+        <input type="text" class="malartu-input" value="" placeholder="Email" id="email">
+      {{/layout.section}}
+      {{#layout.section fullWidth=true}}
+        {{malartu-heading tagName="h5" text="Select Access"}}
+        <a class="inviteAccess hover" {{action "add" (if user.account.client "Client" "Customer") user.account.id}} style="{{if (array-contains permissionString (concat (if user.account.client "Client" "Customer") user.account.id)) (concat "background-color: " user.theme.rgb.primarySoft)}}" href="#" >
+          <div class="name">{{user.account.name}}</div>
 
-  <h4>Select Access</h4>
-  <a class="inviteAccess" {{action "add" (if user.account.client "Client" "Customer") user.account.id}} style="{{if (and (array-contains permissions (if user.account.client "Client" "Customer") property="object") (array-contains permissions user.account.id property="id")) (concat "background-color: " user.theme.rgb.primarySoft)}}" href="#" >
-    <div class="name">{{user.account.name}}</div>
+          <select class="malartu-input" id="customerLevel" {{action "prevent" bubbles=false}}>
+            <option value="read">Read</option>
+            <option value="write">Write</option>
+            <option value="admin">Admin</option>
+          </select>
+        </a>
+      {{/layout.section}}
 
-    <select class="malartu-input" id="customerLevel" {{action "prevent" bubbles=false}}>
-      <option value="read">Read</option>
-      <option value="write">Write</option>
-      <option value="admin">Admin</option>
-    </select>
-  </a>
+      {{#layout.section fullWidth=true}}
+        {{#if (and (not user.account.client) (gt user.accounts.length 0) (array-contains permissionString (concat "Customer" user.account.id)))}}
+          {{malartu-heading tagName="h5" text="Clients you Manage:"}}
+          <!-- Only show the other account when given access to the top account -->
+          {{#each user.accounts as |account|}}
+            <a class="inviteAccess hover" href="#" {{action "add" "Client" account.id}} style="{{if (array-contains permissionString (concat "Client" account.id)) (concat "background-color: " user.theme.rgb.primarySoft)}}">
+              <div class="name">{{account.name}}</div>
 
-
-  {{#if (and (array-contains permissions (if user.account.client "Client" "Customer") property="object") (array-contains permissions user.account.id property="id"))}}
-    <h4>Clients you Manage:</h4>
-    <!-- Only show the other account when given access to the top account -->
-    {{#each user.accounts as |account|}}
-      <a class="inviteAccess" href="#" {{action "add" "Client" account.id}} style="{{if (and (array-contains permissions "Client" property="object") (array-contains permissions account.id property="id")) (concat "background-color: " user.theme.rgb.primarySoft)}}">
-        <div class="name">{{account.name}}</div>
-
-        <select class="malartu-input" id="clientLevel{{account.id}}" {{action "prevent" bubbles=false}}>
-          <option value="read">Read</option>
-          <option value="write">Write</option>
-          <option value="admin">Admin</option>
-        </select>
-      </a>
-    {{/each}}
-  {{/if}}
-
-  <h4>Your Dashboards:</h4>
-  {{#each dashboards.owned as |dashboard|}}
-    <a class="inviteAccess" href="#" {{action "add" "Dashboard" dashboard.id}} style="{{if (and (array-contains permissions "Dashboard" property="object") (array-contains permissions dashboard.id property="id")) (concat "background-color: " user.theme.rgb.primarySoft)}}">
-      <div class="name">{{dashboard.name}}</div>
-
-      <select class="malartu-input" id="dashboardLevel{{dashboard.id}}" {{action "prevent" bubbles=false}}>
-        <option value="read">Read</option>
-        <option value="write">Write</option>
-        <option value="admin">Admin</option>
-      </select>
-    </a>
-  {{/each}}
+              <select class="malartu-input" id="clientLevel{{account.id}}" {{action "prevent" bubbles=false}}>
+                <option value="read">Read</option>
+                <option value="write">Write</option>
+                <option value="admin">Admin</option>
+              </select>
+            </a>
+          {{/each}}
+        {{/if}}
+      {{/layout.section}}
 
 
-  <div class="">
-    <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "invite"}}>Invite</button>
-  </div>
+      {{#layout.section fullWidth=true}}
+        {{malartu-heading tagName="h5" text="Your Dashboards:"}}
+        {{#each dashboards.owned as |dashboard|}}
+          <a class="inviteAccess hover" href="#" {{action "add" "Dashboard" dashboard.id}} style="{{if (array-contains permissionString (concat "Dashboard" dashboard.id)) (concat "background-color: " user.theme.rgb.primarySoft)}}">
+            <div class="name">{{dashboard.name}}</div>
+
+            <select class="malartu-input" id="dashboardLevel{{dashboard.id}}" {{action "prevent" bubbles=false}}>
+              <option value="read">Read</option>
+              <option value="write">Write</option>
+              <option value="admin">Admin</option>
+            </select>
+          </a>
+        {{/each}}
+      {{/layout.section}}
+
+      {{#layout.section fullWidth=true}}
+        <div class="actions">
+          <button type="submit" class="mbtn" disabled={{eq permissions.length 0}} style="background-color: {{user.theme.html.primary}}" {{action "invite"}}>Invite</button>
+        </div>
+      {{/layout.section}}
+    {{/malartu-layout}}
+  {{/malartu-page}}
 </div>

@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 export default Controller.extend({
   ajax: service(),
   user: service(),
+  toast: service(),
   queryParams: ['to'],
   actions: {
     login: function() {
@@ -18,7 +19,8 @@ export default Controller.extend({
           }else{
             this.transitionToRoute("dashboard");
           }
-        }, ()=> {
+        }, (e)=> {
+          this.get('toast').toast({message: e.body.error});
           document.getElementById("button").innerHTML = "Login"
         });
       }

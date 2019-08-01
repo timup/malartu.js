@@ -51,6 +51,7 @@ export default Component.extend({
           })[0];
           if(row) {
             this.get("object.rows").removeObject(row);
+            this.set("object.updated", this.get("random").hex(10));
           }
         }, () => {
         });
@@ -161,6 +162,7 @@ export default Component.extend({
           var data = { rows: batch };
           editor.get("ajax").put("/i2/dashboards/"+sid+"/objects/"+editor.get("object.id")+"/rows", data).then((response) => {
             set(editor.get("object"), "rows", response.object.rows);
+            editor.set("object.updated", editor.get("random").hex(10));
           }, ()=> {
           });
         }

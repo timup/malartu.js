@@ -23,9 +23,7 @@ export default Component.extend({
   }),
   formulaInputs: computed("editingMetric.function", "editingMetric.formula.length", function() {
     var func = this.get("editingMetric.function");
-    console.log(this.get("editingMetric.formula"));
     if("dso" == func){
-      console.log(["Accounts Receivable", "Net Credit Sales"]);
       return ["Accounts Receivable", "Net Credit Sales", "N"];
     }else if("ma" == func){
       return ["Metric", "N"];
