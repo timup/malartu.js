@@ -1,14 +1,25 @@
 import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
-import { set } from '@ember/object';
+import { computed, set } from '@ember/object';
 
 export default Controller.extend({
   ajax: service(),
   user: service(),
+  isSupport: computed("user.user.email", function() {
+    console.log(this.get("model.customer.sales.email"), this.get("user.user.email"), this.get("model.customer.support").mapBy("email"));
+    return this.get("model.customer.sales.email") == this.get("user.user.email") ||
+           this.get("model.customer.support").mapBy("email").includes(this.get("user.user.email"));
+  }),
   actions: {
     actAs: function() {
       this.get("ajax").put("/i2/admin/customers/"+this.get("model.customer.id")+"/act").then(() => {
         window.location.reload();
+      }, ()=> {
+      });
+    },
+    addSupport: function(user) {
+      this.get("ajax").post("/i2/admin/customers/"+this.get("model.customer.id")+"/permissions", {email: user.email, view: "support"}).then(() => {
+        this.get("model.customer.support").pushObject(user);
       }, ()=> {
       });
     },
