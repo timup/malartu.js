@@ -9,7 +9,9 @@ export default Route.extend({
     return this.get("store").findRecord("document", params.id);
   },
   afterModel(model) {
-    this.controllerFor("document-reader").set("status", model.status);
+    const parentController = this.controllerFor("document-reader");
+    parentController.set("status", model.status);
+
     if (model.status !== "read") {
       this.get("reloadDataTask").perform(model);
     }
@@ -17,15 +19,8 @@ export default Route.extend({
   setupController(controller, model) {
     this._super(controller, model);
 
-    let ap = ArrayProxy.create({
-      content: A(
-        model.rows.map(row => {
-          return ArrayProxy.create({ content: A(row) });
-        })
-      )
-    });
-    
-    controller.set("rows", ap);
+    let rows = this.buildRows(model.rows);
+    controller.set("rows", rows);
   },
   deactivate() {
     this.controllerFor("document-reader").set("status", "start");
@@ -36,12 +31,26 @@ export default Route.extend({
       this.transitionTo("document-reader");
     }
   },
+  buildRows(rows) {
+    return ArrayProxy.create({
+      content: A(
+        rows.map(row => {
+          return ArrayProxy.create({ content: A(row) });
+        })
+      )
+    });
+  },
   reloadDataTask: task(function*(model) {
+    const parentController = this.controllerFor("document-reader");
+    const controller = this.controllerFor('document-reader.confirm');
+
     while (model.status !== "read") {
       console.log("data task");
       yield timeout(1000);
       let newModel = yield this.get("store").findRecord("document", model.id);
-      this.controllerFor("document-reader").set("status", newModel.status);
+      parentController.set("status", newModel.status);
+      let rows = this.buildRows(newModel.rows);
+      controller.set("rows", rows);
       this.set("model", newModel);
     }
   }).cancelOn("deactivate")

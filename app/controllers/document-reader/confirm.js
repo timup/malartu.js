@@ -149,7 +149,6 @@ export default Controller.extend({
   },
   buildRowsArray: function(rows) {
     const self = this;
-
     if (
       this.get("dates") &&
       rows.firstObject.length >=
