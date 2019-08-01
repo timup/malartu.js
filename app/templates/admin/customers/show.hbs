@@ -1,73 +1,98 @@
-<div class="container admin">
-  <h2>{{model.customer.name}}</h2>
-  <!-- Customer Plans -->
-  Plan Name: {{#if (not model.customer.stripe_id)}}
-    <select class="malartu-input" id="planID" onchange={{action "setCustomerPlan" value="target.value"}}>
-      {{#each malartuPlans as |plan|}}
-        <option value={{plan.id}} selected={{eq model.customer.plan_id plan.id}}>{{plan.name}}</option>
-      {{/each}}
-    </select>
-  {{else}}
-    {{model.customer.plan.name}}
-  {{/if}}
-  <br>
-  <!-- Active Customer -->
-  &nbsp; &nbsp; &nbsp; Active: {{#if (not model.customer.stripe_id)}}
-    <select class="malartu-input" id="planID" onchange={{action "setCustomerActive" value="target.value"}}>
-      <option value="true" selected={{model.customer.active}}>True</option>
-      <option value="false" selected={{not model.customer.active}}>False</option>
-    </select>
-  {{else}}
-    {{model.customer.active}}
-  {{/if}}
-  <br>
-  &nbsp; &nbsp; &nbsp; Client: {{model.customer.plan.client}}<br>
-  &nbsp; &nbsp; &nbsp; Consolidate: {{model.customer.plan.consolidate}}
+{{#malartu-page
+  title=model.customer.name
+  fullWidth=true
+}}
+  {{#malartu-layout as |layout|}}
+    {{#layout.section fullWidth=true}}
+      <!-- Customer Plans -->
+      Plan Name: {{#if (not model.customer.stripe_id)}}
+        <select class="malartu-input" id="planID" onchange={{action "setCustomerPlan" value="target.value"}}>
+          {{#each malartuPlans as |plan|}}
+            <option value={{plan.id}} selected={{eq model.customer.plan_id plan.id}}>{{plan.name}}</option>
+          {{/each}}
+        </select>
+      {{else}}
+        {{model.customer.plan.name}}
+      {{/if}}
+      <br>
+      <!-- Active Customer -->
+      &nbsp; &nbsp; &nbsp; Active: {{#if (not model.customer.stripe_id)}}
+        <select class="malartu-input" id="planID" onchange={{action "setCustomerActive" value="target.value"}}>
+          <option value="true" selected={{model.customer.active}}>True</option>
+          <option value="false" selected={{not model.customer.active}}>False</option>
+        </select>
+      {{else}}
+        {{model.customer.active}}
+      {{/if}}
+      <br>
+      &nbsp; &nbsp; &nbsp; Client: {{model.customer.plan.client}}<br>
+      &nbsp; &nbsp; &nbsp; Consolidate: {{model.customer.plan.consolidate}}
+    {{/layout.section}}
 
-  <div class="mtop">
-    {{#if model.customer.sales}}
-      Malartu Rep: {{model.customer.sales.email}}
-      {{#if (eq model.customer.sales.email user.user.email)}}
-        <!-- Customer Clients -->
-        {{#if (or model.customer.plan.client model.customer.plan.consolidate)}}
-          <div class="mtop">
-            <button class="mbtn green" {{action "showPlans"}}>Show Client Plans</button>
+    {{#layout.section fullWidth=true}}
+      {{#if model.customer.sales}}
+        Malartu Rep: {{model.customer.sales.email}}
+        {{#if (eq model.customer.sales.email user.user.email)}}
+          <!-- Customer Clients -->
+          {{#if (or model.customer.plan.client model.customer.plan.consolidate)}}
+            <div class="mtop">
+              <button class="mbtn green" {{action "showPlans"}}>Show Client Plans</button>
 
-            {{#if showingPlans}}
-              <div class="modalBackground" {{action "showPlans"}}></div>
-              <div class="modal">
-                <h4>Client Plans</h4>
-                {{#each malartuPlans as |plan i|}}
-                  <div class="plan {{if plan.plan "active"}}">
-                    <h5>{{plan.name}}</h5>
-                    <div>
-                      {{#if plan.plan}}
-                        Price (in cents)
-                        <input type="number" class="malarut-input" name="" value="{{plan.plan.price}}" id="updatePrice{{i}}" {{action "updatePlan" i on="change"}}>
-                        Trial Length
-                        <input type="number" class="malarut-input" name="" value="{{plan.plan.trial}}" id="updateTrial{{i}}" {{action "updatePlan" i on="change"}}>
-                        <button {{action "removePlan" plan.plan.id i}}>Remove</button>
-                      {{else}}
-                        Price (in cents)
-                        <input type="number" class="malarut-input" name="" value="{{plan.price}}" id="createPrice{{i}}">
-                        Trial Length
-                        <input type="number" class="malarut-input" name="" value="{{plan.trial}}" id="createTrial{{i}}">
-                        <button type="submit" {{action "createPlan" i}}>Activate</button>
-                      {{/if}}
+              {{#if showingPlans}}
+                <div class="modalBackground" {{action "showPlans"}}></div>
+                <div class="modal">
+                  <h4>Client Plans</h4>
+                  {{#each malartuPlans as |plan i|}}
+                    <div class="plan {{if plan.plan "active"}}">
+                      <h5>{{plan.name}}</h5>
+                      <div>
+                        {{#if plan.plan}}
+                          Price (in cents)
+                          <input type="number" class="malarut-input" name="" value="{{plan.plan.price}}" id="updatePrice{{i}}" {{action "updatePlan" i on="change"}}>
+                          Trial Length
+                          <input type="number" class="malarut-input" name="" value="{{plan.plan.trial}}" id="updateTrial{{i}}" {{action "updatePlan" i on="change"}}>
+                          <button {{action "removePlan" plan.plan.id i}}>Remove</button>
+                        {{else}}
+                          Price (in cents)
+                          <input type="number" class="malarut-input" name="" value="{{plan.price}}" id="createPrice{{i}}">
+                          Trial Length
+                          <input type="number" class="malarut-input" name="" value="{{plan.trial}}" id="createTrial{{i}}">
+                          <button type="submit" {{action "createPlan" i}}>Activate</button>
+                        {{/if}}
+                      </div>
                     </div>
-                  </div>
-                {{/each}}
-              </div>
-            {{/if}}
-          </div>
-        {{/if}} <!-- Customer Clients -->
+                  {{/each}}
+                </div>
+              {{/if}}
+            </div>
+          {{/if}} <!-- Customer Clients -->
+        {{/if}}
+      {{else}}
+        <button class="mbtn green" {{action "claimCustomer"}}>Claim as Account Support Owner</button>
+      {{/if}}
+    {{/layout.section}}
 
+    {{#if isSupport}}
+      {{#layout.section fullWidth=true}}
         <div><a href="#" {{action "actAs"}}>Act As Customer</a></div>
         <div><a href="#" {{action "clearCache"}}>Clear Cache</a></div>
         <div><a href="https://dashboard.stripe.com/customers/{{user.customer.stripe_id}}" target="_blank">Stripe Customer</a></div>
-      {{/if}}
-    {{else}}
-      <button class="mbtn green" {{action "claimCustomer"}}>Claim as Account Support Owner</button>
+      {{/layout.section}}
     {{/if}}
-  </div>
-</div>
+
+    {{#layout.section fullWidth=true}}
+      <h4>Support:</h4>
+      {{#each model.customer.support as |support|}}
+        <div>{{support.email}}</div>
+      {{/each}}
+    {{/layout.section}}
+
+    {{#layout.section oneHalf=true}}
+      {{#if isSupport}}
+        {{add-user admin=true addUser=(action "addSupport")}}
+      {{/if}}
+    {{/layout.section}}
+    {{#layout.section oneHalf=true}}
+    {{/layout.section}}
+  {{/malartu-layout}}
+{{/malartu-page}}
