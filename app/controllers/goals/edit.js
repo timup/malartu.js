@@ -10,6 +10,7 @@ export default Controller.extend({
     },
     handleFormSubmit(args) {
       console.log(args)
+      this.send('closeModal')
     }
   }
 });

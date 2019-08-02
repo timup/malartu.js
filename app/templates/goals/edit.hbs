@@ -7,11 +7,85 @@
   {{#malartu-form onSubmit=(action "handleFormSubmit")}}
     {{#malartu-form-layout as |formLayout|}}
       {{#formLayout.group}}
-        <p>Stuff here</p>
+        {{malartu-text-field label="Name" value=model.name helpText=model.metric_uid}}
       {{/formLayout.group}}
+
       {{#formLayout.group}}
-        <p>More stuff</p>
+        {{malartu-select
+          label="Period"
+          options=(array
+            (hash
+              label="Yearly"
+              value="yearly"
+            )
+            (hash
+              label="Quarterly"
+              value="quarterly"
+            )
+            (hash
+              label="Monthly"
+              value="monthly"
+            )
+            (hash
+              label="Weekly"
+              value="weekly"
+            )
+            (hash
+              label="Daily "
+              value="daily"
+            )
+          )
+          value=model.display_increment
+          onChange=(action (mut model.display_increment))
+        }}
       {{/formLayout.group}}
+
+      {{#formLayout.group}}
+        {{malartu-text-field
+          label="Good"
+          align="right" 
+          connectedLeft=(component 'malartu-select'  
+            options=(array
+              (hash
+                label="Above"
+                value="above"
+              )
+              (hash
+                label="Below"
+                value="below"
+              )
+            )
+            value=selectedGood
+            onChange=(action (mut selectedGood))
+          )
+          value=model.green
+          onChange=(action (mut model.green))
+        }}
+        {{malartu-text-field 
+          label="Bad"
+          align="right" 
+          connectedLeft=(component 'malartu-select'  
+            options=(array
+              (hash
+                label="Below"
+                value="below"
+              )
+              (hash
+                label="Above"
+                value="above"
+              )
+            )
+            value=selectedBad
+            onChange=(action (mut selectedBad))
+          )
+          value=model.red
+          onChange=(action (mut model.red))
+        }}
+      {{/formLayout.group}}
+
+
+      {{malartu-button submit=true text="Save"}}
+
     {{/malartu-form-layout}}
   {{/malartu-form}}
 {{/malartu-modal}}

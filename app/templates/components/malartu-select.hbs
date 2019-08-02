@@ -1,0 +1,67 @@
+{{#malartu-labelled
+  id=_id
+  label=label
+  error=error
+  action=labelAction
+  labelHidden=(or labelInline labelHidden)
+  helpText=helpText
+}}
+  <div class={{className}}>
+    <select
+      data-test-select={{dataTestSelect}}
+      class="Malartu-Select__Input"
+      id={{_id}}
+      name={{name}}
+      value={{value}}
+      disabled={{disabled}}
+      aria-invalid={{if hasError "true" "false"}}
+      aria-describedby={{describedBy}}
+      onfocus={{action onFocus}}
+      onblur={{action onBlur}}
+      onchange={{action "handleChange"}}
+    >
+      {{#each normalizedOptions as |optionOrGroup|}}
+        {{#if (malartu-select/is-group optionOrGroup)}}
+          <optgroup label={{optionOrGroup.title}}>
+            {{#each optionOrGroup.options as |opt|}}
+              <option
+                selected={{eq opt.value value}}
+                value={{opt.value}}
+                disabled={{opt.disabled}}
+                hidden={{opt.hidden}}
+              >
+                {{opt.label}}
+              </option>
+            {{/each}}
+          </optgroup>
+        {{else}}
+          <option
+            selected={{eq optionOrGroup.value value}}
+            value={{optionOrGroup.value}}
+            disabled={{optionOrGroup.disabled}}
+            hidden={{optionOrGroup.hidden}}
+          >
+            {{optionOrGroup.label}}
+          </option>
+        {{/if}}
+      {{/each}}
+    </select>
+
+    <div class="Malartu-Select__Content" aria-hidden>
+      {{#if labelInline}}
+        <span class="Malartu-Select__InlineLabel">
+          {{label}}
+        </span>
+      {{/if}}
+
+      <span class="Malartu-Select__SelectedOption">
+        {{selectedOption}}
+      </span>
+
+      <span class="Malartu-Select__Icon">
+        {{malartu-icon source="select_minor"}}
+      </span>
+    </div>
+    <div class="Malartu-Select__Backdrop"></div>
+  </div>
+{{/malartu-labelled}}

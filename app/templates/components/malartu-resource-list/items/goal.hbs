@@ -17,14 +17,19 @@
           text=item.name
         }}
       </h3>
-      id: {{item.metric_uid}}
+        {{#malartu-text-style
+          variation="subdued"
+          text=item.name
+        }}
+          {{item.metric_uid}}
+        {{/malartu-text-style}}
     </div>
     <div>
       <h3>Previous</h3>
       {{previous}}
     </div>
     <div>
-      <h3>Goal:</h3>
+      <h3>Goal</h3>
       {{#if (eq item.operator "greater")}}
         <p>Above: {{item.green}} Below: {{item.red}}</p>
       {{else}}
