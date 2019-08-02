@@ -15,11 +15,14 @@ export default Controller.extend({
       var email = document.getElementById("email");
       var password = document.getElementById("password");
       var passwordC = document.getElementById("password_confirmation");
+      var firstName = document.getElementById("first_name");
+      var lastName = document.getElementById("last_name");
 
       var valid = email && email.value &&
                   password && password.value && password.value.length >= 6 &&
                   passwordC && passwordC.value && passwordC.value.length >= 6 &&
-                  passwordC.value == password.value &&
+                  firstName && firstName.value && firstName.value.length >= 0 &&
+                  lastName && lastName.value && lastName.value.length >= 0 &&
                   this.get("agree");
 
       this.set("disabled", !valid);
@@ -28,7 +31,9 @@ export default Controller.extend({
       var data = {
         email: document.getElementById("email").value,
         password: document.getElementById("password").value,
-        passwordC: document.getElementById("password_confirmation").value
+        passwordC: document.getElementById("password_confirmation").value,
+        first_name: document.getElementById("first_name").value,
+        last_name: document.getElementById("last_name").value
       };
       this.get("ajax").post("/leaf/users", { user: data }, true).then((response) => {
         this.get("user").logIn(response.user);

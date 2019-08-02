@@ -27,7 +27,6 @@ export default Component.extend({
 
     channel.on('notification', (response)=> {
       component.user.addNotification(1);
-      console.log('notification', response);
     });
   },
 });

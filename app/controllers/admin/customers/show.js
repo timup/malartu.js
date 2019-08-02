@@ -5,8 +5,8 @@ import { computed, set } from '@ember/object';
 export default Controller.extend({
   ajax: service(),
   user: service(),
+  toast: service(),
   isSupport: computed("user.user.email", function() {
-    console.log(this.get("model.customer.sales.email"), this.get("user.user.email"), this.get("model.customer.support").mapBy("email"));
     return this.get("model.customer.sales.email") == this.get("user.user.email") ||
            this.get("model.customer.support").mapBy("email").includes(this.get("user.user.email"));
   }),
@@ -26,7 +26,7 @@ export default Controller.extend({
     clearCache: function() {
       var id = btoa(btoa(String(this.get("model.customer.id"))));
       this.get("ajax").delete("/i2/cache/"+id).then(() => {
-        // TODO: toast
+        this.get('toast').toast({message: "Cleared"});
       }, ()=> {
       });
     },

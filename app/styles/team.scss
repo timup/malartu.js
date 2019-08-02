@@ -1,0 +1,20 @@
+.editingPermission {
+  h5 { margin-right: 25px; display: inline-block;; }
+  .teamView {
+    padding-left: 25px;
+    .object {
+      padding: 5px 10px;
+      height: 45px;
+      position: relative;
+      .name { vertical-align: middle; }
+      select {
+        position: absolute;
+        right: 25px;
+        top: 5px;
+      }
+    }
+    .teamView {
+      padding-left: 25px;
+    }
+  }
+}

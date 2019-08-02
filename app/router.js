@@ -22,7 +22,7 @@ Router.map(function() {
   this.route("document-reader", function() {
     this.route("confirm", { path: ":id/confirm" });
   });
-  this.route("home");
+  this.route("home", {path: "/"});
   this.route("invite");
   this.route("goals");
   this.route("grouping");
