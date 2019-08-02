@@ -1,0 +1,15 @@
+{{#if statusDescription}}
+  {{malartu-visually-hidden text=statusDescription}}
+{{/if}}
+
+{{#if progressDescription}}
+  <span class="Malartu-Badge__Pip">
+    {{malartu-visually-hidden text=progressDescription}}
+  </span>
+{{/if}}
+
+{{#if hasBlock}}
+  {{yield}}
+{{else}}
+  {{text}}
+{{/if}}

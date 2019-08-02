@@ -28,7 +28,12 @@
       sectioned=true
     }}
       {{#if showingErrors }}
-        {{malartu-banner text="Please map all metrics" status="warning" withinContentContainer=true onDismiss=(action "handleBannerDismiss")}}
+        {{malartu-banner 
+          text="Please map all metrics" 
+          status="warning" 
+          withinContentContainer=true 
+          onDismiss=(action "handleBannerDismiss")
+        }}
       {{/if}}
       {{malartu-data-table
         columnContentTypes=columnContentTypes

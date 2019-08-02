@@ -9,32 +9,58 @@
     )
   )
 }}
-  {{#malartu-stack alignment="center" distribution="fill"}}
-    <div>
-      <h3>
-        {{malartu-text-style
-          variation="strong"
-          text=item.name
-        }}
-      </h3>
-        {{#malartu-text-style
-          variation="subdued"
-          text=item.name
-        }}
-          {{item.metric_uid}}
-        {{/malartu-text-style}}
-    </div>
-    <div>
-      <h3>Previous</h3>
-      {{previous}}
-    </div>
-    <div>
-      <h3>{{capitalize item.display_increment}} goal</h3>
+  {{#malartu-stack alignment="center" distribution="fillEvenly" spacing="tight" as |stack|}}
+
+    {{#stack.item}}
+      {{malartu-heading text=item.name tagName="h3"}}
+      {{malartu-text-style
+        variation="subdued"
+        text=item.metric_uid
+      }}
+    {{/stack.item}}
+
+    {{#stack.item}}
+      {{#malartu-stack vertical=true spacing="extraTight"}}
+        {{malartu-text-style text="Previous" variation="strong"}}
+        {{previous}}
+      {{/malartu-stack}}
+    {{/stack.item}}
+
+    {{#stack.item}}
+      {{malartu-text-style text=(concat (capitalize item.display_increment) " goal") variation="strong"}}
       {{#if (eq item.operator "greater")}}
-        <p>Above: {{item.green}} Below: {{item.red}}</p>
+        {{#malartu-stack alignment="center" spacing="extraTight"}}
+          {{malartu-icon source="caret-up_minor" color="green"}} 
+          {{malartu-text-style variation="positive" text=item.green}}
+          &nbsp;&nbsp;&nbsp;
+          {{malartu-icon source="caret-down_minor" color="red"}} 
+          {{malartu-text-style variation="negative" text=item.red}}
+        {{/malartu-stack}}
       {{else}}
-        <p>Below: {{item.green}} Above: {{item.red}}</p>
+        {{#malartu-stack alignment="center" spacing="extraTight"}}
+          {{malartu-icon source="caret-down_minor" color="green"}} 
+          {{malartu-text-style variation="positive" text=item.green}}
+          &nbsp;&nbsp;&nbsp;
+          {{malartu-icon source="caret-up_minor" color="red"}} 
+          {{malartu-text-style variation="negative" text=item.red}}
+        {{/malartu-stack}}
       {{/if}}
-    </div>
+    {{/stack.item}}
+
+    {{#stack.item}}
+      {{#malartu-stack vertical=true spacing="extraTight"}}
+        {{malartu-text-style variation="Strong" text="Alerts" }}
+        {{#malartu-stack alignment="fill" spacing="extraTight" as |stack|}}
+
+          {{#each item.alerts as |alert|}}
+            {{#stack.item}}
+              {{malartu-badge text=alert.name}}
+            {{/stack.item}}
+          {{/each}}
+          
+        {{/malartu-stack}}
+      {{/malartu-stack}}
+    {{/stack.item}}
+    
   {{/malartu-stack}}
 {{/malartu-resource-list/item}}
