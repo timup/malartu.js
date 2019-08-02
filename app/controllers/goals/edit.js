@@ -7,6 +7,9 @@ export default Controller.extend({
       this.set('modalOpen', false)
       this.transitionToRoute('goals')
       this.set('modalOpen', true)
+    },
+    handleFormSubmit(args) {
+      console.log(args)
     }
   }
 });

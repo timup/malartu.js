@@ -4,6 +4,14 @@
   onClose=(action "closeModal")
   open=modalOpen
 }}
-  <p>Stuff here</p>
-  <p>More stuff</p>
+  {{#malartu-form onSubmit=(action "handleFormSubmit")}}
+    {{#malartu-form-layout as |formLayout|}}
+      {{#formLayout.group}}
+        <p>Stuff here</p>
+      {{/formLayout.group}}
+      {{#formLayout.group}}
+        <p>More stuff</p>
+      {{/formLayout.group}}
+    {{/malartu-form-layout}}
+  {{/malartu-form}}
 {{/malartu-modal}}
