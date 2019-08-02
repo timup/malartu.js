@@ -29,13 +29,12 @@
       {{previous}}
     </div>
     <div>
-      <h3>Goal</h3>
+      <h3>{{capitalize item.display_increment}} goal</h3>
       {{#if (eq item.operator "greater")}}
         <p>Above: {{item.green}} Below: {{item.red}}</p>
       {{else}}
         <p>Below: {{item.green}} Above: {{item.red}}</p>
       {{/if}}
     </div>
-     <div>{{item.display_increment}}</div>
   {{/malartu-stack}}
 {{/malartu-resource-list/item}}
