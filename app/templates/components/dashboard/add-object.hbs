@@ -9,10 +9,12 @@
   {{#if editor}}
     {{metric-editor editingMetric=editingMetric stopEditing=(action "stopEditor")}}
   {{else}}
-    {{#if (eq step.name "Custom Metric")}}
-      <a href="#" {{action "startEditor" "custom" bubbles=false}}> + Create Custom Metric</a>
-    {{else if (eq step.name "User Defined Metric")}}
-      <a href="#" {{action "startEditor" "user_defined" bubbles=false}}> + Create User Defined Metric</a>
+    {{#if (not stepFilter)}}
+      {{#if (eq step.name "Custom Metric")}}
+        <a href="#" {{action "startEditor" "custom" bubbles=false}}> + Create Custom Metric</a>
+      {{else if (eq step.name "User Defined Metric")}}
+        <a href="#" {{action "startEditor" "user_defined" bubbles=false}}> + Create User Defined Metric</a>
+      {{/if}}
     {{/if}}
 
     {{#each elements as |element|}}
@@ -65,6 +67,12 @@
             </div>
           </a>
         {{/if}}
+      {{else if (and element.customer_id element.plan_id)}}
+        <!-- Clients -->
+        <a href="#" class="element section" {{action "stepToClient" element}}>
+          {{fa-icon "angle-double-right"}}&nbsp;
+          {{element.name}}
+        </a>
       {{else}}
         <!-- else -->
         <a href="#" class="element {{element.type}}" {{action "stepTo" element}}>
