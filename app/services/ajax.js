@@ -12,7 +12,10 @@ export default Service.extend({
     if(this.get("filter")){
       var char = "?";
       if(path.includes("?")) { char = "&"; }
-      path = path + char + this.get("filter");
+      var split = this.get("filter").split("=");
+      if(!path.includes(split[0]+"=")){
+        path = path + char + this.get("filter");
+      }
     }
 
     return new Promise((resolve, reject) => {
