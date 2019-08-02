@@ -3,6 +3,8 @@ import { inject as service } from '@ember/service';
 
 export default Component.extend({
   ajax: service(),
+  router: service(),
+  toast: service(),
   user: service(),
   windowView: service(),
   view: "options",
@@ -15,8 +17,31 @@ export default Component.extend({
 
   actions: {
     done: function() {
-      this.sendAction("doneEditingObject");
+      this.doneEditingObject();
+      this.set("pickDashboard", false);
       document.onkeyup = null;
+    },
+    copyObject: function() {
+      this.set("pickDashboard", !this.get("pickDashboard"));
+    },
+    copyObjectTo: function(selected) {
+      var dashboard = selected[0];
+      var object = {};
+      object.id = null;
+      object = Object.assign(object, this.get("object"));
+      this.get("ajax").post("/i2/dashboards/"+dashboard+"/objects", {object: object}).then((response) => {
+        this.doneEditingObject();
+        this.get('toast').toast({message: "Copied Object"});
+        if(this.get("dashboard.sid") == dashboard){
+          // TODO: move to object
+          this.get("dashboard.objects").pushObject(response.object);
+          this.getMetrics(this.get(response.object.id)); // fetch metrics
+        }else{
+          this.router.transitionTo("/dashboards/"+dashboard);
+        }
+      }, (e)=> {
+        this.get("toast").toast({response: e});
+      });
     },
     deleteObject: function () {
       if(!confirm('Are you sure? This action can not be undone')) { return true; } else{

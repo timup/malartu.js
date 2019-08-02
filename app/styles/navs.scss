@@ -96,12 +96,17 @@ nav.navBar {
     margin: 10px 0px;
   }
   .done { display: block; text-align: center; margin: 10px auto;}
-  .delete {
+  .actions {
     float: right;
     text-align: right;
     margin: 35px 0px;
     padding: 0px 5px;
     color: $orange;
+    a {
+      display: block;
+      margin: 5px 0px;
+      text-align: center;
+    }
   }
 
   .optionGroup {
