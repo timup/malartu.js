@@ -92,5 +92,28 @@
     &:hover { .actions { display: block; }}
     // .sizes { top: calc(100% - 1px); left: 35px; }
     // .poisitioning { top: 100%; left: 8px; display: inline-block; width: 15px ;color: black; }
+    .info {
+      position: absolute;
+      top: 5px; right: 5px;
+      a {
+        display: block;;
+        width: 18px; height: 18px;
+        font-size: 10px;
+        line-height: 18px;
+        text-align: center;
+        border-radius: 50px;
+        border: 1px solid $lightgray;
+        padding-top: -5px;
+        color: $lightgray;
+      }
+      .infoList {
+        position: absolute;
+        top: 100%; right: 0px;
+        width: 200px;
+        background-color: white;
+        border: 1px solid $lightgray;
+        border-radius: $borderRadius;
+      }
+    }
   }
 }

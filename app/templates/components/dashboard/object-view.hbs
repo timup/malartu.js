@@ -40,5 +40,24 @@
         <a href="#" {{action "sizeUp"}}>{{fa-icon "plus"}}</a>
       </div>
     </div>
+
+  {{else}}
+    {{#if (not-eq object.kind "sheet")}}
+      <div class="info">
+        <a href="#" {{action "toggleInfo"}}>{{fa-icon "info"}}</a>
+        {{#if showInfo}}
+          <div class="infoList">
+            {{malartu-action-list
+              items=(array
+                (hash
+                  text="Export to CSV"
+                  onAction=(action "export")
+                )
+              )
+            }}
+          </div>
+        {{/if}}
+      </div>
+    {{/if}}
   {{/if}}
 </div>
