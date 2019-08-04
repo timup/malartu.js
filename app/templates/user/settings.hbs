@@ -1,0 +1,12 @@
+{{#malartu-page
+  title="Settings"
+  fullWidth=true
+}}
+  {{#malartu-layout as |layout|}}
+    {{#layout.section fullWidth=true}}
+      <img src="{{user.user.logo}}" alt="">
+      <button type="button" class="mbtn" {{action "chooseFile"}} style="background-color: {{user.theme.html.primary}}">Upload Logo</button>
+      <input type="file" style="display:none" id="logo" onchange={{action "upload" value="target"}}>
+    {{/layout.section}}
+  {{/malartu-layout}}
+{{/malartu-page}}

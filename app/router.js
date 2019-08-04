@@ -27,6 +27,7 @@ Router.map(function() {
   this.route("goals");
   this.route("grouping");
   this.route("login");
+  this.route('notifications');
   this.route("plan");
   this.route("password", function() {
     this.route("forgot");
@@ -39,7 +40,9 @@ Router.map(function() {
   this.route("signup");
   this.route("snapshot", { path: "dashboards/:sid/s/:id" });
   this.route("team");
-  this.route('notifications');
+  this.route('user', function() {
+    this.route('settings');
+  });
 });
 
 export default Router;

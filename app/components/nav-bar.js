@@ -11,6 +11,10 @@ export default Component.extend({
   userObserver: observer("user.user.id", function() {
     this.connect();
   }),
+  didInsertElement: function() {
+    var logo = document.getElementById("userLogo");
+    logo.onerror = this.replaceUserLogo;
+  },
   actions: {
     signOut: function() {
       this.get("user").removeSession();
@@ -28,5 +32,9 @@ export default Component.extend({
     channel.on('notification', (response)=> {
       component.user.addNotification(1);
     });
+  },
+  replaceUserLogo: function() {
+    var logo = document.getElementById("userLogo");
+    logo.src = "/assets/images/Malartu-U.png";
   },
 });
