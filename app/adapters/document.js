@@ -1,7 +1,8 @@
 import DS from "ember-data";
+import config from 'malartu-frontend/config/environment';
 
 export default DS.RESTAdapter.extend({
-  host: "http://localhost:4000/i2/",
+  host: config.APP.backend + "/i2",
   init() {
     this._super(...arguments);
 
