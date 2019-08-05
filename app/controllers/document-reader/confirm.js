@@ -73,11 +73,13 @@ export default Controller.extend({
         this.ajax
           .post(`/i2/documents/${this.model.id}`, { data: this.mappedData })
           .then(response => {
+
+            // TODO - success callback for confirmed doc data
+
             console.log(response);
           });
       } else {
         this.displayErrors();
-        console.log("invalid mapped data");
       }
     },
     dataIncorrect() {
@@ -158,13 +160,13 @@ export default Controller.extend({
       return rows;
     }
 
-    let rowsArray = rows.map(function(row, index) {
+    let rowsArray = rows.map(function(row) {
       // adds button to select metric
-      return self.buildRowArray(row, index);
+      return self.buildRowArray(row);
     });
     return rowsArray;
   },
-  buildRowArray: function(row, index) {
+  buildRowArray: function(row) {
     // TODO - abstract component creation to component service
 
     // Setup appended component context

@@ -25,7 +25,6 @@ export default Route.extend(notLoggedIn, {
       goals: [
         {
           id: 1,
-          customer_id: 1,
           display_increment: "monthly",
           green: 30000.0,
           metric_uid: "arr-custommetric",
@@ -34,7 +33,7 @@ export default Route.extend(notLoggedIn, {
           red: 20000.0,
           values_set: true,
           rid: "123456",
-          alerts: [{name: "T"},{name: "S"}, {name: "J"}]
+          alerts: []
         },
         {
           id: 2,

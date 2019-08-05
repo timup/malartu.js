@@ -7,7 +7,7 @@
   {{#malartu-form onSubmit=(action "handleFormSubmit")}}
     {{#malartu-form-layout as |formLayout|}}
       {{#formLayout.group}}
-        {{malartu-text-field label="Name" value=model.name helpText=model.metric_uid}}
+        {{malartu-text-field label="Name" value=model.name helpText=(concat "Metric ID: " model.metric_uid)}}
       {{/formLayout.group}}
 
       {{#formLayout.group}}
@@ -41,6 +41,7 @@
           )
           value=model.display_increment
           onChange=(action (mut model.display_increment))
+          helpText=(concat "Alerts will be sent " model.display_increment)
         }}
       {{/formLayout.group}}
 
@@ -64,6 +65,7 @@
           )
           value=model.green
           onChange=(action (mut model.green))
+          suffix=(component "malartu-icon" source="caret-up_minor" color="green")
         }}
         {{malartu-text-field 
           label="Bad"
@@ -84,6 +86,7 @@
           )
           value=model.red
           onChange=(action (mut model.red))
+          suffix=(component "malartu-icon" source="caret-down_minor" color="red")
         }}
       {{/formLayout.group}}
 

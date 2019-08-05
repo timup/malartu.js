@@ -196,7 +196,7 @@ export default Component.extend({
    * @type {String}
    * @private
    */
-  // eslint disable smile-ember/order-in-components
+  // eslint disable
   _id: computed('id', function() {
     return this.get('id') || guidFor(this);
   }).readOnly(),
