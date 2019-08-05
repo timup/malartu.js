@@ -28,18 +28,20 @@
 
     {{#stack.item fill=true}}
       {{malartu-subheading text=(concat (capitalize item.display_increment) " goal")}}
+
+      {{!-- TODO - clean up this logic --}}
       {{#if (eq item.operator "greater")}}
         {{#malartu-stack spacing="extraTight" vertical=true as |stack|}}
           {{#stack.item}}
-            {{#malartu-stack distribution="fillEvenly" spacing="extraTight" wrap=false}}
-              {{malartu-text-style text="Good" variation="subdued"}}
+            {{#malartu-stack alignment="center" distribution="leading" spacing="extraTight" wrap=false}}
+              {{malartu-icon source="thumbs-up_minor" color="sky"}}
               {{malartu-icon source="caret-up_minor" color="green"}} 
               {{malartu-text-style variation="positive" text=item.green}}
             {{/malartu-stack}}
           {{/stack.item}}
           {{#stack.item}}
-            {{#malartu-stack distribution="fillEvenly" spacing="extraTight" wrap=false}}
-              {{malartu-text-style text="Bad" variation="subdued"}}
+            {{#malartu-stack alignment="center" distribution="leading" spacing="extraTight" wrap=false}}
+              {{malartu-icon source="thumbs-down_minor" color="sky"}}
               {{malartu-icon source="caret-down_minor" color="red"}} 
               {{malartu-text-style variation="negative" text=item.red}}
             {{/malartu-stack}}
@@ -48,15 +50,15 @@
       {{else}}
         {{#malartu-stack spacing="extraTight" vertical=true as |stack|}}
           {{#stack.item}}
-            {{#malartu-stack distribution="fillEvenly" spacing="extraTight" wrap=false}}
-              {{malartu-text-style text="Good" variation="subdued"}}
+            {{#malartu-stack distribution="leading" spacing="extraTight" wrap=false}}
+              {{malartu-icon source="thumbs-up_minor" color="sky"}}
               {{malartu-icon source="caret-down_minor" color="green"}} 
               {{malartu-text-style variation="positive" text=item.green}}
             {{/malartu-stack}}
           {{/stack.item}}
           {{#stack.item}}
-            {{#malartu-stack distribution="fillEvenly" spacing="extraTight" wrap=false}}
-              {{malartu-text-style text="Bad" variation="subdued"}}
+            {{#malartu-stack distribution="leading" spacing="extraTight" wrap=false}}
+              {{malartu-icon source="thumbs-down_minor" color="sky"}}
               {{malartu-icon source="caret-up_minor" color="red"}} 
               {{malartu-text-style variation="negative" text=item.red}}
             {{/malartu-stack}}

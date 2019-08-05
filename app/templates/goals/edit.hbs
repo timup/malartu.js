@@ -3,6 +3,11 @@
   sectioned=true
   onClose=(action "closeModal")
   open=modalOpen
+  primaryAction=(hash 
+    text="Save" 
+    onAction=(action "save")
+    loading=saveButtonLoading
+  )
 }}
   {{#malartu-form onSubmit=(action "handleFormSubmit")}}
     {{#malartu-form-layout as |formLayout|}}
@@ -89,9 +94,6 @@
           suffix=(component "malartu-icon" source="caret-down_minor" color="red")
         }}
       {{/formLayout.group}}
-
-
-      {{malartu-button submit=true text="Save"}}
 
     {{/malartu-form-layout}}
   {{/malartu-form}}

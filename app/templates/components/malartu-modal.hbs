@@ -4,10 +4,14 @@
       onClose=onClose 
       large=large 
       title=title
+      primaryAction=primaryAction
+      secondaryActions=secondaryActions
     }}
       {{#if loading }}
         {{#malartu-modal/section}}
-          {{malartu-spinner}}
+          <div class="Malartu-Modal__Spinner ">
+            {{malartu-spinner}}
+          </div>
         {{/malartu-modal/section}}
       {{else}}
         {{#if sectioned}}

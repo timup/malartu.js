@@ -9,5 +9,19 @@
     {{malartu-modal/close-button onClose=onClose title=false}}
   {{/if}}
   
-  {{yield}}
+  <div class="Malartu-Modal__BodyWrapper">
+    <div class="Malartu-Modal__Body">
+      {{yield}}
+    </div>
+  </div>
+  
+
+  {{#if (or footer primaryAction secondaryActions)}}
+    {{#malartu-modal/footer 
+      primaryAction=primaryAction 
+      secondaryActions=secondaryActions
+    }}
+      {{footer}}
+    {{/malartu-modal/footer}}
+  {{/if}}
 </div>

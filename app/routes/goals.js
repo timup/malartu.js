@@ -13,7 +13,7 @@ export default Route.extend(notLoggedIn, {
     // }, ()=> {
     // });
 
-    // TODO - this is the ember data way to fomr the query above ^
+    // TODO - this is the ember data way to form the query above ^
     // 
     // return this.store.query('goal', {
     //   filter: {
@@ -33,7 +33,7 @@ export default Route.extend(notLoggedIn, {
           red: 20000.0,
           values_set: true,
           rid: "123456",
-          alerts: []
+          alerts: [{name: "Tim"},{name: "David"}]
         },
         {
           id: 2,
