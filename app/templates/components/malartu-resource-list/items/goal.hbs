@@ -22,12 +22,12 @@
     {{#stack.item}}
       {{#malartu-stack vertical=true spacing="extraTight"}}
         {{malartu-subheading text="Previous"}}
-        {{previous}}
+        {{malartu-text-style text=previous variation=previousSign}}
       {{/malartu-stack}}
     {{/stack.item}}
 
     {{#stack.item fill=true}}
-      {{malartu-subheading text=(concat (capitalize item.display_increment) " goal")}}
+      {{malartu-subheading text=(concat (capitalize item.display_increment) " goal") tagName="h3"}}
 
       {{!-- TODO - clean up this logic --}}
       {{#if (eq item.operator "greater")}}
@@ -69,7 +69,7 @@
 
     {{#stack.item fill=true}}
       {{#malartu-stack vertical=true spacing="extraTight"}}
-        {{malartu-subheading text="Alerts" }}
+        {{malartu-subheading text="Alerts" tagName="h3"}}
         {{#malartu-stack alignment="fill" spacing="extraTight" as |stack|}}
 
           {{#if item.alerts}}

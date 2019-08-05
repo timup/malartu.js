@@ -36,7 +36,7 @@ export default Controller.extend({
         .get("toast")
         .toast({
           message:
-            "Goal saved."
+            "Goal saved"
         });
     });
   }

@@ -23,6 +23,26 @@ export default Component.extend({
     return 12345
   }),
 
+  previousSign: computed("previous", function() {
+    if (this.operator === 'greater') {
+      if (this.previous >= this.item.green) {
+        return 'positive'
+      } else {
+       return 'negative'
+      }
+    } else {
+      if (this.previous <= this.item.green) {
+        return 'positive'
+      } else {
+       return 'negative'
+      }
+    }
+  }),
+
+  operator: computed('item.operator', function() {
+    return this.item.operator
+  }),
+
   url: computed("item", function() {
     return `/${this.item.id}/edit`;
   }),
