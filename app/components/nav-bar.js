@@ -11,10 +11,6 @@ export default Component.extend({
   userObserver: observer("user.user.id", function() {
     this.connect();
   }),
-  didInsertElement: function() {
-    var logo = document.getElementById("userLogo");
-    logo.onerror = this.replaceUserLogo;
-  },
   actions: {
     signOut: function() {
       this.get("user").removeSession();

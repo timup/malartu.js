@@ -4,6 +4,7 @@ import { set } from '@ember/object';
 
 export default Component.extend({
   ajax: service(),
+  random: service(),
   user: service(),
   timezones: service(),
   toast: service(),
@@ -33,6 +34,10 @@ export default Component.extend({
         });
       }
     },
+    chooseFile: function(clientID) {
+      var input = document.getElementById("logo"+clientID);
+      input.click();
+    },
     deactivate: function(client) {
       if(!confirm('Are you sure?')) { return true; } else{
         this.get("ajax").put("/i2/clients/"+client.id, {active: false}).then(() => {
@@ -49,6 +54,14 @@ export default Component.extend({
       this.get("ajax").put("/i2/clients/"+clientID, data).then((r) => {
       }, (e)=> {
         this.get("toast").toast({response: e});
+      });
+    },
+    uploadLogo: function(client, target) {
+      var formData = new FormData();
+      formData.append("file", target.files[0]);
+
+      this.ajax.file("/i2/clients/"+client.id+"/logo", formData).then(response => {
+        set(client, "logo", response.client.logo+"?"+this.get("random").hex(5));
       });
     },
     showSettings: function(client) {

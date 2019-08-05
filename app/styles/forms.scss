@@ -5,6 +5,7 @@ input.malartu-input, select.malartu-input, textarea.malartu-input{
   padding: 8px 10px;
   background-color: white;
   &.full { width: 100%; }
+  &.half { width: 50%; }
   &.square {
     border-radius: 0px;
     option { border-radius: 0px; }
