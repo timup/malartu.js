@@ -21,13 +21,13 @@
 
     {{#stack.item}}
       {{#malartu-stack vertical=true spacing="extraTight"}}
-        {{malartu-text-style text="Previous" variation="strong"}}
+        {{malartu-subheading text="Previous"}}
         {{previous}}
       {{/malartu-stack}}
     {{/stack.item}}
 
-    {{#stack.item}}
-      {{malartu-text-style text=(concat (capitalize item.display_increment) " goal") variation="strong"}}
+    {{#stack.item fill=true}}
+      {{malartu-subheading text=(concat (capitalize item.display_increment) " goal")}}
       {{#if (eq item.operator "greater")}}
         {{#malartu-stack alignment="center" spacing="extraTight"}}
           {{malartu-icon source="caret-up_minor" color="green"}} 
@@ -49,15 +49,18 @@
 
     {{#stack.item}}
       {{#malartu-stack vertical=true spacing="extraTight"}}
-        {{malartu-text-style variation="Strong" text="Alerts" }}
+        {{malartu-subheading text="Alerts" }}
         {{#malartu-stack alignment="fill" spacing="extraTight" as |stack|}}
 
-          {{#each item.alerts as |alert|}}
-            {{#stack.item}}
-              {{malartu-badge text=alert.name}}
-            {{/stack.item}}
-          {{/each}}
-          
+          {{#if item.alerts}}
+            {{#each item.alerts as |alert|}}
+              {{#stack.item}}
+                {{malartu-badge text=alert.name}}
+              {{/stack.item}}
+            {{/each}}
+          {{else}}
+           {{malartu-text-style text="No alerts set" variation="subdued"}}
+          {{/if}}
         {{/malartu-stack}}
       {{/malartu-stack}}
     {{/stack.item}}
