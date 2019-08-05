@@ -9,7 +9,7 @@
     )
   )
 }}
-  {{#malartu-stack alignment="center" distribution="fillEvenly" spacing="tight" as |stack|}}
+  {{#malartu-stack alignment="top" distribution="fillEvenly" spacing="loose" as |stack|}}
 
     {{#stack.item}}
       {{malartu-heading text=item.name tagName="h3"}}
@@ -29,25 +29,43 @@
     {{#stack.item fill=true}}
       {{malartu-subheading text=(concat (capitalize item.display_increment) " goal")}}
       {{#if (eq item.operator "greater")}}
-        {{#malartu-stack alignment="center" spacing="extraTight"}}
-          {{malartu-icon source="caret-up_minor" color="green"}} 
-          {{malartu-text-style variation="positive" text=item.green}}
-          &nbsp;&nbsp;&nbsp;
-          {{malartu-icon source="caret-down_minor" color="red"}} 
-          {{malartu-text-style variation="negative" text=item.red}}
+        {{#malartu-stack spacing="extraTight" vertical=true as |stack|}}
+          {{#stack.item}}
+            {{#malartu-stack distribution="fillEvenly" spacing="extraTight" wrap=false}}
+              {{malartu-text-style text="Good" variation="subdued"}}
+              {{malartu-icon source="caret-up_minor" color="green"}} 
+              {{malartu-text-style variation="positive" text=item.green}}
+            {{/malartu-stack}}
+          {{/stack.item}}
+          {{#stack.item}}
+            {{#malartu-stack distribution="fillEvenly" spacing="extraTight" wrap=false}}
+              {{malartu-text-style text="Bad" variation="subdued"}}
+              {{malartu-icon source="caret-down_minor" color="red"}} 
+              {{malartu-text-style variation="negative" text=item.red}}
+            {{/malartu-stack}}
+          {{/stack.item}}
         {{/malartu-stack}}
       {{else}}
-        {{#malartu-stack alignment="center" spacing="extraTight"}}
-          {{malartu-icon source="caret-down_minor" color="green"}} 
-          {{malartu-text-style variation="positive" text=item.green}}
-          &nbsp;&nbsp;&nbsp;
-          {{malartu-icon source="caret-up_minor" color="red"}} 
-          {{malartu-text-style variation="negative" text=item.red}}
+        {{#malartu-stack spacing="extraTight" vertical=true as |stack|}}
+          {{#stack.item}}
+            {{#malartu-stack distribution="fillEvenly" spacing="extraTight" wrap=false}}
+              {{malartu-text-style text="Good" variation="subdued"}}
+              {{malartu-icon source="caret-down_minor" color="green"}} 
+              {{malartu-text-style variation="positive" text=item.green}}
+            {{/malartu-stack}}
+          {{/stack.item}}
+          {{#stack.item}}
+            {{#malartu-stack distribution="fillEvenly" spacing="extraTight" wrap=false}}
+              {{malartu-text-style text="Bad" variation="subdued"}}
+              {{malartu-icon source="caret-up_minor" color="red"}} 
+              {{malartu-text-style variation="negative" text=item.red}}
+            {{/malartu-stack}}
+          {{/stack.item}}
         {{/malartu-stack}}
       {{/if}}
     {{/stack.item}}
 
-    {{#stack.item}}
+    {{#stack.item fill=true}}
       {{#malartu-stack vertical=true spacing="extraTight"}}
         {{malartu-subheading text="Alerts" }}
         {{#malartu-stack alignment="fill" spacing="extraTight" as |stack|}}
