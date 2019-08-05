@@ -1,6 +1,8 @@
 import Controller from "@ember/controller";
+import { inject as service } from "@ember/service";
 
 export default Controller.extend({
+  toast: service(),
   modalOpen: true,
   saveButtonLoading: false,
   actions: {
@@ -19,6 +21,8 @@ export default Controller.extend({
   },
   saveGoal() {
     this.set("saveButtonLoading", true);
+    // TODO - save goal model using ember-data
+    // 
     // this.model.save().then(function() {
     //   this.set('saveButtonLoading', false)
     //   this.transitionToRoute('goals')
@@ -28,6 +32,12 @@ export default Controller.extend({
     delay(1000).then(function() {
       self.set("saveButtonLoading", false);
       self.transitionToRoute("goals");
+      self
+        .get("toast")
+        .toast({
+          message:
+            "Goal saved."
+        });
     });
   }
 });
