@@ -9,8 +9,7 @@ export default Component.extend({
     this.run();
   },
   changes: observer("objectData.rows.length", "object.updated",
-                    "object.kind", "object.barType", "object.lineType", "object.numberType",
-                    "object.beginAtZero",
+                    "object.kind", "object.size", "object.barType", "object.lineType", "object.numberType",
                     function() { this.run(); }),
   run: function() {
     var chart = this;
@@ -140,7 +139,8 @@ export default Component.extend({
         labels: {
           fontSize: 10,
           padding: 5,
-          usePointStyle: true
+          usePointStyle: true,
+          boxWidth: 4
         }
       },
       scales: {

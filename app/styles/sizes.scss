@@ -2,14 +2,14 @@
   .malartuObject {
     background-color: white;
     .numberView {
-      height: 123.5px;
+      height: 300px;
       position: relative;
       overflow: hidden;
       .number {
         text-align: center;
         font-size: 5vw;
         position: absolute;
-        top: calc(70% - 5vw);
+        top: calc(50% - 2.5vw);
         width: 100%;
         .variance {
           display: inline-block;
@@ -25,6 +25,8 @@
         }
       }
     }
+    canvas { width: 100%; height: 300px; }
+    .malartu-u-animation { margin: 100px auto; }
     min-height: 25px;
     display: inline-block;
     float: left;
@@ -34,7 +36,11 @@
     &.size-2 { width: calc(50% - 10px - 2px); }
     &.size-3 { width: calc(66.66% - 10px - 2px); }
     &.size-4 { width: calc(100% - 10px - 2px); }
-    &.size-5 { width: calc(100% - 10px - 2px); height: 450px; }
+    &.size-5 {
+      width: calc(100% - 10px - 2px); height: 500px;
+      canvas { width: 100%; height: 450px; }
+      .malartu-u-animation { margin: 175px auto; }
+    }
 
     @media only screen and (max-width : #{$medium-screen}) {
       &.size-1,
@@ -50,9 +56,10 @@
     border: 1px solid $lightergray;
     border-radius: $borderRadius;
 
-    h4 { font-size: 14px; margin: 5px 0px 2px 0px; text-align: center;}
+    h4 { font-size: 14px; margin: 5px 0px 0px 0px; text-align: center;}
     .displayPeriod {
       font-size: 10px; color: $gray;
+      line-height: 10px;
       text-align: center;
       margin: 0px 0px 5px 0px;
     }
