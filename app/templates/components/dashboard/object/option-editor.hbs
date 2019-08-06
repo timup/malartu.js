@@ -225,6 +225,9 @@
       {{/if}}
     </div>
   {{else}} <!-- Text -->
-    <textarea type="text" class="malartu-input full" value="{{object.text}}" onchange={{action (action "setField" "text") value="target.value"}}></textarea>
+    {{text-editor
+      text=object.text
+      handleChange=(action (action "setField" "text"))
+    }}
   {{/if}}
 </div>
