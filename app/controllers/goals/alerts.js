@@ -11,6 +11,12 @@ export default Controller.extend({
       this.transitionToRoute("goals.edit", this.model.id);
       this.set("modalOpen", true);
     },
+    consoleLog(args) {
+      console.log(args)
+    },
+    editAlert() {
+      console.log('edit alert')
+    },
     save() {
       console.log('save alert')
     }

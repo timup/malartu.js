@@ -77,7 +77,12 @@
           {{#if item.alerts}}
             {{#each item.alerts as |alert|}}
               {{#stack.item}}
-                {{malartu-tag text=alert.name}}
+                {{malartu-avatar 
+                  customer=false
+                  name=alert.name 
+                  initials=(trim-string alert.name 0 1) 
+                  size="small"
+                }}
               {{/stack.item}}
             {{/each}}
           {{else}}

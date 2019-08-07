@@ -105,9 +105,11 @@
       {{#if model.alerts}}
         {{#each model.alerts as |alert|}}
           {{#stack.item}}
-            {{#malartu-tag}}
-              {{alert.name}}
-            {{/malartu-tag}}
+            {{malartu-avatar 
+              name=alert.name 
+              initials=(trim-string alert.name 0 1) 
+              size="small"
+            }}
           {{/stack.item}}
         {{/each}}
       {{/if}}
