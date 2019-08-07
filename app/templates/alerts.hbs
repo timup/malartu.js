@@ -1,1 +1,31 @@
-{{outlet}}
+{{#malartu-page
+    title="Alerts"
+    separator=true
+  }}
+
+
+  {{!-- {{#malartu-popover
+    sectioned=true
+    onClose=(action "consoleLog" "closed")
+    as |popover|
+  }}
+    {{#popover.activator}}
+      {{malartu-button text="Toggle popover"}}
+    {{/popover.activator}}
+
+    {{#popover.content}}
+      This is the popover content
+    {{/popover.content}}
+  {{/malartu-popover}} --}}
+
+  {{#basic-dropdown as |dd|}}
+    {{#dd.trigger}}
+      {{malartu-button text="Toggle popover"}}
+    {{/dd.trigger}}
+
+    {{#dd.content}}Hello world{{/dd.content}}
+  {{/basic-dropdown}}
+
+  {{outlet}}
+
+{{/malartu-page}}

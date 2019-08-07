@@ -14,6 +14,9 @@ export default Controller.extend({
     },
     editGoal(goalId) {
       this.transitionToRoute('goals.edit', goalId)
+    },
+    consoleLog(args) {
+      console.log(args)
     }
   }
 });

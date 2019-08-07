@@ -30,22 +30,18 @@
             onSelectionChange=(action (mut selectedItems))
             promotedBulkActions=(array
               (hash
-                content="Edit customers"
-                onAction=(action (mut dummy))
+                content="Manage Alerts"
+                onAction=(action "consoleLog" "manage alerts")
               )
             )
             bulkActions=(array
               (hash
-                text="Add tags"
-                onAction=(action (mut dummy))
+                text="Add alerts"
+                onAction=(action "consoleLog" "add alerts")
               )
               (hash
-                text="Remove tags"
-                onAction=(action (mut dummy))
-              )
-              (hash
-                text="Delete customers"
-                onAction=(action (mut dummy))
+                text="Delete goals"
+                onAction=(action "consoleLog" "delete goals")
               )
             )
             shortcutAction=(action "editGoal")

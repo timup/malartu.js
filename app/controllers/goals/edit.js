@@ -11,13 +11,17 @@ export default Controller.extend({
       this.transitionToRoute("goals");
       this.set("modalOpen", true);
     },
+    createNewAlert() {
+      console.log('create new alert')
+      this.transitionToRoute("goals.alerts", this.model.id)
+    },
     handleFormSubmit(args) {
       console.log(args);
       this.send("closeModal");
     },
     save() {
       this.saveGoal();
-    }
+    },
   },
   saveGoal() {
     this.set("saveButtonLoading", true);

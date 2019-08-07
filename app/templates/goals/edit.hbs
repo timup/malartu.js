@@ -105,22 +105,19 @@
       {{#if model.alerts}}
         {{#each model.alerts as |alert|}}
           {{#stack.item}}
-            {{malartu-tag text=alert.name}}
+            {{#malartu-tag}}
+              {{alert.name}}
+            {{/malartu-tag}}
           {{/stack.item}}
         {{/each}}
       {{/if}}
     {{/malartu-stack}}
 
-    {{!-- {{#malartu-form-layout as |formLayout|}}
-      {{#formLayout.group}}
-
-        
-      {{/formLayout.group}}
-    {{/malartu-form-layout}} --}}
-
-    {{malartu-button plain=true icon="circle-plus-outline_minor" text="Create new alert"}}
-
-
+   {{malartu-button 
+      plain=true
+      text="Manage alerts" 
+      onClick=(action "createNewAlert")
+    }}
 
   {{/malartu-stack}}
 
