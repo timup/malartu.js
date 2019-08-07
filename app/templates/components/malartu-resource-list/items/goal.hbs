@@ -11,7 +11,8 @@
 }}
   {{#malartu-stack alignment="top" distribution="fillEvenly" spacing="loose" as |stack|}}
 
-    {{#stack.item}}
+    {{!-- .Malartu-Stack-Item__withMinWidth sets a min width for consistent alignment --}}
+    {{#stack.item class="Malartu-Stack-Item__withMinWidth"}}
       {{malartu-heading text=item.name tagName="h3"}}
       {{malartu-text-style
         variation="subdued"
@@ -26,7 +27,7 @@
       {{/malartu-stack}}
     {{/stack.item}}
 
-    {{#stack.item fill=true}}
+    {{#stack.item}}
       {{malartu-subheading text=(concat (capitalize item.display_increment) " goal") tagName="h3"}}
 
       {{!-- TODO - clean up this logic --}}
@@ -67,7 +68,8 @@
       {{/if}}
     {{/stack.item}}
 
-    {{#stack.item fill=true}}
+    {{!-- .Malartu-Stack-Item__withMinWidth sets a min width for consistent alignment --}}
+    {{#stack.item class="Malartu-Stack-Item__withMinWidth"}}
       {{#malartu-stack vertical=true spacing="extraTight"}}
         {{malartu-subheading text="Alerts" tagName="h3"}}
         {{#malartu-stack alignment="fill" spacing="extraTight" as |stack|}}
@@ -75,7 +77,7 @@
           {{#if item.alerts}}
             {{#each item.alerts as |alert|}}
               {{#stack.item}}
-                {{malartu-badge text=alert.name}}
+                {{malartu-tag text=alert.name}}
               {{/stack.item}}
             {{/each}}
           {{else}}

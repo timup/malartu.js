@@ -14,7 +14,7 @@ export default Route.extend({
       red: 20000.0,
       values_set: true,
       rid: "123456",
-      alert: {}
+      alerts: [{name: "Tim"},{name: "David"}, {name: "Slack - #Marketing"}, {name: "Email"}, {name: "Tim - Phone"}]
     }
   }
 });

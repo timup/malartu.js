@@ -33,7 +33,7 @@ export default Route.extend(notLoggedIn, {
           red: 20000.0,
           values_set: true,
           rid: "123456",
-          alerts: [{name: "Tim"},{name: "David"}]
+          alerts: [{name: "Tim"},{name: "David"}, {name: "Slack - #Marketing"}, {name: "Email"}, {name: "Tim - Phone"}]
         },
         {
           id: 2,

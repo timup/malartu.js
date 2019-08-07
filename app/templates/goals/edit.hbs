@@ -1,5 +1,5 @@
 {{#malartu-modal 
-  title="Edit goal" 
+  title="Edit goal"
   sectioned=true
   onClose=(action "closeModal")
   open=modalOpen
@@ -10,6 +10,8 @@
   )
 }}
   {{#malartu-form onSubmit=(action "handleFormSubmit")}}
+  {{#malartu-stack vertical=true}}
+  
     {{#malartu-form-layout as |formLayout|}}
       {{#formLayout.group}}
         {{malartu-text-field label="Name" value=model.name helpText=(concat "Metric ID: " model.metric_uid)}}
@@ -96,5 +98,31 @@
       {{/formLayout.group}}
 
     {{/malartu-form-layout}}
+  
+
+    {{malartu-subheading text="Alerts"}}
+    {{#malartu-stack spacing="tight" as |stack|}}
+      {{#if model.alerts}}
+        {{#each model.alerts as |alert|}}
+          {{#stack.item}}
+            {{malartu-tag text=alert.name}}
+          {{/stack.item}}
+        {{/each}}
+      {{/if}}
+    {{/malartu-stack}}
+
+    {{!-- {{#malartu-form-layout as |formLayout|}}
+      {{#formLayout.group}}
+
+        
+      {{/formLayout.group}}
+    {{/malartu-form-layout}} --}}
+
+    {{malartu-button plain=true icon="circle-plus-outline_minor" text="Create new alert"}}
+
+
+
+  {{/malartu-stack}}
+
   {{/malartu-form}}
 {{/malartu-modal}}
