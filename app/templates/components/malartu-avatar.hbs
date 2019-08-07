@@ -1,0 +1,29 @@
+{{#if shouldShowInitials}}
+  <span class="Malartu-Avatar__Initials">
+    <svg class="Malartu-Avatar__Svg" viewBox="0 0 48 48">
+      <text
+        x="50%"
+        y="50%"
+        dy="0.35em"
+        fill="currentColor"
+        font-size="26"
+        text-anchor="middle"
+      >
+        {{initials}}
+      </text>
+    </svg>
+  </span>
+{{/if}}
+
+{{#if shouldShowImage}}
+  {{!-- TODO: replace this with polaris-image when implemented. --}}
+  <img
+    {{! template-lint-disable no-invalid-interactive }}
+    class="Malartu-Avatar__Image"
+    src={{finalSource}}
+    alt=""
+    role="presentation"
+    onload={{action "handleLoad"}}
+    onerror={{action "handleError"}}
+  >
+{{/if}}

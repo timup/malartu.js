@@ -30,8 +30,8 @@
             onSelectionChange=(action (mut selectedItems))
             promotedBulkActions=(array
               (hash
-                content="Manage Alerts"
-                onAction=(action "consoleLog" "manage alerts")
+                content="Delete goals"
+                onAction=(action "consoleLog" "delete goals")
               )
             )
             bulkActions=(array
@@ -40,7 +40,7 @@
                 onAction=(action "consoleLog" "add alerts")
               )
               (hash
-                text="Delete goals"
+                text="Disable alerts"
                 onAction=(action "consoleLog" "delete goals")
               )
             )
