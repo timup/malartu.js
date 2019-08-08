@@ -1,0 +1,34 @@
+<div data-test-empty-state-section class="Malartu-EmptyState__Section">
+  <div class="Malartu-EmptyState__DetailsContainer">
+    {{! template-lint-disable attribute-indentation}}
+    {{!-- TODO remove rule above once linter handles this correctly --}}
+    {{#with
+      (component "malartu-empty-state/details"
+        heading=heading
+        text=text
+        action=action
+        secondaryAction=secondaryAction
+      )
+      as |detailsComponent|
+    }}
+      {{#if hasBlock}}
+        {{#component detailsComponent}}
+          {{yield}}
+        {{/component}}
+      {{else}}
+        {{component detailsComponent}}
+      {{/if}}
+    {{/with}}
+  </div>
+
+  <div class="Malartu-EmptyState__ImageContainer">
+    {{!-- TODO: replace this with polaris-image when implemented. --}}
+    <img
+      data-test-empty-state-image
+      role="presentation"
+      alt=""
+      class="Malartu-EmptyState__Image"
+      src={{image}}
+    >
+  </div>
+</div>
