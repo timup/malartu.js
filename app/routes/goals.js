@@ -3,7 +3,6 @@ import notLoggedIn from "../mixins/notloggedin";
 import { inject as service } from "@ember/service";
 
 export default Route.extend(notLoggedIn, {
-  ajax: service(),
   toast: service(),
   model: function() {
     return this.store.findAll("goal");
