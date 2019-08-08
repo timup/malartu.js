@@ -37,6 +37,7 @@ $stacking-order: (
 .Malartu-TextField__Input:focus {
   outline: none;
   border: border(transparent);
+  
 
   // stylelint-disable-next-line selector-max-class, selector-max-combinators, selector-max-specificity
   ~ .Malartu-TextField__Backdrop::after {
@@ -156,7 +157,10 @@ $stacking-order: (
     border: border-width(thick) solid color('indigo');
     border-radius: inherit;
     opacity: 0;
-    transition: opacity duration() easing();
+    // Disabling this style to prevent modal backdrop flash on text-field focus
+    // TODO - fix
+    // 
+    // transition: opacity duration() easing();
     pointer-events: none;
   }
 }

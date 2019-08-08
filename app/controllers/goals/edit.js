@@ -12,39 +12,31 @@ export default Controller.extend({
       this.set("modalOpen", true);
     },
     consoleLog(args) {
-      console.log(args)
+      console.log(args);
     },
     createNewAlert() {
-      console.log('create new alert')
-      this.transitionToRoute("goals.alerts", this.model.id)
-    },
-    handleFormSubmit(args) {
-      console.log(args);
-      this.send("closeModal");
+      console.log("create new alert");
+      this.transitionToRoute("goals.alerts", this.model.id);
     },
     save() {
       this.saveGoal();
-    },
+    }
   },
   saveGoal() {
     this.set("saveButtonLoading", true);
-    // TODO - save goal model using ember-data
-    // 
-    // this.model.save().then(function() {
-    //   this.set('saveButtonLoading', false)
-    //   this.transitionToRoute('goals')
-    // });
-    const delay = t => new Promise(resolve => setTimeout(resolve, t));
-    const self = this;
-    delay(1000).then(function() {
-      self.set("saveButtonLoading", false);
-      self.transitionToRoute("goals");
-      self
-        .get("toast")
-        .toast({
-          message:
-            "Goal saved"
-        });
-    });
+
+    this.model
+      .save()
+      .then(function() {
+        this.set("saveButtonLoading", false);
+        this.transitionToRoute("goals");
+        this.get("toast").toast({ message: "Goal saved" });
+      })
+      .catch(error => {
+        this.model.rollbackAttributes();
+        this.set("saveButtonLoading", false);
+        this.transitionToRoute("goals");
+        this.get("toast").toast({ message: error });
+      });
   }
 });

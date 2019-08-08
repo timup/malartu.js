@@ -11,6 +11,5 @@ export default Model.extend({
   name: attr('string'),
   operator: attr('string'),
   red: attr('number'),
-  rid: attr('string'),
   values_set: attr('boolean'),
 });
