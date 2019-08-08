@@ -21,75 +21,77 @@ export default Route.extend(notLoggedIn, {
     //   }
     // });
 
-    return {
-      goals: [
-        {
-          id: 1,
-          display_increment: "monthly",
-          green: 30000.0,
-          metric_uid: "arr-custommetric",
-          name: "ARR",
-          operator: "greater",
-          red: 20000.0,
-          values_set: true,
-          rid: "123456",
-          alerts: [{name: "Tim"},{name: "David"}, {name: "Slack - #Marketing"}, {name: "Email"}, {name: "Tim - Phone"}]
-        },
-        {
-          id: 2,
-          customer_id: 1,
-          display_increment: "monthly",
-          green: 20000,
-          metric_uid: "arr-custommetric",
-          name: "ARR",
-          operator: "less",
-          red: 30000,
-          values_set: true,
-          rid: "234567",
-          alert: {}
-        },
-        {
-          id: 3,
-          customer_id: 1,
-          display_increment: "TTM",
-          green: 140,
-          metric_uid: "arr-custommetric",
-          name: "Dune Buggies",
-          operator: "greater",
-          red: 80,
-          values_set: true,
-          rid: "234567",
-          alert: {}
-        },
-        {
-          id: 4,
-          customer_id: 1,
-          display_increment: "daily",
-          green: 10,
-          metric_uid: "monkeys-custommetric",
-          name: "Monkey Count",
-          operator: "less",
-          red: 5,
-          values_set: true,
-          rid: "234567",
-          alert: {}
-        },
-        {
-          id: 2,
-          customer_id: 1,
-          display_increment: "monthly",
-          green: 30000.0,
-          metric_uid: "arr-custommetric",
-          name: "ARR",
-          operator: "greater",
-          red: 20000.0,
-          values_set: true,
-          rid: "234567",
-          alert: {}
-        },
-      ],
-      customer: { id: 1 }
-    };
+    return this.store.findAll('goal')
+
+    // return {
+    //   goals: [
+    //     {
+    //       id: 1,
+    //       display_increment: "monthly",
+    //       green: 30000.0,
+    //       metric_uid: "arr-custommetric",
+    //       name: "ARR",
+    //       operator: "greater",
+    //       red: 20000.0,
+    //       values_set: true,
+    //       rid: "123456",
+    //       alerts: [{name: "Tim"},{name: "David"}, {name: "Slack - #Marketing"}, {name: "Email"}, {name: "Tim - Phone"}]
+    //     },
+    //     {
+    //       id: 2,
+    //       customer_id: 1,
+    //       display_increment: "monthly",
+    //       green: 20000,
+    //       metric_uid: "arr-custommetric",
+    //       name: "ARR",
+    //       operator: "less",
+    //       red: 30000,
+    //       values_set: true,
+    //       rid: "234567",
+    //       alert: {}
+    //     },
+    //     {
+    //       id: 3,
+    //       customer_id: 1,
+    //       display_increment: "TTM",
+    //       green: 140,
+    //       metric_uid: "arr-custommetric",
+    //       name: "Dune Buggies",
+    //       operator: "greater",
+    //       red: 80,
+    //       values_set: true,
+    //       rid: "234567",
+    //       alert: {}
+    //     },
+    //     {
+    //       id: 4,
+    //       customer_id: 1,
+    //       display_increment: "daily",
+    //       green: 10,
+    //       metric_uid: "monkeys-custommetric",
+    //       name: "Monkey Count",
+    //       operator: "less",
+    //       red: 5,
+    //       values_set: true,
+    //       rid: "234567",
+    //       alert: {}
+    //     },
+    //     {
+    //       id: 2,
+    //       customer_id: 1,
+    //       display_increment: "monthly",
+    //       green: 30000.0,
+    //       metric_uid: "arr-custommetric",
+    //       name: "ARR",
+    //       operator: "greater",
+    //       red: 20000.0,
+    //       values_set: true,
+    //       rid: "234567",
+    //       alert: {}
+    //     },
+    //   ],
+    //   customer: { id: 1 }
+    // };
   },
   afterModel: function(model, transition) {
     // TODO - capture transition params from link-to routes

@@ -11,6 +11,9 @@ export default Controller.extend({
       this.transitionToRoute("goals");
       this.set("modalOpen", true);
     },
+    consoleLog(args) {
+      console.log(args)
+    },
     createNewAlert() {
       console.log('create new alert')
       this.transitionToRoute("goals.alerts", this.model.id)

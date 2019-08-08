@@ -10,7 +10,7 @@
   )
 }}
   {{#malartu-form onSubmit=(action "handleFormSubmit")}}
-  {{#malartu-stack vertical=true}}
+  {{#malartu-stack vertical=true as |stack|}}
   
     {{#malartu-form-layout as |formLayout|}}
       {{#formLayout.group}}
@@ -100,7 +100,7 @@
     {{/malartu-form-layout}}
   
 
-    {{malartu-subheading text="Alerts"}}
+    {{!-- {{malartu-subheading text="Alerts"}}
     {{#malartu-stack spacing="tight" as |stack|}}
       {{#if model.alerts}}
         {{#each model.alerts as |alert|}}
@@ -113,14 +113,25 @@
           {{/stack.item}}
         {{/each}}
       {{/if}}
-    {{/malartu-stack}}
-
-   {{malartu-button 
-      plain=true
-      text="Manage alerts" 
-      onClick=(action "createNewAlert")
-    }}
-
+    {{/malartu-stack}} --}}
+    {{#stack.item}}
+      {{malartu-heading text="Alerts"}}
+      {{malartu-resource-list
+        resourceName=(hash
+          singular="alert"
+          plural="alerts"
+        )
+        items=model.alerts
+        itemComponent="malartu-resource-list/items/alert"
+        shortcutAction=(action "consoleLog" "edit alert")
+        alternateTool=(component 
+          'malartu-button'
+          plain=true
+          text="Manage alerts" 
+          onClick=(action "consoleLog" "manage alerts")
+        )
+      }}
+    {{/stack.item}}
   {{/malartu-stack}}
 
   {{/malartu-form}}

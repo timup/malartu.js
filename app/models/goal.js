@@ -1,9 +1,9 @@
 import DS from 'ember-data';
 
-const { Model, attr, belongsTo } = DS;
+const { Model, attr, belongsTo, hasMany } = DS;
 
 export default Model.extend({
-  alert: attr(),
+  alerts: hasMany('alert'),
   customer: belongsTo('customer'),
   displayIncrement: attr('string'),
   green: attr('number'),
