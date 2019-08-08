@@ -18,35 +18,47 @@
   }}
     {{#malartu-layout as |layout|}}
       {{#layout.section}}
-        {{#malartu-card}}
-          {{malartu-resource-list
-            resourceName=(hash
-              singular="goal"
-              plural="goals"
-            )
-            items=goals
-            itemComponent="malartu-resource-list/items/goal"
-            selectedItems=selectedItems
-            onSelectionChange=(action (mut selectedItems))
-            promotedBulkActions=(array
-              (hash
-                content="Delete goals"
-                onAction=(action "consoleLog" "delete goals")
+        {{#if goals}}
+          {{#malartu-card}}
+            {{malartu-resource-list
+              resourceName=(hash
+                singular="goal"
+                plural="goals"
               )
-            )
-            bulkActions=(array
-              (hash
-                text="Add alerts"
-                onAction=(action "consoleLog" "add alerts")
+              items=goals
+              itemComponent="malartu-resource-list/items/goal"
+              selectedItems=selectedItems
+              onSelectionChange=(action (mut selectedItems))
+              promotedBulkActions=(array
+                (hash
+                  content="Delete goals"
+                  onAction=(action "consoleLog" "delete goals")
+                )
               )
-              (hash
-                text="Disable alerts"
-                onAction=(action "consoleLog" "delete goals")
+              bulkActions=(array
+                (hash
+                  text="Add alerts"
+                  onAction=(action "consoleLog" "add alerts")
+                )
+                (hash
+                  text="Disable alerts"
+                  onAction=(action "consoleLog" "delete goals")
+                )
               )
+              shortcutAction=(action "editGoal")
+            }}
+          {{/malartu-card}}
+        {{else}}
+          {{malartu-empty-state
+            heading="This is the goals empty state heading text"
+            image=emptyGoalsImage
+            text="Sure is nice to have some goals in life"
+            action=(hash
+              text="Add a goal"
+              onAction=(action "consoleLog" "add a goal action")
             )
-            shortcutAction=(action "editGoal")
           }}
-        {{/malartu-card}}
+        {{/if}}
       {{/layout.section}}
     {{/malartu-layout}}
   {{/malartu-page}}
