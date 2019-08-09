@@ -7,6 +7,7 @@ export default Controller.extend({
   saveButtonLoading: false,
   actions: {
     closeModal() {
+      this.model.rollbackAttributes();
       this.set("modalOpen", false);
       this.transitionToRoute("goals");
       this.set("modalOpen", true);

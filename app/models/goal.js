@@ -5,7 +5,7 @@ const { Model, attr, belongsTo, hasMany } = DS;
 export default Model.extend({
   alerts: hasMany('alert'),
   customer: belongsTo('customer'),
-  displayIncrement: attr('string'),
+  display_increment: attr('time-period'),
   green: attr('number'),
   metric_uid: attr('string'),
   name: attr('string'),

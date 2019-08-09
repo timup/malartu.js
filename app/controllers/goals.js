@@ -4,11 +4,12 @@ import { computed } from "@ember/object";
 const emptyGoalsImage = '/assets/images/empty-state/goals.svg';
 
 export default Controller.extend({
+  
+  emptyGoalsImage,
+
   goals: computed("model", function() {
     return this.model;
   }),
-
-  emptyGoalsImage,
 
   actions: {
     backToDashboard(dashboardId) {
