@@ -10,6 +10,8 @@ Router.map(function() {
   this.route("admin", function() {
     this.route("customers/show", { path: "customers/:id" });
     this.route("customers");
+    this.route('schedules/show', { path: "schedules/:id"});
+    this.route('schedules');
   });
   this.route("alerts", function() {
     this.route("endpoint", function() {
