@@ -1,0 +1,64 @@
+.Malartu-OptionList-Checkbox {
+  position: relative;
+  width: 100%;
+}
+
+.Malartu-OptionList-Checkbox__Input {
+  @include visually-hidden;
+
+  &:focus,
+  &:active,
+  &:checked {
+    + .Malartu-OptionList-Checkbox__Backdrop {
+      background: color('indigo');
+    }
+  }
+
+  &:checked {
+    ~ .Malartu-OptionList-Checkbox__Icon {
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+
+  &:focus,
+  &:active {
+    + .Malartu-OptionList-Checkbox__Backdrop {
+      @include control-backdrop(focused);
+    }
+  }
+
+  &:disabled {
+    + .Malartu-OptionList-Checkbox__Backdrop {
+      @include control-backdrop(disabled);
+    }
+
+    ~ .Malartu-OptionList-Checkbox__Icon {
+      @include recolor-icon(color('ink', 'lightest'));
+    }
+  }
+}
+
+.Malartu-OptionList-Checkbox--active {
+  .Malartu-OptionList-Checkbox__Backdrop {
+    @include control-backdrop(focused);
+  }
+}
+
+.Malartu-OptionList-Checkbox__Backdrop {
+  @include control-backdrop;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.Malartu-OptionList-Checkbox__Icon {
+  @include recolor-icon(color('indigo'));
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transform-origin: 50% 50%;
+  transition: control-icon-transition();
+}

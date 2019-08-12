@@ -123,8 +123,9 @@ export default Controller.extend({
     selectMetric(button) {
       this.get("controller").setEditingTarget(button.element);
       this.get("parentController").send("selectMetric");
-      const row = button.element.closest('.Malartu-DataTable__TableRow')
+      
       // set row as selecting metric
+      const row = button.element.closest('.Malartu-DataTable__TableRow')
       const context = this.getProperties("actions");
       context.parentController = this.parentController;
       context.controller = this.controller;
@@ -140,7 +141,7 @@ export default Controller.extend({
       const cellContent = document.createElement("span");
       selected.appendTo(cellContent);
       this.controller.updateRows(cellContent);
-      debugger;
+      row.classList.add('selected');
     },
 
     markAllBudget() {
