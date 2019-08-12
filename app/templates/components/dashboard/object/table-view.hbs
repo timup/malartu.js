@@ -9,7 +9,7 @@
       </div>
     {{/if}}
     {{#each object.rows as |row|}}
-      <div class="malartuRow title" data-metric-id="{{row.metric.metric_id}}">
+      <div class="malartuRow title bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}}" data-metric-id="{{row.metric.metric_id}}">
         <div class="malartuColumn align-{{row.nameAlignment}}">
           {{#if (child-data-helper row=row data=data presence=true)}}
             <a href="#" class="dropdown" {{action "dropdown" row.id}} style="color: {{user.theme.html.primary}}">
@@ -78,40 +78,42 @@
             {{/if}}
             {{#if row.nextTo}}
               <div class="subColumn">{{data-helper row=row date=date data=data field="nextTo" type=row.numberType decimalPlaces=row.decimalPlaces}}</div>
-              {{#if row.nextTo.variance}}
-                <div class="subColumn">
-                  {{number-helper
-                      (math-helper
-                        (data-helper row=row date=date data=data type="number" decimalPlaces=row.decimalPlaces)
-                        (data-helper row=row date=date data=data field="nextTo" type="number" decimalPlaces=row.decimalPlaces)
-                        operator="-")
-                    decimals=row.decimalPlaces
-                    type=row.numberType
-                  }}
-                </div>
-              {{/if}}
-              {{#if row.nextTo.variancePercent}}
-                <div class="subColumn">
-                  {{number-helper
-                    (math-helper
-                      (math-helper
+              {{#if row.metric.metric_id}}
+                {{#if row.nextTo.variance}}
+                  <div class="subColumn">
+                    {{number-helper
                         (math-helper
                           (data-helper row=row date=date data=data type="number" decimalPlaces=row.decimalPlaces)
                           (data-helper row=row date=date data=data field="nextTo" type="number" decimalPlaces=row.decimalPlaces)
                           operator="-")
-                        (data-helper row=row date=date data=data field="nextTo" type="number" decimalPlaces=row.decimalPlaces)
-                        operator="/")
-                      "10000"
-                      operator="*")
-                    decimals=row.decimalPlaces
-                    type="percent"
-                  }}
-                </div>
+                      decimals=row.decimalPlaces
+                      type=row.numberType
+                    }}
+                  </div>
+                {{/if}}
+                {{#if row.nextTo.variancePercent}}
+                  <div class="subColumn">
+                    {{number-helper
+                      (math-helper
+                        (math-helper
+                          (math-helper
+                            (data-helper row=row date=date data=data type="number" decimalPlaces=row.decimalPlaces)
+                            (data-helper row=row date=date data=data field="nextTo" type="number" decimalPlaces=row.decimalPlaces)
+                            operator="-")
+                          (data-helper row=row date=date data=data field="nextTo" type="number" decimalPlaces=row.decimalPlaces)
+                          operator="/")
+                        "10000"
+                        operator="*")
+                      decimals=row.decimalPlaces
+                      type="percent"
+                    }}
+                  </div>
+                {{/if}}
               {{/if}}
             {{/if}}
           </div>
         {{/each}}
-        {{#if object.rowTotals}}
+        {{#if (and row.metric.metric_id object.rowTotals)}}
           <!-- Row Totals -->
           <div class="malartuColumn">
             {{number-helper (totals-helper row=row data=data for="row") decimals=row.decimalPlaces type=row.numberType}}

@@ -202,11 +202,13 @@
                 <a href="#" class="option small" {{action "setRowField" row.id "nameAlignment" "right"}} style="{{if (eq row.nameAlignment "right") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-right"}}</a>
               </div>
 
-              <div class="optionGroup">
-                <a href="#" class="option small" {{action "setRowField" row.id "numberType" "number"}} style="{{if (eq row.numberType "number") (concat "color:" user.theme.html.primary)}}">{{fa-icon "hashtag"}}</a>
-                <a href="#" class="option small" {{action "setRowField" row.id "numberType" "dollar"}} style="{{if (eq row.numberType "dollar") (concat "color:" user.theme.html.primary)}}">{{fa-icon "dollar-sign"}}</a>
-                <a href="#" class="option small" {{action "setRowField" row.id "numberType" "percent"}} style="{{if (eq row.numberType "percent") (concat "color:" user.theme.html.primary)}}">{{fa-icon "percent"}}</a>
-              </div>
+              {{#if row.metric.metric_id}}
+                <div class="optionGroup">
+                  <a href="#" class="option small" {{action "setRowField" row.id "numberType" "number"}} style="{{if (eq row.numberType "number") (concat "color:" user.theme.html.primary)}}">{{fa-icon "hashtag"}}</a>
+                  <a href="#" class="option small" {{action "setRowField" row.id "numberType" "dollar"}} style="{{if (eq row.numberType "dollar") (concat "color:" user.theme.html.primary)}}">{{fa-icon "dollar-sign"}}</a>
+                  <a href="#" class="option small" {{action "setRowField" row.id "numberType" "percent"}} style="{{if (eq row.numberType "percent") (concat "color:" user.theme.html.primary)}}">{{fa-icon "percent"}}</a>
+                </div>
+              {{/if}}
             {{else if (eq object.kind "bar")}}
               <div class="optionGroup marginRight">
                 <a href="#" class="option" {{action "setRowField" row.id "chartType" "bar"}} style="{{if (eq row.chartType "bar") (concat "color:" user.theme.html.primary)}}">{{fa-icon "chart-bar"}}</a>
@@ -218,6 +220,8 @@
       </div>
       {{#if (eq object.kind "sheet")}}
         <a href="#" {{action "add" "rows"}} style="color: {{user.theme.html.primary}}">+ Add Row</a>
+      {{else if (eq object.kind "table")}}
+        <a href="#" {{action "addBlackRow"}} style="color: {{user.theme.html.primary}}">+ Add Blank Row</a>
       {{/if}}
     </div>
   {{else}} <!-- Text -->
