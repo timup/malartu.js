@@ -1,8 +1,18 @@
-<button type="button" {{action "boldText"}}>B</button>
-<button type="button" {{action "italicText"}}>I</button>
-<button type="button" {{action "underlineText"}}>U</button>
+<button type="button" {{action "boldText"}}>{{fa-icon "bold"}}</button>
+<button type="button" {{action "italicText"}}>{{fa-icon "italic"}}</button>
+<button type="button" {{action "underlineText"}}>{{fa-icon "underline"}}</button>
 <button type="button" {{action "heading" 1}}>H1</button>
 <button type="button" {{action "heading" 2}}>H2</button>
 <button type="button" {{action "heading" 3}}>H3</button>
-<button type="button" {{action "list" "ol"}}>OL</button>
-<button type="button" {{action "list" "ul"}}>UL</button>
+<button type="button" {{action "list" "ol"}}>{{fa-icon "list-ol"}}</button>
+<button type="button" {{action "list" "ul"}}>{{fa-icon "list-ul"}}</button>
+<button type="button" {{action "toggleLink"}}>{{fa-icon "link"}}</button>
+{{#if showLink}}
+  <div class="linkOptions">
+    <form class="" action="index.html" method="post">
+      <input type="text" placeholder="Link Title" id="linkName">
+      <input type="text" placeholder="https://app.malartu.co" id="linkHREF">
+      <button type="submit" name="button" class="mbtn" {{action "addLink"}} style="background-color: {{user.theme.html.primary}}">Add</button>
+    </form>
+  </div>
+{{/if}}

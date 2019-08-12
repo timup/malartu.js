@@ -91,17 +91,19 @@ export default Component.extend({
         set(this.get("object"), "variancePercent", response.object.variancePercent);
       }
       // Update any row override
-      this.get("object.rows").map(function(row) {
-        var responseRow = response.object.rows.filter(function(r) {
-          return r.id == row.id;
-        })[0];
-        if(responseRow){
-          for (var i = 0; i < overrides.length; i++) {
-            var field = overrides[i];
-            set(row, field, responseRow[field]);
+      if(this.get("object.rows")){
+        this.get("object.rows").map(function(row) {
+          var responseRow = response.object.rows.filter(function(r) {
+            return r.id == row.id;
+          })[0];
+          if(responseRow){
+            for (var i = 0; i < overrides.length; i++) {
+              var field = overrides[i];
+              set(row, field, responseRow[field]);
+            }
           }
-        }
-      });
+        });
+      }
       // Set the object value
       set(this.get("object"), field, response.object[field]);
       this.set("object.updated", this.get("random").hex(10));
