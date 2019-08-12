@@ -37,6 +37,15 @@ export default Component.extend({
       }, () => {
       });
     },
+    addBlackRow: function() {
+      var row = { name: "", metric: {} };
+      var base = "/i2/dashboards/"+this.get("dashboard.sid")+"/objects/"+this.get("object.id");
+      this.get("ajax").post(base+"/rows", {row: row}).then((r) => {
+        this.get("object.rows").pushObject(r.object.rows[r.object.rows.length - 1]);
+      }, (e)=> {
+        this.get("toast").toast({response: e});
+      });
+    },
     setField: function(field, value) { this.saveField(field, value); },
     setKind: function(value) { this.saveField('kind', value); },
     setName: function(value) { this.saveField('name', value); },

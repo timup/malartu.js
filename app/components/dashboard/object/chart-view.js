@@ -18,8 +18,11 @@ export default Component.extend({
     var colorCount = colors.length;
     var type = chart.chartJSType(chart.get("object"), chart.get("object"));
     var datasets = [];
-    for (var i = 0; i < this.get("object.rows").length; i++) {
-      var row = this.get("object.rows")[i];
+    var rows = this.get("object.rows").filter(function(row) {
+      return row.metric.metric_id !== null;
+    });
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
       var data = chart.get("objectData.rows").filter(function(r) { return r.id == row.id; })[0];
       var colorInt = (i) % colorCount;
       var set = {
