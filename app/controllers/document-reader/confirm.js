@@ -218,7 +218,6 @@ export default Controller.extend({
 
   buildRowArray: function(row) {
     // TODO - abstract component creation to component service
-
     // Setup appended component context
     const context = this.getProperties("actions");
     context.parentController = this.parentController;
@@ -266,7 +265,6 @@ export default Controller.extend({
 
   mapRowDataToMetrics() {
     let self = this;
-
     this.rowsArray.forEach(row => {
       const metricKey = row.firstObject;
       const metric = this.mappedData.find(metric => {
@@ -313,8 +311,12 @@ export default Controller.extend({
     this.incrementProperty("editingRowIndex");
     const row = this.getEditingRow();
     if (row) {
-      const rowElement = this.getEditingRowElement();
-      this.selectRow(rowElement);
+      if (this.rowIsMapped(row)) {
+        this.selectNextRow()
+      } else {
+        const rowElement = this.getEditingRowElement();
+        this.selectRow(rowElement);
+      }
     } else {
       this.parentController.set("isMappingMetric", false);
     }
@@ -323,7 +325,6 @@ export default Controller.extend({
   setEditingTarget(target) {
     const targetCellIndex = target.closest("td").cellIndex;
     const targetRowIndex = target.closest("tr").rowIndex - 1; // subtract out the dom heading row index
-
     this.set("editingCellIndex", targetCellIndex);
     this.set("editingRowIndex", targetRowIndex);
   },
