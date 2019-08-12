@@ -10,10 +10,14 @@
           <div class="count"> {{user.notifications}} </div>
         {{/if}}
         <span style="{{if (gt user.notifications 0) (concat "color: " user.theme.html.primary)}}">
-          {{fa-icon "bell"}}
+          {{fa-icon "bell" prefix="far"}}
         </span>
       {{/link-to}}
-      <a href="#" {{action "signOut"}}>Sign Out</a>
+      {{#link-to "user.settings" class="settings hover"}}
+        <img src="{{user.user.logo}}" id="userLogo" onerror="this.src='https://s3.amazonaws.com/public.malartu.co/Malartu-U.png'">
+        {{user.user.first_name}}
+      {{/link-to}}
+      <a href="#" class="hover" {{action "signOut"}}>Sign Out</a>
     </div>
   {{else}}
     <div class="rightSide">

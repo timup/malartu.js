@@ -6,3 +6,11 @@
     margin: 20px 0px;
   }
 }
+.commandCenterTable {
+  td.tdAction {}
+  td img {
+    height: 25px; width: 25px;
+    cursor: pointer;
+    &:hover { opacity: 0.5; }
+  }
+}

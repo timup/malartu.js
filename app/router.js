@@ -10,6 +10,8 @@ Router.map(function() {
   this.route("admin", function() {
     this.route("customers/show", { path: "customers/:id" });
     this.route("customers");
+    this.route('schedules/show', { path: "schedules/:id"});
+    this.route('schedules');
   });
   this.route("alerts", function() {
     this.route("endpoint", function() {
@@ -22,7 +24,7 @@ Router.map(function() {
   this.route("document-reader", function() {
     this.route("confirm", { path: ":id/confirm" });
   });
-  this.route("home");
+  this.route("home", {path: "/"});
   this.route("invite");
   this.route("goals", function() {
     this.route("edit", { path: ":id/edit" });
@@ -31,6 +33,7 @@ Router.map(function() {
   });
   this.route("grouping");
   this.route("login");
+  this.route('notifications');
   this.route("plan");
   this.route("password", function() {
     this.route("forgot");
@@ -43,7 +46,9 @@ Router.map(function() {
   this.route("signup");
   this.route("snapshot", { path: "dashboards/:sid/s/:id" });
   this.route("team");
-  this.route('notifications');
+  this.route('user', function() {
+    this.route('settings');
+  });
 });
 
 export default Router;

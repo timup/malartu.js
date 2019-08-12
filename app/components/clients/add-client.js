@@ -5,6 +5,7 @@ import { inject as service } from '@ember/service';
 export default Component.extend({
   ajax: service(),
   user: service(),
+  toast: service(),
   didInsertElement: function() {
     this.get("ajax").request("/i2/client/plans").then((response) => {
       this.set("planID", response.plans[0].id);
@@ -42,13 +43,14 @@ export default Component.extend({
       if(trial && this.get("trialDays")) {
         data.trial = Number(trial.value);
         if(data.trial > this.get("trialDays")){
-          // TODO: toast
+          this.get('toast').toast({message: "Trial exceeds the limit"});
         }else{
           this.get("ajax").post("/i2/clients", data).then((response) => {
             this.set("allowed", true);
             this.get("clients").pushObject(response.client);
             this.send("addClient");
-          }, ()=> {
+          }, (e)=> {
+            this.get('toast').toast({response: e});
           });
         }
       }else{
@@ -61,7 +63,7 @@ export default Component.extend({
       }
     },
     updateSelected: function (planID) {
-      this.set("planID", planID);
+      this.set("planID", Number(planID));
     }
   },
 });

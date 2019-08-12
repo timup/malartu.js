@@ -7,3 +7,19 @@
     border: 1px solid $orange;
   }
 }
+.userSettings, .customerSettings {
+  .logo {
+    display: inline-block;
+    text-align: center;
+    img { width: 50px; height: 50px; display: block; margin-left: 4px; }
+    button { padding: 0px 5px;}
+    margin: 0px 25px 25px 0px;
+  }
+  .fields {
+    display: inline-block;
+    .options {
+      margin-top: 15px;
+    }
+  }
+  div { vertical-align: top; }
+}

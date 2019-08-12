@@ -2,7 +2,7 @@
   {{#if (view-helper 'read' user.account.view)}}
     <div class="containerElement">
       <div class="top" style="background-color: {{user.theme.html.primary}}">Client Details</div>
-      <table class="malartuTable full striped">
+      <table class="malartuTable commandCenterTable full striped">
         <thead>
           <tr>
             <th>Icon </th>
@@ -18,7 +18,12 @@
           {{#if (gt clients.length 0)}}
             {{#each clients as |client|}}
               <tr class="center">
-                <td></td>
+                <td>
+                  <a href="#" class="tdAction" {{action "chooseFile" client.id}}>
+                    <img src="{{client.logo}}" onerror="this.src='https://s3.amazonaws.com/public.malartu.co/Malartu-U.png'">
+                  </a>
+                  <input type="file" style="display:none" id="logo{{client.id}}" onchange={{action (action "uploadLogo" client) value="target"}}>
+                </td>
                 <td>{{client.name}}</td>
                 <td>{{client.plan.name}}</td>
                 <td>{{if client.active "Active" "Deactivated"}}</td>

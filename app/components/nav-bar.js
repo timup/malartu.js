@@ -27,7 +27,10 @@ export default Component.extend({
 
     channel.on('notification', (response)=> {
       component.user.addNotification(1);
-      console.log('notification', response);
     });
+  },
+  replaceUserLogo: function() {
+    var logo = document.getElementById("userLogo");
+    logo.src = "/assets/images/Malartu-U.png";
   },
 });

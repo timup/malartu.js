@@ -1,0 +1,20 @@
+{{#malartu-page
+  title=model.schedule.integration
+  fullWidth=true
+}}
+  {{#malartu-layout as |layout|}}
+    {{#layout.section fullWidth=true}}
+      {{#if schedule.active}}
+        {{malartu-banner text="This schedule is active" status="success" withinContentContainer=true}}
+      {{else}}
+        {{malartu-banner text="This schedule is inactive" status="warning" withinContentContainer=true}}
+      {{/if}}
+    {{/layout.section}}
+
+    {{#layout.section fullWidth=true}}
+      {{#if model.schedule.customer_id}}
+        {{#link-to "admin.customers/show" model.schedule.customer_id}}Customer {{model.schedule.customer_id}}{{/link-to}}
+      {{/if}}
+    {{/layout.section}}
+  {{/malartu-layout}}
+{{/malartu-page}}

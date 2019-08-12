@@ -102,11 +102,9 @@ export default Component.extend({
       },
       options: opts
     });
-    console.log(datasets, labels);
     this.set("chart", chart);
   },
   changeFor: function(chart, row, set) {
-    console.log(chart.get("object.kind"), row);
     if(chart.get("object.kind") == "scatter"){
       set.pointStyle = 'circle';
       set.showLine = false;

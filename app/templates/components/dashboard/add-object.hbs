@@ -9,18 +9,22 @@
   {{#if editor}}
     {{metric-editor editingMetric=editingMetric stopEditing=(action "stopEditor")}}
   {{else}}
-    {{#if (eq step.name "Custom Metric")}}
-      <a href="#" {{action "startEditor" "custom" bubbles=false}}> + Create Custom Metric</a>
-    {{else if (eq step.name "User Defined Metric")}}
-      <a href="#" {{action "startEditor" "user_defined" bubbles=false}}> + Create User Defined Metric</a>
+    {{#if (not stepFilter)}}
+      {{#if (eq step.name "Custom Metric")}}
+        <a href="#" {{action "startEditor" "custom" bubbles=false}}> + Create Custom Metric</a>
+      {{else if (eq step.name "User Defined Metric")}}
+        <a href="#" {{action "startEditor" "user_defined" bubbles=false}}> + Create User Defined Metric</a>
+      {{/if}}
     {{/if}}
 
     {{#each elements as |element|}}
       {{#if element.integration}}
+        <!-- element.integration -->
         <a href="#" class="element integration" {{action "stepToIntegration" element}}>
           <img src="{{asset-helper integration=element.integration}}" alt="{{element.name}}">
         </a>
       {{else if element.kind}}
+        <!-- element.kind -->
         <a href="#" class="element {{element.kind}}" {{action "stepToMetric" element}}>
           {{#if (eq element.kind "section")}}
             {{fa-icon "angle-double-right"}}&nbsp;
@@ -38,6 +42,7 @@
         </a>
       {{else if (or element.custom element.user_defined)}}
         {{#if (or (eq step.name "Custom Metric") (eq step.name "User Defined Metric"))}}
+          <!-- Custom Metric / User Defined Metric -->
           <a href="#" class="element custom" {{action "stepToMetric" element}}>
             {{element.name}}
             <div class="actions">
@@ -62,7 +67,14 @@
             </div>
           </a>
         {{/if}}
+      {{else if (and element.customer_id element.plan_id)}}
+        <!-- Clients -->
+        <a href="#" class="element section" {{action "stepToClient" element}}>
+          {{fa-icon "angle-double-right"}}&nbsp;
+          {{element.name}}
+        </a>
       {{else}}
+        <!-- else -->
         <a href="#" class="element {{element.type}}" {{action "stepTo" element}}>
           {{#if (eq element.type "block")}}
             <div class="icon" style="color: {{user.theme.html.primary}}">{{fa-icon element.icon}}</div>
