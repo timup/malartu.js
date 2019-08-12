@@ -21,13 +21,14 @@
 
 // styles for added data-table "selected" state
 .Malartu-DataTable__TableRow {
-  &.selected .Malartu-DataTable__Cell {
+  &.Malartu-DataTable__TableRow--selected .Malartu-DataTable__Cell {
     @include breakpoint-after($breakpoint) {
-      background: color('sky', 'lighter');
+      @include state(selected);
     }
   }
 
-  &.selected .Malartu-DataTable__Cell--fixed {
-    border-left: border(dark);
+  &.Malartu-DataTable__TableRow--selected .Malartu-DataTable__Cell--fixed {
+    @include state(focused);
+    @include state(selected);
   }
 }

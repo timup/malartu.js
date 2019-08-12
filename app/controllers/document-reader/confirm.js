@@ -67,6 +67,8 @@ export default Controller.extend({
       newButton.appendTo(cellContent);
       // 3. profit
       this.updateRows(cellContent);
+      this.unselectEditedRow();
+
       // this.parentController.set("isMappingMetric", false);
     },
 
@@ -120,36 +122,23 @@ export default Controller.extend({
       this.updateRows(event.target.value);
     },
 
-    selectMetric(button) {
-      this.get("controller").setEditingTarget(button.element);
-      this.get("parentController").send("selectMetric");
-      
-      // set row as selecting metric
-      const row = button.element.closest('.Malartu-DataTable__TableRow')
-      const context = this.getProperties("actions");
-      context.parentController = this.parentController;
-      context.controller = this.controller;
-      let selectedTemplate = `{{malartu-button 
-                                  plain=true 
-                                  text="..." 
-                                  onClick=(action "selectMetric" this)
-                                }}`;
-      let selected = this.controller.componentService.render(
-        selectedTemplate,
-        context
-      );
-      const cellContent = document.createElement("span");
-      selected.appendTo(cellContent);
-      this.controller.updateRows(cellContent);
-      row.classList.add('selected');
-    },
-
     markAllBudget() {
       console.log("mark all budget");
     },
 
     removeDocument() {
       this.send("resetDocumentReader");
+    },
+
+    selectMetric(target) {
+      // unselect any editing rows
+      this.controller.unselectEditedRow();
+      // mark the editing target
+      this.get("controller").setEditingTarget(target.element);
+      // open the metric browser
+      this.get("parentController").send("selectMetric");
+      // set row as selected
+      this.controller.selectRow(target);
     }
   },
 
@@ -181,6 +170,22 @@ export default Controller.extend({
   rowsArray: computed("rows", function() {
     return this.buildRowsArray(this.get("rows"));
   }),
+
+  addSelectButtonToRow(row) {
+    const context = this.getProperties("actions");
+    context.parentController = this.parentController;
+    context.controller = this;
+    // Add select metric button to rows array
+    const buttonTemplate = `{{malartu-button 
+                              plain=true 
+                              text="select" 
+                              onClick=(action "selectMetric" this)
+                            }}`;
+    const button = this.componentService.render(buttonTemplate, context);
+    const cellContent = document.createElement("span");
+    button.appendTo(cellContent);
+    row.replace(1, 0, A([cellContent]));
+  },
 
   allRowsMapped() {
     return this.rowsArray.every(row => {
@@ -247,6 +252,12 @@ export default Controller.extend({
     return this.rowsArray.objectAt(this.editingRowIndex);
   },
 
+  getEditingRowElement() {
+    return document.querySelector(".Malartu-DataTable__Table").rows[
+      this.editingRowIndex + 1 // plus one to skip the header
+    ];
+  },
+
   mapRowDataToMetrics() {
     let self = this;
 
@@ -281,6 +292,18 @@ export default Controller.extend({
     });
   },
 
+  selectRow(target) {
+    const row = target.element.closest(".Malartu-DataTable__TableRow");
+    const context = this.getProperties("actions");
+    context.parentController = this.parentController;
+    let selectedTemplate = `{{malartu-button plain=true text="..." onClick=(action "selectMetric" this)}}`;
+    let selected = this.componentService.render(selectedTemplate, context);
+    const cellContent = document.createElement("span");
+    selected.appendTo(cellContent);
+    this.updateRows(cellContent);
+    row.classList.add("Malartu-DataTable__TableRow--selected");
+  },
+
   setEditingTarget(target) {
     const targetCellIndex = target.closest("td").cellIndex;
     const targetRowIndex = target.closest("tr").rowIndex - 1; // subtract out the dom heading row index
@@ -291,6 +314,22 @@ export default Controller.extend({
 
   validateMappedData() {
     return this.allRowsMapped();
+  },
+
+  unselectEditedRow() {
+    const row = this.getEditingRow();
+    if (row) {
+      const rowElement = this.getEditingRowElement();
+      rowElement.classList.remove("Malartu-DataTable__TableRow--selected");
+
+      if (this.rowIsMapped(row)) {
+        return;
+      } else {
+        this.addSelectButtonToRow(row);
+      }
+    } else {
+      return;
+    }
   },
 
   updateRows(value) {
