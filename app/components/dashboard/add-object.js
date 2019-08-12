@@ -109,7 +109,7 @@ export default Component.extend({
         params = "?report="+element.report+"&name="+element.name+"&source="+element.source;
         if(element.filter){ params = params+"&filter="+element.filter; }
         element.url = this.withFilter("/i2/"+element.source+"/columns"+params);
-        this.get("ajax").request(element.url+params).then((response) => {
+        this.get("ajax").request(element.url).then((response) => {
           var step = {name: element.name, url: element.url, elements: response.metrics};
           this.set("step", step);
           this.get("steps").pushObject(step);
