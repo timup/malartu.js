@@ -27,6 +27,7 @@ Router.map(function() {
   this.route("goals", function() {
     this.route("edit", { path: ":id/edit" });
     this.route("alerts", {path: ":id/alerts"});
+    this.route("alerts/schedule");
   });
   this.route("grouping");
   this.route("login");
