@@ -1,0 +1,14 @@
+{{#malartu-page
+  title="Schedules"
+  fullWidth=true
+}}
+  {{#malartu-layout as |layout|}}
+    {{#layout.section fullWidth=true}}
+      {{malartu-resource-list
+        items=scheduleList
+        itemComponent="malartu-resource-list/notification-item"
+        onItemClick=(action "viewSchedule")
+      }}
+    {{/layout.section}}
+  {{/malartu-layout}}
+{{/malartu-page}}
