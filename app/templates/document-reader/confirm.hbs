@@ -18,7 +18,7 @@
 
   {{#layout.section}}
     {{#malartu-card 
-      title="Read metrics"
+      title="Read document data"
       headerActions=(array
         (hash
           text="Mark all budget"
@@ -58,5 +58,6 @@
   primaryAction=(hash
     text="Confirm document data"
     onAction=(action "confirmDocumentData")
+    loading=confirmButtonLoading
   )
 }}

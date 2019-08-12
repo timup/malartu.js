@@ -3,8 +3,15 @@ import { inject as service } from "@ember/service";
 import { inject as controller } from "@ember/controller";
 import { computed } from "@ember/object";
 import { A } from "@ember/array";
+import { later } from "@ember/runloop";
 
-const fileUpload = "/assets/images/file-upload.svg";
+const fileUpload = "/assets/images/upload.svg";
+
+function elementLookup(selector) {
+  return computed(function() {
+    return this.element.querySelector(selector);
+  });
+}
 
 export default Controller.extend({
   ajax: service(),
@@ -19,6 +26,7 @@ export default Controller.extend({
   mappedData: null,
   mappingColumnIndex: 1,
   showingErrors: false,
+  confirmButtonLoading: false,
 
   actions: {
     addMetric(metric) {
@@ -63,6 +71,7 @@ export default Controller.extend({
       this.parentController.set("isMappingMetric", false);
     },
     confirmDocumentData() {
+      this.set('confirmButtonLoading', true);
       // validate all metrics mapped
       const valid = this.validateMappedData();
 
@@ -73,13 +82,13 @@ export default Controller.extend({
         this.ajax
           .post(`/i2/documents/${this.model.id}`, { data: this.mappedData })
           .then(response => {
-
             // TODO - success callback for confirmed doc data
-
+            this.set('confirmButtonLoading', false);
             console.log(response);
           });
       } else {
         this.displayErrors();
+        this.set('confirmButtonLoading', false);
       }
     },
     dataIncorrect() {
@@ -196,7 +205,15 @@ export default Controller.extend({
     return row;
   },
   displayErrors() {
-    this.set("showingErrors", true);
+    if (this.showingErrors) {
+      this.set("showingErrors", false);
+      let self = this;
+      later(function() {
+        self.set("showingErrors", true);
+      }, 100);
+    } else {
+      this.set("showingErrors", true);
+    }
   },
   getEditingRow() {
     return this.rowsArray.objectAt(this.editingRowIndex);
