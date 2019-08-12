@@ -44,6 +44,8 @@ export function assetHelper(params, hash) {
       return '/assets/images/xero.png';
     case 'zapier':
       return '/assets/images/zapier.png';
+    case 'Malartu-U':
+      return '/assets/images/Malartu-U.png';
   }
   return '';
 }

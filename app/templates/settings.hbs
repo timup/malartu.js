@@ -5,30 +5,37 @@
   {{#malartu-layout as |layout|}}
     {{#if (eq user.filter null)}}
       {{#layout.section fullWidth=true}}
-        <div class="containerElement">
+        <div class="containerElement customerSettings">
           <div class="top" style="background-color: {{user.theme.html.primary}}">Settings</div>
           <div class="body padded">
-            {{#if user.customer.subdomain}}
-              <div class="section">
-                Subdomain: <input type="text" disabled class="malartu-input" value="{{user.customer.subdomain}}">
-              </div>
-            {{/if}}
-            <div class="section">
-              Timezone:
-              <select class="malartu-input" name="timezone" onchange={{action (action "updateCustomer" "timezone") value="target.value"}}>
-                {{#each timezones.all as |timezone|}}
-                  <option value="{{timezone}}" selected={{eq user.customer.timezone timezone}}>{{timezone}}</option>
-                {{/each}}
-              </select>
+            <div class="logo">
+              <img src="{{user.customer.logo}}" onerror="this.src='https://s3.amazonaws.com/public.malartu.co/Malartu-U.png'">
+              <button type="button" class="mbtn white" {{action "chooseFile"}}>Upload</button>
+              <input type="file" style="display:none" id="logo" onchange={{action "upload" value="target"}}>
             </div>
+            <div class="fields">
+              {{#if user.customer.subdomain}}
+                <div class="section">
+                  Subdomain: <input type="text" disabled class="malartu-input" value="{{user.customer.subdomain}}">
+                </div>
+              {{/if}}
+              <div class="section">
+                Timezone:
+                <select class="malartu-input" name="timezone" onchange={{action (action "updateCustomer" "timezone") value="target.value"}}>
+                  {{#each timezones.all as |timezone|}}
+                    <option value="{{timezone}}" selected={{eq user.customer.timezone timezone}}>{{timezone}}</option>
+                  {{/each}}
+                </select>
+              </div>
 
-            <div class="section">
-              Your Week:
-              <select class="malartu-input" name="timezone" onchange={{action (action "updateCustomer" "week") value="target.value"}}>
-                <option value=0 selected={{eq user.customer.week 0}}>Monday to Sunday</option>
-                <option value=1 selected={{eq user.customer.week 1}}>Sunday to Saturday</option>
-                <option value=2 selected={{eq user.customer.week 2}}>Saturday to Friday</option>
-              </select>
+              <div class="section">
+                Your Week:
+                <select class="malartu-input" name="timezone" onchange={{action (action "updateCustomer" "week") value="target.value"}}>
+                  <option value=0 selected={{eq user.customer.week 0}}>Monday to Sunday</option>
+                  <option value=1 selected={{eq user.customer.week 1}}>Sunday to Saturday</option>
+                  <option value=2 selected={{eq user.customer.week 2}}>Saturday to Friday</option>
+                </select>
+              </div>
             </div>
           </div>
         </div>

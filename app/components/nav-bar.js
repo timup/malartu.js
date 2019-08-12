@@ -29,4 +29,8 @@ export default Component.extend({
       component.user.addNotification(1);
     });
   },
+  replaceUserLogo: function() {
+    var logo = document.getElementById("userLogo");
+    logo.src = "/assets/images/Malartu-U.png";
+  },
 });
