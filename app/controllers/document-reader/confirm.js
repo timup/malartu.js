@@ -71,7 +71,7 @@ export default Controller.extend({
         const cellContent = document.createElement("span");
         newButton.appendTo(cellContent);
         // 3. profit
-        this.updateRows(cellContent);
+        row.replace(this.mappingColumnIndex, 1, A([cellContent]))
         this.unselectEditedRow();
         this.selectNextRow();
       }
@@ -110,7 +110,6 @@ export default Controller.extend({
       this.controller.setEditingTarget(this.element);
       const row = this.controller.getEditingRow();
       const mappedData = this.controller.mappedData;
-
       if (this.controller.rowIsMapped(row)) {
         const metricKey = row.firstObject;
         const mappedMetric = mappedData.find(mapping => {
@@ -128,7 +127,7 @@ export default Controller.extend({
     },
 
     markAllBudget() {
-      console.log("mark all budget");
+      this.markAllRowsBudget();
     },
 
     removeDocument() {
@@ -190,7 +189,8 @@ export default Controller.extend({
     const button = this.componentService.render(buttonTemplate, context);
     const cellContent = document.createElement("span");
     button.appendTo(cellContent);
-    this.updateRows(cellContent);
+    // this.updateRows(cellContent);
+    row.replace(this.mappingColumnIndex, 1, A([cellContent]))
   },
 
   allRowsMapped() {
@@ -199,7 +199,7 @@ export default Controller.extend({
     });
   },
 
-  buildRowsArray: function(rows) {
+  buildRowsArray(rows) {
     const self = this;
     if (
       this.get("dates") &&
@@ -216,7 +216,7 @@ export default Controller.extend({
     return rowsArray;
   },
 
-  buildRowArray: function(row) {
+  buildRowArray(row) {
     // TODO - abstract component creation to component service
     // Setup appended component context
     const context = this.getProperties("actions");
@@ -231,13 +231,13 @@ export default Controller.extend({
     const button = this.componentService.render(buttonTemplate, context);
     const cellContent = document.createElement("span");
     button.appendTo(cellContent);
-    row.replace(1, 0, A([cellContent]));
+    row.replace(this.mappingColumnIndex, 0, A([cellContent]));
     // Add budget checkbox to rows array
     const checkBoxTemplate = `{{malartu-checkbox onChange=(action 'handleBudgetCheck' row)}}`;
     const checkBox = this.componentService.render(checkBoxTemplate, context);
     const cellContent2 = document.createElement("span");
     checkBox.appendTo(cellContent2);
-    row.replace(2, 0, A([cellContent2]));
+    row.replace(this.budgetColumnIndex, 0, A([cellContent2]));
     return row;
   },
 
@@ -280,6 +280,35 @@ export default Controller.extend({
     });
   },
 
+  markAllRowsBudget() {
+    const rowsArray = this.rowsArray;
+    const self = this;
+    rowsArray.forEach(function(row) {
+      const context = self.getProperties("actions");
+      context.parentController = self.parentController;
+      context.controller = self;
+      const checkBoxTemplate = `{{malartu-checkbox checked=true onChange=(action 'handleBudgetCheck' row)}}`;
+      const checkBox = self.componentService.render(checkBoxTemplate, context);
+      const cellContent = document.createElement("span");
+      checkBox.appendTo(cellContent);
+      row.replaceContent(self.budgetColumnIndex, 1, A([cellContent]));
+      self.markRowAsBudget(row);
+    });
+  },
+
+  markRowAsBudget(row) {
+    const mappedData = this.mappedData;
+    if (this.rowIsMapped(row)) {
+      const metricKey = row.firstObject;
+      const mappedMetric = mappedData.find(mapping => {
+        return mapping.title === metricKey;
+      });
+      mappedMetric.metric.budget = true;
+    } else {
+      return;
+    }
+  },
+
   rowIsBudget(row) {
     const cell = row.objectAt(this.budgetColumnIndex);
     const input = cell.getElementsByTagName("input")[0];
@@ -299,11 +328,13 @@ export default Controller.extend({
   selectRow(row) {
     const context = this.getProperties("actions");
     context.parentController = this.parentController;
+    context.controller = this;
     let selectedTemplate = `{{malartu-button plain=true text="..." onClick=(action "selectMetric" this)}}`;
     let selected = this.componentService.render(selectedTemplate, context);
     const cellContent = document.createElement("span");
     selected.appendTo(cellContent);
-    this.updateRows(cellContent);
+    this.getEditingRow()
+        .replace(this.mappingColumnIndex, 1, A([cellContent]));
     row.classList.add("Malartu-DataTable__TableRow--selected");
   },
 
@@ -312,7 +343,7 @@ export default Controller.extend({
     const row = this.getEditingRow();
     if (row) {
       if (this.rowIsMapped(row)) {
-        this.selectNextRow()
+        this.selectNextRow();
       } else {
         const rowElement = this.getEditingRowElement();
         this.selectRow(rowElement);
