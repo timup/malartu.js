@@ -1,9 +1,11 @@
 {{text-editor/option-bar
   handleSelect=(action "onSelect")
+  class="optionBar"
 }}
 {{text-editor/content-editable
   id=contentID
   handleChange=(action "onChange")
   contenteditable=true
+  class="contentEditable"
   text=text
 }}

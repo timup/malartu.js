@@ -97,6 +97,30 @@
       }
     }
   }
+
+  .contentEditable {
+    background-color: white;
+    border: 1px solid $lightgray;
+    border-radius: $borderRadius;
+  }
+  .optionBar {
+    height: 30px;
+    button {
+      border: 1px solid $lightgray;
+      color: $gray;
+      padding: 5px 5px;
+      cursor: pointer; /* Pointer/hand icon */
+      float: left; /* Float the buttons side by side */
+      &:hover{
+        background-color: rgba(200,200,200,0.2)
+      }
+    }
+  }
+}
+.malartuObject, .contentEditable {
+  h1 { font-size: 25px; line-height: 25px; }
+  h2 { font-size: 22px; line-height: 22px; }
+  h3 { font-size: 16px; line-height: 16px; }
 }
 
 .permissionView{
