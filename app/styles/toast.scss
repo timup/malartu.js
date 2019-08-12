@@ -2,11 +2,12 @@
   position: fixed;
   right: 5%;
   top: 15%;
+
   .toast {
     position: relative;
     background-color: black;
     color: white;
-    border-radius: $borderRadius;
+    border-radius: border-radius();
     padding: 10px 20px;
     z-index: $zindex2;
     margin: 0px 0px 20px 0px;

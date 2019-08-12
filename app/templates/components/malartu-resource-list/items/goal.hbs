@@ -1,0 +1,96 @@
+{{#malartu-resource-list/item
+  itemId=itemId
+  url=item.url
+  accessibilityLabel=accessibilityLabel
+  shortcutActions= (array
+    (hash
+      text="Edit"
+      onAction=(action "edit" item.id)
+    )
+  )
+}}
+  {{#malartu-stack alignment="top" distribution="fillEvenly" spacing="loose" as |stack|}}
+
+    {{!-- .Malartu-Stack-Item__withMinWidth sets a min width for consistent alignment --}}
+    {{#stack.item class="Malartu-Stack-Item__withMinWidth"}}
+      {{malartu-heading text=item.name tagName="h3"}}
+      {{malartu-text-style
+        variation="subdued"
+        text=item.metric_uid
+      }}
+    {{/stack.item}}
+
+    {{#stack.item}}
+      {{#malartu-stack vertical=true spacing="extraTight"}}
+        {{malartu-subheading text="Previous"}}
+        {{malartu-text-style text=previous variation=previousSign}}
+      {{/malartu-stack}}
+    {{/stack.item}}
+
+    {{#stack.item}}
+      {{malartu-subheading text=(concat (capitalize item.display_increment) " goal") tagName="h3"}}
+
+      {{!-- TODO - clean up this logic --}}
+      {{#if (eq item.operator "greater")}}
+        {{#malartu-stack spacing="extraTight" vertical=true as |stack|}}
+          {{#stack.item}}
+            {{#malartu-stack alignment="center" distribution="leading" spacing="extraTight" wrap=false}}
+              {{malartu-icon source="thumbs-up_minor" color="sky"}}
+              {{malartu-icon source="caret-up_minor" color="green"}} 
+              {{malartu-text-style variation="positive" text=item.green}}
+            {{/malartu-stack}}
+          {{/stack.item}}
+          {{#stack.item}}
+            {{#malartu-stack alignment="center" distribution="leading" spacing="extraTight" wrap=false}}
+              {{malartu-icon source="thumbs-down_minor" color="sky"}}
+              {{malartu-icon source="caret-down_minor" color="red"}} 
+              {{malartu-text-style variation="negative" text=item.red}}
+            {{/malartu-stack}}
+          {{/stack.item}}
+        {{/malartu-stack}}
+      {{else}}
+        {{#malartu-stack spacing="extraTight" vertical=true as |stack|}}
+          {{#stack.item}}
+            {{#malartu-stack distribution="leading" spacing="extraTight" wrap=false}}
+              {{malartu-icon source="thumbs-up_minor" color="sky"}}
+              {{malartu-icon source="caret-down_minor" color="green"}} 
+              {{malartu-text-style variation="positive" text=item.green}}
+            {{/malartu-stack}}
+          {{/stack.item}}
+          {{#stack.item}}
+            {{#malartu-stack distribution="leading" spacing="extraTight" wrap=false}}
+              {{malartu-icon source="thumbs-down_minor" color="sky"}}
+              {{malartu-icon source="caret-up_minor" color="red"}} 
+              {{malartu-text-style variation="negative" text=item.red}}
+            {{/malartu-stack}}
+          {{/stack.item}}
+        {{/malartu-stack}}
+      {{/if}}
+    {{/stack.item}}
+
+    {{!-- .Malartu-Stack-Item__withMinWidth sets a min width for consistent alignment --}}
+    {{#stack.item class="Malartu-Stack-Item__withMinWidth"}}
+      {{#malartu-stack vertical=true spacing="extraTight"}}
+        {{malartu-subheading text="Alerts" tagName="h3"}}
+        {{#malartu-stack alignment="fill" spacing="extraTight" as |stack|}}
+
+          {{#if item.alerts}}
+            {{#each item.alerts as |alert|}}
+              {{#stack.item}}
+                {{malartu-avatar 
+                  customer=false
+                  name=alert.name 
+                  initials=(trim-string alert.name 0 1) 
+                  size="small"
+                }}
+              {{/stack.item}}
+            {{/each}}
+          {{else}}
+           {{malartu-text-style text="No alerts set" variation="subdued"}}
+          {{/if}}
+        {{/malartu-stack}}
+      {{/malartu-stack}}
+    {{/stack.item}}
+    
+  {{/malartu-stack}}
+{{/malartu-resource-list/item}}

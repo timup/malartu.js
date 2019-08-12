@@ -1,4 +1,5 @@
 "use strict";
+// eslint-disable-next-line
 Object.defineProperty(exports, "__esModule", { value: true });
 var Rect = /** @class */ (function () {
     function Rect(_a) {
@@ -27,6 +28,7 @@ var Rect = /** @class */ (function () {
     });
     return Rect;
 }());
+// eslint-disable-next-line
 exports.Rect = Rect;
 function getRectForNode(node) {
     if (!(node instanceof Element)) {
@@ -43,4 +45,5 @@ function getRectForNode(node) {
         height: rect.height,
     });
 }
+// eslint-disable-next-line
 exports.getRectForNode = getRectForNode;

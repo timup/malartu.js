@@ -1,0 +1,27 @@
+<div class="Malartu-Modal-Dialog__Modal {{if large 'Malartu-Modal-Dialog--sizeLarge' ''}}">
+  {{#if title}}
+    {{#malartu-modal/header 
+      onClose=onClose
+    }}
+      {{title}}
+    {{/malartu-modal/header}}
+  {{else}}
+    {{malartu-modal/close-button onClose=onClose title=false}}
+  {{/if}}
+  
+  <div class="Malartu-Modal__BodyWrapper">
+    <div class="Malartu-Modal__Body">
+      {{yield}}
+    </div>
+  </div>
+  
+
+  {{#if (or footer primaryAction secondaryActions)}}
+    {{#malartu-modal/footer 
+      primaryAction=primaryAction 
+      secondaryActions=secondaryActions
+    }}
+      {{footer}}
+    {{/malartu-modal/footer}}
+  {{/if}}
+</div>

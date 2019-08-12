@@ -1,0 +1,29 @@
+{{#if open}}
+  {{#transition-group transitionClass="Malartu-Modal-Dialog"}}
+    {{#malartu-modal/dialog 
+      onClose=onClose 
+      large=large 
+      title=title
+      primaryAction=primaryAction
+      secondaryActions=secondaryActions
+    }}
+      {{#if loading }}
+        {{#malartu-modal/section}}
+          <div class="Malartu-Modal__Spinner ">
+            {{malartu-spinner}}
+          </div>
+        {{/malartu-modal/section}}
+      {{else}}
+        {{#if sectioned}}
+          {{#malartu-modal/section}}
+            {{yield}}
+          {{/malartu-modal/section}}
+        {{else}}
+          {{yield}}
+        {{/if}}
+      {{/if}}
+    {{/malartu-modal/dialog}}
+    
+  {{/transition-group}}
+  {{malartu-backdrop onClick=onClose }}
+{{/if}}

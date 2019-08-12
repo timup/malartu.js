@@ -1,3 +1,5 @@
+@import "ember-basic-dropdown";
+
 @import "colors";
 @import "variables";
 @import "buttons";
@@ -32,8 +34,8 @@
 @import "toast";
 @import "tooltip";
 
-@import url(https://fonts.googleapis.com/css?family=Lato:900,700,400,300);
-$font-primary: 'Lato', sans-serif;
+// @import url(https://fonts.googleapis.com/css?family=Lato:900,700,400,300);
+// $font-primary: 'Lato', sans-serif;
 
 .outlet {
   // padding: 15px 2%; // no padding so other elements don't have to deal with it

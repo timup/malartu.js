@@ -329,6 +329,8 @@ export default Component.extend({
   ).readOnly(),
 
   /**
+   * Malartu - method experiment
+   * 
    * @property onCellContentDidChange
    * @type {Function}
    * @public

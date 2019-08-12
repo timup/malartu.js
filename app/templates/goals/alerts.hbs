@@ -1,0 +1,35 @@
+{{#malartu-modal 
+  title="Alerts"
+  onClose=(action "closeModal")
+  open=modalOpen
+}}
+
+  {{malartu-resource-list
+    resourceName=(hash
+      singular="alert"
+      plural="alerts"
+    )
+    items=model
+    itemComponent="malartu-resource-list/items/alert"
+    selectedItems=selectedItems
+    onSelectionChange=(action (mut selectedItems))
+    promotedBulkActions=(array
+      (hash
+        content="Delete alerts"
+        onAction=(action "consoleLog" "delete goals")
+      )
+    )
+    bulkActions=(array
+      (hash
+        text="Add alerts"
+        onAction=(action "consoleLog" "add alerts")
+      )
+      (hash
+        text="Disable alerts"
+        onAction=(action "consoleLog" "delete goals")
+      )
+    )
+    shortcutAction=(action "editAlert")
+  }}
+
+{{/malartu-modal}}

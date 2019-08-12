@@ -45,7 +45,6 @@ export default Route.extend({
     const controller = this.controllerFor('document-reader.confirm');
 
     while (model.status !== "read") {
-      console.log("data task");
       yield timeout(1000);
       let newModel = yield this.get("store").findRecord("document", model.id);
       parentController.set("status", newModel.status);

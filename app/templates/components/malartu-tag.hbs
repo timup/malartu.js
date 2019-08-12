@@ -1,0 +1,22 @@
+<span data-test-tag-text title={{tagText}} class="Malartu-Tag__TagText">
+  {{#if hasBlock}}
+    {{yield}}
+  {{else}}
+    {{text}}
+  {{/if}}
+</span>
+
+<button
+  data-test-tag-button
+  type="button"
+  class="Malartu-Tag__Button"
+  aria-label={{buttonLabel}}
+  disabled={{disabled}}
+  onclick={{action onRemove}}
+  onmouseup={{action handleMouseUpByBlurring}}
+>
+  {{malartu-icon
+    data-test-tag-button-icon=true
+    source="cancel-small_minor"
+  }}
+</button>

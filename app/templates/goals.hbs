@@ -11,17 +11,67 @@
     secondaryActions=(array
       (hash
         icon="clock_minor"
-        text="Adjust alert schedule"
-        onAction=(action "showAlertSchedule")
+        text="Edit alert schedule"
+        onAction=(transition-to "goals.alerts/schedule")
+        disabled=(not goals)
       )
     )
   }}
     {{#malartu-layout as |layout|}}
       {{#layout.section}}
-        {{#malartu-card}}
-          <p>Section content goes here</p>
-        {{/malartu-card}}
+        {{#if goals}}
+          {{#malartu-card}}
+            {{malartu-resource-list
+              resourceName=(hash
+                singular="goal"
+                plural="goals"
+              )
+              items=goals
+              itemComponent="malartu-resource-list/items/goal"
+              selectedItems=selectedItems
+              onSelectionChange=(action (mut selectedItems))
+              promotedBulkActions=(array
+                (hash
+                  content="Delete goals"
+                  onAction=(action "consoleLog" "delete goals")
+                )
+              )
+              bulkActions=(array
+                (hash
+                  text="Add alerts"
+                  onAction=(action "consoleLog" "add alerts")
+                )
+                (hash
+                  text="Disable alerts"
+                  onAction=(action "consoleLog" "delete goals")
+                )
+              )
+              shortcutAction=(action "editGoal")
+            }}
+          {{/malartu-card}}
+        {{else}}
+          {{malartu-empty-state
+            heading="This is the goals empty state heading text"
+            image=emptyGoalsImage
+            text="Sure is nice to have some goals in life"
+            action=(hash
+              text="Add a goal"
+              onAction=(action "consoleLog" "add a goal action")
+            )
+          }}
+        {{/if}}
+
+        {{#malartu-footer-help}}
+          Learn how to create new goals in the 
+          {{malartu-button 
+            text="Malartu University" 
+            onClick=(transition-to 'dashboard') 
+            plain=true
+          }}
+        {{/malartu-footer-help}}
       {{/layout.section}}
     {{/malartu-layout}}
   {{/malartu-page}}
+  {{outlet}}
 </div>
+

@@ -56,7 +56,7 @@ export default Component.extend({
    * @default null
    * @public
    */
-  // eslint-disable-next-line smile-ember/order-in-components
+  // eslint-disable-next-line
   id: null,
 
   /**

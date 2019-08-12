@@ -1,0 +1,33 @@
+{{#malartu-text-container}}
+  {{malartu-display-text data-test-empty-state-heading=true size="medium" text=heading}}
+  <div data-test-empty-state-content class="Malartu-EmptyState__Content">
+    {{#if hasBlock}}
+      {{yield}}
+    {{else}}
+      {{text}}
+    {{/if}}
+  </div>
+{{/malartu-text-container}}
+
+{{#if action}}
+  <div class="Malartu-EmptyState__Actions">
+    {{#malartu-stack data-test-empty-state-actions=true alignment="center" as |stack|}}
+      {{malartu-button
+        primary=true
+        size="large"
+        text=action.text
+        onClick=(action action.onAction)
+      }}
+
+      {{#if secondaryAction}}
+        {{#stack.item}}
+          {{malartu-button
+            plain=true
+            text=secondaryAction.text
+            onClick=(action secondaryAction.onAction)
+          }}
+        {{/stack.item}}
+      {{/if}}
+    {{/malartu-stack}}
+  </div>
+{{/if}}

@@ -1,0 +1,13 @@
+<div class="Malartu-FooterHelp__Content">
+  <div class="Malartu-FooterHelp__Icon">
+    {{malartu-icon source="question-mark_major_monotone" color="teal" backdrop=true}}
+  </div>
+
+  <div class="Malartu-FooterHelp__Text">
+    {{#if hasBlock}}
+      {{yield}}
+    {{else}}
+      {{text}}
+    {{/if}}
+  </div>
+</div>

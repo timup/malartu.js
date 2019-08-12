@@ -1,0 +1,33 @@
+{{!-- TODO: add scroll support here when `polaris-scrollable` is available. --}}
+
+<button
+  class={{itemClasses}}
+  disabled={{disabled}}
+  onclick={{action onAction}}
+>
+  <div class="Malartu-ActionList__Content">
+    {{#if icon}}
+      <div class="Malartu-ActionList__Image">
+        {{malartu-icon source=icon}}
+      </div>
+    {{else if image}}
+      <div
+        role="presentation"
+        class="Malartu-ActionList__Image"
+        style={{imageBackgroundStyle}}
+      >
+      </div>
+    {{/if}}
+
+    <div class="Malartu-ActionList__Text">
+      {{#if helpText}}
+        <div>
+          <div>{{text}}</div>
+          {{malartu-text-style variation="subdued" text=helpText}}
+        </div>
+      {{else}}
+        {{text}}
+      {{/if}}
+    </div>
+  </div>
+</button>

@@ -1,0 +1,10 @@
+{{#if hasBlock}}
+  {{yield
+    (hash
+      group=(component "malartu-form-layout/group")
+      item=(component "malartu-form-layout/item")
+    )
+  }}
+{{else}}
+  {{text}}
+{{/if}}

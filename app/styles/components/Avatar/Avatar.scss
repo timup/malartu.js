@@ -1,0 +1,93 @@
+$small-size: rem(32px);
+$medium-size: rem(40px);
+$large-size: rem(60px);
+
+.Malartu-Avatar {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  min-width: $small-size;
+  max-width: 100%;
+  background: color('teal');
+  border-radius: $large-size / 2;
+  user-select: none;
+
+  &::after {
+    content: '';
+    display: block;
+    padding-bottom: 100%;
+  }
+}
+
+.Malartu-Avatar--hidden {
+  visibility: hidden;
+}
+
+.Malartu-Avatar--sizeSmall {
+  width: $small-size;
+}
+
+.Malartu-Avatar--sizeMedium {
+  width: $medium-size;
+}
+
+.Malartu-Avatar--sizeLarge {
+  width: $large-size;
+}
+
+.Malartu-Avatar--styleOne {
+  background: color('teal');
+}
+
+.Malartu-Avatar--styleTwo {
+  background: color('red');
+}
+
+.Malartu-Avatar--styleThree {
+  background: color('orange');
+}
+
+.Malartu-Avatar--styleFour {
+  background: color('green');
+}
+
+.Malartu-Avatar--styleFive {
+  background: color('blue');
+}
+
+.Malartu-Avatar--styleSix {
+  background: color('purple');
+}
+
+.Malartu-Avatar--hasImage {
+  background: transparent;
+}
+
+.Malartu-Avatar__Image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border-radius: $large-size / 2;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+}
+
+.Malartu-Avatar__Initials {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: rem(2px);
+}
+
+.Malartu-Avatar__Svg {
+  width: rem(48px);
+  height: auto;
+  color: color('white');
+}

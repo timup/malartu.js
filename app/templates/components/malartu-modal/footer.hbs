@@ -1,0 +1,40 @@
+<div class="Malartu-Modal-Footer__FooterContent">
+  {{#malartu-stack alignment="center" as |stack|}}
+    {{#stack.item fill=true}}
+      {{yield}}
+    {{/stack.item}}
+    {{#if (or primaryAction secondaryActions)}}
+      {{#malartu-button-group as |buttonGroup|}}
+
+        {{#if secondaryActions}}
+          {{#each secondaryActions as |secondaryAction index|}}
+            {{#buttonGroup.item}}
+
+              {{malartu-button
+                dataTestId=(concat "secondaryAction" index)
+                text=secondaryAction.text
+                disabled=secondaryAction.disabled
+                loading=secondaryAction.loading
+                onClick=(action secondaryAction.onAction)
+              }}
+            {{/buttonGroup.item}}
+          {{/each}}
+        {{/if}}
+
+        {{#if primaryAction}}
+          {{#buttonGroup.item}}
+            {{malartu-button
+              dataTestId="primaryFooterAction"
+              primary=true
+              text=primaryAction.text
+              disabled=primaryAction.disabled
+              loading=primaryAction.loading
+              onClick=(action primaryAction.onAction)
+            }}
+          {{/buttonGroup.item}}
+        {{/if}}
+
+      {{/malartu-button-group}}
+    {{/if}}
+  {{/malartu-stack}}
+</div>
