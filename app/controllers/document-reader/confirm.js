@@ -36,40 +36,45 @@ export default Controller.extend({
     addMetric(metric) {
       const rows = this.get("rows");
       const row = rows.objectAt(this.editingRowIndex);
-      const metricKey = row.firstObject;
-      // 1. add metric to mapped data
-      let newMappedData = this.get("mappedData") || A([]);
-      let mappedMetric = {
-        data: [],
-        metric: {
-          budget: this.rowIsBudget(row),
-          metric_id: metric.id,
-          user_defined: metric.user_defined
-        },
-        title: metricKey
-      };
-      newMappedData.indexOf(mappedMetric) === -1
-        ? newMappedData.push(mappedMetric)
-        : newMappedData;
-      this.set("mappedData", newMappedData);
-      // 2. swap cell for button with metric title
-      // TODO - abstract component creation to component service
-      const context = this.getProperties("actions");
-      context.parentController = this.parentController;
-      context.controller = this;
-      let newButtonTemplate = `{{malartu-button 
-                                  plain=true 
-                                  text="${metric.name}" 
-                                  onClick=(action "selectMetric" this)
-                                }}`;
-      let newButton = this.componentService.render(newButtonTemplate, context);
-      const cellContent = document.createElement("span");
-      newButton.appendTo(cellContent);
-      // 3. profit
-      this.updateRows(cellContent);
-      this.unselectEditedRow();
-
-      // this.parentController.set("isMappingMetric", false);
+      if (row) {
+        const metricKey = row.firstObject;
+        // 1. add metric to mapped data
+        let newMappedData = this.get("mappedData") || A([]);
+        let mappedMetric = {
+          data: [],
+          metric: {
+            budget: this.rowIsBudget(row),
+            metric_id: metric.id,
+            user_defined: metric.user_defined
+          },
+          title: metricKey
+        };
+        newMappedData.indexOf(mappedMetric) === -1
+          ? newMappedData.push(mappedMetric)
+          : newMappedData;
+        this.set("mappedData", newMappedData);
+        // 2. swap cell for button with metric title
+        // TODO - abstract component creation to component service
+        const context = this.getProperties("actions");
+        context.parentController = this.parentController;
+        context.controller = this;
+        let newButtonTemplate = `{{malartu-button
+                                    icon="tick_minor"
+                                    plain=true 
+                                    text="${metric.name}" 
+                                    onClick=(action "selectMetric" this)
+                                  }}`;
+        let newButton = this.componentService.render(
+          newButtonTemplate,
+          context
+        );
+        const cellContent = document.createElement("span");
+        newButton.appendTo(cellContent);
+        // 3. profit
+        this.updateRows(cellContent);
+        this.unselectEditedRow();
+        this.selectNextRow();
+      }
     },
 
     confirmDocumentData() {
@@ -138,7 +143,8 @@ export default Controller.extend({
       // open the metric browser
       this.get("parentController").send("selectMetric");
       // set row as selected
-      this.controller.selectRow(target);
+      const row = this.controller.getEditingRowElement();
+      this.controller.selectRow(row);
     }
   },
 
@@ -184,7 +190,7 @@ export default Controller.extend({
     const button = this.componentService.render(buttonTemplate, context);
     const cellContent = document.createElement("span");
     button.appendTo(cellContent);
-    row.replace(1, 0, A([cellContent]));
+    this.updateRows(cellContent);
   },
 
   allRowsMapped() {
@@ -292,8 +298,7 @@ export default Controller.extend({
     });
   },
 
-  selectRow(target) {
-    const row = target.element.closest(".Malartu-DataTable__TableRow");
+  selectRow(row) {
     const context = this.getProperties("actions");
     context.parentController = this.parentController;
     let selectedTemplate = `{{malartu-button plain=true text="..." onClick=(action "selectMetric" this)}}`;
@@ -302,6 +307,17 @@ export default Controller.extend({
     selected.appendTo(cellContent);
     this.updateRows(cellContent);
     row.classList.add("Malartu-DataTable__TableRow--selected");
+  },
+
+  selectNextRow() {
+    this.incrementProperty("editingRowIndex");
+    const row = this.getEditingRow();
+    if (row) {
+      const rowElement = this.getEditingRowElement();
+      this.selectRow(rowElement);
+    } else {
+      this.parentController.set("isMappingMetric", false);
+    }
   },
 
   setEditingTarget(target) {
@@ -321,7 +337,6 @@ export default Controller.extend({
     if (row) {
       const rowElement = this.getEditingRowElement();
       rowElement.classList.remove("Malartu-DataTable__TableRow--selected");
-
       if (this.rowIsMapped(row)) {
         return;
       } else {
