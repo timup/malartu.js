@@ -15,9 +15,11 @@ export default Controller.extend({
 
   parentController: controller("document-reader"),
 
-  addedColumns: 2,
+  addedColumns: 3,
 
-  budgetColumnIndex: 2,
+  budgetColumnIndex: 3,
+
+  confirmButtonLoading: false,
 
   editingRowIndex: null,
 
@@ -27,17 +29,19 @@ export default Controller.extend({
 
   mappedData: null,
 
-  mappingColumnIndex: 1,
+  mappingColumnIndex: 2,
 
   missingDataImage,
 
-  showingErrors: false,
+  removeColumnIndex: 1,
 
-  confirmButtonLoading: false,
+  showingErrors: false,
 
   showConfirmSuccessModal: false,
 
   showDataMissingModal: false,
+
+  showRemoveModal: false,
 
   actions: {
     addMetric(metric) {
@@ -104,13 +108,20 @@ export default Controller.extend({
       }
     },
 
+    confirmRemoveMetric() {
+      this.set("showRemoveModal", false);
+      const row = this.getEditingRow();
+      this.removeMetricRow(row);
+    },
+
     closeModal() {
       this.set("showConfirmSuccessModal", false);
       this.set("showDataMissingModal", false);
+      this.set("showRemoveModal", false);
     },
 
     dataIncorrect() {
-      this.set("showDataMissingModal", true)
+      this.set("showDataMissingModal", true);
     },
 
     handleBannerDismiss() {
@@ -145,6 +156,11 @@ export default Controller.extend({
       this.send("resetDocumentReader");
     },
 
+    removeMetric(target) {
+      this.controller.set("showRemoveModal", true);
+      this.controller.setEditingTarget(target.element);
+    },
+
     selectMetric(target) {
       // unselect any editing rows
       this.controller.unselectEditedRow();
@@ -163,7 +179,7 @@ export default Controller.extend({
   }),
 
   columnContentTypes: computed("dates", function() {
-    let metricColumnTypes = ["text", "numeric", "numeric"];
+    let metricColumnTypes = ["text", "text", "numeric", "numeric"];
     let dateColumnTypes = this.get("dates").map(() => {
       return "numeric";
     });
@@ -171,7 +187,7 @@ export default Controller.extend({
   }),
 
   editableColumns: computed("dates", function() {
-    let metricEditableColumns = [false, false, false];
+    let metricEditableColumns = [false, false, false, false];
     let dateEditableColumns = this.get("dates").map(() => {
       return true;
     });
@@ -179,11 +195,11 @@ export default Controller.extend({
   }),
 
   headings: computed("dates", function() {
-    let metricColumns = ["Title", "Map To", "Budget"];
+    let metricColumns = ["Title", "", "Map to metric", "Budget"];
     return metricColumns.concat(this.get("dates"));
   }),
 
-  rowsArray: computed("rows", function() {
+  rowsArray: computed("rows.[]", function() {
     return this.buildRowsArray(this.get("rows"));
   }),
 
@@ -232,6 +248,16 @@ export default Controller.extend({
     const context = this.getProperties("actions");
     context.parentController = this.parentController;
     context.controller = this;
+    // Add remove button to rows array
+    const removeTemplate = `{{malartu-button 
+                              icon="delete_major_monotone"
+                              plain=true
+                              onClick=(action "removeMetric" this)
+                            }}`;
+    const removeButton = this.componentService.render(removeTemplate, context);
+    const removeCellContent = document.createElement("span");
+    removeButton.appendTo(removeCellContent);
+    row.replace(this.removeColumnIndex, 0, A([removeCellContent]));
     // Add select metric button to rows array
     const buttonTemplate = `{{malartu-button 
                               plain=true 
@@ -316,6 +342,14 @@ export default Controller.extend({
       mappedMetric.metric.budget = true;
     } else {
       return;
+    }
+  },
+
+  removeMetricRow(row) {
+    const rows = this.rows;
+    rows.removeObject(row);
+    if (this.rowIsMapped(row)) {
+      this.mappedData.removeAt(this.editingRowIndex, 1);
     }
   },
 

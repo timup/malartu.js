@@ -120,3 +120,24 @@
     {{/malartu-text-style}}
   {{/malartu-stack}}
 {{/malartu-modal}}
+
+{{#malartu-modal
+  open=showRemoveModal
+  title="Delete metric?"
+  sectioned=true
+  onClose=(action "closeModal")
+  primaryAction=(hash 
+    text="Delete metric" 
+    onAction=(action "confirmRemoveMetric")
+  )
+  secondaryActions=(array
+    (hash
+      text="Cancel"
+      onAction=(action "closeModal")
+    )
+  )
+}}
+  {{#malartu-text-container}}
+    This will remove the metric row from the uploaded data.
+  {{/malartu-text-container}}
+{{/malartu-modal}}
