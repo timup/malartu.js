@@ -26,8 +26,10 @@ export default Component.extend({
             response.user_defined_metrics || response.sections ||
             response.clients;
   },
+  removeSearch: function() { this.set("search", null); },
   actions: {
     stepBackTo: function(index) {
+      this.removeSearch();
       var steps = this.get("steps").splice(0, index+1);
       var step = steps[steps.length - 1];
       this.set("elements", step.elements);
@@ -39,6 +41,7 @@ export default Component.extend({
     },
 
     stepTo: function (element, extraParams) {
+      this.removeSearch();
       if(element.url){
         var url = element.url;
         if(extraParams) {
@@ -62,6 +65,7 @@ export default Component.extend({
     },
     // Step into element with filter
     stepToClient: function(element) {
+      this.removeSearch();
       var step = {};
       step = Object.assign(step, this.steps[this.steps.length - 2]);
       step.filter = "client_id=" +element.id;
@@ -72,6 +76,7 @@ export default Component.extend({
       this.send("stepTo", step);
     },
     stepToIntegration: function(element) {
+      this.removeSearch();
       var addObject = this;
       var url = this.withFilter("/i2/"+element.integration+"/reports");
       this.get("ajax").request(url).then((response) => {
@@ -92,6 +97,7 @@ export default Component.extend({
       });
     },
     stepToMetric: function(element, override = false) {
+      this.removeSearch();
       this.send("showFilters", null);
       var params = "report="+element.report+"&metric_id="+element.id;
       if(element.kind == "section" && !override){
@@ -122,6 +128,7 @@ export default Component.extend({
       }
     },
     stepIntoMetric: function(element, override = false) {
+      this.removeSearch();
       if(element.custom){
         this.get("ajax").request("/i2/custom_metrics/"+element.id).then((response) => {
           var elements = response.custom_metric.formula.reject(function(t) {
@@ -150,6 +157,7 @@ export default Component.extend({
       }
     },
     startEditor: function(element) {
+      this.removeSearch();
       if(element == "custom"){
         element = {
           custom: true,

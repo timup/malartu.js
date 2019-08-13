@@ -8,7 +8,6 @@ export default Route.extend({
     filterID: {},
   },
   model: function(p) {
-    console.log(p);
     var filter = "";
     if(p.filterBy && p.filterID) {
       filter = "filter_by="+p.filterBy+"&filter_id="+p.filterID;

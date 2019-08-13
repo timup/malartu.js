@@ -1,4 +1,4 @@
-$fixedColumnWidth: 125px;
+$fixedColumnWidth: 150px;
 $subColumnWidth: 55px;
 .malartuTable {
   white-space: nowrap;
@@ -15,23 +15,6 @@ $subColumnWidth: 55px;
         width:$fixedColumnWidth;
         overflow-x: auto;
         overflow-y: hidden;
-        &::-webkit-scrollbar {
-          height: 2px !important;
-        }
-        /* Track */
-        &::-webkit-scrollbar-track {
-          background: #f1f1f1;
-        }
-
-        /* Handle */
-        &::-webkit-scrollbar-thumb {
-          background: #888;
-        }
-
-        /* Handle on hover */
-        &::-webkit-scrollbar-thumb:hover {
-          background: #555;
-        }
       }
     }
   }
