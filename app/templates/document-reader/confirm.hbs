@@ -76,8 +76,20 @@
   title="Successful upload"
   sectioned=true
   onClose=(action "closeModal")
+  primaryAction=(hash 
+    text="Go to dashboard" 
+    onAction=(transition-to "dashboard")
+  )
+  secondaryActions=(array
+    (hash
+      text="Upload more data"
+      onAction=(transition-to "document-reader")
+    )
+  )
 }}
-  Your data is being imported.
+  {{#malartu-text-container}}
+    Your data is being imported.  💪
+  {{/malartu-text-container}}
 {{/malartu-modal}}
 
 {{#malartu-modal

@@ -35,7 +35,7 @@ export default Controller.extend({
 
   confirmButtonLoading: false,
 
-  showConfimSuccessModal: false,
+  showConfirmSuccessModal: false,
 
   showDataMissingModal: false,
 
@@ -95,9 +95,8 @@ export default Controller.extend({
         this.ajax
           .post(`/i2/documents/${this.model.id}`, { data: this.mappedData })
           .then(response => {
-            // TODO - success callback for confirmed doc data
             this.set("confirmButtonLoading", false);
-            console.log(response);
+            this.set("showConfirmSuccessModal", true);
           });
       } else {
         this.displayErrors();
@@ -106,7 +105,7 @@ export default Controller.extend({
     },
 
     closeModal() {
-      this.set("showConfimSuccessModal", false);
+      this.set("showConfirmSuccessModal", false);
       this.set("showDataMissingModal", false);
     },
 
@@ -201,7 +200,6 @@ export default Controller.extend({
     const button = this.componentService.render(buttonTemplate, context);
     const cellContent = document.createElement("span");
     button.appendTo(cellContent);
-    // this.updateRows(cellContent);
     row.replace(this.mappingColumnIndex, 1, A([cellContent]));
   },
 
