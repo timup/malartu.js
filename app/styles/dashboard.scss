@@ -30,6 +30,11 @@
   margin-left: calc(#{$containerPadding} - 5px);
   margin-right: calc(#{$containerPadding} - 5px);
   padding-bottom: 55px;
+  .dashboardPadding {
+    float: left;
+    width: 100%;
+    height: 45px;
+  }
 }
 .dashboardAddObjects {
   z-index: $zindex3;
