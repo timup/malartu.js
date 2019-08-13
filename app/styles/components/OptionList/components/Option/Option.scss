@@ -1,0 +1,82 @@
+$min-height: control-height();
+$control-size: rem(16px);
+
+.Malartu-OptionList-Option {
+  @include unstyled-button;
+  @include unstyled-link;
+  width: 100%;
+  min-height: $min-height;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    @include state(hover);
+  }
+}
+
+.Malartu-OptionList-Option__SingleSelectOption {
+  @include unstyled-button;
+  text-align: left;
+
+  &:not(.Malartu-OptionList-Option--disabled) {
+    color: inherit;
+  }
+
+  .Malartu-OptionList-Option__Media {
+    padding: 0 spacing(tight) 0 0;
+  }
+}
+
+.Malartu-OptionList-Option__Label,
+.Malartu-OptionList-Option__SingleSelectOption {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: spacing(tight) spacing();
+}
+
+.Malartu-OptionList-Option__Checkbox {
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  width: $control-size;
+  height: $control-size;
+  margin-right: spacing(tight);
+}
+
+.Malartu-OptionList-Option--focused {
+  @include state(focused);
+
+  &:hover {
+    @include state(focused, hover);
+  }
+}
+
+.Malartu-OptionList-Option--disabled {
+  @include state(disabled);
+
+  .Malartu-OptionList-Option__Media {
+    @include recolor-icon(color('ink', 'lightest'), color('white'));
+  }
+}
+
+.Malartu-OptionList-Option--select {
+  @include state(selected);
+
+  &.Malartu-OptionList-Option--focused {
+    @include state(selected, focused);
+
+    &:hover {
+      @include state(selected, focused, hover);
+    }
+  }
+}
+
+.Malartu-OptionList-Option--active {
+  @include state(active);
+}
+
+.Malartu-OptionList-Option__Media {
+  @include recolor-icon(color('ink', 'light'), color('white'));
+  padding: 0 spacing(tight);
+}

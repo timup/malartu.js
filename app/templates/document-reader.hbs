@@ -1,6 +1,14 @@
 {{#if this.isMappingMetric}}
   <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
-    {{dashboard/add-object addMetric=(action "addMetric")}}
+    {{dashboard/add-object 
+      addMetric=(action "addMetric") 
+      steps=(array 
+        (hash
+          name="Data"
+          url="/i2/dashboard/elements/data"
+        )
+      )
+    }}
   </div>
   <div class="addObjectSpacer" id="addObjectSpacer"></div>
 {{/if}}

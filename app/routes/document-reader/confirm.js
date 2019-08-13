@@ -5,9 +5,11 @@ import { A } from "@ember/array";
 import ArrayProxy from "@ember/array/proxy";
 
 export default Route.extend({
+  
   model(params) {
     return this.get("store").findRecord("document", params.id);
   },
+
   afterModel(model) {
     const parentController = this.controllerFor("document-reader");
     parentController.set("status", model.status);
@@ -16,21 +18,25 @@ export default Route.extend({
       this.get("reloadDataTask").perform(model);
     }
   },
+
   setupController(controller, model) {
     this._super(controller, model);
 
     let rows = this.buildRows(model.rows);
     controller.set("rows", rows);
   },
+
   deactivate() {
     this.controllerFor("document-reader").set("status", "start");
   },
+
   actions: {
     resetDocumentReader() {
       this.controllerFor("document-reader").set("status", "start");
       this.transitionTo("document-reader");
     }
   },
+
   buildRows(rows) {
     return ArrayProxy.create({
       content: A(
@@ -40,9 +46,10 @@ export default Route.extend({
       )
     });
   },
+
   reloadDataTask: task(function*(model) {
     const parentController = this.controllerFor("document-reader");
-    const controller = this.controllerFor('document-reader.confirm');
+    const controller = this.controllerFor("document-reader.confirm");
 
     while (model.status !== "read") {
       yield timeout(1000);
@@ -52,5 +59,12 @@ export default Route.extend({
       controller.set("rows", rows);
       this.set("model", newModel);
     }
-  }).cancelOn("deactivate")
+  }).cancelOn("deactivate"),
+
+  resetController(controller, isExiting, transition) {
+    if (isExiting && transition.targetName !== "error") {
+      controller.set("showDataMissingModal", false);
+      controller.set("showConfirmSuccessModal", false);
+    }
+  }
 });

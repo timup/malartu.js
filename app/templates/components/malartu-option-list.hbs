@@ -1,0 +1,36 @@
+{{#each normalizedOptions as |normalizedOption sectionIndex|}}
+  <li>
+    {{#if normalizedOption.title}}
+      <p class="Malartu-OptionList__Title" role={{role}}>
+        {{normalizedOption.title}}
+      </p>
+    {{/if}}
+
+    <ul
+      class="Malartu-OptionList__Options"
+      id={{id}}
+      role={{role}}
+      aria-multiselectable={{allowMultiple}}
+    >
+      {{#each normalizedOption.options as |option optionIndex|}}
+        {{malartu-option-list/option
+          value=option.value
+          label=option.label
+          disabled=option.disabled
+          active=option.active
+          optionId=(or
+            option.id
+            (concat id "-" sectionIndex "-" optionIndex)
+          )
+          media=option.media
+          section=sectionIndex
+          index=optionIndex
+          onClick=(action "handleClick")
+          select=(array-contains selected option.value)
+          allowMultiple=allowMultiple
+          role=optionRole
+        }}
+      {{/each}}
+    </ul>
+  </li>
+{{/each}}

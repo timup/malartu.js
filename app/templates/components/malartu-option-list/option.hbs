@@ -1,0 +1,51 @@
+{{!-- TODO: add Scrollable.ScrollTo here when available --}}
+
+{{#if allowMultiple}}
+  <label
+    htmlFor={{optionId}}
+    class="
+      Malartu-OptionList-Option__Label
+      {{if active "Malartu-OptionList-Option--active"}}
+    "
+  >
+    <div class="Malartu-OptionList-Option__Checkbox">
+      {{malartu-option-list/checkbox
+        checkboxId=optionId
+        value=value
+        checked=select
+        active=active
+        disabled=disabled
+        onChange=(action "handleClick")
+        role=(if (eq role "option") "presentation")
+      }}
+    </div>
+
+    {{#if media}}
+      <div class="Malartu-OptionList-Option__Media">{{render-content media}}</div>
+    {{/if}}
+
+    {{render-content label}}
+  </label>
+{{else}}
+  <button
+    id={{optionId}}
+    type="button"
+    class="
+      Malartu-OptionList-Option__SingleSelectOption
+      {{if focused "Malartu-OptionList-Option--focused"}}
+      {{if disabled "Malartu-OptionList-Option--disabled"}}
+      {{if select "Malartu-OptionList-Option--select"}}
+      {{if active "Malartu-OptionList-Option--active"}}
+    "
+    onclick={{action "handleClick"}}
+    disabled={{disabled}}
+    onfocus={{action "toggleFocus"}}
+    onblur={{action "toggleFocus"}}
+  >
+    {{#if media}}
+      <div class="Malartu-OptionList-Option__Media">{{render-content media}}</div>
+    {{/if}}
+
+    {{render-content label}}
+  </button>
+{{/if}}

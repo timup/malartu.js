@@ -190,6 +190,10 @@ export default Component.extend({
     this.set('contentId', contentId);
   },
 
+  didInsertElement: function() {
+    this.element.focus();
+  },
+
   actions: {
     triggerAction(action, event) {
       if (event) {
