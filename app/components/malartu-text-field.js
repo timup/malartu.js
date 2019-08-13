@@ -208,6 +208,16 @@ export default Component.extend({
   type: 'text',
 
   /**
+   * Hides the spinner if numeric input
+   *
+   * @property hideSpinner
+   * @public
+   * @type {Boolean}
+   * @default false
+   */
+  hideSpinner: false,
+
+  /**
    * Name of the input
    *
    * @property name
@@ -512,9 +522,9 @@ export default Component.extend({
   }).readOnly(),
 
   shouldShowSpinner: computed('disabled', 'inputType', function() {
-    let { inputType, disabled } = this.getProperties('inputType', 'disabled');
+    let { inputType, disabled, hideSpinner } = this.getProperties('inputType', 'disabled', 'hideSpinner');
 
-    return inputType === 'number' && !disabled;
+    return inputType === 'number' && !disabled && !hideSpinner;
   }).readOnly(),
 
   normalizedValue: computed('value', function() {
