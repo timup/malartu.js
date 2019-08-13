@@ -4,6 +4,8 @@ import layout from '../templates/components/malartu-collapsible';
 /**
  * Malartu collapsible component.
  * Uses https://github.com/adopted-ember-addons/ember-collapsible-panel
+ * 
+ * Similar to https://polaris.shopify.com/components/behavior/collapsible
  */
 export default Component.extend({
   layout,
