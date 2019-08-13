@@ -1,0 +1,12 @@
+{{#cp-panel open=open
+  as |panel|
+}}
+  {{#panel.toggle}}
+    {{toggleComponent}}
+  {{/panel.toggle}}
+
+  {{#panel.body}}
+    {{yield}}
+  {{/panel.body}}
+{{/cp-panel}}
+

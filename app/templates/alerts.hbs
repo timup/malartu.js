@@ -1,1 +1,13 @@
-{{outlet}}
+
+
+{{#malartu-page title="Alerts"}}
+  {{#malartu-collapsible
+    toggleComponent=(component
+      "malartu-button"
+      text="Toggle"
+    )
+  }}
+    This is the collapsed text.
+  {{/malartu-collapsible}}
+  {{outlet}}
+{{/malartu-page}}
