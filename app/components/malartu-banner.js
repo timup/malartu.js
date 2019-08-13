@@ -12,23 +12,23 @@ import { handleMouseUpByBlurring } from '../utils/focus';
 // is consumable by Ember apps.
 const bannerIcons = {
   success: {
-    iconName: 'circle-tick_major_monotone',
+    iconName: 'circle-tick_major_twotone',
     color: 'greenDark',
   },
   info: {
-    iconName: 'circle-information_major_monotone',
+    iconName: 'circle-information_major_twotone',
     color: 'tealDark',
   },
   warning: {
-    iconName: 'circle-alert_major_monotone',
+    iconName: 'circle-alert_major_twotone',
     color: 'yellowDark',
   },
   critical: {
-    iconName: 'circle-disabled_major_monotone',
+    iconName: 'circle-disabled_major_twotone',
     color: 'redDark',
   },
   default: {
-    iconName: 'flag_major_monotone',
+    iconName: 'flag_major_twotone',
     color: 'inkLighter',
   },
 };

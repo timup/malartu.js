@@ -5,7 +5,7 @@ import { computed } from "@ember/object";
 import { A } from "@ember/array";
 import { later } from "@ember/runloop";
 
-const fileUpload = "/assets/images/upload.svg";
+const fileUploaded = "/assets/images/uploaded.svg";
 const missingDataImage = "/assets/images/rome.svg";
 
 export default Controller.extend({
@@ -25,7 +25,7 @@ export default Controller.extend({
 
   editingCellIndex: null,
 
-  fileUpload,
+  fileUploaded,
 
   mappedData: null,
 
@@ -201,6 +201,10 @@ export default Controller.extend({
 
   rowsArray: computed("rows.[]", function() {
     return this.buildRowsArray(this.get("rows"));
+  }),
+
+  sizeInKb: computed("model.size", function() {
+    return Math.ceil(this.model.size / 1000)
   }),
 
   addSelectButtonToRow(row) {

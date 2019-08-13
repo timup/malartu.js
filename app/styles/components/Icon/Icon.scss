@@ -6,6 +6,12 @@ $stacking-order: (
 @mixin color-icon($value, $hue: base) {
   svg {
     fill: color($value, $hue);
+    circle {
+      fill: color('white');
+    }
+    path {
+      fill: color($value, $hue);
+    }
   }
 
   img {
