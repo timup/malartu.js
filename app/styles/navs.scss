@@ -95,17 +95,17 @@ nav.navBar {
   .malartu-input {
     margin: 10px 0px;
   }
-  .done { display: block; text-align: center; margin: 10px auto;}
+  .done { display: block; text-align: center; margin: 10px 10px; width: calc(100% - 20px); }
   .actions {
-    float: right;
-    text-align: right;
-    margin: 35px 0px;
-    padding: 0px 5px;
+    margin: 10px 10px;
     color: $orange;
     a {
-      display: block;
+      float: left;
+      width: calc(50% - 5px);
+      display: inline-block;
       margin: 5px 0px;
       text-align: center;
+      &.first { margin-right: 10px; }
     }
   }
 

@@ -1,4 +1,4 @@
-<div class="malartuObject mode-{{mode}} size-{{object.size}} {{if (eq editingObject.id object.id) 'editingObject'}}" data-id={{object.id}}>
+<div class="malartuObject {{object.kind}} mode-{{mode}} size-{{object.size}} {{if (eq editingObject.id object.id) 'editingObject'}}" data-id={{object.id}}>
   {{#if (eq mode "edit")}}
     <a href="#" class="edit" style="color: {{user.theme.html.primary}}" {{action "editObject" object.id}}>{{fa-icon "pencil-alt"}}</a>
   {{/if}}
@@ -42,20 +42,27 @@
     </div>
 
   {{else}}
-    <div class="info">
-      <a href="#" {{action "toggleInfo"}}>{{fa-icon "info"}}</a>
-      {{#if showInfo}}
-        <div class="infoList">
-          {{malartu-action-list
-            items=(array
-              (hash
-                text="Export to CSV"
-                onAction=(action "export")
+    {{#if (not-eq object.kind "text")}}
+      <div class="info">
+        <a href="#" {{action "toggleInfo"}}>
+          <span class="fa-layers fa-lg">
+            <FaIcon @icon="circle" @prefix="far"/>
+            <FaIcon @icon="info" @transform="shrink-6"/>
+          </span>
+        </a>
+        {{#if showInfo}}
+          <div class="infoList">
+            {{malartu-action-list
+              items=(array
+                (hash
+                  text="Export to CSV"
+                  onAction=(action "export")
+                )
               )
-            )
-          }}
-        </div>
-      {{/if}}
-    </div>
+            }}
+          </div>
+        {{/if}}
+      </div>
+    {{/if}}
   {{/if}}
 </div>

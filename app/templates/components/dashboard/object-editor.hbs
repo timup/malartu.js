@@ -11,10 +11,10 @@
         View {{if (eq view "JSON") "options" "JSON"}}
       </a>
     </div> -->
-    <button class="done mbtn md" style="background-color: {{user.theme.html.primary}}" href="#" {{action "done"}}>Done</button>
+    <button class="done mbtn hover md" style="background-color: {{user.theme.html.primary}}" href="#" {{action "done"}}>Done</button>
     <div class="actions">
-      <a class="mbtn white" href="#" {{action "copyObject"}}>Copy</a>
-      <a class="mbtn orange" href="#" {{action "deleteObject"}}>Delete</a>
+      <a class="mbtn hover white first" href="#" {{action "copyObject"}}>Copy</a>
+      <a class="mbtn hover orange" href="#" {{action "deleteObject"}}>Delete</a>
     </div>
   </div>
 
