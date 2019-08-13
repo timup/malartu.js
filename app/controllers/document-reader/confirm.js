@@ -6,6 +6,7 @@ import { A } from "@ember/array";
 import { later } from "@ember/runloop";
 
 const fileUpload = "/assets/images/upload.svg";
+const missingDataImage = "/assets/images/rome.svg";
 
 export default Controller.extend({
   ajax: service(),
@@ -28,9 +29,15 @@ export default Controller.extend({
 
   mappingColumnIndex: 1,
 
+  missingDataImage,
+
   showingErrors: false,
 
   confirmButtonLoading: false,
+
+  showConfimSuccessModal: false,
+
+  showDataMissingModal: false,
 
   actions: {
     addMetric(metric) {
@@ -71,7 +78,7 @@ export default Controller.extend({
         const cellContent = document.createElement("span");
         newButton.appendTo(cellContent);
         // 3. profit
-        row.replace(this.mappingColumnIndex, 1, A([cellContent]))
+        row.replace(this.mappingColumnIndex, 1, A([cellContent]));
         this.unselectEditedRow();
         this.selectNextRow();
       }
@@ -98,8 +105,13 @@ export default Controller.extend({
       }
     },
 
+    closeModal() {
+      this.set("showConfimSuccessModal", false);
+      this.set("showDataMissingModal", false);
+    },
+
     dataIncorrect() {
-      console.log("my data is incorrect, oh noes!!");
+      this.set("showDataMissingModal", true)
     },
 
     handleBannerDismiss() {
@@ -190,7 +202,7 @@ export default Controller.extend({
     const cellContent = document.createElement("span");
     button.appendTo(cellContent);
     // this.updateRows(cellContent);
-    row.replace(this.mappingColumnIndex, 1, A([cellContent]))
+    row.replace(this.mappingColumnIndex, 1, A([cellContent]));
   },
 
   allRowsMapped() {
@@ -333,8 +345,7 @@ export default Controller.extend({
     let selected = this.componentService.render(selectedTemplate, context);
     const cellContent = document.createElement("span");
     selected.appendTo(cellContent);
-    this.getEditingRow()
-        .replace(this.mappingColumnIndex, 1, A([cellContent]));
+    this.getEditingRow().replace(this.mappingColumnIndex, 1, A([cellContent]));
     row.classList.add("Malartu-DataTable__TableRow--selected");
   },
 

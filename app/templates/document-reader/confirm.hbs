@@ -70,3 +70,41 @@
     plain=true
   }}
 {{/malartu-footer-help}}
+
+{{#malartu-modal
+  open=showConfirmSuccessModal
+  title="Successful upload"
+  sectioned=true
+  onClose=(action "closeModal")
+}}
+  Your data is being imported.
+{{/malartu-modal}}
+
+{{#malartu-modal
+  open=showDataMissingModal
+  title="Incorrect data?"
+  sectioned=true
+  onClose=(action "closeModal")
+  primaryAction=(hash 
+    text="Try again" 
+    onAction=(transition-to "document-reader")
+  )
+  secondaryActions=(array
+    (hash
+      text="Cancel"
+      onAction=(action "closeModal")
+    )
+  )
+}}
+  {{#malartu-stack 
+    alignment="center" 
+    vertical=true
+  }}
+    <img class="Malartu-Image__DataMissing--rome" src={{missingDataImage}} alt="">
+    {{malartu-display-text text="Rome wasn't built in a day." size="small"}}
+    {{#malartu-text-style}}
+      Our document reader is constantly learning new formats.  
+      This appears to be a new format, we'll need to take a closer look.
+    {{/malartu-text-style}}
+  {{/malartu-stack}}
+{{/malartu-modal}}

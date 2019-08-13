@@ -17,18 +17,22 @@
       }
     }
   }
-}
+  // styles for added data-table "selected" state
+  .Malartu-DataTable__TableRow {
+    &.Malartu-DataTable__TableRow--selected .Malartu-DataTable__Cell {
+      @include breakpoint-after($breakpoint) {
+        @include state(selected);
+      }
+    }
 
-// styles for added data-table "selected" state
-.Malartu-DataTable__TableRow {
-  &.Malartu-DataTable__TableRow--selected .Malartu-DataTable__Cell {
-    @include breakpoint-after($breakpoint) {
+    &.Malartu-DataTable__TableRow--selected .Malartu-DataTable__Cell--fixed {
+      @include state(focused);
       @include state(selected);
     }
   }
 
-  &.Malartu-DataTable__TableRow--selected .Malartu-DataTable__Cell--fixed {
-    @include state(focused);
-    @include state(selected);
+  img.Malartu-Image__DataMissing--rome {
+    max-width: 250px;
   }
 }
+
