@@ -6,7 +6,7 @@
     margin-bottom: 10px;
   }
   .search {
-    float: right; 
+    float: right;
   }
 
   a.element {
@@ -133,6 +133,32 @@
       }
     }
   }
+  .ifEditor {
+    div, select, a { vertical-align: top; }
+    div.malartu-input {
+      height: 35px;
+      min-width: 100px;
+    }
+    .if { display: inline-block; span { font-weight: bold; margin: 0px 8px 0px 0px; }}
+    .help { font-size: 12px; margin: 8px 0px;}
+    .steps {
+      display: inline-block;
+      margin: 0px 5px 0px 44px;;
+      .step {
+        margin: 0px 0px 4px 0px;
+        .remove {
+          height: 35px;
+          display: inline-block;
+          color: $lightgray;
+          margin: 0px 15px;
+          &:hover { color: $orange; }
+        }
+      }
+    }
+    .another { display: inline-block;; margin: 15px 0px;}
+  }
+
+
   .save { display: inline-block; vertical-align: middle;}
 
   .option{
