@@ -21,7 +21,11 @@ export default Component.extend({
     editCell: function(cellRef) { this.editCell(cellRef); },
     editObject: function(id) { this.editObject(id); },
     export: function() {
-      this.exportCSV();
+      if(this.object.kind == "sheet"){
+        this.exportSheetCSV();
+      }else{
+        this.exportCSV();
+      }
     },
     sizeUp: function() {
       var size = this.get("object.size");
@@ -78,6 +82,45 @@ export default Component.extend({
       }
     }
 
+    this.rowsToCSV(rows, name);
+  },
+
+  exportSheetCSV: function() {
+    var name = this.object.name;
+    var rows = [];
+    // Push Columns
+    var names = this.object.columns.mapBy("name");
+    names.unshift("");
+    rows.pushObject(names);
+    for (var a = 0; a < this.object.rows.length; a++) {
+      var csvRow = [];
+      var row = this.object.rows[a];
+      console.log('---------------');
+      // Add Row Name
+      csvRow.pushObject(row.name);
+      for (var b = 0; b < this.object.columns.length; b++) {
+        var column = this.object.columns[b];
+        var cell = this.object.cells.filter(function(c) {
+          return c.row_id == row.id && c.column_id == column.id;
+        })[0];
+        if(cell){
+          var cellData = this.data.cells.filter(function(c) {
+            return c.id == cell.id;
+          })[0];
+          if(cellData && cellData.values.length > 0){
+            csvRow.pushObject(cellData.values[0].value);
+          }else{
+            csvRow.pushObject("");
+          }
+        }else{
+          csvRow.pushObject("");
+        }
+      }
+      rows.pushObject(csvRow);
+    }
+    this.rowsToCSV(rows, name);
+  },
+  rowsToCSV: function(rows, name = "") {
     let csvContent = "data:text/csv;charset=utf-8,";
 
     rows.forEach(function(rowArray) {
