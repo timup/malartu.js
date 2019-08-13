@@ -44,7 +44,7 @@
 
       {{#if (and state.dragging state.error)}}
         <div data-test-drop-zone-overlay class="Malartu-DropZone__Overlay">
-          {{#malartu-stack vertical=true spacing="tight"}}
+          {{#malartu-stack vertical=true spacing="tight" distribution="center"}}
             {{malartu-icon color="red" source=iconAlertCircle}}
 
             {{#if (eq state.size "extraLarge")}}

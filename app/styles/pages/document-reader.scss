@@ -1,8 +1,11 @@
 .Malartu-Document-Reader {
   .Malartu-DropZone {
+    min-height: 40rem;
+    .Malartu-DropZone-FileUpload {
+      height: 100%;
+    }
     .Malartu-Stack {
       height: 100%;
-
       .Malartu-DropZone-FileUpload--size-large {
         height: 50px;
       }
@@ -11,7 +14,6 @@
   .Malartu-DataTable {
     td {
       vertical-align: middle;
-
       .Malartu-TextField__Input {
         text-align: right;
       }
@@ -35,4 +37,3 @@
     max-width: 250px;
   }
 }
-

@@ -4,41 +4,65 @@ import { inject as controller } from "@ember/controller";
 
 export default Controller.extend({
   ajax: service(),
+
   childController: controller("document-reader.confirm"),
+
   windowView: service(),
+
+  acceptedFiles: "",
 
   acceptedFileTypes:
     ".csv,\
+                      text/csv,\
                       application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,\
                       application/vnd.ms-excel,\
                       image/*,\
                       .pdf",
+
+  files: "",
+
   isMappingMetric: false,
+
+  rejectedFiles: "",
+
+  showErrors: false,
+
+  showWarnings: false,
+
   status: "start",
+
+  warningMessage: "",
 
   actions: {
     addMetric(metric) {
       this.childController.send("addMetric", metric);
     },
-    handleFileDrop(event) {
-      let msg;
-      if (event[0]) {
-        let file = event[0];
+    handleFileDrop(files, acceptedFiles, rejectedFiles) {
+      this.set("files", [...this.files, ...acceptedFiles]);
+      this.set("rejectedFiles", rejectedFiles);
+      this.set("showErrors", rejectedFiles.length > 0);
+
+      if (acceptedFiles.length) {
+        let file = acceptedFiles[0];
         if (file.size < 50000000) {
           var formData = new FormData();
           formData.append("file", file);
           this.uploadFile(formData);
         } else {
-          msg = "File is too large.";
+          this.set("showWarnings", true);
+          let message = "File is too large.";
           if (file.name.includes(".xlsx")) {
-            msg += " Try converting your Excel file to a CSV.";
+            message += " Try converting your Excel file to a CSV.";
           }
-          alert(msg);
+          this.set("warningMessage", message);
         }
-      } else {
-        msg = "File could not be uploaded.";
-        alert(msg);
       }
+    },
+    hideErrors() {
+      this.set("showErrors", false);
+    },
+    hideWarnings() {
+      this.set("showWarnings", false);
     },
     selectMetric() {
       this.set("isMappingMetric", true);
@@ -47,7 +71,7 @@ export default Controller.extend({
       alert("previous uploads");
     }
   },
-  
+
   uploadFile(formData) {
     var self = this;
     self.set("status", "uploading");
@@ -55,6 +79,8 @@ export default Controller.extend({
     this.ajax.file("/i2/documents/", formData).then(response => {
       let { document } = response;
       self.transitionToRoute("document-reader.confirm", document.sid);
+    }).catch(function(error) {
+    console.log(error);
     });
   }
 });

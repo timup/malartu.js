@@ -23,18 +23,42 @@
         icon="note_minor"
         text="Previous Uploads"
         onAction=(action "showPreviousUploads")
+        disabled=true
       )
     )
   }}
 
     {{#if (or (eq this.status "start") (eq this.status "uploading") (eq this.status "reading"))}}
-      {{#malartu-layout as |layout|}}
+      {{#malartu-layout sectioned=true as |layout|}}
+
+        {{#if showErrors}}
+          {{#malartu-banner 
+            title="The following file couldn’t be uploaded:" 
+            status="critical"
+            onDismiss=(action "hideErrors")
+          }}
+            {{#each rejectedFiles as |file|}}
+              {{file.name}}
+            {{/each}}
+          {{/malartu-banner}}
+        {{/if}}
+
+        {{#if showWarnings}}
+          {{#malartu-banner 
+            title="Your file couldn’t be uploaded:" 
+            status="warning"
+            onDismiss=(action "hideWarnings")
+          }}
+            {{warningMessage}}
+          {{/malartu-banner}}
+        {{/if}}
+
         {{#layout.annotatedSection
           title="Upload a document"
           description="Upload types: CSV, Excel formats (XLSX, XLSM), PDF, PNG & JPG"
         }}
           {{#malartu-drop-zone 
-            accept=accceptedFileTypes
+            accept=acceptedFileTypes
             allowMultiple=false
             dropOnPage=true
             type="file"
@@ -66,6 +90,15 @@
     {{#if (eq status "read")}}
       {{outlet}}
     {{/if}}
+
+    {{#malartu-footer-help}}
+      Learn how to use the document reader in the 
+      {{malartu-button 
+        text="Malartu University" 
+        onClick=(transition-to 'dashboard') 
+        plain=true
+      }}
+    {{/malartu-footer-help}}
 
   {{/malartu-page}}
 

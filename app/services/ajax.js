@@ -125,9 +125,9 @@ export default Service.extend({
     var url = this.get("url");
     if(leaf) { url = this.get("leaf"); }
 
+    var http = new XMLHttpRequest();
+
     return new Promise((resolve, reject) => {
-      var http = new XMLHttpRequest();
-      http.open("POST", url+path);
       http.onload = function() {
         if(http.status >= 200 && http.status <= 205){
           resolve(JSON.parse(http.responseText));
@@ -135,6 +135,7 @@ export default Service.extend({
           reject(JSON.parse(http.responseText));
         }
       };
+      http.open("POST", url+path);
       http.setRequestHeader("Malartu-Web-Token", ajax.fetchCookie("malartuToken"));
       http.setRequestHeader("Malartu-Web-Secret", ajax.fetchCookie("malartuSecret"));
       http.send(form);
