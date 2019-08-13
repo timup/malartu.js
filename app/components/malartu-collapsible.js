@@ -1,4 +1,5 @@
 import Component from '@ember/component';
+import { computed } from '@ember/object';
 import layout from '../templates/components/malartu-collapsible';
 
 /**
@@ -11,17 +12,20 @@ export default Component.extend({
   layout,
 
   /**
-   * Toggle component.
+   * Assign a unique ID to the collapsible. 
+   * For accessibility, pass this ID as the value of the 
+   * triggering component’s aria-controls prop.
    *
-   * @property toggleComponent
-   * @type {Component}
-   * @default: null
+   * @property id
+   * @type {String}
+   * @default: "basic-collapsible"
    * @public
    */
-  toggleComponent: null,
+
+  id: "basic-collapsible",
 
   /**
-   * Forces collapsible to start open
+   * Toggle whether the collapsible is expanded or not.
    *
    * @property open
    * @type {Boolean}
@@ -29,5 +33,9 @@ export default Component.extend({
    * @public
    */
   open: false,
+
+  ariaHidden: computed("open", function() {
+    return !this.open
+  }),
   
 });

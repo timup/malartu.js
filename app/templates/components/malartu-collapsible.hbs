@@ -1,8 +1,12 @@
 {{#cp-panel open=open
   as |panel|
 }}
-  {{#panel.body}}
-    {{yield}}
-  {{/panel.body}}
+  <div 
+    id={{id}}
+    aria-hidden={{ariaHidden}}
+  >
+    {{#panel.body}}
+      {{yield}}
+    {{/panel.body}}
+  </div>
 {{/cp-panel}}
-
