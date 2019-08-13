@@ -12,7 +12,7 @@ export default Helper.extend({
       var decimals = hash.decimals;
       var number = this.get("numberStyle").numberWithDecimals(value, decimals);
       if(type == "percent"){
-        number = this.get("numberStyle").numberWithDecimals(value / 100, decimals);
+        number = this.get("numberStyle").numberWithDecimals(value * 100, decimals);
       }
       return this.get("numberStyle").numberWithFormat(number, type);
     }

@@ -3,10 +3,17 @@ import { computed, set } from '@ember/object';
 import { inject as service } from '@ember/service';
 
 export default Component.extend({
+  dateDisplay: service(),
   user: service(),
   displayRows: [],
   data: computed("objectData", function() {
     return this.get("objectData");
+  }),
+  datesFormatted: computed("data", function() {
+    var tableView = this;
+    return this.get("data.dates").map(function(date){
+      return tableView.dateDisplay.dateFor(date, tableView.object);
+    });
   }),
   max: computed("object.rows", "object.updated", function() {
     var columns = this.get("object.rows").map(function(r) {

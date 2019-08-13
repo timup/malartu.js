@@ -1,3 +1,7 @@
-<canvas id="chart{{object.id}}" width="100%" height="300px"></canvas>
+{{#if (eq object.size 5)}}
+  <canvas id="chart{{object.id}}" width="100%" height="450px"></canvas>
+{{else}}
+  <canvas id="chart{{object.id}}" width="100%" height="300px"></canvas>
+{{/if}}
 
 <input type="hidden" value="{{changes}}">

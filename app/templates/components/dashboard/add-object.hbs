@@ -1,4 +1,7 @@
 <div class="addObjects" id="addObjects">
+  <div class="search">
+    {{input value=search type="text" class="malartu-input extraThin" placeholder="search"}}
+  </div>
   <div class="metricNav">
     {{#each steps as |step i|}}
       {{#if (gt i 0)}} > {{/if}}
@@ -17,7 +20,7 @@
       {{/if}}
     {{/if}}
 
-    {{#each elements as |element|}}
+    {{#each (search-helper values=elements search=search field="name") as |element|}}
       {{#if element.integration}}
         <!-- element.integration -->
         <a href="#" class="element integration" {{action "stepToIntegration" element}}>

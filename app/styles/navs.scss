@@ -1,5 +1,5 @@
 nav.navBar {
-  z-index: z-index(top-bar, $fixed-element-stacking-order);  
+  z-index: z-index(top-bar, $fixed-element-stacking-order);
   background-color: white;
   position: fixed;
   top: 0px;
@@ -18,8 +18,14 @@ nav.navBar {
     display: inline-block;
     width: 100px;
     margin-left: 10px;
+    height: calc(#{$topNavHeight} - 1px);
     svg {
       g path.colored { fill: $lightgray; }
+    }
+    overflow: hidden;
+    img {
+      width: 100px;
+      height: $topNavHeight;
     }
   }
   .rightSide{

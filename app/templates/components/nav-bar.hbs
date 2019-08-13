@@ -1,6 +1,10 @@
 <nav class="navBar sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}">
   <a href="/dashboard" class="brand">
-    {{icons/malartu-logo height=45}}
+    {{#if (and user.customer.subdomain (gt user.customer.subdomain.length 1) (not-eq user.customer.subdomain "app"))}}
+      <img src="{{asset-helper integration=user.customer.subdomain}}" alt="">
+    {{else}}
+      {{icons/malartu-logo height=45}}
+    {{/if}}
   </a>
 
   {{#if user.loggedIn}}

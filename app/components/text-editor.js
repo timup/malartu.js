@@ -1,0 +1,19 @@
+import Component from '@ember/component';
+import { inject as service } from '@ember/service';
+import { computed } from '@ember/object';
+
+export default Component.extend({
+  random: service(),
+  contentID: computed(function() {
+    return this.random.hex(10);
+  }),
+  actions: {
+    onChange: function(text) {
+      this.handleChange(text.replace(/\n/g, ''));
+    },
+    onSelect: function() {
+      var content = document.getElementById(this.contentID);
+      this.handleChange(content.innerHTML.replace(/\n/g, ''));
+    },
+  }
+});

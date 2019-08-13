@@ -4,13 +4,13 @@ import { inject as service } from '@ember/service';
 import { observer } from '@ember/object';
 
 export default Component.extend({
+  dateDisplay: service(),
   user: service(),
   didInsertElement: function() {
     this.run();
   },
   changes: observer("objectData.rows.length", "object.updated",
-                    "object.kind", "object.barType", "object.lineType", "object.numberType",
-                    "object.beginAtZero",
+                    "object.kind", "object.size", "object.barType", "object.lineType", "object.numberType",
                     function() { this.run(); }),
   run: function() {
     var chart = this;
@@ -131,6 +131,23 @@ export default Component.extend({
 
   options: function(type) {
     var chart = this;
+    var xAxesCallback = function(value) {
+      return chart.dateDisplay.dateFor(value, chart.get("object"));
+    };
+    var yAxesCallback = function(value) {
+      var number = chart.numberKDisplay(value);
+      return chart.numberTextWithType(number, chart.get("object.numberType"));
+    };
+    // Switch Axes Callbacks for horizontal bar
+    if(chart.object.barType == "horizontalBar") {
+      xAxesCallback = function(value) {
+        var number = chart.numberKDisplay(value);
+        return chart.numberTextWithType(number, chart.get("object.numberType"));
+      };
+      yAxesCallback = function(value) {
+        return chart.dateDisplay.dateFor(value, chart.get("object"));
+      };
+    }
     return {
       responsive: true,
       maintainAspectRatio: false,
@@ -140,33 +157,29 @@ export default Component.extend({
         labels: {
           fontSize: 10,
           padding: 5,
-          usePointStyle: true
+          usePointStyle: true,
+          boxWidth: 4
         }
       },
       scales: {
         xAxes: [{
           stacked: type == "stacked",
           gridLines: {
-            display: true,
+            display: type != "pie",
             color: "rgba(0, 0, 0, 0)",
           },
           ticks: {
             beginAtZero: chart.get("object.beginAtZero") == true,
-            // display: gridLines,
-            userCallback: function(value) {
-              return chart.dateDisplay(value, chart.get("object"));
-            }
+            display: type != "pie",
+            userCallback: xAxesCallback
           }
         }],
         yAxes: [{
-          display: true,
+          display: type != "pie",
           stacked: type == "stacked",
           ticks: {
             beginAtZero: chart.get("object.beginAtZero") == true,
-            userCallback: function(value) {
-              var number = chart.numberKDisplay(value);
-              return chart.numberTextWithType(number, chart.get("object.numberType"));
-            }
+            userCallback: yAxesCallback
           },
         }]
       },
@@ -207,33 +220,6 @@ export default Component.extend({
       }
     }
     };
-  },
-
-  dateDisplay: function(date, output) {
-    if((typeof date) == 'number') { return date; }
-    var display_increment = output.display_increment;
-    var year = '';
-    var month = '';
-    if(display_increment == 'year'){
-      date = date.substring(0,4);
-    }else if(display_increment == 'quarter'){
-      year = date.substring(2,4);
-      month = Number(date.substring(5,7));
-      var quarter = Math.ceil(month / 3);
-      date = 'Q'+quarter+"'"+year;
-    }else if(display_increment == 'month' || display_increment == 'ttm'){
-      year = date.substring(2,4);
-      var months = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'June', 'July', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      month = Number(date.substring(5,7));
-      date = months[month] + " '" + year;
-
-    }else if(display_increment == 'week' || display_increment == 'day'){
-      year = date.substring(2,4);
-      month = date.substring(5,7);
-      var day = date.substring(8,10);
-      date = month+'-'+day+'-'+year;
-    }
-    return date;
   },
   numberTextWithType: function(number, type) {
     if(type == 'dollar'){

@@ -1,0 +1,12 @@
+{{text-editor/option-bar
+  handleSelect=(action "onSelect")
+  class="optionBar"
+  contentID=contentID
+}}
+{{text-editor/content-editable
+  id=contentID
+  handleChange=(action "onChange")
+  contenteditable=true
+  class="contentEditable"
+  text=text
+}}
