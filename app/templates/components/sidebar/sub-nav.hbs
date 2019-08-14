@@ -16,12 +16,7 @@
       {{/if}}
     </div>
 
-    <hr />
-
-
     {{#link-to "dashboard" class="hover link"}}{{fa-icon "home"}} &nbsp; Home{{/link-to}}
-
-   
 
     {{#if user.customer.id}}
       <a class="hover link sub-menu" onclick={{action "handleDataClick"}}>{{fa-icon "database"}} &nbsp; Data Sources{{fa-icon "caret-down"}}</a>
@@ -29,7 +24,7 @@
         open=dataMenuOpen
       }}
         {{#link-to "schedules" (query-params filter=null) class="hover link sub-link"}}{{fa-icon "plug"}} &nbsp; Integrations{{/link-to}}
-        {{#link-to "document-reader" class="hover link sub-link"}}{{fa-icon "file-alt"}} &nbsp; Doc Reader{{/link-to}}
+        {{#link-to "document-reader" class="hover link sub-link"}}{{fa-icon "file-alt"}} &nbsp; Document Reader{{/link-to}}
       {{/malartu-collapsible}}
       
       {{#if (and user.customer.plan.consolidate (not user.account.client))}}
