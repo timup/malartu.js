@@ -7,6 +7,7 @@ export default Component.extend({
   router: service(),
   user: service(),
 
+  dataMenuOpen: false,
   settingsMenuOpen: false,
 
   actions: {
@@ -17,6 +18,9 @@ export default Component.extend({
       }, (error)=> {
         console.warn(error);
       });
+    },
+    handleDataClick() {
+      this.toggleProperty("dataMenuOpen")
     },
     handleSettingsClick() {
       this.toggleProperty("settingsMenuOpen")

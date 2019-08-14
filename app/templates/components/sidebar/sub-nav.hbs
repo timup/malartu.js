@@ -18,7 +18,13 @@
     </div>
 
     {{#if user.customer.id}}
-      {{#link-to "schedules" (query-params filter=null) class="hover link"}}{{fa-icon "database"}} &nbsp; Data Sources{{/link-to}}
+      {{#link-to "schedules" (query-params filter=null) class="hover link sub-menu" invokeAction=(action 'handleDataClick')}}{{fa-icon "database"}} &nbsp; Data Sources{{fa-icon "caret-down"}}{{/link-to}}
+      {{#malartu-collapsible
+        open=dataMenuOpen
+      }}
+        {{#link-to "document-reader" class="hover link sub-link"}}{{fa-icon "file"}} &nbsp; Doc Reader{{/link-to}}
+      {{/malartu-collapsible}}
+      
       {{#if (and user.customer.plan.consolidate (not user.account.client))}}
         {{#link-to "consolidate" class="hover link"}}{{fa-icon "th-large"}} &nbsp; Consolidate{{/link-to}}
       {{/if}}
