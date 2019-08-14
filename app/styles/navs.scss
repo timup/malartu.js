@@ -219,6 +219,17 @@ nav.navBar {
     min-height: 15px;
     color: $gray;
     font-size: 14px;
+
+    &.sub-link {
+      padding-left: 2.5rem;
+    }
+
+    &.sub-menu {
+      :last-child {
+        float: right;
+      }
+    }
+    
   }
   &.cartoon {
     .topBar {

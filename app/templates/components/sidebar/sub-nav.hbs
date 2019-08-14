@@ -23,8 +23,16 @@
         {{#link-to "consolidate" class="hover link"}}{{fa-icon "th-large"}} &nbsp; Consolidate{{/link-to}}
       {{/if}}
       {{#link-to "grouping" class="hover link"}}{{fa-icon "layer-group"}} &nbsp; Grouping{{/link-to}}
-      {{#link-to "settings" class="hover link"}}{{fa-icon "cog"}} &nbsp; Admin{{/link-to}}
-      {{#link-to "team" class="hover link"}}{{fa-icon "users"}} &nbsp; Team{{/link-to}}
+
+
+      {{#link-to "settings" class="hover link sub-menu" invokeAction=(action 'handleSettingsClick')}}{{fa-icon "cog"}} &nbsp; Settings{{fa-icon "caret-down"}}{{/link-to}}
+      {{#malartu-collapsible
+        open=settingsMenuOpen
+      }}
+        {{#link-to "team" class="hover link sub-link"}}{{fa-icon "users"}} &nbsp; Team{{/link-to}}
+        {{#link-to "goals" class="hover link sub-link"}}{{fa-icon "star"}} &nbsp; Alerts & Goals{{/link-to}}
+      {{/malartu-collapsible}}
+
     {{/if}}
   </div>
 {{else}}
