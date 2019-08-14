@@ -197,6 +197,7 @@ nav.navBar {
     text-align: left;
     padding: 14px 15px;
     margin: 0px;
+    margin-bottom: 1rem;
     height: 45px;
     border-bottom: 2px solid $lightestgray;
   }
@@ -215,13 +216,16 @@ nav.navBar {
 
   .link {
     display: block;
-    padding: 5px 15px;
+    padding: 8px 15px;
     min-height: 15px;
     color: $gray;
     font-size: 14px;
 
     &.sub-link {
       padding-left: 2.5rem;
+      &:last-child {
+        margin-bottom: 0.5rem;
+      }
     }
 
     &.sub-menu {
@@ -229,7 +233,6 @@ nav.navBar {
         float: right;
       }
     }
-    
   }
   &.cartoon {
     .topBar {
