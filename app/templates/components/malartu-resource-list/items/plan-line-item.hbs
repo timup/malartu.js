@@ -1,0 +1,16 @@
+<div
+  data-test-id="item-content"
+  class="Malartu-ResourceList-Item__Container"
+  id={{itemId}}
+>
+  <div class="Malartu-ResourceList-Item__Content">
+    {{#malartu-stack distribution="equalSpacing"}}
+      {{malartu-text-container text=item.description}}
+      {{#malartu-text-container}}
+        {{#malartu-text-style variation="strong"}}
+          ${{math-helper item.price 100 operator="/"}}
+        {{/malartu-text-style}}
+      {{/malartu-text-container}}
+    {{/malartu-stack}}
+  </div>
+</div>
