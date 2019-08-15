@@ -45,8 +45,8 @@ export default Component.extend({
           label: name,
           type: chart.chartJSType(row, chart.get("object")) || type,
           data: data.values.mapBy("nextTo"),
-          backgroundColor: colors[colorInt],
-          borderColor: colors[colorInt],
+          backgroundColor: colors[colorInt].replace(", 1)", ", 0.6)"),
+          borderColor: colors[colorInt].replace(", 1)", ", 0.6)"),
           dates: data.values.mapBy("nextToDate"), // Used in the callback for correct date
           showLine: true
         };

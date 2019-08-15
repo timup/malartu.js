@@ -8,6 +8,11 @@
         <div class="malartuColumn"> {{row.name}} </div>
       </div>
     {{/each}}
+    {{#if object.columnTotals}}
+      <div class="malartuRow columns{{max}} bold-true">
+        <div class="malartuColumn {{if (gt max 1) "bordered-left"}}">TOTAL</div>
+      </div>
+    {{/if}}
   </div>
   <div class="tableContent frozen">
     <div class="malartuRow header columns{{max}} align-{{object.alignment}}">
@@ -40,5 +45,14 @@
         {{/each}}
       </div>
     {{/each}}
+    {{#if object.columnTotals}}
+      <div class="malartuRow columns{{max}} bold-true align-{{object.alignment}}">
+        {{#each object.columns as |column|}}
+          <div class="malartuColumn {{if (gt max 1) "bordered-left"}}">
+            {{get columnTotals column.id}}
+          </div>
+        {{/each}}
+      </div>
+    {{/if}}
   </div>
 </div>
