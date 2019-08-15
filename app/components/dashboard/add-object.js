@@ -40,19 +40,16 @@ export default Component.extend({
       this.setStepFilter();
     },
 
-    stepTo: function (element, extraParams) {
+    stepTo: function (element) {
       this.removeSearch();
       if(element.url){
         var url = element.url;
-        if(extraParams) {
-          var char = "?";
-          if(url.includes("?")) { char = "&"; }
-          url = url + char + extraParams;
-        }
-        url = this.withFilter(url);
+        url = this.withParams(url);
         this.get("ajax").request(url).then((response) => {
           var elements = this.elementsFrom(response);
-          var step = {name: element.name, url: url, elements: elements, filter: element.filter};
+          var step = element;
+          step.url= url;
+          step.elements= elements;
           this.set("step", step);
           this.get("steps").pushObject(step);
           this.set("elements", elements);
@@ -78,17 +75,18 @@ export default Component.extend({
     stepToIntegration: function(element) {
       this.removeSearch();
       var addObject = this;
-      var url = this.withFilter("/i2/"+element.integration+"/reports");
+      var url = this.withParams("/i2/"+element.integration+"/reports");
       this.get("ajax").request(url).then((response) => {
         var elements = response.reports.map(function(report) {
           return {
             name: report.name,
             filters: report.filters,
+            source: report.source,
             type: "dropdown",
-            url: addObject.withFilter("/i2/"+element.integration+"/metrics?report="+report.name)
+            url: addObject.withParams("/i2/"+element.integration+"/metrics?report="+report.name)
           };
         });
-        var step = {name: element.name, url: addObject.withFilter(element.url), elements: elements};
+        var step = {name: element.name, url: addObject.withParams(element.url), elements: elements};
         this.set("step", step);
         this.get("steps").pushObject(step);
         this.set("elements", elements);
@@ -102,26 +100,15 @@ export default Component.extend({
       var params = "report="+element.report+"&metric_id="+element.id;
       if(element.kind == "section" && !override){
         if(element.filter) { params = params +"&filter="+element.filter; }
-        element.url = this.withFilter("/i2/"+element.source+"/metrics?"+params);
+        element.url = this.withParams("/i2/"+element.source+"/metrics?"+params);
         this.get("ajax").request(element.url).then((response) => {
           var step = {name: element.name, url: element.url, elements: response.metrics};
           this.set("step", step);
           this.get("steps").pushObject(step);
           this.set("elements", response.metrics);
           this.setSpacerHeight();
-        }, ()=> {
-        });
-      }else if(element.column && !override){
-        params = "?report="+element.report+"&name="+element.name+"&source="+element.source;
-        if(element.filter){ params = params+"&filter="+element.filter; }
-        element.url = this.withFilter("/i2/"+element.source+"/columns"+params);
-        this.get("ajax").request(element.url).then((response) => {
-          var step = {name: element.name, url: element.url, elements: response.metrics};
-          this.set("step", step);
-          this.get("steps").pushObject(step);
-          this.set("elements", response.metrics);
-          this.setSpacerHeight();
-        }, ()=> {
+        }, (e)=> {
+          this.get('toast').toast({response: e});
         });
       }else{
         this.sendAction("addMetric", element);
@@ -155,6 +142,34 @@ export default Component.extend({
           this.get("toast").toast({response: e});
         });
       }
+    },
+    filterReportBy: function(element, filter) {
+      var url = this.withParams("/i2/"+element.source+"/columns?report="+element.name+"&filter="+filter);
+      this.get("ajax").request(url).then((response) => {
+        var elements = response.columns.map(function(column) {
+          var u = element.url+"&filter="+filter;
+          if(column){ u = u+"&column="+column; }
+          return {
+            name: column || filter,
+            column: column,
+            url: u,
+            filter: true
+          };
+        });
+        if(elements.length == 1){
+          this.send("stepTo", elements[0]);
+        }else{
+          var step = element;
+          step.elements = elements;
+          // step.url = url;
+          this.set("step", step);
+          this.get("steps").pushObject(step);
+          this.set("elements", elements);
+          this.setSpacerHeight();
+        }
+      }, (e)=> {
+        this.get("toast").toast({response: e});
+      });
     },
     startEditor: function(element) {
       this.removeSearch();
@@ -241,6 +256,19 @@ export default Component.extend({
       return filter != undefined;
     })[0];
     this.set("stepFilter", stepFilter);
+  },
+  withParams: function(url) {
+    url = this.withFilter(url);
+    return this.withColumn(url);
+  },
+  withColumn: function(url) {
+    if(!url) { return url; }
+    var column = this.steps.mapBy("column").filter(function(column) {
+      return column != undefined;
+    })[0];
+    if(url && url.includes("column=")) { return url; }
+    if(column) { return url + "&column=" + column; }
+    return url;
   },
   withFilter: function(url) {
     this.setStepFilter();
