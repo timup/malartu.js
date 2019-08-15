@@ -2,14 +2,14 @@
   <div class="malartuRow  columns{{max}} bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}} align-{{row.alignment}}">
     {{#each child.values as |value i|}}
       <div class="malartuColumn subGrid {{if (gt max 1) "bordered-left"}}">
-        <div class="subColumn">{{number-helper (get value 1) decimals=row.decimalPlaces type=row.numberType}}</div>
+        <div class="subColumn">{{number-helper (get value 1) decimals=row.decimalPlaces type="number"}}</div>
         {{#if (get child.nextTo i)}}
-          <div class="subColumn">{{number-helper (get (get child.nextTo i) 1) decimals=row.decimalPlaces type=row.numberType}}</div>
+          <div class="subColumn">{{number-helper (get (get child.nextTo i) 1) decimals=row.decimalPlaces type="number"}}</div>
           {{#if row.nextTo.variance}}
             <div class="subColumn">
               {{number-helper
                 (math-helper (get value 1) (get (get child.nextTo i) 1) operator="-")
-                decimals=row.decimalPlaces type=row.numberType}}
+                decimals=row.decimalPlaces type="number"}}
             </div>
           {{/if}}
 
@@ -20,7 +20,7 @@
                   (math-helper
                     (number-helper
                       (math-helper (get value 1) (get (get child.nextTo i) 1) operator="-")
-                      decimals=row.decimalPlaces type=row.numberType)
+                      decimals=row.decimalPlaces type="number")
                     (get (get child.nextTo i) 1)
                     operator="/"
                   )
@@ -38,7 +38,7 @@
     {{#if object.rowTotals}}
       <!-- Row Totals -->
       <div class="malartuColumn">
-        {{number-helper (totals-helper values=child.values for="subRow") decimals=row.decimalPlaces type=row.numberType}}
+        {{number-helper (totals-helper values=child.values for="subRow") decimals=row.decimalPlaces type="number"}}
       </div>
     {{/if}}
   </div>

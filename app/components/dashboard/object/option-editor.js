@@ -51,6 +51,21 @@ export default Component.extend({
     setName: function(value) { this.saveField('name', value); },
     setPeriod: function(value) { this.saveField('period', value); },
     setIncrement: function(value) { this.saveField('display_increment', value); },
+    removeColumn: function(id) {
+      if(!confirm('Are you sure? This action cannot be undone.')) { return true; } else{
+        var sid = this.get("dashboard.sid");
+        this.get('ajax').delete('/i2/dashboards/'+sid+'/objects/'+this.get("object.id")+"/columns/"+id).then(() => {
+          var column = this.get("object.columns").filter(function(o) {
+            return o.id == id;
+          })[0];
+          if(column) {
+            this.get("object.columns").removeObject(column);
+            this.set("object.updated", this.get("random").hex(10));
+          }
+        }, () => {
+        });
+      }
+    },
     removeRow: function(id) {
       if(!confirm('Are you sure? This action cannot be undone.')) { return true; } else{
         var sid = this.get("dashboard.sid");
@@ -65,7 +80,6 @@ export default Component.extend({
         }, () => {
         });
       }
-
     },
     setColumnField: function(id, field, value) { this.saveDirectionalField("column", id, field, value); },
     setRowField: function(id, field, value) { this.saveDirectionalField("row", id, field, value); },

@@ -122,18 +122,20 @@
             </div>
           {{/if}}
         {{/if}}
+      {{/if}}
 
-        {{#if (eq object.kind "table")}}
-          <div class="checkbox">
-            {{input type="checkbox" name="columnTotals" checked=object.columnTotals id="columnTotals"}}
-            <label for="columnTotals">Show Column Totals</label>
-          </div>
+      {{#if (or (eq object.kind "table") (eq object.kind "sheet"))}}
+        <div class="checkbox">
+          {{input type="checkbox" name="columnTotals" checked=object.columnTotals id="columnTotals"}}
+          <label for="columnTotals">Show Column Totals</label>
+        </div>
+      {{/if}}
 
-          <div class="checkbox">
-            {{input type="checkbox" name="rowTotals" checked=object.rowTotals id="rowTotals"}}
-            <label for="rowTotals">Show Row Totals</label>
-          </div>
-        {{/if}}
+      {{#if (eq object.kind "table")}}
+        <div class="checkbox">
+          {{input type="checkbox" name="rowTotals" checked=object.rowTotals id="rowTotals"}}
+          <label for="rowTotals">Show Row Totals</label>
+        </div>
       {{/if}}
 
       {{#if (and (not-eq object.kind "table") (not-eq object.kind "sheet") (not-eq object.kind "number"))}}

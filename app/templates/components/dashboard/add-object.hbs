@@ -28,7 +28,7 @@
         </a>
       {{else if element.kind}}
         <!-- element.kind -->
-        <a href="#" class="element {{element.kind}}" {{action "stepToMetric" element}}>
+        <a href="#" class="element {{element.kind}}" {{action "stepToMetric" element}} data-id="{{element.id}}">
           {{#if (eq element.kind "section")}}
             {{fa-icon "angle-double-right"}}&nbsp;
 
@@ -41,6 +41,12 @@
               {{/if}}
             </div>
           {{/if}}
+          {{element.name}}
+        </a>
+      {{else if element.filter}}
+        <!-- element.filter -->
+        <a href="#" class="element section" {{action "stepTo" element}} data-id="{{element.name}}">
+          {{fa-icon "angle-double-right"}}&nbsp;
           {{element.name}}
         </a>
       {{else if (or element.custom element.user_defined)}}
@@ -92,7 +98,7 @@
               {{#if (eq viewingFiltersFor element.name)}}
                 <div class="filters">
                   {{#each element.filters as |filter|}}
-                    <a href="#" {{action "stepTo" element (concat "filter=" filter) bubbles=false}}>{{filter}}</a>
+                    <a href="#" {{action "filterReportBy" element filter bubbles=false}}>{{filter}}</a>
                   {{/each}}
                 </div>
               {{/if}}

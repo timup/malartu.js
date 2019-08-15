@@ -1,4 +1,4 @@
-$fixedColumnWidth: 150px;
+$fixedColumnWidth: 200px;
 $subColumnWidth: 55px;
 .malartuTable {
   white-space: nowrap;
@@ -70,7 +70,7 @@ $subColumnWidth: 55px;
         // display: grid;
         // grid-auto-flow: column;
         // grid-gap: 0px;
-        .subColumn { display: inline-block; }
+        .subColumn { float: left; }
       }
     }
     @for $i from 2 through 8 {
