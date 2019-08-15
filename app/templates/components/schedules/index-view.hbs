@@ -1,8 +1,24 @@
 {{#malartu-page
+  separator=true
   title="Data Sources"
-  fullWidth=true
 }}
-  <div class="schedules">
+
+  {{#malartu-layout as |layout|}}
+
+    {{#layout.section}}
+      {{#each-in integrationGroups as |group integrations|}}
+        {{#malartu-card title=group}}
+         
+          
+
+        {{/malartu-card}}
+      {{/each-in}}
+    {{/layout.section}}
+
+  {{/malartu-layout}}
+{{/malartu-page}}
+
+  {{!-- <div class="schedules">
     {{#each-in integrationGroups as |group integrations|}}
       <h3>{{group}}</h3>
       {{#each integrations as |integration|}}
@@ -14,5 +30,5 @@
       {{/each}}
     {{/each-in}}
   </div>
-  <input type="hidden" name="filter" value="{{user.filter}}">
-{{/malartu-page}}
+  <input type="hidden" name="filter" value="{{user.filter}}"> --}}
+
