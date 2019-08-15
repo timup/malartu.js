@@ -1,31 +1,54 @@
 {{#if (or (and user.customer user.customer.active) (not user.customer.plan))}}
   <div class="sidebarSubNav">
     <h3 class="smallScrollX">{{user.account.name}}</h3>
-    {{#link-to "dashboard" class="hover link"}}{{fa-icon "home"}} &nbsp; Home{{/link-to}}
 
+    <div class="group-nav">
+      {{#link-to "dashboard" class="hover link"}}{{fa-icon "home"}} &nbsp; Home{{/link-to}}
+      {{#if user.customer.id}}
+        <a class="hover link sub-menu" onclick={{action "handleDataClick"}}>{{fa-icon "database"}} &nbsp; Data Sources{{fa-icon "caret-down"}}</a>
+        {{#malartu-collapsible
+          open=dataMenuOpen
+        }}
+          {{#link-to "schedules" (query-params filter=null) class="hover link sub-link"}}{{fa-icon "plug"}} &nbsp; Integrations{{/link-to}}
+          {{#link-to "document-reader" class="hover link sub-link"}}{{fa-icon "file-alt"}} &nbsp; Document Reader{{/link-to}}
+        {{/malartu-collapsible}}
+        
+        {{#if (and user.customer.plan.consolidate (not user.account.client))}}
+          {{#link-to "consolidate" class="hover link"}}{{fa-icon "th-large"}} &nbsp; Consolidate{{/link-to}}
+        {{/if}}
+        {{#link-to "grouping" class="hover link"}}{{fa-icon "layer-group"}} &nbsp; Grouping{{/link-to}}
+
+
+        <a class="hover link sub-menu" onclick={{action "handleSettingsClick"}}>{{fa-icon "cog"}} &nbsp; Admin{{fa-icon "caret-down"}}</a>
+        {{#malartu-collapsible
+          open=settingsMenuOpen
+        }}
+          {{#link-to "settings" class="hover link sub-link"}}{{fa-icon "sliders-h"}} &nbsp; Settings{{/link-to}}
+          {{#link-to "team" class="hover link sub-link"}}{{fa-icon "users"}} &nbsp; Team{{/link-to}}
+          {{#link-to "goals" class="hover link sub-link"}}{{fa-icon "star"}} &nbsp; Alerts & Goals{{/link-to}}
+        {{/malartu-collapsible}}
+      {{/if}}
+    </div>
+    
     <div class="group">
       <h4>Boards <a href="#" {{action "createDashboard"}} class="hover">{{fa-icon "plus-circle"}}</a></h4>
-      {{#each dashboards.owned as |dashboard|}}
-        {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
-      {{/each}}
+      <div class="group-scroll">
+        {{#each dashboards.owned as |dashboard|}}
+          {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
+        {{/each}}
+      </div>
+      
 
       {{#if (gt dashboards.shared.length 0)}}
         <h4>Shared with Me</h4>
-        {{#each dashboards.shared as |dashboard|}}
-          {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
-        {{/each}}
+        <div class="group-scroll">
+          {{#each dashboards.shared as |dashboard|}}
+            {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
+          {{/each}}
+        </div>
       {{/if}}
     </div>
-
-    {{#if user.customer.id}}
-      {{#link-to "schedules" (query-params filter=null) class="hover link"}}{{fa-icon "database"}} &nbsp; Data Sources{{/link-to}}
-      {{#if (and user.customer.plan.consolidate (not user.account.client))}}
-        {{#link-to "consolidate" class="hover link"}}{{fa-icon "th-large"}} &nbsp; Consolidate{{/link-to}}
-      {{/if}}
-      {{#link-to "grouping" class="hover link"}}{{fa-icon "layer-group"}} &nbsp; Grouping{{/link-to}}
-      {{#link-to "settings" class="hover link"}}{{fa-icon "cog"}} &nbsp; Admin{{/link-to}}
-      {{#link-to "team" class="hover link"}}{{fa-icon "users"}} &nbsp; Team{{/link-to}}
-    {{/if}}
+    
   </div>
 {{else}}
   <div class="sidebarSubNav cartoon">

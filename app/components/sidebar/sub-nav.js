@@ -6,6 +6,10 @@ export default Component.extend({
   dashboards: service(),
   router: service(),
   user: service(),
+
+  dataMenuOpen: false,
+  settingsMenuOpen: false,
+
   actions: {
     createDashboard: function() {
       this.get('ajax').post('/i2/dashboards').then((response) => {
@@ -14,6 +18,13 @@ export default Component.extend({
       }, (error)=> {
         console.warn(error);
       });
+    },
+    handleDataClick() {
+      this.toggleProperty("dataMenuOpen")
+    },
+    handleSettingsClick() {
+      this.toggleProperty("settingsMenuOpen")
     }
-  }
+  },
+  
 });
