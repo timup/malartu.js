@@ -1,7 +1,7 @@
 {{#each children as |child|}}
   <div class="malartuRow  columns{{max}} bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}} align-{{row.alignment}}">
     {{#each child.values as |value i|}}
-      <div class="malartuColumn subGrid {{if (gt max 1) "bordered-left"}}">
+      <div class="malartuColumn {{if row.nextTo "subGrid"}} {{if (gt max 1) "bordered-left"}}">
         <div class="subColumn">{{number-helper (get value 1) decimals=row.decimalPlaces type="number"}}</div>
         {{#if (get child.nextTo i)}}
           <div class="subColumn">{{number-helper (get (get child.nextTo i) 1) decimals=row.decimalPlaces type="number"}}</div>
@@ -21,7 +21,7 @@
                     (number-helper
                       (math-helper (get value 1) (get (get child.nextTo i) 1) operator="-")
                       decimals=row.decimalPlaces type="number")
-                    (get (get child.nextTo i) 1)
+                    (get value 1)
                     operator="/"
                   )
                   "100"

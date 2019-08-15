@@ -8,7 +8,7 @@ export default Component.extend({
   buildArray: function(max) {
     var days = [];
     for (var i = 1; i < max; i++) {
-      days.pushObject(i);
+      days.pushObject(String(i));
     }
     return days;
   },
@@ -17,9 +17,14 @@ export default Component.extend({
     change: function(field, i) {
       var pullSchedule = this.get("schedule.pull_schedule")[i];
       var input = document.getElementById(field+i);
+
       if(input){
         set(pullSchedule, field, input.value);
-        this.sendAction("updateSchedule", "pull_schedule");
+        var timeframe = document.getElementById('schedule'+i).value;
+        if(timeframe == 'day') {
+          set(pullSchedule, 'pulls', '1');
+        }
+        this.updateSchedule("pull_schedule");
       }
     },
   }
