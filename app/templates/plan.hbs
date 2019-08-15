@@ -1,19 +1,50 @@
-<div class="container">
-  <h3>{{model.plan.name}}</h3>
-  {{#each model.costs as |cost|}}
-    <div class="">
-      ${{math-helper cost.price 100 operator="/"}} -
-      {{cost.description}}
-    </div>
-  {{/each}}
+{{#malartu-page
+  separator=true
+  singleColumn=true
+  title="Billing setup"
+}}
+  {{#malartu-layout as |layout|}}
+    {{#layout.section}}
+      {{#malartu-card
+        sectioned=false
+        title="Plan summary"
+        as |card|
+      }}
+        {{#card.section 
+          fullWidth=true
+          title=(concat model.plan.name " Plan")
+        }}
+          {{malartu-resource-list
+            items=model.costs
+            itemComponent="malartu-resource-list/items/plan-line-item"
+          }}
+        {{/card.section}}
 
-  <div class="">
-    Due today: ${{math-helper model.today 100 operator="/"}}
-  </div>
+        {{#card.section}}
+          {{#malartu-text-container}}
+            {{#malartu-stack 
+              alignment="center" 
+              distribution="trailing"
+              as |stack|
+            }}
+              {{#stack.item}}
+                Amount due today: 
+              {{/stack.item}}
+              {{#malartu-text-style variation="strong"}}
+                ${{math-helper model.today 100 operator="/"}}
+              {{/malartu-text-style}}
+            {{/malartu-stack}}
+          {{/malartu-text-container}}
+        {{/card.section}}
+      {{/malartu-card}}
+    {{/layout.section}}
 
-  {{stripe-checkout
-    checkoutCall=(if (gt model.today 0) (concat "Pay $" (math-helper model.today 100 operator="/")) "Save")
-    expectedPrice=model.today
-    completedCheckout=(action "complete")
-  }}
-</div>
+    {{#layout.section}}
+      {{stripe-checkout
+        checkoutCall=(if (gt model.today 0) (concat "Pay $" (math-helper model.today 100 operator="/")) "Save")
+        expectedPrice=model.today
+        completedCheckout=(action "complete")
+      }}
+    {{/layout.section}}
+  {{/malartu-layout}}
+{{/malartu-page}}

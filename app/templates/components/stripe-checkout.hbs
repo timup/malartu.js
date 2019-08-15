@@ -1,14 +1,47 @@
-<form action='{{ajax.url}}/i2/pay' method="post" id="stripe-checkout">
-  {{#if showEmail}}
-    <div class="form-row inline">
-      <label for="email">
-        Email Address
-      </label>
-      <input id="email" name="email" type="email" value="{{user.user.email}}" class="malartu-input" required>
-    </div>
-  {{/if}}
+{{#malartu-card
+  sectioned=true
+  title="Payment method"
+  as |card|
+}}
+  {{#malartu-form onSubmit=(action "checkout") id="stripe-checkout"}}
+    {{#malartu-form-layout as |formLayout|}}
+      <div class="Malartu-TextField" id="stripe-card-element">
+        <div id="card-element" class="Malartu-TextField__Input">
+          <!-- A Stripe Element will be inserted here. -->
+        </div>
+        <div class="Malartu-TextField__Backdrop"></div>
+      </div>
+      
+      <!-- Used to display form errors. -->
+      <div id="card-errors" role="alert" class="Malartu-InlineError"></div>
 
-  <div class="form-row">
+      {{#if showEmail}}
+        {{#formLayout.group}}
+          {{malartu-text-field
+            id="email"
+            label="Email receipt to:"
+            type="email"
+            value=user.user.email
+          }}
+        {{/formLayout.group}}
+      {{/if}}
+    {{/malartu-form-layout}}
+  {{/malartu-form}}
+{{/malartu-card}}
+
+{{#malartu-card}}
+  {{malartu-button
+    fullWidth=true
+    loading=loading
+    onClick=(action "checkout")
+    primary=true
+    text="Subscribe"
+  }}
+{{/malartu-card}}
+
+
+{{!-- <form action='{{ajax.url}}/i2/pay' method="post" id="stripe-checkout"> --}}
+  {{!-- <div class="form-row">
     <label for="card-element">
       Credit or debit card
     </label>
@@ -18,9 +51,18 @@
 
     <!-- Used to display form errors. -->
     <div id="card-errors" role="alert"></div>
-  </div>
+  </div> --}}
 
-  {{#if loading}}
+  {{!-- {{#if showEmail}}
+    <div class="form-row inline">
+      <label for="email">
+        Email Address
+      </label>
+      <input id="email" name="email" type="email" value="{{user.user.email}}" class="malartu-input" required>
+    </div>
+  {{/if}} --}}
+
+  {{!-- {{#if loading}}
     <button class="mbtn full" style="background-color: {{user.theme.html.primary}}">
       loading...
     </button>
@@ -28,5 +70,5 @@
     <button class="mbtn full" {{action 'checkout'}} style="background-color: {{user.theme.html.primary}}">
       {{checkoutCall}}
     </button>
-  {{/if}}
-</form>
+  {{/if}} --}}
+{{!-- </form> --}}

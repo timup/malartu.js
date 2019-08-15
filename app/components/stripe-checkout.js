@@ -22,16 +22,14 @@ export default Component.extend({
     var style = {
       base: {
         color: '#32325d',
-        fontFamily: '"Helvetica Neue", Helvetica, sans-serif',
         fontSmoothing: 'antialiased',
-        fontSize: '16px',
         '::placeholder': {
           color: '#aab7c4'
         }
       },
       invalid: {
-        color: '#fa755a',
-        iconColor: '#fa755a'
+        color: '#bf0711',
+        iconColor: '#bf0711'
       }
     };
 
@@ -42,14 +40,26 @@ export default Component.extend({
     card.mount('#card-element');
     this.set("card", card);
 
+    // find backdrop for styling 
+    let backdrop = document.querySelector('#stripe-card-element .Malartu-TextField__Backdrop');
+
     // Handle real-time validation errors from the card Element.
     card.addEventListener('change', function(event) {
       var displayError = document.getElementById('card-errors');
       if (event.error) {
         displayError.textContent = event.error.message;
+        backdrop.classList.remove('focused');
       } else {
         displayError.textContent = '';
       }
+    });
+
+    card.on('focus', function() {
+      backdrop.classList.add('focused')
+    });
+
+    card.on('blur', function() {
+      backdrop.classList.remove('focused')
     });
   },
   // Submit the form with the token ID.
@@ -80,5 +90,4 @@ export default Component.extend({
       });
     }
   }
-
 });
