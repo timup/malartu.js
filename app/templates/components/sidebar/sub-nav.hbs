@@ -32,7 +32,7 @@
     
     <div class="group">
       <h4>Boards <a href="#" {{action "createDashboard"}} class="hover">{{fa-icon "plus-circle"}}</a></h4>
-      <div class="group-scroll">
+      <div class="group-scroll {{if (gte dashboards.owned.length 5) "inset" ""}}">
         {{#each dashboards.owned as |dashboard|}}
           {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
         {{/each}}
@@ -41,7 +41,7 @@
 
       {{#if (gt dashboards.shared.length 0)}}
         <h4>Shared with Me</h4>
-        <div class="group-scroll">
+        <div class="group-scroll {{if (gte dashboards.shared.length 5) "inset" ""}}">
           {{#each dashboards.shared as |dashboard|}}
             {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
           {{/each}}
