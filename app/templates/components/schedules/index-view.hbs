@@ -1,15 +1,23 @@
 {{#malartu-page
   separator=true
-  title="Data Sources"
+  title="Integrations"
 }}
 
   {{#malartu-layout as |layout|}}
 
     {{#layout.section}}
       {{#each-in integrationGroups as |group integrations|}}
-        {{#malartu-card title=group}}
-         
-          
+        {{#malartu-card 
+          title=group 
+          as |card|
+        }}
+          {{#card.section}}
+            {{malartu-resource-list
+              items=integrations
+              itemComponent="malartu-resource-list/items/integration"
+              filter=filter
+            }}
+          {{/card.section}}
 
         {{/malartu-card}}
       {{/each-in}}
