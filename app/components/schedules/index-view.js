@@ -16,8 +16,6 @@ export default Component.extend({
     var filter = "";
     if(this.get("filter") && this.get("filter").length > 0) { filter = "?"+this.get("filter"); }
 
-
-
     let resp = {
       "integrations": {
         "finance": [
@@ -58,6 +56,9 @@ export default Component.extend({
       var active = resp.schedules.filter(function(s) { return s.active; });
       this.set("activeSchedules", active.mapBy("integration"));
       this.set("integrationGroups", resp.integrations);
+      
+      // let object = Object.assign(...resp.schedules, {integrations: resp.integrations})
+
     // }, ()=> {
     // });
   },

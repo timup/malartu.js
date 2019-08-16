@@ -7,6 +7,7 @@
 
     {{#layout.section}}
       {{#each-in integrationGroups as |group integrations|}}
+
         {{#malartu-card 
           title=group 
           as |card|
@@ -17,7 +18,7 @@
                 singular="integration"
                 plural="integrations"
               )
-              items=integrations
+              items=(array integrations)
               itemComponent="malartu-resource-list/items/integration"
               filter=filter
               activeSchedules=activeSchedules
@@ -25,6 +26,8 @@
           {{/card.section}}
 
         {{/malartu-card}}
+
+
       {{/each-in}}
     {{/layout.section}}
 
