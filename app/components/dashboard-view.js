@@ -54,8 +54,11 @@ export default Component.extend({
     });
   },
   actions: {
-    addMetric: function(metric) {
+    addMetric: function(element) {
+      var metric = Object.assign({}, element);
       metric.metric_id = metric.id;
+      if(metric.filter && metric.filter.length > 1) { set(metric, "name", metric.name + " - "+ metric.filter); }
+      if(metric.column && metric.column.length > 1) { set(metric, "name", metric.name + " - "+ metric.column); }
       var row = { name: metric.name, metric: metric };
       var base;
       if(this.get("editingCell.rowID") && this.get("editingCell.columnID")) {

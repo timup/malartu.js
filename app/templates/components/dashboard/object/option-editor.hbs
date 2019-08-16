@@ -188,6 +188,22 @@
           <div class="objectRow" data-row-id="{{row.id}}">
             <div class="row">
               <a href="#" class="remove" {{action "removeRow" row.id}}>{{fa-icon "times"}}</a>
+              {{#if (eq object.kind "sheet")}}
+                <a href="#" class="options" {{action "showOptions" row.id}}>{{fa-icon "ellipsis-v"}}</a>
+                {{#if (eq showOptionsFor row.id)}}
+                  <div class="modalBackground" {{action "showOptions" null}}> </div>
+                  <div class="options">
+                    {{#if (gt copies.length 0)}}
+                      <div>Copy Row For:</div>
+                      {{#each copies as |copy|}}
+                        <a href="#" {{action "copyRowFor" row copy.name}} data-id={{copy.id}}>{{copy.name}}</a>
+                      {{/each}}
+                    {{else}}
+                      <a href="#" {{action "showCopies" row}}>Copy Row For</a>
+                    {{/if}}
+                  </div>
+                {{/if}}
+              {{/if}}
               {{input type="text" name="row" class="malartu-input full" value=row.name autocomplete="off" change=(action "setRowField" row.id "name" row.name)}}
             </div>
             {{#if (eq object.kind "table")}}
