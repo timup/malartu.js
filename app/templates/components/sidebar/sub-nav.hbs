@@ -4,8 +4,48 @@
 
     <div class="group-nav">
       {{#link-to "dashboard" class="hover link"}}{{fa-icon "home"}} &nbsp; Home{{/link-to}}
+
+      <div class="group">
+
+        {{#malartu-subheading tagName="h4" class="group-title"}}
+          Boards <a href="#" {{action "createDashboard"}} class="hover">{{fa-icon "plus-circle"}}</a>
+        {{/malartu-subheading}}
+        <div class="divider"></div>
+        <div class="group-scroll {{if (gte dashboards.owned.length 5) "inset" ""}}">
+          {{#each dashboards.owned as |dashboard|}}
+            {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
+          {{/each}}
+        </div>
+        
+
+        {{#if (gt dashboards.shared.length 0)}}
+          {{#malartu-subheading tagName="h4" class="group-title"}}
+            Shared with Me
+          {{/malartu-subheading}}
+          <div class="group-scroll {{if (gte dashboards.shared.length 5) "inset" ""}}">
+            {{#each dashboards.shared as |dashboard|}}
+              {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
+            {{/each}}
+          </div>
+        {{/if}}
+      </div>
+
       {{#if user.customer.id}}
-        <a class="hover link sub-menu" onclick={{action "handleDataClick"}}>{{fa-icon "database"}} &nbsp; Data Sources{{fa-icon "caret-down"}}</a>
+        <a class="hover link" onclick={{action "handleDataClick"}}>
+          {{#malartu-stack 
+            alignment="center" 
+            distribution="equalSpacing" 
+            as |stack|
+          }}
+            {{#stack.item}}
+              {{fa-icon "database"}}
+              &nbsp;
+              Data Sources
+            {{/stack.item}}
+            {{fa-icon "caret-down" class="rotatable"}}
+          {{/malartu-stack}}
+        </a>
+
         {{#malartu-collapsible
           open=dataMenuOpen
         }}
@@ -19,7 +59,19 @@
         {{#link-to "grouping" class="hover link"}}{{fa-icon "layer-group"}} &nbsp; Grouping{{/link-to}}
 
 
-        <a class="hover link sub-menu" onclick={{action "handleSettingsClick"}}>{{fa-icon "cog"}} &nbsp; Admin{{fa-icon "caret-down"}}</a>
+        <a class="hover link" onclick={{action "handleSettingsClick"}}>
+          {{#malartu-stack 
+            alignment="center" 
+            distribution="equalSpacing" 
+            as |stack|
+          }}
+            {{#stack.item}}
+              {{fa-icon "cog"}} 
+              &nbsp; Admin
+            {{/stack.item}}
+            {{fa-icon "caret-down" class="rotatable"}}
+          {{/malartu-stack}}
+        </a>
         {{#malartu-collapsible
           open=settingsMenuOpen
         }}
@@ -30,24 +82,7 @@
       {{/if}}
     </div>
     
-    <div class="group">
-      <h4>Boards <a href="#" {{action "createDashboard"}} class="hover">{{fa-icon "plus-circle"}}</a></h4>
-      <div class="group-scroll {{if (gte dashboards.owned.length 5) "inset" ""}}">
-        {{#each dashboards.owned as |dashboard|}}
-          {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
-        {{/each}}
-      </div>
-      
-
-      {{#if (gt dashboards.shared.length 0)}}
-        <h4>Shared with Me</h4>
-        <div class="group-scroll {{if (gte dashboards.shared.length 5) "inset" ""}}">
-          {{#each dashboards.shared as |dashboard|}}
-            {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
-          {{/each}}
-        </div>
-      {{/if}}
-    </div>
+    
     
   </div>
 {{else}}

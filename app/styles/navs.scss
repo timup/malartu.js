@@ -138,8 +138,9 @@ nav.navBar {
   position: fixed;
   left: 0; top: 0;
   background-color: $lightgray;
-  overflow: visible;
+  overflow: scroll;
   z-index: $zindex1;
+
   a.accountIcon {
     display: block;
     margin: 15px auto;
@@ -155,6 +156,7 @@ nav.navBar {
     box-shadow: $mdepth-4;
     position: relative;
     opacity: 0.5;
+
     &.active {
       opacity: 1;
       &:after {
@@ -196,7 +198,20 @@ nav.navBar {
   }
 
   .group {
-    margin-bottom: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+
+    .group-title {
+      color: color('ink', 'light');
+
+      &:hover {
+        color: color('ink');
+      }
+    }
+
+    .divider {
+      border-bottom: border();
+    }
 
     .group-scroll {
       max-height: 160px;
@@ -206,15 +221,17 @@ nav.navBar {
         box-shadow: inset 0 -5px 30px -35px color('ink');
       }
 
-      &::-webkit-scrollbar {
-        -webkit-appearance: none;
-        width: 7px;
-      }
-      &::-webkit-scrollbar-thumb {
-        border-radius: 4px;
-        background-color: rgba(0,0,0,.5);
-        -webkit-box-shadow: 0 0 1px rgba(255,255,255,.5);
-      }
+      // Adds a persistent macos style scrollbar
+      // 
+      // &::-webkit-scrollbar {
+      //   -webkit-appearance: none;
+      //   width: 7px;
+      // }
+      // &::-webkit-scrollbar-thumb {
+      //   border-radius: 4px;
+      //   background-color: rgba(0,0,0,.5);
+      //   -webkit-box-shadow: 0 0 1px rgba(255,255,255,.5);
+      // }
     }
   }
 
@@ -260,12 +277,12 @@ nav.navBar {
       }
     }
 
-    &.sub-menu {
-      :last-child {
-        float: right;
-      }
+    svg.rotated {
+      transform: rotate(180deg);
+      transition: transform easing() duration('fast');
     }
   }
+  
   &.cartoon {
     .topBar {
       border-radius: $borderRadius;
