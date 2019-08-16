@@ -1,5 +1,5 @@
-import Component from '@ember/component';
-import { inject as service } from '@ember/service';
+import Component from "@ember/component";
+import { inject as service } from "@ember/service";
 
 export default Component.extend({
   ajax: service(),
@@ -12,19 +12,32 @@ export default Component.extend({
 
   actions: {
     createDashboard: function() {
-      this.get('ajax').post('/i2/dashboards').then((response) => {
-        this.get("dashboards").add(response.dashboard);
-        this.get("router").transitionTo("dashboard/show", response.dashboard.sid);
-      }, (error)=> {
-        console.warn(error);
-      });
+      this.get("ajax")
+        .post("/i2/dashboards")
+        .then(
+          response => {
+            this.get("dashboards").add(response.dashboard);
+            this.get("router").transitionTo(
+              "dashboard/show",
+              response.dashboard.sid
+            );
+          },
+          error => {
+            console.warn(error);
+          }
+        );
     },
-    handleDataClick() {
-      this.toggleProperty("dataMenuOpen")
+    handleDataClick(event) {
+      this.rotateIcon(event.target);
+      this.toggleProperty("dataMenuOpen");
     },
-    handleSettingsClick() {
-      this.toggleProperty("settingsMenuOpen")
+    handleSettingsClick(event) {
+      this.rotateIcon(event.target);
+      this.toggleProperty("settingsMenuOpen");
     }
   },
-  
+  rotateIcon(target) {
+    let icon = target.parentElement.querySelector("svg.rotatable");
+    icon.classList.toggle("rotated");
+  }
 });
