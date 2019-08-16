@@ -9,7 +9,6 @@ export default Component.extend({
   itemId: null,
 
   priceInDollars: computed("item.price", function() {
-    debugger;
     return this.item.price / 100;
   }),
 
