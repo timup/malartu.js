@@ -27,7 +27,8 @@ export default Component.extend({
             "timeframes": ["monthly", "daily"],
             "uid": "quickbooks",
             "updated_at": "2019-07-17T20:57:09",
-            "active": true
+            "active": true,
+            "integrated": true
           },
           {
             "category": "finance",
@@ -37,7 +38,8 @@ export default Component.extend({
             "timeframes": ["monthly", "daily"],
             "uid": "xero",
             "updated_at": "2019-07-17T20:57:09",
-            "active": false
+            "active": false,
+            "integrated": true
           },
           {
             "category": "finance",
@@ -47,7 +49,8 @@ export default Component.extend({
             "timeframes": ["monthly", "daily"],
             "uid": "quickbooksenterprise",
             "updated_at": "2019-07-17T20:57:09",
-            "active": false
+            "active": false,
+            "integrated": true
           }
         ],
         "Operational": [
@@ -59,7 +62,19 @@ export default Component.extend({
             "timeframes": ["monthly", "daily", "quarterly"],
             "uid": "salesloft",
             "updated_at": "2019-07-17T20:57:09",
-            "active": false
+            "active": false,
+            "integrated": true
+          },
+          {
+            "category": "finance",
+            "created_at": "2019-07-17T20:57:09",
+            "id": 12,
+            "name": "Gusto",
+            "timeframes": ["monthly", "daily", "quarterly"],
+            "uid": "gusto",
+            "updated_at": "2019-07-17T20:57:09",
+            "active": false,
+            "integrated": false
           }
         ]
       },

@@ -1,22 +1,31 @@
-{{#malartu-resource-list/item
-  itemId=item.uid
-  onClick=(transition-to "schedules/show")
-  media=(component
-    "malartu-thumbnail"
-    source=(asset-helper integration=item.uid)
-    size="large"
-    name=(concat item.name " thumbnail")
-  )
-}}
-  {{malartu-heading
-    text=item.name
+{{#malartu-card subdued=(not item.integrated)}}
+  {{#malartu-resource-list/item
+    itemId=item.uid
+    onClick=(transition-to "schedules/show")
+    media=(component
+      "malartu-thumbnail"
+      source=(asset-helper integration=item.uid)
+      size="large"
+      name=(concat item.name " thumbnail")
+    )
+    shortcutActions=(if (not item.integrated)
+      (array
+        (hash
+          text="Request this integration"
+          url="http://google.com"
+        )
+      )
+    )
   }}
-  {{#if item.active }}
-    {{malartu-badge status="success" text="active"}}
-  {{/if}}
+    {{malartu-heading
+      text=item.name
+    }}
+    {{#if item.active }}
+      {{malartu-badge status="success" text="active"}}
+    {{/if}}
 
-  {{#malartu-text-container}}
-    Available: {{timeFrameString}}
-  {{/malartu-text-container}}
-{{/malartu-resource-list/item}}
-
+    {{#malartu-text-container}}
+      Available: {{timeFrameString}}
+    {{/malartu-text-container}}
+  {{/malartu-resource-list/item}}
+{{/malartu-card}}
