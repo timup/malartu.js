@@ -55,7 +55,7 @@
 
         {{#layout.annotatedSection
           title="Upload a document"
-          description="Upload types: CSV, Excel formats (XLSX, XLSM), PDF, PNG & JPG"
+          description="Upload types: CSV and Excel formats (XLSX, XLSM)"
         }}
           {{#malartu-drop-zone 
             accept=acceptedFileTypes
@@ -95,7 +95,8 @@
       Learn how to use the document reader in the 
       {{malartu-button 
         text="Malartu University" 
-        onClick=(transition-to 'dashboard') 
+        url='https://help.malartu.co/hc/en-us/articles/360021208494-Using-the-document-reader-to-upload-from-Excel-PDF-PNG-JPG-and-more'
+        external=true
         plain=true
       }}
     {{/malartu-footer-help}}

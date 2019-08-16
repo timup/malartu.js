@@ -13,11 +13,9 @@ export default Controller.extend({
 
   acceptedFileTypes:
     ".csv,\
-                      text/csv,\
-                      application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,\
-                      application/vnd.ms-excel,\
-                      image/*,\
-                      .pdf",
+    text/csv,\
+    application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,\
+    application/vnd.ms-excel,",
 
   files: "",
 
@@ -76,11 +74,14 @@ export default Controller.extend({
     var self = this;
     self.set("status", "uploading");
 
-    this.ajax.file("/i2/documents/", formData).then(response => {
-      let { document } = response;
-      self.transitionToRoute("document-reader.confirm", document.sid);
-    }).catch(function(error) {
-    console.log(error);
-    });
+    this.ajax
+      .file("/i2/documents/", formData)
+      .then(response => {
+        let { document } = response;
+        self.transitionToRoute("document-reader.confirm", document.sid);
+      })
+      .catch(function(error) {
+        console.log(error);
+      });
   }
 });
