@@ -70,7 +70,7 @@ $subColumnWidth: 55px;
         // display: grid;
         // grid-auto-flow: column;
         // grid-gap: 0px;
-        .subColumn { float: left; }
+        .subColumn { float: left; padding: 0px 5px; overflow: hidden; }
       }
     }
     @for $i from 2 through 8 {

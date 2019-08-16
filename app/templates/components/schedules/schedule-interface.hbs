@@ -9,20 +9,20 @@
         </select>
       {{else if (eq pull.schedule 'week')}}
         <select class="browser-default" id="pulls{{i}}" {{action "change" "pulls" i on="change"}} style="width: 50px; height: 25px; font-size: 14px;display: inline-block">
-          <option value="1" selected={{eq pull.pulls 1}}>1</option>
-          <option value="2" selected={{eq pull.pulls 2}}>2</option>
-          <option value="3" selected={{eq pull.pulls 3}}>3</option>
-          <option value="4" selected={{eq pull.pulls 4}}>4</option>
-          <option value="5" selected={{eq pull.pulls 5}}>5</option>
-          <option value="6" selected={{eq pull.pulls 6}}>6</option>
-          <option value="7" selected={{eq pull.pulls 7}}>7</option>
-          <option value="8" selected={{eq pull.pulls 8}}>8</option>
-          <option value="9" selected={{eq pull.pulls 9}}>9</option>
-          <option value="10" selected={{eq pull.pulls 10}}>10</option>
-          <option value="11" selected={{eq pull.pulls 11}}>11</option>
-          <option value="12" selected={{eq pull.pulls 12}}>12</option>
-          <option value="13" selected={{eq pull.pulls 13}}>13</option>
-          <option value="14" selected={{eq pull.pulls 14}}>14</option>
+          <option value="1" selected={{eq pull.pulls "1"}}>1</option>
+          <option value="2" selected={{eq pull.pulls "2"}}>2</option>
+          <option value="3" selected={{eq pull.pulls "3"}}>3</option>
+          <option value="4" selected={{eq pull.pulls "4"}}>4</option>
+          <option value="5" selected={{eq pull.pulls "5"}}>5</option>
+          <option value="6" selected={{eq pull.pulls "6"}}>6</option>
+          <option value="7" selected={{eq pull.pulls "7"}}>7</option>
+          <option value="8" selected={{eq pull.pulls "8"}}>8</option>
+          <option value="9" selected={{eq pull.pulls "9"}}>9</option>
+          <option value="10" selected={{eq pull.pulls "10"}}>10</option>
+          <option value="11" selected={{eq pull.pulls "11"}}>11</option>
+          <option value="12" selected={{eq pull.pulls "12"}}>12</option>
+          <option value="13" selected={{eq pull.pulls "13"}}>13</option>
+          <option value="14" selected={{eq pull.pulls "14"}}>14</option>
         </select>
       {{else if (eq pull.schedule 'month')}}
         <select class="browser-default" id="pulls{{i}}" {{action "change" "pulls" i on="change"}} style="width: 50px; height: 25px; font-size: 14px;display: inline-block">
