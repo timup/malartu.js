@@ -13,9 +13,14 @@
         }}
           {{#card.section}}
             {{malartu-resource-list
+              resourceName=(hash
+                singular="integration"
+                plural="integrations"
+              )
               items=integrations
               itemComponent="malartu-resource-list/items/integration"
               filter=filter
+              activeSchedules=activeSchedules
             }}
           {{/card.section}}
 

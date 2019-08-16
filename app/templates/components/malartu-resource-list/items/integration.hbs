@@ -1,10 +1,18 @@
 {{#malartu-resource-list/item
   itemId=item.uid
   onClick=(transition-to "schedules/show")
-  
+  media=(component
+    "malartu-thumbnail"
+    source=(asset-helper integration=item.uid)
+    size="large"
+    name=(concat item.name " thumbnail")
+  )
 }}
-  {{malartu-text-style
+  {{malartu-heading
     text=item.name
   }}
+  {{#if active }}
+    {{malartu-badge status="success" text="active"}}
+  {{/if}}
 {{/malartu-resource-list/item}}
 

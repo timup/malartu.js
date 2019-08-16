@@ -15,12 +15,50 @@ export default Component.extend({
   fetchSchedules: function() {
     var filter = "";
     if(this.get("filter") && this.get("filter").length > 0) { filter = "?"+this.get("filter"); }
-    this.get("ajax").request("/i2/schedules"+filter).then((resp) => {
+
+
+
+    let resp = {
+      "integrations": {
+        "finance": [
+          {
+            "category": "finance",
+            "created_at": "2019-07-17T20:57:09",
+            "id": 12,
+            "name": "QuickBooks",
+            "timeframes": "[\"monthly\"]",
+            "uid": "quickbooks",
+            "updated_at": "2019-07-17T20:57:09"
+          }
+        ]
+      },
+      "schedules": [
+        {
+          "active": true,
+          "client_id": null,
+          "customer_id": 204,
+          "expires_at": "2019-07-17T21:57:09",
+          "integration": "quickbooks",
+          "name": "QuickBooks",
+          "pull_schedule": [
+            {
+              "interval": "1",
+              "pulls": "1",
+              "schedule": "day",
+              "timeframe": "day"
+            }
+          ]
+        }
+      ]
+    }
+
+    // this.get("ajax").request("/i2/schedules"+filter).then((resp) => {
+      console.log(resp)
       this.set("schedules", resp.schedules);
       var active = resp.schedules.filter(function(s) { return s.active; });
       this.set("activeSchedules", active.mapBy("integration"));
       this.set("integrationGroups", resp.integrations);
-    }, ()=> {
-    });
+    // }, ()=> {
+    // });
   },
 });
