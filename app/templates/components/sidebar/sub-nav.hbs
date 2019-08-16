@@ -31,7 +31,7 @@
       </div>
 
       {{#if user.customer.id}}
-        <a class="hover link" onclick={{action "handleDataClick"}}>
+        <a class="hover link dropdown" onclick={{action "handleDataClick"}}>
           {{#malartu-stack 
             alignment="center" 
             distribution="equalSpacing" 
@@ -59,7 +59,7 @@
         {{#link-to "grouping" class="hover link"}}{{fa-icon "layer-group"}} &nbsp; Grouping{{/link-to}}
 
 
-        <a class="hover link" onclick={{action "handleSettingsClick"}}>
+        <a class="hover link dropdown" onclick={{action "handleSettingsClick"}}>
           {{#malartu-stack 
             alignment="center" 
             distribution="equalSpacing" 
