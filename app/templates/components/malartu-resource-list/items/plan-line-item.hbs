@@ -5,7 +5,18 @@
 >
   <div class="Malartu-ResourceList-Item__Content">
     {{#malartu-stack distribution="equalSpacing"}}
-      {{malartu-text-container text=item.description}}
+      {{#malartu-text-container}}
+        {{#malartu-stack 
+          alignment="baseline"
+          wrap=false
+          as |stack|
+        }}
+          {{malartu-text-style variation="strong" text=(concat item.count " x")}}
+          {{#stack.item}}
+            {{item.description}}
+          {{/stack.item}}
+        {{/malartu-stack}}
+      {{/malartu-text-container}}
       {{#malartu-text-container}}
         {{#malartu-text-style variation="strong"}}
           ${{math-helper item.price 100 operator="/"}}
