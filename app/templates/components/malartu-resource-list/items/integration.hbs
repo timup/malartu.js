@@ -11,8 +11,12 @@
   {{malartu-heading
     text=item.name
   }}
-  {{#if active }}
+  {{#if item.active }}
     {{malartu-badge status="success" text="active"}}
   {{/if}}
+
+  {{#malartu-text-container}}
+    Available: {{timeFrameString}}
+  {{/malartu-text-container}}
 {{/malartu-resource-list/item}}
 

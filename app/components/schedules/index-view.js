@@ -18,15 +18,48 @@ export default Component.extend({
 
     let resp = {
       "integrations": {
-        "finance": [
+        "Finance": [
           {
             "category": "finance",
             "created_at": "2019-07-17T20:57:09",
             "id": 12,
             "name": "QuickBooks",
-            "timeframes": "[\"monthly\"]",
+            "timeframes": ["monthly", "daily"],
             "uid": "quickbooks",
-            "updated_at": "2019-07-17T20:57:09"
+            "updated_at": "2019-07-17T20:57:09",
+            "active": true
+          },
+          {
+            "category": "finance",
+            "created_at": "2019-07-17T20:57:09",
+            "id": 12,
+            "name": "Xero",
+            "timeframes": ["monthly", "daily"],
+            "uid": "xero",
+            "updated_at": "2019-07-17T20:57:09",
+            "active": false
+          },
+          {
+            "category": "finance",
+            "created_at": "2019-07-17T20:57:09",
+            "id": 12,
+            "name": "QuickBooks Enterprise",
+            "timeframes": ["monthly", "daily"],
+            "uid": "quickbooksenterprise",
+            "updated_at": "2019-07-17T20:57:09",
+            "active": false
+          }
+        ],
+        "Operational": [
+          {
+            "category": "finance",
+            "created_at": "2019-07-17T20:57:09",
+            "id": 12,
+            "name": "Salesloft",
+            "timeframes": ["monthly", "daily", "quarterly"],
+            "uid": "salesloft",
+            "updated_at": "2019-07-17T20:57:09",
+            "active": false
           }
         ]
       },

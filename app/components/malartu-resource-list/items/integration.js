@@ -8,8 +8,9 @@ export default Component.extend({
   item: null,
   itemId: null,
 
-  active: computed("activeSchedules.[]", function() {
-    // debugger;
-    return this.activeSchedules
+  timeFrameString: computed('item.timeframe.[]', function() {
+    return this.item.timeframes.slice(0, -2).join(', ') + 
+    (this.item.timeframes.slice(0, -2).length ? ', ' : '') + 
+    this.item.timeframes.slice(-2).join(' and ');
   }),
 });
