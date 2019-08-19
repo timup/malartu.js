@@ -3,12 +3,13 @@ import DS from "ember-data";
 export default DS.JSONSerializer.extend({
   normalizeResponse(store, primaryModelClass, payload, id) {
     let status = payload.status;
-    let name, size;
+    let { extension, name, sid, size } = payload.document;
 
-    if (payload.document) {
-      name = payload.document.name;
-      size = payload.document.size;
-    }
+    // if (payload.document) {
+    //   name = payload.document.name;
+    //   size = payload.document.size;
+
+    // }
 
     if (payload.data.length) {
       let dates = payload.data
@@ -42,13 +43,17 @@ export default DS.JSONSerializer.extend({
       };
       payload.dates = dates;
       payload.rows = rows;
+      payload.extension = extension;
       payload.name = name;
+      payload.sid = sid;
       payload.size = size;
     } else {
       payload.rows = [];
       payload.dates = [];
-      payload.name = '';
-      payload.size = '';
+      payload.extension = "";
+      payload.name = "";
+      payload.sid = "";
+      payload.size = "";
     }
 
     payload.id = id;

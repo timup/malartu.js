@@ -5,25 +5,19 @@ import { A } from "@ember/array";
 import ArrayProxy from "@ember/array/proxy";
 
 export default Route.extend({
-  
-  model(params) {
-    return this.get("store").findRecord("document", params.id);
-  },
 
-  afterModel(model) {
+  setupController(controller, model) {
     const parentController = this.controllerFor("document-reader");
     parentController.set("status", model.status);
 
     if (model.status !== "read") {
       this.get("reloadDataTask").perform(model);
+    } else {
+      let rows = this.buildRows(model.rows);
+      controller.set("rows", rows);
     }
-  },
 
-  setupController(controller, model) {
     this._super(controller, model);
-
-    let rows = this.buildRows(model.rows);
-    controller.set("rows", rows);
   },
 
   deactivate() {
@@ -33,7 +27,7 @@ export default Route.extend({
   actions: {
     resetDocumentReader() {
       this.controllerFor("document-reader").set("status", "start");
-      this.transitionTo("document-reader");
+      this.transitionTo("document-reader.index");
     }
   },
 
@@ -65,6 +59,7 @@ export default Route.extend({
     if (isExiting && transition.targetName !== "error") {
       controller.set("showDataMissingModal", false);
       controller.set("showConfirmSuccessModal", false);
+      controller.set("model", null);
     }
   }
 });

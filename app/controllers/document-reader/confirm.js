@@ -204,7 +204,7 @@ export default Controller.extend({
   }),
 
   sizeInKb: computed("model.size", function() {
-    return Math.ceil(this.model.size / 1000)
+    return Math.ceil(this.model.size / 1000);
   }),
 
   addSelectButtonToRow(row) {
@@ -233,6 +233,7 @@ export default Controller.extend({
     const self = this;
     if (
       this.get("dates") &&
+      rows.length &&
       rows.firstObject.length >=
         this.get("dates").length + (this.get("addedColumns") + 1)
     ) {

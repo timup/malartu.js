@@ -24,7 +24,7 @@ Router.map(function() {
   this.route("dashboard");
   this.route("dashboard/show", { path: "dashboards/:sid" });
   this.route("document-reader", function() {
-    this.route("confirm", { path: ":id/confirm" });
+    this.route("confirm", { path: ":document_id/confirm" });
   });
   this.route("home", {path: "/"});
   this.route("invite");
