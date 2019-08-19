@@ -23,7 +23,7 @@
     {{#each object.rows as |row|}}
       <div class="malartuRow columns{{max}} bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}} align-{{row.alignment}}">
         {{#each object.columns as |column|}}
-          <div class="malartuColumn {{if (gt max 1) "bordered-left"}}">
+          <div class="malartuColumn {{if (gt max 1) "bordered-left"}}" data-metric-id={{cell-helper row=row column=column cells=object.cells data=data return="id"}}>
             {{number-helper (cell-helper row=row column=column cells=object.cells data=data return="data") type="number" decimals=object.decimalPlaces}}
             {{#if (eq mode "edit")}}
               {{#if (and (eq editingCell.rowID row.id) (eq editingCell.columnID column.id))}}

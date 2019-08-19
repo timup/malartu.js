@@ -51,6 +51,22 @@ export default Component.extend({
     setName: function(value) { this.saveField('name', value); },
     setPeriod: function(value) { this.saveField('period', value); },
     setIncrement: function(value) { this.saveField('display_increment', value); },
+    showOptions: function(id) {
+      this.set("showOptionsFor", id);
+      this.set("copies", null);
+    },
+
+    showCopies: function(row) {
+      var cell = this.object.cells.filter(function(c) { return c.row_id == row.id && c.metric.metric_id; })[0];
+      console.log(cell);
+      this.get("ajax").request("/i2/metrics/"+cell.metric.metric_id+"/copies").then((r) => {
+        console.log(r.metrics);
+        // this.copyRowFor(row, r.metrics[0].name);
+        this.set("copies", r.metrics);
+      }, (e)=> {
+        this.get("toast").toast({response: e});
+      });
+    },
     removeColumn: function(id) {
       if(!confirm('Are you sure? This action cannot be undone.')) { return true; } else{
         var sid = this.get("dashboard.sid");
@@ -83,7 +99,33 @@ export default Component.extend({
     },
     setColumnField: function(id, field, value) { this.saveDirectionalField("column", id, field, value); },
     setRowField: function(id, field, value) { this.saveDirectionalField("row", id, field, value); },
+
+    copyRowFor: function(row, name) {
+      var sid = this.get("dashboard.sid");
+      var component =this;
+      this.get('ajax').post('/i2/dashboards/'+sid+'/objects/'+this.get("object.id")+"/rows/"+row.id+"/copy?replaceWith="+name).then((response) => {
+        var cells = response.copies;
+        var dup = Object.assign({}, row);
+        dup.name = name;
+        dup.id = null;
+        component.get('ajax').post('/i2/dashboards/'+sid+'/objects/'+component.get("object.id")+"/rows", {row: dup}).then((rowResponse) => {
+          set(component.get("object"), "rows", rowResponse.object.rows);
+          row = rowResponse.object.rows[rowResponse.object.rows.length - 1];
+          for (var i = 0; i < cells.length; i++) {
+            var cell = cells[i];
+            cell.row_id = row.id;
+            component.object.cells.pushObject(cell);
+          }
+          this.saveField("cells", component.object.cells);
+        }, (e) => {
+          this.get('toast').toast({response: e});
+        });
+      }, (e)=> {
+        this.get("toast").toast({response: e});
+      });
+    },
   },
+
   saveField: function(field, value) {
     var sid = this.get("dashboard.sid");
     var object = {};
@@ -96,7 +138,8 @@ export default Component.extend({
       // Reload Metrics
       if(bincr != response.object.display_increment ||
          bperiod != response.object.period ||
-         ["budget", "prior"].includes(field)) {
+         ["budget", "prior", "cells"].includes(field)
+       ) {
         this.getMetrics(this.get("object.id"));
       }
       // Update Variance fields from source

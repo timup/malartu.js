@@ -89,9 +89,30 @@
       min-height: 15px;
       a.remove {
         position: absolute;
-        top: 2px;
+        top: 0px;
         color: $orange;
         right: 5px;
+      }
+      a.options {
+        position: absolute;
+        top: 1px;
+        color: $gray;
+        right: 25px;
+      }
+      position: relative;
+      div.options {
+        position: absolute;
+        right: 35px;
+        top: 0px;
+        width: 80%;
+        background-color: white;
+        a { display: block; }
+        padding: 5px;
+        border-radius: $borderRadius;
+        box-shadow: $mdepth-4;
+        overflow: auto;
+        max-height: 150px;
+        z-index: $zindex4;
       }
       .malartu-input {
         margin: 0px;

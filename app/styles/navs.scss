@@ -138,7 +138,7 @@ nav.navBar {
   position: fixed;
   left: 0; top: 0;
   background-color: $lightgray;
-  overflow: scroll;
+  overflow: visible;
   z-index: $zindex1;
 
   a.accountIcon {
@@ -222,7 +222,7 @@ nav.navBar {
       }
 
       // Adds a persistent macos style scrollbar
-      // 
+      //
       // &::-webkit-scrollbar {
       //   -webkit-appearance: none;
       //   width: 7px;
@@ -282,7 +282,7 @@ nav.navBar {
       transition: transform easing() duration('fast');
     }
   }
-  
+
   &.cartoon {
     .topBar {
       border-radius: $borderRadius;

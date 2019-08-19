@@ -11,6 +11,8 @@ export function viewHelper(params, hash) {
 
   if(cell && hash.return == "name") {
     return cell.metric.name;
+  }else if(cell && hash.return == "id") {
+    return cell.metric.metric_id;
   }else if(cell && hash.return == "data") {
     if(hash.data) {
       var cellData = hash.data.cells.filter(function(c) {
