@@ -34,7 +34,9 @@ export default Service.extend({
       }else if(e.status == 401) {
         this.deleteCookie("malartuToken");
         this.deleteCookie("malartuSecret");
-        this.router.transitionTo('login', { queryParams: { to: window.location.pathname }});
+        if(this.loggedIn){
+          this.router.transitionTo('login', { queryParams: { to: window.location.pathname }});
+        }
         this.set("loggedIn", false);
       }else{
         console.warn(e);
