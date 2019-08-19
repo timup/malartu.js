@@ -5,6 +5,7 @@ import { A } from "@ember/array";
 import ArrayProxy from "@ember/array/proxy";
 
 export default Route.extend({
+  pollRetryCount: 0,
 
   setupController(controller, model) {
     const parentController = this.controllerFor("document-reader");
@@ -45,13 +46,18 @@ export default Route.extend({
     const parentController = this.controllerFor("document-reader");
     const controller = this.controllerFor("document-reader.confirm");
 
-    while (model.status !== "read") {
+    while (model.status !== "read" && this.pollRetryCount < 10) {
       yield timeout(1000);
+      if (this.pollRetryCount >= 9) {
+        this.send('resetDocumentReader');
+        return;
+      } 
       let newModel = yield this.get("store").findRecord("document", model.id);
       parentController.set("status", newModel.status);
       let rows = this.buildRows(newModel.rows);
       controller.set("rows", rows);
       this.set("model", newModel);
+      this.incrementProperty("pollRetryCount");
     }
   }).cancelOn("deactivate"),
 
