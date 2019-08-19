@@ -38,7 +38,6 @@ module.exports = function(environment) {
     // ENV.APP.LOG_TRANSITIONS = true;
     // ENV.APP.LOG_TRANSITIONS_INTERNAL = true;
     // ENV.APP.LOG_VIEW_LOOKUPS = true;
-    ENV.APP.client = "http://localhost:4200"
     ENV.APP.backend = "http://localhost:4000";
     ENV.APP.leaf = "http://localhost:3000";
     ENV.APP.websockets = "ws://localhost:4000";
@@ -58,7 +57,6 @@ module.exports = function(environment) {
   }
 
   if (deployTarget === 'staging') {
-    ENV.APP.client = "https://app.staging.malartu.co";
     ENV.APP.backend = "https://app.staging.malartu.co";
     ENV.APP.leaf = "https://app.staging.malartu.co";
     ENV.APP.websockets = "ws://app.staging.malartu.co";
@@ -67,7 +65,6 @@ module.exports = function(environment) {
 
   if (deployTarget === 'production') {
     // here you can enable a production-specific feature
-    ENV.APP.client = "https://v2.malartu.co";
     ENV.APP.backend = "https://v2.malartu.co";
     ENV.APP.leaf = "https://v2.malartu.co";
     ENV.APP.websockets = "wss://v2.malartu.co";

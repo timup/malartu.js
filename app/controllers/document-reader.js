@@ -71,14 +71,12 @@ export default Controller.extend({
   },
 
   uploadFile(formData) {
-    var self = this;
-    self.set("status", "uploading");
-
+    this.set("status", "uploading");
     this.ajax
       .file("/i2/documents/", formData)
       .then(response => {
         let { document } = response;
-        self.transitionToRoute("document-reader.confirm", document.sid);
+        this.transitionToRoute("document-reader.confirm", document.sid);
       })
       .catch(function(error) {
         console.log(error);
