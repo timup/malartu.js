@@ -32,10 +32,13 @@
               {{else}}
                 <!-- Edit -->
                 {{#if (cell-helper row=row column=column cells=object.cells)}}
-                  <div class="editCell">
-                    {{cell-helper row=row column=column cells=object.cells return="name"}}
-                    <a href="#" {{action "editCell" object row column}}>{{fa-icon "pencil-alt"}}</a>
-                  </div>
+                  <a href="#" class="tooltip left">
+                    {{fa-icon "question-circle"}}
+                    <div class="tip">
+                      {{cell-helper row=row column=column cells=object.cells return="name"}}
+                    </div>
+                  </a>
+                  <a href="#" class="editCell" {{action "editCell" object row column}}>{{fa-icon "pencil-alt"}}</a>
                 {{else}}
                   <a href="#" {{action "editCell" object row column}}>{{fa-icon "plus"}}</a>
                 {{/if}}

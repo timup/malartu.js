@@ -62,7 +62,13 @@ $subColumnWidth: 55px;
       .editCell {
         font-size: 10px;
         position: absolute;
-        right: 0px; bottom: 0px;
+        right: 0px; bottom: -2px;
+      }
+      .tooltip {
+        font-size: 10px;
+        position: absolute;
+        top: -2px; right: 0px;
+        color: $gray;
       }
 
       // Sub Columns
