@@ -26,6 +26,12 @@
         <a href="#" class="element integration" {{action "stepToIntegration" element}}>
           <img src="{{asset-helper integration=element.integration}}" alt="{{element.name}}">
         </a>
+      {{else if (and element.customer_id element.plan_id)}}
+        <!-- Clients -->
+        <a href="#" class="element section" {{action "stepToClient" element}}>
+          {{fa-icon "angle-double-right"}}&nbsp;
+          {{element.name}}
+        </a>
       {{else if element.kind}}
         <!-- element.kind -->
         <a href="#" class="element {{element.kind}}" {{action "stepToMetric" element}} data-id="{{element.id}}">
@@ -76,12 +82,6 @@
             </div>
           </a>
         {{/if}}
-      {{else if (and element.customer_id element.plan_id)}}
-        <!-- Clients -->
-        <a href="#" class="element section" {{action "stepToClient" element}}>
-          {{fa-icon "angle-double-right"}}&nbsp;
-          {{element.name}}
-        </a>
       {{else}}
         <!-- else -->
         <a href="#" class="element {{element.type}}" {{action "stepTo" element}}>

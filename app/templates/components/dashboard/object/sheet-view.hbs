@@ -1,11 +1,11 @@
 <div class="malartuTable striped dynamic">
   <div class="tableFrozen">
     <div class="malartuRow title">
-      <div class="malartuColumn">{{row.name}}</div>
+      <div class="malartuColumn"></div>
     </div>
     {{#each object.rows as |row|}}
       <div class="malartuRow title">
-        <div class="malartuColumn"> {{row.name}} </div>
+        <div class="malartuColumn smallScrollX"> {{row.name}} </div>
       </div>
     {{/each}}
     {{#if object.columnTotals}}
