@@ -20,6 +20,7 @@ nav.navBar {
     margin-left: 10px;
     height: calc(#{$topNavHeight} - 1px);
     svg {
+      width: 100px;
       g path.colored { fill: $lightgray; }
     }
     overflow: hidden;
