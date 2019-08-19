@@ -1,0 +1,20 @@
+{{#malartu-page
+  title=model.client.name
+  fullWidth=true
+}}
+  {{#malartu-layout as |layout|}}
+    {{#layout.section fullWidth=true}}
+      {{#if model.client.active}}
+        {{malartu-banner text="This client is active" status="success" withinContentContainer=true}}
+      {{else}}
+        {{malartu-banner text="This client is inactive" status="warning" withinContentContainer=true}}
+      {{/if}}
+    {{/layout.section}}
+
+    {{#layout.section fullWidth=true}}
+      <div>{{#link-to "admin.customers/show" model.client.customer_id}}Customer {{model.schedule.customer_id}}{{/link-to}}</div>
+      <div>{{#link-to "admin.schedules" (query-params filterBy="client" filterID=model.client.id)}}Schedules{{/link-to}}</div>
+    {{/layout.section}}
+
+  {{/malartu-layout}}
+{{/malartu-page}}

@@ -5,6 +5,7 @@ import { later } from '@ember/runloop';
 export default Component.extend({
   ajax: service(),
   user: service(),
+  toast: service(),
   uid: '',
   prev: 29,
   current: 30,
@@ -63,7 +64,9 @@ export default Component.extend({
       var filter = "";
       if(this.get("filter") && this.get("filter").length > 0) { filter = "?"+this.get("filter"); }
       this.get('ajax').post('/i2/schedules/'+this.get('schedule.integration')+'/repull'+filter, data).then((response) => {
-      }, () => {
+        console.log(response);
+      }, (e) => {
+        this.get('toast').toast({response: e});
       });
     },
     timeframeUpdate: function() {
