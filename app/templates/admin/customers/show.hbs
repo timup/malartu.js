@@ -76,6 +76,9 @@
       {{#layout.section fullWidth=true}}
         <div><a href="#" {{action "actAs"}}>Act As Customer</a></div>
         <div><a href="#" {{action "clearCache"}}>Clear Cache</a></div>
+        {{#if (or model.customer.plan.client model.customer.plan.consolidate)}}
+          <div>{{#link-to "admin.clients" (query-params filterBy="customer" filterID=model.customer.id)}}Clients{{/link-to}}</div>
+        {{/if}}
         <div>{{#link-to "admin.schedules" (query-params filterBy="customer" filterID=model.customer.id)}}Schedules{{/link-to}}</div>
         <div><a href="https://dashboard.stripe.com/customers/{{model.customer.stripe_id}}" target="_blank">Stripe Customer</a></div>
       {{/layout.section}}

@@ -8,6 +8,8 @@ const Router = EmberRouter.extend({
 
 Router.map(function() {
   this.route("admin", function() {
+    this.route('clients');
+    this.route("clients/show", { path: "clients/:id" });
     this.route("customers/show", { path: "customers/:id" });
     this.route("customers");
     this.route('schedules/show', { path: "schedules/:id"});

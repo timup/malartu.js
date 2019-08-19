@@ -4,7 +4,7 @@
 }}
   {{#malartu-layout as |layout|}}
     {{#layout.section fullWidth=true}}
-      {{#if schedule.active}}
+      {{#if model.schedule.active}}
         {{malartu-banner text="This schedule is active" status="success" withinContentContainer=true}}
       {{else}}
         {{malartu-banner text="This schedule is inactive" status="warning" withinContentContainer=true}}
@@ -14,6 +14,8 @@
     {{#layout.section fullWidth=true}}
       {{#if model.schedule.customer_id}}
         {{#link-to "admin.customers/show" model.schedule.customer_id}}Customer {{model.schedule.customer_id}}{{/link-to}}
+      {{else if model.schedule.client_id}}
+        {{#link-to "admin.clients/show" model.schedule.client_id}}Client {{model.schedule.client_id}}{{/link-to}}
       {{/if}}
     {{/layout.section}}
   {{/malartu-layout}}

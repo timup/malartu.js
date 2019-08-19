@@ -1,0 +1,14 @@
+{{#malartu-page
+  title="Clients"
+  fullWidth=true
+}}
+  {{#malartu-layout as |layout|}}
+    {{#layout.section fullWidth=true}}
+      {{malartu-resource-list
+        items=clientList
+        itemComponent="malartu-resource-list/notification-item"
+        onItemClick=(action "viewClient")
+      }}
+    {{/layout.section}}
+  {{/malartu-layout}}
+{{/malartu-page}}
