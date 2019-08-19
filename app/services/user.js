@@ -31,6 +31,11 @@ export default Service.extend({
       if(e.status == 402) {
         this.userAttrs(e.body);
         if(!window.location.href.includes("/admin/")) { this.get("router").transitionTo("plan"); }
+      }else if(e.status == 401) {
+        this.deleteCookie("malartuToken");
+        this.deleteCookie("malartuSecret");
+        this.router.transitionTo('login', { queryParams: { to: window.location.pathname }});
+        this.set("loggedIn", false);
       }else{
         console.warn(e);
       }
