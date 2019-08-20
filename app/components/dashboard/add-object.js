@@ -96,7 +96,6 @@ export default Component.extend({
       });
     },
     stepToMetric: function(element, override = false) {
-      this.removeSearch();
       this.send("showFilters", null);
       var params = "report="+element.report+"&metric_id="+element.id;
       if(element.kind == "section" && !override){
@@ -107,11 +106,13 @@ export default Component.extend({
           this.set("step", step);
           this.get("steps").pushObject(step);
           this.set("elements", response.metrics);
+          this.removeSearch();
           this.setSpacerHeight();
         }, (e)=> {
           this.get('toast').toast({response: e});
         });
       }else{
+        console.log('HERE');
         this.addMetric(element, this.stepKeys());
       }
     },

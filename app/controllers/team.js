@@ -74,19 +74,20 @@ export default Controller.extend({
       this.get("ajax").delete(url+"/"+permission.id).then(() => {
         if(object) { set(object, "permission", null); }
         set(permission, "id", null);
-      }, ()=> {
+      }, (e)=> {
+        this.get('toast').toast({response: e});
       });
     }else if(permission && permission.id) {
       return this.get("ajax").put(url+"/"+permission.id, {view: view}).then((response) => {
         if(object) { set(object, "permission", response.permission); }
         set(permission, "view", response.permission.view);
-      }, ()=> {
+      }, (e)=> {
+        this.get('toast').toast({response: e});
       });
     }else{
-      return this.get("ajax").post(url, {email: email, view: view}).then((response) => {
-        if(object) { set(object, "permission", response.permission); }
-        set(permission, "view", response.permission.view);
-      }, ()=> {
+      return this.get("ajax").post(url, {email: email, view: view}).then(() => {
+      }, (e)=> {
+        this.get('toast').toast({response: e});
       });
     }
   },

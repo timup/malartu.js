@@ -48,26 +48,12 @@
       </div>
 
       <!-- This account dashboards (no filter) -->
-      {{malartu-heading tagName="h5" text="Dashboards"}}
-      {{#each (filter-helper dashboards field="filter" value=null) as |dashboard|}}
-        <div class="teamView">
-          <div class="object hover">
-            <div class="name">{{dashboard.name}}</div>
-            {{#if (view-helper 'owner' dashboard.view)}}
-              <select class="malartu-input">
-                <option value="owner" selected=true>Owner</option>
-              </select>
-            {{else}}
-              <select class="malartu-input" onchange={{action (action "setDashboardPermission" editingPermission.email dashboard) value="target.value"}}>
-                <option value="admin" selected={{eq dashboard.permission.view "admin"}}>Admin</option>
-                <option value="write" selected={{eq dashboard.permission.view "write"}}>Write</option>
-                <option value="read" selected={{eq dashboard.permission.view "read"}}>Read</option>
-                <option value="none" selected={{not dashboard.permission.view}}>None</option>
-              </select>
-            {{/if}}
-          </div>
-        </div>
-      {{/each}}
+      <div>
+        {{malartu-heading tagName="h6" text="Dashboards"}}
+        {{#each (filter-helper dashboards field="filter" value=null) as |dashboard|}}
+          {{team/dashboard-permission permission=editingPermission dashboard=dashboard setDashboardPermission=(action "setDashboardPermission")}}
+        {{/each}}
+      </div>
 
       {{#if (gt clients.length 0)}}
         <!-- Client Permissions-->
@@ -92,26 +78,12 @@
 
             {{#if (gt (get (filter-helper dashboards field="filter" value=(concat "client_id=" client.id)) "length") 0)}}
               <!-- Client Dashboards-->
-              {{malartu-heading tagName="h5" text="Dashboards"}}
-              {{#each (filter-helper dashboards field="filter" value=(concat "client_id=" client.id)) as |dashboard|}}
-                <div class="teamView">
-                  <div class="object hover">
-                    <div class="name">{{dashboard.name}}</div>
-                    {{#if (view-helper 'owner' dashboard.view)}}
-                      <select class="malartu-input">
-                        <option value="owner" selected=true>Owner</option>
-                      </select>
-                    {{else}}
-                      <select class="malartu-input" onchange={{action (action "setDashboardPermission" editingPermission.email dashboard) value="target.value"}}>
-                        <option value="admin" selected={{eq dashboard.permission.view "admin"}}>Admin</option>
-                        <option value="write" selected={{eq dashboard.permission.view "write"}}>Write</option>
-                        <option value="read" selected={{eq dashboard.permission.view "read"}}>Read</option>
-                        <option value="none" selected={{not dashboard.permission.view}}>None</option>
-                      </select>
-                    {{/if}}
-                  </div>
-                </div>
-              {{/each}}
+              <div>
+                {{malartu-heading tagName="h6" text="Dashboards"}}
+                {{#each (filter-helper dashboards field="filter" value=(concat "client_id=" client.id)) as |dashboard|}}
+                  {{team/dashboard-permission permission=editingPermission dashboard=dashboard setDashboardPermission=(action "setDashboardPermission")}}
+                {{/each}}
+              </div>
             {{/if}}
           </div>
         {{/each}}

@@ -21,12 +21,17 @@ export default Component.extend({
   dashboardChange: observer("sid", function() {
     this.fetchDashboard();
   }),
-  stepsWithOutBrowse: computed("steps.length", function() {
-    var steps = this.steps.filter(function(step) {
-      return step.name != "Browse";
-    });
-    if(steps.length > 0) { return steps; }
-    return [{ name: "Data", url: "/i2/dashboard/elements/data" }];
+  stepsBy: computed("steps.length", function() {
+    if(this.editingObject){
+      var steps = this.steps.filter(function(step) {
+        return step.name != "Browse";
+      });
+      if(steps.length > 0) { return steps; }
+      return [{ name: "Data", url: "/i2/dashboard/elements/data" }];
+    }else{
+      return this.steps;
+    }
+
   }),
   fetchDashboard: function() {
     var component = this;
