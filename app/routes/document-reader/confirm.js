@@ -49,9 +49,9 @@ export default Route.extend({
     while (model.status !== "read" && this.pollRetryCount < 10) {
       yield timeout(1000);
       if (this.pollRetryCount >= 9) {
-        this.send('resetDocumentReader');
+        this.send("resetDocumentReader");
         return;
-      } 
+      }
       let newModel = yield this.get("store").findRecord("document", model.id);
       parentController.set("status", newModel.status);
       let rows = this.buildRows(newModel.rows);
@@ -65,7 +65,6 @@ export default Route.extend({
     if (isExiting && transition.targetName !== "error") {
       controller.set("showDataMissingModal", false);
       controller.set("showConfirmSuccessModal", false);
-      controller.set("model", null);
     }
   }
 });
