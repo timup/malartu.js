@@ -6,6 +6,7 @@ export default Component.extend({
   ajax: service(),
   user: service(),
   bar: "schedule",
+  loading: true,
   clientChange: observer("user.filter", "filter", function() {
     this.fetchSchedule();
   }),
@@ -28,8 +29,8 @@ export default Component.extend({
       .request("/i2/schedules/" + this.get("integration") + this.filterParam())
       .then(
         resp => {
-          console.log(resp);
           this.set("schedule", resp.schedule);
+          this.set("loading", false);
         },
         () => {}
       );

@@ -6,7 +6,7 @@
     )
   )
   separator=true
-  title=integrationName
+  title=(if loading (component "malartu-badge" text="loading") integrationName)
   titleMetadata=(component "malartu-badge" text=(if schedule.active "active" "inactive") status=(if schedule.active "success" ""))
 }}
 
