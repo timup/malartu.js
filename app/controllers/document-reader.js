@@ -7,7 +7,7 @@ export default Controller.extend({
 
   childController: controller("document-reader.confirm"),
 
-  windowView: service(),
+  // windowView: service(),
 
   acceptedFiles: "",
 
