@@ -36,8 +36,10 @@ export default Component.extend({
           // TODO: move to object
           this.get("dashboard.objects").pushObject(response.object);
           this.getMetrics(this.get(response.object.id)); // fetch metrics
+          this.scrollToObject(response.object.id, 200);
         }else{
           this.router.transitionTo("/dashboards/"+dashboard);
+          this.scrollToObject(response.object.id, 600);
         }
       }, (e)=> {
         this.get("toast").toast({response: e});

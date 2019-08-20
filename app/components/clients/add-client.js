@@ -47,7 +47,8 @@ export default Component.extend({
         }else{
           this.get("ajax").post("/i2/clients", data).then((response) => {
             this.set("allowed", true);
-            this.get("clients").pushObject(response.client);
+            this.clients.pushObject(response.client);
+            this.user.accounts.pushObject(response.client);
             this.send("addClient");
           }, (e)=> {
             this.get('toast').toast({response: e});
@@ -56,7 +57,8 @@ export default Component.extend({
       }else{
         this.get("ajax").post("/i2/clients", data).then((response) => {
           this.set("allowed", true);
-          this.get("clients").pushObject(response.client);
+          this.clients.pushObject(response.client);
+          this.user.accounts.pushObject(response.client);
           this.send("addClient");
         }, ()=> {
         });

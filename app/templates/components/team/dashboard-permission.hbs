@@ -1,0 +1,17 @@
+<div class="teamView">
+  <div class="object hover">
+    <div class="name">{{dashboard.name}}</div>
+    {{#if (view-helper 'owner' permissionForDashboard.view)}}
+      <select class="malartu-input">
+        <option value="owner" selected=true>Owner</option>
+      </select>
+    {{else}}
+      <select class="malartu-input" onchange={{action (action "setDashboardPermission" permission.email dashboard) value="target.value"}}>
+        <option value="admin" selected={{eq permissionForDashboard.view "admin"}}>Admin</option>
+        <option value="write" selected={{eq permissionForDashboard.view "write"}}>Write</option>
+        <option value="read" selected={{eq permissionForDashboard.view "read"}}>Read</option>
+        <option value="none" selected={{not permissionForDashboard.view}}>None</option>
+      </select>
+    {{/if}}
+  </div>
+</div>

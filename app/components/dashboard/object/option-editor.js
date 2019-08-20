@@ -6,6 +6,7 @@ import { later } from '@ember/runloop';
 export default Component.extend({
   ajax: service(),
   random: service(),
+  toast: service(),
   user: service(),
   didInsertElement: function() {
     var editor = this;

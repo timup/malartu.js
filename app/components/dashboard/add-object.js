@@ -10,12 +10,12 @@ export default Component.extend({
   tagName: '',
   steps: [{name: "Browse", url: "/i2/dashboard/elements"}],
   didInsertElement: function() {
-    var initialStep = this.get("steps")[0];
-    this.get("ajax").request(initialStep.url).then((response) => {
+    var latestStep = this.steps[this.steps.length - 1];
+    this.get("ajax").request(latestStep.url).then((response) => {
       var elements = this.elementsFrom(response);
       this.set("elements", elements);
-      initialStep.elements = elements;
-      this.set("steps", [initialStep]);
+      latestStep.elements = elements;
+      this.set("step", latestStep);
       this.setSpacerHeight();
     }, ()=> {
     });
@@ -26,7 +26,11 @@ export default Component.extend({
             response.user_defined_metrics || response.sections ||
             response.clients;
   },
-  removeSearch: function() { this.set("search", null); },
+  removeSearch: function() {
+    this.set("search", null);
+    // refocus on search
+    document.getElementById('addObjectSearch').focus();
+  },
   actions: {
     stepBackTo: function(index) {
       this.removeSearch();
@@ -96,7 +100,6 @@ export default Component.extend({
       });
     },
     stepToMetric: function(element, override = false) {
-      this.removeSearch();
       this.send("showFilters", null);
       var params = "report="+element.report+"&metric_id="+element.id;
       if(element.kind == "section" && !override){
@@ -107,12 +110,14 @@ export default Component.extend({
           this.set("step", step);
           this.get("steps").pushObject(step);
           this.set("elements", response.metrics);
+          this.removeSearch();
           this.setSpacerHeight();
         }, (e)=> {
           this.get('toast').toast({response: e});
         });
       }else{
         this.addMetric(element, this.stepKeys());
+        document.getElementById('addObjectSearch').focus(); // refocus on search
       }
     },
     stepIntoMetric: function(element, override = false) {

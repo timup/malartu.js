@@ -1,6 +1,6 @@
 import Component from '@ember/component';
 import { inject as service } from '@ember/service';
-import { set } from '@ember/object';
+import { observer, set } from '@ember/object';
 
 export default Component.extend({
   ajax: service(),
@@ -11,9 +11,12 @@ export default Component.extend({
   tagName: "",
   allowed: false,
   didInsertElement: function() {
-    this.clients();
+    this.fetchClients();
   },
-  clients: function() {
+  clientChange: observer("user.filter", function() {
+    this.fetchClients();
+  }),
+  fetchClients: function() {
     this.get("ajax").request("/i2/clients").then((response) => {
       this.set("allowed", true);
       this.set("clients", response.clients);

@@ -1,6 +1,7 @@
 import Component from '@ember/component';
 import { inject as service } from '@ember/service';
-import { observer, set } from '@ember/object';
+import { computed, observer, set } from '@ember/object';
+import { later } from '@ember/runloop';
 
 export default Component.extend({
   ajax: service(),
@@ -12,12 +13,25 @@ export default Component.extend({
   loaded: false,
   showPermissions: false,
   mode: "view", // view or edit
+  steps: [{name: "Browse", url: "/i2/dashboard/elements"}],
   dashboard: {},
   didInsertElement: function() {
     this.fetchDashboard();
   },
   dashboardChange: observer("sid", function() {
     this.fetchDashboard();
+  }),
+  stepsBy: computed("steps.length", function() {
+    if(this.editingObject){
+      var steps = this.steps.filter(function(step) {
+        return step.name != "Browse";
+      });
+      if(steps.length > 0) { return steps; }
+      return [{ name: "Data", url: "/i2/dashboard/elements/data" }];
+    }else{
+      return this.steps;
+    }
+
   }),
   fetchDashboard: function() {
     var component = this;
@@ -91,7 +105,8 @@ export default Component.extend({
           this.get("dashboard.objects").pushObject(object);
           this.set("editingObject", object);
           this.get("windowView").open("rightSideNav");
-          this.getMetrics(this.get("editingObject.id")); // fetch object
+          this.getMetrics(this.editingObject.id); // fetch object
+          this.scrollToObject(this.editingObject.id)
         }, (error)=> {
           console.warn(error);
         });
@@ -199,6 +214,13 @@ export default Component.extend({
     toggleSnapshots: function() {
       this.set("showSnapshots", !this.get("showSnapshots"));
     },
+    scrollToObject: function (id, delay) { this.scrollToObject(id, delay); }
+  },
+  scrollToObject: function (id, delay = 200) {
+    later((function() {
+      var element = document.getElementById(id);
+      if(element) { element.scrollIntoView({behavior: "smooth"}); }
+    }), delay);
   },
   sortObjectsObserver: observer("dashboard.objects", "mode", function() { this.sortObjects(); }),
   sortObjects: function() {
