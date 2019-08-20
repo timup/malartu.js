@@ -354,7 +354,10 @@ export default Controller.extend({
     const rows = this.rows;
     rows.removeObject(row);
     if (this.rowIsMapped(row)) {
-      this.mappedData.removeAt(this.editingRowIndex, 1);
+      let updatedMappedData = this.mappedData.reject(function(metric) {
+        return metric.title == row.firstObject;
+      });
+      this.set('mappedData', updatedMappedData);
     }
   },
 
