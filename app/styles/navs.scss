@@ -279,6 +279,15 @@ nav.navBar {
       }
     }
 
+    &.dropdown {
+      padding: 8px 0px;
+
+      .Malartu-Stack {
+        margin-left: auto;
+        padding-right: 15px;
+      }
+    }
+
     svg.rotated {
       transform: rotate(180deg);
       transition: transform easing() duration('fast');

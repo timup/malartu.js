@@ -5,12 +5,6 @@ export default DS.JSONSerializer.extend({
     let status = payload.status;
     let { extension, name, sid, size } = payload.document;
 
-    // if (payload.document) {
-    //   name = payload.document.name;
-    //   size = payload.document.size;
-
-    // }
-
     if (payload.data.length) {
       let dates = payload.data
         .map(row => {

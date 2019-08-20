@@ -1,0 +1,37 @@
+{{#malartu-card subdued=(not item.integrated)}}
+  {{#malartu-resource-list/item
+    itemId=item.uid
+    onClick=(if item.integrated (transition-to "schedules/show") (action "returnNull"))
+    media=(component
+      "malartu-thumbnail"
+      source=(asset-helper integration=item.uid)
+      size="large"
+      name=(concat item.name " thumbnail")
+    )
+    shortcutActions=(if (not item.integrated)
+      (array
+        (hash
+          text="Request this integration"
+          onAction=(action "requestIntegration")
+        )
+      )
+    )
+  }}
+    {{#malartu-stack alignment="center"}}
+      {{malartu-heading
+        text=item.name
+        tagName="h4"
+      }}
+      {{#if (not item.integrated)}}
+        {{malartu-text-style text="Coming soon!" variation="positive"}}
+      {{/if}}
+    {{/malartu-stack}}
+
+    {{malartu-caption text=item.description}}
+
+    {{!-- {{#malartu-text-container}}
+      Available: {{timeFrameString}}
+    {{/malartu-text-container}} --}}
+
+  {{/malartu-resource-list/item}}
+{{/malartu-card}}
