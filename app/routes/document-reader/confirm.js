@@ -5,6 +5,7 @@ import { A } from "@ember/array";
 import ArrayProxy from "@ember/array/proxy";
 
 export default Route.extend({
+  pollRetryCount: 0,
 
   setupController(controller, model) {
     const parentController = this.controllerFor("document-reader");
@@ -26,8 +27,14 @@ export default Route.extend({
 
   actions: {
     resetDocumentReader() {
-      this.controllerFor("document-reader").set("status", "start");
-      this.transitionTo("document-reader.index");
+      this.controllerFor("document-reader").setProperties({
+        acceptedFiles: "",
+        files: "",
+        rejectedFiles: "",
+        status: "start",
+        showDocReader: true,
+      });
+      this.transitionTo("document-reader");
     }
   },
 
@@ -45,13 +52,22 @@ export default Route.extend({
     const parentController = this.controllerFor("document-reader");
     const controller = this.controllerFor("document-reader.confirm");
 
-    while (model.status !== "read") {
+    while (model.status !== "read" && this.pollRetryCount < 30) {
       yield timeout(1000);
+      if (this.pollRetryCount >= 29) {
+        parentController.setProperties({
+          showWarnings: true,
+          status: "start",
+          warningMessage: "The connection timed out.  Please try again."
+        });
+        this.transitionTo('document-reader');
+      }
       let newModel = yield this.get("store").findRecord("document", model.id);
       parentController.set("status", newModel.status);
       let rows = this.buildRows(newModel.rows);
       controller.set("rows", rows);
-      this.set("model", newModel);
+      this.set("currentModel", newModel);
+      this.incrementProperty("pollRetryCount");
     }
   }).cancelOn("deactivate"),
 
@@ -59,7 +75,6 @@ export default Route.extend({
     if (isExiting && transition.targetName !== "error") {
       controller.set("showDataMissingModal", false);
       controller.set("showConfirmSuccessModal", false);
-      controller.set("model", null);
     }
   }
 });
