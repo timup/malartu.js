@@ -16,5 +16,11 @@ export default Component.extend({
         .slice(-2)
         .join(this.item.timeframes.length === 2 ? " and " : ", and ")
     );
-  })
+  }),
+
+  actions: {
+    returnNull() {
+      return null;
+    }
+  }
 });

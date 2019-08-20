@@ -1,7 +1,7 @@
 {{#malartu-card subdued=(not item.integrated)}}
   {{#malartu-resource-list/item
     itemId=item.uid
-    onClick=(transition-to "schedules/show")
+    onClick=(if item.integrated (transition-to "schedules/show") (action "returnNull"))
     media=(component
       "malartu-thumbnail"
       source=(asset-helper integration=item.uid)
@@ -12,20 +12,28 @@
       (array
         (hash
           text="Request this integration"
+          plain=true
           url="http://google.com"
         )
       )
     )
   }}
-    {{malartu-heading
-      text=item.name
-    }}
-    {{#if item.active }}
-      {{malartu-badge status="success" text="active"}}
-    {{/if}}
+    {{#malartu-stack alignment="center"}}
+      {{malartu-heading
+        text=item.name
+        tagName="h4"
+      }}
+      {{#if (not item.integrated)}}
+        {{malartu-text-style text="Coming soon!" variation="positive"}}
+      {{/if}}
+    {{/malartu-stack}}
 
-    {{#malartu-text-container}}
+    {{malartu-caption text=item.description}}
+    
+
+    {{!-- {{#malartu-text-container}}
       Available: {{timeFrameString}}
-    {{/malartu-text-container}}
+    {{/malartu-text-container}} --}}
+
   {{/malartu-resource-list/item}}
 {{/malartu-card}}

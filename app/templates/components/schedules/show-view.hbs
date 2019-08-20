@@ -1,3 +1,37 @@
+{{#malartu-page
+  breadcrumbs=(array
+    (hash
+      content="Integrations"
+      onAction=(transition-to "schedules")
+    )
+  )
+  separator=true
+  title=integrationName
+  titleMetadata=(component "malartu-badge" text=(if schedule.active "active" "inactive") status=(if schedule.active "success" ""))
+}}
+
+  {{#malartu-layout as |layout|}}
+
+    {{#layout.section}}
+      {{#malartu-card}}
+        <img src="{{asset-helper integration=schedule.integration}}" alt="">
+      {{/malartu-card}}
+    {{/layout.section}}
+
+  {{/malartu-layout}}
+
+  {{#malartu-footer-help}}
+   Learn more about connecting with {{integrationName}} in the 
+    {{malartu-button 
+      text="Malartu University" 
+      url='https://help.malartu.co/hc/en-us/articles/360020889194-Introduction-to-Data-Sources'
+      external=true
+      plain=true
+    }}
+  {{/malartu-footer-help}}
+{{/malartu-page}}
+
+
 <div class="container scheduleView">
   <img src="{{asset-helper integration=schedule.integration}}" alt="">
   <div class="info">Active: {{schedule.active}}</div>
@@ -7,6 +41,7 @@
   {{else}}
     <a href="{{schedule.authentication_url}}" class="mbtn" style="background-color: {{user.theme.html.primary}}"> Activate </a>
   {{/if}}
+
   {{#if schedule.active}}
     <div class="stackedBars elementMargin">
       <div class="stackedBar {{if (eq bar "schedule") "open"}}">
