@@ -48,6 +48,18 @@
       border-left: 1px solid $lightgray;
     }
   }
+  &.left .tip {
+    // Left
+    top: 0px;
+    right: calc(100% + 10px);
+    &:before {
+      top: 7px;
+      right: -6px;
+      transform: rotate(45deg);
+      border-top: 1px solid $lightgray;
+      border-right: 1px solid $lightgray;
+    }
+  }
 
   &:hover .tip { visibility: visible; opacity: 1; }
   &.faded {

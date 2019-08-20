@@ -11,9 +11,9 @@ export function viewHelper(params) {
   }else if(isView == "admin") {
     return ["owner", "admin", "sales"].includes(view);
   }else if(isView == "write"){
-    return ["owner", "admin", "write", "sales"].includes(view);
+    return ["owner", "admin", "write", "support", "sales"].includes(view);
   }else if(isView == "read"){
-    return ["owner", "admin", "write", "read", "sales"].includes(view);
+    return ["owner", "admin", "write", "read", "support", "sales"].includes(view);
   }else{
     return false;
   }

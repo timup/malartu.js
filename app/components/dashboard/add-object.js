@@ -70,6 +70,7 @@ export default Component.extend({
       if(step.url.includes("?")) { char = "&"; }
       step.url = step.url + char +"client_id=" +element.id;
       step.name = element.name;
+      step.client = element.name;
       this.send("stepTo", step);
     },
     stepToIntegration: function(element) {
@@ -111,7 +112,7 @@ export default Component.extend({
           this.get('toast').toast({response: e});
         });
       }else{
-        this.sendAction("addMetric", element);
+        this.addMetric(element, this.stepKeys());
       }
     },
     stepIntoMetric: function(element, override = false) {
@@ -281,5 +282,15 @@ export default Component.extend({
     } else {
       return "";
     }
+  },
+  // Passes any data on the existing steps
+  //   when a Client is being filtered add in
+  stepKeys: function() {
+    var keys = {};
+    var client = this.steps.mapBy("client").filter(function(client) {
+      return client != undefined && client != null;
+    })[0];
+    if(client){ keys.client = client; }
+    return keys;
   },
 });

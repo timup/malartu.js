@@ -58,7 +58,7 @@ export default Component.extend({
   actions: {
     add: function(type) { this.set("adding", type); },
     stopAdding: function() { this.set("adding", null); },
-    addMetricInto: function(metric) {
+    addMetricInto: function(metric, extras) {
       if(metric.user_defined){
         metric.type = "user_defined";
       }else if(metric.custom){
@@ -66,6 +66,7 @@ export default Component.extend({
       }else{
         metric.type = "metric";
       }
+      if(extras.client && extras.client.length > 1) { set(metric, "name", extras.client + " - " + metric.name); }
       if(this.editingMetric.function && this.editingMetric.function == "if") {
         if(this.stepField == "metric") {
           this.set("ifMetric", metric);

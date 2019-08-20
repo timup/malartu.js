@@ -57,11 +57,13 @@ export default Component.extend({
     },
 
     showCopies: function(row) {
-      var cell = this.object.cells.filter(function(c) { return c.row_id == row.id && c.metric.metric_id; })[0];
-      console.log(cell);
+      var cell;
+      if(this.object.kind == "sheet") {
+        cell = this.object.cells.filter(function(c) { return c.row_id == row.id && c.metric.metric_id; })[0];
+      }else{
+        cell = this.object.rows[0];
+      }
       this.get("ajax").request("/i2/metrics/"+cell.metric.metric_id+"/copies").then((r) => {
-        console.log(r.metrics);
-        // this.copyRowFor(row, r.metrics[0].name);
         this.set("copies", r.metrics);
       }, (e)=> {
         this.get("toast").toast({response: e});
@@ -124,6 +126,32 @@ export default Component.extend({
         this.get("toast").toast({response: e});
       });
     },
+    copyFor: function(name) {
+      var sid = this.get("dashboard.sid");
+      var component =this;
+      var dup = Object.assign({}, this.object);
+      dup.name = name;
+      dup.id = null;
+      dup.rows = [];
+      this.get('ajax').post('/i2/dashboards/'+sid+'/objects/'+this.object.id+"/rows/"+this.object.rows[0].id+"/copy?replaceWith="+name).then((response) => {
+        for (var i = 0; i < response.copies.length; i++) {
+          var row = response.copies[i];
+          dup.rows.pushObject(row);
+        }
+
+        var params = { object: dup };
+        component.get('ajax').post('/i2/dashboards/'+sid+'/objects', params).then((response) => {
+          var object = response.object;
+          this.dashboard.objects.pushObject(object);
+          this.editObject(object.id);
+          this.getMetrics(this.get("editingObject.id")); // fetch object
+        }, (e)=> {
+          this.get('toast').toast({response: e});
+        });
+      }, (e) => {
+        this.get('toast').toast({response: e});
+      });
+    }
   },
 
   saveField: function(field, value) {
@@ -183,6 +211,7 @@ export default Component.extend({
       if(overrides.includes(field)) {
         set(this.get("object"), "updated", this.get("random").hex(10));
       }
+      this.send("showOptions", null);
     }, ()=> {
     });
   },

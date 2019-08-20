@@ -62,7 +62,13 @@ $subColumnWidth: 55px;
       .editCell {
         font-size: 10px;
         position: absolute;
-        right: 0px; bottom: 0px;
+        right: 0px; bottom: -2px;
+      }
+      .tooltip {
+        font-size: 10px;
+        position: absolute;
+        top: -2px; right: 0px;
+        color: $gray;
       }
 
       // Sub Columns
@@ -93,6 +99,7 @@ $subColumnWidth: 55px;
         .malartuColumn.align-left-indent { padding-left: 20px; }
       &.align-center, .malartuColumn.align-center { text-align: center; }
       &.align-right, .malartuColumn.align-right { text-align: right; }
+      &.hidden-true { display: none; }
     }
     .malartuColumn {
       @for $i from 1 through 8 {
