@@ -1,11 +1,12 @@
 .dashboardTop{
   position: relative;
   .dashboardName {
-    input { font-size: 20px; margin-top: 15px; }
+    input { font-size: 20px; margin-top: 3.2rem; }
   }
   .actions {
     position: absolute;
-    top: 25px; right: $containerPadding;
+    top: 3.8rem;
+    right: $containerPadding;
     .action {
       display: inline-block;
       border: 1px solid $lightgray;

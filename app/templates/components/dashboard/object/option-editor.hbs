@@ -58,6 +58,7 @@
         <option value="month" selected={{eq object.display_increment "month"}}>Month</option>
         <option value="quarter" selected={{eq object.display_increment "quarter"}}>Quarter</option>
         <option value="year" selected={{eq object.display_increment "year"}}>Year</option>
+        <option value="ttm" selected={{eq object.display_increment "ttm"}}>TTM</option>
       </select>
     {{/if}}
 
@@ -123,6 +124,11 @@
           {{/if}}
         {{/if}}
       {{/if}}
+
+      <div class="checkbox">
+        {{input type="checkbox" name="showDates" checked=object.showDates id="showDates"}}
+        <label for="showDates">Show Dates</label>
+      </div>
 
       {{#if (or (eq object.kind "table") (eq object.kind "sheet"))}}
         <div class="checkbox">

@@ -104,6 +104,7 @@ export default Component.extend({
       );
       this.set("reloadSort", this.get("random").hex(10));
       this.set("editing", []);
+      this.get("spacer").setHeight();
       this.set("showGroupTitles", false);
     },
     saveMetric: function(metric) {

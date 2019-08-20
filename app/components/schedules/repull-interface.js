@@ -52,19 +52,21 @@ export default Component.extend({
       this.send('numberTo', i);
     },
     requestRepull: function() {
-      var data;
+      var data, message;
       if(this.get('pickBy') == 'days'){
         data = { days: this.get('current'), timeframe: this.get("timeframe") };
+        message = this.current + " " + this.timeframe +"s";
       }else{
         data = {
           from: document.getElementById('pullStart').value,
           to: document.getElementById('pullEnd').value
         };
+        message = document.getElementById('pullStart').value + " to " + document.getElementById('pullEnd').value;
       }
       var filter = "";
       if(this.get("filter") && this.get("filter").length > 0) { filter = "?"+this.get("filter"); }
       this.get('ajax').post('/i2/schedules/'+this.get('schedule.integration')+'/repull'+filter, data).then((response) => {
-        console.log(response);
+        this.get('toast').toast({message: "Repulling "+message });
       }, (e) => {
         this.get('toast').toast({response: e});
       });

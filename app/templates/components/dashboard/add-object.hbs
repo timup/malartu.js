@@ -1,6 +1,6 @@
 <div class="addObjects" id="addObjects">
   <div class="search">
-    {{input value=search type="text" class="malartu-input extraThin" placeholder="search" autofocus=true id="addObjectSearch"}}
+    {{input value=search type="text" class="malartu-input extraThin" placeholder="search" autofocus=true id=(concat "addObjectSearch" within)}}
   </div>
   <div class="metricNav">
     {{#each steps as |step i|}}
@@ -39,12 +39,7 @@
             {{fa-icon "angle-double-right"}}&nbsp;
 
             <div class="actions">
-              <a href="#" {{action "showFilters" element.name bubbles=false}}>{{fa-icon "ellipsis-h"}}</a>
-              {{#if (eq viewingFiltersFor element.name)}}
-                <div class="filters">
-                  <a href="#" {{action "stepToMetric" element true bubbles=false}}>Add Section</a>
-                </div>
-              {{/if}}
+              <button class="mbtn white thin" {{action "stepToMetric" element true bubbles=false}}>Add Section</button>
             </div>
           {{/if}}
           {{element.name}}
@@ -67,12 +62,7 @@
           <a href="#" class="element custom" {{action "stepIntoMetric" element}}>
             {{fa-icon "angle-double-right"}}&nbsp; {{element.name}}
             <div class="actions">
-              <a href="#" {{action "showFilters" element.name bubbles=false}}>{{fa-icon "ellipsis-h"}}</a>
-              {{#if (eq viewingFiltersFor element.name)}}
-                <div class="filters">
-                  <a href="#" {{action "stepToMetric" element true bubbles=false}}>Add as Group</a>
-                </div>
-              {{/if}}
+              <button class="mbtn thin white" {{action "stepToMetric" element true bubbles=false}}>Add as Group</button>
             </div>
           </a>
         {{/if}}
@@ -94,7 +84,7 @@
 
           {{#if (gt element.filters.length 0)}}
             <div class="actions">
-              <a href="#" {{action "showFilters" element.name bubbles=false}}>{{fa-icon "ellipsis-h"}}</a>
+              <button class="mbtn thin white" href="#" {{action "showFilters" element.name bubbles=false}}>{{fa-icon "filter"}}</button>
               {{#if (eq viewingFiltersFor element.name)}}
                 <div class="filters">
                   {{#each element.filters as |filter|}}

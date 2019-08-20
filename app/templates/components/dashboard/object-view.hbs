@@ -4,14 +4,21 @@
   {{/if}}
   {{#if (not-eq object.kind "text")}}
     <h4>{{object.name}}</h4>
-    <div class="displayPeriod">{{period-helper period=object.period}}</div>
+    <div class="displayPeriod">
+      {{#if object.showDates}}
+        {{date-helper (get (get data "dates") 0) object}} -
+        {{date-helper (get (get data "dates") (math-helper (get (get data "dates") "length") 1 operator="-")) object}}
+      {{else}}
+        {{period-helper period=object.period}}
+      {{/if}}
+    </div>
 
     {{#if (gt object.rows.length 0)}}
-      {{#if (eq object.kind "sheet")}}
-        <!-- Sheets can load to be able to add cells -->
-        {{dashboard/object/sheet-view object=object objectData=data mode=mode editingCell=editingCell editCell=(action "editCell")}}
-      {{else if data}}
-        {{#if (eq object.kind "table")}}
+      {{#if data}}
+        {{#if (eq object.kind "sheet")}}
+          <!-- Sheets can load to be able to add cells -->
+          {{dashboard/object/sheet-view object=object objectData=data mode=mode editingCell=editingCell editCell=(action "editCell")}}
+        {{else if (eq object.kind "table")}}
           {{dashboard/object/table-view object=object objectData=data}}
         {{else if (or (eq object.kind "bar") (eq object.kind "line") (eq object.kind "stacked") (eq object.kind "pie") (eq object.kind "scatter"))}}
           {{dashboard/object/chart-view object=object objectData=data}}

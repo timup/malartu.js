@@ -24,6 +24,9 @@ export default Component.extend({
   columnTotals: observer("object.columnTotals", function() {
     this.send("setField", "columnTotals", this.get("object.columnTotals"));
   }),
+  showDates: observer("object.showDates", function() {
+    this.send("setField", "showDates", this.get("object.showDates"));
+  }),
   variance: observer("object.variance", function() {
     this.send("setField", "variance", this.get("object.variance"));
   }),
