@@ -1,4 +1,4 @@
-<div class="malartuObject {{object.kind}} mode-{{mode}} size-{{object.size}} {{if (eq editingObject.id object.id) 'editingObject'}}" data-id={{object.id}}>
+<div class="malartuObject {{object.kind}} mode-{{mode}} size-{{object.size}} {{if (eq editingObject.id object.id) 'editingObject'}}" id="{{object.id}}" data-id={{object.id}}>
   {{#if (eq mode "edit")}}
     <a href="#" class="edit" style="color: {{user.theme.html.primary}}" {{action "editObject" object.id}}>{{fa-icon "pencil-alt"}}</a>
   {{/if}}
