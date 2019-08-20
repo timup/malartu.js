@@ -99,6 +99,7 @@ $subColumnWidth: 55px;
         .malartuColumn.align-left-indent { padding-left: 20px; }
       &.align-center, .malartuColumn.align-center { text-align: center; }
       &.align-right, .malartuColumn.align-right { text-align: right; }
+      &.hidden-true { display: none; }
     }
     .malartuColumn {
       @for $i from 1 through 8 {

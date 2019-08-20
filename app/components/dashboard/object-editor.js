@@ -59,6 +59,7 @@ export default Component.extend({
         this.set("view", "options");
       }
     },
+    editObject: function(id) { this.editObject(id); },
     getMetrics: function(filter) { this.getMetrics(filter); },
   }
 });

@@ -185,8 +185,11 @@
       <h5>Rows</h5>
       <div id="objectRows">
         {{#each object.rows as |row|}}
-          <div class="objectRow" data-row-id="{{row.id}}">
+          <div class="objectRow hidden-{{row.hidden}}" data-row-id="{{row.id}}">
             <div class="row">
+              {{#if row.hidden}}
+                <div class="isHidden">{{fa-icon "eye-slash"}}</div>
+              {{/if}}
               <a href="#" class="remove" {{action "removeRow" row.id}}>{{fa-icon "times"}}</a>
               {{#if (eq object.kind "sheet")}}
                 <a href="#" class="options" {{action "showOptions" row.id}}>{{fa-icon "ellipsis-v"}}</a>
@@ -200,6 +203,7 @@
                       {{/each}}
                     {{else}}
                       <a href="#" {{action "showCopies" row}}>Copy Row For</a>
+                      <a href="#" {{action "setRowField" row.id "hidden" (not row.hidden)}}>{{if row.hidden "Show" "Hide"}}</a>
                     {{/if}}
                   </div>
                 {{/if}}
@@ -247,5 +251,21 @@
       text=object.text
       handleChange=(action (action "setField" "text"))
     }}
+  {{/if}}
+
+
+  {{#if (eq object.kind "table")}}
+    <div class="objectActions">
+      {{#if (gt copies.length 0)}}
+        <div>Copy Object For Section:</div>
+        <div class="copies">
+          {{#each copies as |copy|}}
+            <a href="#" {{action "copyFor" copy.name}} data-id={{copy.id}}>{{copy.name}}</a>
+          {{/each}}
+        </div>
+      {{else}}
+        <a href="#" {{action "showCopies"}}>Copy Object For</a>
+      {{/if}}
+    </div>
   {{/if}}
 </div>

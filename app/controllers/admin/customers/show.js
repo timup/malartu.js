@@ -13,6 +13,7 @@ export default Controller.extend({
   actions: {
     actAs: function() {
       this.get("ajax").put("/i2/admin/customers/"+this.get("model.customer.id")+"/act").then(() => {
+        this.user.setAccountFilter(null);
         window.location.reload();
       }, ()=> {
       });
