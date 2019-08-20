@@ -15,7 +15,7 @@
           addSheet=(action "addSheet")
           addTable=(action "addTable")
           addText=(action "addText")
-          steps=(array (hash name="Data" url="/i2/dashboard/elements/data"))
+          steps=stepsWithOutBrowse
         }}
     {{else}}
       {{dashboard/add-object
@@ -23,6 +23,7 @@
         addSheet=(action "addSheet")
         addTable=(action "addTable")
         addText=(action "addText")
+        steps=steps
       }}
     {{/if}}
   </div>

@@ -10,12 +10,11 @@ export default Component.extend({
   tagName: '',
   steps: [{name: "Browse", url: "/i2/dashboard/elements"}],
   didInsertElement: function() {
-    var initialStep = this.get("steps")[0];
-    this.get("ajax").request(initialStep.url).then((response) => {
+    var latestStep = this.steps[this.steps.length - 1];
+    this.get("ajax").request(latestStep.url).then((response) => {
       var elements = this.elementsFrom(response);
       this.set("elements", elements);
-      initialStep.elements = elements;
-      this.set("steps", [initialStep]);
+      latestStep.elements = elements;
       this.setSpacerHeight();
     }, ()=> {
     });

@@ -1,6 +1,6 @@
 import Component from '@ember/component';
 import { inject as service } from '@ember/service';
-import { observer, set } from '@ember/object';
+import { computed, observer, set } from '@ember/object';
 
 export default Component.extend({
   ajax: service(),
@@ -12,12 +12,18 @@ export default Component.extend({
   loaded: false,
   showPermissions: false,
   mode: "view", // view or edit
+  steps: [{name: "Browse", url: "/i2/dashboard/elements"}],
   dashboard: {},
   didInsertElement: function() {
     this.fetchDashboard();
   },
   dashboardChange: observer("sid", function() {
     this.fetchDashboard();
+  }),
+  stepsWithOutBrowse: computed("steps", function() {
+    return this.steps.filter(function(step) {
+      return step.name != "Browse";
+    });
   }),
   fetchDashboard: function() {
     var component = this;
