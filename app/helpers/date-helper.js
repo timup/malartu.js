@@ -5,6 +5,10 @@ export default Helper.extend({
   dateDisplay: service(),
   compute: function(params) {
     var date = params[0];
-    return this.dateDisplay.dateFor(date, params[1]);
+    if(date){
+      return this.dateDisplay.dateFor(date, params[1]);
+    }else{
+      return "";
+    }
   }
 });

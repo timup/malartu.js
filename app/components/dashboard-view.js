@@ -8,6 +8,7 @@ export default Component.extend({
   dashboards: service(),
   router: service(),
   spacer: service(),
+  toast: service(),
   user: service(),
   windowView: service(),
   loaded: false,
@@ -107,6 +108,7 @@ export default Component.extend({
           this.get("windowView").open("rightSideNav");
           this.getMetrics(this.editingObject.id); // fetch object
           this.scrollToObject(this.editingObject.id)
+          this.get('toast').toast({message: "Added to Dashboard"});
         }, (error)=> {
           console.warn(error);
         });

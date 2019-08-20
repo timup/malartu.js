@@ -75,7 +75,7 @@ export default Component.extend({
           set(step, this.stepField, metric);
         }
       }else{
-        this.get("editingMetric.formula").pushObject(metric);
+        this.editingMetric.formula.pushObject(metric);
       }
     },
     addNumber: function() {
@@ -158,7 +158,7 @@ export default Component.extend({
     var formulas = document.getElementById("formulaEditor");
     var editor = this;
     editor.set("reloading", true);
-    var items = document.getElementsByClassName("metric");
+    var items = document.getElementsByClassName("formulaMetric");
     var formula = [];
     for (var i = 0; i < items.length; i++) {
       var item = items[i];

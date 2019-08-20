@@ -21,6 +21,8 @@ export function periodHelper(params, hash) {
     return "Last 6 Months";
   } else if (period == "last_12_months") {
     return "Last 12 Months";
+  } else if (period == "ttm") {
+    return "TTM";
   } else if (period == "last_quarter") {
     return "Prior Quarter";
   } else if (period == "last_year") {

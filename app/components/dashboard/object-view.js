@@ -95,7 +95,6 @@ export default Component.extend({
     for (var a = 0; a < this.object.rows.length; a++) {
       var csvRow = [];
       var row = this.object.rows[a];
-      console.log('---------------');
       // Add Row Name
       csvRow.pushObject(row.name);
       for (var b = 0; b < this.object.columns.length; b++) {

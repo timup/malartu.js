@@ -7,7 +7,7 @@
     {{#each user.accounts as |account i|}}
       <a href="#" class="accountIcon tooltip hover right {{if (eq user.filter (concat "client_id=" account.id)) "active" "nonActive"}}" {{action "setAccountFilter" (concat "client_id=" account.id)}} style="background-color: {{get user.theme.rgb.charts (math-helper (math-helper i 1 operator='+') user.theme.rgb.charts.length operator='%')}}">
         {{first-letter-helper account.name}}
-        <img src="{{account.logo}}" alt="">
+        <img src="{{account.logo}}" alt=""  onerror="this.src=''">
         <div class="tip">{{account.name}}</div>
       </a>
     {{/each}}
