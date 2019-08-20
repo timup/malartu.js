@@ -4,6 +4,7 @@ import { inject as controller } from "@ember/controller";
 
 export default Controller.extend({
   ajax: service(),
+  windowView: service(),
 
   childController: controller("document-reader.confirm"),
 
