@@ -36,6 +36,9 @@ export default Component.extend({
       );
   },
   actions: {
+    activate() {
+      window.location = this.schedule.authentication_url;
+    },
     deactivate: function() {
       if (!confirm("Are you sure?")) {
         return true;

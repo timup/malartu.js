@@ -5,6 +5,17 @@
       onAction=(transition-to "schedules")
     )
   )
+  primaryAction=(if schedule.active 
+    (hash
+      text="Deactivate"
+      onAction=(action "deactivate")
+    )
+    (hash
+      text=(concat "Activate " integrationName)
+      external=true
+      onAction=(action "activate")
+    )
+  )
   separator=true
   title=(if loading (component "malartu-badge" text="loading") integrationName)
   titleMetadata=(component "malartu-badge" text=(if schedule.active "active" "inactive") status=(if schedule.active "success" ""))
@@ -15,6 +26,34 @@
     {{#layout.section}}
       {{#malartu-card}}
         <img src="{{asset-helper integration=schedule.integration}}" alt="">
+
+        {{#if schedule.active}}
+          <div class="stackedBars elementMargin">
+            <div class="stackedBar {{if (eq bar "schedule") "open"}}">
+              <div class="top" {{action "openBar" "schedule"}}> Data Schedule </div>
+              <div class="body">
+                {{schedules/schedule-interface schedule=schedule updateSchedule=(action "updateField")}}
+              </div>
+            </div>
+
+            <div class="stackedBar closed {{if (eq bar "repull") "open"}}">
+              <div class="top" {{action "openBar" "repull"}}> Manual Repull </div>
+              <div class="body">
+                {{schedules/repull-interface schedule=schedule filter=filter}}
+              </div>
+            </div>
+
+            <div class="stackedBar closed {{if (eq bar "pulls") "open"}}">
+              <div class="top" {{action "openBar" "pulls"}}> Data Pulls </div>
+              <div class="body">
+                {{#if (eq bar "pulls")}}
+                  {{schedules/data-pulls schedule=schedule filter=filter}}
+                {{/if}}
+              </div>
+            </div>
+          </div>
+        {{/if}}
+
       {{/malartu-card}}
     {{/layout.section}}
 
@@ -32,7 +71,7 @@
 {{/malartu-page}}
 
 
-<div class="container scheduleView">
+{{!-- <div class="container scheduleView">
   <img src="{{asset-helper integration=schedule.integration}}" alt="">
   <div class="info">Active: {{schedule.active}}</div>
 
@@ -68,4 +107,4 @@
       </div>
     </div>
   {{/if}}
-</div>
+</div> --}}
