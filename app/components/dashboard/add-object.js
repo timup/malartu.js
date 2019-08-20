@@ -26,7 +26,11 @@ export default Component.extend({
             response.user_defined_metrics || response.sections ||
             response.clients;
   },
-  removeSearch: function() { this.set("search", null); },
+  removeSearch: function() {
+    this.set("search", null);
+    // refocus on search
+    document.getElementById('addObjectSearch').focus();
+  },
   actions: {
     stepBackTo: function(index) {
       this.removeSearch();
@@ -112,8 +116,8 @@ export default Component.extend({
           this.get('toast').toast({response: e});
         });
       }else{
-        console.log('HERE');
         this.addMetric(element, this.stepKeys());
+        document.getElementById('addObjectSearch').focus(); // refocus on search
       }
     },
     stepIntoMetric: function(element, override = false) {
