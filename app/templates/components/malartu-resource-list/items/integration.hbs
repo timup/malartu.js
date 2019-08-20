@@ -12,9 +12,7 @@
       (array
         (hash
           text="Request this integration"
-          plain=true
-          disabled=true
-          url="http://google.com"
+          onAction=(action "requestIntegration")
         )
       )
     )
@@ -30,7 +28,6 @@
     {{/malartu-stack}}
 
     {{malartu-caption text=item.description}}
-    
 
     {{!-- {{#malartu-text-container}}
       Available: {{timeFrameString}}

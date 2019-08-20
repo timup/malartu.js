@@ -19,8 +19,24 @@ export default Component.extend({
   }),
 
   actions: {
+    requestIntegration() {
+      this.postDataToWebhook();
+      this.showRequestModal();
+    },
     returnNull() {
       return null;
     }
-  }
+  },
+
+  postDataToWebhook() {
+    var webHookUrl="";
+    var req = new XMLHttpRequest();
+    var myJSONStr = {
+      "text": `${this.item.name} requested`,
+    };
+    
+    req.open("POST", webHookUrl,true);
+    req.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    req.send(JSON.stringify(myJSONStr));
+  },
 });

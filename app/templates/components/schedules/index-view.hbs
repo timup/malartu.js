@@ -13,13 +13,16 @@
           as |card|
         }}
           {{#card.section}}
-            {{malartu-resource-list
+            {{malartu-resource-list 
               resourceName=(hash
                 singular="integration"
                 plural="integrations"
               )
               items=integrations
-              itemComponent="malartu-resource-list/items/integration"
+              itemComponent=(component 
+                "malartu-resource-list/items/integration" 
+                showRequestModal=(action "showRequestModal")
+              )
             }}
           {{/card.section}}
 
@@ -41,6 +44,29 @@
     }}
   {{/malartu-footer-help}}
 {{/malartu-page}}
+
+
+{{#malartu-modal
+  open=showingRequestModal
+  title="Integration requested"
+  sectioned=true
+  onClose=(action "closeModal")
+  primaryAction=(hash 
+    text="Go back" 
+    onAction=(action "closeModal")
+  )
+  secondaryActions=(array
+    (hash
+      text="Call Sean's personal cell"
+      onAction=(action 'rollRicks')
+    )
+  )
+}}
+  {{#malartu-text-container}}
+    Your request has been received. This will help us know which features to focus on first! 
+  {{/malartu-text-container}}
+{{/malartu-modal}}
+
 
   {{!-- <div class="schedules">
     {{#each-in integrationGroups as |group integrations|}}
