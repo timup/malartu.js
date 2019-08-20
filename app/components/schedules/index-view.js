@@ -22,7 +22,6 @@ export default Component.extend({
           {
             "category": "user_customer",
             "description": "Connect user data and event tracking from Google Analytics.",
-            "id": 1,
             "name": "Google Analytics",
             "timeframes": ["daily"],
             "uid": "google_analytics",
@@ -32,7 +31,6 @@ export default Component.extend({
           {
             "category": "user_customer",
             "description": "Connect sales and customer data from your Shopify store.",
-            "id": 2,
             "name": "Shopify",
             "timeframes": ["daily"],
             "uid": "shopify",
@@ -44,7 +42,6 @@ export default Component.extend({
           {
             "category": "financial",
             "description": "Connect financial data and accounting information from QuickBooks online.",
-            "id": 3,
             "name": "QuickBooks",
             "timeframes": ["monthly", "daily"],
             "uid": "quickbooks",
@@ -53,18 +50,7 @@ export default Component.extend({
           },
           {
             "category": "financial",
-            "description": "Connect financial data and accounting information from Xero.",
-            "id": 4,
-            "name": "Xero",
-            "timeframes": ["monthly", "daily"],
-            "uid": "xero",
-            "active": false,
-            "integrated": true
-          },
-          {
-            "category": "financial",
             "description": "Connect financial data and accounting information from On Premise QuickBooks.",
-            "id": 5,
             "name": "QuickBooks Enterprise",
             "timeframes": ["monthly", "daily"],
             "uid": "quickbooks_enterprise",
@@ -74,7 +60,6 @@ export default Component.extend({
           {
             "category": "financial",
             "description": "Connect financial data from Square.",
-            "id": 6,
             "name": "Square",
             "timeframes": ["monthly", "daily"],
             "uid": "square",
@@ -84,19 +69,26 @@ export default Component.extend({
           {
             "category": "financial",
             "description": "Connect financial data from Stripe.",
-            "id": 7,
             "name": "Stripe",
             "timeframes": ["monthly", "daily"],
             "uid": "stripe",
             "active": false,
             "integrated": false
-          }
+          },
+          {
+            "category": "financial",
+            "description": "Connect financial data and accounting information from Xero.",
+            "name": "Xero",
+            "timeframes": ["monthly", "daily"],
+            "uid": "xero",
+            "active": false,
+            "integrated": true
+          },
         ],
         "Sales": [
           {
             "category": "sales",
             "description": "Connect sales data from Salesforce.",
-            "id": 12,
             "name": "Salesforce",
             "timeframes": ["monthly", "daily", "quarterly"],
             "uid": "salesforce",
@@ -106,8 +98,7 @@ export default Component.extend({
           {
             "category": "sales",
             "description": "Connect sales data from Salesloft.",
-            "id": 12,
-            "name": "Salesloft",
+            "name": "SalesLoft",
             "timeframes": ["monthly", "daily", "quarterly"],
             "uid": "salesloft",
             "active": false,
@@ -116,7 +107,6 @@ export default Component.extend({
           {
             "category": "sales",
             "description": "Connect foundation and non-profit CRM data from Neon.",
-            "id": 12,
             "name": "Neon",
             "timeframes": ["monthly", "daily", "quarterly"],
             "uid": "neon",
@@ -128,7 +118,6 @@ export default Component.extend({
           {
             "category": "marketing",
             "description": "Connect company page data from Facebook.",
-            "id": 12,
             "name": "Facebook",
             "timeframes": ["monthly", "daily", "quarterly"],
             "uid": "facebook",
@@ -138,7 +127,6 @@ export default Component.extend({
           {
             "category": "marketing",
             "description": "Connect social data from Twitter.",
-            "id": 12,
             "name": "Twitter",
             "timeframes": ["monthly", "daily", "quarterly"],
             "uid": "twitter",
@@ -148,7 +136,6 @@ export default Component.extend({
           {
             "category": "marketing",
             "description": "Connect email marketing data from iContact.",
-            "id": 12,
             "name": "iContact",
             "timeframes": ["monthly", "daily", "quarterly"],
             "uid": "icontact",
@@ -158,7 +145,6 @@ export default Component.extend({
           {
             "category": "marketing",
             "description": "Connect email marketing data from Mailchimp.",
-            "id": 12,
             "name": "Mailchimp",
             "timeframes": ["monthly", "daily", "quarterly"],
             "uid": "mailchimp",
@@ -168,7 +154,6 @@ export default Component.extend({
           {
             "category": "marketing",
             "description": "Connect SEM data from SEMrush.",
-            "id": 12,
             "name": "SEMrush",
             "timeframes": ["monthly", "daily", "quarterly"],
             "uid": "sem_rush",
@@ -180,7 +165,6 @@ export default Component.extend({
           {
             "category": "operational",
             "description": "Connect time tracking, invoice, and expense data from Harvest.",
-            "id": 12,
             "name": "Harvest",
             "timeframes": ["monthly", "daily", "quarterly"],
             "uid": "harvest",
@@ -192,7 +176,6 @@ export default Component.extend({
           {
             "category": "misc",
             "description": "Push data from anywhere to Malartu for analysis.",
-            "id": 12,
             "name": "Malartu API",
             "timeframes": ["monthly", "daily", "quarterly"],
             "uid": "api",
@@ -202,7 +185,6 @@ export default Component.extend({
           {
             "category": "misc",
             "description": "Connect data using Zapier.",
-            "id": 12,
             "name": "Zapier",
             "timeframes": ["monthly", "daily", "quarterly"],
             "uid": "zapier",

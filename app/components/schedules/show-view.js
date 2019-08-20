@@ -12,6 +12,9 @@ export default Component.extend({
   }),
   integrationName: computed("schedule.integration", function() {
     if (this.schedule) {
+      if (this.schedule.integration === "quickbooks_enterprise") {
+        return "Quickbooks Enterprise";
+      }
       return (
         this.get("schedule.integration")
           .charAt(0)
