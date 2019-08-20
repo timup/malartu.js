@@ -15,6 +15,7 @@ export default Component.extend({
       var elements = this.elementsFrom(response);
       this.set("elements", elements);
       latestStep.elements = elements;
+      this.set("step", latestStep);
       this.setSpacerHeight();
     }, ()=> {
     });

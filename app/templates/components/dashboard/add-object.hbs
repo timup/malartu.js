@@ -49,12 +49,6 @@
           {{/if}}
           {{element.name}}
         </a>
-      {{else if element.filter}}
-        <!-- element.filter -->
-        <a href="#" class="element section" {{action "stepTo" element}} data-id="{{element.name}}">
-          {{fa-icon "angle-double-right"}}&nbsp;
-          {{element.name}}
-        </a>
       {{else if (or element.custom element.user_defined)}}
         {{#if (or (eq step.name "Custom Metric") (eq step.name "User Defined Metric"))}}
           <!-- Custom Metric / User Defined Metric -->
@@ -82,6 +76,12 @@
             </div>
           </a>
         {{/if}}
+      {{else if element.filter}}
+        <!-- element.filter -->
+        <a href="#" class="element section" {{action "stepTo" element}} data-id="{{element.name}}">
+          {{fa-icon "angle-double-right"}}&nbsp;
+          {{element.name}}
+        </a>
       {{else}}
         <!-- else -->
         <a href="#" class="element {{element.type}}" {{action "stepTo" element}}>
