@@ -55,7 +55,6 @@
     "ember-keyboard": "^4.0.0",
     "ember-lifeline": "^4.1.5",
     "ember-load-initializers": "^1.0.0",
-    "ember-reactive-helpers": "^0.5.1",
     "ember-resolver": "^4.0.0",
     "ember-route-helpers": "^2.1.1",
     "ember-source": "^3.11.1",
