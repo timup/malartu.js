@@ -29,7 +29,10 @@ $subColumnWidth: 55px;
   &.striped {
     background-color: white;
     .malartuRow:nth-of-type(2n), tr:nth-of-type(2n - 1){
-      .malartuColumn, td { background-color: $lightergray; }
+      .malartuColumn, td {
+        background-color: $lightergray;
+        &.hover:hover { background-color: $lightgray; }
+      }
     }
   }
   div.malartuRow {
@@ -38,6 +41,7 @@ $subColumnWidth: 55px;
     grid-gap: 0px;
   }
   .malartuRow, tr{
+    border-bottom: 1px solid $lightergray;
     &.lg { font-size: 16px; padding: 5px 0px ;}
     background-color: white;
     &.header {
@@ -94,7 +98,7 @@ $subColumnWidth: 55px;
   }
   &.dynamic {
     .malartuRow {
-      border-bottom: 1px solid rgba(255,255,255,0.5); // Used to allow border for underlined
+      // border-bottom: 1px solid rgba(255,255,255,0.5); // Used to allow border for underlined
       &.bold-true  { font-weight: bold; }
       &.italic-true { font-style: italic; }
       &.underlined-true { border-bottom: 1px solid black;}
@@ -108,7 +112,7 @@ $subColumnWidth: 55px;
     .malartuColumn {
       @for $i from 1 through 8 {
         &.indent#{$i} {
-          padding-left: 10px * $i;
+          padding-left: 15px * $i;
         }
       }
     }
