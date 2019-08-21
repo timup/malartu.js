@@ -221,7 +221,7 @@ export default Component.extend({
   scrollToObject: function (id, delay = 200) {
     later((function() {
       var element = document.getElementById(id);
-      if(element) { element.scrollIntoView({behavior: "smooth"}); }
+      if(element) { element.scrollIntoView(); }
     }), delay);
   },
   sortObjectsObserver: observer("dashboard.objects", "mode", function() { this.sortObjects(); }),
