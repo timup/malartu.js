@@ -15,9 +15,6 @@ export default Component.extend({
     closeModal() {
       this.set("showingRequestModal", false);
     },
-    rollRicks() {
-      window.open("https://www.youtube.com/watch?v=oHg5SJYRHA0")
-    },
     showRequestModal() {
       this.set("showingRequestModal", true);
     }
