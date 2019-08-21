@@ -35,6 +35,22 @@
                 <option value="admin">Admin</option>
               </select>
             </a>
+            {{#if (and (array-contains permissionString (concat "Client" account.id)) (filter-helper dashboards.dashboards field="filter" value=(concat "client_id=" account.id)))}}
+              <div class="clientDashboards">
+                {{malartu-heading tagName="h6" text="Dashboards"}}
+                {{#each (filter-helper dashboards.dashboards field="filter" value=(concat "client_id=" account.id)) as |dashboard|}}
+                  <a class="inviteAccess hover" href="#" {{action "add" "Dashboard" dashboard.id}} style="{{if (array-contains permissionString (concat "Dashboard" dashboard.id)) (concat "background-color: " user.theme.rgb.primarySoft)}}">
+                    <div class="name">{{dashboard.name}}</div>
+
+                    <select class="malartu-input" id="dashboardLevel{{dashboard.id}}" {{action "prevent" bubbles=false}}>
+                      <option value="read">Read</option>
+                      <option value="write">Write</option>
+                      <option value="admin">Admin</option>
+                    </select>
+                  </a>
+                {{/each}}
+              </div>
+            {{/if}}
           {{/each}}
         {{/if}}
       {{/layout.section}}

@@ -10,18 +10,15 @@
     {{/if}}
     {{#each object.rows as |row|}}
       <div class="malartuRow title bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}}" data-metric-id="{{row.metric.metric_id}}">
-        <div class="malartuColumn smallScrollX align-{{row.nameAlignment}}">
-          {{#if (child-data-helper row=row data=data presence=true)}}
-            <a href="#" class="dropdown" {{action "dropdown" row.id}} style="color: {{user.theme.html.primary}}">
-              {{#if row.showChildren}}
-                {{fa-icon "caret-down"}}
-              {{else}}
-                {{fa-icon "caret-right"}}
-              {{/if}}
-            </a>
-          {{/if}}
-          {{row.name}}
-        </div>
+        {{#if (child-data-helper row=row data=data presence=true)}}
+          <div class="malartuColumn smallScrollX align-{{row.nameAlignment}} hover cursorHover" {{action "dropdown" row.id}} style="border-left: 1px solid {{user.theme.html.primary}}">
+            {{row.name}}
+          </div>
+        {{else}}
+          <div class="malartuColumn smallScrollX align-{{row.nameAlignment}}">
+            {{row.name}}
+          </div>
+        {{/if}}
       </div>
       {{#if row.showChildren}}
       {{dashboard/object/table-name

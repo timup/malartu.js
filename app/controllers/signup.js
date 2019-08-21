@@ -6,7 +6,7 @@ export default Controller.extend({
   ajax: service(),
   user: service(),
   disabled: true,
-  queryParams: ['to'],
+  queryParams: ['to', 'email'],
   agreeO: observer("agree", function() {
     this.send("verify");
   }),

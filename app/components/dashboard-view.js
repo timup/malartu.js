@@ -22,7 +22,7 @@ export default Component.extend({
   dashboardChange: observer("sid", function() {
     this.fetchDashboard();
   }),
-  stepsBy: computed("steps.length", function() {
+  stepsBy: computed("steps.length", "editingObject", function() {
     if(this.editingObject){
       var steps = this.steps.filter(function(step) {
         return step.name != "Browse";
