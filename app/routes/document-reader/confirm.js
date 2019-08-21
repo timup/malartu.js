@@ -1,5 +1,5 @@
 import Route from "@ember/routing/route";
-import { task, timeout } from "ember-concurrency";
+import { task, timeout } from "ember-concurrency"
 
 import { A } from "@ember/array";
 import ArrayProxy from "@ember/array/proxy";
@@ -12,7 +12,7 @@ export default Route.extend({
     parentController.set("status", model.status);
 
     if (model.status !== "read") {
-      this.get("reloadDataTask").perform(model);
+      this.reloadDataTask.perform(model);
     } else {
       let rows = this.buildRows(model.rows);
       controller.set("rows", rows);
@@ -49,20 +49,24 @@ export default Route.extend({
   },
 
   reloadDataTask: task(function*(model) {
+    
     const parentController = this.controllerFor("document-reader");
     const controller = this.controllerFor("document-reader.confirm");
 
     while (model.status !== "read" && this.pollRetryCount < 30) {
       yield timeout(1000);
+
       if (this.pollRetryCount >= 29) {
         parentController.setProperties({
           showWarnings: true,
           status: "start",
           warningMessage: "The connection timed out.  Please try again."
         });
-        this.transitionTo('document-reader');
+        yield this.transitionTo('document-reader');
       }
+
       let newModel = yield this.get("store").findRecord("document", model.id);
+
       parentController.set("status", newModel.status);
       let rows = this.buildRows(newModel.rows);
       controller.set("rows", rows);
