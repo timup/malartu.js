@@ -14,7 +14,7 @@
         {{/if}}
       </div>
 
-      {{#if (eq view "admin")}}
+      {{#if (view-helper "admin" view)}}
         <div class="actions hide-on-medium-and-down">
           <a href="#" class="action first" {{action "makePublic" (not snapshot.public)}}>{{#if snapshot.public}}{{fa-icon "lock"}}{{else}}{{fa-icon "share-alt"}}{{/if}}</a><!--
           --><a href="#" class="action last" {{action "delete"}}>{{fa-icon "trash"}}</a>
