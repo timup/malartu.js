@@ -22,12 +22,12 @@
               itemComponent=(component 
                 "malartu-resource-list/items/integration" 
                 showRequestModal=(action "showRequestModal")
+                activeSchedules=activeSchedules
               )
             }}
           {{/card.section}}
 
         {{/malartu-card}}
-
 
       {{/each-in}}
     {{/layout.section}}
@@ -61,6 +61,7 @@
   {{/malartu-text-container}}
 {{/malartu-modal}}
 
+<input type="hidden" name="filter" value="{{user.filter}}">
 
   {{!-- <div class="schedules">
     {{#each-in integrationGroups as |group integrations|}}

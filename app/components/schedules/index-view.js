@@ -29,7 +29,7 @@ export default Component.extend({
       filter = "?" + this.get("filter");
     }
 
-    let resp = {
+    let stubbedResponse = {
       integrations: {
         "User & Customer": [
           {
@@ -215,15 +215,14 @@ export default Component.extend({
       }
     };
 
-    // this.get("ajax").request("/i2/schedules"+filter).then((resp) => {
-    // this.set("schedules", resp.schedules);
-    // var active = resp.schedules.filter(function(s) { return s.active; });
-    // this.set("activeSchedules", active.mapBy("integration"));
-    this.set("integrationGroups", resp.integrations);
+    this.get("ajax").request("/i2/schedules"+filter).then((resp) => {
+      this.set("schedules", resp.schedules);
+      var active = resp.schedules.filter(function(s) { return s.active; });
+      this.set("activeSchedules", active.mapBy("integration"));
 
-    // let object = Object.assign(...resp.schedules, {integrations: resp.integrations})
-
-    // }, ()=> {
-    // });
+      // using stubbed data
+      this.set("integrationGroups", stubbedResponse.integrations);
+    }, ()=> {
+    });
   }
 });
