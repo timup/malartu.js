@@ -59,7 +59,7 @@ export default Component.extend({
     add: function(type) { this.set("adding", type); },
     stopAdding: function() { this.set("adding", null); },
     addMetricInto: function(metric, extras) {
-      if(metric.user_defined){
+      if(metric.user_defined || (metric.kind && metric.kind == "user_defined")){
         metric.type = "user_defined";
       }else if(metric.custom){
         metric.type = "custom";
