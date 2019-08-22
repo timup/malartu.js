@@ -1,4 +1,5 @@
 import DS from "ember-data";
+import { get } from "@ember/object";
 import config from 'malartu-frontend/config/environment';
 
 export default DS.RESTAdapter.extend({
@@ -14,5 +15,16 @@ export default DS.RESTAdapter.extend({
   fetchCookie: function(name) {
     var match = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
     if (match) return atob(match[2]);
+  },
+  urlForFindRecord(id, modelName, snapshot) {
+    let url = this._super(...arguments);
+    let query = get(snapshot, 'adapterOptions.query');
+    // assumes that query is a string... not key/value pair
+    // 
+    // const params = new URLSearchParams(Object.entries(query))
+    if (query) {
+      url += '?' + query; // assumes no query params are present already
+    }
+    return url;
   }
 });

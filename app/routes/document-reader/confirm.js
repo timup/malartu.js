@@ -1,11 +1,21 @@
 import Route from "@ember/routing/route";
-import { task, timeout } from "ember-concurrency"
-
 import { A } from "@ember/array";
+import { computed } from "@ember/object";
 import ArrayProxy from "@ember/array/proxy";
+import { inject as service } from "@ember/service";
+
+import { task, timeout } from "ember-concurrency";
 
 export default Route.extend({
+  user: service(),
+
   pollRetryCount: 0,
+
+  model(params) {
+    return this.store.findRecord("document", params.document_id, {
+      adapterOptions: { query: this.get('user.filter') }
+    });
+  },
 
   setupController(controller, model) {
     const parentController = this.controllerFor("document-reader");
@@ -32,7 +42,7 @@ export default Route.extend({
         files: "",
         rejectedFiles: "",
         status: "start",
-        showDocReader: true,
+        showDocReader: true
       });
       this.transitionTo("document-reader");
     }
@@ -49,7 +59,6 @@ export default Route.extend({
   },
 
   reloadDataTask: task(function*(model) {
-    
     const parentController = this.controllerFor("document-reader");
     const controller = this.controllerFor("document-reader.confirm");
 
@@ -62,10 +71,12 @@ export default Route.extend({
           status: "start",
           warningMessage: "The connection timed out.  Please try again."
         });
-        yield this.transitionTo('document-reader');
+        yield this.transitionTo("document-reader");
       }
 
-      let newModel = yield this.get("store").findRecord("document", model.id);
+      let newModel = yield this.store.findRecord("document", model.id, {
+        adapterOptions: { query: this.get('user.filter') }
+      });
 
       parentController.set("status", newModel.status);
       let rows = this.buildRows(newModel.rows);
