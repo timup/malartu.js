@@ -7,7 +7,7 @@ export default Component.extend({
   user: service(),
   tagName: '',
   showObject: false,
-  data: computed('dashboardData', function() {
+  data: computed('dashboardData.length', function() {
     if(this.get('dashboardData')){
       var objectID = this.get("object.id");
       return this.get('dashboardData').filter(function(d) {

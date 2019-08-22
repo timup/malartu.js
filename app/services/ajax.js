@@ -124,6 +124,14 @@ export default Service.extend({
     var ajax = this;
     var url = this.get("url");
     if(leaf) { url = this.get("leaf"); }
+    if(this.get("filter")){
+      var char = "?";
+      if(path.includes("?")) { char = "&"; }
+      var split = this.get("filter").split("=");
+      if(!path.includes(split[0]+"=")){
+        path = path + char + this.get("filter");
+      }
+    }
 
     var http = new XMLHttpRequest();
 
