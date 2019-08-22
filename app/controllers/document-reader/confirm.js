@@ -292,9 +292,9 @@ export default Controller.extend({
     let suggestedMetric = this.suggested.filter(metric => {
       return metric.title === row.firstObject;
     }).firstObject;
-
+    
     // add metric if suggested
-    if (suggestedMetric) {
+    if (suggestedMetric.mapped) {
       mappedMetric = suggestedMetric.mapped;
       // add suggested to mappedData
       let newMappedData = this.get("mappedData") || A([]);
@@ -395,6 +395,7 @@ export default Controller.extend({
       const mappedMetric = mappedData.find(mapping => {
         return mapping.title === metricKey;
       });
+      // debugger;
       mappedMetric.metric.budget = true;
     } else {
       return;
