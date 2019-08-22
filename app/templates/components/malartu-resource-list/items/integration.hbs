@@ -17,21 +17,32 @@
       )
     )
   }}
-    {{#malartu-stack alignment="center"}}
-      {{malartu-heading
-        text=item.name
-        tagName="h4"
-      }}
-      {{#if (not item.integrated)}}
-        {{malartu-text-style tagName="em" text="Coming soon!" variation="subdued"}}
+    {{#malartu-stack 
+      alignment="center" 
+      distribution="equalSpacing" 
+      as |stack|
+    }}
+      {{#stack.item}}
+        {{#malartu-stack alignment="center"}}
+          {{malartu-heading
+            text=item.name
+            tagName="h4"
+          }}
+          {{#if (not item.integrated)}}
+            {{malartu-text-style tagName="em" text="Coming soon!" variation="subdued"}}
+          {{/if}}
+        {{/malartu-stack}}
+        {{malartu-caption text=item.description}}
+      {{/stack.item}}
+
+      {{#if item.integrated }}
+        {{#if (array-contains activeSchedules item.uid) }}
+          {{malartu-badge text="active" status="success"}}
+        {{else}}
+          {{malartu-badge text="inactive"}}
+        {{/if}}
       {{/if}}
+
     {{/malartu-stack}}
-
-    {{malartu-caption text=item.description}}
-
-    {{!-- {{#malartu-text-container}}
-      Available: {{timeFrameString}}
-    {{/malartu-text-container}} --}}
-
   {{/malartu-resource-list/item}}
 {{/malartu-card}}
