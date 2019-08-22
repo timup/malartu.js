@@ -67,16 +67,18 @@ export default Controller.extend({
         // check if metric has not been mapped
         if (newMappedData.indexOf(mappedMetric) === -1) {
           // check for key existence
-          let match = newMappedData.filter((mapped) => {return mapped.title === mappedMetric.title})
+          let match = newMappedData.filter(mapped => {
+            return mapped.title === mappedMetric.title;
+          });
           if (match.length) {
             // if key replace mapped data
-            let index = newMappedData.indexOf(match.firstObject)
+            let index = newMappedData.indexOf(match.firstObject);
             newMappedData[index] = mappedMetric;
           } else {
             // else, push into newMappedData
-            newMappedData.push(mappedMetric)
+            newMappedData.push(mappedMetric);
           }
-        } 
+        }
         this.set("mappedData", newMappedData);
 
         // 2. swap cell for button with metric title
@@ -291,7 +293,7 @@ export default Controller.extend({
       return metric.title === row.firstObject;
     }).firstObject;
 
-    // add metric if suggested 
+    // add metric if suggested
     if (suggestedMetric) {
       mappedMetric = suggestedMetric.mapped;
       // add suggested to mappedData
@@ -303,15 +305,17 @@ export default Controller.extend({
       };
       newMappedData.indexOf(newMappedMetric) === -1
         ? newMappedData.push(newMappedMetric)
-        : newMappedData; 
+        : newMappedData;
       this.set("mappedData", newMappedData);
     }
 
     // Add select metric button to rows array
     const buttonTemplate = `{{malartu-button
-                              ${mappedMetric ? `icon="tick_minor"` : '' }
+                              ${mappedMetric ? `icon="tick_minor"` : ""}
                               plain=true
-                              text="${mappedMetric.name || 'select'}"
+                              text="${
+                                mappedMetric ? mappedMetric.name : "select"
+                              }"
                               onClick=(action "selectMetric" this)
                             }}`;
     const button = this.componentService.render(buttonTemplate, context);
@@ -319,7 +323,9 @@ export default Controller.extend({
     button.appendTo(cellContent);
     row.replace(this.mappingColumnIndex, 0, A([cellContent]));
     // Add budget checkbox to rows array
-    const checkBoxTemplate = `{{malartu-checkbox checked=${mappedMetric.budget} onChange=(action 'handleBudgetCheck' row)}}`;
+    const checkBoxTemplate = `{{malartu-checkbox checked=${
+      mappedMetric ? mappedMetric.budget : false
+    } onChange=(action 'handleBudgetCheck' row)}}`;
     const checkBox = this.componentService.render(checkBoxTemplate, context);
     const cellContent2 = document.createElement("span");
     checkBox.appendTo(cellContent2);
