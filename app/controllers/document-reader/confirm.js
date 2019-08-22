@@ -47,6 +47,7 @@ export default Controller.extend({
     addMetric(metric) {
       const rows = this.get("rows");
       const row = rows.objectAt(this.editingRowIndex);
+
       if (row) {
         const metricKey = row.firstObject;
         // 1. add metric to mapped data
@@ -56,15 +57,28 @@ export default Controller.extend({
           metric: {
             budget: this.rowIsBudget(row),
             metric_id: metric.id,
+            name: metric.name,
             custom: metric.custom,
             user_defined: metric.user_defined
           },
           title: metricKey
         };
-        newMappedData.indexOf(mappedMetric) === -1
-          ? newMappedData.push(mappedMetric)
-          : newMappedData;
+
+        // check if metric has not been mapped
+        if (newMappedData.indexOf(mappedMetric) === -1) {
+          // check for key existence
+          let match = newMappedData.filter((mapped) => {return mapped.title === mappedMetric.title})
+          if (match.length) {
+            // if key replace mapped data
+            let index = newMappedData.indexOf(match.firstObject)
+            newMappedData[index] = mappedMetric;
+          } else {
+            // else, push into newMappedData
+            newMappedData.push(mappedMetric)
+          }
+        } 
         this.set("mappedData", newMappedData);
+
         // 2. swap cell for button with metric title
         // TODO - abstract component creation to component service
         const context = this.getProperties("actions");
@@ -82,6 +96,7 @@ export default Controller.extend({
         );
         const cellContent = document.createElement("span");
         newButton.appendTo(cellContent);
+
         // 3. profit
         row.replace(this.mappingColumnIndex, 1, A([cellContent]));
         this.unselectEditedRow();
@@ -99,7 +114,7 @@ export default Controller.extend({
         // profit
         this.ajax
           .post(`/i2/documents/${this.model.id}`, { data: this.mappedData })
-          .then(response => {
+          .then(() => {
             this.set("confirmButtonLoading", false);
             this.set("showConfirmSuccessModal", true);
           });
@@ -209,7 +224,7 @@ export default Controller.extend({
   }),
 
   suggested: computed("model.suggested", function() {
-    return A(this.model.suggested);
+    return A(this.get("model.suggested"));
   }),
 
   addSelectButtonToRow(row) {
@@ -235,7 +250,6 @@ export default Controller.extend({
   },
 
   buildRowsArray(rows) {
-
     const self = this;
     if (
       this.get("dates") &&
@@ -272,13 +286,32 @@ export default Controller.extend({
     row.replace(this.removeColumnIndex, 0, A([removeCellContent]));
 
     // check for suggested metric
-    const suggested = this.suggested
-    console.log(suggested)
-    
+    let mappedMetric;
+    let suggestedMetric = this.suggested.filter(metric => {
+      return metric.title === row.firstObject;
+    }).firstObject;
+
+    // add metric if suggested 
+    if (suggestedMetric) {
+      mappedMetric = suggestedMetric.mapped;
+      // add suggested to mappedData
+      let newMappedData = this.get("mappedData") || A([]);
+      let newMappedMetric = {
+        data: [],
+        metric: mappedMetric,
+        title: row.firstObject
+      };
+      newMappedData.indexOf(newMappedMetric) === -1
+        ? newMappedData.push(newMappedMetric)
+        : newMappedData; 
+      this.set("mappedData", newMappedData);
+    }
+
     // Add select metric button to rows array
     const buttonTemplate = `{{malartu-button
+                              ${mappedMetric ? `icon="tick_minor"` : '' }
                               plain=true
-                              text="select"
+                              text="${mappedMetric.name || 'select'}"
                               onClick=(action "selectMetric" this)
                             }}`;
     const button = this.componentService.render(buttonTemplate, context);
@@ -286,7 +319,7 @@ export default Controller.extend({
     button.appendTo(cellContent);
     row.replace(this.mappingColumnIndex, 0, A([cellContent]));
     // Add budget checkbox to rows array
-    const checkBoxTemplate = `{{malartu-checkbox onChange=(action 'handleBudgetCheck' row)}}`;
+    const checkBoxTemplate = `{{malartu-checkbox checked=${mappedMetric.budget} onChange=(action 'handleBudgetCheck' row)}}`;
     const checkBox = this.componentService.render(checkBoxTemplate, context);
     const cellContent2 = document.createElement("span");
     checkBox.appendTo(cellContent2);
@@ -369,7 +402,7 @@ export default Controller.extend({
       let updatedMappedData = this.mappedData.reject(function(metric) {
         return metric.title == row.firstObject;
       });
-      this.set('mappedData', updatedMappedData);
+      this.set("mappedData", updatedMappedData);
     }
   },
 

@@ -26,18 +26,6 @@ export default DS.JSONSerializer.extend({
         return {title: row.title, mapped: row.mapped};
       });
 
-      // delete payload.data;
-
-      // payload.data = {
-      //   id: id,
-      //   attributes: {
-      //     dates: dates,
-      //     rows: rows,
-      //     status: status,
-      //     name: name,
-      //     size: size
-      //   }
-      // };
       payload.dates = dates;
       payload.rows = rows;
       payload.extension = extension;

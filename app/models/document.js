@@ -16,6 +16,7 @@ export default Model.extend({
   metricData: attr(),
   dates: attr(),
   rows: attr(),
+  suggested: attr(),
   customer: belongsTo("customer"),
   createdAt: attr("date"),
   updatedAt: attr("date")
