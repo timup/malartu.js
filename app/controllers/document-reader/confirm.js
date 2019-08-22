@@ -208,6 +208,10 @@ export default Controller.extend({
     return Math.ceil(this.model.size / 1000);
   }),
 
+  suggested: computed("model.suggested", function() {
+    return A(this.model.suggested);
+  }),
+
   addSelectButtonToRow(row) {
     const context = this.getProperties("actions");
     context.parentController = this.parentController;
@@ -231,6 +235,7 @@ export default Controller.extend({
   },
 
   buildRowsArray(rows) {
+
     const self = this;
     if (
       this.get("dates") &&
@@ -254,6 +259,7 @@ export default Controller.extend({
     const context = this.getProperties("actions");
     context.parentController = this.parentController;
     context.controller = this;
+
     // Add remove button to rows array
     const removeTemplate = `{{malartu-button
                               icon="delete_major_monotone"
@@ -264,6 +270,11 @@ export default Controller.extend({
     const removeCellContent = document.createElement("span");
     removeButton.appendTo(removeCellContent);
     row.replace(this.removeColumnIndex, 0, A([removeCellContent]));
+
+    // check for suggested metric
+    const suggested = this.suggested
+    console.log(suggested)
+    
     // Add select metric button to rows array
     const buttonTemplate = `{{malartu-button
                               plain=true
