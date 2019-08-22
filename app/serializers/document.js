@@ -2,7 +2,6 @@ import DS from "ember-data";
 
 export default DS.JSONSerializer.extend({
   normalizeResponse(store, primaryModelClass, payload, id) {
-    let status = payload.status;
     let { extension, name, sid, size } = payload.document;
 
     if (payload.data.length) {
@@ -23,24 +22,17 @@ export default DS.JSONSerializer.extend({
         ].flatten();
       });
 
-      delete payload.data;
+      let suggestedMetrics = payload.data.map(row => {
+        return {title: row.title, mapped: row.mapped};
+      });
 
-      payload.data = {
-        id: id,
-        attributes: {
-          dates: dates,
-          rows: rows,
-          status: status,
-          name: name,
-          size: size
-        }
-      };
       payload.dates = dates;
       payload.rows = rows;
       payload.extension = extension;
       payload.name = name;
       payload.sid = sid;
       payload.size = size;
+      payload.suggested = suggestedMetrics;
     } else {
       payload.rows = [];
       payload.dates = [];
@@ -48,6 +40,7 @@ export default DS.JSONSerializer.extend({
       payload.name = "";
       payload.sid = "";
       payload.size = "";
+      payload.suggested = [];
     }
 
     payload.id = id;
