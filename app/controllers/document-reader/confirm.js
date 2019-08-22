@@ -56,6 +56,7 @@ export default Controller.extend({
           metric: {
             budget: this.rowIsBudget(row),
             metric_id: metric.id,
+            custom: metric.custom,
             user_defined: metric.user_defined
           },
           title: metricKey
@@ -71,8 +72,8 @@ export default Controller.extend({
         context.controller = this;
         let newButtonTemplate = `{{malartu-button
                                     icon="tick_minor"
-                                    plain=true 
-                                    text="${metric.name}" 
+                                    plain=true
+                                    text="${metric.name}"
                                     onClick=(action "selectMetric" this)
                                   }}`;
         let newButton = this.componentService.render(
@@ -212,9 +213,9 @@ export default Controller.extend({
     context.parentController = this.parentController;
     context.controller = this;
     // Add select metric button to rows array
-    const buttonTemplate = `{{malartu-button 
-                              plain=true 
-                              text="select" 
+    const buttonTemplate = `{{malartu-button
+                              plain=true
+                              text="select"
                               onClick=(action "selectMetric" this)
                             }}`;
     const button = this.componentService.render(buttonTemplate, context);
@@ -254,7 +255,7 @@ export default Controller.extend({
     context.parentController = this.parentController;
     context.controller = this;
     // Add remove button to rows array
-    const removeTemplate = `{{malartu-button 
+    const removeTemplate = `{{malartu-button
                               icon="delete_major_monotone"
                               plain=true
                               onClick=(action "removeMetric" this)
@@ -264,9 +265,9 @@ export default Controller.extend({
     removeButton.appendTo(removeCellContent);
     row.replace(this.removeColumnIndex, 0, A([removeCellContent]));
     // Add select metric button to rows array
-    const buttonTemplate = `{{malartu-button 
-                              plain=true 
-                              text="select" 
+    const buttonTemplate = `{{malartu-button
+                              plain=true
+                              text="select"
                               onClick=(action "selectMetric" this)
                             }}`;
     const button = this.componentService.render(buttonTemplate, context);

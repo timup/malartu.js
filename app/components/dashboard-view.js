@@ -60,11 +60,23 @@ export default Component.extend({
     }
   },
   getMetrics: function(filter = "") {
-    // var params = "";
-    // if(filter && filter.length > 1) { params = "?filter="+filter}
-    // // TODO: params
-    this.get('ajax').request('/i2/dashboards/'+this.get("dashboard.sid")+'/metrics').then((response) => {
-      this.set("dashboardData", response.data);
+    var params = "";
+    if(filter && filter.length > 1) { params = "ids="+filter}
+    this.get('ajax').request('/i2/dashboards/'+this.get("dashboard.sid")+'/metrics?'+params).then((response) => {
+      if(this.dashboardData) {
+        for (var i = 0; i < response.data.length; i++) {
+          var data = response.data[i];
+          var current = this.dashboardData.filter(function(d) {
+            return d.id == data.id;
+          })[0];
+          if(current) {
+            this.dashboardData.removeObject(current);
+          }
+          this.dashboardData.pushObject(data);
+        }
+      }else{
+        this.set("dashboardData", response.data);
+      }
     }, ()=> {
     });
   },
@@ -72,7 +84,7 @@ export default Component.extend({
     addMetric: function(element, extras) {
       var metric = Object.assign({}, element);
       metric.metric_id = metric.id;
-      if(metric.filter && metric.filter.length > 1) { set(metric, "name", metric.name + " - "+ metric.filter); }
+      if(metric.filter && metric.filter.length > 1 && !metric.user_defined) { set(metric, "name", metric.name + " - "+ metric.filter); }
       if(metric.column && metric.column.length > 1) { set(metric, "name", metric.name + " - "+ metric.column); }
       if(extras.client && extras.client.length > 1) { set(metric, "name", extras.client + " - " + metric.name); }
       var row = { name: metric.name, metric: metric };
@@ -221,7 +233,7 @@ export default Component.extend({
   scrollToObject: function (id, delay = 200) {
     later((function() {
       var element = document.getElementById(id);
-      if(element) { element.scrollIntoView({behavior: "smooth"}); }
+      if(element) { element.scrollIntoView(); }
     }), delay);
   },
   sortObjectsObserver: observer("dashboard.objects", "mode", function() { this.sortObjects(); }),

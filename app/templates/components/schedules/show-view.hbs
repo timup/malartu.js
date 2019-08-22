@@ -5,7 +5,7 @@
       onAction=(transition-to "schedules")
     )
   )
-  primaryAction=(if schedule.active 
+  primaryAction=(if schedule.active
     (hash
       text="Deactivate"
       onAction=(action "deactivate")
@@ -64,9 +64,9 @@
   {{/malartu-layout}}
 
   {{#malartu-footer-help}}
-   Learn more about connecting with {{integrationName}} in the 
-    {{malartu-button 
-      text="Malartu University" 
+   Learn more about connecting with {{integrationName}} in the
+    {{malartu-button
+      text="Malartu University"
       url='https://help.malartu.co/hc/en-us/articles/360020889194-Introduction-to-Data-Sources'
       external=true
       plain=true
@@ -74,6 +74,7 @@
   {{/malartu-footer-help}}
 {{/malartu-page}}
 
+<input type="hidden" value="{{user.filter}}">
 
 {{!-- <div class="container scheduleView">
   <img src="{{asset-helper integration=schedule.integration}}" alt="">
