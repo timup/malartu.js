@@ -7,65 +7,33 @@
       secondaryActions=1
     }}
       {{#malartu-layout as |layout|}}
-        {{#layout.section oneThird=true}}
-          {{#malartu-card sectioned=true}}
-            {{#malartu-text-container}}
-              {{malartu-skeleton-display-text size="small"}}
-              {{malartu-skeleton-body-text}}
-              {{malartu-skeleton-body-text}}
-            {{/malartu-text-container}}
-          {{/malartu-card}}
-        {{/layout.section}}
+        {{#each (array 1 2 3) as |index|}}
+          {{#layout.section oneThird=true}}
+            {{#malartu-card
+              primaryFooterAction=(hash
+                text="Get template"
+                disabled=true
+                onAction=(transition-to "dashboard")
+              )
+              as |card|
+            }}
+              {{#card.section}}
+                {{#malartu-text-container}}
+                  {{malartu-skeleton-display-text size="small"}}
+                  {{malartu-skeleton-body-text}}
+                  {{malartu-skeleton-body-text}}
+                {{/malartu-text-container}}
+              {{/card.section}}
+              {{#card.section subdued=true}}
+                {{#malartu-stack spacing="tight"}}
+                  {{malartu-skeleton-thumbnail size="small"}}
+                  {{malartu-skeleton-thumbnail size="small"}}
+                {{/malartu-stack}}
+              {{/card.section}}
 
-        {{#layout.section oneThird=true}}
-          {{#malartu-card sectioned=true}}
-            {{#malartu-text-container}}
-              {{malartu-skeleton-display-text size="small"}}
-              {{malartu-skeleton-body-text}}
-              {{malartu-skeleton-body-text}}
-            {{/malartu-text-container}}
-          {{/malartu-card}}
-        {{/layout.section}}
-
-        {{#layout.section oneThird=true}}
-          {{#malartu-card sectioned=true}}
-            {{#malartu-text-container}}
-              {{malartu-skeleton-display-text size="small"}}
-              {{malartu-skeleton-body-text}}
-              {{malartu-skeleton-body-text}}
-            {{/malartu-text-container}}
-          {{/malartu-card}}
-        {{/layout.section}}
-
-        {{!-- {{#layout.section oneThird=true}}
-          {{#malartu-card sectioned=true}}
-            {{#malartu-text-container}}
-              {{malartu-skeleton-display-text}}
-              {{malartu-skeleton-body-text}}
-              {{malartu-skeleton-body-text}}
-            {{/malartu-text-container}}
-          {{/malartu-card}}
-        {{/layout.section}}
-
-        {{#layout.section oneThird=true}}
-          {{#malartu-card sectioned=true}}
-            {{#malartu-text-container}}
-              {{malartu-skeleton-display-text}}
-              {{malartu-skeleton-body-text}}
-              {{malartu-skeleton-body-text}}
-            {{/malartu-text-container}}
-          {{/malartu-card}}
-        {{/layout.section}}
-
-        {{#layout.section oneThird=true}}
-          {{#malartu-card sectioned=true}}
-            {{#malartu-text-container}}
-              {{malartu-skeleton-display-text}}
-              {{malartu-skeleton-body-text}}
-              {{malartu-skeleton-body-text}}
-            {{/malartu-text-container}}
-          {{/malartu-card}}
-        {{/layout.section}} --}}
+            {{/malartu-card}}
+          {{/layout.section}}
+        {{/each}}
 
       {{/malartu-layout}}
 
@@ -87,7 +55,8 @@
       separator=true
       secondaryActions=(array
         (hash
-          icon="note_minor"
+          disabled=true
+          icon="settings_minor"
           text="Secondary Action"
           onAction=(transition-to "dashboards")
         )
