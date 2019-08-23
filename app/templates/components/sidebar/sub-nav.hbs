@@ -52,6 +52,35 @@
           {{#link-to "schedules" (query-params filter=null) class="hover link sub-link"}}{{fa-icon "plug"}} &nbsp; Integrations{{/link-to}}
           {{#link-to "document-reader" class="hover link sub-link"}}{{fa-icon "file-alt"}} &nbsp; Document Reader{{/link-to}}
         {{/malartu-collapsible}}
+
+
+
+
+        <a class="hover link dropdown">
+          {{#malartu-stack 
+            alignment="center" 
+            distribution="equalSpacing" 
+            as |stack|
+          }}
+            {{#stack.item}}
+              {{fa-icon "file"}} 
+              &nbsp; Templates
+            {{/stack.item}}
+            {{fa-icon "caret-down" class="rotatable"}}
+          {{/malartu-stack}}
+        </a>
+        {{#malartu-collapsible
+          open=true
+        }}
+          {{#link-to "templates" class="hover link sub-link"}}{{fa-icon "sliders-h"}} &nbsp; Boards{{/link-to}}
+          {{#link-to "templates" class="hover link sub-link"}}{{fa-icon "users"}} &nbsp; Blocks{{/link-to}}
+          {{#link-to "templates" class="hover link sub-link"}}{{fa-icon "star"}} &nbsp; Metrics{{/link-to}}
+        {{/malartu-collapsible}}
+
+
+
+
+
         
         {{#if (and user.customer.plan.consolidate (not user.account.client))}}
           {{#link-to "consolidate" class="hover link"}}{{fa-icon "th-large"}} &nbsp; Consolidate{{/link-to}}
@@ -79,6 +108,7 @@
           {{#link-to "team" class="hover link sub-link"}}{{fa-icon "users"}} &nbsp; Team{{/link-to}}
           {{#link-to "goals" class="hover link sub-link"}}{{fa-icon "star"}} &nbsp; Alerts & Goals{{/link-to}}
         {{/malartu-collapsible}}
+
       {{/if}}
     </div>
     
