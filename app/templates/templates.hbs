@@ -10,7 +10,7 @@
         {{#layout.section oneThird=true}}
           {{#malartu-card sectioned=true}}
             {{#malartu-text-container}}
-              {{malartu-skeleton-display-text}}
+              {{malartu-skeleton-display-text size="small"}}
               {{malartu-skeleton-body-text}}
               {{malartu-skeleton-body-text}}
             {{/malartu-text-container}}
@@ -20,7 +20,7 @@
         {{#layout.section oneThird=true}}
           {{#malartu-card sectioned=true}}
             {{#malartu-text-container}}
-              {{malartu-skeleton-display-text}}
+              {{malartu-skeleton-display-text size="small"}}
               {{malartu-skeleton-body-text}}
               {{malartu-skeleton-body-text}}
             {{/malartu-text-container}}
@@ -30,7 +30,7 @@
         {{#layout.section oneThird=true}}
           {{#malartu-card sectioned=true}}
             {{#malartu-text-container}}
-              {{malartu-skeleton-display-text}}
+              {{malartu-skeleton-display-text size="small"}}
               {{malartu-skeleton-body-text}}
               {{malartu-skeleton-body-text}}
             {{/malartu-text-container}}
@@ -96,12 +96,32 @@
       {{#malartu-layout as |layout|}}
         {{#each model.templates.value as |template|}}
           {{#layout.section oneThird=true}}
-            {{#malartu-card sectioned=true}}
-              {{#malartu-text-container}}
-                {{malartu-display-text text=template.name}}
-                {{malartu-skeleton-body-text}}
-                {{malartu-skeleton-body-text}}
-              {{/malartu-text-container}}
+            {{#malartu-card 
+              primaryFooterAction=(hash
+                text="Get template"
+                disabled=true
+                onAction=(transition-to "dashboard")
+              )
+              title=template.name 
+              as |card|}}
+              {{#card.section}}
+                {{#malartu-text-container}}
+                  {{malartu-skeleton-body-text}}
+                  {{malartu-skeleton-body-text}}
+                {{/malartu-text-container}}
+              {{/card.section}}
+
+              {{#card.section subdued=true}}
+                {{#malartu-stack spacing="tight"}}
+                  {{#each template.integrations as |integration| }}
+                    {{malartu-thumbnail
+                      source=(asset-helper integration=integration)
+                      size="small"
+                      name=(concat integration " thumbnail")
+                    }}
+                  {{/each}}
+                {{/malartu-stack}}
+              {{/card.section}}
             {{/malartu-card}}
           {{/layout.section}}
         {{/each}}
