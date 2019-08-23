@@ -1,39 +1,123 @@
 <div class="Malartu-Templates">
-  {{#malartu-page
-    title="Templates"
-    separator=true
-    secondaryActions=(array
-      (hash
-        icon="note_minor"
-        text="Secondary Action"
-        onAction=(transition-to "dashboards")
+  {{#if model.templates.isRunning}}
+  {{!-- {{#if true}} --}}
+
+    {{#malartu-skeleton-page
+      title="Templates"
+      secondaryActions=1
+    }}
+      {{#malartu-layout as |layout|}}
+        {{#layout.section oneThird=true}}
+          {{#malartu-card sectioned=true}}
+            {{#malartu-text-container}}
+              {{malartu-skeleton-display-text}}
+              {{malartu-skeleton-body-text}}
+              {{malartu-skeleton-body-text}}
+            {{/malartu-text-container}}
+          {{/malartu-card}}
+        {{/layout.section}}
+
+        {{#layout.section oneThird=true}}
+          {{#malartu-card sectioned=true}}
+            {{#malartu-text-container}}
+              {{malartu-skeleton-display-text}}
+              {{malartu-skeleton-body-text}}
+              {{malartu-skeleton-body-text}}
+            {{/malartu-text-container}}
+          {{/malartu-card}}
+        {{/layout.section}}
+
+        {{#layout.section oneThird=true}}
+          {{#malartu-card sectioned=true}}
+            {{#malartu-text-container}}
+              {{malartu-skeleton-display-text}}
+              {{malartu-skeleton-body-text}}
+              {{malartu-skeleton-body-text}}
+            {{/malartu-text-container}}
+          {{/malartu-card}}
+        {{/layout.section}}
+
+        {{!-- {{#layout.section oneThird=true}}
+          {{#malartu-card sectioned=true}}
+            {{#malartu-text-container}}
+              {{malartu-skeleton-display-text}}
+              {{malartu-skeleton-body-text}}
+              {{malartu-skeleton-body-text}}
+            {{/malartu-text-container}}
+          {{/malartu-card}}
+        {{/layout.section}}
+
+        {{#layout.section oneThird=true}}
+          {{#malartu-card sectioned=true}}
+            {{#malartu-text-container}}
+              {{malartu-skeleton-display-text}}
+              {{malartu-skeleton-body-text}}
+              {{malartu-skeleton-body-text}}
+            {{/malartu-text-container}}
+          {{/malartu-card}}
+        {{/layout.section}}
+
+        {{#layout.section oneThird=true}}
+          {{#malartu-card sectioned=true}}
+            {{#malartu-text-container}}
+              {{malartu-skeleton-display-text}}
+              {{malartu-skeleton-body-text}}
+              {{malartu-skeleton-body-text}}
+            {{/malartu-text-container}}
+          {{/malartu-card}}
+        {{/layout.section}} --}}
+
+      {{/malartu-layout}}
+
+      {{#malartu-footer-help}}
+        Learn more about working with 
+        {{malartu-button 
+          text="Templates" 
+          url='https://help.malartu.co/'
+          external=true
+          plain=true
+        }}
+      {{/malartu-footer-help}}
+
+    {{/malartu-skeleton-page}}
+
+  {{else}}
+    {{#malartu-page
+      title="Templates"
+      separator=true
+      secondaryActions=(array
+        (hash
+          icon="note_minor"
+          text="Secondary Action"
+          onAction=(transition-to "dashboards")
+        )
       )
-    )
-  }}
-    {{#malartu-layout as |layout|}}
+    }}
+      {{#malartu-layout as |layout|}}
+        {{#each model.templates.value as |template|}}
+          {{#layout.section oneThird=true}}
+            {{#malartu-card sectioned=true}}
+              {{#malartu-text-container}}
+                {{malartu-display-text text=template.name}}
+                {{malartu-skeleton-body-text}}
+                {{malartu-skeleton-body-text}}
+              {{/malartu-text-container}}
+            {{/malartu-card}}
+          {{/layout.section}}
+        {{/each}}
+      {{/malartu-layout}}
 
-      {{#layout.section}}
-        {{#if model.templates.isRunning}}
-          {{malartu-spinner}}
-        {{else}}
-          <ul>
-            {{#each model.templates.value as |template|}}
-              <li>{{template.name}}</li>
-            {{/each}}
-          </ul>
-        {{/if}}
-      {{/layout.section}}
+      {{#malartu-footer-help}}
+        Learn more about working with 
+        {{malartu-button 
+          text="Templates" 
+          url='https://help.malartu.co/'
+          external=true
+          plain=true
+        }}
+      {{/malartu-footer-help}}
 
-    {{/malartu-layout}}
+    {{/malartu-page}}
 
-    {{#malartu-footer-help}}
-      Learn more about working with 
-      {{malartu-button 
-        text="Templates" 
-        url='https://help.malartu.co/'
-        external=true
-        plain=true
-      }}
-    {{/malartu-footer-help}}
-  {{/malartu-page}}
+  {{/if}}
 </div>

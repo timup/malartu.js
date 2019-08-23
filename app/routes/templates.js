@@ -9,7 +9,13 @@ const templateData = [
     integrations: ["quickbooks", "quickbooks_enterprise", "xero"]
   },
   {
-    name: "Balance Sheet Board",
+    name: "Balance Sheet",
+    description:
+      "This template will build a basic board showcasing a balance sheet.",
+    integrations: ["quickbooks", "quickbooks_enterprise", "xero"]
+  },
+  {
+    name: "Tim's Magic Board",
     description:
       "This template will build a basic board showcasing a balance sheet.",
     integrations: ["quickbooks", "quickbooks_enterprise", "xero"]
