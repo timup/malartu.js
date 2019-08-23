@@ -1,0 +1,32 @@
+$skeleton-display-text-max-width: rem(120px);
+
+@mixin skeleton-display-text-height($size) {
+  height: line-height($size);
+
+  @include when-typography-not-condensed {
+    height: line-height($size, large-screen);
+  }
+}
+
+.Malartu-SkeletonDisplayText__DisplayText {
+  max-width: $skeleton-display-text-max-width;
+
+  @include skeleton-shimmer;
+  @include skeleton-content;
+}
+
+.Malartu-SkeletonDisplayText--sizeSmall {
+  @include skeleton-display-text-height('display-small');
+}
+
+.Malartu-SkeletonDisplayText--sizeMedium {
+  @include skeleton-display-text-height('display-medium');
+}
+
+.Malartu-SkeletonDisplayText--sizeLarge {
+  @include skeleton-display-text-height('display-large');
+}
+
+.Malartu-SkeletonDisplayText--sizeExtraLarge {
+  @include skeleton-display-text-height('display-x-large');
+}

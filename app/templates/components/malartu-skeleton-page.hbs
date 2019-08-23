@@ -1,0 +1,49 @@
+<div
+  class="Malartu-SkeletonPage__Header {{if breadcrumbs "Malartu-SkeletonPage__Header--hasBreadcrumbs"}} {{if dummySecondaryActions "Malartu-SkeletonPage__Header--hasSecondaryActions"}}"
+  data-test-skeleton-page-header
+>
+  {{#if breadcrumbs}}
+    <div class="Malartu-SkeletonPage__BreadcrumbAction" style="width: 60px;" data-test-skeleton-page-breadcrumbs>
+      {{malartu-skeleton-body-text lines=1 data-test-skeleton-page-breadcrumb=true}}
+    </div>
+  {{/if}}
+
+  <div data-test-skeleton-page-title-primary-action class="Malartu-SkeletonPage__TitleAndPrimaryAction">
+    <div data-test-skeleton-page-title class="Malartu-SkeletonPage__Title">
+      {{#if hasTitle}}
+        {{#if hasTitleText}}
+          {{malartu-display-text
+            data-test-skeleton-page-title-text=true
+            tagName="h1"
+            size="large"
+            text=title
+          }}
+        {{else}}
+          {{malartu-skeleton-display-text data-test-skeleton-page-title-text=true size="large"}}
+        {{/if}}
+      {{/if}}
+    </div>
+
+    {{#if primaryAction}}
+      <div class="Malartu-SkeletonPage__PrimaryAction" data-test-skeleton-page-primary-action>
+        {{malartu-skeleton-display-text size="large"}}
+      </div>
+    {{/if}}
+  </div>
+
+  {{#if dummySecondaryActions}}
+    <div class="Malartu-SkeletonPage__Actions" data-test-skeleton-page-actions>
+      {{#each dummySecondaryActions}}
+        {{malartu-skeleton-page/action data-test-skeleton-page-action=true}}
+      {{/each}}
+    </div>
+  {{/if}}
+</div>
+
+<div class="Malartu-SkeletonPage__Content" data-test-skeleton-page-content>
+  {{#if hasBlock}}
+    {{yield}}
+  {{else}}
+    {{text}}
+  {{/if}}
+</div>
