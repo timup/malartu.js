@@ -27,6 +27,15 @@ $primary-action-button-width: rem(100px);
   @include skeleton-page-header-has-secondary-actions;
 }
 
+.Malartu-SkeletonPage__Header--hasSeparator {
+  padding-bottom: spacing();
+  border-bottom: border();
+
+  + .Malartu-SkeletonPage_Content {
+    margin-top: spacing(loose);
+  }
+}
+
 .Malartu-SkeletonPage__BreadcrumbAction {
   padding-top: spacing(base);
   padding-bottom: spacing(base);

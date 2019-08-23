@@ -66,6 +66,16 @@ export default Component.extend({
   secondaryActions: null,
 
   /**
+   * Adds a separator to the page
+   *
+   * @property separator
+   * @public
+   * @type {Boolean}
+   * @default false
+   */
+  separator: false,
+
+  /**
    * Shows a skeleton over the breadcrumb
    *
    * @property breadcrumbs
