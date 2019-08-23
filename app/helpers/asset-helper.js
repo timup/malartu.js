@@ -48,6 +48,8 @@ export function assetHelper(params, hash) {
       return '/assets/images/Malartu-U.png';
     case 'kervello':
       return '/assets/images/kervello.png';
+    case 'neilspangler':
+      return '/assets/images/neilspangler.png';
   }
   return '';
 }
