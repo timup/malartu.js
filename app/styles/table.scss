@@ -22,6 +22,7 @@ $subColumnWidth: 55px;
     display: inline-block;
     width: 100%;
     &.frozen {
+      overflow-y: hidden;
       overflow-x: auto;
       padding-left: $fixedColumnWidth; // padding
     }
