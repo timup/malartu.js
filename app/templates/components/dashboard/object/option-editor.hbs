@@ -216,7 +216,7 @@
               {{/if}}
               {{input type="text" name="row" class="malartu-input full" value=row.name autocomplete="off" change=(action "setRowField" row.id "name" row.name)}}
             </div>
-            {{#if (eq object.kind "table")}}
+            {{#if (or (eq object.kind "table") (eq object.kind "sheet"))}}
               <div class="optionGroup marginRight">
                 <a href="#" class="option small" {{action "setRowField" row.id "bold" (not row.bold)}} style="{{if row.bold (concat "color:" user.theme.html.primary)}}">{{fa-icon "bold"}}</a>
                 <a href="#" class="option small" {{action "setRowField" row.id "italic" (not row.italic)}} style="{{if row.italic (concat "color:" user.theme.html.primary)}}">{{fa-icon "italic"}}</a>
@@ -230,7 +230,7 @@
                 <a href="#" class="option small" {{action "setRowField" row.id "nameAlignment" "right"}} style="{{if (eq row.nameAlignment "right") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-right"}}</a>
               </div>
 
-              {{#if row.metric.metric_id}}
+              {{#if (or row.metric.metric_id (eq object.kind "sheet"))}}
                 <div class="optionGroup">
                   <a href="#" class="option small" {{action "setRowField" row.id "numberType" "number"}} style="{{if (eq row.numberType "number") (concat "color:" user.theme.html.primary)}}">{{fa-icon "hashtag"}}</a>
                   <a href="#" class="option small" {{action "setRowField" row.id "numberType" "dollar"}} style="{{if (eq row.numberType "dollar") (concat "color:" user.theme.html.primary)}}">{{fa-icon "dollar-sign"}}</a>
