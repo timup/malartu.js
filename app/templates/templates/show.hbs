@@ -1,0 +1,45 @@
+<div class="Malartu-Template">
+  {{#if model.template.isRunning}}
+  {{!-- {{#if true}} --}}
+    {{partial "templates/bones"}}
+  {{else}}
+    {{#malartu-page
+      breadcrumbs=(array
+        (hash
+          content="Templates"
+          onAction=(transition-to "templates")
+        )
+      )
+      title=model.template.value.name
+      separator=true
+      primaryAction=(hash
+        disabled=true
+        text="Use template"
+        onAction=(transition-to "dashboards")
+      )
+    }}
+      {{#malartu-layout as |layout|}}
+        {{#layout.section}}
+          {{#malartu-card
+            title="Details"
+            sectioned=true
+          }}
+            {{#malartu-text-container}}
+              {{model.template.value.description}}
+            {{/malartu-text-container}}
+          {{/malartu-card}}
+        {{/layout.section}}
+      {{/malartu-layout}}
+
+      {{#malartu-footer-help}}
+        Learn more about working with 
+        {{malartu-button 
+          text="Templates" 
+          url='https://help.malartu.co/'
+          external=true
+          plain=true
+        }}
+      {{/malartu-footer-help}}
+    {{/malartu-page}}
+  {{/if}}
+</div>
