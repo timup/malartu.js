@@ -132,6 +132,7 @@ export default Component.extend({
               id: f.id,
               name: f.name,
               custom: f.type == "custom",
+              user_defined: f.type == "user_defined",
             };
             if(e.custom){
               e.url = "/i2/custom_metrics/"+f.id;
