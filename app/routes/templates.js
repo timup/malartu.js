@@ -19,7 +19,7 @@ const templateData = [
     name: "Tim's Magic Board",
     description:
       "This template will build a basic board showcasing a balance sheet.",
-    integrations: ["quickbooks", "quickbooks_enterprise", "xero"]
+      integrations: ["quickbooks", "quickbooks_enterprise", "xero", "twitter", "facebook"]
   },
   {
     name: "Another Dope Template",
@@ -43,7 +43,7 @@ const templateData = [
     name: "Tim's Magic Board",
     description:
       "This template will build a basic board showcasing a balance sheet.",
-    integrations: ["quickbooks", "quickbooks_enterprise", "xero"]
+    integrations: ["quickbooks", "quickbooks_enterprise", "xero", "twitter", "facebook"]
   },
   {
     name: "Another Dope Template",
@@ -68,7 +68,7 @@ export default Route.extend({
     // let templates = yield this.store.findAll("template");
     // return templates;
 
-    // yield timeout(2000); // show that butter smooth skeletal load state
+    yield timeout(2000); // show that butter smooth skeletal load state
     let templates = yield templateData;
     return templates;
   }).cancelOn("deactivate")

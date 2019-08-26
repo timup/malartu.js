@@ -1,82 +1,13 @@
 <div class="Malartu-Templates">
-  {{!-- {{#if model.templates.isRunning}} --}}
+  {{#if model.templates.isRunning}}
   {{!-- {{#if true}} --}}
-
-    {{!-- {{#malartu-skeleton-page
-      title="Templates"
-      separator=true
-      secondaryActions=1
-    }}
-      {{#malartu-layout as |layout|}}
-        {{#each (array 1 2 3) as |index|}}
-          {{#layout.section oneThird=true}}
-            {{#malartu-card
-              title=(component 
-                "malartu-skeleton-display-text"
-                size="small"
-              )
-              primaryFooterAction=(hash
-                text="Get template"
-                disabled=true
-                onAction=(transition-to "dashboard")
-              )
-              secondaryFooterAction=(hash
-                text="More info"
-                disabled=true
-                onAction=(transition-to "dashboard")
-              )
-              as |card|
-            }}
-              {{#card.section}}
-                {{malartu-skeleton-thumbnail size="large"}}
-              {{/card.section}}
-              {{#card.section}}
-                {{#malartu-text-container}}
-                  {{malartu-skeleton-body-text}}
-                  {{malartu-skeleton-body-text}}
-                {{/malartu-text-container}}
-              {{/card.section}}
-              {{#card.section subdued=true}}
-                {{#malartu-stack spacing="tight"}}
-                  {{malartu-skeleton-thumbnail size="small"}}
-                  {{malartu-skeleton-thumbnail size="small"}}
-                {{/malartu-stack}}
-              {{/card.section}}
-
-            {{/malartu-card}}
-          {{/layout.section}}
-        {{/each}}
-
-      {{/malartu-layout}}
-
-      {{#malartu-footer-help}}
-        Learn more about working with 
-        {{malartu-button 
-          text="Templates" 
-          url='https://help.malartu.co/'
-          external=true
-          plain=true
-        }}
-      {{/malartu-footer-help}}
-
-    {{/malartu-skeleton-page}}
-
-  {{else}} --}}
+    {{partial "templates/bones"}}
+  {{else}}
     {{#malartu-page
       title="Templates"
       separator=true
-      secondaryActions=(array
-        (hash
-          disabled=true
-          icon="settings_minor"
-          text="Secondary Action"
-          onAction=(transition-to "dashboards")
-        )
-      )
-      singleColumn=true
     }}
       {{#malartu-layout as |layout|}}
-        
         {{#malartu-stack
           distribution="fillEvenly"
           spacing="extraTight"
@@ -93,18 +24,10 @@
                 secondaryFooterAction=(hash
                   text="More info"
                   onAction=(transition-to "templates/show" 1)
+                  plain=true
                 )
                 title=template.name 
                 as |card|}}
-
-                {{#card.section}}
-                  {{malartu-thumbnail
-                    source="https://placehold.it/300x300.png"
-                    size="large"
-                    name=(concat template.name " thumbnail")
-                  }}
-                {{/card.section}}
-
                 {{#card.section}}
                   {{#malartu-text-container}}
                     {{malartu-skeleton-body-text}}
@@ -129,7 +52,6 @@
         {{/malartu-stack}}
         
       {{/malartu-layout}}
-
       {{#malartu-footer-help}}
         Learn more about working with 
         {{malartu-button 
@@ -139,8 +61,6 @@
           plain=true
         }}
       {{/malartu-footer-help}}
-
     {{/malartu-page}}
-
-  {{!-- {{/if}} --}}
+  {{/if}}
 </div>

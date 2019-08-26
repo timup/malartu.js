@@ -1,26 +1,48 @@
 {{#malartu-skeleton-page
-  breadcrumbs=true
+  title="Templates"
   separator=true
-  primaryAction=(hash
-    disabled=true
-    text="Get template"
-    onAction=(transition-to "dashboards")
-  )
+  secondaryActions=1
 }}
   {{#malartu-layout as |layout|}}
-    {{#layout.section}}
-      {{#malartu-card
-        sectioned=true
-        title=(component 
-          "malartu-skeleton-display-text"
-          size="small"
-        )
-      }}
-        {{#malartu-text-container}}
-          {{malartu-skeleton-body-text}}       
-        {{/malartu-text-container}}            
-      {{/malartu-card}}
-    {{/layout.section}}
+    {{#each (array 1 2 3) as |index|}}
+      {{#layout.section oneThird=true}}
+        {{#malartu-card
+          title=(component 
+            "malartu-skeleton-display-text"
+            size="small"
+          )
+          primaryFooterAction=(hash
+            text="Get template"
+            disabled=true
+            onAction=(transition-to "dashboard")
+          )
+          secondaryFooterAction=(hash
+            text="More info"
+            disabled=true
+            onAction=(transition-to "dashboard")
+          )
+          as |card|
+        }}
+          {{!-- {{#card.section}}
+            {{malartu-skeleton-thumbnail size="large"}}
+          {{/card.section}} --}}
+          {{#card.section}}
+            {{#malartu-text-container}}
+              {{malartu-skeleton-body-text}}
+              {{malartu-skeleton-body-text}}
+            {{/malartu-text-container}}
+          {{/card.section}}
+          {{#card.section subdued=true}}
+            {{#malartu-stack spacing="tight"}}
+              {{malartu-skeleton-thumbnail size="small"}}
+              {{malartu-skeleton-thumbnail size="small"}}
+            {{/malartu-stack}}
+          {{/card.section}}
+
+        {{/malartu-card}}
+      {{/layout.section}}
+    {{/each}}
+
   {{/malartu-layout}}
 
   {{#malartu-footer-help}}
