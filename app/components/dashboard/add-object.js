@@ -88,7 +88,8 @@ export default Component.extend({
             filters: report.filters,
             source: report.source,
             type: "dropdown",
-            url: addObject.withParams("/i2/"+element.integration+"/metrics?report="+report.name)
+            url: addObject.withParams("/i2/"+element.integration+"/metrics?report="+report.name),
+            columns_only: report.columns_only // Reports with only Columns
           };
         });
         var step = {name: element.name, url: addObject.withParams(element.url), elements: elements};
@@ -150,10 +151,12 @@ export default Component.extend({
       }
     },
     filterReportBy: function(element, filter) {
-      var url = this.withParams("/i2/"+element.source+"/columns?report="+element.name+"&filter="+filter);
+      var url = this.withParams("/i2/"+element.source+"/columns?report="+element.name);
+      if(filter) { url = url+"&filter="+filter; }
       this.get("ajax").request(url).then((response) => {
         var elements = response.columns.map(function(column) {
-          var u = element.url+"&filter="+filter;
+          var u = element.url;
+          if(filter) { u = u+"&filter="+filter; }
           if(column){ u = u+"&column="+column; }
           return {
             name: column || filter,

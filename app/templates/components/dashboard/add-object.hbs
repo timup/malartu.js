@@ -72,6 +72,12 @@
           {{fa-icon "angle-double-right"}}&nbsp;
           {{element.name}}
         </a>
+      {{else if element.columns_only}}
+        <!-- element.columns_only -->
+        <a href="#" class="element section" {{action "filterReportBy" element null}} data-id="{{element.name}}">
+          {{fa-icon "angle-double-right"}}&nbsp;
+          {{element.name}}
+        </a>
       {{else}}
         <!-- else -->
         <a href="#" class="element {{element.type}}" {{action "stepTo" element}}>
