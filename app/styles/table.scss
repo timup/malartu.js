@@ -46,6 +46,7 @@ $subColumnWidth: 55px;
     background-color: white;
     &.header {
       font-weight: bold; &.dark { background-color: $lightergray; }
+      .malartuColumn { overflow: hidden; }
       .malartuColumn .subColumn {
         font-size: 10px;
         word-wrap: break-word;
@@ -60,7 +61,6 @@ $subColumnWidth: 55px;
       grid-auto-flow: column;
       grid-gap: 0px;
       grid-template-columns: auto;
-      overflow: hidden;
       &.bordered-left { border-left: 1px solid $lightgray; }
       a.dropdown {
         display: inline-block;

@@ -127,6 +127,13 @@ export default Component.extend({
       }
       this.set("editingCell", null);
     },
+    asTemplate: function() {
+      this.get("ajax").request("/i2/dashboards/"+this.dashboard.sid+"/objects/template").then((r) => {
+        console.log(r);
+      }, (e)=> {
+        this.get("toast").toast({response: e});
+      });
+    },
     addSheet: function() {
       var sid = this.get("dashboard.sid");
       var params = { object: { columns: [], rows: [], name: "", kind: "sheet"} };

@@ -51,8 +51,9 @@
     {{#if (and (not-eq mode "edit") (view-helper "admin" view))}} <a href="#" class="action circle" {{action "togglePermissions"}}>{{fa-icon "users"}}</a>{{/if}}
     {{#if (view-helper "write" view)}}<a href="#" class="action first" {{action "toggleMode"}}>{{if (eq mode "edit") "View" "Edit"}}</a><!--
      --><a href="#" class="action" {{action "snapshot"}}>{{fa-icon "camera"}}</a>{{/if}}<!--
-     -->{{#if (not-eq mode "edit")}}<a href="#" class="action last" {{action "toggleSnapshots"}}>{{fa-icon "file" prefix="far"}}</a>{{/if}}<!--
-     -->{{#if (and (eq mode "edit") (view-helper "admin" view))}}<a href="#" class="action last" {{action "delete"}}>{{fa-icon "trash"}}</a>{{/if}}
+     -->{{#if (not-eq mode "edit")}}<a href="#" class="action" {{action "toggleSnapshots"}}>{{fa-icon "file" prefix="far"}}</a>{{/if}}<!--
+     -->{{#if (and (eq mode "edit") user.user.admin)}}<a href="#" class="action" {{action "asTemplate"}}>{{fa-icon "stop"}}</a>{{/if}}<!--
+     -->{{#if (and (eq mode "edit") (view-helper "admin" view))}}<a href="#" class="action" {{action "delete"}}>{{fa-icon "trash"}}</a>{{/if}}
   </div>
 </div>
 <div class="dashboardView">
