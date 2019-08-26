@@ -49,39 +49,36 @@
         {{#malartu-collapsible
           open=dataMenuOpen
         }}
-          {{#link-to "schedules" (query-params filter=null) class="hover link sub-link"}}{{fa-icon "plug"}} &nbsp; Integrations{{/link-to}}
-          {{#link-to "document-reader" class="hover link sub-link"}}{{fa-icon "file-alt"}} &nbsp; Document Reader{{/link-to}}
+          {{#link-to "schedules" (query-params filter=null) class="hover link sub-link"}}Integrations{{/link-to}}
+          {{#link-to "document-reader" class="hover link sub-link"}}Document Reader{{/link-to}}
         {{/malartu-collapsible}}
 
+        {{#link-to "templates" class="hover link"}}{{fa-icon "window-restore"}} &nbsp; Templates{{/link-to}}
 
-
-
-        <a class="hover link dropdown">
+        {{!--
+            Templates collapse for different types 
+         --}}
+        {{!-- <a class="hover link dropdown" onclick={{action "handleTemplatesClick"}}>
           {{#malartu-stack 
             alignment="center" 
             distribution="equalSpacing" 
             as |stack|
           }}
             {{#stack.item}}
-              {{fa-icon "file"}} 
+              {{fa-icon "window-restore"}} 
               &nbsp; Templates
             {{/stack.item}}
             {{fa-icon "caret-down" class="rotatable"}}
           {{/malartu-stack}}
         </a>
         {{#malartu-collapsible
-          open=true
+          open=templatesMenuOpen
         }}
-          {{#link-to "templates" class="hover link sub-link"}}{{fa-icon "sliders-h"}} &nbsp; Boards{{/link-to}}
-          {{#link-to "templates" class="hover link sub-link"}}{{fa-icon "users"}} &nbsp; Blocks{{/link-to}}
-          {{#link-to "templates" class="hover link sub-link"}}{{fa-icon "star"}} &nbsp; Metrics{{/link-to}}
-        {{/malartu-collapsible}}
+          {{#link-to "templates" class="hover link sub-link"}}Boards{{/link-to}}
+          {{#link-to "templates" class="hover link sub-link"}}Blocks{{/link-to}}
+          {{#link-to "templates" class="hover link sub-link"}}Metrics{{/link-to}}
+        {{/malartu-collapsible}} --}}
 
-
-
-
-
-        
         {{#if (and user.customer.plan.consolidate (not user.account.client))}}
           {{#link-to "consolidate" class="hover link"}}{{fa-icon "th-large"}} &nbsp; Consolidate{{/link-to}}
         {{/if}}
@@ -104,16 +101,13 @@
         {{#malartu-collapsible
           open=settingsMenuOpen
         }}
-          {{#link-to "settings" class="hover link sub-link"}}{{fa-icon "sliders-h"}} &nbsp; Settings{{/link-to}}
-          {{#link-to "team" class="hover link sub-link"}}{{fa-icon "users"}} &nbsp; Team{{/link-to}}
-          {{#link-to "goals" class="hover link sub-link"}}{{fa-icon "star"}} &nbsp; Alerts & Goals{{/link-to}}
+          {{#link-to "settings" class="hover link sub-link"}}Settings{{/link-to}}
+          {{#link-to "team" class="hover link sub-link"}}Team{{/link-to}}
+          {{#link-to "goals" class="hover link sub-link"}}Alerts & Goals{{/link-to}}
         {{/malartu-collapsible}}
 
       {{/if}}
     </div>
-    
-    
-    
   </div>
 {{else}}
   <div class="sidebarSubNav cartoon">
