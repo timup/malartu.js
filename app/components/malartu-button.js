@@ -70,6 +70,16 @@ export default Component.extend({
   primary: false,
 
   /**
+   * Will automatically get focus when the component loads
+   *
+   * @property autofocus
+   * @type {Boolean}
+   * @default false
+   * @public
+   */
+  autofocus: false,
+
+  /**
    * Indicates a dangerous or potentially negative action
    *
    * @property destructive
@@ -313,6 +323,7 @@ export default Component.extend({
 
   classes: computed(
     'class',
+    'autofocus',
     'primary',
     'outline',
     'destructive',
@@ -326,6 +337,7 @@ export default Component.extend({
     function() {
       let {
         class: externalClasses,
+        autofocus,
         primary,
         outline,
         destructive,
@@ -338,6 +350,7 @@ export default Component.extend({
         isIconOnly,
       } = this.getProperties(
         'class',
+        'autofocus',
         'primary',
         'outline',
         'destructive',
@@ -357,6 +370,11 @@ export default Component.extend({
 
       if (primary) {
         classes.push('Malartu-Button--primary');
+      }
+
+      classes.push('trap');
+      if (autofocus) {
+        classes.push('is-active');
       }
 
       if (outline) {
