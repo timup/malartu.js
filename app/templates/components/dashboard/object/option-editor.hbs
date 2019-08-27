@@ -81,7 +81,15 @@
       <option value="last_3_years" selected={{eq object.period "last_3_years"}}>{{period-helper period="last_3_years"}}</option>
       <option value="last_5_years" selected={{eq object.period "last_5_years"}}>{{period-helper period="last_5_years"}}</option>
       <option value="year_to_last_month" selected={{eq object.period "year_to_last_month"}}>{{period-helper period="year_to_last_month"}}</option>
+      <option value="custom" selected={{showCustomDates}}>Custom</option>
     </select>
+
+    {{#if showCustomDates}}
+      <div class="customDates">
+        {{date-picker value=customFromDate inputID="customFrom" selectDate=(action "setCustomDate")}}
+        {{date-picker value=customToDate inputID="customTo" selectDate=(action "setCustomDate")}}
+      </div>
+    {{/if}}
 
     <div class="options">
       <div class="increment">

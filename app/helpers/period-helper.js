@@ -39,6 +39,9 @@ export function periodHelper(params, hash) {
     return "Last 5 Years";
   } else if (period == "year_to_last_month") {
     return "Year to last Month";
+  } else if (period.includes(",")) {
+    period = period.split(",")
+    return period[0] +" - "+ period[1];
   }
 }
 
