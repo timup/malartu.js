@@ -12,9 +12,8 @@
           {{#layout.section}}
             {{#malartu-card 
               primaryFooterAction=(hash
-                disabled=true
                 text="Use template"
-                onAction=(transition-to "dashboard")
+                onAction=(action "useTemplate" template.id)
               )
               as |card|
             }}

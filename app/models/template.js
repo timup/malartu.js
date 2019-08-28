@@ -1,8 +1,12 @@
-import DS from 'ember-data';
+import DS from "ember-data";
+import { memberAction } from "ember-api-actions";
+
 const { Model, attr } = DS;
 
 export default Model.extend({
   name: attr("string"),
   description: attr("string"),
-  kind: attr("string")
+  kind: attr("string"),
+
+  build: memberAction({ path: "build", type: "post" })
 });
