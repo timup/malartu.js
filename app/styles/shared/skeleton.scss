@@ -16,13 +16,11 @@ $thumbnail-sizes: (
   @return map-get($thumbnail-sizes, $size);
 }
 
+
 @mixin skeleton-shimmer {
-  :global {
-    // This is a global animation, defined in /src/styles/global/animations.scss
-    // stylelint-disable-next-line no-unknown-animations
-    animation: malartu-SkeletonShimmerAnimation $skeleton-shimmer-duration
-      linear infinite alternate;
-  }
+  // This is a global animation, defined in /src/styles/global/animations.scss
+  // stylelint-disable-next-line no-unknown-animations
+  animation: malartu-SkeletonShimmerAnimation $skeleton-shimmer-duration linear infinite alternate;
   will-change: opacity;
 }
 

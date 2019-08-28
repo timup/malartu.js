@@ -1,0 +1,41 @@
+.Malartu-CalloutCard {
+  display: flex;
+  align-items: center;
+}
+
+.Malartu-CalloutCard__Image {
+  display: none;
+  flex: 0 0 auto;
+  width: rem(100px);
+
+  @include page-content-when-not-fully-condensed {
+    display: block;
+    margin-left: spacing(loose);
+  }
+}
+
+.Malartu-CalloutCard__DismissImage {
+  margin-right: spacing(loose);
+}
+
+.Malartu-CalloutCard__Content {
+  flex: 1 1 auto;
+}
+
+.Malartu-CalloutCard__Title {
+  margin-bottom: spacing(loose);
+}
+
+.Malartu-CalloutCard__Buttons {
+  margin-top: spacing(loose);
+}
+
+.Malartu-CalloutCard__Container {
+  position: relative;
+}
+
+.Malartu-CalloutCard__Dismiss {
+  right: spacing();
+  top: spacing();
+  position: absolute;
+}

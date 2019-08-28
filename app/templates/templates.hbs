@@ -1,0 +1,75 @@
+<div class="Malartu-Templates">
+  {{!-- {{#if model.templates.isRunning}} --}}
+  {{#if false}}
+    {{partial "templates/bones"}}
+  {{else if model.templates.value}}
+    {{#malartu-page
+      title="Templates"
+      separator=true
+    }}
+      {{#malartu-layout as |layout|}}
+        {{#malartu-stack
+          distribution="fillEvenly"
+          spacing="extraTight"
+          as |stack|
+        }}
+          {{#each model.templates.value as |template|}}
+            {{#layout.section oneThird=true}}
+              {{#malartu-card 
+                primaryFooterAction=(hash
+                  text="Use template"
+                  onAction=(transition-to "dashboard")
+                )
+                secondaryFooterAction=(hash
+                  text="More info"
+                  onAction=(transition-to "templates/show" 1)
+                  plain=true
+                )
+                title=template.name 
+                as |card|}}
+                {{#card.section}}
+                  {{#malartu-text-container}}
+                    {{malartu-skeleton-body-text}}
+                    {{malartu-skeleton-body-text}}
+                  {{/malartu-text-container}}
+                {{/card.section}}
+
+                {{#card.section subdued=true}}
+                  {{#malartu-stack spacing="tight"}}
+                    {{#each template.integrations as |integration| }}
+                      {{malartu-thumbnail
+                        source=(asset-helper integration=integration)
+                        size="small"
+                        name=(concat integration " thumbnail")
+                      }}
+                    {{/each}}
+                  {{/malartu-stack}}
+                {{/card.section}}
+              {{/malartu-card}}
+            {{/layout.section}}
+          {{/each}}
+        {{/malartu-stack}}
+        
+      {{/malartu-layout}}
+      {{#malartu-footer-help}}
+        Learn more about working with 
+        {{malartu-button 
+          text="Templates" 
+          url='https://help.malartu.co/'
+          external=true
+          plain=true
+        }}
+      {{/malartu-footer-help}}
+    {{/malartu-page}}
+  {{else}}
+    {{malartu-empty-state
+      heading="We're hard at work building templates"
+      image=emptyTemplatesImage
+      text="Use templates to kick start your next dashboard project."
+      action=(hash
+        text="Go to dashboard"
+        onAction=(transition-to "dashboard")
+      )
+    }}
+  {{/if}}
+</div>

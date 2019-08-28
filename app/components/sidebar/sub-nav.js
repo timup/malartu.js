@@ -9,6 +9,7 @@ export default Component.extend({
 
   dataMenuOpen: false,
   settingsMenuOpen: false,
+  templatesMenuOpen: false,
 
   actions: {
     createDashboard: function() {
@@ -34,6 +35,10 @@ export default Component.extend({
     handleSettingsClick(event) {
       this.rotateIcon(event.target);
       this.toggleProperty("settingsMenuOpen");
+    },
+    handleTemplatesClick(event) {
+      this.rotateIcon(event.target);
+      this.toggleProperty("templatesMenuOpen");
     }
   },
   rotateIcon(target) {

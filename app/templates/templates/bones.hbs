@@ -1,0 +1,57 @@
+{{#malartu-skeleton-page
+  title="Templates"
+  separator=true
+}}
+  {{#malartu-layout as |layout|}}
+    {{#each (array 1 2 3) as |index|}}
+      {{#layout.section oneThird=true}}
+        {{#malartu-card
+          title=(component 
+            "malartu-skeleton-display-text"
+            size="small"
+          )
+          primaryFooterAction=(hash
+            text="Get template"
+            disabled=true
+            onAction=(transition-to "dashboard")
+          )
+          secondaryFooterAction=(hash
+            text="More info"
+            disabled=true
+            onAction=(transition-to "dashboard")
+          )
+          as |card|
+        }}
+          {{!-- {{#card.section}}
+            {{malartu-skeleton-thumbnail size="large"}}
+          {{/card.section}} --}}
+          {{#card.section}}
+            {{#malartu-text-container}}
+              {{malartu-skeleton-body-text}}
+              {{malartu-skeleton-body-text}}
+            {{/malartu-text-container}}
+          {{/card.section}}
+          {{#card.section subdued=true}}
+            {{#malartu-stack spacing="tight"}}
+              {{malartu-skeleton-thumbnail size="small"}}
+              {{malartu-skeleton-thumbnail size="small"}}
+            {{/malartu-stack}}
+          {{/card.section}}
+
+        {{/malartu-card}}
+      {{/layout.section}}
+    {{/each}}
+
+  {{/malartu-layout}}
+
+  {{#malartu-footer-help}}
+    Learn more about working with 
+    {{malartu-button 
+      text="Templates" 
+      url='https://help.malartu.co/'
+      external=true
+      plain=true
+    }}
+  {{/malartu-footer-help}}
+
+{{/malartu-skeleton-page}}

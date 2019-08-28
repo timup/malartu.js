@@ -1,0 +1,70 @@
+<div class="Malartu-CalloutCard__Container">
+  {{#if onDismiss}}
+    <div class="Malartu-CalloutCard__Dismiss">
+      {{malartu-button
+        plain=true
+        icon="cancel-small"
+        accessibilityLabel="Dismiss card"
+        onClick=(action onDismiss)
+      }}
+    </div>
+  {{/if}}
+
+  {{#malartu-card/section}}
+    <div class="Malartu-CalloutCard">
+      <div class="Malartu-CalloutCard__Content">
+        <div class="Malartu-CalloutCard__Title">
+          {{malartu-heading text=title}}
+        </div>
+
+        {{#malartu-text-container}}
+          {{#if hasBlock}}
+            {{yield}}
+          {{else}}
+            {{text}}
+          {{/if}}
+        {{/malartu-text-container}}
+
+        <div class="Malartu-CalloutCard__Buttons">
+          {{#with
+            (component "malartu-button"
+              text=primaryAction.text
+              accessibilityLabel=primaryAction.accessibilityLabel
+              disabled=primaryAction.disabled
+              primary=primaryAction.primary
+              destructive=primaryAction.destructive
+              icon=primaryAction.icon
+              loading=primaryAction.loading
+              onClick=(action primaryAction.onAction)
+            )
+            as |primaryButton|
+          }}
+            {{#if secondaryAction}}
+              {{#malartu-button-group}}
+                {{component primaryButton}}
+
+                {{malartu-button
+                  plain=true
+                  text=secondaryAction.text
+                  accessibilityLabel=secondaryAction.accessibilityLabel
+                  disabled=secondaryAction.disabled
+                  icon=secondaryAction.icon
+                  loading=secondaryAction.loading
+                  onClick=(action secondaryAction.onAction)
+                }}
+              {{/malartu-button-group}}
+            {{else}}
+              {{component primaryButton}}
+            {{/if}}
+          {{/with}}
+        </div>
+      </div>
+
+      <img
+        alt=""
+        class="Malartu-CalloutCard__Image {{if onDismiss "Malartu-CalloutCard__DismissImage"}}"
+        src={{illustration}}
+      >
+    </div>
+  {{/malartu-card/section}}
+</div>

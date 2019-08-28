@@ -1,0 +1,21 @@
+@mixin skeleton-thumbnail-size($size) {
+  height: thumbnail-size($size);
+  width: thumbnail-size($size);
+}
+
+.Malartu-SkeletonThumbnail {
+  @include skeleton-shimmer;
+  @include skeleton-content;
+}
+
+.Malartu-SkeletonThumbnail--sizeSmall {
+  @include skeleton-thumbnail-size(small);
+}
+
+.Malartu-SkeletonThumbnail--sizeMedium {
+  @include skeleton-thumbnail-size(medium);
+}
+
+.Malartu-SkeletonThumbnail--sizeLarge {
+  @include skeleton-thumbnail-size(large);
+}
