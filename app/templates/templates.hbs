@@ -8,6 +8,23 @@
       singleColumn=true
     }}
       {{#malartu-layout as |layout|}}
+
+        {{#if showErrors}}
+          {{#layout.section}}
+            {{#malartu-banner 
+              title="There was an issue building this template" 
+              status="warning"
+              onDismiss=(action "hideErrors")
+            }}
+              <ul>
+                {{#each warningMessages as |message|}}
+                  <li>{{message}}</li>
+                {{/each}}
+              </ul>
+            {{/malartu-banner}}
+          {{/layout.section}}
+        {{/if}}
+
         {{#each model.templates.value as |template|}}
           {{#layout.section}}
             {{#malartu-card 
