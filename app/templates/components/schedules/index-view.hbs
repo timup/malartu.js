@@ -2,12 +2,9 @@
   separator=true
   title="Integrations"
 }}
-
   {{#malartu-layout as |layout|}}
-
     {{#layout.section}}
       {{#each-in integrationGroups as |group integrations|}}
-
         {{#malartu-card 
           title=group 
           as |card|
@@ -26,25 +23,21 @@
               )
             }}
           {{/card.section}}
-
         {{/malartu-card}}
-
       {{/each-in}}
     {{/layout.section}}
-
   {{/malartu-layout}}
 
   {{#malartu-footer-help}}
    Don't see an integration you need? 
     {{malartu-button 
       text="Contact Support" 
-      url='https://help.malartu.co/hc/en-us/requests/new'
+      url='https://help.malartu.co/knowledge/kb-tickets/new'
       external=true
       plain=true
     }}
   {{/malartu-footer-help}}
 {{/malartu-page}}
-
 
 {{#malartu-modal
   open=showingRequestModal
@@ -62,18 +55,3 @@
 {{/malartu-modal}}
 
 <input type="hidden" name="filter" value="{{user.filter}}">
-
-  {{!-- <div class="schedules">
-    {{#each-in integrationGroups as |group integrations|}}
-      <h3>{{group}}</h3>
-      {{#each integrations as |integration|}}
-        {{#link-to "schedules/show" integration.uid (query-params filter=filter) class="schedule" }}
-          <div class="schedule" style={{if (array-contains activeSchedules integration.uid) (concat "background-color: " user.theme.rgb.primarySoft)}}>
-            <img src="{{asset-helper integration=integration.uid}}" alt="">
-          </div>
-        {{/link-to}}
-      {{/each}}
-    {{/each-in}}
-  </div>
-  <input type="hidden" name="filter" value="{{user.filter}}"> --}}
-
