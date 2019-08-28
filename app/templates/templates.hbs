@@ -5,34 +5,46 @@
     {{#malartu-page
       title="Templates"
       separator=true
+      singleColumn=true
     }}
       {{#malartu-layout as |layout|}}
-        {{#malartu-stack
-          distribution="fillEvenly"
-          spacing="extraTight"
-          as |stack|
-        }}
-          {{#each model.templates.value as |template|}}
-            {{#layout.section oneThird=true}}
-              {{#malartu-card 
-                primaryFooterAction=(hash
-                  text="Use template"
-                  onAction=(transition-to "dashboard")
-                )
-                secondaryFooterAction=(hash
-                  text="More info"
-                  onAction=(transition-to "templates/show" 1)
-                  plain=true
-                )
-                title=template.name 
-                as |card|}}
-                {{#card.section}}
-                  {{#malartu-text-container}}
-                    {{malartu-skeleton-body-text}}
-                    {{malartu-skeleton-body-text}}
-                  {{/malartu-text-container}}
-                {{/card.section}}
+        {{#each model.templates.value as |template|}}
+          {{#layout.section}}
+            {{#malartu-card 
+              primaryFooterAction=(hash
+                disabled=true
+                text="Use template"
+                onAction=(transition-to "dashboard")
+              )
+              as |card|
+            }}
+              {{#card.section}}
+                {{#malartu-stack 
+                  alignment="center" 
+                  as |stack|
+                }}
+                  {{malartu-icon 
+                    color="indigo"
+                    source="domain-new_major_monotone" 
+                  }}
+                  {{#stack.item}}
+                    {{#malartu-heading}}
+                      {{template.name}}
+                    {{/malartu-heading}}
+                    {{malartu-caption text=(capitalize template.kind)}}
+                  {{/stack.item}}
+                {{/malartu-stack}}
+              {{/card.section}}
 
+              {{#card.section
+                title="Details"
+              }}
+                {{#malartu-text-container}}
+                  {{template.description}}
+                {{/malartu-text-container}}
+              {{/card.section}}
+
+              {{#if template.integrations}}
                 {{#card.section subdued=true}}
                   {{#malartu-stack spacing="tight"}}
                     {{#each template.integrations as |integration| }}
@@ -44,12 +56,12 @@
                     {{/each}}
                   {{/malartu-stack}}
                 {{/card.section}}
-              {{/malartu-card}}
-            {{/layout.section}}
-          {{/each}}
-        {{/malartu-stack}}
-        
+              {{/if}}
+            {{/malartu-card}}
+          {{/layout.section}}
+        {{/each}}
       {{/malartu-layout}}
+
       {{#malartu-footer-help}}
         Learn more about working with 
         {{malartu-button 
