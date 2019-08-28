@@ -1,8 +1,8 @@
 <div class="Malartu-Templates">
-  {{#if model.templates.isRunning}}
-  {{!-- {{#if true}} --}}
+  {{!-- {{#if model.templates.isRunning}} --}}
+  {{#if false}}
     {{partial "templates/bones"}}
-  {{else}}
+  {{else if model.templates.value}}
     {{#malartu-page
       title="Templates"
       separator=true
@@ -61,5 +61,15 @@
         }}
       {{/malartu-footer-help}}
     {{/malartu-page}}
+  {{else}}
+    {{malartu-empty-state
+      heading="We're hard at work building templates"
+      image=emptyTemplatesImage
+      text="Use templates to kick start your next dashboard project."
+      action=(hash
+        text="Go to dashboard"
+        onAction=(transition-to "dashboard")
+      )
+    }}
   {{/if}}
 </div>
