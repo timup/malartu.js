@@ -5,8 +5,8 @@
     </div>
     {{#each object.rows as |row|}}
       {{#if (not row.hidden)}}
-        <div class="malartuRow title">
-          <div class="malartuColumn smallScrollX">{{row.name}}</div>
+        <div class="malartuRow title bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}}">
+          <div class="malartuColumn smallScrollX align-{{row.nameAlignment}}">{{row.name}}</div>
         </div>
       {{/if}}
     {{/each}}
@@ -16,7 +16,7 @@
       </div>
     {{/if}}
   </div>
-  <div class="tableContent frozen">
+  <div class="tableContent frozen smallScrollX">
     <div class="malartuRow header columns{{max}} align-{{object.alignment}}">
       {{#each object.columns as |column|}}
         <div class="malartuColumn">{{column.name}}</div>
@@ -27,7 +27,7 @@
         <div class="malartuRow columns{{max}} bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}} align-{{row.alignment}}">
           {{#each object.columns as |column|}}
             <div class="malartuColumn {{if (gt max 1) "bordered-left"}}" data-metric-id={{cell-helper row=row column=column cells=object.cells data=data return="id"}}>
-              {{number-helper (cell-helper row=row column=column cells=object.cells data=data return="data") type="number" decimals=object.decimalPlaces}}
+              {{number-helper (cell-helper row=row column=column cells=object.cells data=data return="data") type=row.numberType decimals=object.decimalPlaces}}
               {{#if (eq mode "edit")}}
                 {{#if (and (eq editingCell.rowID row.id) (eq editingCell.columnID column.id))}}
                   <!-- Editing This Cell -->
