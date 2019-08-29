@@ -7,17 +7,19 @@ export default Component.extend({
   closeOnSelect: true,
   tagName: '',
   actions: {
-    selectDate: function() { this.sendAction('selectDate'); },
+    selectDate: function() { this.selectDate(); },
   },
   formatedValue: computed('value', function() {
-    var val = this.get('value');
+    var val = this.value;
     if(val){
-      var month = val.substr(5,2);
-      var day = val.substr(8,2);
-      var year = val.substr(0,4);
-      // Pikday interprets the date one date back bc timezones
-      // formatting like this prevents that
-      return `${month}/${day}/${year}`;
+      var month = Number(val.substr(5,2)) - 1;
+      var day = Number(val.substr(8,2));
+      var year = Number(val.substr(0,4));
+      var date = new Date(year, month, day);
+      day = String(date.getDate()).padStart(2, '0');
+      month = String(date.getMonth() + 1).padStart(2, '0');
+      year = date.getFullYear();
+      return `${year}-${month}-${day}`;
     }else{
       return val;
     }
@@ -26,14 +28,16 @@ export default Component.extend({
     var id = this.get('inputID');
     var picker = new Pikaday({
       field: document.getElementById(id),
+      format: "YYYY-MM-DD",
+      setDefaultDate: false,
+      defaultDate: '2018-01-01',
       toString(date) {
-        // you should do formatting based on the passed format,
-        // but we will just return 'D/M/YYYY' for simplicity
         var day = String(date.getDate()).padStart(2, '0');
         var month = String(date.getMonth() + 1).padStart(2, '0');
         var year = date.getFullYear();
         return `${year}-${month}-${day}`;
       },
+
       // make sure to reformat date on select
       onSelect: function() {
         var field = document.getElementById(id);

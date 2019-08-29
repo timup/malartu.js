@@ -77,6 +77,13 @@
     font-size: 12px;
     margin: 5px 0px 0px 0px;
   }
+  .customDates {
+    div {
+      float: left;
+      &:last-of-type { margin-left: 10px; float: right; }
+    }
+    height: 45px;
+  }
   .malartu-input.full.bottom { margin: 0px 0px 10px 0px; }
   .rows, .columns {
     .objectRow, .objectColumn {

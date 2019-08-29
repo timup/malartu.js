@@ -1,6 +1,6 @@
 import Component from '@ember/component';
 import { inject as service } from '@ember/service';
-import { set, observer } from '@ember/object';
+import { computed, set, observer } from '@ember/object';
 import { later } from '@ember/runloop';
 
 export default Component.extend({
@@ -11,6 +11,7 @@ export default Component.extend({
   didInsertElement: function() {
     var editor = this;
     later((function() { editor.sortColumns(); editor.sortRows(); }), 200);
+    this.set("showCustomDates", this.object.period.includes(","));
   },
   beginAtZero: observer("object.beginAtZero", function() {
     this.send("setField", "beginAtZero", this.get("object.beginAtZero"));
@@ -33,6 +34,18 @@ export default Component.extend({
   variancePercent: observer("object.variancePercent", function() {
     this.send("setField", "variancePercent", this.get("object.variancePercent"));
   }),
+  customFromDate: computed("object.period", function() {
+    var period = this.object.period || '';
+    if(period.includes(',')){
+      return period.split(',')[0];
+    }
+  }),
+  customToDate: computed("object.period", function() {
+    var period = this.object.period || '';
+    if(period.includes(',')){
+      return period.split(',')[1];
+    }
+  }),
   actions: {
     add: function(plural) {
       var sid = this.get("dashboard.sid");
@@ -53,7 +66,19 @@ export default Component.extend({
     setField: function(field, value) { this.saveField(field, value); },
     setKind: function(value) { this.saveField('kind', value); },
     setName: function(value) { this.saveField('name', value); },
-    setPeriod: function(value) { this.saveField('period', value); },
+    setPeriod: function(value) {
+      this.set("showCustomDates", value == "custom");
+      if(value != "custom"){
+        this.saveField('period', value);
+      }
+    },
+    setCustomDate: function() {
+      var from = document.getElementById('customFrom');
+      var to = document.getElementById('customTo');
+      if(from && to && from.value && to.value){
+        this.saveField('period', from.value+","+to.value);
+      }
+    },
     setIncrement: function(value) { this.saveField('display_increment', value); },
     showOptions: function(id) {
       this.set("showOptionsFor", id);
