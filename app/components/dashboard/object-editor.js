@@ -13,6 +13,12 @@ export default Component.extend({
     document.onkeyup = function(e) {
       if(e.key == "Escape"){ editor.send("done"); }
     };
+    if(this.user.user.admin){
+      Mousetrap.bind('j s o n', function() { editor.send('flipEdit'); });
+    }
+  },
+  willDestroyElement: function() {
+    Mousetrap.unbind('j s o n');
   },
 
   actions: {

@@ -10,6 +10,7 @@ export default Component.extend({
   spacer: service(),
   toast: service(),
   user: service(),
+  viewService: service(),
   windowView: service(),
   loaded: false,
   showPermissions: false,
@@ -19,6 +20,15 @@ export default Component.extend({
   didInsertElement: function() {
     this.fetchDashboard();
   },
+  willDestroyElement: function() {
+    Mousetrap.unbind('shift+e');
+  },
+  shortCuts: observer('view', function() {
+    var editor = this;
+    if(this.viewService.canView("write", this.view)){
+      Mousetrap.bind('shift+e', function() { editor.send('toggleMode'); });
+    }
+  }),
   dashboardChange: observer("sid", function() {
     this.fetchDashboard();
   }),

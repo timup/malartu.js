@@ -1,22 +1,14 @@
-import { helper } from '@ember/component/helper';
+import Helper from '@ember/component/helper';
+import { inject as service } from '@ember/service';
 
 // Permission Helper
 // view-helper "admin" "write" => false
 // view-helper "write" "write" => true
-export function viewHelper(params) {
-  var isView = params[0];
-  var view = params[1];
-  if(isView == "owner") {
-    return view == "owner";
-  }else if(isView == "admin") {
-    return ["owner", "admin", "sales"].includes(view);
-  }else if(isView == "write"){
-    return ["owner", "admin", "write", "support", "sales"].includes(view);
-  }else if(isView == "read"){
-    return ["owner", "admin", "write", "read", "support", "sales"].includes(view);
-  }else{
-    return false;
+export default Helper.extend({
+  viewService: service(),
+  compute: function(params) {
+    var permissionLevel = params[0];
+    var view = params[1];
+    return this.viewService.canView(permissionLevel, view);
   }
-}
-
-export default helper(viewHelper);
+});
