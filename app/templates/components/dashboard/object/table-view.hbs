@@ -8,32 +8,34 @@
         <div class="malartuColumn"></div>
       </div>
     {{/if}}
-    {{#each object.rows as |row|}}
-      <div class="malartuRow title bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}}" data-metric-id="{{row.metric.metric_id}}">
-        {{#if (child-data-helper row=row data=data presence=true)}}
-          <div class="malartuColumn smallScrollX align-{{row.nameAlignment}} hover cursorHover" {{action "dropdown" row.id}} style="border-left: 1px solid {{user.theme.html.primary}}">
-            {{row.name}}
-          </div>
-        {{else}}
-          <div class="malartuColumn smallScrollX align-{{row.nameAlignment}}">
-            {{row.name}}
-          </div>
+    {{#if (not object.hideLabels)}}
+      {{#each object.rows as |row|}}
+        <div class="malartuRow title bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}}" data-metric-id="{{row.metric.metric_id}}">
+          {{#if (child-data-helper row=row data=data presence=true)}}
+            <div class="malartuColumn smallScrollX align-{{row.nameAlignment}} hover cursorHover" {{action "dropdown" row.id}} style="border-left: 1px solid {{user.theme.html.primary}}">
+              {{row.name}}
+            </div>
+          {{else}}
+            <div class="malartuColumn smallScrollX align-{{row.nameAlignment}}">
+              {{row.name}}
+            </div>
+          {{/if}}
+        </div>
+        {{#if row.showChildren}}
+        {{dashboard/object/table-name
+          row=row
+          indent=1
+          children=(child-data-helper row=row data=data)}}
         {{/if}}
-      </div>
-      {{#if row.showChildren}}
-      {{dashboard/object/table-name
-        row=row
-        indent=1
-        children=(child-data-helper row=row data=data)}}
+      {{/each}}
+      {{#if object.columnTotals}}
+        <div class="malartuRow title bold-true">
+          <div class="malartuColumn">TOTAL</div>
+        </div>
       {{/if}}
-    {{/each}}
-    {{#if object.columnTotals}}
-      <div class="malartuRow title bold-true">
-        <div class="malartuColumn">TOTAL</div>
-      </div>
     {{/if}}
   </div>
-  <div class="tableContent frozen smallScrollX">
+  <div class="tableContent {{if (not object.hideLabels) "frozen"}} smallScrollX">
     <!-- Header Row -->
     <div class="malartuRow header columns{{max}} align-{{object.alignment}}">
       {{#each datesFormatted as |date i |}}

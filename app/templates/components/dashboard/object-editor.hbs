@@ -6,16 +6,17 @@
     {{else}}
       {{dashboard/object/option-editor dashboard=dashboard object=object editObject=(action "editObject") getMetrics=(action "getMetrics")}}
     {{/if}}
-    <!-- <div class="flipEdit">
-      <a href="#" {{action "flipEdit"}}>
-        View {{if (eq view "JSON") "options" "JSON"}}
-      </a>
-    </div> -->
     <button class="done mbtn hover md" style="background-color: {{user.theme.html.primary}}" href="#" {{action "done"}}>Done</button>
     <div class="actions">
       <a class="mbtn hover white first" href="#" {{action "copyObject"}}>Copy</a>
       <a class="mbtn hover orange" href="#" {{action "deleteObject"}}>Delete</a>
     </div>
+
+    <!-- <div class="flipEdit">
+      <a href="#" {{action "flipEdit"}}>
+        View {{if (eq view "JSON") "options" "JSON"}}
+      </a>
+    </div> -->
   </div>
 
   {{#if pickDashboard}}
