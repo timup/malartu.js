@@ -14,10 +14,20 @@
               title="There was an issue building this template" 
               status="warning"
               onDismiss=(action "hideErrors")
+              action=(if showWarningAction 
+                (hash
+                  text="Check integrations"
+                  onAction=(transition-to "schedules")
+                )
+              )
             }}
-              {{#each warningMessages as |message|}}
-                {{message}}
-              {{/each}}
+              {{#malartu-list as |list|}}
+                {{#each warningMessages as |message|}}
+                  {{#list.item}}
+                    {{message}}
+                  {{/list.item}}
+                {{/each}}
+              {{/malartu-list}}
             {{/malartu-banner}}
           {{/layout.section}}
         {{/if}}
@@ -26,8 +36,8 @@
           {{#layout.section}}
             {{#malartu-card 
               primaryFooterAction=(hash
-                text="Use template"
-                onAction=(action "useTemplate" template.id)
+                text="Get template"
+                onAction=(action "selectTemplate" template.id)
               )
               as |card|
             }}
@@ -76,7 +86,7 @@
       {{/malartu-layout}}
 
       {{#malartu-footer-help}}
-        Learn more about working with 
+        Learn more about using 
         {{malartu-button 
           text="Templates" 
           url='https://help.malartu.co/'
@@ -97,3 +107,25 @@
     }}
   {{/if}}
 </div>
+
+{{#malartu-modal
+  title=selectedTemplate.name
+  sectioned=true
+  onClose=(action "closeModal")
+  open=modalOpen
+  primaryAction=(hash 
+    text="Use template" 
+    onAction=(action "useTemplate" selectedTemplate.id)
+    loading=buildButtonLoading
+  )
+  secondaryActions=(array 
+    (hash 
+      text="Cancel" 
+      onAction=(action "closeModal")
+    )
+  )
+}}
+  {{#malartu-text-container}}
+    Use this template in your account.  We'll build a copy so you can get back to business.
+  {{/malartu-text-container}}
+{{/malartu-modal}}

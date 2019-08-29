@@ -10,5 +10,9 @@ export default Route.extend({
   templatesTask: task(function*() {
     let templates = yield this.store.findAll("template");
     return templates;
-  }).cancelOn("deactivate")
+  }).cancelOn("deactivate"),
+
+  deactivate() {
+    this.controller.set("showErrors", false);
+  }
 });
