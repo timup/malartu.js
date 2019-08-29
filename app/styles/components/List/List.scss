@@ -1,0 +1,27 @@
+.Malartu-List {
+  padding-left: spacing(loose);
+  margin-top: 0;
+  margin-bottom: 0;
+  list-style: disc outside none;
+
+  + .Malartu-List {
+    margin-top: spacing();
+  }
+}
+
+.Malartu-List--typeNumber {
+  padding-left: spacing(extra-loose);
+  list-style: decimal outside none;
+}
+
+.Malartu-List__Item {
+  margin-bottom: spacing(tight);
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  .Malartu-List:first-child {
+    margin-top: spacing(tight);
+  }
+}

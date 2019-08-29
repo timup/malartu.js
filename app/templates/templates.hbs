@@ -5,7 +5,6 @@
     {{#malartu-page
       title="Templates"
       separator=true
-      singleColumn=true
     }}
       {{#malartu-layout as |layout|}}
 
@@ -16,11 +15,9 @@
               status="warning"
               onDismiss=(action "hideErrors")
             }}
-              <ul>
-                {{#each warningMessages as |message|}}
-                  <li>{{message}}</li>
-                {{/each}}
-              </ul>
+              {{#each warningMessages as |message|}}
+                {{message}}
+              {{/each}}
             {{/malartu-banner}}
           {{/layout.section}}
         {{/if}}
