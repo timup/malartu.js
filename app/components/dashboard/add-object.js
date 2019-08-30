@@ -118,7 +118,6 @@ export default Component.extend({
         });
       }else{
         this.addMetric(element, this.stepKeys());
-        document.getElementById('addObjectSearch').focus(); // refocus on search
       }
     },
     stepIntoMetric: function(element, override = false) {

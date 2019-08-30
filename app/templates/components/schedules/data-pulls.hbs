@@ -6,11 +6,23 @@
   <div class="pulls">
     {{#if (gt pulls.length 0)}}
       {{#each pulls as |pull|}}
-        <div class="dataPull">
-          {{pull.date}}
-          {{pull.status}}
-          {{pull.timeframe}}
-          {{pull.created_at}}
+        <div class="dataPull" data-timeframe="{{{pull.timeframe}}}" data-updated-at="{{{pull.updated_at}}}">
+          {{date-helper pull.date (hash display_increment=pull.timeframe)}}
+          {{#if (eq pull.status "complete")}}
+            {{malartu-badge text="Completed" status="success"}}
+          {{else if (eq pull.status "enqueued")}}
+            {{malartu-badge text="Pulling" status="info"}}
+          {{else if (eq pull.status "failed")}}
+            {{malartu-badge text="Failed" status="warning"}}
+          {{/if}}
+
+          {{#if (eq pull.status "complete")}}
+            {{#if pull.message.stats.metrics}}
+              {{malartu-badge text=(concat "Metrics: " pull.message.stats.metrics) status="new"}}
+            {{/if}}
+            {{pull.updated_at}}
+
+          {{/if}}
         </div>
       {{/each}}
     {{else}}

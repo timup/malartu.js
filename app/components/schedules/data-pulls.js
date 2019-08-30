@@ -9,7 +9,6 @@ export default Component.extend({
   pulls: [],
   didInsertElement: function () {
     this.fetchPulls();
-
   },
   fetchPulls: function(from, to) {
     var data;

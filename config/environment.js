@@ -32,6 +32,8 @@ module.exports = function(environment) {
     }
   };
 
+  ENV.APP.environment = deployTarget || "development";
+
   if (environment === 'development') {
     // ENV.APP.LOG_RESOLVER = true;
     // ENV.APP.LOG_ACTIVE_GENERATION = true;
