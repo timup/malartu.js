@@ -8,11 +8,11 @@
     }}
       {{#malartu-layout as |layout|}}
 
-        {{#if showErrors}}
+        {{#if showErrors }}
           {{#layout.section}}
             {{#malartu-banner 
               title="There was an issue building this template" 
-              status="warning"
+              status=errorState
               onDismiss=(action "hideErrors")
               action=(if showWarningAction 
                 (hash
@@ -20,9 +20,15 @@
                   onAction=(transition-to "schedules")
                 )
               )
+              secondaryAction=(if showWarningAction 
+                (hash
+                  text="Go to dashboard"
+                  onAction=(transition-to "dashboard/show" dashboard)
+                )
+              )
             }}
               {{#malartu-list as |list|}}
-                {{#each warningMessages as |message|}}
+                {{#each errorMessages as |message|}}
                   {{#list.item}}
                     {{message}}
                   {{/list.item}}
