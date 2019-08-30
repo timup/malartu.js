@@ -1,8 +1,5 @@
 import Component from '@ember/component';
-
 import layout from '../templates/components/malartu-tooltip';
-
-const getUniqueID = createUniqueIDFactory('TooltipContent');
 
 export default Component.extend({
   tagName: '',

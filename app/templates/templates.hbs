@@ -79,16 +79,21 @@
                 {{#malartu-stack 
                   alignment="center"
                   spacing="tight"
+                  as |stack|
                 }}
                   {{#malartu-text-style variation="subdued"}}
                     Uses metrics from:
                   {{/malartu-text-style}}
                   {{#each template.integrations as |integration| }}
-                    {{malartu-thumbnail
-                      source=(asset-helper integration=integration)
-                      size="small"
-                      name=(concat integration " thumbnail")
-                    }}
+
+                      {{#malartu-thumbnail
+                        source=(asset-helper integration=integration)
+                        size="small"
+                        name=(concat integration " thumbnail")
+                      }}
+                        {{malartu-tooltip text=(integration-display-name integration) active=true}}
+                      {{/malartu-thumbnail}}
+
                   {{/each}}
                 {{/malartu-stack}}
               {{/card.section}}
@@ -149,11 +154,13 @@
   }}
     {{#malartu-stack spacing="tight"}}
       {{#each selectedTemplate.integrations as |integration|}}
-        {{malartu-thumbnail
+        {{#malartu-thumbnail
           source=(asset-helper integration=integration)
           size="small"
           name=(concat integration " thumbnail")
         }}
+          {{malartu-tooltip text=(integration-display-name integration)}}
+        {{/malartu-thumbnail}}
       {{/each}}
     {{/malartu-stack}}
   {{/modal.section}}
