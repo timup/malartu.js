@@ -15,10 +15,10 @@ export default Component.extend({
   loaded: false,
   showPermissions: false,
   mode: "view", // view or edit
-  steps: [{name: "Browse", url: "/i2/dashboard/elements"}],
   dashboard: {},
   didInsertElement: function() {
     this.fetchDashboard();
+    this.set("steps", [{name: "Browse", url: "/i2/dashboard/elements"}]);
   },
   willDestroyElement: function() {
     Mousetrap.unbind('shift+e');
@@ -111,14 +111,17 @@ export default Component.extend({
           if(object){
             set(object, "cells", response.object.cells);
           }
-        }, ()=> {
+        }, (e)=> {
+          this.get('toast').toast({response: e});
         });
       }else if(this.get("editingObject.id") && !["sheet", "text"].includes(this.get("editingObject.kind"))) {
         base = "/i2/dashboards/"+this.get("dashboard.sid")+"/objects/"+this.get("editingObject.id");
         this.get("ajax").post(base+"/rows", {row: row}).then((r) => {
           this.get("editingObject.rows").pushObject(r.object.rows[r.object.rows.length - 1]);
           this.getMetrics(this.get("editingObject.id")); // fetch object
-        }, ()=> {
+          this.get('toast').toast({message: 'Added to ' + this.editingObject.name});
+        }, (e)=> {
+          this.get('toast').toast({response: e});
         });
       }else{
         var sid = this.get("dashboard.sid");

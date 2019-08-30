@@ -11,6 +11,8 @@ export function periodHelper(params, hash) {
     return "Month to Date";
   } else if (period == "quarter_to_date") {
     return "Quarter to Date";
+  } else if (period == "quarter_to_last_month") {
+    return "Quarter to last Month";
   } else if (period == "year_to_date") {
     return "Year to Date";
   } else if (period == "last_week") {

@@ -1,6 +1,6 @@
 import Service from '@ember/service';
 import { inject as service } from '@ember/service';
-import { set } from '@ember/object';
+import config from 'malartu-frontend/config/environment';
 
 export default Service.extend({
   dashboards: service(),
@@ -59,6 +59,15 @@ export default Service.extend({
     this.set("notifications", resp.notifications);
     this.set("theme", resp.user.theme);
     this.set("loaded", true);
+    if(config.APP.environment == "production") {
+      var _hsq = window._hsq = window._hsq || [];
+      _hsq.push(["identify",{
+        email: resp.user.email,
+        first_name: resp.user.first_name,
+        last_name: resp.user.last_name,
+        account_name: resp.account.name
+      }]);
+    }
   },
   deleteCookie: function(token) {
     document.cookie = token+"=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
