@@ -23,12 +23,14 @@
             {{/malartu-text-container}}
           {{/card.section}}
 
-          {{!-- {{#card.section subdued=true}}
-            {{#malartu-stack spacing="tight"}}
-              {{malartu-skeleton-thumbnail size="small"}}
+          {{#card.section subdued=true}}
+            {{#malartu-stack spacing="tight" alignment="center"}}
+              {{#malartu-text-style variation="subdued"}}
+                Uses metrics from:
+              {{/malartu-text-style}}
               {{malartu-skeleton-thumbnail size="small"}}
             {{/malartu-stack}}
-          {{/card.section}} --}}
+          {{/card.section}}
 
         {{/malartu-card}}
       {{/layout.section}}
