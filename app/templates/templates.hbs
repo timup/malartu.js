@@ -1,116 +1,133 @@
-<div class="Malartu-Templates">
-  {{#if model.templates.isRunning}}
-    {{partial "templates/bones"}}
-  {{else if model.templates.value}}
-    {{#malartu-page
-      title="Templates"
-      separator=true
-    }}
-      {{#malartu-layout as |layout|}}
+{{#if model.templates.isRunning}}
+  {{partial "templates/bones"}}
+{{else if model.templates.value}}
+  {{#malartu-page
+    title="Templates"
+    separator=true
+  }}
+    {{#malartu-layout as |layout|}}
 
-        {{#if showErrors}}
-          {{#layout.section}}
-            {{#malartu-banner 
-              title="There was an issue building this template" 
-              status="warning"
-              onDismiss=(action "hideErrors")
-              action=(if showWarningAction 
-                (hash
-                  text="Check integrations"
-                  onAction=(transition-to "schedules")
-                )
+      {{#if showErrors }}
+        {{#layout.section}}
+          {{#malartu-banner 
+            title="There was an issue building this template" 
+            status=errorState
+            onDismiss=(action "hideErrors")
+            action=(if showWarningAction 
+              (hash
+                text="Check integrations"
+                onAction=(transition-to "schedules")
               )
-            }}
-              {{#malartu-list as |list|}}
-                {{#each warningMessages as |message|}}
-                  {{#list.item}}
-                    {{message}}
-                  {{/list.item}}
-                {{/each}}
-              {{/malartu-list}}
-            {{/malartu-banner}}
-          {{/layout.section}}
-        {{/if}}
+            )
+            secondaryAction=(if showWarningAction 
+              (hash
+                text="Go to dashboard"
+                onAction=(transition-to "dashboard/show" dashboard)
+              )
+            )
+          }}
+            {{#malartu-list as |list|}}
+              {{#each errorMessages as |message|}}
+                {{#list.item}}
+                  {{message}}
+                {{/list.item}}
+              {{/each}}
+            {{/malartu-list}}
+          {{/malartu-banner}}
+        {{/layout.section}}
+      {{/if}}
 
-        {{#each model.templates.value as |template|}}
-          {{#layout.section}}
-            {{#malartu-card 
-              primaryFooterAction=(hash
-                text="Get template"
-                onAction=(action "selectTemplate" template.id)
-              )
-              as |card|
+      {{#each model.templates.value as |template|}}
+        {{#layout.section}}
+          {{#malartu-card 
+            primaryFooterAction=(hash
+              text="Get template"
+              onAction=(action "selectTemplate" template.id)
+            )
+            as |card|
+          }}
+            {{#card.section}}
+              {{#malartu-stack 
+                alignment="center" 
+                as |stack|
+              }}
+                {{malartu-icon 
+                  color="indigo"
+                  source="domain-new_major_monotone" 
+                }}
+                {{#stack.item}}
+                  {{#malartu-heading}}
+                    {{template.name}}
+                  {{/malartu-heading}}
+                  {{malartu-caption text=(capitalize template.kind)}}
+                {{/stack.item}}
+              {{/malartu-stack}}
+            {{/card.section}}
+
+            {{#card.section
+              title="Details"
             }}
-              {{#card.section}}
+              {{#malartu-text-container}}
+                {{template.description}}
+              {{/malartu-text-container}}
+            {{/card.section}}
+
+            {{#if template.integrations}}
+              {{#card.section 
+                subdued=true
+              }}
                 {{#malartu-stack 
-                  alignment="center" 
+                  alignment="center"
+                  spacing="tight"
                   as |stack|
                 }}
-                  {{malartu-icon 
-                    color="indigo"
-                    source="domain-new_major_monotone" 
-                  }}
-                  {{#stack.item}}
-                    {{#malartu-heading}}
-                      {{template.name}}
-                    {{/malartu-heading}}
-                    {{malartu-caption text=(capitalize template.kind)}}
-                  {{/stack.item}}
-                {{/malartu-stack}}
-              {{/card.section}}
+                  {{#malartu-text-style variation="subdued"}}
+                    Uses metrics from:
+                  {{/malartu-text-style}}
+                  {{#each template.integrations as |integration| }}
 
-              {{#card.section
-                title="Details"
-              }}
-                {{#malartu-text-container}}
-                  {{template.description}}
-                {{/malartu-text-container}}
-              {{/card.section}}
-
-              {{#if template.integrations}}
-                {{#card.section subdued=true}}
-                  {{#malartu-stack spacing="tight"}}
-                    {{#each template.integrations as |integration| }}
-                      {{malartu-thumbnail
+                      {{#malartu-thumbnail
                         source=(asset-helper integration=integration)
                         size="small"
                         name=(concat integration " thumbnail")
                       }}
-                    {{/each}}
-                  {{/malartu-stack}}
-                {{/card.section}}
-              {{/if}}
-            {{/malartu-card}}
-          {{/layout.section}}
-        {{/each}}
-      {{/malartu-layout}}
+                        {{malartu-tooltip text=(integration-display-name integration) active=true}}
+                      {{/malartu-thumbnail}}
 
-      {{#malartu-footer-help}}
-        Learn more about using 
-        {{malartu-button 
-          text="Templates" 
-          url='https://help.malartu.co/'
-          external=true
-          plain=true
-        }}
-      {{/malartu-footer-help}}
-    {{/malartu-page}}
-  {{else}}
-    {{malartu-empty-state
-      heading="We're hard at work building templates"
-      image=emptyTemplatesImage
-      text="Use templates to kick start your next dashboard project."
-      action=(hash
-        text="Go to dashboard"
-        onAction=(transition-to "dashboard")
-      )
-    }}
-  {{/if}}
-</div>
+                  {{/each}}
+                {{/malartu-stack}}
+              {{/card.section}}
+            {{/if}}
+          {{/malartu-card}}
+        {{/layout.section}}
+      {{/each}}
+    {{/malartu-layout}}
+
+    {{#malartu-footer-help}}
+      Learn more about using 
+      {{malartu-button 
+        text="Templates" 
+        url='https://help.malartu.co/'
+        external=true
+        plain=true
+      }}
+    {{/malartu-footer-help}}
+  {{/malartu-page}}
+{{else}}
+  {{malartu-empty-state
+    heading="We're hard at work building templates"
+    image=emptyTemplatesImage
+    text="Use templates to kick start your next dashboard project."
+    action=(hash
+      text="Go to dashboard"
+      onAction=(transition-to "dashboard")
+    )
+  }}
+{{/if}}
 
 {{#malartu-modal
+  sectioned=false
   title=selectedTemplate.name
-  sectioned=true
   onClose=(action "closeModal")
   open=modalOpen
   primaryAction=(hash 
@@ -124,8 +141,38 @@
       onAction=(action "closeModal")
     )
   )
+  as |modal|
 }}
-  {{#malartu-text-container}}
-    Use this template in your account.  We'll build a copy so you can get back to business.
-  {{/malartu-text-container}}
+  {{#modal.section}}
+    {{#malartu-text-container}}
+      This template uses metrics from the following data sources:
+    {{/malartu-text-container}}
+  {{/modal.section}}
+
+  {{#modal.section 
+    subdued=true
+  }}
+    {{#malartu-stack spacing="tight"}}
+      {{#each selectedTemplate.integrations as |integration|}}
+        {{#malartu-thumbnail
+          source=(asset-helper integration=integration)
+          size="small"
+          name=(concat integration " thumbnail")
+        }}
+          {{malartu-tooltip text=(integration-display-name integration)}}
+        {{/malartu-thumbnail}}
+      {{/each}}
+    {{/malartu-stack}}
+  {{/modal.section}}
+
+  {{#modal.section}}
+    {{#malartu-text-container}}
+      You are not required to integrate with each, but block elements won't function properly if their metrics can't be found.
+      {{malartu-button
+        text="View integrations"
+        onClick=(transition-to "schedules")
+        plain=true
+      }}
+    {{/malartu-text-container}}
+  {{/modal.section}}
 {{/malartu-modal}}

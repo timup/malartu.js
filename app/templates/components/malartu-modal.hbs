@@ -14,13 +14,25 @@
           </div>
         {{/malartu-modal/section}}
       {{else}}
-        {{#if sectioned}}
-          {{#malartu-modal/section}}
-            {{yield}}
-          {{/malartu-modal/section}}
-        {{else}}
-          {{yield}}
-        {{/if}}
+
+        {{#with (component "malartu-modal/section") as |section|}}
+          {{#if sectioned}}
+            {{#component section}}
+              {{yield
+                (hash
+                  section=section
+                )
+              }}
+            {{/component}}
+          {{else}}
+            {{yield
+              (hash
+                section=section
+              )
+            }}
+          {{/if}}
+        {{/with}}
+
       {{/if}}
     {{/malartu-modal/dialog}}
     

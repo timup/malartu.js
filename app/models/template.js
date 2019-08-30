@@ -7,6 +7,8 @@ export default Model.extend({
   name: attr("string"),
   description: attr("string"),
   kind: attr("string"),
+  live: attr("boolean"),
+  integrations: attr(),
 
   build: memberAction({ path: "build", type: "post" })
 });

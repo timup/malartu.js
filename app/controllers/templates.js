@@ -4,11 +4,19 @@ import { inject as service } from "@ember/service";
 const emptyTemplatesImage = "/assets/images/empty-state/under-construction.svg";
 
 export default Controller.extend({
+  dashboards: service(),
+
   user: service(),
 
   buildButtonLoading: false,
 
+  dashboard: null,
+
   emptyTemplatesImage,
+
+  errorMessages: null,
+
+  errorState: "warning",
 
   modalOpen: false,
 
@@ -17,8 +25,6 @@ export default Controller.extend({
   showErrors: false,
 
   showWarningAction: false,
-
-  warningMessages: null,
 
   actions: {
     closeModal() {
@@ -48,6 +54,9 @@ export default Controller.extend({
         self.set("buildButtonLoading", false);
         self.set("modalOpen", false);
         let { dashboard, warnings } = response;
+        self.set('dashboard', dashboard);
+        self.dashboards.add(dashboard);
+
         if (warnings) {
           self.handleWarnings(warnings);
         } else {
@@ -55,7 +64,18 @@ export default Controller.extend({
             self.transitionToRoute("dashboard/show", dashboard.sid);
           }
         }
+      }).catch(function(error) {
+        self.handleErrors(error)
       });
+  },
+
+  handleErrors(error) {
+    let messages = [];
+    messages.push("A server error prevented the template from being built.");
+
+    this.set("errorState", "critical");
+    this.set("errorMessages", messages);
+    this.set("showErrors", true);
   },
 
   handleWarnings(warnings) {
@@ -79,7 +99,8 @@ export default Controller.extend({
       this.set("showWarningAction", false);
     }
 
-    this.set("warningMessages", messages);
+    this.set("errorState", "warning");
+    this.set("errorMessages", messages);
     this.set("showErrors", true);
   }
 });

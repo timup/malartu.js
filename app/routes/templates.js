@@ -2,7 +2,6 @@ import Route from "@ember/routing/route";
 import { task } from "ember-concurrency";
 
 export default Route.extend({
-
   model: function() {
     return { templates: this.get("templatesTask").perform() };
   },
@@ -14,5 +13,6 @@ export default Route.extend({
 
   deactivate() {
     this.controller.set("showErrors", false);
+    this.controller.set("buildButtonLoading", false);
   }
 });

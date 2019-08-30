@@ -55,7 +55,7 @@ export default Component.extend({
   open: false,
 
   /**
-   * Replaces modal content with a spinner while a background action is being performed
+   * Auto wrap content in section
    *
    * @property sectioned
    * @type {Boolean}
