@@ -57,12 +57,12 @@ export default Component.extend({
           this.set("step", step);
           this.get("steps").pushObject(step);
           this.set("elements", elements);
+          this.setSpacerHeight();
         }, ()=> {
         });
       }else if(element.action){
         this.sendAction(element.action);
       }
-      this.setSpacerHeight();
     },
     // Step into element with filter
     stepToClient: function(element) {

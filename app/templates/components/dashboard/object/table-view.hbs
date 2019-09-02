@@ -9,7 +9,7 @@
       </div>
     {{/if}}
     {{#if (not object.hideLabels)}}
-      {{#each object.rows as |row|}}
+      {{#each objectRows as |row|}}
         <div class="malartuRow title bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}}" data-metric-id="{{row.metric.metric_id}}">
           {{#if (child-data-helper row=row data=data presence=true)}}
             <div class="malartuColumn smallScrollX align-{{row.nameAlignment}} hover cursorHover" {{action "dropdown" row.id}} style="border-left: 1px solid {{user.theme.html.primary}}">
@@ -73,7 +73,7 @@
     {{/if}}
 
     <!-- Rows -->
-    {{#each object.rows as |row|}}
+    {{#each objectRows as |row|}}
       <div class="malartuRow columns{{max}} bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}} align-{{row.alignment}}">
         {{#each data.dates as |date|}}
           <div class="malartuColumn {{if row.nextTo "subGrid"}} {{if (gt max 1) "bordered-left"}}">
