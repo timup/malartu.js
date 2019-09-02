@@ -9,6 +9,22 @@ export default Component.extend({
   data: computed("objectData", function() {
     return this.get("objectData");
   }),
+  objectRows: computed("object", "object.rows.length", "objectData", function() {
+    if(!this.object.topX || this.object.topX <= 0){
+      return this.object.rows;
+    }else{
+      var topX = this.object.topX;
+      var objectRows = this.object.rows;
+      var rows = this.data.rows.sort(function(r, z) {
+        return r.values[0].value - z.values[0].value;
+      }).reverse().slice(0, topX).map(function(r) {
+        return objectRows.filter(function(oR) {
+          return r.id == oR.id;
+        })[0];
+      });
+      return rows;
+    }
+  }),
   datesFormatted: computed("data", function() {
     var tableView = this;
     return this.get("data.dates").map(function(date){
