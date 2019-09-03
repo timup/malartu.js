@@ -24,7 +24,6 @@ Router.map(function() {
   this.route("consolidate");
   this.route("dashboard");
   this.route("dashboard/show", { path: "dashboards/:sid" });
-  this.route("dashboard/print", { path: "dashboards/:sid/print" });
   this.route("document-reader", function() {
     this.route("confirm", { path: ":document_id/confirm" });
   });

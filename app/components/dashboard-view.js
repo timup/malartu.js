@@ -387,15 +387,20 @@ export default Component.extend({
     let self = this;
     this.set("showPrintModal", true);
     html2canvas(document.getElementById("dashboardView"), {
-      windowWidth: 1700,
-      windowHeight: 2200,
-      width: 1700,
-      height: 2200,
+      // windowWidth: 1700,
+      // windowHeight: 2200,
+      // width: 1700,
+      // height: 2200
     }).then(function(canvas) {
       let pdf = new jsPDF("portrait", "in", "letter");
+      pdf.addPage("letter");
+      pdf.text(self.get('dashboard.name'), 1.5, 1)
       pdf.addImage(canvas.toDataURL("image/png"), "PNG", 0, 0, 8.5, 11);
+      
+      // pdf.output('pdfjsnewwindow');
+      // document.getElementById("printCanvasContainer").appendChild(canvas);
 
-      self.set('pdf', pdf.output('data/uri'));
+      self.set("pdf", pdf.output("datauristring"));
       // pdf.save("test.pdf");
     });
   },
