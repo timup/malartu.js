@@ -1,43 +1,49 @@
-{{#malartu-page
-  separator=true
-  title="Integrations"
-}}
-  {{#malartu-layout as |layout|}}
-    {{#layout.section}}
-      {{#each-in integrationGroups as |group integrations|}}
-        {{#malartu-card 
-          title=group 
-          as |card|
-        }}
-          {{#card.section}}
-            {{malartu-resource-list 
-              resourceName=(hash
-                singular="integration"
-                plural="integrations"
-              )
-              items=integrations
-              itemComponent=(component 
-                "malartu-resource-list/items/integration" 
-                showRequestModal=(action "showRequestModal")
-                activeSchedules=activeSchedules
-              )
-            }}
-          {{/card.section}}
-        {{/malartu-card}}
-      {{/each-in}}
-    {{/layout.section}}
-  {{/malartu-layout}}
+{{#if loading}}
+  {{partial "schedules/bones"}}
+{{else}}
+  {{#malartu-page
+    separator=true
+    title="Integrations"
+  }}
+    {{#malartu-layout as |layout|}}
+      {{#layout.section}}
+        {{#each-in integrationGroups as |group integrations|}}
+          {{#malartu-card 
+            title=group 
+            as |card|
+          }}
+            {{#card.section}}
+              {{malartu-resource-list 
+                resourceName=(hash
+                  singular="integration"
+                  plural="integrations"
+                )
+                items=integrations
+                itemComponent=(component 
+                  "malartu-resource-list/items/integration" 
+                  showRequestModal=(action "showRequestModal")
+                  activeSchedules=activeSchedules
+                )
+              }}
+            {{/card.section}}
+          {{/malartu-card}}
+        {{/each-in}}
+      {{/layout.section}}
+    {{/malartu-layout}}
 
-  {{#malartu-footer-help}}
-   Don't see an integration you need? 
-    {{malartu-button 
-      text="Contact Support" 
-      url='https://help.malartu.co/knowledge/kb-tickets/new'
-      external=true
-      plain=true
-    }}
-  {{/malartu-footer-help}}
-{{/malartu-page}}
+    {{#malartu-footer-help}}
+      Don't see an integration you need? 
+      {{malartu-button 
+        text="Contact Support" 
+        url='https://help.malartu.co/knowledge/kb-tickets/new'
+        external=true
+        plain=true
+      }}
+    {{/malartu-footer-help}}
+  {{/malartu-page}}
+{{/if}}
+
+
 
 {{#malartu-modal
   open=showingRequestModal

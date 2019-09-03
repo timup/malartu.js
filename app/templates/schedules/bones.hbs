@@ -1,0 +1,59 @@
+{{#malartu-skeleton-page
+  title="Integrations"
+  separator=true
+}}
+  {{#malartu-layout as |layout|}}
+    {{#layout.section}}
+      {{#each (array 1 2) as |index|}}
+        {{#malartu-card 
+          title=(component
+            "malartu-skeleton-display-text"
+          ) 
+          as |card|
+        }}
+          {{#card.section}}
+            {{#malartu-stack 
+              alignment="center" 
+              as |stack|
+            }}
+              {{malartu-skeleton-thumbnail size="large"}}
+              {{#stack.item fill=true}}
+                {{malartu-skeleton-display-text size="small"}}
+                <br />
+                {{#malartu-text-container}}
+                  {{malartu-skeleton-body-text lines=2}}
+                {{/malartu-text-container}}
+              {{/stack.item}}
+            {{/malartu-stack}}
+          {{/card.section}}
+
+          {{#card.section}}
+            {{#malartu-stack 
+              alignment="center" 
+              as |stack|
+            }}
+              {{malartu-skeleton-thumbnail size="large"}}
+              {{#stack.item fill=true}}
+                {{malartu-skeleton-display-text size="small"}}
+                <br />
+                {{#malartu-text-container}}
+                  {{malartu-skeleton-body-text lines=2}}
+                {{/malartu-text-container}}
+              {{/stack.item}}
+            {{/malartu-stack}}
+          {{/card.section}}
+          
+        {{/malartu-card}}
+      {{/each}}
+    {{/layout.section}}
+  {{/malartu-layout}}
+  {{#malartu-footer-help}}
+    Don't see an integration you need? 
+    {{malartu-button 
+      text="Contact Support" 
+      url='https://help.malartu.co/knowledge/kb-tickets/new'
+      external=true
+      plain=true
+    }}
+  {{/malartu-footer-help}}
+{{/malartu-skeleton-page}}

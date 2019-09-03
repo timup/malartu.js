@@ -6,6 +6,7 @@ export default Component.extend({
   ajax: service(),
   user: service(),
   bar: "schedule",
+  loading: true,
   showingRequestModal: false,
   clientChange: observer("user.filter", "filter", function() {
     this.fetchSchedules();
@@ -219,6 +220,8 @@ export default Component.extend({
       this.set("schedules", resp.schedules);
       var active = resp.schedules.filter(function(s) { return s.active; });
       this.set("activeSchedules", active.mapBy("integration"));
+
+      this.set("loading", false)
 
       // using stubbed data
       this.set("integrationGroups", stubbedResponse.integrations);
