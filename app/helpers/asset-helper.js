@@ -38,6 +38,8 @@ export function assetHelper(params, hash) {
       return '/assets/images/square.png';
     case 'stripe':
       return '/assets/images/stripe.png';
+    case 'tsheets':
+      return '/assets/images/tsheets.png';
     case 'twitter':
       return '/assets/images/twitter.png';
     case 'xero':

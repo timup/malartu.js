@@ -191,6 +191,15 @@ export default Component.extend({
             uid: "harvest",
             active: false,
             integrated: false
+          },
+          {
+            category: "financial",
+            description: "Connect time tracking, payroll, and project data from TSheets.",
+            name: "TSheets",
+            timeframes: ["daily"],
+            uid: "tsheets",
+            active: false,
+            integrated: true
           }
         ],
         "Everything Else": [
