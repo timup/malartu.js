@@ -38,6 +38,11 @@
   {{dashboard/snapshots-view dashboard=dashboard done=(action "toggleSnapshots")}}
 {{/if}}
 
+{{malartu-button
+  text="print"
+  onClick=(action "print")
+}}
+
 <div class="container dashboardTop">
   <div class="dashboardName">
     {{#if (eq mode "edit")}}
@@ -76,3 +81,50 @@
     Loading...
   {{/if}}
 </div>
+
+{{#malartu-visually-hidden}}
+  <div class="dashboardView print" id="dashboardView">
+    {{#if loaded}}
+      <div class="objectGrid" id="objectGrid">
+        {{#each dashboard.objects as |object| ~}}
+          {{dashboard/object-view
+            print=true
+            object=object
+            mode=mode
+            dashboard=dashboard
+            dashboardData=dashboardData
+            editingCell=editingCell
+            editingObject=editingObject
+            editCell=(action "editCell")
+            editObject=(action "editObject")}}
+        {{~/each}}
+      </div>
+    {{/if}}
+  </div>
+{{/malartu-visually-hidden}}
+
+{{#malartu-modal
+  open=showPrintModal
+  large=true
+  title=(concat "Print " dashboard.name)
+  sectioned=true
+  onClose=(action "closeModal")
+  primaryAction=(hash 
+    text="Print" 
+    onAction=(transition-to "dashboard")
+  )
+  secondaryActions=(array
+    (hash
+      text="Cancel"
+      onAction=(action "closeModal")
+    )
+  )
+}}
+  {{#malartu-stack distribution="center"}}
+    {{#if pdf}}
+      {{pdf-js pdf=pdf}}
+    {{else}}
+      {{malartu-spinner}}
+    {{/if}}
+  {{/malartu-stack}}
+{{/malartu-modal}}

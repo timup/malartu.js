@@ -1,54 +1,83 @@
-import Component from '@ember/component';
-import { computed, set } from '@ember/object';
-import { inject as service } from '@ember/service';
+import Component from "@ember/component";
+import { computed, set } from "@ember/object";
+import { inject as service } from "@ember/service";
 
 export default Component.extend({
   ajax: service(),
+
   user: service(),
-  tagName: '',
+
+  tagName: "",
+
+  print: false,
+
   showObject: false,
-  data: computed('dashboardData.length', function() {
-    if(this.get('dashboardData')){
+
+  data: computed("dashboardData.length", function() {
+    if (this.get("dashboardData")) {
       var objectID = this.get("object.id");
-      return this.get('dashboardData').filter(function(d) {
+      return this.get("dashboardData").filter(function(d) {
         return d.id == objectID;
       })[0];
-    }else{
+    } else {
       return null;
     }
   }),
+
+  objectId: computed("object.id", function() {
+    if (this.print) {
+      return `${this.get("object.id")}-print`;
+    } else {
+      return this.get("object.id");
+    }
+  }),
+
   actions: {
-    editCell: function(cellRef) { this.editCell(cellRef); },
-    editObject: function(id) { this.editObject(id); },
+    editCell: function(cellRef) {
+      this.editCell(cellRef);
+    },
+    editObject: function(id) {
+      this.editObject(id);
+    },
     export: function() {
-      if(this.object.kind == "sheet"){
+      if (this.object.kind == "sheet") {
         this.exportSheetCSV();
-      }else{
+      } else {
         this.exportCSV();
       }
     },
     sizeUp: function() {
       var size = this.get("object.size");
-      if (size < 5) { this.saveField("size", size + 1); }
+      if (size < 5) {
+        this.saveField("size", size + 1);
+      }
     },
     sizeDown: function() {
       var size = this.get("object.size");
-      if (size > 1) { this.saveField("size", size - 1); }
+      if (size > 1) {
+        this.saveField("size", size - 1);
+      }
     },
     toggleInfo: function() {
       this.set("showInfo", !this.get("showInfo"));
-    },
+    }
   },
+
   saveField: function(field, value) {
     var sid = this.get("dashboard.sid");
     var object = {};
     object[field] = value;
     var data = { object: object };
-    this.get('ajax').put('/i2/dashboards/'+sid+'/objects/'+this.get("object.id"), data).then((response) => {
-      set(this.get("object"), field, response.object[field]);
-    }, ()=> {
-    });
+    this.get("ajax")
+      .put("/i2/dashboards/" + sid + "/objects/" + this.get("object.id"), data)
+      .then(
+        response => {
+          set(this.get("object"), field, response.object[field]);
+        },
+        () => {}
+      );
   },
+
   exportCSV: function() {
     var name = this.object.name;
     var rows = [];
@@ -61,14 +90,16 @@ export default Component.extend({
     for (var i = 0; i < this.object.rows.length; i++) {
       var rowData = [];
       var row = this.object.rows[i];
-      var data = this.data.rows.filter(function(r) { return r.id == row.id; })[0];
+      var data = this.data.rows.filter(function(r) {
+        return r.id == row.id;
+      })[0];
       rowData.pushObject(row.name);
       for (var j = 0; j < data.values.length; j++) {
         var value = data.values[j];
         rowData.pushObject(value.value);
       }
       rows.pushObject(rowData);
-      if(row.showChildren) {
+      if (row.showChildren) {
         for (var k = 0; k < data.formula.length; k++) {
           var childData = [];
           var formula = data.formula[k];
@@ -102,16 +133,16 @@ export default Component.extend({
         var cell = this.object.cells.filter(function(c) {
           return c.row_id == row.id && c.column_id == column.id;
         })[0];
-        if(cell){
+        if (cell) {
           var cellData = this.data.cells.filter(function(c) {
             return c.id == cell.id;
           })[0];
-          if(cellData && cellData.values.length > 0){
+          if (cellData && cellData.values.length > 0) {
             csvRow.pushObject(cellData.values[0].value);
-          }else{
+          } else {
             csvRow.pushObject("");
           }
-        }else{
+        } else {
           csvRow.pushObject("");
         }
       }
@@ -119,6 +150,7 @@ export default Component.extend({
     }
     this.rowsToCSV(rows, name);
   },
+
   rowsToCSV: function(rows, name = "") {
     let csvContent = "data:text/csv;charset=utf-8,";
 
@@ -130,8 +162,8 @@ export default Component.extend({
     var encodedUri = encodeURI(csvContent);
     var link = document.createElement("a");
     link.setAttribute("href", encodedUri);
-    link.setAttribute("download", name+".csv");
+    link.setAttribute("download", name + ".csv");
     document.body.appendChild(link);
     link.click();
-  },
+  }
 });

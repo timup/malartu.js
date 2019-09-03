@@ -36,6 +36,11 @@
     width: 100%;
     height: 45px;
   }
+
+  &.print {
+    width: 1700px !important;
+    height: 2200px !important;
+  }
 }
 .dashboardAddObjects {
   z-index: $zindex3;

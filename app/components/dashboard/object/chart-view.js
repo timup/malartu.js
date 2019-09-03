@@ -1,17 +1,36 @@
-import Component from '@ember/component';
-import { later } from '@ember/runloop';
-import { inject as service } from '@ember/service';
-import { observer } from '@ember/object';
+import Component from "@ember/component";
+import { later } from "@ember/runloop";
+import { inject as service } from "@ember/service";
+import { observer, computed } from "@ember/object";
 
 export default Component.extend({
   dateDisplay: service(),
+
   user: service(),
+
+  print: false,
+
   didInsertElement: function() {
     this.run();
   },
-  changes: observer("objectData.rows.length", "object.updated",
-                    "object.kind", "object.size", "object.barType", "object.lineType", "object.numberType",
-                    function() { this.run(); }),
+
+  chartId: computed('object.id', function() {
+    return `chart${this.get("object.id")}${this.print ? "-print" : ""}`;
+  }),
+
+  changes: observer(
+    "objectData.rows.length",
+    "object.updated",
+    "object.kind",
+    "object.size",
+    "object.barType",
+    "object.lineType",
+    "object.numberType",
+    function() {
+      this.run();
+    }
+  ),
+
   run: function() {
     var chart = this;
     var colors = this.get("user.theme.rgb.charts");
@@ -23,8 +42,10 @@ export default Component.extend({
     });
     for (var i = 0; i < rows.length; i++) {
       var row = rows[i];
-      var data = chart.get("objectData.rows").filter(function(r) { return r.id == row.id; })[0];
-      var colorInt = (i) % colorCount;
+      var data = chart.get("objectData.rows").filter(function(r) {
+        return r.id == row.id;
+      })[0];
+      var colorInt = i % colorCount;
       var set = {
         label: row.name,
         type: chart.chartJSType(row, chart.get("object")) || type,
@@ -38,9 +59,11 @@ export default Component.extend({
       this.changeFor(chart, row, set);
       datasets.pushObject(set);
 
-      if(row.nextTo && data.nextTo) {
+      if (row.nextTo && data.nextTo) {
         var name = row.nextTo.name;
-        if(row.nextTo.budget) { name += " Budget"; }
+        if (row.nextTo.budget) {
+          name += " Budget";
+        }
         var nextTo = {
           label: name,
           type: chart.chartJSType(row, chart.get("object")) || type,
@@ -56,47 +79,63 @@ export default Component.extend({
     }
     var labels = chart.get("objectData.dates");
     // Pie Charts only show "total"
-    if(this.get("object.kind") == "pie") {
-      labels = datasets.map(function(set) { return set.label; });
-      datasets = [{
-        data: datasets.map(function(set) { return set.data[0]; }),
-        labels: datasets.map(function(set) { return set.label; }),
-        backgroundColor: datasets.map(function(set) { return set.backgroundColor; }),
-        borderColor: datasets.map(function(set) { return set.borderColor; }),
-      }];
+    if (this.get("object.kind") == "pie") {
+      labels = datasets.map(function(set) {
+        return set.label;
+      });
+      datasets = [
+        {
+          data: datasets.map(function(set) {
+            return set.data[0];
+          }),
+          labels: datasets.map(function(set) {
+            return set.label;
+          }),
+          backgroundColor: datasets.map(function(set) {
+            return set.backgroundColor;
+          }),
+          borderColor: datasets.map(function(set) {
+            return set.borderColor;
+          })
+        }
+      ];
     }
-    later((function() {
+    later(function() {
       // Destroy Existing Chart
-      if(chart.get("chart")){ chart.get("chart").destroy(); }
+      if (chart.get("chart")) {
+        chart.get("chart").destroy();
+      }
       // Create Chart
       chart.chartIt(labels, datasets);
-    }), 200);
+    }, 200);
   },
+
   chartJSType: function(object, parent) {
     var objectKind = object.kind || parent.kind;
-    if(parent.kind == "bar"){
-      if(parent.barType == "horizontalBar"){
+    if (parent.kind == "bar") {
+      if (parent.barType == "horizontalBar") {
         return "horizontalBar";
-      }else{
-        if(object.chartType == "line"){
+      } else {
+        if (object.chartType == "line") {
           return "line";
-        }else{
+        } else {
           return "bar";
         }
       }
-    }else if(objectKind == "line") {
+    } else if (objectKind == "line") {
       return "line";
-    } else if(objectKind ==  "stacked") {
+    } else if (objectKind == "stacked") {
       return "bar";
-    } else if(objectKind ==  "pie") {
+    } else if (objectKind == "pie") {
       return "doughnut";
-    } else if(objectKind ==  "scatter") {
+    } else if (objectKind == "scatter") {
       return "line";
     }
   },
+
   chartIt: function(labels, datasets) {
     var opts = this.options(this.get("object.kind"));
-    var ctx = document.getElementById("chart"+this.get("object.id"));
+    var ctx = document.getElementById(this.chartId);
     var chart = new Chart(ctx, {
       type: this.chartJSType(this.get("object"), this.get("object")),
       data: {
@@ -107,27 +146,27 @@ export default Component.extend({
     });
     this.set("chart", chart);
   },
+
   changeFor: function(chart, row, set) {
-    if(chart.get("object.kind") == "scatter"){
-      set.pointStyle = 'circle';
+    if (chart.get("object.kind") == "scatter") {
+      set.pointStyle = "circle";
       set.showLine = false;
       set.pointRadius = 3;
       set.pointBorderWidth = 3;
       set.pointHoverRadius = 3;
       set.pointHoverBorderWidth = 3;
       set.pointBorderColor = null;
-    }else if(chart.get("object.kind") == "line"){
-      if(row.lineType.includes('straight')){
-         set.lineTension = 0;
+    } else if (chart.get("object.kind") == "line") {
+      if (row.lineType.includes("straight")) {
+        set.lineTension = 0;
       }
-      if(!row.lineType.includes('Solid')){
+      if (!row.lineType.includes("Solid")) {
         set.backgroundColor = "rgba(255,255,255, 0)";
       }
-    }else if(chart.get("object.kind") == "bar" && row.chartType == "line"){
+    } else if (chart.get("object.kind") == "bar" && row.chartType == "line") {
       set.backgroundColor = "rgba(255,255,255, 0)";
     }
   },
-
 
   options: function(type) {
     var chart = this;
@@ -139,7 +178,7 @@ export default Component.extend({
       return chart.numberTextWithType(number, chart.get("object.numberType"));
     };
     // Switch Axes Callbacks for horizontal bar
-    if(chart.object.barType == "horizontalBar") {
+    if (chart.object.barType == "horizontalBar") {
       xAxesCallback = function(value) {
         var number = chart.numberKDisplay(value);
         return chart.numberTextWithType(number, chart.get("object.numberType"));
@@ -153,7 +192,7 @@ export default Component.extend({
       maintainAspectRatio: false,
       legend: {
         display: true,
-        position: 'top',
+        position: "top",
         labels: {
           fontSize: 10,
           padding: 5,
@@ -162,101 +201,135 @@ export default Component.extend({
         }
       },
       scales: {
-        xAxes: [{
-          stacked: type == "stacked",
-          gridLines: {
-            display: type != "pie",
-            color: "rgba(0, 0, 0, 0)",
-          },
-          ticks: {
-            beginAtZero: chart.get("object.beginAtZero") == true,
-            display: type != "pie",
-            userCallback: xAxesCallback
+        xAxes: [
+          {
+            stacked: type == "stacked",
+            gridLines: {
+              display: type != "pie",
+              color: "rgba(0, 0, 0, 0)"
+            },
+            ticks: {
+              beginAtZero: chart.get("object.beginAtZero") == true,
+              display: type != "pie",
+              userCallback: xAxesCallback
+            }
           }
-        }],
-        yAxes: [{
-          display: type != "pie",
-          stacked: type == "stacked",
-          ticks: {
-            beginAtZero: chart.get("object.beginAtZero") == true,
-            userCallback: yAxesCallback
-          },
-        }]
+        ],
+        yAxes: [
+          {
+            display: type != "pie",
+            stacked: type == "stacked",
+            ticks: {
+              beginAtZero: chart.get("object.beginAtZero") == true,
+              userCallback: yAxesCallback
+            }
+          }
+        ]
       },
       tooltips: {
-      mode: 'nearest',
-      callbacks: {
-        title: function(tooltip, data) {
-          var t = tooltip[0].index;
-          var s = tooltip[0].datasetIndex;
-          if(data.datasets[s].dates && data.datasets[s].dates[t]){
-            return data.datasets[s].dates[t];
-          }else{
-            return data.labels[t];
-          }
-        },
-        label: function(tooltipItem, data) {
-          var datasetLabel = data.datasets[tooltipItem.datasetIndex].label || '';
-          var rawNumber = data.datasets[tooltipItem.datasetIndex].data[tooltipItem.index];
-          var number = chart.numberWithDecimalPlaces(rawNumber, chart.get("object.decimalPlaces"));
-          var label = chart.numberTextWithType(number, chart.get("object.numberType"));
-          if(chart.get("object.kind") === "stacked"){
-            var indexData = data.datasets.map(function(set) { return set.data[tooltipItem.index]; });
-            var indexTotal = indexData.reduce(function(total, num) {
-              return total + num;
-            });
-            var indexPercent = Math.round(rawNumber / indexTotal * 10000) / 100;
-            return datasetLabel + ': ' + label + " (" + indexPercent + "%)";
-          }else if(chart.get("object.kind") === 'pie'){
-            var total = data.datasets[tooltipItem.datasetIndex].data.reduce(function(total, num) {
-              return total + num;
-            });
-            var percent = Math.round(rawNumber / total * 10000) / 100;
-            return data.datasets[tooltipItem.datasetIndex].labels[tooltipItem.index] + ': ' + label + " (" + percent + "%)";
-          }else{
-            return datasetLabel + ': ' + label;
+        mode: "nearest",
+        callbacks: {
+          title: function(tooltip, data) {
+            var t = tooltip[0].index;
+            var s = tooltip[0].datasetIndex;
+            if (data.datasets[s].dates && data.datasets[s].dates[t]) {
+              return data.datasets[s].dates[t];
+            } else {
+              return data.labels[t];
+            }
+          },
+          label: function(tooltipItem, data) {
+            var datasetLabel =
+              data.datasets[tooltipItem.datasetIndex].label || "";
+            var rawNumber =
+              data.datasets[tooltipItem.datasetIndex].data[tooltipItem.index];
+            var number = chart.numberWithDecimalPlaces(
+              rawNumber,
+              chart.get("object.decimalPlaces")
+            );
+            var label = chart.numberTextWithType(
+              number,
+              chart.get("object.numberType")
+            );
+            if (chart.get("object.kind") === "stacked") {
+              var indexData = data.datasets.map(function(set) {
+                return set.data[tooltipItem.index];
+              });
+              var indexTotal = indexData.reduce(function(total, num) {
+                return total + num;
+              });
+              var indexPercent =
+                Math.round((rawNumber / indexTotal) * 10000) / 100;
+              return datasetLabel + ": " + label + " (" + indexPercent + "%)";
+            } else if (chart.get("object.kind") === "pie") {
+              var total = data.datasets[tooltipItem.datasetIndex].data.reduce(
+                function(total, num) {
+                  return total + num;
+                }
+              );
+              var percent = Math.round((rawNumber / total) * 10000) / 100;
+              return (
+                data.datasets[tooltipItem.datasetIndex].labels[
+                  tooltipItem.index
+                ] +
+                ": " +
+                label +
+                " (" +
+                percent +
+                "%)"
+              );
+            } else {
+              return datasetLabel + ": " + label;
+            }
           }
         }
       }
-    }
     };
   },
+
   numberTextWithType: function(number, type) {
-    if(type == 'dollar'){
-      return '$'+ number;
-    }else if(type == 'percent'){
-      return String(+(number * 100).toFixed(8)) + '%';
-    }else{
+    if (type == "dollar") {
+      return "$" + number;
+    } else if (type == "percent") {
+      return String(+(number * 100).toFixed(8)) + "%";
+    } else {
       return number;
     }
   },
+
   numberKDisplay: function(number) {
     var negativeHelper = 1;
-    if(number < 0) { negativeHelper = -1; }
+    if (number < 0) {
+      negativeHelper = -1;
+    }
     var abs = Math.abs(number);
-    if(abs < 1000) {
+    if (abs < 1000) {
       return number.toLocaleString();
-    }else if(1000 <= abs  && abs < 1000000){
-      return (Math.ceil(abs / 10) / 100 * negativeHelper) + 'k';
-    }else if(1000000 <= abs){
-      return (Math.ceil(abs / 10000) / 100 * negativeHelper) + 'M';
+    } else if (1000 <= abs && abs < 1000000) {
+      return (Math.ceil(abs / 10) / 100) * negativeHelper + "k";
+    } else if (1000000 <= abs) {
+      return (Math.ceil(abs / 10000) / 100) * negativeHelper + "M";
     }
     return number.toLocaleString();
   },
+
   numberWithDecimalPlaces: function(number, decimals) {
     decimals = decimals || 0;
     var n = Number(number);
     var pow = Math.pow(10, Number(decimals));
     n = Math.round(n * pow) / pow;
     var string = n.toLocaleString();
-    var decimalPlaces = string.split('.')[1];
-    if(decimals > 0){
-      if(!decimalPlaces || decimalPlaces.length == 0) { string += '.'; decimalPlaces = ''; }
-      var toAdd = (decimals - decimalPlaces.length);
+    var decimalPlaces = string.split(".")[1];
+    if (decimals > 0) {
+      if (!decimalPlaces || decimalPlaces.length == 0) {
+        string += ".";
+        decimalPlaces = "";
+      }
+      var toAdd = decimals - decimalPlaces.length;
       for (var i = 0; i < toAdd; i++) {
-        string += '0';
+        string += "0";
       }
     }
     return string;
-  },
+  }
 });
