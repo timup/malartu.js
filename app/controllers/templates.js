@@ -57,7 +57,7 @@ export default Controller.extend({
         self.set('dashboard', dashboard);
         self.dashboards.add(dashboard);
 
-        if (warnings) {
+        if (warnings.length) {
           self.handleWarnings(warnings);
         } else {
           if (dashboard) {
