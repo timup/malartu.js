@@ -110,7 +110,7 @@ export default Component.extend({
     });
   },
 
-  getMetrics: function(filter = "") {
+  getMetrics: function(filter = "", retry = 0) {
     var params = "";
     if (filter && filter.length > 1) {
       params = "ids=" + filter;
@@ -136,7 +136,11 @@ export default Component.extend({
             this.set("dashboardData", response.data);
           }
         },
-        () => {}
+        (e) => {
+          if(e.status == 504 && retry < 3) {
+            this.getMetrics(filter, retry + 1);
+          }
+        }
       );
   },
 

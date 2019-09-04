@@ -28,6 +28,9 @@ export default Service.extend({
           reject({status: http.status, body: JSON.parse(http.responseText)});
         }
       };
+      http.onerror = function() {
+        reject({status: 504});
+      };
       http.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
       http.setRequestHeader("Malartu-Web-Token", ajax.fetchCookie("malartuToken"));
       http.setRequestHeader("Malartu-Web-Secret", ajax.fetchCookie("malartuSecret"));
