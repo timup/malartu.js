@@ -89,7 +89,7 @@ export default Component.extend({
                 response => {
                   set(this.get("dashboard"), "objects", response.objects);
                   this.set("loaded", true);
-                  this.getMetrics();
+                  this.getAllMetrics();
                 },
                 () => {
                   this.set("loaded", true);
@@ -101,6 +101,13 @@ export default Component.extend({
     } else {
       console.warn("No Dashboard found", component.get("sid"));
     }
+  },
+
+  getAllMetrics: function() {
+    var comp = this;
+    this.dashboard.objects.map(function(object) {
+      comp.getMetrics(object.id);
+    });
   },
 
   getMetrics: function(filter = "") {
