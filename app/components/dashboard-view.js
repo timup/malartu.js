@@ -22,6 +22,10 @@ export default Component.extend({
 
   windowView: service(),
 
+  coverCanvas: null,
+
+  dashboardCanvases: null,
+
   loaded: false,
 
   showPermissions: false,
@@ -219,6 +223,7 @@ export default Component.extend({
       }
       this.set("editingCell", null);
     },
+
     asTemplate: function() {
       this.get("ajax")
         .request("/i2/dashboards/" + this.dashboard.sid + "/objects/template")
@@ -231,6 +236,7 @@ export default Component.extend({
           }
         );
     },
+
     addSheet: function() {
       var sid = this.get("dashboard.sid");
       var params = {
@@ -251,6 +257,7 @@ export default Component.extend({
         );
       this.set("editingCell", null);
     },
+
     addTable: function() {
       var sid = this.get("dashboard.sid");
       var params = { object: { rows: [], name: "", kind: "table" } };
@@ -269,6 +276,7 @@ export default Component.extend({
         );
       this.set("editingCell", null);
     },
+
     addText: function() {
       var sid = this.get("dashboard.sid");
       var params = { object: { kind: "text" } };
@@ -285,9 +293,11 @@ export default Component.extend({
         );
       this.set("editingCell", null);
     },
+
     closeModal() {
       this.set("showPdfModal", false);
     },
+
     delete: function() {
       if (!confirm("Are you sure? This action can not be undone")) {
         return true;
@@ -306,14 +316,17 @@ export default Component.extend({
           );
       }
     },
+
     doneEditingObject: function() {
       this.set("editingObject", null);
       this.get("windowView").close("rightSideNav");
     },
+
     editCell: function(cellRef) {
       this.set("editingCell", cellRef);
       this.get("windowView").close("rightSideNav");
     },
+
     editObject: function(id) {
       var object = this.get("dashboard.objects").filter(function(o) {
         return id == o.id;
@@ -321,6 +334,7 @@ export default Component.extend({
       this.set("editingObject", object);
       this.get("windowView").open("rightSideNav");
     },
+
     getMetrics: function(filter) {
       this.getMetrics(filter);
     },
@@ -345,6 +359,7 @@ export default Component.extend({
           );
       }
     },
+
     snapshot: function() {
       var data = {
         data: this.get("dashboardData"),
@@ -364,6 +379,7 @@ export default Component.extend({
           () => {}
         );
     },
+
     toggleMode: function() {
       var mode = "view";
       if (this.get("mode") == "view") {
@@ -374,12 +390,15 @@ export default Component.extend({
       this.set("mode", mode);
       this.get("spacer").setHeight();
     },
+
     togglePermissions: function() {
       this.set("showPermissions", !this.get("showPermissions"));
     },
+
     toggleSnapshots: function() {
       this.set("showSnapshots", !this.get("showSnapshots"));
     },
+
     scrollToObject: function(id, delay) {
       this.scrollToObject(id, delay);
     }
@@ -393,21 +412,23 @@ export default Component.extend({
       self.set("coverCanvas", canvas);
       self.setupDashboardCanvas().then(canvas => {
         self.set("dashboardCanvas", canvas);
-        let pdf = new jsPDF("landscape", "in", "letter");
-        pdf.addImage(
-          this.coverCanvas.toDataURL("image/png"),
-          "PNG", 0, 0, 11, 8.5
-        );
-        pdf.addPage("letter", "landscape");
-        pdf.setPage(2);
-        pdf.addImage(
-          this.dashboardCanvas.toDataURL("image/png"),
-          "PNG", 0, 0, 11, 8.5
-        );
 
-        pdf.save("test.pdf", {returnPromise: true}).then(() => {
-          self.send('closeModal');
-        });
+        console.log(self)
+        // let pdf = new jsPDF("landscape", "in", "letter");
+        // pdf.addImage(
+        //   this.coverCanvas.toDataURL("image/png"),
+        //   "PNG", 0, 0, 11, 8.5
+        // );
+        // pdf.addPage("letter", "landscape");
+        // pdf.setPage(2);
+        // pdf.addImage(
+        //   this.dashboardCanvas.toDataURL("image/png"),
+        //   "PNG", 0, 0, 11, 8.5
+        // );
+
+        // pdf.save("test.pdf", {returnPromise: true}).then(() => {
+        //   self.send('closeModal');
+        // });
       });
     });
   },
@@ -422,7 +443,31 @@ export default Component.extend({
   },
 
   setupDashboardCanvas() {
-    return html2canvas(document.getElementById("dashboardView"), {
+    let dashboardView = document.getElementById('dashboardView');
+    let objectGrid = document.getElementById('objectGrid-print')
+    let viewHeight = dashboardView.clientHeight
+
+    let objects = Array.from(objectGrid.children);
+
+    // create page from objects
+    let pageHeight = 0;
+    let page = [];
+
+    while (pageHeight <= 1700) {
+      objects.forEach(object => {
+        pageHeight += object.clientHeight
+        if (pageHeight <= 1700) {
+          page.push(object)
+        }
+      });
+    }
+
+    let lastObject = page[page.length - 1];
+    let domPosition = lastObject.offsetHeight + lastObject.offsetTop
+
+    console.log(viewHeight)
+
+    return html2canvas(dashboardView, {
       // windowWidth: 2200,
       // windowHeight: 1700,
       // width: 2200,

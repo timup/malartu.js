@@ -41,7 +41,25 @@
   &.print {
     padding: 72pt;
     width: 2200px !important;
-    height: 1700px !important;
+
+    .objectGrid {
+      
+      &:after {
+        clear: both;
+        content: "";
+        display: block;
+      }
+
+      .malartuObject {
+
+        &:after {
+          clear: both;
+          content: "";
+          display: block;
+        }
+      }
+    }
+    
   }
 }
 
