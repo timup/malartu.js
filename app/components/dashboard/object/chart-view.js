@@ -1,7 +1,7 @@
 import Component from '@ember/component';
 import { later } from '@ember/runloop';
 import { inject as service } from '@ember/service';
-import { observer } from '@ember/object';
+import { computed, observer } from '@ember/object';
 
 export default Component.extend({
   dateDisplay: service(),
@@ -12,13 +12,29 @@ export default Component.extend({
   changes: observer("objectData.rows.length", "object.updated",
                     "object.kind", "object.size", "object.barType", "object.lineType", "object.numberType",
                     function() { this.run(); }),
+  objectRows: computed("object", "object.rows.length", "objectData", function() {
+    if(!this.object.topX || this.object.topX <= 0){
+      return this.object.rows;
+    }else{
+      var topX = this.object.topX;
+      var objectRows = this.object.rows;
+      var rows = this.objectData.rows.sort(function(r, z) {
+        return r.values[0].value - z.values[0].value;
+      }).reverse().slice(0, topX).map(function(r) {
+        return objectRows.filter(function(oR) {
+          return r.id == oR.id;
+        })[0];
+      });
+      return rows;
+    }
+  }),
   run: function() {
     var chart = this;
     var colors = this.get("user.theme.rgb.charts");
     var colorCount = colors.length;
     var type = chart.chartJSType(chart.get("object"), chart.get("object"));
     var datasets = [];
-    var rows = this.get("object.rows").filter(function(row) {
+    var rows = this.objectRows.filter(function(row) {
       return row.metric.metric_id !== null;
     });
     for (var i = 0; i < rows.length; i++) {
