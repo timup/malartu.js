@@ -27,6 +27,7 @@
     }
   }
 }
+
 .dashboardView{
   margin-left: calc(#{$containerPadding} - 5px);
   margin-right: calc(#{$containerPadding} - 5px);
@@ -38,10 +39,28 @@
   }
 
   &.print {
-    width: 1700px !important;
-    height: 2200px !important;
+    padding: 72pt;
+    width: 2200px !important;
+    height: 1700px !important;
   }
 }
+
+.dashboardCoverPage {
+  background: white;
+  padding: 72pt;
+  position: absolute;
+  width: 1100px !important;
+  height: 850px !important;
+
+  .Malartu-Card,
+  .Malartu-Card__Section,
+  .Malartu-Stack {
+    height: 100%;
+    background: white;
+  }
+}
+
+
 .dashboardAddObjects {
   z-index: $zindex3;
   position: fixed;

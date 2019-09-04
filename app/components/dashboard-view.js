@@ -26,7 +26,7 @@ export default Component.extend({
 
   showPermissions: false,
 
-  showPrintModal: false,
+  showPdfModal: false,
 
   mode: "view", // view or edit
 
@@ -286,7 +286,7 @@ export default Component.extend({
       this.set("editingCell", null);
     },
     closeModal() {
-      this.set("showPrintModal", false);
+      this.set("showPdfModal", false);
     },
     delete: function() {
       if (!confirm("Are you sure? This action can not be undone")) {
@@ -324,9 +324,11 @@ export default Component.extend({
     getMetrics: function(filter) {
       this.getMetrics(filter);
     },
-    print() {
-      this.printDashboard();
+
+    savePdf() {
+      this.createDashboardPdf();
     },
+
     setName: function(name) {
       if (this.get("dashboard.name") != name) {
         this.get("ajax")
@@ -383,25 +385,48 @@ export default Component.extend({
     }
   },
 
-  printDashboard() {
+  createDashboardPdf() {
     let self = this;
-    this.set("showPrintModal", true);
-    html2canvas(document.getElementById("dashboardView"), {
-      // windowWidth: 1700,
-      // windowHeight: 2200,
-      // width: 1700,
-      // height: 2200
-    }).then(function(canvas) {
-      let pdf = new jsPDF("portrait", "in", "letter");
-      pdf.addPage("letter");
-      pdf.text(self.get('dashboard.name'), 1.5, 1)
-      pdf.addImage(canvas.toDataURL("image/png"), "PNG", 0, 0, 8.5, 11);
-      
-      // pdf.output('pdfjsnewwindow');
-      // document.getElementById("printCanvasContainer").appendChild(canvas);
+    this.set('showPdfModal', true)
 
-      self.set("pdf", pdf.output("datauristring"));
-      // pdf.save("test.pdf");
+    this.setupCoverCanvas().then(canvas => {
+      self.set("coverCanvas", canvas);
+      self.setupDashboardCanvas().then(canvas => {
+        self.set("dashboardCanvas", canvas);
+        let pdf = new jsPDF("landscape", "in", "letter");
+        pdf.addImage(
+          this.coverCanvas.toDataURL("image/png"),
+          "PNG", 0, 0, 11, 8.5
+        );
+        pdf.addPage("letter", "landscape");
+        pdf.setPage(2);
+        pdf.addImage(
+          this.dashboardCanvas.toDataURL("image/png"),
+          "PNG", 0, 0, 11, 8.5
+        );
+
+        pdf.save("test.pdf", {returnPromise: true}).then(() => {
+          self.send('closeModal');
+        });
+      });
+    });
+  },
+
+  setupCoverCanvas() {
+    return html2canvas(document.getElementById("coverView"), {
+      // windowWidth: 1100,
+      // windowHeight: 850,
+      // width: 1100,
+      // height: 850
+    });
+  },
+
+  setupDashboardCanvas() {
+    return html2canvas(document.getElementById("dashboardView"), {
+      // windowWidth: 2200,
+      // windowHeight: 1700,
+      // width: 2200,
+      // height: 1700
     });
   },
 

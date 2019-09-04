@@ -69,7 +69,7 @@ export default Component.extend({
    *
    * @property size
    * @type {String}
-   * @default 'Small'
+   * @default 'medium'
    * @public
    */
   size: DEFAULT_SIZE,

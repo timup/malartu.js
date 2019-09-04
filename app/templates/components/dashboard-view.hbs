@@ -38,11 +38,6 @@
   {{dashboard/snapshots-view dashboard=dashboard done=(action "toggleSnapshots")}}
 {{/if}}
 
-{{malartu-button
-  text="print"
-  onClick=(action "print")
-}}
-
 <div class="container dashboardTop">
   <div class="dashboardName">
     {{#if (eq mode "edit")}}
@@ -55,6 +50,7 @@
   <div class="actions hide-on-medium-and-down">
     {{#if (and (not-eq mode "edit") (view-helper "admin" view))}} <a href="#" class="action circle" {{action "togglePermissions"}}>{{fa-icon "users"}}</a>{{/if}}
     {{#if (view-helper "write" view)}}<a href="#" class="action first" {{action "toggleMode"}}>{{if (eq mode "edit") "View" "Edit"}}</a><!--
+      -->{{#if (and (not-eq mode "edit") (view-helper "admin" view))}}<a href="#" class="action last" {{action "savePdf"}}>{{fa-icon "download"}}</a>{{/if}}<!--
      --><a href="#" class="action" {{action "snapshot"}}>{{fa-icon "camera"}}</a>{{/if}}<!--
      -->{{#if (not-eq mode "edit")}}<a href="#" class="action" {{action "toggleSnapshots"}}>{{fa-icon "file" prefix="far"}}</a>{{/if}}<!--
      -->{{#if (and (eq mode "edit") user.user.admin)}}<a href="#" class="action" {{action "asTemplate"}}>{{fa-icon "stop"}}</a>{{/if}}<!--
@@ -83,6 +79,18 @@
 </div>
 
 {{#malartu-visually-hidden}}
+  <div class="dashboardCoverPage print" id="coverView">
+    {{#malartu-card sectioned=true}}
+      {{#malartu-stack vertical=true distribution="center"}}
+        {{malartu-display-text text=dashboard.name size="large"}}
+        {{#malartu-display-text size="medium"}}
+          {{#malartu-text-style variation="subdued"}}
+            {{user.account.name}}
+          {{/malartu-text-style}}
+        {{/malartu-display-text}}
+      {{/malartu-stack}}
+    {{/malartu-card}}
+  </div>
   <div class="dashboardView print" id="dashboardView">
     {{#if loaded}}
       <div class="objectGrid" id="objectGrid">
@@ -104,28 +112,21 @@
 {{/malartu-visually-hidden}}
 
 {{#malartu-modal
-  open=showPrintModal
-  large=true
-  title=(concat "Print " dashboard.name)
-  sectioned=true
+  open=showPdfModal
   onClose=(action "closeModal")
-  primaryAction=(hash 
-    text="Print" 
-    onAction=(transition-to "dashboard")
-  )
-  secondaryActions=(array
-    (hash
-      text="Cancel"
-      onAction=(action "closeModal")
-    )
-  )
+  sectioned=true
+  title=false
 }}
-  {{#malartu-stack distribution="center"}}
-    <div id="printCanvasContainer"></div>
-    {{#if pdf}}
-      {{pdf-js pdf=pdf}}
-    {{else}}
-      {{malartu-spinner}}
-    {{/if}}
+  {{#malartu-stack  
+    alignment="center"
+    distribution="center"
+    vertical=true
+  }}
+    {{malartu-spinner}}
+    {{#malartu-text-container}}
+      {{#malartu-text-style tagName="em" variation="subdued"}}
+        Generating {{dashboard.name}} PDF...
+      {{/malartu-text-style}}
+    {{/malartu-text-container}}
   {{/malartu-stack}}
 {{/malartu-modal}}
