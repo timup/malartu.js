@@ -1,6 +1,6 @@
-<div class="malartuObject {{object.kind}} mode-{{mode}} size-{{object.size}} {{if (eq editingObject.id object.id) 'editingObject'}}" id="{{object.id}}" data-id={{object.id}}>
+<div class="malartuObject {{object.kind}} mode-{{mode}} size-{{object.size}} {{if (eq editingObject.id objectId) 'editingObject'}}" id="{{objectId}}" data-id={{objectId}}>
   {{#if (eq mode "edit")}}
-    <a href="#" class="edit" style="color: {{user.theme.html.primary}}" {{action "editObject" object.id}}>{{fa-icon "pencil-alt"}}</a>
+    <a href="#" class="edit" style="color: {{user.theme.html.primary}}" {{action "editObject" objectId}}>{{fa-icon "pencil-alt"}}</a>
   {{/if}}
   {{#if (not-eq object.kind "text")}}
     <h4>{{object.name}}</h4>
@@ -22,7 +22,7 @@
         {{else if (eq object.kind "table")}}
           {{dashboard/object/table-view object=object objectData=data}}
         {{else if (or (eq object.kind "bar") (eq object.kind "line") (eq object.kind "stacked") (eq object.kind "pie") (eq object.kind "scatter"))}}
-          {{dashboard/object/chart-view object=object objectData=data}}
+          {{dashboard/object/chart-view object=object objectData=data print=print}}
         {{else if (eq object.kind "number")}}
           {{dashboard/object/number-view object=object objectData=data}}
         {{else}}
