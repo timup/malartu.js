@@ -80,8 +80,7 @@
   },
   "dependencies": {
     "@shopify/polaris-icons": "^3.4.0",
-    "html2canvas": "^1.0.0-rc.3",
-    "jspdf": "^1.5.3",
+    "html2pdf.js": "^0.9.1",
     "sortablejs": "^1.10.0-rc3"
   }
 }

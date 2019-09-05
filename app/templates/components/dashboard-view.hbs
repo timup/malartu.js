@@ -58,7 +58,6 @@
   </div>
 </div>
 
-
 <div class="dashboardView">
   {{#if loaded}}
     <div class="objectGrid" id="objectGrid">
@@ -79,24 +78,19 @@
     Loading...
   {{/if}}
 </div>
-
-{{#malartu-visually-hidden}}
-  <div class="dashboardCoverPage print" id="coverView">
-    {{#malartu-card sectioned=true}}
-      {{#malartu-stack vertical=true distribution="center"}}
-        {{malartu-display-text text=dashboard.name size="large"}}
-        {{#malartu-display-text size="medium"}}
-          {{#malartu-text-style variation="subdued"}}
-            {{user.account.name}}
-          {{/malartu-text-style}}
-        {{/malartu-display-text}}
-      {{/malartu-stack}}
-    {{/malartu-card}}
-  </div>
-{{/malartu-visually-hidden}}
   
 {{#malartu-visually-hidden}}
   <div class="dashboardView print" id="dashboardView">
+    <div class="dashboardCoverPage" id="coverView">
+        {{#malartu-stack vertical=true distribution="center"}}
+          {{malartu-display-text text=dashboard.name size="extraLarge"}}
+          {{#malartu-display-text size="large"}}
+            {{#malartu-text-style variation="subdued"}}
+              {{user.account.name}}
+            {{/malartu-text-style}}
+          {{/malartu-display-text}}
+        {{/malartu-stack}}
+    </div>
     {{#if loaded}}
       <div class="objectGrid" id="objectGrid-print">
         {{#each dashboard.objects as |object| ~}}<!--
@@ -127,8 +121,10 @@
     distribution="center"
     vertical=true
   }}
+    
     {{malartu-spinner}}
     {{#malartu-text-container}}
+      {{pdfProgress}}
       {{#malartu-text-style tagName="em" variation="subdued"}}
         Generating {{dashboard.name}} PDF...
       {{/malartu-text-style}}
