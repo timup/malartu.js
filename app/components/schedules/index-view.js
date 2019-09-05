@@ -187,10 +187,10 @@ export default Component.extend({
             description:
               "Connect time tracking, invoice, and expense data from Harvest.",
             name: "Harvest",
-            timeframes: ["monthly", "daily", "quarterly"],
+            timeframes: ["monthly"],
             uid: "harvest",
             active: false,
-            integrated: false
+            integrated: true
           },
           {
             category: "financial",
