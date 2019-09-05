@@ -40,7 +40,7 @@ export default Component.extend({
     card.mount('#card-element');
     this.set("card", card);
 
-    // find backdrop for styling 
+    // find backdrop for styling
     let backdrop = document.querySelector('#stripe-card-element .Malartu-TextField__Backdrop');
 
     // Handle real-time validation errors from the card Element.
@@ -67,22 +67,30 @@ export default Component.extend({
     var data = { stripeToken: token.id, price: this.get("expectedPrice") };
     var email = document.getElementById("email");
     if(email) { data.email = email.value; }
+    var checkout = this;
     this.get("ajax").put("/i2/customer", data).then((response) => {
       this.get("toast").toast({message: "Complete!"});
       this.completedCheckout(response);
+      document.getElementById('stripeCheckout').disabled = false;
+      document.getElementById('stripeCheckout').innerHTML = checkout.checkoutCall;
     }, (error)=> {
       this.get("toast").toast({error: error});
+      document.getElementById('stripeCheckout').disabled = false;
+      document.getElementById('stripeCheckout').innerHTML = checkout.checkoutCall;
     });
   },
   actions: {
     checkout: function() {
       var checkout = this;
-
+      document.getElementById('stripeCheckout').disabled = true;
+      document.getElementById('stripeCheckout').innerHTML = "Loading...";
       this.get("stripe").createToken(this.get("card")).then(function(result) {
         if (result.error) {
           // Inform the user if there was an error.
           var errorElement = document.getElementById('card-errors');
           errorElement.textContent = result.error.message;
+          document.getElementById('stripeCheckout').disabled = false;
+          document.getElementById('stripeCheckout').innerHTML = checkout.checkoutCall;
         } else {
           // Send the token to your server.
           checkout.stripeTokenHandler(result.token);

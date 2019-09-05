@@ -56,6 +56,9 @@
         <div class="containerElement">
           <div class="top" style="background-color: {{user.theme.html.primary}}">Billing</div>
           <div class="body padded">
+            <div class="actions">
+              <button type="button" class="ccUpdate mbtn white" {{action "toggleBilling"}}>Update Credit Card</button>
+            </div>
             <div>Current Plan: <b>{{model.plan.name}}</b></div>
             <div>
               <small style="font-size: 12px;">
@@ -84,4 +87,22 @@
       </div>
     {{/layout.section}}
   {{/malartu-layout}}
+
+  {{#malartu-modal
+    sectioned=false
+    title="Update Billing"
+    onClose=(action "toggleBilling")
+    open=showBilling
+    as |modal|
+  }}
+    {{#modal.section
+      subdued=true
+    }}
+      {{stripe-checkout
+        checkoutCall="Save"
+        completedCheckout=(action "toggleBilling")
+      }}
+    {{/modal.section}}
+
+  {{/malartu-modal}}
 {{/malartu-page}}
