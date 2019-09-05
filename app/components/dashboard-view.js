@@ -89,7 +89,7 @@ export default Component.extend({
                 response => {
                   set(this.get("dashboard"), "objects", response.objects);
                   this.set("loaded", true);
-                  this.getMetrics();
+                  this.getAllMetrics();
                 },
                 () => {
                   this.set("loaded", true);
@@ -103,7 +103,14 @@ export default Component.extend({
     }
   },
 
-  getMetrics: function(filter = "") {
+  getAllMetrics: function() {
+    var comp = this;
+    this.dashboard.objects.map(function(object) {
+      comp.getMetrics(object.id);
+    });
+  },
+
+  getMetrics: function(filter = "", retry = 0) {
     var params = "";
     if (filter && filter.length > 1) {
       params = "ids=" + filter;
@@ -129,7 +136,11 @@ export default Component.extend({
             this.set("dashboardData", response.data);
           }
         },
-        () => {}
+        (e) => {
+          if(e.status == 504 && retry < 3) {
+            this.getMetrics(filter, retry + 1);
+          }
+        }
       );
   },
 
