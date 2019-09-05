@@ -47,9 +47,14 @@ export default Controller.extend({
   buildTemplate(templateId) {
     let self = this;
     let template = this.store.peekRecord("template", templateId);
+    var filter = {};
+    if(this.user.filter) {
+      var split = this.user.filter.split("=");
+      filter[split[0]] = split[1];
+    }
 
     template
-      .build({ client_id: this.user.account.id })
+      .build(filter)
       .then(function(response) {
         self.set("buildButtonLoading", false);
         self.set("modalOpen", false);
