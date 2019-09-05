@@ -410,26 +410,48 @@ export default Component.extend({
 
     this.setupCoverCanvas().then(canvas => {
       self.set("coverCanvas", canvas);
-      self.setupDashboardCanvas().then(canvas => {
-        self.set("dashboardCanvas", canvas);
+      let pdf = new jsPDF("landscape", "in", "letter");
+      pdf.addImage(
+        self.coverCanvas.toDataURL("image/png"),
+        "PNG", 0, 0, 11, 8.5
+      );
+      
+      let dashboardView = document.getElementById('dashboardView');
+      let objectGrid = document.getElementById('objectGrid-print');
+      let objects = Array.from(objectGrid.children);
 
-        console.log(self)
-        // let pdf = new jsPDF("landscape", "in", "letter");
-        // pdf.addImage(
-        //   this.coverCanvas.toDataURL("image/png"),
-        //   "PNG", 0, 0, 11, 8.5
-        // );
+      let totalHeight = dashboardView.clientHeight;
+      let pages = Math.ceil(totalHeight / 1700);
+      
+      let promises = [];
+      for (var i = 1; i <= pages; i++) {
+        promises.push(this.setupDashboardCanvas((1700 * i) - 1700))
+      }
+
+      console.log(promises);
+
+      Promise.all(promises).then(function(canvases){
+        console.log(canvases)
+        canvases.forEach(function(canvas, index) {
+          pdf.addPage("letter", "landscape");
+          pdf.setPage(index + 2);
+          pdf.addImage(
+            canvas.toDataURL("image/png"),
+            "PNG", 0, 0, 11, 8.5
+          );
+        })
+        pdf.save("test.pdf", {returnPromise: true}).then(() => {
+          self.send('closeModal');
+        });
+      });
+
+        //
         // pdf.addPage("letter", "landscape");
         // pdf.setPage(2);
         // pdf.addImage(
         //   this.dashboardCanvas.toDataURL("image/png"),
         //   "PNG", 0, 0, 11, 8.5
         // );
-
-        // pdf.save("test.pdf", {returnPromise: true}).then(() => {
-        //   self.send('closeModal');
-        // });
-      });
     });
   },
 
@@ -442,36 +464,13 @@ export default Component.extend({
     });
   },
 
-  setupDashboardCanvas() {
-    let dashboardView = document.getElementById('dashboardView');
-    let objectGrid = document.getElementById('objectGrid-print')
-    let viewHeight = dashboardView.clientHeight
-
-    let objects = Array.from(objectGrid.children);
-
-    // create page from objects
-    let pageHeight = 0;
-    let page = [];
-
-    while (pageHeight <= 1700) {
-      objects.forEach(object => {
-        pageHeight += object.clientHeight
-        if (pageHeight <= 1700) {
-          page.push(object)
-        }
-      });
-    }
-
-    let lastObject = page[page.length - 1];
-    let domPosition = lastObject.offsetHeight + lastObject.offsetTop
-
-    console.log(viewHeight)
-
-    return html2canvas(dashboardView, {
+  setupDashboardCanvas(canvasY) {
+    return html2canvas(document.getElementById("dashboardView"), {
       // windowWidth: 2200,
       // windowHeight: 1700,
-      // width: 2200,
-      // height: 1700
+      width: 2200,
+      height: 1700,
+      y: canvasY
     });
   },
 

@@ -58,7 +58,7 @@
   </div>
 </div>
 
-{{#malartu-visually-hidden}}
+
 <div class="dashboardView">
   {{#if loaded}}
     <div class="objectGrid" id="objectGrid">
@@ -80,7 +80,7 @@
   {{/if}}
 </div>
 
-
+{{#malartu-visually-hidden}}
   <div class="dashboardCoverPage print" id="coverView">
     {{#malartu-card sectioned=true}}
       {{#malartu-stack vertical=true distribution="center"}}
@@ -93,12 +93,14 @@
       {{/malartu-stack}}
     {{/malartu-card}}
   </div>
-  {{/malartu-visually-hidden}}
+{{/malartu-visually-hidden}}
+  
+{{#malartu-visually-hidden}}
   <div class="dashboardView print" id="dashboardView">
     {{#if loaded}}
       <div class="objectGrid" id="objectGrid-print">
-        {{#each dashboard.objects as |object| ~}}
-          {{dashboard/object-view
+        {{#each dashboard.objects as |object| ~}}<!--
+      -->{{dashboard/object-view
             print=true
             object=object
             mode=mode
@@ -107,12 +109,12 @@
             editingCell=editingCell
             editingObject=editingObject
             editCell=(action "editCell")
-            editObject=(action "editObject")}}
-        {{~/each}}
+            editObject=(action "editObject")}}<!--
+      -->{{~/each}}
       </div>
     {{/if}}
   </div>
-
+{{/malartu-visually-hidden}}
 
 {{#malartu-modal
   open=showPdfModal
