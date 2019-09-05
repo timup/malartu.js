@@ -58,6 +58,10 @@ export function assetHelper(params, hash) {
       return '/assets/images/naturalpathbookkeeping.png';
     case 'totallybooked':
       return '/assets/images/totallybooked.png';
+    case 'peterfreuler':
+      return '/assets/images/peterfreuler.png';
+    case 'resultscfo':
+      return '/assets/images/resultscfo.png';
   }
   return '';
 }
