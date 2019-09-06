@@ -40,20 +40,20 @@
 
   &.print {
     width: 2100px !important;
+
     .objectGrid {
       
-      &:after {
-        clear: both;
-        content: "";
-        display: block;
-      }
       .malartuObject {
-        // break-after: avoid;
-        // break-before: page;
-        break-inside: avoid;
+        page-break-inside: avoid;
+        // display: block;
+        // float: none;
 
         .objectPrintWrapper {
-          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        &.pageBreak {
+          page-break-before: always;
         }
 
         &:after {
@@ -61,6 +61,12 @@
           content: "";
           display: block;
         }
+      }
+
+      &:after {
+        clear: both;
+        content: "";
+        display: block;
       }
     }
   }

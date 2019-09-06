@@ -264,7 +264,8 @@
   {{else}} <!-- Text -->
     {{text-editor
       text=object.text
-      handleChange=(action (action "setField" "text"))
+      pageBreak=object.pageBreak
+      handleChange=(action "setField")
     }}
   {{/if}}
 

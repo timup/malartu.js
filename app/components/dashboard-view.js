@@ -416,9 +416,13 @@ export default Component.extend({
     let options = {
       margin: 0.25,
       filename: `${this.dashboard.name}.pdf`,
-      pagebreak: { mode: ["avoid-all", "css", "legacy"] },
+      pagebreak: {
+        // mode: "css",
+        before: ".pageBreak",
+        avoid: [".malartuObject", ".objectPrintWrapper"],
+      },
       image: { type: "jpeg" },
-      html2canvas: { width: 2200 },
+      // html2canvas: { width: 2200, windowHeight: 1700 },
       jsPDF: { unit: "in", format: "letter", orientation: "landscape" }
     };
 
@@ -429,13 +433,16 @@ export default Component.extend({
 
     // give it a lil prgoress
     this.set("pdfProgress", 25);
-  
+
     let progressMultiplier = 0.7;
 
     let progressInterval = setInterval(function() {
-      let progress = (pdfPromise.progress.val / pdfPromise.progress.n) * 100 * progressMultiplier;
+      let progress =
+        (pdfPromise.progress.val / pdfPromise.progress.n) *
+        100 *
+        progressMultiplier;
       self.set("pdfProgress", progress);
-      progressMultiplier += 0.1
+      progressMultiplier += 0.1;
     }, 100);
 
     pdfPromise

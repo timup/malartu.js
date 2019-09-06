@@ -58,6 +58,7 @@
   </div>
 </div>
 
+{{#malartu-visually-hidden}}
 <div class="dashboardView">
   {{#if loaded}}
     <div class="objectGrid" id="objectGrid">
@@ -78,8 +79,9 @@
     Loading...
   {{/if}}
 </div>
+{{/malartu-visually-hidden}}
   
-{{#malartu-visually-hidden}}
+{{!-- {{#malartu-visually-hidden}} --}}
   <div class="dashboardView print" id="dashboardView">
     <div class="dashboardCoverPage" id="coverView">
         {{#malartu-stack vertical=true distribution="center"}}
@@ -108,7 +110,7 @@
       </div>
     {{/if}}
   </div>
-{{/malartu-visually-hidden}}
+{{!-- {{/malartu-visually-hidden}} --}}
 
 {{#malartu-modal
   open=showPdfModal

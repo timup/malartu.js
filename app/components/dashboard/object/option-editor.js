@@ -184,6 +184,8 @@ export default Component.extend({
   },
 
   saveField: function(field, value) {
+    console.log(field)
+    console.log(value)
     var sid = this.get("dashboard.sid");
     var object = {};
     object[field] = value;

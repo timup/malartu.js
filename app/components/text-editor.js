@@ -4,16 +4,22 @@ import { computed } from '@ember/object';
 
 export default Component.extend({
   random: service(),
+
   contentID: computed(function() {
     return this.random.hex(10);
   }),
+
   actions: {
     onChange: function(text) {
-      this.handleChange(text.replace(/\n/g, ''));
+      this.handleChange("text", text.replace(/\n/g, ''));
     },
     onSelect: function() {
       var content = document.getElementById(this.contentID);
-      this.handleChange(content.innerHTML.replace(/\n/g, ''));
+      this.handleChange("text", content.innerHTML.replace(/\n/g, ''));
     },
+    handleBreakCheck() {
+      this.toggleProperty("pageBreak");
+      this.handleChange("pageBreak", this.pageBreak);
+    }
   }
 });
