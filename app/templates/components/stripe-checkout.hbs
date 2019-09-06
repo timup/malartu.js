@@ -11,7 +11,7 @@
         </div>
         <div class="Malartu-TextField__Backdrop"></div>
       </div>
-      
+
       <!-- Used to display form errors. -->
       <div id="card-errors" role="alert" class="Malartu-InlineError"></div>
 
@@ -35,7 +35,8 @@
     loading=loading
     onClick=(action "checkout")
     primary=true
-    text="Subscribe"
+    text=checkoutCall
+    id="stripeCheckout"
   }}
 {{/malartu-card}}
 

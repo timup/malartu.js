@@ -19,6 +19,9 @@ export default Controller.extend({
         this.get("toast").toast({response: e});
       });
     },
+    toggleBilling: function() {
+      this.set("showBilling", !this.showBilling);
+    },
     upload: function(target) {
       var formData = new FormData();
       formData.append("file", target.files[0]);

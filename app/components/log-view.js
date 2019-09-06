@@ -28,8 +28,7 @@ export default Component.extend({
       var viewing = 5;
       if(response.logs.length < viewing) { viewing = response.logs.length; }
       this.set("viewing", viewing);
-    }, (e)=> {
-      this.get("toast").toast({response: e});
+    }, ()=> {
     });
   },
   actions: {

@@ -16,8 +16,7 @@ export default Component.extend({
   fetchLogs: function() {
     this.get("ajax").request("/i2/logs?class="+this.get("class")+"&action="+this.get("action")).then((response) => {
       this.set("logs", response.logs);
-    }, (e)=> {
-      this.get("toast").toast({response: e});
+    }, ()=> {
     });
   },
   stats: computed("logs.length", function() {
