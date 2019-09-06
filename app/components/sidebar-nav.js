@@ -4,6 +4,7 @@ import { later } from '@ember/runloop';
 
 export default Component.extend({
   user: service(),
+  windowView: service(),
   didInsertElement: function() {
     var sideBar = this;
     later((function() { sideBar.keyBindings(); }), 2000);

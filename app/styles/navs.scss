@@ -9,7 +9,7 @@ nav.navBar {
   left: 0px;
   // padding: 15px 2%; // no padding so other elements don't have to deal with it
   left: $sidebarWidth;
-  width: 100%;
+  width: calc(100% - #{$sidebarWidth});
   &.sidebarSubNav-open {
     left: $sidebarWidth + $subNavWidth;
     width: calc(100% - #{$sidebarWidth} - #{$subNavWidth});

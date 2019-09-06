@@ -5,6 +5,7 @@ import { set } from '@ember/object';
 export default Component.extend({
   ajax: service(),
   router: service(),
+  toast: service(),
   user: service(),
   loaded: false,
   didInsertElement: function() {
@@ -30,7 +31,10 @@ export default Component.extend({
     makePublic: function(isPublic) {
       var path = "/i2/dashboards/"+this.get("model.sid")+"/snapshots/"+this.get("model.id");
       this.get("ajax").put(path, {snapshot: {public: isPublic}}).then((response) => {
+        var state = "private";
+        if (response.snapshot.public) { state = "public"; }
         set(this.get("snapshot"), "public", response.snapshot.public);
+        this.get('toast').toast({message: "Made " + state});
       }, ()=> {
       });
     },
