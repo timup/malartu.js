@@ -4,6 +4,8 @@ import { computed, observer, set } from "@ember/object";
 import { later } from "@ember/runloop";
 import html2pdf from "html2pdf.js";
 
+const pdfDownload = "/assets/images/download.svg";
+
 export default Component.extend({
   ajax: service(),
 
@@ -26,6 +28,10 @@ export default Component.extend({
   dashboardCanvases: null,
 
   loaded: false,
+
+  pdfDownload,
+
+  pdfProgress: 0,
 
   showPermissions: false,
 
@@ -415,99 +421,37 @@ export default Component.extend({
       html2canvas: { width: 2200 },
       jsPDF: { unit: "in", format: "letter", orientation: "landscape" }
     };
-    this.set("pdfProgress", 0)
-    // New Promise-based usage:
+
     let pdfPromise = html2pdf()
       .set(options)
       .from(dashboard)
-      .save()
+      .save();
+
+    // give it a lil prgoress
+    this.set("pdfProgress", 25);
+  
+    let progressMultiplier = 0.7;
 
     let progressInterval = setInterval(function() {
-      let progress = (pdfPromise.progress.val / pdfPromise.progress.n) * 100;
-      self.set("pdfProgress", progress)
+      let progress = (pdfPromise.progress.val / pdfPromise.progress.n) * 100 * progressMultiplier;
+      self.set("pdfProgress", progress);
+      progressMultiplier += 0.1
     }, 100);
 
-    pdfPromise.then(() => {
-      let progress = (pdfPromise.progress.val / pdfPromise.progress.n) * 100;
-      self.set("pdfProgress", progress)
-    }).finally(() => {
-      let progress = (pdfPromise.progress.val / pdfPromise.progress.n) * 100;
-      self.set("pdfProgress", progress)
-      clearInterval(progressInterval);
+    pdfPromise
+      .then(() => {
+        let progress = (pdfPromise.progress.val / pdfPromise.progress.n) * 100;
+        self.set("pdfProgress", progress);
+      })
+      .finally(() => {
+        let progress = (pdfPromise.progress.val / pdfPromise.progress.n) * 100;
+        self.set("pdfProgress", progress);
+        clearInterval(progressInterval);
 
-      setTimeout(function() {
-        self.set('showPdfModal', false)
-      }, 1000);
-      
-    })
-
-    // let self = this;
-    // this.set('showPdfModal', true)
-
-    // this.setupCoverCanvas().then(canvas => {
-    //   self.set("coverCanvas", canvas);
-    //   let pdf = new jsPDF("landscape", "in", "letter");
-    //   pdf.addImage(
-    //     self.coverCanvas.toDataURL("image/png"),
-    //     "PNG", 0, 0, 11, 8.5
-    //   );
-
-    //   let dashboardView = document.getElementById('dashboardView');
-    //   let objectGrid = document.getElementById('objectGrid-print');
-    //   let objects = Array.from(objectGrid.children);
-
-    //   let totalHeight = dashboardView.clientHeight;
-    //   let pages = Math.ceil(totalHeight / 1700);
-
-    //   let promises = [];
-    //   for (var i = 1; i <= pages; i++) {
-    //     promises.push(this.setupDashboardCanvas((1700 * i) - 1700))
-    //   }
-
-    //   console.log(promises);
-
-    //   Promise.all(promises).then(function(canvases){
-    //     console.log(canvases)
-    //     canvases.forEach(function(canvas, index) {
-    //       pdf.addPage("letter", "landscape");
-    //       pdf.setPage(index + 2);
-    //       pdf.addImage(
-    //         canvas.toDataURL("image/png"),
-    //         "PNG", 0, 0, 11, 8.5
-    //       );
-    //     })
-    //     pdf.save("test.pdf", {returnPromise: true}).then(() => {
-    //       self.send('closeModal');
-    //     });
-    //   });
-
-    //
-    // pdf.addPage("letter", "landscape");
-    // pdf.setPage(2);
-    // pdf.addImage(
-    //   this.dashboardCanvas.toDataURL("image/png"),
-    //   "PNG", 0, 0, 11, 8.5
-    // );
-    // });
-  },
-
-  setupCoverCanvas() {
-    return html2canvas(document.getElementById("coverView"), {
-      // windowWidth: 1100,
-      // windowHeight: 850,
-      // width: 1100,
-      // height: 850
-    });
-  },
-
-  setupDashboardCanvas(canvasY) {
-    return html2canvas(document.getElementById("dashboardView"), {
-      // windowWidth: 2200,
-      // windowHeight: 1700,
-      width: 2200,
-      height: 1700,
-      y: canvasY
-    });
+        setTimeout(function() {
+          self.set("showPdfModal", false);
+        }, 1000);
+      });
   },
 
   scrollToObject: function(id, delay = 200) {

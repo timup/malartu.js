@@ -116,15 +116,14 @@
   sectioned=true
   title=false
 }}
-  {{#malartu-stack  
-    alignment="center"
-    distribution="center"
-    vertical=true
-  }}
-    
-    {{malartu-spinner}}
+  {{#malartu-stack  distribution="center"}}
+    <img class='pdfDownloadImage' src={{pdfDownload}} alt="">
+  {{/malartu-stack}}
+  <br />
+  {{malartu-progress-bar progress=pdfProgress}}
+  {{#malartu-stack  distribution="center"}}
     {{#malartu-text-container}}
-      {{pdfProgress}}
+      <br />
       {{#malartu-text-style tagName="em" variation="subdued"}}
         Generating {{dashboard.name}} PDF...
       {{/malartu-text-style}}
