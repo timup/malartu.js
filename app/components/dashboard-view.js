@@ -296,18 +296,20 @@ export default Component.extend({
         );
       this.set("editingCell", null);
     },
-    closeModal() {
-      this.set("showPdfModal", false);
+    closeModal(field) {
+      this.set(field, false);
+    },
+    confirmDeletion: function() {
+      this.set("showDeleteConfirmation", true);
     },
     delete: function() {
-      if (!confirm("Are you sure? This action can not be undone")) {
-        return true;
-      } else {
+      if (this.deleteName == this.dashboard.name){
         var sid = this.get("dashboard.sid");
         this.get("ajax")
           .delete("/i2/dashboards/" + sid)
           .then(
             () => {
+              this.get('toast').toast({message: "Deleted "+ this.deleteName});
               this.get("dashboards").remove(this.get("dashboard"));
               this.get("router").transitionTo("dashboard");
             },
@@ -315,6 +317,8 @@ export default Component.extend({
               console.warn(error);
             }
           );
+      }else{
+        this.get('toast').toast({message: "Please type the correct name"});
       }
     },
     doneEditingObject: function() {

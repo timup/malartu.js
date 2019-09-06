@@ -54,7 +54,7 @@
      --><a href="#" class="action" {{action "snapshot"}}>{{fa-icon "camera"}}</a>{{/if}}<!--
      -->{{#if (not-eq mode "edit")}}<a href="#" class="action" {{action "toggleSnapshots"}}>{{fa-icon "file" prefix="far"}}</a>{{/if}}<!--
      -->{{#if (and (eq mode "edit") user.user.admin)}}<a href="#" class="action" {{action "asTemplate"}}>{{fa-icon "stop"}}</a>{{/if}}<!--
-     -->{{#if (and (eq mode "edit") (view-helper "admin" view))}}<a href="#" class="action" {{action "delete"}}>{{fa-icon "trash"}}</a>{{/if}}
+     -->{{#if (and (eq mode "edit") (view-helper "admin" view))}}<a href="#" class="action" {{action "confirmDeletion"}}>{{fa-icon "trash"}}</a>{{/if}}
   </div>
 </div>
 <div class="dashboardView">
@@ -113,11 +113,10 @@
 
 {{#malartu-modal
   open=showPdfModal
-  onClose=(action "closeModal")
+  onClose=(action "closeModal" "showPdfModal")
   sectioned=true
-  title=false
 }}
-  {{#malartu-stack  
+  {{#malartu-stack
     alignment="center"
     distribution="center"
     vertical=true
@@ -129,4 +128,30 @@
       {{/malartu-text-style}}
     {{/malartu-text-container}}
   {{/malartu-stack}}
+{{/malartu-modal}}
+
+{{#malartu-modal
+  sectioned=false
+  title="Confirm Dashboard Deletion"
+  open=showDeleteConfirmation
+  onClose=(action "closeModal" "showDeleteConfirmation")
+  primaryAction=(hash
+    destructive=true
+    text="Confirm"
+    onAction=(action "delete")
+  )
+  secondaryActions=(array
+    (hash
+      text="Cancel"
+      onAction=(action "closeModal" "showDeleteConfirmation")
+    )
+  )
+  as |modal|
+}}
+  {{#modal.section}}
+    {{#malartu-text-container}}
+      Type "{{dashboard.name}}" to confirm the dashboard deletion:
+      {{input type="text" value=deleteName class="malartu-input full"}}
+    {{/malartu-text-container}}
+  {{/modal.section}}
 {{/malartu-modal}}
