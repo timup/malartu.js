@@ -2,7 +2,9 @@ import Component from "@ember/component";
 import { inject as service } from "@ember/service";
 import { computed, observer, set } from "@ember/object";
 import { later } from "@ember/runloop";
+
 import html2pdf from "html2pdf.js";
+import moment from "moment";
 
 const pdfDownload = "/assets/images/download.svg";
 
@@ -29,11 +31,15 @@ export default Component.extend({
 
   dashboardCanvases: null,
 
+  dateNow: moment().format("DD MMMM, YYYY"),
+
   loaded: false,
 
   pdfDownload,
 
   pdfProgress: 0,
+
+  reportFooterDisclaimer: "This is the default disclaimer text",
 
   showPermissions: false,
 
@@ -63,6 +69,12 @@ export default Component.extend({
 
   dashboardChange: observer("sid", function() {
     this.fetchDashboard();
+  }),
+
+  brandImage: computed("user.account", function() {
+    if (this.user.account) {
+      return this.user.account.logo;
+    }
   }),
 
   stepsBy: computed("steps.length", "editingObject", function() {
@@ -412,35 +424,60 @@ export default Component.extend({
   },
 
   createDashboardPdf() {
-    // let dashboardHtml = document.getElementById("dashboardView");
-    // let pdf = this.pdf.fromHtml(dashboardHtml);
-
-    // console.log(pdf);
-
     let self = this;
     this.set("showPdfModal", true);
     let dashboard = document.getElementById("dashboardView");
     let options = {
-      margin: 0.25,
-      filename: `${this.dashboard.name}.pdf`,
+      margin: [0.5, 0.375, 0.5, 0.375],
+      filename: `${self.dashboard.name} - ${self.user.account.name}.pdf`,
       pagebreak: {
-        // mode: ["avoid-all", "css", "legacy"],
         mode: ["legacy"]
-        // before: [".pageBreak"],
-        // avoid: [".malartuObject"]
       },
       image: { type: "jpeg" },
-      html2canvas: { width: 2112 },
+      html2canvas: { useCORS: true, width: 2112 },
       jsPDF: {
         unit: "in",
         format: "letter",
         orientation: "landscape"
-      },
+      }
     };
 
     let pdfPromise = html2pdf()
       .set(options)
       .from(dashboard)
+      .toPdf()
+      .get("pdf")
+      .then(function(pdf) {
+        let totalPages = pdf.internal.getNumberOfPages();
+
+        for (var i = 1; i <= totalPages; i++) {
+          // skip cover page
+          if (i === 1) { continue; }
+          pdf.setPage(i);
+          pdf.setTextColor(150);
+          pdf.setDrawColor(180);
+          pdf.setLineWidth(0.5/72); 
+          pdf.line(
+            0.375,
+            pdf.internal.pageSize.getHeight() - 0.45,
+            pdf.internal.pageSize.getWidth() - 0.375,
+            pdf.internal.pageSize.getHeight() - 0.45,
+            'S' 
+          )
+          pdf.setFontSize(8);
+          pdf.text(
+            "Page " + i + " of " + totalPages,
+            pdf.internal.pageSize.getWidth() - 0.375,
+            pdf.internal.pageSize.getHeight() - 0.25,
+            'right'
+          );
+          pdf.text(
+            self.reportFooterDisclaimer,
+            0.375,
+            pdf.internal.pageSize.getHeight() - 0.25
+          )
+        }
+      }).catch (function(error){console.log(error)})
       .save();
 
     // give it a lil prgoress
@@ -470,6 +507,9 @@ export default Component.extend({
         setTimeout(function() {
           self.set("showPdfModal", false);
         }, 1000);
+      })
+      .catch(function(error) {
+        console.log(error);
       });
   },
 

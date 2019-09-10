@@ -58,6 +58,7 @@
   </div>
 </div>
 
+{{#malartu-visually-hidden}}
 <div class="dashboardView">
   {{#if loaded}}
     <div class="objectGrid" id="objectGrid">
@@ -78,17 +79,29 @@
     Loading...
   {{/if}}
 </div>
+{{/malartu-visually-hidden}} 
   
-{{#malartu-visually-hidden}}
+{{!-- {{#malartu-visually-hidden}} --}}
   <div class="dashboardView print" id="dashboardView">
-    <div class="dashboardCoverPage" id="coverView">
+    <div class="Malartu-DashboardCoverPage" id="coverView">
         {{#malartu-stack vertical=true distribution="center"}}
-          {{malartu-display-text text=dashboard.name size="extraLarge"}}
-          {{#malartu-display-text size="large"}}
-            {{#malartu-text-style variation="subdued"}}
-              {{user.account.name}}
-            {{/malartu-text-style}}
-          {{/malartu-display-text}}
+          <img class="Malartu-DashboardCoverPage__brand" src={{brandImage}} />
+          <div class="Malartu-DashboardCoverPage__title">
+            {{#malartu-stack vertical=true distribution="center"}}
+              {{malartu-display-text text=user.account.name size="extraLarge"}}
+              {{#malartu-display-text size="large"}}
+                {{#malartu-text-style variation="subdued"}}
+                  {{dashboard.name}}
+                {{/malartu-text-style}}
+              {{/malartu-display-text}}
+            {{/malartu-stack}}
+          </div>
+          <hr />
+          <div class="Malartu-DashboardCoverPage__date">
+            {{#malartu-text-container}}
+              Prepared {{ dateNow }}
+            {{/malartu-text-container}}
+          </div>
         {{/malartu-stack}}
     </div>
     {{#if loaded}}
@@ -108,7 +121,7 @@
       </div>
     {{/if}}
   </div>
-{{/malartu-visually-hidden}}
+{{!-- {{/malartu-visually-hidden}} --}}
 
 {{#malartu-modal
   open=showPdfModal

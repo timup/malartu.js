@@ -49,21 +49,42 @@
   width: 100px;
 }
 
-.dashboardCoverPage {
+.Malartu-DashboardCoverPage {
   background: white;
-  height: 1700px !important;
+  height: 1632px !important;
+  padding: 0 2in;
 
   .Malartu-Card,
   .Malartu-Card__Section,
   .Malartu-Stack {
     height: 100%;
     background: white;
+  }
 
-    .Malartu-DisplayText {
-      margin-bottom: 50px;
-      transform: scale(2);
-      transform-origin: top left;
+  .Malartu-DashboardCoverPage__title {
+
+    .Malartu-DisplayText--sizeLarge {
+      font-size: 54px;
+      line-height: 64px;
     }
+    .Malartu-DisplayText--sizeExtraLarge {
+      font-size: 92px;
+      line-height: 102px;
+    }
+  }
+
+  hr {
+    border: 1px solid color("ink");
+  }
+
+  .Malartu-DashboardCoverPage__date {
+    font-size: font-size('display-medium');
+  }
+
+  img.Malartu-DashboardCoverPage__brand {
+    margin-bottom: 0.25in;
+    max-height: 200px;
+    max-width: 400px;
   }
 }
 

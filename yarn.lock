@@ -7081,7 +7081,7 @@ html2canvas@^1.0.0-alpha.12:
 
 html2pdf.js@timup/html2pdf.js#patch/page-break:
   version "0.9.1"
-  resolved "https://codeload.github.com/timup/html2pdf.js/tar.gz/75a973a6df4726227c643dfd50efd7847706898d"
+  resolved "https://codeload.github.com/timup/html2pdf.js/tar.gz/614f07d289fa1b97826db75511d3136529abdedc"
   dependencies:
     es6-promise "^4.2.5"
     html2canvas "^1.0.0-alpha.12"
@@ -8636,7 +8636,7 @@ mktemp@~0.4.0:
   resolved "https://registry.yarnpkg.com/mktemp/-/mktemp-0.4.0.tgz#6d0515611c8a8c84e484aa2000129b98e981ff0b"
   integrity sha1-bQUVYRyKjITkhKogABKbmOmB/ws=
 
-moment@^2.17.1, moment@^2.18.0:
+moment@^2.17.1, moment@^2.18.0, moment@^2.24.0:
   version "2.24.0"
   resolved "https://registry.yarnpkg.com/moment/-/moment-2.24.0.tgz#0d055d53f5052aa653c9f6eb68bb5d12bf5c2b5b"
   integrity sha512-bV7f+6l2QigeBBZSM/6yTNq4P2fNpSWj/0e7jQcy87A8e7o2nAfP/34/2ky5Vw4B9S446EtIhodAzkFCcR4dQg==
