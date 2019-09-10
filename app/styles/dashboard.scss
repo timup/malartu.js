@@ -28,7 +28,7 @@
   }
 }
 
-.dashboardView{
+.dashboardView {
   margin-left: calc(#{$containerPadding} - 5px);
   margin-right: calc(#{$containerPadding} - 5px);
   padding-bottom: 55px;
@@ -39,36 +39,9 @@
   }
 
   &.print {
-    width: 2100px !important;
-
-    .objectGrid {
-      
-      .malartuObject {
-        page-break-inside: avoid;
-        // display: block;
-        // float: none;
-
-        .objectPrintWrapper {
-          page-break-inside: avoid;
-        }
-
-        &.pageBreak {
-          page-break-before: always;
-        }
-
-        &:after {
-          clear: both;
-          content: "";
-          display: block;
-        }
-      }
-
-      &:after {
-        clear: both;
-        content: "";
-        display: block;
-      }
-    }
+    width: 2112px !important;
+    padding: 0;
+    margin: 0;
   }
 }
 

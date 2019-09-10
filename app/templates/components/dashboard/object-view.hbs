@@ -1,41 +1,44 @@
-<div class="malartuObject {{object.kind}} mode-{{mode}} size-{{object.size}} {{if (eq editingObject.id objectId) 'editingObject'}} {{if object.pageBreak "pageBreak"}}" id="{{objectId}}" data-id={{objectId}}>
+{{#if object.pageBreak}}
+  <div class="html2pdf__page-break"></div>
+{{/if}}
+<div class="malartuObject {{object.kind}} mode-{{mode}} size-{{object.size}} {{if (eq editingObject.id objectId) 'editingObject'}}" id="{{objectId}}" data-id={{objectId}}>
   {{#if (eq mode "edit")}}
     <a href="#" class="edit" style="color: {{user.theme.html.primary}}" {{action "editObject" objectId}}>{{fa-icon "pencil-alt"}}</a>
   {{/if}}
   {{#if (not-eq object.kind "text")}}
-    <div class="{{if print "objectPrintWrapper"}}">
-      <h4>{{object.name}}</h4>
-      <div class="displayPeriod">
-        {{#if object.showDates}}
-          {{date-helper (get (get data "dates") 0) object}} -
-          {{date-helper (get (get data "dates") (math-helper (get (get data "dates") "length") 1 operator="-")) object}}
-        {{else}}
-          {{period-helper period=object.period}}
-        {{/if}}
-      </div>
 
-      {{#if (gt object.rows.length 0)}}
-        {{!show when data is loaded or a sheet without cells}}
-        {{#if (or data (and (eq object.kind "sheet") (eq object.cells.length 0)))}}
-          {{#if (eq object.kind "sheet")}}
-            {{!Sheets can load to be able to add cells}}
-            {{dashboard/object/sheet-view object=object objectData=data mode=mode editingCell=editingCell editCell=(action "editCell")}}
-          {{else if (eq object.kind "table")}}
-            {{dashboard/object/table-view object=object objectData=data}}
-          {{else if (or (eq object.kind "bar") (eq object.kind "line") (eq object.kind "stacked") (eq object.kind "pie") (eq object.kind "scatter"))}}
-            {{dashboard/object/chart-view object=object objectData=data print=print}}
-          {{else if (eq object.kind "number")}}
-            {{dashboard/object/number-view object=object objectData=data}}
-          {{else}}
-            {{animations/malartu-u}}
-          {{/if}}
+    <h4>{{object.name}}</h4>
+    <div class="displayPeriod">
+      {{#if object.showDates}}
+        {{date-helper (get (get data "dates") 0) object}} -
+        {{date-helper (get (get data "dates") (math-helper (get (get data "dates") "length") 1 operator="-")) object}}
+      {{else}}
+        {{period-helper period=object.period}}
+      {{/if}}
+    </div>
+
+    {{#if (gt object.rows.length 0)}}
+      {{!show when data is loaded or a sheet without cells}}
+      {{#if (or data (and (eq object.kind "sheet") (eq object.cells.length 0)))}}
+        {{#if (eq object.kind "sheet")}}
+          {{!Sheets can load to be able to add cells}}
+          {{dashboard/object/sheet-view object=object objectData=data mode=mode editingCell=editingCell editCell=(action "editCell")}}
+        {{else if (eq object.kind "table")}}
+          {{dashboard/object/table-view object=object objectData=data}}
+        {{else if (or (eq object.kind "bar") (eq object.kind "line") (eq object.kind "stacked") (eq object.kind "pie") (eq object.kind "scatter"))}}
+          {{dashboard/object/chart-view object=object objectData=data print=print}}
+        {{else if (eq object.kind "number")}}
+          {{dashboard/object/number-view object=object objectData=data}}
         {{else}}
           {{animations/malartu-u}}
         {{/if}}
       {{else}}
-        No Rows added
+        {{animations/malartu-u}}
       {{/if}}
-    </div>
+    {{else}}
+      No Rows added
+    {{/if}}
+
   {{else}}
     {{!Text}}
     {{{object.text}}}

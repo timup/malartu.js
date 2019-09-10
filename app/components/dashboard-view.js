@@ -11,6 +11,8 @@ export default Component.extend({
 
   dashboards: service(),
 
+  pdf: service("pdf-service"),
+
   router: service(),
 
   spacer: service(),
@@ -410,6 +412,11 @@ export default Component.extend({
   },
 
   createDashboardPdf() {
+    // let dashboardHtml = document.getElementById("dashboardView");
+    // let pdf = this.pdf.fromHtml(dashboardHtml);
+
+    // console.log(pdf);
+
     let self = this;
     this.set("showPdfModal", true);
     let dashboard = document.getElementById("dashboardView");
@@ -417,13 +424,18 @@ export default Component.extend({
       margin: 0.25,
       filename: `${this.dashboard.name}.pdf`,
       pagebreak: {
-        // mode: "css",
-        before: ".pageBreak",
-        avoid: [".malartuObject", ".objectPrintWrapper"],
+        // mode: ["avoid-all", "css", "legacy"],
+        mode: ["legacy"]
+        // before: [".pageBreak"],
+        // avoid: [".malartuObject"]
       },
       image: { type: "jpeg" },
-      // html2canvas: { width: 2200, windowHeight: 1700 },
-      jsPDF: { unit: "in", format: "letter", orientation: "landscape" }
+      html2canvas: { width: 2112 },
+      jsPDF: {
+        unit: "in",
+        format: "letter",
+        orientation: "landscape"
+      },
     };
 
     let pdfPromise = html2pdf()
