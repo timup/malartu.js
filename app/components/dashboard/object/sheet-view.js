@@ -20,8 +20,11 @@ export default Component.extend({
           return c.id == data.id;
         })[0];
         if(cell){
-          var nth = Math.pow(10, (component.object.decimalPlaces || 0));
-          totals[cell.column_id] = Math.round((data.values[0].value + totals[cell.column_id]) * nth) / nth;
+          var row =  this.object.rows.filter(function(r) { return cell.row_id == r.id; })[0];
+          if(row) {
+            var nth = Math.pow(10, (component.object.decimalPlaces || 0));
+            totals[cell.column_id] = Math.round((data.values[0].value + totals[cell.column_id]) * nth) / nth;
+          }
         }
       }
     }
