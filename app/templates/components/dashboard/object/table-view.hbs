@@ -1,8 +1,10 @@
 <div class="malartuTable striped dynamic">
   <div class="tableFrozen">
-    <div class="malartuRow title">
-      <div class="malartuColumn"></div>
-    </div>
+    {{#if (not object.hideLabels)}}
+      <div class="malartuRow title">
+        <div class="malartuColumn"></div>
+      </div>
+    {{/if}}
     {{#if object.budget}}
       <div class="malartuRow title">
         <div class="malartuColumn"></div>
