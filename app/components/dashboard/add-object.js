@@ -11,14 +11,20 @@ export default Component.extend({
   steps: [{name: "Browse", url: "/i2/dashboard/elements"}],
   didInsertElement: function() {
     var latestStep = this.steps[this.steps.length - 1];
-    this.get("ajax").request(latestStep.url).then((response) => {
-      var elements = this.elementsFrom(response);
-      this.set("elements", elements);
-      latestStep.elements = elements;
-      this.set("step", latestStep);
-      this.setSpacerHeight();
-    }, ()=> {
-    });
+    this.set("elements", latestStep.elements);
+    this.set("step", latestStep);
+    this.setSpacerHeight();
+    if(!this.elements || this.elements.length == 0){
+      this.get("ajax").request(latestStep.url).then((response) => {
+        var elements = this.elementsFrom(response);
+        this.set("elements", elements);
+        latestStep.elements = elements;
+        this.set("elements", latestStep.elements);
+        this.set("step", latestStep);
+        this.setSpacerHeight();
+      }, ()=> {
+      });
+    }
   },
   elementsFrom: function(response) {
     return response.elements || response.schedules ||
@@ -133,14 +139,14 @@ export default Component.extend({
               custom: f.type == "custom",
               user_defined: f.type == "user_defined",
             };
-            if(e.custom){
+            if(e.custom || e.grouping){
               e.url = "/i2/custom_metrics/"+f.id;
             }else{
               e.kind = f.type;
             }
             return e;
           });
-          var step = {name: element.name, elements: elements};
+          var step = {url: "/i2/custom_metrics/"+element.id, name: element.name, elements: elements};
           this.set("step", step);
           this.get("steps").pushObject(step);
           this.set("elements", elements);

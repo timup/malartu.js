@@ -191,9 +191,9 @@ export default Component.extend({
     object[field] = value;
     var data = { object: object };
     var overrides = ["alignment", "barType", "decimalPlaces", "lineType", "numberType", "showGoal", "nextTo"];
+    var bincr = this.get("object.display_increment");
+    var bperiod = this.get("object.period");
     this.get('ajax').put('/i2/dashboards/'+sid+'/objects/'+this.get("object.id"), data).then((response) => {
-      var bincr = this.get("object.display_increment");
-      var bperiod = this.get("object.period");
       // Reload Metrics
       if(bincr != response.object.display_increment ||
          bperiod != response.object.period ||

@@ -52,6 +52,16 @@ export function assetHelper(params, hash) {
       return '/assets/images/kervello.png';
     case 'neilspangler':
       return '/assets/images/neilspangler.png';
+    case 'beanlogix':
+      return '/assets/images/beanlogix.png';
+    case 'naturalpathbookkeeping':
+      return '/assets/images/naturalpathbookkeeping.png';
+    case 'totallybooked':
+      return '/assets/images/totallybooked.png';
+    case 'peterfreuler':
+      return '/assets/images/peterfreuler.png';
+    case 'resultscfo':
+      return '/assets/images/resultscfo.png';
   }
   return '';
 }
