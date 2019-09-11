@@ -1,4 +1,4 @@
-{{#if object.pageBreak}}
+{{#if (or object.pageBreak (eq index 0))}}
   <div class="html2pdf__page-break"></div>
 {{/if}}
 <div class="malartuObject {{object.kind}} mode-{{mode}} size-{{object.size}} {{if (eq editingObject.id objectId) 'editingObject'}}" id="{{objectId}}" data-id={{objectId}}>

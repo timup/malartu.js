@@ -51,8 +51,11 @@
 
 .Malartu-DashboardCoverPage {
   background: white;
-  height: 1632px !important;
-  padding: 0 2in;
+  display: flex;
+  height: 1545px !important;
+  overflow: hidden;
+  padding-right: 2in;
+  position: relative;
 
   .Malartu-Card,
   .Malartu-Card__Section,
@@ -85,6 +88,12 @@
     margin-bottom: 0.25in;
     max-height: 200px;
     max-width: 400px;
+  }
+
+  .Malartu-DashboardCoverPage__art {
+    width: 200px;
+    height: 1544px;
+    margin-right: 1.5in;
   }
 }
 

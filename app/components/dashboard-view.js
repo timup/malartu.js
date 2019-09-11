@@ -5,6 +5,7 @@ import { later } from "@ember/runloop";
 
 import html2pdf from "html2pdf.js";
 import moment from "moment";
+import Trianglify from "trianglify";
 
 const pdfDownload = "/assets/images/download.svg";
 
@@ -74,6 +75,35 @@ export default Component.extend({
   brandImage: computed("user.account", function() {
     if (this.user.account) {
       return this.user.account.logo;
+    }
+  }),
+
+  coverPageArt: computed("theme", function() {
+    return Trianglify({
+      width: 200,
+      height: 1545,
+      x_colors: [
+        this.theme.primary, 
+        this.theme.secondary, 
+        ...(this.theme.tertiary ? [this.theme.tertiary] : [])],
+      y_colors: [
+        this.theme.primary, 
+        this.theme.secondary, 
+        ...(this.theme.tertiary ? [this.theme.tertiary] : [])]
+    }).png();
+  }),
+
+  coverPageArtStyle: computed("coverPageArt", "theme", function() {
+    return Ember.String.htmlSafe(`
+      background-image: url("${this.coverPageArt}");
+    `);
+  }),
+
+  theme: computed("user.theme", function() {
+    return {
+      primary: this.user.theme.primary || '5d9d3c',
+      secondary: this.user.theme.secondary || '88bf4a',
+      tertiary: this.user.theme.tertiary || null
     }
   }),
 

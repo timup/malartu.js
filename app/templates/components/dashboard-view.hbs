@@ -84,6 +84,7 @@
 {{!-- {{#malartu-visually-hidden}} --}}
   <div class="dashboardView print" id="dashboardView">
     <div class="Malartu-DashboardCoverPage" id="coverView">
+        <div class="Malartu-DashboardCoverPage__art" style={{coverPageArtStyle}}></div>
         {{#malartu-stack vertical=true distribution="center"}}
           <img class="Malartu-DashboardCoverPage__brand" src={{brandImage}} />
           <div class="Malartu-DashboardCoverPage__title">
@@ -106,8 +107,9 @@
     </div>
     {{#if loaded}}
       <div class="objectGrid" id="objectGrid-print">
-        {{#each dashboard.objects as |object| ~}}<!--
+        {{#each dashboard.objects as |object index| ~}}<!--
       -->{{dashboard/object-view
+            index=index
             print=true
             object=object
             mode=mode

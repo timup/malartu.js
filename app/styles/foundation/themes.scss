@@ -1,0 +1,147 @@
+//
+$color-palet-0-1: rgba(104,159,56,1); $color-palet-0-1-opacity: rgba(104,159,56,0.5);
+$color-palet-0-2: rgba(0,121,107,1); $color-palet-0-2-opacity: rgba(0,121,107,0.5);
+$color-palet-0-3: rgba(2,136,209,1); $color-palet-0-3-opacity: rgba(2,136,209,0.5);
+$color-palet-0-4: rgba(48,63,159,1); $color-palet-0-4-opacity: rgba(48,63,159,0.5);
+$color-palet-0-5: rgba(123,31,162,1); $color-palet-0-5-opacity: rgba(123,31,162,0.5);
+$color-palet-0-6: rgba(211,47,47,1); $color-palet-0-6-opacity: rgba(211,47,47,0.5);
+$color-palet-0-7: rgba(245,124,0,1); $color-palet-0-7-opacity: rgba(245,124,0,0.5);
+$color-palet-0-8: rgba(251,192,45,1); $color-palet-0-8-opacity: rgba(251,192,45,0.5);
+//
+$color-palet-1-1: rgba(255,205,210,1);
+$color-palet-1-2: rgba(225,190,231,1);
+$color-palet-1-3: rgba(197,202,233,1);
+$color-palet-1-4: rgba(179,229,252,1);
+$color-palet-1-5: rgba(178,223,219,1);
+$color-palet-1-6: rgba(220,237,200,1);
+$color-palet-1-7: rgba(255,236,179,1);
+$color-palet-1-8: rgba(255,204,188,1);
+//
+
+// Backgrounds
+.palet-0-background, .palet--background, .palet-undefined-background { background-color: $color-palet-0-1; fill: $color-palet-0-1 } //default
+.palet-1-background { background-color: $color-palet-0-1; fill: $color-palet-0-1 }
+
+.palet-2-background { background-color: $color-palet-0-2; fill: $color-palet-0-2 }
+.palet-3-background { background-color: $color-palet-0-3; fill: $color-palet-0-3 }
+.palet-4-background { background-color: $color-palet-0-4; fill: $color-palet-0-4 }
+.palet-5-background { background-color: $color-palet-0-5; fill: $color-palet-0-5 }
+.palet-6-background { background-color: $color-palet-0-6; fill: $color-palet-0-6 }
+.palet-7-background { background-color: $color-palet-0-7; fill: $color-palet-0-7 }
+.palet-8-background { background-color: $color-palet-0-8; fill: $color-palet-0-8 }
+//11
+.palet-11-background, .btn.palet-11-background{ background-color: $color-palet-1-1; fill: $color-palet-1-1 }
+
+.mbtn{
+  &.palet-0-background, &.palet--background, &.palet-undefined-background { background-color: $color-palet-0-1; fill: $color-palet-0-1 } //default
+  &.palet-1-background { background-color: $color-palet-0-1; fill: $color-palet-0-1 }
+
+  &.palet-2-background { background-color: $color-palet-0-2; fill: $color-palet-0-2 }
+  &.palet-3-background { background-color: $color-palet-0-3; fill: $color-palet-0-3 }
+  &.palet-4-background { background-color: $color-palet-0-4; fill: $color-palet-0-4 }
+  &.palet-5-background { background-color: $color-palet-0-5; fill: $color-palet-0-5 }
+  &.palet-6-background { background-color: $color-palet-0-6; fill: $color-palet-0-6 }
+  &.palet-7-background { background-color: $color-palet-0-7; fill: $color-palet-0-7 }
+  &.palet-8-background { background-color: $color-palet-0-8; fill: $color-palet-0-8 }
+}
+
+ // Opacity
+.palet-0-background-opacity, .palet--background-opacity, .palet-undefined-background-opacity { background-color: $color-palet-0-1-opacity; fill: $color-palet-0-1 } //defau-opacity;lt
+.palet-1-background-opacity { background-color: $color-palet-0-1-opacity; fill: $color-palet-0-1-opacity; }
+
+.palet-2-background-opacity { background-color: $color-palet-0-2-opacity; fill: $color-palet-0-2-opacity; }
+.palet-3-background-opacity { background-color: $color-palet-0-3-opacity; fill: $color-palet-0-3-opacity; }
+.palet-4-background-opacity { background-color: $color-palet-0-4-opacity; fill: $color-palet-0-4-opacity; }
+.palet-5-background-opacity { background-color: $color-palet-0-5-opacity; fill: $color-palet-0-5-opacity; }
+.palet-6-background-opacity { background-color: $color-palet-0-6-opacity; fill: $color-palet-0-6-opacity; }
+.palet-7-background-opacity { background-color: $color-palet-0-7-opacity; fill: $color-palet-0-7-opacity; }
+.palet-8-background-opacity { background-color: $color-palet-0-8-opacity; fill: $color-palet-0-8-opacity; }
+//11
+.palet-11-background-opacity, .btn.palet-11-background-opacity{ background-color: $color-palet-1-1; fill: $color-palet-1-1 }
+
+// Colors
+.palet-0-color ,.palet--color, .palet-undefined-color  { color: $color-palet-0-1; fill: $color-palet-0-1 } // default
+.palet-1-color { color: $color-palet-0-1; fill: $color-palet-0-1 }
+.palet-2-color { color: $color-palet-0-2; fill: $color-palet-0-2 }
+.palet-3-color { color: $color-palet-0-3; fill: $color-palet-0-3 }
+.palet-4-color { color: $color-palet-0-4; fill: $color-palet-0-4 }
+.palet-5-color { color: $color-palet-0-5; fill: $color-palet-0-5 }
+.palet-6-color { color: $color-palet-0-6; fill: $color-palet-0-6 }
+.palet-7-color { color: $color-palet-0-7; fill: $color-palet-0-7 }
+.palet-8-color { color: $color-palet-0-8; fill: $color-palet-0-8 }
+//11
+.palet-11-color { color: $color-palet-1-1; fill: $color-palet-1-1 }
+
+// Hovers
+.palet-0-color-hover:hover ,.palet--color-hover:hover { color: $color-palet-0-1; fill: $color-palet-0-1 } // default
+.palet-1-color-hover:hover { color: $color-palet-0-1; fill: $color-palet-0-1 }
+.palet-2-color-hover:hover { color: $color-palet-0-2; fill: $color-palet-0-2 }
+.palet-3-color-hover:hover { color: $color-palet-0-3; fill: $color-palet-0-3 }
+.palet-4-color-hover:hover { color: $color-palet-0-4; fill: $color-palet-0-4 }
+.palet-5-color-hover:hover { color: $color-palet-0-5; fill: $color-palet-0-5 }
+.palet-6-color-hover:hover { color: $color-palet-0-6; fill: $color-palet-0-6 }
+.palet-7-color-hover:hover { color: $color-palet-0-7; fill: $color-palet-0-7 }
+.palet-8-color-hover:hover { color: $color-palet-0-8; fill: $color-palet-0-8 }
+//11
+.palet-11-color-hover:hover { color: $color-palet-1-1; fill: $color-palet-1-1 }
+
+
+// Blockquotes
+// Colors
+.theme-0 ,.theme- { blockquote { border-left: 5px solid $color-palet-0-1; } }
+.theme-1 { blockquote { border-left: 5px solid $color-palet-0-1; } }
+.theme-2 { blockquote { border-left: 5px solid $color-palet-0-2; } }
+.theme-3 { blockquote { border-left: 5px solid $color-palet-0-3; } }
+.theme-4 { blockquote { border-left: 5px solid $color-palet-0-4; } }
+.theme-5 { blockquote { border-left: 5px solid $color-palet-0-5; } }
+.theme-6 { blockquote { border-left: 5px solid $color-palet-0-6; } }
+.theme-7 { blockquote { border-left: 5px solid $color-palet-0-7; } }
+.theme-8 { blockquote { border-left: 5px solid $color-palet-0-8; } }
+//11
+.theme-11 { blockquote { border-left: 5px solid $color-palet-1-1; } }
+
+// Borders
+.palet-0-border-set, .palet--border-set { border: 1px solid $color-palet-0-1; } //default
+.palet-1-border-set { border: 1px solid $color-palet-0-1; }
+
+.palet-2-border-set { border: 1px solid $color-palet-0-2; }
+.palet-3-border-set { border: 1px solid $color-palet-0-3; }
+.palet-4-border-set { border: 1px solid $color-palet-0-4; }
+.palet-5-border-set { border: 1px solid $color-palet-0-5; }
+.palet-6-border-set { border: 1px solid $color-palet-0-6; }
+.palet-7-border-set { border: 1px solid $color-palet-0-7; }
+.palet-8-border-set { border: 1px solid $color-palet-0-8; }
+//11
+.palet-11-border-set { border: 1px solid $color-palet-1-1; }
+
+.palet-0-border, .palet--border { border-color: $color-palet-0-1; } //default
+.palet-1-border { border-color: $color-palet-0-1; }
+
+.palet-2-border { border-color: $color-palet-0-2; }
+.palet-3-border { border-color: $color-palet-0-3; }
+.palet-4-border { border-color: $color-palet-0-4; }
+.palet-5-border { border-color: $color-palet-0-5; }
+.palet-6-border { border-color: $color-palet-0-6; }
+.palet-7-border { border-color: $color-palet-0-7; }
+.palet-8-border { border-color: $color-palet-0-8; }
+//11
+.palet-11-border { border-color: $color-palet-1-1; }
+
+// Progress Bar
+.progress.malartu {
+  background-color: color('sky');
+  .indeterminate{
+    // Colors
+    &.theme-0 ,&.theme- { &:before, &:after { background-color: $color-palet-0-1; fill: $color-palet-0-1; } }
+    &.theme-1 { &:before, &:after { background-color: $color-palet-0-1; } }
+    &.theme-2 { &:before, &:after { background-color: $color-palet-0-2; } }
+    &.theme-3 { &:before, &:after { background-color: $color-palet-0-3; } }
+    &.theme-4 { &:before, &:after { background-color: $color-palet-0-4; } }
+    &.theme-5 { &:before, &:after { background-color: $color-palet-0-5; } }
+    &.theme-6 { &:before, &:after { background-color: $color-palet-0-6; } }
+    &.theme-7 { &:before, &:after { background-color: $color-palet-0-7; } }
+    &.theme-8 { &:before, &:after { background-color: $color-palet-0-8; } }
+    // 11
+    &.theme-11 { &:before, &:after { background-color: $color-palet-1-1; } }
+  }
+}
