@@ -64,11 +64,8 @@
     background: white;
   }
 
-  .Malartu-DashboardCoverPage__body {
-    flex: 1;
-  }
-
   .Malartu-DashboardCoverPage__title {
+
     .Malartu-DisplayText--sizeLarge {
       font-size: 54px;
       line-height: 64px;
@@ -80,7 +77,7 @@
   }
 
   hr {
-    border: 1px solid rgb(180,180,180);
+    border: 1px solid color("ink");
   }
 
   .Malartu-DashboardCoverPage__date {
