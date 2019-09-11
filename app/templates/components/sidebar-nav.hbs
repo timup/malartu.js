@@ -17,18 +17,20 @@
 {{else}}
   <div class="sidebarNav cartoon" style={{if user.theme.html.primary (concat "background-color:" user.theme.html.primary)}}>
   </div>
-  <div class="sidebarSubNav cartoon">
-    <div class="topBar"> </div>
-    <div class="bar long"> </div>
-    <div class="bar"> </div>
-    <div class="bar long"> </div>
+  {{#if (eq windowView.sidebarSubNav "open")}}
+    <div class="sidebarSubNav cartoon">
+      <div class="topBar"> </div>
+      <div class="bar long"> </div>
+      <div class="bar"> </div>
+      <div class="bar long"> </div>
 
-    <div class="bar mtop"> </div>
-    <div class="bar long"> </div>
-    <div class="bar"> </div>
+      <div class="bar mtop"> </div>
+      <div class="bar long"> </div>
+      <div class="bar"> </div>
 
-    <div class="bar long mtop"> </div>
-    <div class="bar"> </div>
-    <div class="bar long"> </div>
-  </div>
+      <div class="bar long mtop"> </div>
+      <div class="bar"> </div>
+      <div class="bar long"> </div>
+    </div>
+  {{/if}}
 {{/if}}
