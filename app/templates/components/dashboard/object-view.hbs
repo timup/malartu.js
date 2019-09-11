@@ -55,7 +55,7 @@
     </div>
 
   {{else}}
-    {{#if (not-eq object.kind "text")}}
+    {{#if (and (not-eq object.kind "text") (not-eq print true))}}
       <div class="info">
         <a href="#" {{action "toggleInfo"}}>
           <span class="fa-layers fa-lg">
