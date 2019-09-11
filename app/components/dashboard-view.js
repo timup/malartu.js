@@ -345,7 +345,7 @@ export default Component.extend({
       this.set("editingCell", null);
     },
 
-    closeModal() {
+    closePdfModal() {
       this.set("showPdfModal", false);
     },
 
