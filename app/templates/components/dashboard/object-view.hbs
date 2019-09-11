@@ -1,8 +1,12 @@
+{{#if (or object.pageBreak (eq index 0))}}
+  <div class="html2pdf__page-break"></div>
+{{/if}}
 <div class="malartuObject {{object.kind}} mode-{{mode}} size-{{object.size}} {{if (eq editingObject.id objectId) 'editingObject'}}" id="{{objectId}}" data-id={{objectId}}>
   {{#if (eq mode "edit")}}
     <a href="#" class="edit" style="color: {{user.theme.html.primary}}" {{action "editObject" objectId}}>{{fa-icon "pencil-alt"}}</a>
   {{/if}}
   {{#if (not-eq object.kind "text")}}
+
     <h4>{{object.name}}</h4>
     <div class="displayPeriod">
       {{#if object.showDates}}
@@ -34,6 +38,7 @@
     {{else}}
       No Rows added
     {{/if}}
+
   {{else}}
     {{!Text}}
     {{{object.text}}}

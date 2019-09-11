@@ -2,13 +2,19 @@ import Component from "@ember/component";
 import { inject as service } from "@ember/service";
 import { computed, observer, set } from "@ember/object";
 import { later } from "@ember/runloop";
-import html2canvas from "html2canvas";
-import * as jsPDF from "jspdf";
+
+import html2pdf from "html2pdf.js";
+import moment from "moment";
+import Trianglify from "trianglify";
+
+const pdfDownload = "/assets/images/download.svg";
 
 export default Component.extend({
   ajax: service(),
 
   dashboards: service(),
+
+  pdf: service("pdf-service"),
 
   router: service(),
 
@@ -22,7 +28,19 @@ export default Component.extend({
 
   windowView: service(),
 
+  coverCanvas: null,
+
+  dashboardCanvases: null,
+
+  dateNow: moment().format("DD MMMM, YYYY"),
+
   loaded: false,
+
+  pdfDownload,
+
+  pdfProgress: 0,
+
+  reportFooterDisclaimer: "This is the default disclaimer text",
 
   showPermissions: false,
 
@@ -52,6 +70,43 @@ export default Component.extend({
 
   dashboardChange: observer("sid", function() {
     this.fetchDashboard();
+  }),
+
+  brandImage: computed("user.account", function() {
+    if (this.user.account) {
+      return this.user.account.logo;
+    }
+  }),
+
+  coverPageArt: computed("theme", function() {
+    return Trianglify({
+      width: 200,
+      height: 1545,
+      x_colors: [
+        this.theme.primary,
+        this.theme.secondary,
+        ...(this.theme.tertiary ? [this.theme.tertiary] : [])
+      ],
+      y_colors: [
+        this.theme.primary,
+        this.theme.secondary,
+        ...(this.theme.tertiary ? [this.theme.tertiary] : [])
+      ]
+    }).png();
+  }),
+
+  coverPageArtStyle: computed("coverPageArt", "theme", function() {
+    return Ember.String.htmlSafe(`
+      background-image: url("${this.coverPageArt}");
+    `);
+  }),
+
+  theme: computed("user.theme", function() {
+    return {
+      primary: this.user.theme.primary || "5d9d3c",
+      secondary: this.user.theme.secondary || "88bf4a",
+      tertiary: this.user.theme.tertiary || null
+    };
   }),
 
   stepsBy: computed("steps.length", "editingObject", function() {
@@ -136,8 +191,8 @@ export default Component.extend({
             this.set("dashboardData", response.data);
           }
         },
-        (e) => {
-          if(e.status == 504 && retry < 3) {
+        e => {
+          if (e.status == 504 && retry < 3) {
             this.getMetrics(filter, retry + 1);
           }
         }
@@ -230,6 +285,7 @@ export default Component.extend({
       }
       this.set("editingCell", null);
     },
+
     asTemplate: function() {
       this.get("ajax")
         .request("/i2/dashboards/" + this.dashboard.sid + "/objects/template")
@@ -242,6 +298,7 @@ export default Component.extend({
           }
         );
     },
+
     addSheet: function() {
       var sid = this.get("dashboard.sid");
       var params = {
@@ -262,6 +319,7 @@ export default Component.extend({
         );
       this.set("editingCell", null);
     },
+
     addTable: function() {
       var sid = this.get("dashboard.sid");
       var params = { object: { rows: [], name: "", kind: "table" } };
@@ -280,6 +338,7 @@ export default Component.extend({
         );
       this.set("editingCell", null);
     },
+
     addText: function() {
       var sid = this.get("dashboard.sid");
       var params = { object: { kind: "text" } };
@@ -296,20 +355,25 @@ export default Component.extend({
         );
       this.set("editingCell", null);
     },
+
     closeModal(field) {
       this.set(field, false);
     },
+
     confirmDeletion: function() {
       this.set("showDeleteConfirmation", true);
     },
+
     delete: function() {
-      if (this.deleteName == this.dashboard.name){
+      if (this.deleteName == this.dashboard.name) {
         var sid = this.get("dashboard.sid");
         this.get("ajax")
           .delete("/i2/dashboards/" + sid)
           .then(
             () => {
-              this.get('toast').toast({message: "Deleted "+ this.deleteName});
+              this.get("toast").toast({
+                message: "Deleted " + this.deleteName
+              });
               this.get("dashboards").remove(this.get("dashboard"));
               this.get("router").transitionTo("dashboard");
             },
@@ -317,18 +381,21 @@ export default Component.extend({
               console.warn(error);
             }
           );
-      }else{
-        this.get('toast').toast({message: "Please type the correct name"});
+      } else {
+        this.get("toast").toast({ message: "Please type the correct name" });
       }
     },
+
     doneEditingObject: function() {
       this.set("editingObject", null);
       this.get("windowView").close("rightSideNav");
     },
+
     editCell: function(cellRef) {
       this.set("editingCell", cellRef);
       this.get("windowView").close("rightSideNav");
     },
+
     editObject: function(id) {
       var object = this.get("dashboard.objects").filter(function(o) {
         return id == o.id;
@@ -336,6 +403,7 @@ export default Component.extend({
       this.set("editingObject", object);
       this.get("windowView").open("rightSideNav");
     },
+
     getMetrics: function(filter) {
       this.getMetrics(filter);
     },
@@ -360,6 +428,7 @@ export default Component.extend({
           );
       }
     },
+
     snapshot: function() {
       var data = {
         data: this.get("dashboardData"),
@@ -379,6 +448,7 @@ export default Component.extend({
           () => {}
         );
     },
+
     toggleMode: function() {
       var mode = "view";
       if (this.get("mode") == "view") {
@@ -389,12 +459,15 @@ export default Component.extend({
       this.set("mode", mode);
       this.get("spacer").setHeight();
     },
+
     togglePermissions: function() {
       this.set("showPermissions", !this.get("showPermissions"));
     },
+
     toggleSnapshots: function() {
       this.set("showSnapshots", !this.get("showSnapshots"));
     },
+
     scrollToObject: function(id, delay) {
       this.scrollToObject(id, delay);
     }
@@ -402,47 +475,97 @@ export default Component.extend({
 
   createDashboardPdf() {
     let self = this;
-    this.set('showPdfModal', true)
+    this.set("showPdfModal", true);
+    let dashboard = document.getElementById("dashboardView");
+    let options = {
+      margin: [0.5, 0.375, 0.5, 0.375],
+      filename: `${self.dashboard.name} - ${self.user.account.name}.pdf`,
+      pagebreak: {
+        mode: ["legacy"]
+      },
+      image: { type: "jpeg" },
+      html2canvas: { useCORS: true, width: 2112 },
+      jsPDF: {
+        unit: "in",
+        format: "letter",
+        orientation: "landscape"
+      }
+    };
 
-    this.setupCoverCanvas().then(canvas => {
-      self.set("coverCanvas", canvas);
-      self.setupDashboardCanvas().then(canvas => {
-        self.set("dashboardCanvas", canvas);
-        let pdf = new jsPDF("landscape", "in", "letter");
-        pdf.addImage(
-          this.coverCanvas.toDataURL("image/png"),
-          "PNG", 0, 0, 11, 8.5
-        );
-        pdf.addPage("letter", "landscape");
-        pdf.setPage(2);
-        pdf.addImage(
-          this.dashboardCanvas.toDataURL("image/png"),
-          "PNG", 0, 0, 11, 8.5
-        );
+    let pdfPromise = html2pdf()
+      .set(options)
+      .from(dashboard)
+      .toPdf()
+      .get("pdf")
+      .then(function(pdf) {
+        let totalPages = pdf.internal.getNumberOfPages();
 
-        pdf.save("test.pdf", {returnPromise: true}).then(() => {
-          self.send('closeModal');
-        });
+        for (var i = 1; i <= totalPages; i++) {
+          // skip cover page
+          if (i === 1) {
+            continue;
+          }
+          pdf.setPage(i);
+          pdf.setTextColor(150);
+          pdf.setDrawColor(180);
+          pdf.setLineWidth(0.5 / 72);
+          pdf.line(
+            0.375,
+            pdf.internal.pageSize.getHeight() - 0.45,
+            pdf.internal.pageSize.getWidth() - 0.375,
+            pdf.internal.pageSize.getHeight() - 0.45,
+            "S"
+          );
+          pdf.setFontSize(8);
+          pdf.text(
+            "Page " + i + " of " + totalPages,
+            pdf.internal.pageSize.getWidth() - 0.375,
+            pdf.internal.pageSize.getHeight() - 0.25,
+            "right"
+          );
+          pdf.text(
+            self.reportFooterDisclaimer,
+            0.375,
+            pdf.internal.pageSize.getHeight() - 0.25
+          );
+        }
+      })
+      .catch(function(error) {
+        console.log(error);
+      })
+      .save();
+
+    // give it a lil prgoress
+    this.set("pdfProgress", 25);
+
+    let progressMultiplier = 0.7;
+
+    let progressInterval = setInterval(function() {
+      let progress =
+        (pdfPromise.progress.val / pdfPromise.progress.n) *
+        100 *
+        progressMultiplier;
+      self.set("pdfProgress", progress);
+      progressMultiplier += 0.1;
+    }, 100);
+
+    pdfPromise
+      .then(() => {
+        let progress = (pdfPromise.progress.val / pdfPromise.progress.n) * 100;
+        self.set("pdfProgress", progress);
+      })
+      .finally(() => {
+        let progress = (pdfPromise.progress.val / pdfPromise.progress.n) * 100;
+        self.set("pdfProgress", progress);
+        clearInterval(progressInterval);
+
+        setTimeout(function() {
+          self.set("showPdfModal", false);
+        }, 1000);
+      })
+      .catch(function(error) {
+        console.log(error);
       });
-    });
-  },
-
-  setupCoverCanvas() {
-    return html2canvas(document.getElementById("coverView"), {
-      // windowWidth: 1100,
-      // windowHeight: 850,
-      // width: 1100,
-      // height: 850
-    });
-  },
-
-  setupDashboardCanvas() {
-    return html2canvas(document.getElementById("dashboardView"), {
-      // windowWidth: 2200,
-      // windowHeight: 1700,
-      // width: 2200,
-      // height: 1700
-    });
   },
 
   scrollToObject: function(id, delay = 200) {

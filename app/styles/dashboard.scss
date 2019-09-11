@@ -28,7 +28,7 @@
   }
 }
 
-.dashboardView{
+.dashboardView {
   margin-left: calc(#{$containerPadding} - 5px);
   margin-right: calc(#{$containerPadding} - 5px);
   padding-bottom: 55px;
@@ -39,18 +39,23 @@
   }
 
   &.print {
-    padding: 72pt;
-    width: 2200px !important;
-    height: 1700px !important;
+    width: 2112px !important;
+    padding: 0;
+    margin: 0;
   }
 }
 
-.dashboardCoverPage {
+.pdfDownloadImage {
+  width: 100px;
+}
+
+.Malartu-DashboardCoverPage {
   background: white;
-  padding: 72pt;
-  position: absolute;
-  width: 1100px !important;
-  height: 850px !important;
+  display: flex;
+  height: 1545px !important;
+  overflow: hidden;
+  padding-right: 2in;
+  position: relative;
 
   .Malartu-Card,
   .Malartu-Card__Section,
@@ -58,8 +63,42 @@
     height: 100%;
     background: white;
   }
-}
 
+  .Malartu-DashboardCoverPage__body {
+    flex: 1;
+  }
+
+  .Malartu-DashboardCoverPage__title {
+    .Malartu-DisplayText--sizeLarge {
+      font-size: 54px;
+      line-height: 64px;
+    }
+    .Malartu-DisplayText--sizeExtraLarge {
+      font-size: 92px;
+      line-height: 102px;
+    }
+  }
+
+  hr {
+    border: 1px solid rgb(180,180,180);
+  }
+
+  .Malartu-DashboardCoverPage__date {
+    font-size: font-size('display-medium');
+  }
+
+  img.Malartu-DashboardCoverPage__brand {
+    margin-bottom: 0.25in;
+    max-height: 200px;
+    max-width: 400px;
+  }
+
+  .Malartu-DashboardCoverPage__art {
+    width: 200px;
+    height: 1544px;
+    margin-right: 1.5in;
+  }
+}
 
 .dashboardAddObjects {
   z-index: $zindex2;

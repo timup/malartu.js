@@ -19,7 +19,7 @@ import layout from '../templates/components/malartu-display-text';
  */
 export default Component.extend({
   tagName: 'p',
-  classNames: ['PMalartu-DisplayText'],
+  classNames: ['Malartu-DisplayText'],
   classNameBindings: ['sizeClassName'],
 
   layout,

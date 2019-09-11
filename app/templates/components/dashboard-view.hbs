@@ -50,13 +50,14 @@
   <div class="actions hide-on-medium-and-down">
     {{#if (and (not-eq mode "edit") (view-helper "admin" view))}} <a href="#" class="action circle" {{action "togglePermissions"}}>{{fa-icon "users"}}</a>{{/if}}
     {{#if (view-helper "write" view)}}<a href="#" class="action first" {{action "toggleMode"}}>{{if (eq mode "edit") "View" "Edit"}}</a><!--
-      -->{{!-- {{#if (and (not-eq mode "edit") (view-helper "admin" view))}}<a href="#" class="action" {{action "savePdf"}}>{{fa-icon "download"}}</a>{{/if}}--}}<!--
+      -->{{#if (and (not-eq mode "edit") user.user.admin (view-helper "admin" view))}}<a href="#" class="action" {{action "savePdf"}}>{{fa-icon "download"}}</a>{{/if}}<!--
      --><a href="#" class="action" {{action "snapshot"}}>{{fa-icon "camera"}}</a>{{/if}}<!--
      -->{{#if (not-eq mode "edit")}}<a href="#" class="action" {{action "toggleSnapshots"}}>{{fa-icon "file" prefix="far"}}</a>{{/if}}<!--
      -->{{#if (and (eq mode "edit") user.user.admin)}}<a href="#" class="action" {{action "asTemplate"}}>{{fa-icon "stop"}}</a>{{/if}}<!--
      -->{{#if (and (eq mode "edit") (view-helper "admin" view))}}<a href="#" class="action" {{action "confirmDeletion"}}>{{fa-icon "trash"}}</a>{{/if}}
   </div>
 </div>
+
 <div class="dashboardView">
   {{#if loaded}}
     <div class="objectGrid" id="objectGrid">
@@ -77,25 +78,38 @@
     Loading...
   {{/if}}
 </div>
-
+  
 {{#malartu-visually-hidden}}
-  <div class="dashboardCoverPage print" id="coverView">
-    {{#malartu-card sectioned=true}}
-      {{#malartu-stack vertical=true distribution="center"}}
-        {{malartu-display-text text=dashboard.name size="large"}}
-        {{#malartu-display-text size="medium"}}
-          {{#malartu-text-style variation="subdued"}}
-            {{user.account.name}}
-          {{/malartu-text-style}}
-        {{/malartu-display-text}}
-      {{/malartu-stack}}
-    {{/malartu-card}}
-  </div>
   <div class="dashboardView print" id="dashboardView">
+    <div class="Malartu-DashboardCoverPage" id="coverView">
+      <div class="Malartu-DashboardCoverPage__art" style={{coverPageArtStyle}}></div>
+      <div class="Malartu-DashboardCoverPage__body">
+        {{#malartu-stack vertical=true distribution="center"}}
+          <img class="Malartu-DashboardCoverPage__brand" src={{brandImage}} />
+          <div class="Malartu-DashboardCoverPage__title">
+            {{#malartu-stack vertical=true distribution="center"}}
+              {{malartu-display-text text=user.account.name size="extraLarge"}}
+              {{#malartu-display-text size="large"}}
+                {{#malartu-text-style variation="subdued"}}
+                  {{dashboard.name}}
+                {{/malartu-text-style}}
+              {{/malartu-display-text}}
+            {{/malartu-stack}}
+          </div>
+          <hr />
+          <div class="Malartu-DashboardCoverPage__date">
+            {{#malartu-text-container}}
+              Prepared {{ dateNow }}
+            {{/malartu-text-container}}
+          </div>
+        {{/malartu-stack}}
+      </div>
+    </div>
     {{#if loaded}}
-      <div class="objectGrid" id="objectGrid">
-        {{#each dashboard.objects as |object| ~}}
-          {{dashboard/object-view
+      <div class="objectGrid" id="objectGrid-print">
+        {{#each dashboard.objects as |object index| ~}}<!--
+      -->{{dashboard/object-view
+            index=index
             print=true
             object=object
             mode=mode
@@ -104,8 +118,8 @@
             editingCell=editingCell
             editingObject=editingObject
             editCell=(action "editCell")
-            editObject=(action "editObject")}}
-        {{~/each}}
+            editObject=(action "editObject")}}<!--
+      -->{{~/each}}
       </div>
     {{/if}}
   </div>
@@ -116,13 +130,14 @@
   onClose=(action "closeModal" "showPdfModal")
   sectioned=true
 }}
-  {{#malartu-stack
-    alignment="center"
-    distribution="center"
-    vertical=true
-  }}
-    {{malartu-spinner}}
+  {{#malartu-stack  distribution="center"}}
+    <img class='pdfDownloadImage' src={{pdfDownload}} alt="">
+  {{/malartu-stack}}
+  <br />
+  {{malartu-progress-bar progress=pdfProgress}}
+  {{#malartu-stack  distribution="center"}}
     {{#malartu-text-container}}
+      <br />
       {{#malartu-text-style tagName="em" variation="subdued"}}
         Generating {{dashboard.name}} PDF...
       {{/malartu-text-style}}
