@@ -70,6 +70,12 @@ $medium-only: "only screen and (min-width : #{$small-screen-up}) and (max-width 
 
 
 .smallScrollX {
+  overflow-x: hidden !important;
+
+  &:hover {
+    overflow-x: auto !important;
+  }
+
   &::-webkit-scrollbar {
     height: 2px !important;
   }
