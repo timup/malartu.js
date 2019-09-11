@@ -50,7 +50,7 @@
   <div class="actions hide-on-medium-and-down">
     {{#if (and (not-eq mode "edit") (view-helper "admin" view))}} <a href="#" class="action circle" {{action "togglePermissions"}}>{{fa-icon "users"}}</a>{{/if}}
     {{#if (view-helper "write" view)}}<a href="#" class="action first" {{action "toggleMode"}}>{{if (eq mode "edit") "View" "Edit"}}</a><!--
-      -->{{#if (and (not-eq mode "edit") (view-helper "admin" view))}}<a href="#" class="action" {{action "savePdf"}}>{{fa-icon "download"}}</a>{{/if}}<!--
+      -->{{#if (and (not-eq mode "edit") user.user.admin (view-helper "admin" view))}}<a href="#" class="action" {{action "savePdf"}}>{{fa-icon "download"}}</a>{{/if}}<!--
      --><a href="#" class="action" {{action "snapshot"}}>{{fa-icon "camera"}}</a>{{/if}}<!--
      -->{{#if (not-eq mode "edit")}}<a href="#" class="action" {{action "toggleSnapshots"}}>{{fa-icon "file" prefix="far"}}</a>{{/if}}<!--
      -->{{#if (and (eq mode "edit") user.user.admin)}}<a href="#" class="action" {{action "asTemplate"}}>{{fa-icon "stop"}}</a>{{/if}}<!--
@@ -58,7 +58,6 @@
   </div>
 </div>
 
-{{#malartu-visually-hidden}}
 <div class="dashboardView">
   {{#if loaded}}
     <div class="objectGrid" id="objectGrid">
@@ -79,12 +78,12 @@
     Loading...
   {{/if}}
 </div>
-{{/malartu-visually-hidden}} 
   
-{{!-- {{#malartu-visually-hidden}} --}}
+{{#malartu-visually-hidden}}
   <div class="dashboardView print" id="dashboardView">
     <div class="Malartu-DashboardCoverPage" id="coverView">
-        <div class="Malartu-DashboardCoverPage__art" style={{coverPageArtStyle}}></div>
+      <div class="Malartu-DashboardCoverPage__art" style={{coverPageArtStyle}}></div>
+      <div class="Malartu-DashboardCoverPage__body">
         {{#malartu-stack vertical=true distribution="center"}}
           <img class="Malartu-DashboardCoverPage__brand" src={{brandImage}} />
           <div class="Malartu-DashboardCoverPage__title">
@@ -104,6 +103,7 @@
             {{/malartu-text-container}}
           </div>
         {{/malartu-stack}}
+      </div>
     </div>
     {{#if loaded}}
       <div class="objectGrid" id="objectGrid-print">
@@ -123,7 +123,7 @@
       </div>
     {{/if}}
   </div>
-{{!-- {{/malartu-visually-hidden}} --}}
+{{/malartu-visually-hidden}}
 
 {{#malartu-modal
   open=showPdfModal

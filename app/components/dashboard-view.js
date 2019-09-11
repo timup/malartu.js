@@ -83,13 +83,15 @@ export default Component.extend({
       width: 200,
       height: 1545,
       x_colors: [
-        this.theme.primary, 
-        this.theme.secondary, 
-        ...(this.theme.tertiary ? [this.theme.tertiary] : [])],
+        this.theme.primary,
+        this.theme.secondary,
+        ...(this.theme.tertiary ? [this.theme.tertiary] : [])
+      ],
       y_colors: [
-        this.theme.primary, 
-        this.theme.secondary, 
-        ...(this.theme.tertiary ? [this.theme.tertiary] : [])]
+        this.theme.primary,
+        this.theme.secondary,
+        ...(this.theme.tertiary ? [this.theme.tertiary] : [])
+      ]
     }).png();
   }),
 
@@ -101,10 +103,10 @@ export default Component.extend({
 
   theme: computed("user.theme", function() {
     return {
-      primary: this.user.theme.primary || '5d9d3c',
-      secondary: this.user.theme.secondary || '88bf4a',
+      primary: this.user.theme.primary || "5d9d3c",
+      secondary: this.user.theme.secondary || "88bf4a",
       tertiary: this.user.theme.tertiary || null
-    }
+    };
   }),
 
   stepsBy: computed("steps.length", "editingObject", function() {
@@ -189,8 +191,8 @@ export default Component.extend({
             this.set("dashboardData", response.data);
           }
         },
-        (e) => {
-          if(e.status == 504 && retry < 3) {
+        e => {
+          if (e.status == 504 && retry < 3) {
             this.getMetrics(filter, retry + 1);
           }
         }
@@ -357,19 +359,21 @@ export default Component.extend({
     closeModal(field) {
       this.set(field, false);
     },
-    
+
     confirmDeletion: function() {
       this.set("showDeleteConfirmation", true);
     },
 
     delete: function() {
-      if (this.deleteName == this.dashboard.name){
+      if (this.deleteName == this.dashboard.name) {
         var sid = this.get("dashboard.sid");
         this.get("ajax")
           .delete("/i2/dashboards/" + sid)
           .then(
             () => {
-              this.get('toast').toast({message: "Deleted "+ this.deleteName});
+              this.get("toast").toast({
+                message: "Deleted " + this.deleteName
+              });
               this.get("dashboards").remove(this.get("dashboard"));
               this.get("router").transitionTo("dashboard");
             },
@@ -377,8 +381,8 @@ export default Component.extend({
               console.warn(error);
             }
           );
-      }else{
-        this.get('toast').toast({message: "Please type the correct name"});
+      } else {
+        this.get("toast").toast({ message: "Please type the correct name" });
       }
     },
 
@@ -498,32 +502,37 @@ export default Component.extend({
 
         for (var i = 1; i <= totalPages; i++) {
           // skip cover page
-          if (i === 1) { continue; }
+          if (i === 1) {
+            continue;
+          }
           pdf.setPage(i);
           pdf.setTextColor(150);
           pdf.setDrawColor(180);
-          pdf.setLineWidth(0.5/72); 
+          pdf.setLineWidth(0.5 / 72);
           pdf.line(
             0.375,
             pdf.internal.pageSize.getHeight() - 0.45,
             pdf.internal.pageSize.getWidth() - 0.375,
             pdf.internal.pageSize.getHeight() - 0.45,
-            'S' 
-          )
+            "S"
+          );
           pdf.setFontSize(8);
           pdf.text(
             "Page " + i + " of " + totalPages,
             pdf.internal.pageSize.getWidth() - 0.375,
             pdf.internal.pageSize.getHeight() - 0.25,
-            'right'
+            "right"
           );
           pdf.text(
             self.reportFooterDisclaimer,
             0.375,
             pdf.internal.pageSize.getHeight() - 0.25
-          )
+          );
         }
-      }).catch (function(error){console.log(error)})
+      })
+      .catch(function(error) {
+        console.log(error);
+      })
       .save();
 
     // give it a lil prgoress
