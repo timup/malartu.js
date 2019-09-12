@@ -59,6 +59,15 @@
 </div>
 
 <div class="dashboardView">
+  {{#if showErrors}}
+    {{#malartu-banner 
+      title="PDF generation for this dashboard has failed." 
+      status="critical"
+      onDismiss=(action "hideErrors")
+    }}
+      Please refresh the page and try again.
+    {{/malartu-banner}}
+  {{/if}}
   {{#if loaded}}
     <div class="objectGrid" id="objectGrid">
       {{#each dashboard.objects as |object| ~}}<!--
