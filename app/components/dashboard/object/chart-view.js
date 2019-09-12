@@ -208,29 +208,44 @@ export default Component.extend({
 
   dataLabelOptions: function() {
     let options = {
-      backgroundColor: Tokens.colorSkyBase,
-      color: Tokens.colorInkBase
+      align: "end",
+      anchor: "end",
+      backgroundColor: Tokens.colorSkyLighter,
+      borderColor: Tokens.colorSkyBase,
+      borderRadius: 2,
+      borderWidth: 1.5,
+      clamp: true,
+      color: Tokens.colorInkLighter,
+      display: function(context) {
+        let index = context.dataIndex;
+        let value = context.dataset.data[index];
+        return value !== 0; // display labels for all but 0 values
+      },
+      font: {
+        size: 10
+      }
     };
     switch (this.object.kind) {
       case "bar":
         options = {
-          ...options,
-          align: "end",
-          anchor: "end",
-          display: function(context) {
-            let index = context.dataIndex;
-            let value = context.dataset.data[index];
-            return value !== 0; // display labels for all but 0
-          }
+          ...options
         };
         break;
       case "line":
-        options = { 
-          ...options,
-          color: "#5E5D5D" 
+        options = {
+          ...options
         };
         break;
       case "pie":
+        options = {
+          ...options,
+          align: "end",
+          anchor: "center",
+          formatter: function(value, context) {
+            return `${context.chart.data.labels[context.dataIndex]}\n${value}`;
+          },
+          textAlign: "center"
+        };
         break;
       default:
         break;
@@ -258,11 +273,13 @@ export default Component.extend({
       };
     }
 
+    let showLegend = chart.object.kind !== "pie";
+
     let options = {
       responsive: true,
       maintainAspectRatio: false,
       legend: {
-        display: true,
+        display: showLegend,
         position: "top",
         labels: {
           fontSize: 10,
@@ -357,7 +374,7 @@ export default Component.extend({
       }
     };
 
-    if (this.object.showDataLabels) {
+    if (this.object.showDataLabels || this.print) {
       options.plugins = {
         datalabels: this.dataLabelOptions()
       };
