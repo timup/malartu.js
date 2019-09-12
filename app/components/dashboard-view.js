@@ -42,6 +42,8 @@ export default Component.extend({
 
   reportFooterDisclaimer: "This is the default disclaimer text",
 
+  showErrors: false,
+
   showPermissions: false,
 
   showPdfModal: false,
@@ -290,8 +292,7 @@ export default Component.extend({
       this.get("ajax")
         .request("/i2/dashboards/" + this.dashboard.sid + "/objects/template")
         .then(
-          r => {
-          },
+          r => {},
           e => {
             this.get("toast").toast({ response: e });
           }
@@ -405,6 +406,10 @@ export default Component.extend({
 
     getMetrics: function(filter) {
       this.getMetrics(filter);
+    },
+
+    hideErrors: function() {
+      this.set("showErrors", false);
     },
 
     savePdf() {
@@ -531,6 +536,7 @@ export default Component.extend({
       })
       .catch(function(error) {
         console.log(error);
+        self.set("showErrors", true);
       })
       .save();
 
@@ -561,9 +567,6 @@ export default Component.extend({
         setTimeout(function() {
           self.set("showPdfModal", false);
         }, 1000);
-      })
-      .catch(function(error) {
-        console.log(error);
       });
   },
 
@@ -607,14 +610,14 @@ export default Component.extend({
               () => {}
             );
         },
-        onStart: function () {
+        onStart: function() {
           document.body.classList.add("dragging-element");
           editor.set("moving", true);
         },
-        onEnd: function () {
+        onEnd: function() {
           document.body.classList.remove("dragging-element");
           editor.set("moving", false);
-        },
+        }
       });
     }
   }
