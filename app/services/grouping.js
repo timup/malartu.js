@@ -12,6 +12,7 @@ export default Service.extend({
   // customMetrics - current Custom Metrics
   // filter - filter to apply to Custom Metrics
   moveTo: function(metric, editing, customMetrics, filter) {
+    var toSave = [];
     for (var i = 0; i < editing.length; i++) {
       // Which metrics you are adding
       var toAdd = editing[i];
@@ -22,12 +23,20 @@ export default Service.extend({
           return m.id == toAdd.parentID;
         })[0];
         if(parent){
-          var without = parent.formula.reject(function(f) {
-            return f.id == toAdd.id && f.type == f.type;
+          // Remove metric from formula
+          var without = parent.formula.filter(function(f) {
+            return f.id == toAdd.id && f.type == toAdd.type;
+          })[0];
+          if(without) { parent.formula.removeObject(without); }
+
+          // Mark parent to be saved
+          var needToSave = toSave.filter(function(f) {
+            return f.id == parent.id && f.type == parent.type;
           });
-          set(parent, "formula", without);
+          if(needToSave.length == 0) { toSave.push(parent); }
+          // set(parent, "formula", without);
         }
-        this.save(parent, filter); // save updated parent
+
       }
       if(metric){
         // Do not duplicate
@@ -41,6 +50,9 @@ export default Service.extend({
       }else{
         set(toAdd, "top_level", true);
       }
+    }
+    for (var j = 0; j < toSave.length; j++) {
+      this.save(toSave[j], filter); // save updated parent
     }
     if(metric) { this.save(metric, filter); }
   },

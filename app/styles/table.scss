@@ -1,5 +1,5 @@
 $fixedColumnWidth: 200px;
-$subColumnWidth: 55px;
+$subColumnWidth: 85px;
 .malartuTable {
   white-space: nowrap;
   position: relative;
@@ -57,7 +57,7 @@ $subColumnWidth: 55px;
     .malartuColumn, td, th{
       padding: 5px 5px;
       font-size: 12px;
-      min-width: 65px;
+      min-width: $subColumnWidth + 10px;
       height: 30px;
       grid-auto-flow: column;
       grid-gap: 0px;
@@ -86,6 +86,7 @@ $subColumnWidth: 55px;
         // grid-auto-flow: column;
         // grid-gap: 0px;
         .subColumn { float: left; padding: 0px 5px; overflow: hidden; }
+        .subColumn:first-of-type { padding: 0px; }
       }
     }
     @for $i from 2 through 8 {
@@ -93,6 +94,7 @@ $subColumnWidth: 55px;
         min-width: $subColumnWidth * $i;
         .subColumn {
           width: calc(100% / #{$i});
+          overflow: auto;
         }
       }
     }

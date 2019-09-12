@@ -43,10 +43,10 @@
       {{#each datesFormatted as |date i |}}
         {{#if (not-eq object.prior 0)}}
           <div class="malartuColumn subGrid">
-            <div class="subColumn">{{date}}</div>
-            <div class="subColumn">{{date-helper (get (get (get (get data.rows 0) "values") i) "nextToDate") object}}</div>
-            {{#if object.variance}}<div class="subColumn">Variance</div>{{/if}}
-            {{#if object.variancePercent}}<div class="subColumn">Var %</div>{{/if}}
+            <div class="subColumn smallScrollX">{{date}}</div>
+            <div class="subColumn smallScrollX">{{date-helper (get (get (get (get data.rows 0) "values") i) "nextToDate") object}}</div>
+            {{#if object.variance}}<div class="subColumn smallScrollX">Variance</div>{{/if}}
+            {{#if object.variancePercent}}<div class="subColumn smallScrollX">Var %</div>{{/if}}
           </div>
         {{else}}
           <div class="malartuColumn">{{date}}</div>
@@ -62,10 +62,10 @@
       <div class="malartuRow columns{{max}} align-{{object.alignment}}">
         {{#each data.dates as |date|}}
           <div class="malartuColumn subGrid">
-            <div class="subColumn">Actual</div>
-            <div class="subColumn">Budget</div>
-            {{#if object.variance}}<div class="subColumn">Variance</div>{{/if}}
-            {{#if object.variancePercent}}<div class="subColumn">Var %</div>{{/if}}
+            <div class="subColumn smallScrollX">Actual</div>
+            <div class="subColumn smallScrollX">Budget</div>
+            {{#if object.variance}}<div class="subColumn smallScrollX">Variance</div>{{/if}}
+            {{#if object.variancePercent}}<div class="subColumn smallScrollX">Var %</div>{{/if}}
           </div>
         {{/each}}
         {{#if object.rowTotals}}
@@ -80,13 +80,13 @@
         {{#each data.dates as |date|}}
           <div class="malartuColumn {{if row.nextTo "subGrid"}} {{if (gt max 1) "bordered-left"}}">
             {{#if row.metric}}
-              <div class="subColumn">{{data-helper row=row date=date data=data type=row.numberType decimalPlaces=row.decimalPlaces}}</div>
+              <div class="subColumn smallScrollX">{{data-helper row=row date=date data=data type=row.numberType decimalPlaces=row.decimalPlaces}}</div>
             {{/if}}
             {{#if row.nextTo}}
-              <div class="subColumn">{{data-helper row=row date=date data=data field="nextTo" type=row.numberType decimalPlaces=row.decimalPlaces}}</div>
+              <div class="subColumn smallScrollX">{{data-helper row=row date=date data=data field="nextTo" type=row.numberType decimalPlaces=row.decimalPlaces}}</div>
               {{#if row.metric.metric_id}}
                 {{#if row.nextTo.variance}}
-                  <div class="subColumn">
+                  <div class="subColumn smallScrollX">
                     {{number-helper
                         (math-helper
                           (data-helper row=row date=date data=data type="number" decimalPlaces=row.decimalPlaces)
@@ -98,7 +98,7 @@
                   </div>
                 {{/if}}
                 {{#if row.nextTo.variancePercent}}
-                  <div class="subColumn">
+                  <div class="subColumn smallScrollX">
                     {{number-helper
                       (math-helper
                         (math-helper
@@ -137,11 +137,11 @@
       <div class="malartuRow columns{{max}} bold-true align-{{object.alignment}}">
         {{#each data.dates as |date i|}}
           <div class="malartuColumn {{if (or object.budget (not-eq object.prior 0)) "subGrid"}} {{if (gt max 1) "bordered-left"}}">
-            <div class="subColumn">{{number-helper (totals-helper for="column" index=i data=data field="value") type=object.numberType decimals=object.decimalPlaces}}</div>
+            <div class="subColumn smallScrollX">{{number-helper (totals-helper for="column" index=i data=data field="value") type=object.numberType decimals=object.decimalPlaces}}</div>
             {{#if (or object.budget (not-eq object.prior 0))}}
-              <div class="subColumn">{{number-helper (totals-helper for="column" index=i data=data field="nextTo") type=object.numberType decimals=object.decimalPlaces}}</div>
-              {{#if object.variance}}<div class="subColumn"></div>{{/if}}
-              {{#if object.variancePercent}}<div class="subColumn"></div>{{/if}}
+              <div class="subColumn smallScrollX">{{number-helper (totals-helper for="column" index=i data=data field="nextTo") type=object.numberType decimals=object.decimalPlaces}}</div>
+              {{#if object.variance}}<div class="subColumn smallScrollX"></div>{{/if}}
+              {{#if object.variancePercent}}<div class="subColumn smallScrollX"></div>{{/if}}
             {{/if}}
           </div>
         {{/each}}

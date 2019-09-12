@@ -77,10 +77,12 @@
       <option value="last_12_months" selected={{eq object.period "last_12_months"}}>{{period-helper period="last_12_months"}}</option>
       <option value="last_quarter" selected={{eq object.period "last_quarter"}}>{{period-helper period="last_quarter"}}</option>
       <option value="last_year" selected={{eq object.period "last_year"}}>{{period-helper period="last_year"}}</option>
-      <option value="last_30_days" selected={{eq object.period "last_30_days"}}>{{period-helper period="last_30_days"}}</option>
-      <option value="last_60_days" selected={{eq object.period "last_60_days"}}>{{period-helper period="last_60_days"}}</option>
-      <option value="last_90_days" selected={{eq object.period "last_90_days"}}>{{period-helper period="last_90_days"}}</option>
-      <option value="last_3_years" selected={{eq object.period "last_3_years"}}>{{period-helper period="last_3_years"}}</option>
+      {{#if (or (eq object.display_increment "day") (eq object.display_increment "week"))}}
+        <option value="last_30_days" selected={{eq object.period "last_30_days"}}>{{period-helper period="last_30_days"}}</option>
+        <option value="last_60_days" selected={{eq object.period "last_60_days"}}>{{period-helper period="last_60_days"}}</option>
+        <option value="last_90_days" selected={{eq object.period "last_90_days"}}>{{period-helper period="last_90_days"}}</option>
+        <option value="last_3_years" selected={{eq object.period "last_3_years"}}>{{period-helper period="last_3_years"}}</option>
+      {{/if}}
       <option value="last_5_years" selected={{eq object.period "last_5_years"}}>{{period-helper period="last_5_years"}}</option>
       <option value="custom" selected={{showCustomDates}}>Custom</option>
     </select>
