@@ -57,7 +57,7 @@
      -->{{#if (and (eq mode "edit") (view-helper "admin" view))}}<a href="#" class="action" {{action "confirmDeletion"}}>{{fa-icon "trash"}}</a>{{/if}}
   </div>
 </div>
-
+{{#malartu-visually-hidden}}
 <div class="dashboardView">
   {{#if showErrors}}
     {{#malartu-banner 
@@ -87,8 +87,9 @@
     Loading...
   {{/if}}
 </div>
+{{/malartu-visually-hidden}}
 
-{{#malartu-visually-hidden}}
+{{!-- {{#malartu-visually-hidden}} --}}
   <div class="dashboardView print" id="dashboardView">
     <div class="Malartu-DashboardCoverPage" id="coverView">
       <div class="Malartu-DashboardCoverPage__art" style={{coverPageArtStyle}}></div>
@@ -132,7 +133,7 @@
       </div>
     {{/if}}
   </div>
-{{/malartu-visually-hidden}}
+{{!-- {{/malartu-visually-hidden}} --}}
 
 {{#malartu-modal
   open=showPdfModal
