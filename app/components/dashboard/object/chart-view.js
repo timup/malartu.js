@@ -3,8 +3,10 @@ import { later } from "@ember/runloop";
 import { inject as service } from "@ember/service";
 import { observer, computed } from "@ember/object";
 
-import Chart from 'chart.js';
-import ChartDataLabels from 'chartjs-plugin-datalabels';
+import Chart from "chart.js";
+import ChartDataLabels from "chartjs-plugin-datalabels";
+
+import Tokens from "../../../utils/malartu-tokens/index.common";
 
 // DataLabels registers globally, so unregister first to use in specific instances
 Chart.plugins.unregister(ChartDataLabels);
@@ -20,7 +22,7 @@ export default Component.extend({
     this.run();
   },
 
-  chartId: computed('object.id', function() {
+  chartId: computed("object.id", function() {
     return `chart${this.get("object.id")}${this.print ? "-print" : ""}`;
   }),
 
@@ -37,22 +39,31 @@ export default Component.extend({
     }
   ),
 
-  objectRows: computed("object", "object.rows.length", "objectData", function() {
-    if(!this.object.topX || this.object.topX <= 0){
-      return this.object.rows;
-    }else{
-      var topX = this.object.topX;
-      var objectRows = this.object.rows;
-      var rows = this.objectData.rows.sort(function(r, z) {
-        return r.values[0].value - z.values[0].value;
-      }).reverse().slice(0, topX).map(function(r) {
-        return objectRows.filter(function(oR) {
-          return r.id == oR.id;
-        })[0];
-      });
-      return rows;
+  objectRows: computed(
+    "object",
+    "object.rows.length",
+    "objectData",
+    function() {
+      if (!this.object.topX || this.object.topX <= 0) {
+        return this.object.rows;
+      } else {
+        var topX = this.object.topX;
+        var objectRows = this.object.rows;
+        var rows = this.objectData.rows
+          .sort(function(r, z) {
+            return r.values[0].value - z.values[0].value;
+          })
+          .reverse()
+          .slice(0, topX)
+          .map(function(r) {
+            return objectRows.filter(function(oR) {
+              return r.id == oR.id;
+            })[0];
+          });
+        return rows;
+      }
     }
-  }),
+  ),
 
   run: function() {
     var chart = this;
@@ -160,14 +171,15 @@ export default Component.extend({
     var opts = this.options(this.get("object.kind"));
     var ctx = document.getElementById(this.chartId);
     let chartOptions = {
-      plugins: (this.object.showDataLabels || this.print) ? [ChartDataLabels] : [],
+      plugins:
+        this.object.showDataLabels || this.print ? [ChartDataLabels] : [],
       type: this.chartJSType(this.get("object"), this.get("object")),
       data: {
         labels: labels,
         datasets: datasets
       },
       options: opts
-    }
+    };
 
     var chart = new Chart(ctx, chartOptions);
     this.set("chart", chart);
@@ -195,13 +207,16 @@ export default Component.extend({
   },
 
   dataLabelOptions: function() {
-    let options = {};
+    let options = {
+      backgroundColor: Tokens.colorSkyBase,
+      color: Tokens.colorInkBase
+    };
     switch (this.object.kind) {
       case "bar":
         options = {
+          ...options,
           align: "end",
           anchor: "end",
-          color: "#5E5D5D",
           display: function(context) {
             let index = context.dataIndex;
             let value = context.dataset.data[index];
@@ -210,7 +225,10 @@ export default Component.extend({
         };
         break;
       case "line":
-        options = {color: "#5E5D5D"}
+        options = { 
+          ...options,
+          color: "#5E5D5D" 
+        };
         break;
       case "pie":
         break;

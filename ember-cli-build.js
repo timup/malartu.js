@@ -16,6 +16,9 @@ module.exports = function(defaults) {
       sourceDirs: [
         'node_modules/@shopify/polaris-icons/images/'
       ]
+    },
+    babel: {
+      plugins: ['transform-object-rest-spread']
     }
   });
   app.import('vendor/ember/ember-template-compiler.js');
