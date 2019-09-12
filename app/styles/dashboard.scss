@@ -237,7 +237,7 @@
     border: 1px solid $lightgray;
     border-radius: $borderRadius;
     max-height: 500px;
-    overflow: hidden;
+    overflow: auto;
   }
   .optionBar {
     $height: 30px;
