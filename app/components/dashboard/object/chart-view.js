@@ -14,14 +14,12 @@ export default Component.extend({
     this.run();
   },
 
-  chartHeight: computed("print", function() {
-    let height;
-    if (this.print) {
-      height = (this.object.size === 5) ? 800 : 600;
-    } else {
-      height = (this.object.size === 5) ? 450 : 300;
-    }
-    return height;
+  chartHeight: computed("object.size", function() {
+    return (this.print) ? 600 : 300;
+  }),
+
+  chartHeightLarge: computed("object.size", function() {
+    return (this.print) ? 800 : 450;
   }),
 
   chartId: computed('object.id', function() {
