@@ -29,7 +29,6 @@ export default Component.extend({
     this.send("setField", "showDates", this.get("object.showDates"));
   }),
   variance: observer("object.variance", function() {
-    console.log('HERE');
     this.send("setField", "variance", this.get("object.variance"));
   }),
   variancePercent: observer("object.variancePercent", function() {
@@ -193,7 +192,6 @@ export default Component.extend({
     var bincr = this.get("object.display_increment");
     var bperiod = this.get("object.period");
     this.get('ajax').put('/i2/dashboards/'+sid+'/objects/'+this.get("object.id"), data).then((response) => {
-      console.log(response);
       // Reload Metrics
       if(bincr != response.object.display_increment ||
          bperiod != response.object.period ||
