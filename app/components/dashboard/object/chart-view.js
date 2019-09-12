@@ -3,6 +3,12 @@ import { later } from "@ember/runloop";
 import { inject as service } from "@ember/service";
 import { observer, computed } from "@ember/object";
 
+import Chart from 'chart.js';
+import ChartDataLabels from 'chartjs-plugin-datalabels';
+
+// DataLabels registers globally, so unregister first to use in specific instances
+Chart.plugins.unregister(ChartDataLabels);
+
 export default Component.extend({
   dateDisplay: service(),
 
@@ -153,14 +159,17 @@ export default Component.extend({
   chartIt: function(labels, datasets) {
     var opts = this.options(this.get("object.kind"));
     var ctx = document.getElementById(this.chartId);
-    var chart = new Chart(ctx, {
+    let chartOptions = {
+      plugins: (this.object.showDataLabels || this.print) ? [ChartDataLabels] : [],
       type: this.chartJSType(this.get("object"), this.get("object")),
       data: {
         labels: labels,
         datasets: datasets
       },
       options: opts
-    });
+    }
+
+    var chart = new Chart(ctx, chartOptions);
     this.set("chart", chart);
   },
 
@@ -185,6 +194,23 @@ export default Component.extend({
     }
   },
 
+  dataLabelOptions: function() {
+    let options = {};
+    switch (this.object.kind) {
+      case "bar":
+        options = {color: "green"}
+        break;
+      case "line":
+        options = {color: "magenta"}
+        break;
+      case "pie":
+        break;
+      default:
+        break;
+    }
+    return options;
+  },
+
   options: function(type) {
     var chart = this;
     var xAxesCallback = function(value) {
@@ -204,7 +230,8 @@ export default Component.extend({
         return chart.dateDisplay.dateFor(value, chart.get("object"));
       };
     }
-    return {
+
+    let options = {
       responsive: true,
       maintainAspectRatio: false,
       legend: {
@@ -302,6 +329,14 @@ export default Component.extend({
         }
       }
     };
+
+    if (this.object.showDataLabels) {
+      options.plugins = {
+        datalabels: this.dataLabelOptions()
+      };
+    }
+
+    return options;
   },
 
   numberTextWithType: function(number, type) {

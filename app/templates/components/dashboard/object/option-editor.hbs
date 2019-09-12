@@ -160,6 +160,12 @@
           {{input type="checkbox" name="beginAtZero" checked=object.beginAtZero id="beginAtZero"}}
           <label for="beginAtZero">Zero Axis</label>
         </div>
+
+        {{malartu-checkbox
+          label="Show metric labels"
+          checked=object.showDataLabels
+          onChange=(action "setField" "showDataLabels" (not object.showDataLabels))
+        }}
       {{/if}}
 
       <!-- <div class="checkbox">
