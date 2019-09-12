@@ -42,6 +42,26 @@
     width: 2112px !important;
     padding: 0;
     margin: 0;
+
+    .malartuObject {
+      border: none;
+
+      &.text {
+        font-size: 24px;
+
+        h1 { font-size: 50px; line-height: 50px; }
+        h2 { font-size: 44px; line-height: 44px; }
+        h3 { font-size: 32px; line-height: 32px; }
+      }
+
+      &.number {
+        .numberView {
+          .number {
+            font-size: 106px;
+          }
+        }
+      }
+    }
   }
 }
 
