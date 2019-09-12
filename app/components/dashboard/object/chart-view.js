@@ -198,10 +198,19 @@ export default Component.extend({
     let options = {};
     switch (this.object.kind) {
       case "bar":
-        options = {color: "green"}
+        options = {
+          align: "end",
+          anchor: "end",
+          color: "#5E5D5D",
+          display: function(context) {
+            let index = context.dataIndex;
+            let value = context.dataset.data[index];
+            return value !== 0; // display labels for all but 0
+          }
+        };
         break;
       case "line":
-        options = {color: "magenta"}
+        options = {color: "#5E5D5D"}
         break;
       case "pie":
         break;
