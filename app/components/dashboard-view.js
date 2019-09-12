@@ -291,7 +291,6 @@ export default Component.extend({
         .request("/i2/dashboards/" + this.dashboard.sid + "/objects/template")
         .then(
           r => {
-            console.log(r);
           },
           e => {
             this.get("toast").toast({ response: e });
@@ -607,7 +606,15 @@ export default Component.extend({
               },
               () => {}
             );
-        }
+        },
+        onStart: function () {
+          document.body.classList.add("dragging-element");
+          editor.set("moving", true);
+        },
+        onEnd: function () {
+          document.body.classList.remove("dragging-element");
+          editor.set("moving", false);
+        },
       });
     }
   }

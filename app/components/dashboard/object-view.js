@@ -48,7 +48,7 @@ export default Component.extend({
     },
     sizeUp: function() {
       var size = this.get("object.size");
-      if (size < 5) {
+      if ((size < 5 && !['sheet', 'table'].includes(this.object.kind)) || size < 4) {
         this.saveField("size", size + 1);
       }
     },

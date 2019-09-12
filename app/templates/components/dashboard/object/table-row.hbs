@@ -2,11 +2,11 @@
   <div class="malartuRow  columns{{max}} bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}} align-{{row.alignment}}">
     {{#each child.values as |value i|}}
       <div class="malartuColumn {{if row.nextTo "subGrid"}} {{if (gt max 1) "bordered-left"}}">
-        <div class="subColumn">{{number-helper (get value 1) decimals=row.decimalPlaces type="number"}}</div>
+        <div class="subColumn smallScrollX">{{number-helper (get value 1) decimals=row.decimalPlaces type="number"}}</div>
         {{#if (get child.nextTo i)}}
-          <div class="subColumn">{{number-helper (get (get child.nextTo i) 1) decimals=row.decimalPlaces type="number"}}</div>
+          <div class="subColumn smallScrollX">{{number-helper (get (get child.nextTo i) 1) decimals=row.decimalPlaces type="number"}}</div>
           {{#if row.nextTo.variance}}
-            <div class="subColumn">
+            <div class="subColumn smallScrollX">
               {{number-helper
                 (math-helper (get value 1) (get (get child.nextTo i) 1) operator="-")
                 decimals=row.decimalPlaces type="number"}}
@@ -14,7 +14,7 @@
           {{/if}}
 
           {{#if row.nextTo.variancePercent}}
-            <div class="subColumn">
+            <div class="subColumn smallScrollX">
               {{number-helper
                 (math-helper
                   (math-helper

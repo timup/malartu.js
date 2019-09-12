@@ -1,4 +1,4 @@
-{{#if (eq mode "edit")}}
+{{#if (and (eq mode "edit") (not moving))}}
   {{#if editingObject}}
     {{dashboard/object-editor
       dashboard=dashboard
@@ -78,7 +78,7 @@
     Loading...
   {{/if}}
 </div>
-  
+
 {{#malartu-visually-hidden}}
   <div class="dashboardView print" id="dashboardView">
     <div class="Malartu-DashboardCoverPage" id="coverView">
