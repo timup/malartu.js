@@ -255,6 +255,7 @@ export default Component.extend({
 
   options: function(type) {
     var chart = this;
+    console.log(chart.object.prior)
     var xAxesCallback = function(value) {
       return chart.dateDisplay.dateFor(value, chart.get("object"));
     };
@@ -291,6 +292,7 @@ export default Component.extend({
       scales: {
         xAxes: [
           {
+            display: !chart.object.rows,
             stacked: type == "stacked",
             gridLines: {
               display: type != "pie",
