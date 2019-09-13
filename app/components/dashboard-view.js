@@ -75,9 +75,11 @@ export default Component.extend({
   }),
 
   brandImage: computed("user.account", function() {
+    let image;
     if (this.user.account) {
-      return this.user.account.logo;
+      image = this.user.account.logo;
     }
+    return image;
   }),
 
   coverPageArt: computed("theme", function() {
