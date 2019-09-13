@@ -104,11 +104,19 @@ export default Component.extend({
   }),
 
   theme: computed("user.theme", function() {
-    return {
-      primary: this.user.theme.primary || "5d9d3c",
-      secondary: this.user.theme.secondary || "88bf4a",
-      tertiary: this.user.theme.tertiary || null
-    };
+    if(this.user && this.user.theme){
+      return {
+        primary: this.user.theme.primary || "5d9d3c",
+        secondary: this.user.theme.secondary || "88bf4a",
+        tertiary: this.user.theme.tertiary || null
+      };
+    }else{
+      return {
+        primary: "5d9d3c",
+        secondary: "88bf4a",
+        tertiary: null
+      };
+    }
   }),
 
   stepsBy: computed("steps.length", "editingObject", function() {
