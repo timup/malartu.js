@@ -173,7 +173,7 @@ export default Component.extend({
     var ctx = document.getElementById(this.chartId);
     let chartOptions = {
       plugins:
-        this.object.showDataLabels ? [ChartDataLabels] : [],
+        this.object.showDataLabels || this.chartIsVersePrior() ? [ChartDataLabels] : [],
       type: this.chartJSType(this.get("object"), this.get("object")),
       data: {
         labels: labels,
@@ -230,7 +230,7 @@ export default Component.extend({
       case "bar":
         options = {
           ...options,
-          ...(this.chartIsVersePrior() ? this.vsPriorDataLabels() : null)
+          ...(this.chartIsVersePrior() ? this.vsPriorDataLabelOptions() : null)
         };
         break;
       case "line":
@@ -255,11 +255,21 @@ export default Component.extend({
     return options;
   },
 
-  vsPriorDataLabels() {
+  vsPriorDataLabelOptions() {
     let self = this;
     return {
       labels: {
-        value: {},
+        value: {
+          display: function(context) {
+            if (self.object.showDataLabels) {
+              let index = context.dataIndex;
+              let value = context.dataset.data[index];
+              return value !== 0;
+            } else {
+              return false
+            }
+          }
+        },
         dates: {
           align: "start",
           anchor: "start",
@@ -410,6 +420,13 @@ export default Component.extend({
       options.plugins = {
         datalabels: this.dataLabelOptions()
       };
+    } else {
+      if (this.object.prior > 0) {
+        console.log(this.object)
+        options.plugins = {
+          datalabels: this.vsPriorDataLabelOptions()
+        };
+      }
     }
 
     return options;
@@ -427,11 +444,7 @@ export default Component.extend({
   chartDisplaysXAxis() {
     let chart = this.object;
     if (chart.kind === "bar") {
-      if (chart.showDataLabels) {
-         return !this.chartIsVersePrior()
-      } else {
-        return true;
-      }
+      return !this.chartIsVersePrior()
     } else {
       return true;
     }
