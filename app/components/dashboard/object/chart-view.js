@@ -5,6 +5,7 @@ import { observer, computed } from "@ember/object";
 
 import Chart from "chart.js";
 import ChartDataLabels from "chartjs-plugin-datalabels";
+import moment from "moment";
 
 import Tokens from "../../../utils/malartu-tokens/index.common";
 
@@ -172,7 +173,7 @@ export default Component.extend({
     var ctx = document.getElementById(this.chartId);
     let chartOptions = {
       plugins:
-        this.object.showDataLabels || this.print ? [ChartDataLabels] : [],
+        this.object.showDataLabels ? [ChartDataLabels] : [],
       type: this.chartJSType(this.get("object"), this.get("object")),
       data: {
         labels: labels,
@@ -228,7 +229,8 @@ export default Component.extend({
     switch (this.object.kind) {
       case "bar":
         options = {
-          ...options
+          ...options,
+          ...(this.chartIsVersePrior() ? this.vsPriorDataLabels() : null)
         };
         break;
       case "line":
@@ -253,9 +255,33 @@ export default Component.extend({
     return options;
   },
 
+  vsPriorDataLabels() {
+    let self = this;
+    return {
+      labels: {
+        value: {},
+        dates: {
+          align: "start",
+          anchor: "start",
+          backgroundColor: "white",
+          borderWidth: 0,
+          color: "#666",
+          font: {
+            size: 12
+          },
+          formatter: function(value, context) {
+            return self.dateDisplay.dateFor(
+              context.dataset.dates[context.dataIndex],
+              self.object
+            );
+          }
+        }
+      }
+    };
+  },
+
   options: function(type) {
     var chart = this;
-    console.log(chart.object.prior)
     var xAxesCallback = function(value) {
       return chart.dateDisplay.dateFor(value, chart.get("object"));
     };
@@ -274,13 +300,17 @@ export default Component.extend({
       };
     }
 
-    let showLegend = chart.object.kind !== "pie";
-
     let options = {
       responsive: true,
       maintainAspectRatio: false,
+      layout: {
+        padding: {
+          bottom: this.chartDisplaysXAxis() ? 0 : 35,
+          right: this.chartDisplaysXAxis() ? 0 : 5
+        }
+      },
       legend: {
-        display: showLegend,
+        display: this.chartDisplayLegend(),
         position: "top",
         labels: {
           fontSize: 10,
@@ -292,7 +322,7 @@ export default Component.extend({
       scales: {
         xAxes: [
           {
-            display: !chart.object.rows,
+            display: this.chartDisplaysXAxis(),
             stacked: type == "stacked",
             gridLines: {
               display: type != "pie",
@@ -376,13 +406,39 @@ export default Component.extend({
       }
     };
 
-    if (this.object.showDataLabels || this.print) {
+    if (this.object.showDataLabels) {
       options.plugins = {
         datalabels: this.dataLabelOptions()
       };
     }
 
     return options;
+  },
+
+  chartDisplayLegend() {
+    let chart = this.object;
+    if (chart.kind === "pie") {
+      return !chart.showDataLabels
+    } else {
+      return true
+    }
+  },
+
+  chartDisplaysXAxis() {
+    let chart = this.object;
+    if (chart.kind === "bar") {
+      if (chart.showDataLabels) {
+         return !this.chartIsVersePrior()
+      } else {
+        return true;
+      }
+    } else {
+      return true;
+    }
+  },
+
+  chartIsVersePrior() {
+    return this.object.prior > 0;
   },
 
   numberTextWithType: function(number, type) {
