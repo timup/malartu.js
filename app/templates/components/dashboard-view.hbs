@@ -59,6 +59,15 @@
 </div>
 
 <div class="dashboardView">
+  {{#if showErrors}}
+    {{#malartu-banner 
+      title="PDF generation for this dashboard has failed." 
+      status="critical"
+      onDismiss=(action "hideErrors")
+    }}
+      Please refresh the page and try again.
+    {{/malartu-banner}}
+  {{/if}}
   {{#if loaded}}
     <div class="objectGrid" id="objectGrid">
       {{#each dashboard.objects as |object| ~}}<!--
@@ -79,13 +88,14 @@
   {{/if}}
 </div>
 
+
 {{#malartu-visually-hidden}}
   <div class="dashboardView print" id="dashboardView">
     <div class="Malartu-DashboardCoverPage" id="coverView">
       <div class="Malartu-DashboardCoverPage__art" style={{coverPageArtStyle}}></div>
       <div class="Malartu-DashboardCoverPage__body">
         {{#malartu-stack vertical=true distribution="center"}}
-          <img class="Malartu-DashboardCoverPage__brand" src={{brandImage}} />
+          <img class="Malartu-DashboardCoverPage__brand" src={{brandImage}} crossorigin="anonymous" />
           <div class="Malartu-DashboardCoverPage__title">
             {{#malartu-stack vertical=true distribution="center"}}
               {{malartu-display-text text=user.account.name size="extraLarge"}}

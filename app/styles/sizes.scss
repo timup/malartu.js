@@ -37,7 +37,8 @@
     &.size-3 { width: calc(66.66% - 10px - 2px); }
     &.size-4 { width: calc(100% - 10px - 2px); }
     &.size-5 {
-      width: calc(100% - 10px - 2px); height: 500px;
+      width: calc(100% - 10px - 2px); 
+      height: 500px;
       .malartu-u-animation { margin: 175px auto; }
     }
 
@@ -106,6 +107,16 @@
         background-color: white;
         border: 1px solid $lightgray;
         border-radius: $borderRadius;
+      }
+    }
+  }
+}
+
+.print {
+  .objectGrid {
+    .malartuObject {
+      &.size-5 {
+        height: 875px;
       }
     }
   }

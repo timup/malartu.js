@@ -23,7 +23,15 @@ export default Component.extend({
     this.run();
   },
 
-  chartId: computed("object.id", function() {
+  chartHeight: computed("object.size", function() {
+    return (this.print) ? 600 : 300;
+  }),
+
+  chartHeightLarge: computed("object.size", function() {
+    return (this.print) ? 800 : 450;
+  }),
+
+  chartId: computed('object.id', function() {
     return `chart${this.get("object.id")}${this.print ? "-print" : ""}`;
   }),
 
