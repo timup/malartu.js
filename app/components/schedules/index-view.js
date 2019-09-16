@@ -88,10 +88,10 @@ export default Component.extend({
             category: "financial",
             description: "Connect financial data from Stripe.",
             name: "Stripe",
-            timeframes: ["monthly", "daily"],
+            timeframes: ["daily"],
             uid: "stripe",
             active: false,
-            integrated: false
+            integrated: true
           },
           {
             category: "financial",
