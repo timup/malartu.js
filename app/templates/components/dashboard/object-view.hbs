@@ -26,7 +26,11 @@
         {{else if (eq object.kind "table")}}
           {{dashboard/object/table-view object=object objectData=data}}
         {{else if (or (eq object.kind "bar") (eq object.kind "line") (eq object.kind "stacked") (eq object.kind "pie") (eq object.kind "scatter"))}}
-          {{dashboard/object/chart-view object=object objectData=data print=print}}
+          {{dashboard/object/chart-view 
+            object=object 
+            objectData=data 
+            print=print
+          }}
         {{else if (eq object.kind "number")}}
           {{dashboard/object/number-view object=object objectData=data}}
         {{else}}

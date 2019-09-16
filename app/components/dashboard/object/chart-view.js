@@ -3,6 +3,15 @@ import { later } from "@ember/runloop";
 import { inject as service } from "@ember/service";
 import { observer, computed } from "@ember/object";
 
+import Chart from "chart.js";
+import ChartDataLabels from "chartjs-plugin-datalabels";
+import moment from "moment";
+
+import Tokens from "../../../utils/malartu-tokens/index.common";
+
+// DataLabels registers globally, so unregister first to use in specific instances
+Chart.plugins.unregister(ChartDataLabels);
+
 export default Component.extend({
   dateDisplay: service(),
 
@@ -39,22 +48,31 @@ export default Component.extend({
     }
   ),
 
-  objectRows: computed("object", "object.rows.length", "objectData", function() {
-    if(!this.object.topX || this.object.topX <= 0){
-      return this.object.rows;
-    }else{
-      var topX = this.object.topX;
-      var objectRows = this.object.rows;
-      var rows = this.objectData.rows.sort(function(r, z) {
-        return r.values[0].value - z.values[0].value;
-      }).reverse().slice(0, topX).map(function(r) {
-        return objectRows.filter(function(oR) {
-          return r.id == oR.id;
-        })[0];
-      });
-      return rows;
+  objectRows: computed(
+    "object",
+    "object.rows.length",
+    "objectData",
+    function() {
+      if (!this.object.topX || this.object.topX <= 0) {
+        return this.object.rows;
+      } else {
+        var topX = this.object.topX;
+        var objectRows = this.object.rows;
+        var rows = this.objectData.rows
+          .sort(function(r, z) {
+            return r.values[0].value - z.values[0].value;
+          })
+          .reverse()
+          .slice(0, topX)
+          .map(function(r) {
+            return objectRows.filter(function(oR) {
+              return r.id == oR.id;
+            })[0];
+          });
+        return rows;
+      }
     }
-  }),
+  ),
 
   run: function() {
     var chart = this;
@@ -161,14 +179,21 @@ export default Component.extend({
   chartIt: function(labels, datasets) {
     var opts = this.options(this.get("object.kind"));
     var ctx = document.getElementById(this.chartId);
-    var chart = new Chart(ctx, {
+    let chartOptions = {
+      plugins:
+        this.object.showDataLabels ||
+        (this.chartIsVersePrior() && this.object.kind === "bar")
+          ? [ChartDataLabels]
+          : [],
       type: this.chartJSType(this.get("object"), this.get("object")),
       data: {
         labels: labels,
         datasets: datasets
       },
       options: opts
-    });
+    };
+
+    var chart = new Chart(ctx, chartOptions);
     this.set("chart", chart);
   },
 
@@ -193,6 +218,89 @@ export default Component.extend({
     }
   },
 
+  dataLabelOptions: function() {
+    let options = {
+      align: "end",
+      anchor: "end",
+      backgroundColor: Tokens.colorSkyLighter,
+      borderColor: Tokens.colorSkyBase,
+      borderRadius: 2,
+      borderWidth: 1.5,
+      clamp: true,
+      color: Tokens.colorInkLighter,
+      display: function(context) {
+        let index = context.dataIndex;
+        let value = context.dataset.data[index];
+        return value !== 0; // display labels for all but 0 values
+      },
+      font: {
+        size: 10
+      }
+    };
+    switch (this.object.kind) {
+      case "bar":
+        options = {
+          ...options,
+          ...(this.chartIsVersePrior() ? this.vsPriorDataLabelOptions() : null)
+        };
+        break;
+      case "line":
+        options = {
+          ...options
+        };
+        break;
+      case "pie":
+        options = {
+          ...options,
+          align: "end",
+          anchor: "center",
+          formatter: function(value, context) {
+            return `${context.chart.data.labels[context.dataIndex]}\n${value}`;
+          },
+          textAlign: "center"
+        };
+        break;
+      default:
+        break;
+    }
+    return options;
+  },
+
+  vsPriorDataLabelOptions() {
+    let self = this;
+    return {
+      labels: {
+        value: {
+          display: function(context) {
+            if (self.object.showDataLabels) {
+              let index = context.dataIndex;
+              let value = context.dataset.data[index];
+              return value !== 0;
+            } else {
+              return false;
+            }
+          }
+        },
+        dates: {
+          align: "start",
+          anchor: "start",
+          backgroundColor: "white",
+          borderWidth: 0,
+          color: "#666",
+          font: {
+            size: 12
+          },
+          formatter: function(value, context) {
+            return self.dateDisplay.dateFor(
+              context.dataset.dates[context.dataIndex],
+              self.object
+            );
+          }
+        }
+      }
+    };
+  },
+
   options: function(type) {
     var chart = this;
     var xAxesCallback = function(value) {
@@ -212,11 +320,18 @@ export default Component.extend({
         return chart.dateDisplay.dateFor(value, chart.get("object"));
       };
     }
-    return {
+
+    let options = {
       responsive: true,
       maintainAspectRatio: false,
+      layout: {
+        padding: {
+          bottom: this.chartDisplaysXAxis() ? 0 : 35,
+          right: this.chartDisplaysXAxis() ? 0 : 5
+        }
+      },
       legend: {
-        display: true,
+        display: this.chartDisplayLegend(),
         position: "top",
         labels: {
           fontSize: 10,
@@ -228,6 +343,7 @@ export default Component.extend({
       scales: {
         xAxes: [
           {
+            display: this.chartDisplaysXAxis(),
             stacked: type == "stacked",
             gridLines: {
               display: type != "pie",
@@ -310,6 +426,43 @@ export default Component.extend({
         }
       }
     };
+
+    if (this.object.showDataLabels) {
+      options.plugins = {
+        datalabels: this.dataLabelOptions()
+      };
+    } else {
+      if (this.object.prior > 0) {
+        console.log(this.object);
+        options.plugins = {
+          datalabels: this.vsPriorDataLabelOptions()
+        };
+      }
+    }
+
+    return options;
+  },
+
+  chartDisplayLegend() {
+    let chart = this.object;
+    if (chart.kind === "pie") {
+      return !chart.showDataLabels;
+    } else {
+      return true;
+    }
+  },
+
+  chartDisplaysXAxis() {
+    let chart = this.object;
+    if (chart.kind === "bar") {
+      return !this.chartIsVersePrior();
+    } else {
+      return true;
+    }
+  },
+
+  chartIsVersePrior() {
+    return this.object.prior > 0;
   },
 
   numberTextWithType: function(number, type) {

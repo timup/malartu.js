@@ -113,53 +113,70 @@
         {{/if}}
 
         {{#if (eq object.prior 0)}}
-          <div class="checkbox">
-            {{input type="checkbox" name="budget" checked=object.budget id="budget"}}
-            <label for="budget">Show Budget</label>
-          </div>
+          {{malartu-checkbox
+            label="Show budget"
+            checked=object.budget
+            onChange=(action (mut object.budget))
+          }}
         {{/if}}
 
         {{#if (or (eq object.kind "table") (eq object.kind "number"))}}
           {{#if (or object.budget (not-eq object.prior 0))}}
             {{#if (not-eq object.kind "number")}}
-              <div class="checkbox">
-                {{input type="checkbox" name="variance" checked=object.variance id="variance"}}
-                <label for="variance">Variance</label>
-              </div>
+              {{malartu-checkbox
+                label="Variance"
+                checked=object.variance
+                onChange=(action (mut object.variance))
+              }}
             {{/if}}
 
-            <div class="checkbox">
-              {{input type="checkbox" name="variancePercent" checked=object.variancePercent id="variancePercent"}}
-              <label for="variancePercent">Variance %</label>
-            </div>
+            {{malartu-checkbox
+              label="Variance %"
+              checked=object.variancePercent
+              onChange=(action (mut object.variancePercent))
+            }}
           {{/if}}
         {{/if}}
       {{/if}}
 
-      <div class="checkbox">
-        {{input type="checkbox" name="showDates" checked=object.showDates id="showDates"}}
-        <label for="showDates">Show Dates</label>
-      </div>
+      {{#malartu-form-layout}}
+        {{malartu-checkbox
+          label="Show dates"
+          checked=object.showDates
+          onChange=(action (mut object.showDates))
+        }}
+      {{/malartu-form-layout}}
 
       {{#if (or (eq object.kind "table") (eq object.kind "sheet"))}}
-        <div class="checkbox">
-          {{input type="checkbox" name="columnTotals" checked=object.columnTotals id="columnTotals"}}
-          <label for="columnTotals">Show Column Totals</label>
-        </div>
+        {{malartu-checkbox
+          label="Show column totals"
+          checked=object.columnTotals
+          onChange=(action (mut object.columnTotals))
+        }}
       {{/if}}
 
       {{#if (eq object.kind "table")}}
-        <div class="checkbox">
-          {{input type="checkbox" name="rowTotals" checked=object.rowTotals id="rowTotals"}}
-          <label for="rowTotals">Show Row Totals</label>
-        </div>
+        {{malartu-checkbox
+          label="Show row totals"
+          checked=object.rowTotals
+          onChange=(action (mut object.rowTotals))
+        }}
       {{/if}}
 
       {{#if (and (not-eq object.kind "table") (not-eq object.kind "sheet") (not-eq object.kind "number"))}}
-        <div class="checkbox">
-          {{input type="checkbox" name="beginAtZero" checked=object.beginAtZero id="beginAtZero"}}
-          <label for="beginAtZero">Zero Axis</label>
-        </div>
+        {{malartu-checkbox
+          label="Zero axis"
+          checked=object.beginAtZero
+          onChange=(action (mut object.beginAtZero))
+        }}
+
+        {{#if user.user.admin}}
+          {{malartu-checkbox
+            label="Show metric labels"
+            checked=object.showDataLabels
+            onChange=(action "setField" "showDataLabels" (not object.showDataLabels))
+          }}
+        {{/if}}
       {{/if}}
 
       <!-- <div class="checkbox">
