@@ -173,7 +173,10 @@ export default Component.extend({
     var ctx = document.getElementById(this.chartId);
     let chartOptions = {
       plugins:
-        this.object.showDataLabels || this.chartIsVersePrior() ? [ChartDataLabels] : [],
+        this.object.showDataLabels ||
+        (this.chartIsVersePrior() && this.object.kind === "bar")
+          ? [ChartDataLabels]
+          : [],
       type: this.chartJSType(this.get("object"), this.get("object")),
       data: {
         labels: labels,
@@ -266,7 +269,7 @@ export default Component.extend({
               let value = context.dataset.data[index];
               return value !== 0;
             } else {
-              return false
+              return false;
             }
           }
         },
@@ -422,7 +425,7 @@ export default Component.extend({
       };
     } else {
       if (this.object.prior > 0) {
-        console.log(this.object)
+        console.log(this.object);
         options.plugins = {
           datalabels: this.vsPriorDataLabelOptions()
         };
@@ -435,16 +438,16 @@ export default Component.extend({
   chartDisplayLegend() {
     let chart = this.object;
     if (chart.kind === "pie") {
-      return !chart.showDataLabels
+      return !chart.showDataLabels;
     } else {
-      return true
+      return true;
     }
   },
 
   chartDisplaysXAxis() {
     let chart = this.object;
     if (chart.kind === "bar") {
-      return !this.chartIsVersePrior()
+      return !this.chartIsVersePrior();
     } else {
       return true;
     }
