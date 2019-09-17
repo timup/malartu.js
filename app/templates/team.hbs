@@ -9,9 +9,9 @@
     {{#layout.section fullWidth=true}}
       {{#malartu-card
         sectioned=true
+        title="Members"
       }}
         {{malartu-resource-list
-          title="Members"
           resourceName=(hash
             singular="member"
             plural="members"
@@ -22,6 +22,16 @@
         }}
       {{/malartu-card}}
     {{/layout.section}}
+
+    {{#if invites}}
+      {{#layout.section}}
+        {{#malartu-card
+          sectioned=true
+          title="Invites"
+        }}
+        {{/malartu-card}}
+      {{/layout.section}}
+    {{/if}}
 
     {{#layout.section fullWidth=true}}
       {{add-user addUser=(action "addUser")}}
