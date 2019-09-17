@@ -182,6 +182,7 @@ export default Component.extend({
     let chartOptions = {
       plugins:
         this.object.showDataLabels ||
+        (this.chartIsSinglePeriod() && this.object.kind === "bar") ||
         (this.chartIsVersePrior() && this.object.kind === "bar")
           ? [ChartDataLabels]
           : [],
@@ -220,6 +221,7 @@ export default Component.extend({
 
   dataLabelOptions: function() {
     let self = this;
+
     let options = {
       align: "end",
       anchor: "end",
@@ -227,7 +229,6 @@ export default Component.extend({
       borderColor: Tokens.colorSkyBase,
       borderRadius: 2,
       borderWidth: 1.5,
-      clamp: true,
       color: Tokens.colorInkLighter,
       display: function(context) {
         let index = context.dataIndex;
@@ -249,12 +250,14 @@ export default Component.extend({
       },
       padding: 2,
     };
+
     switch (this.object.kind) {
       case "bar":
         options = {
           ...options,
-          ...(this.chartIsVersePrior() ? this.vsPriorDataLabelOptions() : null)
-        };
+          ...(this.chartIsVersePrior() ? this.vsPriorDataLabelOptions() : null),
+          ...(this.chartIsSinglePeriod() ? this.singlePeriodLabelOptions() : null),
+        }; 
         break;
       case "line":
         options = {
@@ -275,7 +278,43 @@ export default Component.extend({
       default:
         break;
     }
+    
     return options;
+  },
+
+  singlePeriodLabelOptions() {
+    let self = this;
+    return {
+      labels: {
+        value: {
+          display: function(context) {
+            if (self.object.showDataLabels) {
+              let index = context.dataIndex;
+              let value = context.dataset.data[index];
+              return value !== 0;
+            } else {
+              return false;
+            }
+          }
+        },
+        label: {
+          align: "start",
+          anchor: "start",
+          backgroundColor: null,
+          borderColor: null,
+          borderWidth: 2,
+          color: "#666",
+          font: {
+            size: 12
+          },
+          formatter: function(value, context) {
+            return context.dataset.label
+          },
+          offset: 4,
+          padding: 2,
+        }
+      }
+    };
   },
 
   vsPriorDataLabelOptions() {
@@ -446,9 +485,15 @@ export default Component.extend({
         datalabels: this.dataLabelOptions()
       };
     } else {
-      if (this.object.prior > 0) {
+      if (this.chartIsVersePrior()) {
         options.plugins = {
           datalabels: this.vsPriorDataLabelOptions()
+        };
+      }
+
+      if (this.chartIsSinglePeriod()) {
+        options.plugins = {
+          datalabels: this.singlePeriodLabelOptions()
         };
       }
     }
@@ -468,10 +513,14 @@ export default Component.extend({
   chartDisplaysXAxis() {
     let chart = this.object;
     if (chart.kind === "bar") {
-      return !this.chartIsVersePrior();
+      return !this.chartIsVersePrior() && !this.chartIsSinglePeriod();
     } else {
       return true;
     }
+  },
+
+  chartIsSinglePeriod() {
+    return this.objectData.dates.length <= 1
   },
 
   chartIsVersePrior() {
