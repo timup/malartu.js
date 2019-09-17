@@ -181,7 +181,7 @@ export default Component.extend({
     let chartOptions = {
       plugins:
         this.object.showDataLabels ||
-        (this.chartIsSinglePeriod() && this.object.kind === "bar") ||
+        // (this.chartIsSinglePeriod() && this.object.kind === "bar") ||
         (this.chartIsVersePrior() && this.object.kind === "bar")
           ? [ChartDataLabels]
           : [],
@@ -255,7 +255,7 @@ export default Component.extend({
         options = {
           ...options,
           ...(this.chartIsVersePrior() ? this.vsPriorDataLabelOptions() : null),
-          ...(this.chartIsSinglePeriod() ? this.singlePeriodLabelOptions() : null),
+          // ...(this.chartIsSinglePeriod() ? this.singlePeriodLabelOptions() : null),
         }; 
         break;
       case "line":
@@ -281,47 +281,47 @@ export default Component.extend({
     return options;
   },
 
-  singlePeriodLabelOptions() {
-    let self = this;
-    return {
-      labels: {
-        value: {
-          display: function(context) {
-            if (self.object.showDataLabels) {
-              let index = context.dataIndex;
-              let value = context.dataset.data[index];
-              return value !== 0;
-            } else {
-              return false;
-            }
-          }
-        },
-        label: {
-          align: "start",
-          anchor: "start",
-          backgroundColor: null,
-          borderColor: null,
-          borderWidth: 2,
-          color: "#666",
-          font: {
-            size: 12
-          },
-          formatter: function(value, context) {
-            if (self.object.xAxisType === "name") {
-              return context.dataset.label
-            } else {
-              return self.dateDisplay.dateFor(
-                context.dataset.dates[context.dataIndex],
-                self.object
-              );
-            }
-          },
-          offset: 4,
-          padding: 2,
-        }
-      }
-    };
-  },
+  // singlePeriodLabelOptions() {
+  //   let self = this;
+  //   return {
+  //     labels: {
+  //       value: {
+  //         display: function(context) {
+  //           if (self.object.showDataLabels) {
+  //             let index = context.dataIndex;
+  //             let value = context.dataset.data[index];
+  //             return value !== 0;
+  //           } else {
+  //             return false;
+  //           }
+  //         }
+  //       },
+  //       label: {
+  //         align: "start",
+  //         anchor: "start",
+  //         backgroundColor: null,
+  //         borderColor: null,
+  //         borderWidth: 2,
+  //         color: "#666",
+  //         font: {
+  //           size: 12
+  //         },
+  //         formatter: function(value, context) {
+  //           if (self.object.xAxisType === "name") {
+  //             return context.dataset.label
+  //           } else {
+  //             return self.dateDisplay.dateFor(
+  //               context.dataset.dates[context.dataIndex],
+  //               self.object
+  //             );
+  //           }
+  //         },
+  //         offset: 4,
+  //         padding: 2,
+  //       }
+  //     }
+  //   };
+  // },
 
   vsPriorDataLabelOptions() {
     let self = this;
@@ -497,11 +497,11 @@ export default Component.extend({
         };
       }
 
-      if (this.chartIsSinglePeriod()) {
-        options.plugins = {
-          datalabels: this.singlePeriodLabelOptions()
-        };
-      }
+      // if (this.chartIsSinglePeriod()) {
+      //   options.plugins = {
+      //     datalabels: this.singlePeriodLabelOptions()
+      //   };
+      // }
     }
 
     return options;

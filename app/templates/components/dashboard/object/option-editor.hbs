@@ -185,13 +185,13 @@
       </div> -->
     </div>
 
-    {{#if (and (eq object.kind "bar") user.user.admin singlePeriod)}}
+    {{!-- {{#if (and (eq object.kind "bar") user.user.admin singlePeriod)}}
       <div class="title">X-Axis Label</div>
       <select class="malartu-input bottom full" onchange={{action "setXAxisType" value="target.value"}}>
         <option value="date" selected={{eq object.xAxisType "date"}}>Date</option>
         <option value="name" selected={{eq object.xAxisType "name"}}>Name</option>
       </select>
-    {{/if}}
+    {{/if}} --}}
 
     {{#if (and (eq object.kind "sheet") (not reload))}}
       <div class="columns">
