@@ -121,7 +121,7 @@ export default Component.extend({
     }
   }),
 
-  stepsBy: computed("steps.length", "editingObject", function() {
+  stepsBy: computed("steps.length", "editingObject.id", function() {
     if (this.editingObject) {
       var steps = this.steps.filter(function(step) {
         return step.name != "Browse";
@@ -372,6 +372,18 @@ export default Component.extend({
 
     confirmDeletion: function() {
       this.set("showDeleteConfirmation", true);
+    },
+    copyDashboard: function() {
+      var sid = this.get("dashboard.sid");
+      this.get("ajax").post("/i2/dashboards/" + sid +"/copy").then((response) => {
+        this.get("dashboards").add(response.dashboard);
+        this.get("router").transitionTo(
+          "dashboard/show",
+          response.dashboard.sid
+        );
+      }, (e) => {
+        this.get('toast').toast({response: e});
+      })
     },
 
     delete: function() {

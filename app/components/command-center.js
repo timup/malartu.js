@@ -55,6 +55,7 @@ export default Component.extend({
       var data = {};
       data[field] = value;
       this.get("ajax").put("/i2/clients/"+clientID, data).then((r) => {
+        set(this.viewSettingFor, field, value);
       }, (e)=> {
         this.get("toast").toast({response: e});
       });

@@ -18,12 +18,21 @@
     {{else}}
       {{fa-icon "caret-right"}}
     {{/if}}
-    {{section.name}}
+    {{#if (eq editingLabel section.name)}}
+      <input type="text" class="malartu-input thin" value="{{section.name}}" onchange={{action "updateName" value="target.value"}} {{action "noop" bubbles=false}}>
+    {{else}}
+      {{section.name}}
+    {{/if}}
+
+    <div class="actions">
+      <a href="#" {{action "editLabel" (if (eq editingLabel section.name) null section.name) bubbles=false}}>{{fa-icon "pencil-alt"}}</a>
+      <a href="#" {{action "copyNaming" bubbles=false}}>{{fa-icon "copy"}}</a>
+      <a href="#" {{action "deleteSection" bubbles=false}}>{{fa-icon "trash"}}</a>
+    </div>
   </a>
 
   {{#if (eq sectionEditing section.name)}}
     <div class="moveTo">
-      {{editing.length}}
       <button href="#" class="mbtn sm" style="background-color: {{user.theme.html.primary}}" {{action "addGrouping"}}>+ Add Grouping</button>
       <button type="button" class="mbtn sm white"{{action "toggleGroupTitles"}} disabled={{eq editing.length 0}}>Move to Group</button>
       {{#if showGroupTitles}}
@@ -64,3 +73,28 @@
     </div>
     {{/if}}
 </div>
+
+
+{{#malartu-modal
+  sectioned=false
+  title="Name your new Section"
+  open=namingCopy
+  onClose=(action "copyNaming")
+  primaryAction=(hash
+    text="Copy"
+    onAction=(action "copy")
+  )
+  secondaryActions=(array
+    (hash
+      text="Cancel"
+      onAction=(action "copyNaming")
+    )
+  )
+  as |modal|
+}}
+  {{#modal.section}}
+    {{#malartu-text-container}}
+      {{input type="text" value=copySectionName class="malartu-input full"}}
+    {{/malartu-text-container}}
+  {{/modal.section}}
+{{/malartu-modal}}

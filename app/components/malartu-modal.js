@@ -15,6 +15,16 @@ export default Component.extend({
   layout,
 
   /**
+   Add Event for Escape
+  **/
+  didInsertElement: function () {
+    var modal = this;
+    document.onkeyup = function(e) {
+      if(e.key == "Escape"){ modal.onClose(); }
+    };
+  },
+
+  /**
    * Modal title
    *
    * @property title
@@ -25,7 +35,7 @@ export default Component.extend({
   title: null,
 
   /**
-   * Increases the modal width 
+   * Increases the modal width
    *
    * @property large
    * @type {Boolean}

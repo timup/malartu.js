@@ -52,11 +52,35 @@
   {{/if}}
 {{/if}}
 
-{{#if viewSettingFor}}
-  <div class="modalBackground" {{action "showSettings" null}}></div>
-  <div class="modal small commandCenterSettings">
-    <h3>Settings</h3>
-    <div>
+{{#malartu-modal
+  sectioned=false
+  open=viewSettingFor
+  title=(concat "Update " viewSettingFor.name)
+  onClose=(action "showSettings" null)
+  primaryAction=(if viewSettingFor.active
+    (hash
+      destructive=true
+      text="Deactivate"
+      onAction=(action "deactivate" viewSettingFor)
+    )
+    (hash
+      destructive=false
+      text="Activate"
+      onAction=(action "activate" viewSettingFor)
+    )
+  )
+  secondaryActions=(array
+    (hash
+      text="Cancel"
+      onAction=(action "showSettings" null)
+    )
+  )
+  as |modal|
+}}
+  {{#modal.section}}
+    {{#malartu-text-container spacing="Loose"}}
+      <div>Name <input type="text" class="malartu-input thin" value="{{viewSettingFor.name}}" onchange={{action (action "updateClient" viewSettingFor.id "name") value="target.value"}}></div>
+      <div>
       Timezone
       <select class="malartu-input thin w150" name="timezone" onchange={{action (action "updateClient" viewSettingFor.id "timezone") value="target.value"}}>
         {{#each timezones.all as |timezone|}}
@@ -66,18 +90,12 @@
     </div>
     <div>
       Week:
-      <select class="malartu-input" name="timezone" onchange={{action (action "updateClient" viewSettingFor.id "week") value="target.value"}}>
+      <select class="malartu-input thin" name="timezone" onchange={{action (action "updateClient" viewSettingFor.id "week") value="target.value"}}>
         <option value=0 selected={{eq viewSettingFor.week 0}}>Monday to Sunday</option>
         <option value=1 selected={{eq viewSettingFor.week 1}}>Sunday to Saturday</option>
         <option value=2 selected={{eq viewSettingFor.week 2}}>Saturday to Friday</option>
       </select>
     </div>
-    <div>
-      {{#if viewSettingFor.active}}
-        <button type="button" class="mbtn status orange" {{action "deactivate" viewSettingFor}}>Deactivate</button>
-      {{else}}
-        <button type="button" class="mbtn status" {{action "activate" viewSettingFor}} style="background-color: {{user.theme.html.primary}}">Activate</button>
-      {{/if}}
-    </div>
-  </div>
-{{/if}}
+    {{/malartu-text-container}}
+  {{/modal.section}}
+{{/malartu-modal}}

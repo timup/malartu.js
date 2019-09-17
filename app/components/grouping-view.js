@@ -20,17 +20,17 @@ export default Component.extend({
     this.get("ajax").request("/i2/custom_metrics/pluck?by=grouping").then((response) => {
       this.set("sections", response.sections);
     }, (e)=> {
-      this.get('toast').toast({reponse: e});
+      this.toast.toast({reponse: e});
     });
   },
   actions: {
     addSection: function(value) {
-      if (this.get("sections").filter(function(s) {
+      if (this.sections.filter(function(s) {
         return s.name == value;
       }).length > 0) {
-        this.get('toast').toast({message: "Section already exists"});
+        this.toast.toast({message: "Section already exists"});
       }else{
-        this.get("sections").pushObject({name: value});
+        this.sections.pushObject({name: value});
         this.set("customMetrics", []);
         this.send("editSection", value);
         this.set("naming", false);
@@ -38,6 +38,14 @@ export default Component.extend({
     },
     editSection: function(name) {
       this.set("sectionEditing", name);
+    },
+    removeSection: function(value) {
+      var section = this.sections.filter(function(s) {
+        return s.name == value;
+      })[0];
+      if (section) {
+        this.sections.removeObject(section);
+      }
     },
     nameSection: function() {
       this.set("naming", !this.get("naming"));
