@@ -14,9 +14,14 @@
               <input type="file" style="display:none" id="logo" onchange={{action "upload" value="target"}}>
             </div>
             <div class="fields">
-              {{#if user.customer.subdomain}}
+              {{#if (or user.customer.subdomain user.user.admin)}}
                 <div class="section">
-                  Subdomain: <input type="text" disabled class="malartu-input" value="{{user.customer.subdomain}}">
+                  {{#if user.user.admin}}
+                    Subdomain: <input type="text" class="malartu-input" value="{{user.customer.subdomain}}" onchange={{action (action "updateCustomer" "subdomain") value="target.value"}}>
+                    <small>Changing this could break branding images!</small>
+                  {{else}}
+                    Subdomain: <input type="text" disabled class="malartu-input" value="{{user.customer.subdomain}}">
+                  {{/if}}
                 </div>
               {{/if}}
               <div class="section">
