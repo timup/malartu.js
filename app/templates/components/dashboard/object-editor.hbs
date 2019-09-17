@@ -4,7 +4,13 @@
     {{#if (eq view "JSON")}}
       {{dashboard/object/code-editor dashboard=dashboard object=object}}
     {{else}}
-      {{dashboard/object/option-editor dashboard=dashboard object=object editObject=(action "editObject") getMetrics=(action "getMetrics")}}
+      {{dashboard/object/option-editor 
+        dashboard=dashboard 
+        object=object
+        objectData=objectData 
+        editObject=(action "editObject") 
+        getMetrics=(action "getMetrics")
+      }}
     {{/if}}
     <button class="done mbtn hover md" style="background-color: {{user.theme.html.primary}}" href="#" {{action "done"}}>Done</button>
     <div class="actions">

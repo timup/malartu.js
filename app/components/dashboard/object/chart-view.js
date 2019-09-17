@@ -5,7 +5,6 @@ import { observer, computed } from "@ember/object";
 
 import Chart from "chart.js";
 import ChartDataLabels from "chartjs-plugin-datalabels";
-import moment from "moment";
 
 import Tokens from "../../../utils/malartu-tokens/index.common";
 
