@@ -282,20 +282,22 @@ export default Component.extend({
           }
         },
         dates: {
-          align: "start",
+          align: 105,
           anchor: "start",
-          backgroundColor: "white",
+          backgroundColor: null,
           borderWidth: 0,
           color: "#666",
           font: {
-            size: 12
+            size: 11
           },
           formatter: function(value, context) {
             return self.dateDisplay.dateFor(
               context.dataset.dates[context.dataIndex],
               self.object
             );
-          }
+          },
+          offset: -4,
+          rotation: -30
         }
       }
     };
@@ -433,7 +435,6 @@ export default Component.extend({
       };
     } else {
       if (this.object.prior > 0) {
-        console.log(this.object);
         options.plugins = {
           datalabels: this.vsPriorDataLabelOptions()
         };
