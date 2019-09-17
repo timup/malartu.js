@@ -308,7 +308,14 @@ export default Component.extend({
             size: 12
           },
           formatter: function(value, context) {
-            return context.dataset.label
+            if (self.object.xAxisType === "date") {
+              return self.dateDisplay.dateFor(
+                context.dataset.dates[context.dataIndex],
+                self.object
+              );
+            } else {
+              return context.dataset.label
+            }
           },
           offset: 4,
           padding: 2,
