@@ -24,14 +24,14 @@ export default Component.extend({
   },
 
   chartHeight: computed("object.size", function() {
-    return (this.print) ? 600 : 300;
+    return this.print ? 600 : 300;
   }),
 
   chartHeightLarge: computed("object.size", function() {
-    return (this.print) ? 800 : 450;
+    return this.print ? 800 : 450;
   }),
 
-  chartId: computed('object.id', function() {
+  chartId: computed("object.id", function() {
     return `chart${this.get("object.id")}${this.print ? "-print" : ""}`;
   }),
 
@@ -182,6 +182,7 @@ export default Component.extend({
     let chartOptions = {
       plugins:
         this.object.showDataLabels ||
+        (this.chartIsSinglePeriod() && this.object.kind === "bar") ||
         (this.chartIsVersePrior() && this.object.kind === "bar")
           ? [ChartDataLabels]
           : [],
@@ -219,6 +220,8 @@ export default Component.extend({
   },
 
   dataLabelOptions: function() {
+    let self = this;
+
     let options = {
       align: "end",
       anchor: "end",
@@ -226,7 +229,6 @@ export default Component.extend({
       borderColor: Tokens.colorSkyBase,
       borderRadius: 2,
       borderWidth: 1.5,
-      clamp: true,
       color: Tokens.colorInkLighter,
       display: function(context) {
         let index = context.dataIndex;
@@ -235,14 +237,27 @@ export default Component.extend({
       },
       font: {
         size: 10
-      }
+      },
+      formatter: function(value) {
+        let valueWithDecimalPlaces = self.numberWithDecimalPlaces(
+          value,
+          self.object.decimalPlaces
+        );
+        return self.numberTextWithType(
+          valueWithDecimalPlaces,
+          self.object.numberType
+        );
+      },
+      padding: 2,
     };
+
     switch (this.object.kind) {
       case "bar":
         options = {
           ...options,
-          ...(this.chartIsVersePrior() ? this.vsPriorDataLabelOptions() : null)
-        };
+          ...(this.chartIsVersePrior() ? this.vsPriorDataLabelOptions() : null),
+          ...(this.chartIsSinglePeriod() ? this.singlePeriodLabelOptions() : null),
+        }; 
         break;
       case "line":
         options = {
@@ -263,7 +278,43 @@ export default Component.extend({
       default:
         break;
     }
+    
     return options;
+  },
+
+  singlePeriodLabelOptions() {
+    let self = this;
+    return {
+      labels: {
+        value: {
+          display: function(context) {
+            if (self.object.showDataLabels) {
+              let index = context.dataIndex;
+              let value = context.dataset.data[index];
+              return value !== 0;
+            } else {
+              return false;
+            }
+          }
+        },
+        label: {
+          align: "start",
+          anchor: "start",
+          backgroundColor: null,
+          borderColor: null,
+          borderWidth: 2,
+          color: "#666",
+          font: {
+            size: 12
+          },
+          formatter: function(value, context) {
+            return context.dataset.label
+          },
+          offset: 4,
+          padding: 2,
+        }
+      }
+    };
   },
 
   vsPriorDataLabelOptions() {
@@ -282,20 +333,22 @@ export default Component.extend({
           }
         },
         dates: {
-          align: "start",
+          align: 105,
           anchor: "start",
-          backgroundColor: "white",
+          backgroundColor: null,
           borderWidth: 0,
           color: "#666",
           font: {
-            size: 12
+            size: 11
           },
           formatter: function(value, context) {
             return self.dateDisplay.dateFor(
               context.dataset.dates[context.dataIndex],
               self.object
             );
-          }
+          },
+          offset: -2,
+          rotation: -30
         }
       }
     };
@@ -432,10 +485,15 @@ export default Component.extend({
         datalabels: this.dataLabelOptions()
       };
     } else {
-      if (this.object.prior > 0) {
-        console.log(this.object);
+      if (this.chartIsVersePrior()) {
         options.plugins = {
           datalabels: this.vsPriorDataLabelOptions()
+        };
+      }
+
+      if (this.chartIsSinglePeriod()) {
+        options.plugins = {
+          datalabels: this.singlePeriodLabelOptions()
         };
       }
     }
@@ -455,10 +513,14 @@ export default Component.extend({
   chartDisplaysXAxis() {
     let chart = this.object;
     if (chart.kind === "bar") {
-      return !this.chartIsVersePrior();
+      return !this.chartIsVersePrior() && !this.chartIsSinglePeriod();
     } else {
       return true;
     }
+  },
+
+  chartIsSinglePeriod() {
+    return this.objectData.dates.length <= 1
   },
 
   chartIsVersePrior() {
