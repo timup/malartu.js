@@ -6,14 +6,17 @@
   <div class="groupings">
     {{#each sections as |section|}}
       {{grouping/section-view
+        addSection=(action "addSection")
         editSection=(action "editSection")
+        removeSection=(action "removeSection")
         sectionEditing=sectionEditing
         section=section
+        sections=sections
         steps=steps
       }}
     {{/each}}
     <div style="margin-top: 25px;">
-      <button href="#" class="mbtn lightgray" {{action "nameSection"}}>+ Add Section</button>
+      <button href="#" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "nameSection"}}>+ Add Section</button>
       {{#if naming}}
         <input type="text" class="malartu-input" placeholder="Section Name" onchange={{action "addSection" value="target.value"}}>
       {{/if}}

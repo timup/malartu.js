@@ -61,15 +61,28 @@ export default Component.extend({
         this.get('toast').toast({message: "Please pick a grouping."});
       }
     },
+    copyNaming: function() {
+      this.set("namingCopy", !this.namingCopy);
+    },
     delete: function(metric) {
       this.get("grouping").delete(metric, "grouping="+this.get("section.name"));
       this.get("customMetrics").removeObject(metric);
     },
+    deleteSection: function() {
+      if(!confirm('Are you sure? This action can not be undone.')) { return true; } else{
+        this.ajax.delete("/i2/custom_metrics/all?grouping="+this.section.name).then(() => {
+          this.removeSection(this.section.name);
+          this.get('toast').toast({message: "Removed Grouping Section"});
+        }, (e)=> {
+          this.get('toast').toast({response: e});
+        });
+      }
+    },
     editSection: function(name) {
       this.editSection(name);
     },
-    updateName: function(metric) {
-      this.save(metric);
+    editLabel: function(name) {
+      this.set('editingLabel', name);
     },
     moveUp: function(metric) {
       var currentOrder = metric.order;
@@ -124,6 +137,29 @@ export default Component.extend({
       }
       this.get("spacer").setHeight();
     },
+    updateName: function(name) {
+      this.ajax.put("/i2/custom_metrics/all?grouping="+this.section.name, {name: name}).then((response) => {
+        set(this.section, "name", response.name);
+      }, (e)=> {
+        this.get('toast').toast({response: e});
+      });
+    },
+    copy: function() {
+      var name = this.copySectionName;
+      if (this.sections.filter(function(s) { return s.name == name; }).length > 0) {
+        this.get('toast').toast({message: "Section already exists"});
+      }else{
+        this.ajax.post("/i2/custom_metrics/copy?grouping="+this.section.name, {name: name}).then((response) => {
+          this.addSection(response.name);
+          this.get('toast').toast({message: "Copied Grouping Section"});
+          this.set("copySectionName", null);
+          this.set("namingCopy", false);
+        }, (e)=> {
+          this.get('toast').toast({response: e});
+        });
+      }
+    },
+    noop: function() { },
   },
   save: function(customMetric) {
     this.get("ajax").put("/i2/custom_metrics/"+customMetric.id+"?grouping="+this.get("section.name"), customMetric).then((response) => {
@@ -132,4 +168,5 @@ export default Component.extend({
     }, ()=> {
     });
   },
+
 });

@@ -25,7 +25,7 @@ export default Component.extend({
   title: null,
 
   /**
-   * Increases the modal width 
+   * Increases the modal width
    *
    * @property large
    * @type {Boolean}
