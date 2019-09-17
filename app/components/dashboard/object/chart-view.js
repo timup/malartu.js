@@ -24,14 +24,14 @@ export default Component.extend({
   },
 
   chartHeight: computed("object.size", function() {
-    return (this.print) ? 600 : 300;
+    return this.print ? 600 : 300;
   }),
 
   chartHeightLarge: computed("object.size", function() {
-    return (this.print) ? 800 : 450;
+    return this.print ? 800 : 450;
   }),
 
-  chartId: computed('object.id', function() {
+  chartId: computed("object.id", function() {
     return `chart${this.get("object.id")}${this.print ? "-print" : ""}`;
   }),
 
@@ -219,6 +219,7 @@ export default Component.extend({
   },
 
   dataLabelOptions: function() {
+    let self = this;
     let options = {
       align: "end",
       anchor: "end",
@@ -235,7 +236,18 @@ export default Component.extend({
       },
       font: {
         size: 10
-      }
+      },
+      formatter: function(value) {
+        let valueWithDecimalPlaces = self.numberWithDecimalPlaces(
+          value,
+          self.object.decimalPlaces
+        );
+        return self.numberTextWithType(
+          valueWithDecimalPlaces,
+          self.object.numberType
+        );
+      },
+      padding: 2,
     };
     switch (this.object.kind) {
       case "bar":
@@ -296,7 +308,7 @@ export default Component.extend({
               self.object
             );
           },
-          offset: -4,
+          offset: -2,
           rotation: -30
         }
       }
