@@ -1,21 +1,26 @@
 {{#malartu-page
   title=(concat user.account.name " Team")
-  fullWidth=true
-  secondaryActions=(array
-    (hash
-      icon="plus_minor"
-      text="Invite"
-      onAction=(action "goToInvites")
-    )
+  primaryAction=(hash
+    text="Add member"
+    onAction=(action "goToInvites")
   )
 }}
   {{#malartu-layout as |layout|}}
     {{#layout.section fullWidth=true}}
-      {{malartu-resource-list
-        items=model.permissions
-        itemComponent="malartu-resource-list/permission-item"
-        onItemClick=(action "editUser")
+      {{#malartu-card
+        sectioned=true
       }}
+        {{malartu-resource-list
+          title="Members"
+          resourceName=(hash
+            singular="member"
+            plural="members"
+          )
+          items=model.permissions
+          itemComponent="malartu-resource-list/permission-item"
+          onItemClick=(action "editUser")
+        }}
+      {{/malartu-card}}
     {{/layout.section}}
 
     {{#layout.section fullWidth=true}}

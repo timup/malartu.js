@@ -1,4 +1,25 @@
-<div
+{{#malartu-resource-list/item
+  itemId=itemId
+  url=item.url
+  accessibilityLabel=accessibilityLabel
+  media=(component
+    "malartu-avatar"
+    size="small"
+    name=item.name
+    initials=(trim-string item.name 0 1)
+  )
+}}
+  
+  {{malartu-heading text=item.name tagName="h3"}}
+  {{malartu-caption text="alert endpoint"}}
+
+  
+{{/malartu-resource-list/item}}
+
+
+
+
+{{!-- <div
   data-test-id="item-content"
   class="Malartu-ResourceList-Item__Container"
   id={{itemId}}
@@ -14,4 +35,4 @@
     <h3>{{item.email}}</h3>
     <div class="Malartu-TextStyle--variationSubdued"></div>
   </div>
-</div>
+</div> --}}
