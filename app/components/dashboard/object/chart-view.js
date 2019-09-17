@@ -5,7 +5,6 @@ import { observer, computed } from "@ember/object";
 
 import Chart from "chart.js";
 import ChartDataLabels from "chartjs-plugin-datalabels";
-import moment from "moment";
 
 import Tokens from "../../../utils/malartu-tokens/index.common";
 
@@ -308,7 +307,14 @@ export default Component.extend({
             size: 12
           },
           formatter: function(value, context) {
-            return context.dataset.label
+            if (self.object.xAxisType === "date") {
+              return self.dateDisplay.dateFor(
+                context.dataset.dates[context.dataIndex],
+                self.object
+              );
+            } else {
+              return context.dataset.label
+            }
           },
           offset: 4,
           padding: 2,

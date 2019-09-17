@@ -4,10 +4,19 @@ import { computed, set, observer } from '@ember/object';
 import { later } from '@ember/runloop';
 
 export default Component.extend({
+
   ajax: service(),
+
   random: service(),
+
   toast: service(),
+
   user: service(),
+
+  singlePeriod: computed("objectData.dates", function(){
+    return this.objectData.dates.length <= 1
+  }),
+
   didInsertElement: function() {
     var editor = this;
     later((function() { editor.sortColumns(); editor.sortRows(); }), 200);
@@ -80,6 +89,7 @@ export default Component.extend({
       }
     },
     setIncrement: function(value) { this.saveField('display_increment', value); },
+    setXAxisType: function(value) { this.saveField('xAxisType', value); },
     showOptions: function(id) {
       this.set("showOptionsFor", id);
       this.set("copies", null);
