@@ -178,13 +178,13 @@
           }}
         {{/if}}
 
-        {{!-- {{#if (and (eq object.kind "bar") user.user.admin)}}
+        {{#if (and (eq object.kind "bar") user.user.admin)}}
           {{malartu-checkbox
             label="Label x-axis"
             checked=object.showAxisLabels
             onChange=(action "setField" "showAxisLabels" (not object.showAxisLabels))
           }}
-        {{/if}} --}}
+        {{/if}}
       {{/if}}
 
       <!-- <div class="checkbox">
@@ -193,13 +193,13 @@
       </div> -->
     </div>
 
-    {{!-- {{#if (and (eq object.kind "bar") user.user.admin object.showAxisLabels)}}
+    {{#if (and (eq object.kind "bar") user.user.admin object.showAxisLabels)}}
       <div class="title">Custom x-axis label</div>
-      <select class="malartu-input bottom full" onchange={{action "setXAxisType" value="target.value"}}>
-        <option value="date" selected={{eq object.xAxisType "date"}}>Date</option>
-        <option value="name" selected={{eq object.xAxisType "name"}}>Name</option>
+      <select class="malartu-input bottom full" onchange={{action "setAxisType" value="target.value"}}>
+        <option value="date" selected={{eq object.axisLabelType "date"}}>Date</option>
+        <option value="name" selected={{eq object.axisLabelType "name"}}>Name</option>
       </select>
-    {{/if}} --}}
+    {{/if}}
 
     {{#if (and (eq object.kind "sheet") (not reload))}}
       <div class="columns">
