@@ -4,6 +4,27 @@
 }}
   {{#if user.user.id}}
     {{#malartu-layout as |layout|}}
+      {{#if limited}}
+        {{#layout.section fullWidth=true}}
+          {{#malartu-banner
+            action=(hash
+              text="Upgrade now"
+              onAction=(action "goTo")
+            )
+          }}
+            {{#if (eq user.account.plan.name "Essential")}}
+              {{#if user.account.client}}
+                You're advising {{user.account.name}} with boards created from one data source. Wouldn’t it be great to know what’s driving those outcomes?
+                {{else}}
+                Your boards were created from one data source. Wouldn’t it be great to know what’s driving those outcomes? Connect more sources with the Team plan.
+              {{/if}}
+            {{else}}
+              {{user.account.name}} has reached the integration limit
+            {{/if}}
+          {{/malartu-banner}}
+        {{/layout.section}}
+      {{/if}}
+
       {{#if user.customer.id}}
         <!-- Belongs to a Customer -->
         {{#layout.section

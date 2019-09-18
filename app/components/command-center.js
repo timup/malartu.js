@@ -20,6 +20,11 @@ export default Component.extend({
     this.get("ajax").request("/i2/clients").then((response) => {
       this.set("allowed", true);
       this.set("clients", response.clients);
+
+      this.get("ajax").request("/i2/client/plans").then((response) => {
+        this.set("plans", response.plans);
+      }, ()=> {
+      });
     }, ()=> {
     });
   },
@@ -67,6 +72,11 @@ export default Component.extend({
       this.ajax.file("/i2/clients/"+client.id+"/logo", formData).then(response => {
         set(client, "logo", response.client.logo+"?"+this.get("random").hex(5));
       });
+    },
+    updatePlan: function(id) {
+      if(!confirm('Are you sure? This will change the billing.')) { return true; } else{
+        this.send("updateClient", this.viewSettingFor.id, "plan_id", Number(id));
+      }
     },
     showSettings: function(client) {
       this.set("viewSettingFor", client);

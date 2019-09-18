@@ -4,6 +4,7 @@ import { observer, computed } from "@ember/object";
 
 export default Component.extend({
   ajax: service(),
+  router: service(),
   user: service(),
   bar: "schedule",
   loading: true,
@@ -33,6 +34,7 @@ export default Component.extend({
       .then(
         resp => {
           this.set("schedule", resp.schedule);
+          this.set("limited", resp.limited);
           this.set("loading", false);
         },
         () => {}
@@ -74,7 +76,18 @@ export default Component.extend({
           data
         )
         .then(response => {}, () => {});
-    }
+    },
+    upgradeModal: function() {
+      this.set("showUpgrade", !this.showUpgrade);
+    },
+    goTo: function() {
+      if(this.user.customer.plan.client){
+        this.user.setAccountFilter(null);
+        this.router.transitionTo("dashboard");
+      }else{
+        this.router.transitionTo("settings");
+      }
+    },
   },
   filterParam: function() {
     var filter = "";
