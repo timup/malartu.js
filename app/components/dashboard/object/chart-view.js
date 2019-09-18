@@ -326,9 +326,9 @@ export default Component.extend({
 
   axisLabelOptions() {
     let options = {
-      ...(this.object.axisLabelType === "date"
-        ? this.axisDateLabelOptions()
-        : this.axisNameLabelOptions())
+      ...(this.object.axisLabelType === "name"
+        ? this.axisNameLabelOptions() 
+        : this.axisDateLabelOptions())
     };
     if (this.object.showDataLabels) {
       options.labels.value = this.metricValueLabelOptions();
