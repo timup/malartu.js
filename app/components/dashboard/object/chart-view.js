@@ -181,8 +181,7 @@ export default Component.extend({
     let chartOptions = {
       plugins:
         this.object.showDataLabels ||
-        // (this.chartIsSinglePeriod() && this.object.kind === "bar") ||
-        (this.chartIsVersePrior() && this.object.kind === "bar")
+        this.object.showAxisLabels
           ? [ChartDataLabels]
           : [],
       type: this.chartJSType(this.get("object"), this.get("object")),
@@ -488,21 +487,25 @@ export default Component.extend({
 
     if (this.object.showDataLabels) {
       options.plugins = {
-        datalabels: this.dataLabelOptions()
+        datalabels: {
+          ...this.dataLabelOptions()
+        }
       };
-    } else {
-      if (this.chartIsVersePrior()) {
-        options.plugins = {
-          datalabels: this.vsPriorDataLabelOptions()
-        };
-      }
+    } 
+    
+    // else {
+    //   if (this.chartIsVersePrior()) {
+    //     options.plugins = {
+    //       datalabels: this.vsPriorDataLabelOptions()
+    //     };
+    //   }
 
-      // if (this.chartIsSinglePeriod()) {
-      //   options.plugins = {
-      //     datalabels: this.singlePeriodLabelOptions()
-      //   };
-      // }
-    }
+    //   // if (this.chartIsSinglePeriod()) {
+    //   //   options.plugins = {
+    //   //     datalabels: this.singlePeriodLabelOptions()
+    //   //   };
+    //   // }
+    // }
 
     return options;
   },
