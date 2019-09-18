@@ -89,7 +89,7 @@ export default Component.extend({
       }
     },
     setIncrement: function(value) { this.saveField('display_increment', value); },
-    setXAxisType: function(value) { this.saveField('xAxisType', value); },
+    setAxisType: function(value) { this.saveField('axisLabelType', value); },
     showOptions: function(id) {
       this.set("showOptionsFor", id);
       this.set("copies", null);

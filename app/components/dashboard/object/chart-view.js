@@ -180,9 +180,7 @@ export default Component.extend({
     var ctx = document.getElementById(this.chartId);
     let chartOptions = {
       plugins:
-        this.object.showDataLabels ||
-        // (this.chartIsSinglePeriod() && this.object.kind === "bar") ||
-        (this.chartIsVersePrior() && this.object.kind === "bar")
+        this.object.showDataLabels || this.object.showAxisLabels
           ? [ChartDataLabels]
           : [],
       type: this.chartJSType(this.get("object"), this.get("object")),
@@ -218,10 +216,9 @@ export default Component.extend({
     }
   },
 
-  dataLabelOptions: function() {
+  dataLabelOptions() {
     let self = this;
-
-    let options = {
+    return {
       align: "end",
       anchor: "end",
       backgroundColor: Tokens.colorSkyLighter,
@@ -237,6 +234,14 @@ export default Component.extend({
       font: {
         size: 10
       },
+      padding: 2
+    };
+  },
+
+  metricValueLabelOptions: function() {
+    let self = this;
+    let options = {
+      ...self.dataLabelOptions(),
       formatter: function(value) {
         let valueWithDecimalPlaces = self.numberWithDecimalPlaces(
           value,
@@ -246,23 +251,10 @@ export default Component.extend({
           valueWithDecimalPlaces,
           self.object.numberType
         );
-      },
-      padding: 2,
+      }
     };
 
     switch (this.object.kind) {
-      case "bar":
-        options = {
-          ...options,
-          ...(this.chartIsVersePrior() ? this.vsPriorDataLabelOptions() : null),
-          // ...(this.chartIsSinglePeriod() ? this.singlePeriodLabelOptions() : null),
-        }; 
-        break;
-      case "line":
-        options = {
-          ...options
-        };
-        break;
       case "pie":
         options = {
           ...options,
@@ -277,72 +269,46 @@ export default Component.extend({
       default:
         break;
     }
-    
+
     return options;
   },
 
-  // singlePeriodLabelOptions() {
-  //   let self = this;
-  //   return {
-  //     labels: {
-  //       value: {
-  //         display: function(context) {
-  //           if (self.object.showDataLabels) {
-  //             let index = context.dataIndex;
-  //             let value = context.dataset.data[index];
-  //             return value !== 0;
-  //           } else {
-  //             return false;
-  //           }
-  //         }
-  //       },
-  //       label: {
-  //         align: "start",
-  //         anchor: "start",
-  //         backgroundColor: null,
-  //         borderColor: null,
-  //         borderWidth: 2,
-  //         color: "#666",
-  //         font: {
-  //           size: 12
-  //         },
-  //         formatter: function(value, context) {
-  //           if (self.object.xAxisType === "name") {
-  //             return context.dataset.label
-  //           } else {
-  //             return self.dateDisplay.dateFor(
-  //               context.dataset.dates[context.dataIndex],
-  //               self.object
-  //             );
-  //           }
-  //         },
-  //         offset: 4,
-  //         padding: 2,
-  //       }
-  //     }
-  //   };
-  // },
+  axisNameLabelOptions() {
+    return {
+      ...this.dataLabelOptions(),
+      labels: {
+        label: {
+          align: "start",
+          anchor: "start",
+          backgroundColor: null,
+          borderColor: null,
+          borderWidth: 2,
+          clamp: !this.object.beginAtZero,
+          color: "#666",
+          font: {
+            size: 12
+          },
+          formatter: function(value, context) {
+            return context.dataset.label;
+          },
+          offset: 4,
+          padding: 2
+        }
+      }
+    };
+  },
 
-  vsPriorDataLabelOptions() {
+  axisDateLabelOptions() {
     let self = this;
     return {
+      ...self.dataLabelOptions(),
       labels: {
-        value: {
-          display: function(context) {
-            if (self.object.showDataLabels) {
-              let index = context.dataIndex;
-              let value = context.dataset.data[index];
-              return value !== 0;
-            } else {
-              return false;
-            }
-          }
-        },
         dates: {
           align: 105,
           anchor: "start",
           backgroundColor: null,
           borderWidth: 0,
+          clamp: !self.object.beginAtZero,
           color: "#666",
           font: {
             size: 11
@@ -358,6 +324,19 @@ export default Component.extend({
         }
       }
     };
+  },
+
+  axisLabelOptions() {
+    let options = {
+      ...(this.object.axisLabelType === "name"
+        ? this.axisNameLabelOptions() 
+        : this.axisDateLabelOptions())
+    };
+    if (this.object.showDataLabels) {
+      options.labels.value = this.metricValueLabelOptions();
+    }
+
+    return options;
   },
 
   options: function(type) {
@@ -486,22 +465,21 @@ export default Component.extend({
       }
     };
 
-    if (this.object.showDataLabels) {
-      options.plugins = {
-        datalabels: this.dataLabelOptions()
-      };
-    } else {
-      if (this.chartIsVersePrior()) {
-        options.plugins = {
-          datalabels: this.vsPriorDataLabelOptions()
-        };
-      }
+    options.plugins = {
+      datalabels: {}
+    };
 
-      // if (this.chartIsSinglePeriod()) {
-      //   options.plugins = {
-      //     datalabels: this.singlePeriodLabelOptions()
-      //   };
-      // }
+    if (chart.object.showDataLabels) {
+      options.plugins.datalabels = {
+        ...this.metricValueLabelOptions()
+      };
+    }
+
+    if (chart.object.showAxisLabels) {
+      options.plugins.datalabels = {
+        ...options.plugins.datalabels,
+        ...this.axisLabelOptions()
+      };
     }
 
     return options;
@@ -519,14 +497,14 @@ export default Component.extend({
   chartDisplaysXAxis() {
     let chart = this.object;
     if (chart.kind === "bar") {
-      return !this.chartIsVersePrior() && !this.chartIsSinglePeriod();
+      return !chart.showAxisLabels;
     } else {
       return true;
     }
   },
 
   chartIsSinglePeriod() {
-    return this.objectData.dates.length <= 1
+    return this.objectData.dates.length <= 1;
   },
 
   chartIsVersePrior() {
