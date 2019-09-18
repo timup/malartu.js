@@ -64,6 +64,8 @@ export function assetHelper(params, hash) {
       return '/assets/images/resultscfo.png';
     case 'targetthrb':
       return '/assets/images/targetthrb.png';
+    case 'laxo':
+      return '/assets/images/laxo.png';
   }
   return '';
 }
