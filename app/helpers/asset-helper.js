@@ -62,8 +62,8 @@ export function assetHelper(params, hash) {
       return '/assets/images/peterfreuler.png';
     case 'resultscfo':
       return '/assets/images/resultscfo.png';
-    case 'hrblock':
-      return '/assets/images/hrblock.png';
+    case 'targetthrb':
+      return '/assets/images/targetthrb.png';
   }
   return '';
 }
