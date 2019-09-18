@@ -302,9 +302,6 @@ export default Component.extend({
     return {
       ...self.dataLabelOptions(),
       labels: {
-        values: {
-          ...self.metricValueLabelOptions()
-        },
         dates: {
           align: 105,
           anchor: "start",
