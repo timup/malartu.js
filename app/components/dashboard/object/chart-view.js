@@ -283,6 +283,7 @@ export default Component.extend({
           backgroundColor: null,
           borderColor: null,
           borderWidth: 2,
+          clamp: !this.object.beginAtZero,
           color: "#666",
           font: {
             size: 12
@@ -307,6 +308,7 @@ export default Component.extend({
           anchor: "start",
           backgroundColor: null,
           borderWidth: 0,
+          clamp: !self.object.beginAtZero,
           color: "#666",
           font: {
             size: 11
@@ -333,6 +335,7 @@ export default Component.extend({
     if (this.object.showDataLabels) {
       options.labels.value = this.metricValueLabelOptions();
     }
+
     return options;
   },
 
