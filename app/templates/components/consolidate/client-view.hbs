@@ -39,6 +39,11 @@
   <a class="unmapped" href="#" {{action "toggleUnmappedMetrics"}}>
     {{#if (gt unmapped.length 0)}}
       {{fa-icon "stop-circle" class="in-orange"}} {{unmapped.length}} unmapped metrics
+      {{#if (and (eq editingClient.id client.id) showUnmapped)}}
+        <a class="editingIndicator" {{action "stopUnmapped" null bubbles=false}} style="color: {{user.theme.html.primary}}">
+          {{fa-icon "check-circle"}}
+        </a>
+      {{/if}}
     {{else}}
       {{fa-icon "check" style=(concat "color: " user.theme.html.primary)}}
     {{/if}}

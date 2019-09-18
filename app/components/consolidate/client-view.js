@@ -57,13 +57,15 @@ export default Component.extend({
     },
     editMetricFor: function(customMetric) {
       this.forClient(this.get("client"));
-      this.set("showUnmapped", false);
       this.setEditingCM(customMetric);
     },
     stopEditing: function() {
       this.forClient(null);
       this.set("showUnmapped", false);
       this.setEditingCM(null);
+    },
+    stopUnmapped: function() {
+      this.set("showUnmapped", false);
     },
     toggleUnmappedMetrics: function() {
       this.forClient(this.get("client"));
