@@ -25,15 +25,20 @@ export default Controller.extend({
       });
     },
 
+    consoleLog(value) {
+      console.log(value)
+    },
+
     editUser: function(id) {
       if(id) {
-        var permission = this.get("model.permissions").filter(function(p) {
-          return p.id == id;
-        })[0];
+
+        let permission = this.store.peekRecord('permission', id);
+
         if(permission) {
           this.set("editingPermission", permission);
           var current = this.get("dashboardsService").get("owned").mapBy("id");
-          this.get("ajax").request("/i2/team/"+permission.for_id).then((response) => {
+          this.get("ajax").request("/i2/team/"+permission.forId).then((response) => {
+
             this.set("clients", response.clients);
             // Filter out all dashboards with in client via
             var dashboards = response.dashboards;

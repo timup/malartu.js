@@ -1,4 +1,4 @@
-{{#if model.permissions.isRunning}}
+{{#if (or model.permissions.isRunning model.invites.isRunning)}}
   {{partial "team/bones"}}
 {{else}}
   {{#malartu-page
@@ -11,30 +11,41 @@
     {{#malartu-layout as |layout|}}
       {{#layout.section fullWidth=true}}
         {{#malartu-card
-          sectioned=true
           title="Members"
+          as |card|
         }}
-          {{malartu-resource-list
-            resourceName=(hash
-              singular="member"
-              plural="members"
-            )
-            items=model.permissions.value
-            itemComponent="malartu-resource-list/permission-item"
-            onItemClick=(action "editUser")
-          }}
+          {{#card.section}}
+            {{malartu-resource-list
+              resourceName=(hash
+                singular="member"
+                plural="members"
+              )
+              items=model.permissions.value
+              itemComponent=(component 
+                "malartu-resource-list/items/permission" 
+                editUser=(action "editUser")
+              )
+              selectedItems=selectedItems
+              onSelectionChange=(action (mut selectedItems))
+            }}
+          {{/card.section}}
+
+          {{#if model.invites}}
+            {{#card.section
+              title="Pending Invites"
+            }}
+              {{malartu-resource-list
+                resourceName=(hash
+                  singular="invite"
+                  plural="invites"
+                )
+                items=model.permissions.value
+                itemComponent="malartu-resource-list/items/invite"
+              }}
+            {{/card.section}}
+          {{/if}}
         {{/malartu-card}}
       {{/layout.section}}
-
-      {{#if invites}}
-        {{#layout.section}}
-          {{#malartu-card
-            sectioned=true
-            title="Invites"
-          }}
-          {{/malartu-card}}
-        {{/layout.section}}
-      {{/if}}
 
       {{#layout.section fullWidth=true}}
         {{add-user addUser=(action "addUser")}}

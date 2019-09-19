@@ -1,9 +1,9 @@
 import DS from "ember-data";
-const { Model, attr, belongsTo } = DS;
+const { Model, attr} = DS;
 
 export default Model.extend({
   email: attr("string"),
-  for_id: belongsTo("user"),
+  forId: attr("string"),
   name: attr("string"),
   view: attr("string")
 });

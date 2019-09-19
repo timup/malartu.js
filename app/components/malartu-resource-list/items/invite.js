@@ -1,10 +1,10 @@
 import Component from '@ember/component';
 import { computed, get } from '@ember/object';
 import { readOnly } from '@ember/object/computed';
-import layout from '../../templates/components/malartu-resource-list/item';
-import { context } from '../malartu-resource-list';
-import { computedIdVariation } from '../../utils/id';
-import { SELECT_ALL_ITEMS } from '../malartu-resource-list';
+import layout from '../../../templates/components/malartu-resource-list/items/invite';
+import { context } from '../../malartu-resource-list';
+import { computedIdVariation } from '../../../utils/id';
+import { SELECT_ALL_ITEMS } from '../../malartu-resource-list';
 
 export default Component.extend(context.ConsumerMixin, {
   attributeBindings: ['url:data-href'],

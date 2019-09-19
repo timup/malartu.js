@@ -1,0 +1,13 @@
+{{#malartu-resource-list/item
+  itemId=itemId
+  url=item.url
+  accessibilityLabel=accessibilityLabel
+  media=(component
+    "malartu-avatar"
+    size="small"
+    name=item.email
+    initials=(trim-string item.email 0 1)
+  )
+}}
+  {{malartu-heading tagName="h3" text=item.email}}
+{{/malartu-resource-list/item}}

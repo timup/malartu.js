@@ -12,11 +12,19 @@ export default Route.extend({
     //   return response;
     // }, ()=> {
     // });
-    return { permissions: this.get("permissionsTask").perform() }
+    return { 
+      permissions: this.get("permissionsTask").perform(),
+      invites: this.get("invitesTask").perform()
+    }
   },
 
   permissionsTask: task(function*() {
     let permissions = yield this.store.findAll("permission");
     return permissions;
   }).cancelOn("deactivate"),
+
+  invitesTask: task(function*() {
+    let invites = yield this.store.findAll("invite");
+    return invites;
+  }).cancelOn("deactivate")
 });
