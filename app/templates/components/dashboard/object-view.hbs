@@ -10,8 +10,11 @@
     <h4>{{object.name}}</h4>
     <div class="displayPeriod">
       {{#if object.showDates}}
-        {{date-helper (get (get data "dates") 0) object}} -
-        {{date-helper (get (get data "dates") (math-helper (get (get data "dates") "length") 1 operator="-")) object}}
+        {{date-helper (get (get data "dates") 0) object}}
+        {{#if (not-eq object.kind "sheet")}}
+          -
+          {{date-helper (get (get data "dates") (math-helper (get (get data "dates") "length") 1 operator="-")) object}}
+        {{/if}}
       {{else}}
         {{period-helper period=object.period}}
       {{/if}}
@@ -26,9 +29,9 @@
         {{else if (eq object.kind "table")}}
           {{dashboard/object/table-view object=object objectData=data}}
         {{else if (or (eq object.kind "bar") (eq object.kind "line") (eq object.kind "stacked") (eq object.kind "pie") (eq object.kind "scatter"))}}
-          {{dashboard/object/chart-view 
-            object=object 
-            objectData=data 
+          {{dashboard/object/chart-view
+            object=object
+            objectData=data
             print=print
           }}
         {{else if (eq object.kind "number")}}
