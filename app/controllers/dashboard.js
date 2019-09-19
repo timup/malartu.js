@@ -5,9 +5,10 @@ import { observer } from '@ember/object';
 export default Controller.extend({
   ajax: service(),
   router: service(),
+  url: service(),
   user: service(),
   limited: false,
-  queryParams: ['clientID'],
+  queryParams: ['clientID', 'pop'],
   integrationLimited: observer("user.account.id", "user.filter", function() {
     this.get("ajax").request("/i2/schedules").then((resp) => {
       this.set("limited", resp.limited);
@@ -25,5 +26,11 @@ export default Controller.extend({
         this.router.transitionTo("settings");
       }
     },
+    removePop: function() {
+      this.url.removeParam("pop");
+    },
+    setParam: function(value) {
+      this.url.setParam("pop", value);
+    }
   }
 });

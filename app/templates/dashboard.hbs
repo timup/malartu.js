@@ -1,5 +1,5 @@
 {{#malartu-page
-  title=(concat "Welcome back, " user.user.email)
+  title=(if user.account.client (concat "Welcome back to " user.account.name ", " user.user.first_name) (concat "Welcome back, " user.user.first_name))
   fullWidth=true
 }}
   {{#if user.user.id}}
@@ -93,3 +93,28 @@
     {{/malartu-layout}}
   {{/if}}
 {{/malartu-page}}
+
+{{#malartu-modal
+  sectioned=false
+  title="👋 Welcome to the Malartu platform"
+  open=(eq url.pop "welcome")
+  onClose=(action "removePop")
+  size="small"
+  primaryAction=(hash
+    text="Let's do this"
+    onAction=(action "setParam" "advisorAccount")
+  )
+  as |modal|
+}}
+  {{#modal.section}}
+    {{#malartu-text-container}}
+      First, here’s a basic overview of your account.
+    {{/malartu-text-container}}
+
+    <script src="https://fast.wistia.com/embed/medias/gwt3i0fjf7.jsonp" async></script><script src="https://fast.wistia.com/assets/external/E-v1.js" async></script><span class="wistia_embed wistia_async_gwt3i0fjf7 popover=true popoverAnimateThumbnail=true" style="display:block;height:150px;position:relative;width:100%;margin: 25px auto;">&nbsp;</span>
+
+    {{#malartu-text-container}}
+      Now, let’s take a quick tour and build your first board.
+    {{/malartu-text-container}}
+  {{/modal.section}}
+{{/malartu-modal}}

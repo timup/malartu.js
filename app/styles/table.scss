@@ -104,7 +104,7 @@ $subColumnWidth: 85px;
       // border-bottom: 1px solid rgba(255,255,255,0.5); // Used to allow border for underlined
       &.bold-true  { font-weight: bold; }
       &.italic-true { font-style: italic; }
-      &.underlined-true { border-bottom: 1px solid black;}
+      &.underlined-true { .malartuColumn { border-bottom: 1px solid black;} }
       &.align-left, .malartuColumn.align-left { text-align: left; }
       &.align-left-indent { text-align: left; .malartuColumn{ padding-left: 30px; } }
         .malartuColumn.align-left-indent { padding-left: 20px; }

@@ -5,6 +5,7 @@ import { observer } from "@ember/object";
 export default Component.extend({
   ajax: service(),
   router: service(),
+  url: service(),
   user: service(),
   bar: "schedule",
   loading: true,
@@ -16,6 +17,16 @@ export default Component.extend({
   actions: {
     closeModal() {
       this.set("showingRequestModal", false);
+    },
+    moveToSchedule(uid) {
+      var params = "";
+      if(this.url.pop && this.url.pop.length > 0){
+        params = "?pop="+this.url.pop;
+      }
+      this.router.transitionTo("/schedules/"+uid+params);
+    },
+    setParam(key, value) {
+      this.url.setParam(key, value);
     },
     showRequestModal() {
       this.set("showingRequestModal", true);

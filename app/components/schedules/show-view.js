@@ -5,6 +5,7 @@ import { observer, computed } from "@ember/object";
 export default Component.extend({
   ajax: service(),
   router: service(),
+  url: service(),
   user: service(),
   bar: "schedule",
   loading: true,
@@ -61,6 +62,12 @@ export default Component.extend({
           );
       }
     },
+    goToTemplates: function() {
+      this.router.transitionTo("templates", {queryParams: {query: this.schedule.integration}});
+    },
+    removeParam: function(key) {
+      this.url.removeParam(key);
+    },
     openBar: function(bar) {
       if (this.get("bar") == bar) {
         this.set("bar", null);
@@ -91,9 +98,12 @@ export default Component.extend({
     },
   },
   filterParam: function() {
-    var filter = "";
+    var filter = "?";
     if (this.get("filter") && this.get("filter").length > 0) {
-      filter = "?" + this.get("filter");
+      filter = filter + this.get("filter");
+    }
+    if (this.get("pop") && this.get("pop").length > 0) {
+      filter = filter + "&pop=" + this.get("pop");
     }
     return filter;
   }

@@ -4,6 +4,8 @@ import { later } from "@ember/runloop";
 import { computed } from "@ember/object";
 
 export default Component.extend({
+  router: service(),
+  url: service(),
   user: service(),
 
   windowView: service(),
@@ -33,16 +35,22 @@ export default Component.extend({
   actions: {
     setAccountFilter: function(filter) {
       this.get("user").setAccountFilter(filter);
-      if (window.location.pathname.includes("/dashboards/")) {
-        window.location = "/dashboard";
+      if(window.location.pathname.includes('/dashboards/')){
+        window.location = '/dashboard';
+      }else if(this.url.pop == "goToClient") {
+        this.url.setParam("pop", "goToIntegrations");
       }
     },
-    toggleMobileNav() {
-      if (this.sideNavOpen) {
-        this.windowView.close("sidebarNav");
-      } else {
-        this.windowView.open("sidebarNav");
-      }
+    setPop: function(value) {
+      this.url.setParam("pop", value);
+    },
+    stop: function() { },
+  },
+  toggleMobileNav() {
+    if (this.sideNavOpen) {
+      this.windowView.close("sidebarNav");
+    } else {
+      this.windowView.open("sidebarNav");
     }
   }
 });

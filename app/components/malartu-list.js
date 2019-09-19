@@ -4,7 +4,7 @@ import { equal } from '@ember/object/computed';
 import { classify } from '@ember/string';
 import layout from '../templates/components/malartu-list';
 
-const allowedListTypes = ['bullet', 'number'];
+const allowedListTypes = ['bullet', 'number', 'icon'];
 const defaultListType = 'bullet';
 
 export default Component.extend({

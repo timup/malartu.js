@@ -1,20 +1,42 @@
+.tooltip .tip, .shepherd-tip {
+  color: black;
+  font-size: 12px;
+  line-height: 13px;
+  padding: 5px 10px;
+  border-radius: $borderRadius;
+  background-color: #ffffff;
+  box-shadow: $mdepth-2;
+  border: 1px solid $lightgray;
+  text-align: left;
+  button {
+    margin-top: 10px;
+    float: right;
+    background-color: color('indigo');
+    color: white;
+    &:hover {
+      background-color: color('indigo', 'light');
+    }
+  }
+  div {
+    padding: 2px 0px;
+  }
+  .shepherd-content {
+    .shepherd-text {
+      font-size: 14px;
+    }
+  }
+}
+
 .tooltip {
   position: relative;
+  z-index: $zindex5;
   .tip {
     position: absolute;
-    color: black;
-    font-size: 12px;
-    line-height: 13px;
-    padding: 5px 10px;
-    border-radius: $borderRadius;
-    background-color: #ffffff;
-    box-shadow: $mdepth-2;
-    border: 1px solid $lightgray;
     visibility: hidden;
     opacity: 0;
     transition: opacity 0.2s ease 0.25s;
     min-width: 95px;
-    z-index: 1000;
+    z-index: $zindex5;
 
     &:before {
       content: '';
@@ -23,7 +45,17 @@
       height: 10px;
       background-color: #ffffff;
     }
+    &.wide {
+      min-width: 225px;
+    }
+
+    &.lg {
+      font-size: 14px;
+    }
   }
+
+
+
   &.bottom .tip {
     top: 125%;
     right: 0px;
@@ -60,8 +92,21 @@
       border-right: 1px solid $lightgray;
     }
   }
+  &.top .tip {
+    bottom: 125%;
+    right: 0px;
+    &:before {
+      // bottom: 100%;
+      top: calc(100% - 5px);
+      right: 10px;
+      transform: rotate(45deg);
+      border-bottom: 1px solid $lightgray;
+      border-right: 1px solid $lightgray;
+    }
+  }
 
   &:hover .tip { visibility: visible; opacity: 1; }
+  .tip.alwaysShow { visibility: visible; opacity: 1; }
   &.faded {
     i, svg { opacity: 0.2; }
   }

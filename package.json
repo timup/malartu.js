@@ -87,6 +87,7 @@
     "chartjs-plugin-datalabels": "^0.7.0",
     "html2pdf.js": "timup/html2pdf.js#patch/page-break",
     "moment": "^2.24.0",
+    "shepherd.js": "^5.0.1",
     "sortablejs": "^1.10.0-rc3",
     "trianglify": "^2.0.0"
   }

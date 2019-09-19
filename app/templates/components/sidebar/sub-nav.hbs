@@ -31,27 +31,29 @@
       </div>
 
       {{#if user.customer.id}}
-        <a class="hover link dropdown" onclick={{action "handleDataClick"}}>
-          {{#malartu-stack
-            alignment="center"
-            distribution="equalSpacing"
-            as |stack|
-          }}
-            {{#stack.item}}
-              {{fa-icon "database"}}
-              &nbsp;
-              Data Sources
-            {{/stack.item}}
-            {{fa-icon "caret-down" class="rotatable"}}
-          {{/malartu-stack}}
-        </a>
+        <div class="dataSources">
+          <a class="hover link dropdown tooltip top" onclick={{action "handleDataClick"}}>
+            {{#malartu-stack
+              alignment="center"
+              distribution="equalSpacing"
+              as |stack|
+            }}
+              {{#stack.item}}
+                {{fa-icon "database"}}
+                &nbsp;
+                Data Sources
+              {{/stack.item}}
+              {{fa-icon "caret-down" class="rotatable"}}
+            {{/malartu-stack}}
+          </a>
 
-        {{#malartu-collapsible
-          open=dataMenuOpen
-        }}
-          {{#link-to "schedules" (query-params filter=null) class="hover link sub-link"}}Integrations{{/link-to}}
-          {{#link-to "document-reader" class="hover link sub-link"}}Document Reader{{/link-to}}
-        {{/malartu-collapsible}}
+          {{#malartu-collapsible
+            open=dataMenuOpen
+          }}
+            {{#link-to "schedules" (query-params filter=null pop=(if (eq url.pop "goToIntegrations") "connectSource")) class="hover link sub-link"}}Integrations{{/link-to}}
+            {{#link-to "document-reader" class="hover link sub-link"}}Document Reader{{/link-to}}
+          {{/malartu-collapsible}}
+        </div>
 
         <a class="hover link dropdown" onclick={{action "handleTemplatesClick"}}>
           {{#malartu-stack
@@ -80,6 +82,7 @@
         {{#link-to "grouping" class="hover link"}}{{fa-icon "layer-group"}} &nbsp; Grouping{{/link-to}}
 
 
+<<<<<<< HEAD
         {{#if (view-helper "admin" user.account.view)}}
           <a class="hover link dropdown" onclick={{action "handleSettingsClick"}}>
             {{#malartu-stack
@@ -102,10 +105,46 @@
             {{#link-to "goals" class="hover link sub-link"}}Alerts & Goals{{/link-to}}
           {{/malartu-collapsible}}
         {{/if}}
+=======
+        <a class="hover link dropdown" onclick={{action "handleSettingsClick"}}>
+          {{#malartu-stack
+            alignment="center"
+            distribution="equalSpacing"
+            as |stack|
+          }}
+            {{#stack.item}}
+              {{fa-icon "cog"}}
+              &nbsp; Admin
+            {{/stack.item}}
+            {{fa-icon "caret-down" class="rotatable"}}
+          {{/malartu-stack}}
+        </a>
+        {{#malartu-collapsible
+          open=settingsMenuOpen
+        }}
+          {{#link-to "settings" class="hover link sub-link"}}Settings{{/link-to}}
+          {{#link-to "team" class="hover link sub-link"}}Team{{/link-to}}
+          {{#link-to "goals" class="hover link sub-link"}}Alerts & Goals{{/link-to}}
+        {{/malartu-collapsible}}
+>>>>>>> a60838a... Onboarding
 
       {{/if}}
     </div>
   </div>
+
+  {{#if user.customer.id}}
+    {{#if (eq url.pop "goToIntegrations")}}
+      {{shepherd-js step=(hash
+          id='example-step'
+          text="✨ Here’s where to connect data sources. Go ahead, navigate to “Integrations” by selecting “Data Sources” > “Integrations”"
+          attachTo=(hash
+            element='.sidebarSubNav'
+            on='left'
+          )
+        )
+      }}
+    {{/if}}
+  {{/if}}
 {{else}}
   <div class="sidebarSubNav cartoon">
     <div class="topBar"> </div>

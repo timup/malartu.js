@@ -24,7 +24,7 @@
     )
   )
   separator=true
-  title=(if loading (component "malartu-badge" text="loading") integrationName)
+  title=(if loading (component "malartu-badge" text="loading") (if user.account.client (concat user.account.name "'s " integrationName) integrationName))
   titleMetadata=(component "malartu-badge" text=(if schedule.active "active" "inactive") status=(if schedule.active "success" ""))
 }}
 
@@ -108,5 +108,30 @@
         {{/malartu-list}}
       {{/if}}
     {{/malartu-text-container}}
+  {{/modal.section}}
+{{/malartu-modal}}
+
+{{#malartu-modal
+  title="Success! Now pick a template"
+  open=(eq url.pop "templates")
+  onClose=(action "removeParam" "pop")
+  primaryAction=(hash
+    text="Go to template library"
+    onAction=(action "goToTemplates")
+  )
+  as |modal|
+}}
+  {{#modal.section}}
+    {{#malartu-text-container}}
+      Build your first board using a {{integrationName}} template
+    {{/malartu-text-container}}
+  {{/modal.section}}
+
+  {{#modal.section subdued=true}}
+    {{#malartu-list type="icon" as |list|}}
+      {{malartu-list/icon-item text="Connect this data source" icon="circle-tick-outline_minor" color="green"}}
+      {{malartu-list/icon-item text="Authenticate from the data source page" icon="circle-tick-outline_minor" color="green"}}
+      {{malartu-list/icon-item text="Choose a template to start with" icon="circle-minus-outline_minor" color="yellow"}}
+    {{/malartu-list}}
   {{/modal.section}}
 {{/malartu-modal}}
