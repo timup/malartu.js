@@ -3,11 +3,17 @@ import { inject as service } from '@ember/service';
 import { set } from '@ember/object';
 
 export default Controller.extend({
+
   ajax: service(),
+
   router: service(),
+
   toast: service(),
+
   dashboardsService: service('dashboards'),
+
   user: service(),
+
   actions: {
     addUser: function(user) {
       this.get("ajax").post("/i2/customer/permissions", {email: user.email, view: "read"}).then((response) => {
@@ -18,6 +24,7 @@ export default Controller.extend({
         this.get('toast').toast({response: e});
       });
     },
+
     editUser: function(id) {
       if(id) {
         var permission = this.get("model.permissions").filter(function(p) {
@@ -48,6 +55,7 @@ export default Controller.extend({
         this.set("editingPermission", null);
       }
     },
+
     findUsers: function(value) {
       if(value.length > 4) {
         this.get("ajax").request("/i2/users?filter="+value).then((response) => {
@@ -56,19 +64,24 @@ export default Controller.extend({
         });
       }
     },
+
     goToInvites: function() {
       this.router.transitionTo("invite");
     },
+
     setClientPermission: function(email, client, view) {
       this.setPermission("/i2/clients/"+client.id+"/permissions", email, client.permission, view, client);
     },
+
     setCustomerPermission: function(permission, view) {
       this.setPermission("/i2/customer/permissions", permission.email, permission, view);
     },
+
     setDashboardPermission: function(email, dashboard, view) {
       this.setPermission("/i2/dashboards/"+dashboard.sid+"/permissions", email, dashboard.permission, view, dashboard);
     },
   },
+  
   setPermission: function(url, email, permission, view, object) {
     if(permission && permission.id && view == "none") {
       this.get("ajax").delete(url+"/"+permission.id).then(() => {
