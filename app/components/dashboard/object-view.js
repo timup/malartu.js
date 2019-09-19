@@ -14,9 +14,9 @@ export default Component.extend({
   showObject: false,
 
   data: computed("dashboardData.length", function() {
-    if (this.get("dashboardData")) {
+    if (this.dashboardData) {
       var objectID = this.get("object.id");
-      return this.get("dashboardData").filter(function(d) {
+      return this.dashboardData.filter(function(d) {
         return d.id == objectID;
       })[0];
     } else {
