@@ -7,7 +7,22 @@ export default Component.extend({
   user: service(),
   displayRows: [],
   data: computed("objectData", function() {
-    return this.get("objectData");
+    return this.objectData;
+  }),
+  nextToDate: computed("data", function() {
+    if(this.data){
+      var row = this.data.rows.filter(function(d) {
+        return d.values.length > 0;
+      })[0];
+      if(row) {
+        console.log(row.values, row.values.mapBy("nextToDate"));
+        return row.values.mapBy("nextToDate");
+      }else{
+        return [];
+      }
+    }else{
+      return [];
+    }
   }),
   objectRows: computed("object", "object.rows.length", "objectData", function() {
     if(!this.object.topX || this.object.topX <= 0){
@@ -31,7 +46,7 @@ export default Component.extend({
       return tableView.dateDisplay.dateFor(date, tableView.object);
     });
   }),
-  max: computed("object.rows", "object.updated", function() {
+  max: computed("object.{rows,updated}", function() {
     var columns = this.get("object.rows").map(function(r) {
       var columns = 1;
       if(r.nextTo) {

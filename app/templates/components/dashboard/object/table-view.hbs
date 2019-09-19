@@ -44,7 +44,7 @@
         {{#if (not-eq object.prior 0)}}
           <div class="malartuColumn subGrid">
             <div class="subColumn smallScrollX">{{date}}</div>
-            <div class="subColumn smallScrollX">{{date-helper (get (get (get (get data.rows 0) "values") i) "nextToDate") object}}</div>
+            <div class="subColumn smallScrollX">{{date-helper (get nextToDate i) object}}</div>
             {{#if object.variance}}<div class="subColumn smallScrollX">Variance</div>{{/if}}
             {{#if object.variancePercent}}<div class="subColumn smallScrollX">Var %</div>{{/if}}
           </div>
