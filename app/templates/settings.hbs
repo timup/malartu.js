@@ -60,16 +60,42 @@
       {{#layout.section fullWidth=true}}
         <div class="containerElement">
           <div class="top" style="background-color: {{user.theme.html.primary}}">Billing</div>
-          <div class="body padded">
-            <div class="actions">
-              <button type="button" class="ccUpdate mbtn white" {{action "toggleBilling"}}>Update Credit Card</button>
-            </div>
-            <div>Current Plan: <b>{{model.plan.name}}</b></div>
-            <div>
-              <small style="font-size: 12px;">
-              Current Monthly Cost: ${{math-helper model.today 100 operator ="/"}}
-            </small>
-            </div>
+          <div class="body">
+            {{#malartu-card
+              title=(concat "Current Plan: " model.plan.name)
+              sectioned=false
+              headerActions=(array
+                (hash
+                  text="Update Credit Card"
+                  onAction=(action "toggleBilling")
+                )
+              )
+              as |card|
+            }}
+              {{#card.section subdued=true}}
+                {{malartu-resource-list
+                  items=model.costs
+                  itemComponent="malartu-resource-list/items/plan-line-item"
+                }}
+              {{/card.section}}
+
+              {{#card.section}}
+                {{#malartu-text-container}}
+                  {{#malartu-stack
+                    alignment="center"
+                    distribution="trailing"
+                    as |stack|
+                  }}
+                    {{#stack.item}}
+                      Current Monthly Cost:
+                    {{/stack.item}}
+                    {{#malartu-text-style variation="strong"}}
+                      ${{math-helper model.today 100 operator ="/"}}
+                    {{/malartu-text-style}}
+                  {{/malartu-stack}}
+                {{/malartu-text-container}}
+              {{/card.section}}
+            {{/malartu-card}}
 
             <div>
               <small style="font-size: 10px;">
