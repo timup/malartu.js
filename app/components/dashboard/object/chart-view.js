@@ -7,6 +7,7 @@ import Chart from "chart.js";
 import ChartDataLabels from "chartjs-plugin-datalabels";
 
 import Tokens from "../../../utils/malartu-tokens/index.common";
+import truncateString from "../../../utils/truncate-string";
 
 // DataLabels registers globally, so unregister first to use in specific instances
 Chart.plugins.unregister(ChartDataLabels);
@@ -72,6 +73,17 @@ export default Component.extend({
       }
     }
   ),
+
+  objectMaxValue: computed("objectData", function() {
+    let values = this.objectData.rows
+      .map(function(row) {
+        return row.values.map(function(value) {
+          return value.value;
+        });
+      })
+      .flatten();
+    return Math.max(...values);
+  }),
 
   run: function() {
     var chart = this;
@@ -270,6 +282,13 @@ export default Component.extend({
         break;
     }
 
+    if (this.object.barType === "horizontalBar") {
+      options = {
+        ...options
+        // clamp: true
+      };
+    }
+
     return options;
   },
 
@@ -289,7 +308,7 @@ export default Component.extend({
             size: 12
           },
           formatter: function(value, context) {
-            return context.dataset.label;
+            return truncateString(context.dataset.label, 20);
           },
           offset: 4,
           padding: 2
@@ -300,7 +319,7 @@ export default Component.extend({
 
   axisDateLabelOptions() {
     let self = this;
-    return {
+    let options = {
       ...self.dataLabelOptions(),
       labels: {
         dates: {
@@ -324,12 +343,23 @@ export default Component.extend({
         }
       }
     };
+
+    if (this.object.barType === "horizontalBar") {
+      options.labels.dates = {
+        ...options.labels.dates,
+        align: "start",
+        rotation: 0,
+        offset: 4
+      };
+    }
+
+    return options;
   },
 
   axisLabelOptions() {
     let options = {
       ...(this.object.axisLabelType === "name"
-        ? this.axisNameLabelOptions() 
+        ? this.axisNameLabelOptions()
         : this.axisDateLabelOptions())
     };
     if (this.object.showDataLabels) {
@@ -365,7 +395,12 @@ export default Component.extend({
       layout: {
         padding: {
           bottom: this.chartDisplaysXAxis() ? 0 : 35,
-          right: this.chartDisplaysXAxis() ? 0 : 5
+          right: this.chartDisplaysXAxis() ? 0 : 5,
+          left: this.chartDisplaysYAxis()
+            ? 0
+            : this.object.axisLabelType === "name"
+            ? 135
+            : 50
         }
       },
       legend: {
@@ -382,24 +417,26 @@ export default Component.extend({
         xAxes: [
           {
             display: this.chartDisplaysXAxis(),
-            stacked: type == "stacked",
             gridLines: {
               display: type != "pie",
               color: "rgba(0, 0, 0, 0)"
             },
+            stacked: type == "stacked",
             ticks: {
               beginAtZero: chart.get("object.beginAtZero") == true,
               display: type != "pie",
+              suggestedMax: this.objectMaxValue * 1.1,
               userCallback: xAxesCallback
             }
           }
         ],
         yAxes: [
           {
-            display: type != "pie",
+            display: type != "pie" && this.chartDisplaysYAxis(),
             stacked: type == "stacked",
             ticks: {
               beginAtZero: chart.get("object.beginAtZero") == true,
+              suggestedMax: this.objectMaxValue * 1.1,
               userCallback: yAxesCallback
             }
           }
@@ -497,7 +534,22 @@ export default Component.extend({
   chartDisplaysXAxis() {
     let chart = this.object;
     if (chart.kind === "bar") {
+      if (chart.barType === "horizontalBar") {
+        return true;
+      }
       return !chart.showAxisLabels;
+    } else {
+      return true;
+    }
+  },
+
+  chartDisplaysYAxis() {
+    let chart = this.object;
+    if (chart.kind === "bar") {
+      if (chart.barType === "horizontalBar") {
+        return !chart.showAxisLabels;
+      }
+      return true;
     } else {
       return true;
     }
