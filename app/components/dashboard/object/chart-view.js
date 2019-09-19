@@ -425,7 +425,6 @@ export default Component.extend({
             ticks: {
               beginAtZero: chart.get("object.beginAtZero") == true,
               display: type != "pie",
-              suggestedMin: 0,
               suggestedMax: this.objectMaxValue * 1.1,
               userCallback: xAxesCallback
             }
@@ -437,7 +436,6 @@ export default Component.extend({
             stacked: type == "stacked",
             ticks: {
               beginAtZero: chart.get("object.beginAtZero") == true,
-              suggestedMin: 0,
               suggestedMax: this.objectMaxValue * 1.1,
               userCallback: yAxesCallback
             }
