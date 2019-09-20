@@ -1,21 +1,13 @@
-import Route from '@ember/routing/route';
-// import { inject as service } from '@ember/service';
+import Route from "@ember/routing/route";
 import { task } from "ember-concurrency";
 
 export default Route.extend({
 
-  // ajax: service(),
-
   model: function() {
-    // return this.get("ajax").request("/i2/customer/permissions").then((response) => {
-    //   console.log(response)
-    //   return response;
-    // }, ()=> {
-    // });
-    return { 
+    return {
       permissions: this.get("permissionsTask").perform(),
       invites: this.get("invitesTask").perform()
-    }
+    };
   },
 
   permissionsTask: task(function*() {
@@ -25,6 +17,9 @@ export default Route.extend({
 
   invitesTask: task(function*() {
     let invites = yield this.store.findAll("invite");
-    return invites;
+    let filteredInvites = invites.filter(function(invite) {
+      return !invite.complete;
+    });
+    return filteredInvites;
   }).cancelOn("deactivate")
 });

@@ -12,6 +12,12 @@
       {{#layout.section}}
         {{#malartu-card
           title="Members"
+          headerActions=(array
+            (hash
+              text="Add existing user"
+              onAction=(transition-to "invite")
+            )
+          )
           as |card|
         }}
           {{malartu-resource-list

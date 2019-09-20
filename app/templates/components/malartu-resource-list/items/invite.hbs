@@ -10,10 +10,18 @@
   )
 }}
   {{#malartu-text-container}}
-    {{#malartu-text-style
-      variation="subdued"
-    }}
-      {{item.email}}
-    {{/malartu-text-style}}
+    {{#malartu-stack spacing="extraTight"}}
+      {{#malartu-text-style
+        variation="subdued"
+        tagName="strong"
+      }}
+        {{item.email}}
+      {{/malartu-text-style}}
+      {{#malartu-text-style
+        variation="subdued"
+      }}
+        {{item.createdAt}}
+      {{/malartu-text-style}}
+    {{/malartu-stack}}
   {{/malartu-text-container}}
 {{/malartu-resource-list/item}}
