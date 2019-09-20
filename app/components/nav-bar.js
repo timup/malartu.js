@@ -6,11 +6,15 @@ import config from 'malartu-frontend/config/environment';
 
 export default Component.extend({
 
+  router: service(),
+
   user: service(),
 
   windowView: service(),
 
   helpCenterUrl: "https://help.malartu.co/knowledge/",
+
+  popoverActive: false,
 
   tagName: '',
 
@@ -22,6 +26,11 @@ export default Component.extend({
     signOut: function() {
       this.get("user").removeSession();
     },
+
+    transitionToSettings() {
+      debugger;
+      this.get("router").transitionTo("user.settings");
+    }
   },
   connect: function() {
     const component = this;
