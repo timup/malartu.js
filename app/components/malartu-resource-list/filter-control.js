@@ -2,7 +2,7 @@ import Component from '@ember/component';
 import { computed, get } from '@ember/object';
 import layout from '../../templates/components/malartu-resource-list/filter-control';
 import { context } from '../malartu-resource-list';
-import { FilterType } from '/filter-control/filter-value-selector';
+import { FilterType } from './filter-control/filter-value-selector';
 
 export default Component.extend(context.ConsumerMixin, {
   tagName: '',

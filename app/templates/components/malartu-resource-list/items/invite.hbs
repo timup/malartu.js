@@ -3,11 +3,17 @@
   url=item.url
   accessibilityLabel=accessibilityLabel
   media=(component
-    "malartu-avatar"
-    size="small"
-    name=item.email
-    initials=(trim-string item.email 0 1)
+    "malartu-icon"
+    backdrop=true
+    color="inkLighter"
+    source="invite_minor"
   )
 }}
-  {{malartu-heading tagName="h3" text=item.email}}
+  {{#malartu-text-container}}
+    {{#malartu-text-style
+      variation="subdued"
+    }}
+      {{item.email}}
+    {{/malartu-text-style}}
+  {{/malartu-text-container}}
 {{/malartu-resource-list/item}}

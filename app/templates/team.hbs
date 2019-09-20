@@ -9,42 +9,46 @@
     )
   }}
     {{#malartu-layout as |layout|}}
-      {{#layout.section fullWidth=true}}
+      {{#layout.section}}
         {{#malartu-card
           title="Members"
           as |card|
         }}
-          {{#card.section}}
+          {{malartu-resource-list
+            resourceName=(hash
+              singular="member"
+              plural="members"
+            )
+            items=filteredPermissions
+            itemComponent=(component 
+              "malartu-resource-list/items/permission" 
+              editUser=(action "editUser")
+            )
+            filterControl=(component "malartu-resource-list/filter-control"
+              searchValue=searchValue
+              onSearchChange=(action "filterPermissions")
+            )
+          }}
+        {{/malartu-card}}
+      {{/layout.section}}
+
+      {{#layout.section 
+        secondary=true
+      }}
+        {{#if model.invites}}
+          {{#malartu-card
+            title="Pending Invites"
+          }}
             {{malartu-resource-list
               resourceName=(hash
-                singular="member"
-                plural="members"
+                singular="invite"
+                plural="invites"
               )
-              items=model.permissions.value
-              itemComponent=(component 
-                "malartu-resource-list/items/permission" 
-                editUser=(action "editUser")
-              )
-              selectedItems=selectedItems
-              onSelectionChange=(action (mut selectedItems))
+              items=model.invites.value
+              itemComponent="malartu-resource-list/items/invite"
             }}
-          {{/card.section}}
-
-          {{#if model.invites}}
-            {{#card.section
-              title="Pending Invites"
-            }}
-              {{malartu-resource-list
-                resourceName=(hash
-                  singular="invite"
-                  plural="invites"
-                )
-                items=model.permissions.value
-                itemComponent="malartu-resource-list/items/invite"
-              }}
-            {{/card.section}}
-          {{/if}}
-        {{/malartu-card}}
+          {{/malartu-card}}
+        {{/if}}
       {{/layout.section}}
 
       {{#layout.section fullWidth=true}}
