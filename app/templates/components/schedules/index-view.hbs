@@ -5,22 +5,35 @@
     separator=true
     title="Integrations"
   }}
+
     {{#malartu-layout as |layout|}}
+      {{#if limited}}
+        {{#layout.section}}
+          {{malartu-banner
+            title=(concat user.account.name " has reached the integration limit")
+            action=(hash
+              text="Upgrade now"
+              onAction=(action "goTo")
+            )
+          }}
+        {{/layout.section}}
+      {{/if}}
+
       {{#layout.section}}
         {{#each-in integrationGroups as |group integrations|}}
-          {{#malartu-card 
-            title=group 
+          {{#malartu-card
+            title=group
             as |card|
           }}
             {{#card.section}}
-              {{malartu-resource-list 
+              {{malartu-resource-list
                 resourceName=(hash
                   singular="integration"
                   plural="integrations"
                 )
                 items=integrations
-                itemComponent=(component 
-                  "malartu-resource-list/items/integration" 
+                itemComponent=(component
+                  "malartu-resource-list/items/integration"
                   showRequestModal=(action "showRequestModal")
                   activeSchedules=activeSchedules
                 )
@@ -32,9 +45,9 @@
     {{/malartu-layout}}
 
     {{#malartu-footer-help}}
-      Don't see an integration you need? 
-      {{malartu-button 
-        text="Contact Support" 
+      Don't see an integration you need?
+      {{malartu-button
+        text="Contact Support"
         url='https://help.malartu.co/knowledge/kb-tickets/new'
         external=true
         plain=true
@@ -50,13 +63,13 @@
   title="Integration requested"
   sectioned=true
   onClose=(action "closeModal")
-  primaryAction=(hash 
-    text="Go back" 
+  primaryAction=(hash
+    text="Go back"
     onAction=(action "closeModal")
   )
 }}
   {{#malartu-text-container}}
-    Your request has been received. This will help us know which features to focus on first! 
+    Your request has been received. This will help us know which features to focus on first!
   {{/malartu-text-container}}
 {{/malartu-modal}}
 

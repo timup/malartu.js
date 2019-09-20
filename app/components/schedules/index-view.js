@@ -4,6 +4,7 @@ import { observer } from "@ember/object";
 
 export default Component.extend({
   ajax: service(),
+  router: service(),
   user: service(),
   bar: "schedule",
   loading: true,
@@ -18,7 +19,15 @@ export default Component.extend({
     },
     showRequestModal() {
       this.set("showingRequestModal", true);
-    }
+    },
+    goTo() {
+      if(this.user.customer.plan.client){
+        this.user.setAccountFilter(null);
+        this.router.transitionTo("dashboard");
+      }else{
+        this.router.transitionTo("settings");
+      }
+    },
   },
 
   didInsertElement: function() {
@@ -229,6 +238,7 @@ export default Component.extend({
       this.set("schedules", resp.schedules);
       var active = resp.schedules.filter(function(s) { return s.active; });
       this.set("activeSchedules", active.mapBy("integration"));
+      this.set("limited", resp.limited);
 
       this.set("loading", false)
 
