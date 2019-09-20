@@ -1,5 +1,6 @@
 import Controller from "@ember/controller";
 import { inject as service } from "@ember/service";
+import { computed } from "@ember/object";
 import { set } from "@ember/object";
 
 export default Controller.extend({
@@ -13,11 +14,24 @@ export default Controller.extend({
 
   user: service(),
 
-  // filteredPermissions: null,
+  searchValue: null,
 
-  filteredPermissions: Ember.computed('model.permissions.value.@each.name', function() {
-    return this.get('model.permissions.value').filterBy('name', this.searchValue);
-  }),
+  filteredPermissions: computed(
+    "model.permissions.value.@each.name",
+    "searchValue",
+    function() {
+      if (this.searchValue) {
+        let self = this;
+        return self.store.peekAll("permission").filter(function(permission) {
+          return permission.name
+            .toLowerCase()
+            .includes(self.searchValue.toLowerCase());
+        });
+      } else {
+        return this.get("model.permissions.value");
+      }
+    }
+  ),
 
   actions: {
     addUser: function(user) {
@@ -76,11 +90,12 @@ export default Controller.extend({
     },
 
     filterPermissions(query) {
-      this.set("searchValue", query);
-      // let filteredPermissions = this.store.peekAll('permission').filter(function(permission) {
-      //   return permission.name.toLowerCase().includes(query.toLowerCase());
-      // });
-      // this.set("filteredPermissions", filteredPermissions);
+      if (query.length > 2) {
+        this.set("searchValue", query);
+      } else {
+        if (query === "") {this.set("searchValue", query);}
+        return;
+      }
     },
 
     findUsers: function(value) {
