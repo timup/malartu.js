@@ -1,0 +1,27 @@
+{{#malartu-resource-list/item
+  itemId=itemId
+  url=item.url
+  accessibilityLabel=accessibilityLabel
+  media=(component
+    "malartu-icon"
+    backdrop=true
+    color="inkLighter"
+    source="invite_minor"
+  )
+}}
+  {{#malartu-text-container}}
+    {{#malartu-stack spacing="extraTight"}}
+      {{#malartu-text-style
+        variation="subdued"
+        tagName="strong"
+      }}
+        {{item.email}}
+      {{/malartu-text-style}}
+      {{#malartu-text-style
+        variation="subdued"
+      }}
+        Sent {{createdAgo}}
+      {{/malartu-text-style}}
+    {{/malartu-stack}}
+  {{/malartu-text-container}}
+{{/malartu-resource-list/item}}

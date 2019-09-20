@@ -224,7 +224,7 @@ export default Component.extend(context.ConsumerMixin, {
     );
     let { ctrlKey, metaKey } = event;
     let anchor = element && element.querySelector('a');
-
+    
     if (selectMode) {
       this.handleLargerSelectionArea(event);
       return;

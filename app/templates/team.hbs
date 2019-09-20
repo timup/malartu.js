@@ -1,30 +1,150 @@
-{{#malartu-page
-  title=(concat user.account.name " Team")
-  fullWidth=true
-  secondaryActions=(array
-    (hash
-      icon="plus_minor"
-      text="Invite"
+{{#if (or model.permissions.isRunning model.invites.isRunning)}}
+  {{partial "team/bones"}}
+{{else}}
+  {{#malartu-page
+    primaryAction=(hash
+      text="Add member"
       onAction=(action "goToInvites")
     )
+    separator=true
+    title=(concat user.account.name " Team")
+  }}
+    {{#malartu-layout as |layout|}}
+      {{#layout.section}}
+        {{#malartu-card
+          title="Members"
+          as |card|
+        }}
+          {{malartu-resource-list
+            resourceName=(hash
+              singular="member"
+              plural="members"
+            )
+            items=filteredPermissions
+            itemComponent=(component 
+              "malartu-resource-list/items/permission" 
+              editUser=(action "editUser")
+            )
+            filterControl=(component "malartu-resource-list/filter-control"
+              searchValue=searchValue
+              onSearchChange=(action "filterPermissions")
+            )
+          }}
+        {{/malartu-card}}
+      {{/layout.section}}
+
+      {{#if model.invites.value}}
+        {{#layout.section 
+          secondary=true
+        }}
+          {{#malartu-card
+            title="Pending Invites"
+          }}
+            {{malartu-resource-list
+              resourceName=(hash
+                singular="invite"
+                plural="invites"
+              )
+              items=model.invites.value
+              itemComponent="malartu-resource-list/items/invite"
+            }}
+          {{/malartu-card}}
+        {{/layout.section}}
+      {{/if}}
+
+      {{!-- TODO Add dedicated add existing user action --}}
+      {{!-- {{#layout.section fullWidth=true}}
+        {{add-user addUser=(action "addUser")}}
+      {{/layout.section}} --}}
+    {{/malartu-layout}}
+
+    {{#malartu-footer-help}}
+      Learn more about managing 
+      {{malartu-button 
+        text="Teams" 
+        url='https://help.malartu.co/'
+        external=true
+        plain=true
+      }}
+    {{/malartu-footer-help}}
+  {{/malartu-page}}
+{{/if}}
+
+{{#malartu-modal
+  onClose=(action "closeModal")
+  open=showingEditUserModal
+  sectioned=true
+  title=(concat "Editing " editingPermission.email)
+  primaryAction=(hash 
+    text="Done" 
+    onAction=(action "closeModal")
   )
 }}
-  {{#malartu-layout as |layout|}}
-    {{#layout.section fullWidth=true}}
-      {{malartu-resource-list
-        items=model.permissions
-        itemComponent="malartu-resource-list/permission-item"
-        onItemClick=(action "editUser")
-      }}
-    {{/layout.section}}
+  <div class="editingPermission">
+    {{#if (not user.account.client)}}
+      <!-- Only show Client & Dashboards when account level -->
+      <div class="object hover">
+        {{malartu-heading tagName="h5" text=user.account.name}}
+        {{#if (view-helper 'owner' editingPermission.view)}}
+          <select class="malartu-input">
+            <option value="owner" selected=true>Owner</option>
+          </select>
+        {{else}}
+          <select class="malartu-input" onchange={{action (action "setCustomerPermission" editingPermission) value="target.value"}}>
+            <option value="admin" selected={{eq editingPermission.view "admin"}}>Admin</option>
+            <option value="write" selected={{eq editingPermission.view "write"}}>Write</option>
+            <option value="read" selected={{eq editingPermission.view "read"}}>Read</option>
+            <option value="none" selected={{not editingPermission.view}}>None</option>
+          </select>
+        {{/if}}
+      </div>
 
-    {{#layout.section fullWidth=true}}
-      {{add-user addUser=(action "addUser")}}
-    {{/layout.section}}
-  {{/malartu-layout}}
-{{/malartu-page}}
+      <!-- This account dashboards (no filter) -->
+      <div>
+        {{malartu-heading tagName="h6" text="Dashboards"}}
+        {{#each (filter-helper dashboards field="filter" value=null) as |dashboard|}}
+          {{team/dashboard-permission permission=editingPermission dashboard=dashboard setDashboardPermission=(action "setDashboardPermission")}}
+        {{/each}}
+      </div>
 
-{{#if editingPermission}}
+      {{#if (gt clients.length 0)}}
+        <!-- Client Permissions-->
+        {{malartu-heading tagName="h5" text="Clients"}}
+        {{#each clients as |client|}}
+          <div class="teamView">
+            <div class="object hover">
+              {{malartu-heading tagName="h5" text=client.name}}
+              {{#if (view-helper 'owner' client.view)}}
+                <select class="malartu-input">
+                  <option value="owner" selected=true>Owner</option>
+                </select>
+              {{else}}
+                <select class="malartu-input" onchange={{action (action "setClientPermission" editingPermission.email client) value="target.value"}}>
+                  <option value="admin" selected={{eq client.permission.view "admin"}}>Admin</option>
+                  <option value="write" selected={{eq client.permission.view "write"}}>Write</option>
+                  <option value="read" selected={{eq client.permission.view "read"}}>Read</option>
+                  <option value="none" selected={{not client.permission.view}}>None</option>
+                </select>
+              {{/if}}
+            </div>
+
+            {{#if (gt (get (filter-helper dashboards field="filter" value=(concat "client_id=" client.id)) "length") 0)}}
+              <!-- Client Dashboards-->
+              <div>
+                {{malartu-heading tagName="h6" text="Dashboards"}}
+                {{#each (filter-helper dashboards field="filter" value=(concat "client_id=" client.id)) as |dashboard|}}
+                  {{team/dashboard-permission permission=editingPermission dashboard=dashboard setDashboardPermission=(action "setDashboardPermission")}}
+                {{/each}}
+              </div>
+            {{/if}}
+          </div>
+        {{/each}}
+      {{/if}} <!-- clients.length -->
+    {{/if}} <!-- user.account.client -->
+  </div>
+{{/malartu-modal}}
+
+{{!-- {{#if editingPermission}}
   <div class="modalBackground" {{action "editUser" null}}></div>
   <div class="modal editingPermission">
     {{malartu-heading tagName="h4" text=(concat "Editing " editingPermission.email)}}
@@ -90,4 +210,4 @@
       {{/if}} <!-- clients.length -->
     {{/if}} <!-- user.account.client -->
   </div>
-{{/if}}
+{{/if}} --}}

@@ -1,0 +1,57 @@
+{{#malartu-skeleton-page
+  separator=true
+  primaryAction=true
+}}
+  {{#malartu-layout as |layout|}}
+    {{#layout.section}}
+      {{#malartu-card
+        title="Members"
+        as |card|
+      }}
+        {{malartu-resource-list
+          resourceName=(hash
+            singular="member"
+            plural="members"
+          )
+          items=filteredPermissions
+          itemComponent=(component 
+            "malartu-resource-list/items/permission" 
+            editUser=(action "editUser")
+          )
+          filterControl=(component "malartu-resource-list/filter-control"
+            searchValue=searchValue
+            onSearchChange=(action "filterPermissions")
+          )
+          loading=true
+        }}
+      {{/malartu-card}}
+    {{/layout.section}}
+
+    {{#layout.section 
+      secondary=true
+    }}
+      {{#malartu-card
+        title="Pending Invites"
+      }}
+        {{malartu-resource-list
+          resourceName=(hash
+            singular="invite"
+            plural="invites"
+          )
+          items=model.invites.value
+          itemComponent="malartu-resource-list/items/invite"
+          loading=true
+        }}
+      {{/malartu-card}}
+    {{/layout.section}}
+  {{/malartu-layout}}
+  {{#malartu-footer-help}}
+    Learn more about managing 
+    {{malartu-button 
+      text="Teams" 
+      url='https://help.malartu.co/'
+      external=true
+      plain=true
+    }}
+  {{/malartu-footer-help}}
+{{/malartu-skeleton-page}}
