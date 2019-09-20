@@ -80,66 +80,68 @@
     onAction=(action "closeModal")
   )
 }}
-  {{#if (not user.account.client)}}
-    <!-- Only show Client & Dashboards when account level -->
-    <div class="object hover">
-      {{malartu-heading tagName="h5" text=user.account.name}}
-      {{#if (view-helper 'owner' editingPermission.view)}}
-        <select class="malartu-input">
-          <option value="owner" selected=true>Owner</option>
-        </select>
-      {{else}}
-        <select class="malartu-input" onchange={{action (action "setCustomerPermission" editingPermission) value="target.value"}}>
-          <option value="admin" selected={{eq editingPermission.view "admin"}}>Admin</option>
-          <option value="write" selected={{eq editingPermission.view "write"}}>Write</option>
-          <option value="read" selected={{eq editingPermission.view "read"}}>Read</option>
-          <option value="none" selected={{not editingPermission.view}}>None</option>
-        </select>
-      {{/if}}
-    </div>
+  <div class="editingPermission">
+    {{#if (not user.account.client)}}
+      <!-- Only show Client & Dashboards when account level -->
+      <div class="object hover">
+        {{malartu-heading tagName="h5" text=user.account.name}}
+        {{#if (view-helper 'owner' editingPermission.view)}}
+          <select class="malartu-input">
+            <option value="owner" selected=true>Owner</option>
+          </select>
+        {{else}}
+          <select class="malartu-input" onchange={{action (action "setCustomerPermission" editingPermission) value="target.value"}}>
+            <option value="admin" selected={{eq editingPermission.view "admin"}}>Admin</option>
+            <option value="write" selected={{eq editingPermission.view "write"}}>Write</option>
+            <option value="read" selected={{eq editingPermission.view "read"}}>Read</option>
+            <option value="none" selected={{not editingPermission.view}}>None</option>
+          </select>
+        {{/if}}
+      </div>
 
-    <!-- This account dashboards (no filter) -->
-    <div>
-      {{malartu-heading tagName="h6" text="Dashboards"}}
-      {{#each (filter-helper dashboards field="filter" value=null) as |dashboard|}}
-        {{team/dashboard-permission permission=editingPermission dashboard=dashboard setDashboardPermission=(action "setDashboardPermission")}}
-      {{/each}}
-    </div>
+      <!-- This account dashboards (no filter) -->
+      <div>
+        {{malartu-heading tagName="h6" text="Dashboards"}}
+        {{#each (filter-helper dashboards field="filter" value=null) as |dashboard|}}
+          {{team/dashboard-permission permission=editingPermission dashboard=dashboard setDashboardPermission=(action "setDashboardPermission")}}
+        {{/each}}
+      </div>
 
-    {{#if (gt clients.length 0)}}
-      <!-- Client Permissions-->
-      {{malartu-heading tagName="h5" text="Clients"}}
-      {{#each clients as |client|}}
-        <div class="teamView">
-          <div class="object hover">
-            {{malartu-heading tagName="h5" text=client.name}}
-            {{#if (view-helper 'owner' client.view)}}
-              <select class="malartu-input">
-                <option value="owner" selected=true>Owner</option>
-              </select>
-            {{else}}
-              <select class="malartu-input" onchange={{action (action "setClientPermission" editingPermission.email client) value="target.value"}}>
-                <option value="admin" selected={{eq client.permission.view "admin"}}>Admin</option>
-                <option value="write" selected={{eq client.permission.view "write"}}>Write</option>
-                <option value="read" selected={{eq client.permission.view "read"}}>Read</option>
-                <option value="none" selected={{not client.permission.view}}>None</option>
-              </select>
+      {{#if (gt clients.length 0)}}
+        <!-- Client Permissions-->
+        {{malartu-heading tagName="h5" text="Clients"}}
+        {{#each clients as |client|}}
+          <div class="teamView">
+            <div class="object hover">
+              {{malartu-heading tagName="h5" text=client.name}}
+              {{#if (view-helper 'owner' client.view)}}
+                <select class="malartu-input">
+                  <option value="owner" selected=true>Owner</option>
+                </select>
+              {{else}}
+                <select class="malartu-input" onchange={{action (action "setClientPermission" editingPermission.email client) value="target.value"}}>
+                  <option value="admin" selected={{eq client.permission.view "admin"}}>Admin</option>
+                  <option value="write" selected={{eq client.permission.view "write"}}>Write</option>
+                  <option value="read" selected={{eq client.permission.view "read"}}>Read</option>
+                  <option value="none" selected={{not client.permission.view}}>None</option>
+                </select>
+              {{/if}}
+            </div>
+
+            {{#if (gt (get (filter-helper dashboards field="filter" value=(concat "client_id=" client.id)) "length") 0)}}
+              <!-- Client Dashboards-->
+              <div>
+                {{malartu-heading tagName="h6" text="Dashboards"}}
+                {{#each (filter-helper dashboards field="filter" value=(concat "client_id=" client.id)) as |dashboard|}}
+                  {{team/dashboard-permission permission=editingPermission dashboard=dashboard setDashboardPermission=(action "setDashboardPermission")}}
+                {{/each}}
+              </div>
             {{/if}}
           </div>
-
-          {{#if (gt (get (filter-helper dashboards field="filter" value=(concat "client_id=" client.id)) "length") 0)}}
-            <!-- Client Dashboards-->
-            <div>
-              {{malartu-heading tagName="h6" text="Dashboards"}}
-              {{#each (filter-helper dashboards field="filter" value=(concat "client_id=" client.id)) as |dashboard|}}
-                {{team/dashboard-permission permission=editingPermission dashboard=dashboard setDashboardPermission=(action "setDashboardPermission")}}
-              {{/each}}
-            </div>
-          {{/if}}
-        </div>
-      {{/each}}
-    {{/if}} <!-- clients.length -->
-  {{/if}} <!-- user.account.client -->
+        {{/each}}
+      {{/if}} <!-- clients.length -->
+    {{/if}} <!-- user.account.client -->
+  </div>
 {{/malartu-modal}}
 
 {{!-- {{#if editingPermission}}
