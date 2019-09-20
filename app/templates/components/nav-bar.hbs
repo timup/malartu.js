@@ -26,11 +26,39 @@
           }}
         </span>
       {{/link-to}}
-      {{#link-to "user.settings" class="settings hover"}}
-        <img src="{{user.user.logo}}" id="userLogo" onerror="this.src='https://s3.amazonaws.com/public.malartu.co/Malartu-U.png'">
-        {{user.user.first_name}}
-      {{/link-to}}
-      <a href="#" class="hover" {{action "signOut"}}>Sign Out</a>
+
+      {{#malartu-popover
+        fullWidth=true
+        as |popover|
+      }}
+        {{#popover.activator}}
+          <a href="#" class="settings hover">
+            <img src="{{user.user.logo}}" id="userLogo" onerror="this.src='https://s3.amazonaws.com/public.malartu.co/Malartu-U.png'">
+            {{user.user.first_name}}
+          </a>
+        {{/popover.activator}}
+
+        {{#popover.content}}
+          {{malartu-action-list
+            items=(array
+              (hash
+                text="Settings"
+                onAction=(transition-to "user.settings")
+              )
+              (hash
+                text="Sign Out"
+                onAction=(action "signOut")
+              )
+            )
+          }}
+        {{/popover.content}}
+      {{/malartu-popover}}
+
+
+      {{!-- {{#link-to "user.settings" class="settings hover"}}
+        
+      {{/link-to}} --}}
+      {{!-- <a href="#" class="hover" {{action "signOut"}}>Sign Out</a> --}}
     </div>
   {{else}}
     <div class="rightSide">

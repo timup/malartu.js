@@ -30,18 +30,21 @@ nav.navBar {
     }
   }
   .rightSide{
-    
     display: flex;
-    
     float: right;
+    padding-right: rem(32px);
+
+    .ember-basic-dropdown-trigger[aria-expanded="true"] {
+      a {
+        background-color: rgba(222,222,222,0.5);
+      }
+    }
 
     a {
       vertical-align: top;
-
       display: flex;
       justify-content: center;
       align-items: center;
-
       height: $topNavHeight;
       line-height: $topNavHeight;
       margin: 0px 5px;
