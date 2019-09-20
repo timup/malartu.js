@@ -15,6 +15,7 @@ Router.map(function() {
     this.route("customers");
     this.route("schedules/show", { path: "schedules/:id" });
     this.route("schedules");
+    this.route("templates");
   });
   this.route("alerts", function() {
     this.route("endpoint", function() {
