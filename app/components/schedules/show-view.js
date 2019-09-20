@@ -83,7 +83,7 @@ export default Component.extend({
     goTo: function() {
       if(this.user.customer.plan.client){
         this.user.setAccountFilter(null);
-        this.router.transitionTo("dashboard");
+        this.router.transitionTo("/dashboard?clientID=" + this.user.account.id);
       }else{
         this.router.transitionTo("settings");
       }

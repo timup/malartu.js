@@ -7,7 +7,7 @@ export default Controller.extend({
   router: service(),
   user: service(),
   limited: false,
-  queryParms: ['clientID'],
+  queryParams: ['clientID'],
   integrationLimited: observer("user.account.id", "user.filter", function() {
     this.get("ajax").request("/i2/schedules").then((resp) => {
       this.set("limited", resp.limited);

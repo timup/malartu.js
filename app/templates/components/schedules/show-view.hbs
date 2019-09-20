@@ -98,14 +98,13 @@
     {{#malartu-text-container}}
       {{#if (eq user.account.plan.name "Essential")}}
         {{#malartu-list as |list|}}
-          {{list.item text="Connect up to 4 integrations to automatically updated boards"}}
+          {{list.item text="Connect up to 4 integrations to automatically update boards "}}
           {{#if user.customer.plan.client}}{{list.item text="Consolidate the account with other accounts on the Team plan"}}{{/if}}
-          {{list.item text="Access to Malartu premium support and service team"}}
+          {{list.item text="Gain access to Malartu premium support and service team"}}
         {{/malartu-list}}
       {{else if (eq user.account.plan.name "Team")}}
         {{#malartu-list as |list|}}
-          {{list.item text="Connect up to unlimited integrations to automatically updated boards"}}
-          {{list.item text="Access to premium integrations"}}
+          {{list.item text="Connect unlimited integrations as well as premium integrations like Salesforce or the Malartu API"}}
         {{/malartu-list}}
       {{/if}}
     {{/malartu-text-container}}

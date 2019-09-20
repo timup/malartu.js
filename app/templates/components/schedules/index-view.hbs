@@ -10,7 +10,7 @@
       {{#if limited}}
         {{#layout.section}}
           {{malartu-banner
-            title=(concat user.account.name " has reached the integration limit")
+            title=(concat user.account.name " has reached the integration limit. Upgrade your plan to connect more data sources.")
             action=(hash
               text="Upgrade now"
               onAction=(action "goTo")

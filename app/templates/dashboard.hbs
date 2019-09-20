@@ -14,12 +14,12 @@
           }}
             {{#if (eq user.account.plan.name "Essential")}}
               {{#if user.account.client}}
-                You're advising {{user.account.name}} with boards created from one data source. Wouldn’t it be great to know what’s driving those outcomes?
+                You're advising {{user.account.name}} with boards created from one data source. Wouldn’t it be great to know what’s driving those outcomes? Upgrade your plan to connect more data sources.
                 {{else}}
-                Your boards were created from one data source. Wouldn’t it be great to know what’s driving those outcomes? Connect more sources with the Team plan.
+                Your boards were created from one data source. Wouldn’t it be great to know what’s driving those outcomes? Upgrade your plan to connect more data sources.
               {{/if}}
             {{else}}
-              {{user.account.name}} has reached the integration limit
+              {{user.account.name}} has reached the integration limit. Upgrade your plan to connect more data sources.
             {{/if}}
           {{/malartu-banner}}
         {{/layout.section}}
