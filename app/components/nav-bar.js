@@ -5,12 +5,19 @@ import { observer } from '@ember/object';
 import config from 'malartu-frontend/config/environment';
 
 export default Component.extend({
+
   user: service(),
+
   windowView: service(),
+
+  helpCenterUrl: "https://help.malartu.co/knowledge/",
+
   tagName: '',
+
   userObserver: observer("user.user.id", function() {
     this.connect();
   }),
+
   actions: {
     signOut: function() {
       this.get("user").removeSession();

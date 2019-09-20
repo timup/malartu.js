@@ -9,12 +9,21 @@
 
   {{#if user.loggedIn}}
     <div class="rightSide">
+      <a class="helpCenter hover" href={{helpCenterUrl}} target="_blank">
+        {{malartu-icon source="question-mark_major_monotone" color="inkLightest"}}
+      </a>
       {{#link-to "notifications" class="notifications hover" style=(if (gt user.notifications 0) (concat "color: " user.theme.html.primary))}}
         {{#if (gt user.notifications 0)}}
           <div class="count"> {{user.notifications}} </div>
         {{/if}}
         <span style="{{if (gt user.notifications 0) (concat "color: " user.theme.html.primary)}}">
-          {{fa-icon "bell" prefix="far"}}
+          {{!-- {{fa-icon "bell" prefix="far"}} --}}
+
+          {{malartu-icon 
+            backdrop=true
+            color="inkLightest"
+            source="notification_major_monotone" 
+          }}
         </span>
       {{/link-to}}
       {{#link-to "user.settings" class="settings hover"}}
