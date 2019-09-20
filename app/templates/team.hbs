@@ -33,10 +33,10 @@
         {{/malartu-card}}
       {{/layout.section}}
 
-      {{#layout.section 
-        secondary=true
-      }}
-        {{#if model.invites}}
+      {{#if model.invites.value}}
+        {{#layout.section 
+          secondary=true
+        }}
           {{#malartu-card
             title="Pending Invites"
           }}
@@ -49,8 +49,8 @@
               itemComponent="malartu-resource-list/items/invite"
             }}
           {{/malartu-card}}
-        {{/if}}
-      {{/layout.section}}
+        {{/layout.section}}
+      {{/if}}
 
       {{!-- TODO Add dedicated add existing user action --}}
       {{!-- {{#layout.section fullWidth=true}}

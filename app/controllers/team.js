@@ -25,9 +25,13 @@ export default Controller.extend({
       if (this.searchValue) {
         let self = this;
         return self.store.peekAll("permission").filter(function(permission) {
-          return permission.name
+          return (permission.name
             .toLowerCase()
-            .includes(self.searchValue.toLowerCase());
+            .includes(self.searchValue.toLowerCase()) ||
+            permission.email
+            .toLowerCase()
+            .includes(self.searchValue.toLowerCase())
+          );
         });
       } else {
         return this.get("model.permissions.value");
