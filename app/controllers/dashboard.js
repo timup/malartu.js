@@ -7,6 +7,7 @@ export default Controller.extend({
   router: service(),
   user: service(),
   limited: false,
+  queryParms: ['clientID'],
   integrationLimited: observer("user.account.id", "user.filter", function() {
     this.get("ajax").request("/i2/schedules").then((resp) => {
       this.set("limited", resp.limited);
@@ -17,8 +18,9 @@ export default Controller.extend({
   actions: {
     goTo() {
       if(this.user.customer.plan.client){
+        this.set("clientID", this.user.account.id);
         this.user.setAccountFilter(null);
-        this.router.transitionTo("dashboard");
+        this.router.transitionTo("/dashboard?clientID="+this.user.account.id);
       }else{
         this.router.transitionTo("settings");
       }
