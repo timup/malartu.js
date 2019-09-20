@@ -15,10 +15,8 @@ export default Helper.extend({
   },
   columns: function(hash) {
     return hash.data.rows.map(function(r) {
-      console.log(r.values.mapBy(hash.field)[hash.index]);
       return r.values.mapBy(hash.field)[hash.index];
     }).reduce(function(total, value) {
-      console.log(total, (value || 0));
       return (total || 0) + (value || 0);
     });
   },

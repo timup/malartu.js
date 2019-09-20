@@ -15,7 +15,6 @@ export default Component.extend({
         return d.values.length > 0;
       })[0];
       if(row) {
-        console.log(row.values, row.values.mapBy("nextToDate"));
         return row.values.mapBy("nextToDate");
       }else{
         return [];
