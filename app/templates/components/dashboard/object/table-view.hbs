@@ -116,11 +116,15 @@
             {{/if}}
           </div>
         {{/each}}
-        {{#if (and row.metric.metric_id object.rowTotals)}}
-          <!-- Row Totals -->
-          <div class="malartuColumn">
-            {{number-helper (totals-helper row=row data=data for="row") decimals=row.decimalPlaces type=row.numberType}}
-          </div>
+        {{#if object.rowTotals}}
+          {{! Row Totals}}
+          {{#if row.metric.metric_id}}
+            <div class="malartuColumn">
+              {{number-helper (totals-helper row=row data=data for="row") decimals=row.decimalPlaces type=row.numberType}}
+            </div>
+          {{else}}
+            <div class="malartuColumn"></div>
+          {{/if}}
         {{/if}}
       </div>
 

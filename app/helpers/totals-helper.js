@@ -15,9 +15,11 @@ export default Helper.extend({
   },
   columns: function(hash) {
     return hash.data.rows.map(function(r) {
+      console.log(r.values.mapBy(hash.field)[hash.index]);
       return r.values.mapBy(hash.field)[hash.index];
     }).reduce(function(total, value) {
-      return total + value;
+      console.log(total, (value || 0));
+      return (total || 0) + (value || 0);
     });
   },
   rows: function(hash) {
@@ -27,7 +29,7 @@ export default Helper.extend({
     if(data) {
       var values = data.values.mapBy("value");
       return values.reduce(function(total, value) {
-        return total + value;
+        return (total || 0) + (value || 0);
       });
     }else{
       return 0.0;
