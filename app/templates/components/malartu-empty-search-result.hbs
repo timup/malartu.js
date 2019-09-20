@@ -1,0 +1,30 @@
+{{#malartu-stack
+  alignment="center"
+  vertical=true
+  as |stack|
+}}
+  {{#if withIllustration}}
+    {{#stack.item}}
+      {{!-- TODO: replace this with malartu-image when implemented. --}}
+      <img
+        src={{emptySearchImage}}
+        alt="Empty search results"
+        class="Malartu-EmptySearchResult__Image"
+        draggable="false"
+      >
+    {{/stack.item}}
+  {{/if}}
+
+  {{malartu-display-text
+    size="small"
+    text=title
+  }}
+
+  {{#if description}}
+    {{#stack.item}}
+      {{#malartu-text-style variation="subdued"}}
+        <p>{{description}}</p>
+      {{/malartu-text-style}}
+    {{/stack.item}}
+  {{/if}}
+{{/malartu-stack}}
