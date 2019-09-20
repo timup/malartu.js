@@ -16,6 +16,8 @@ export default Controller.extend({
 
   searchValue: null,
 
+  showingEditUserModal: false,
+
   filteredPermissions: computed(
     "model.permissions.value.@each.name",
     "searchValue",
@@ -49,8 +51,8 @@ export default Controller.extend({
         );
     },
 
-    consoleLog(value) {
-      console.log(value);
+    closeModal() {
+      this.set("showingEditUserModal", false)
     },
 
     editUser: function(id) {
@@ -58,6 +60,7 @@ export default Controller.extend({
         let permission = this.store.peekRecord("permission", id);
 
         if (permission) {
+          this.set("showingEditUserModal", true);
           this.set("editingPermission", permission);
           var current = this.get("dashboardsService")
             .get("owned")
