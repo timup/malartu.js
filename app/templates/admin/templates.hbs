@@ -1,0 +1,80 @@
+{{#malartu-page
+  title="Templates"
+  fullWidth=true
+}}
+  {{#malartu-layout as |layout|}}
+    {{#layout.section fullWidth=true}}
+      {{malartu-resource-list
+        items=templateList
+        itemComponent="malartu-resource-list/notification-item"
+        onItemClick=(action "viewTemplate")
+      }}
+    {{/layout.section}}
+    {{#layout.section oneHalf=true}}
+      {{malartu-button onClick=(action "new") text="Create a Template"}}
+    {{/layout.section}}
+
+  {{/malartu-layout}}
+{{/malartu-page}}
+
+
+
+{{#malartu-modal
+  sectioned=false
+  open=(gt viewingTemplate.id 0)
+  title=(concat "Update " viewingTemplate.name)
+  onClose=(action "hideModal" null)
+  primaryAction=(hash
+    destructive=false
+    text="Done"
+    onAction=(action "hideModal")
+  )
+  as |modal|
+}}
+  {{#modal.section}}
+    {{#malartu-text-container spacing="Loose"}}
+      <div>Name <input type="text" class="malartu-input thin" value="{{viewingTemplate.name}}" onchange={{action (action "updateTemplate" viewingTemplate.id "name") value="target.value"}}></div>
+      <div>
+        Description
+        <textarea name="name" rows="5" cols="80" class="malartu-input full" onchange={{action (action "updateTemplate" viewingTemplate.id "description") value="target.value"}}>{{viewingTemplate.description}}</textarea>
+      </div>
+      <div>
+        Week:
+        <select class="malartu-input thin" name="timezone" onchange={{action (action "updateTemplate" viewingTemplate.id "live") value="target.value"}}>
+          <option value=false selected={{not viewingTemplate.live}}>False</option>
+          <option value=true selected={{viewingTemplate.live}}>True</option>
+        </select>
+      </div>
+    {{/malartu-text-container}}
+  {{/modal.section}}
+{{/malartu-modal}}
+
+
+{{#malartu-modal
+  sectioned=false
+  open=creating
+  title="Create a template"
+  onClose=(action "hideModal" null)
+  primaryAction=(hash
+    text="Create"
+    onAction=(action "create")
+  )
+  as |modal|
+}}
+  {{#modal.section}}
+    {{#malartu-text-container spacing="Loose"}}
+      <div>Name <input type="text" class="malartu-input thin" value="{{viewingTemplate.name}}" id="templateName"></div>
+      <div>
+        Description
+        <textarea name="name" rows="5" cols="80" class="malartu-input full" id="templateDescription">{{viewingTemplate.description}}</textarea>
+      </div>
+      <div>
+        Week:
+        <select class="malartu-input thin" name="timezone" id="templateLive">
+          <option value=false selected={{not viewingTemplate.live}}>False</option>
+          <option value=true selected={{viewingTemplate.live}}>True</option>
+        </select>
+      </div>
+    {{/malartu-text-container}}
+  {{/modal.section}}
+{{/malartu-modal}}

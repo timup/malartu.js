@@ -86,6 +86,8 @@ export default Component.extend({
     },
     showSettings: function(client) {
       this.set("viewSettingFor", client);
+      // Remove auto pop up
+      if(!client) { this.set("openClientID", null); }
     },
   }
 });

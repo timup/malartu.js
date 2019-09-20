@@ -1,0 +1,52 @@
+import Controller from '@ember/controller';
+import { computed, set } from '@ember/object';
+import { inject as service } from '@ember/service';
+
+export default Controller.extend({
+  ajax: service(),
+  toast: service(),
+  actions: {
+    viewTemplate: function(id) {
+      var template = this.model.templates.filter(function(t) {
+        return id == t.id;
+      })[0];
+      if(template) {
+        this.set("viewingTemplate", template);
+      }
+    },
+    hideModal: function() {
+      this.set("viewingTemplate", null);
+    },
+    updateTemplate: function(id, name, value) {
+      var data = {};
+      data[name] = value;
+      this.get("ajax").put("/i2/admin/templates/"+id, {template: data}).then(() => {
+        set(this.viewingTemplate, name, value);
+      }, (e)=> {
+        this.get("toast").toast({response: e});
+      });
+    },
+    new: function() {
+      this.set("creating", true);
+    },
+    create: function() {
+      var data = {
+        name: document.getElementById('templateName').value,
+        description: document.getElementById('templateDescription').value,
+        live: document.getElementById('templateLive').value,
+      };
+      this.get("ajax").post("/i2/admin/templates", {template: data}).then((resp) => {
+        this.model.templates.pushObject(resp.template);
+        this.set("creating", false);
+      }, (e)=> {
+        this.get("toast").toast({response: e});
+      });
+    },
+  },
+  templateList: computed("model.templates.length", function() {
+    return (this.model.templates || []).map(function(s) {
+      set(s, "message", s.name + " - " + s.id);
+      return s;
+    });
+  })
+});
