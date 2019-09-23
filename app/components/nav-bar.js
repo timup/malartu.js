@@ -14,8 +14,6 @@ export default Component.extend({
 
   helpCenterUrl: "https://help.malartu.co/knowledge/",
 
-  popoverActive: false,
-
   tagName: '',
 
   userObserver: observer("user.user.id", function() {
@@ -27,9 +25,12 @@ export default Component.extend({
       this.get("user").removeSession();
     },
 
+    closePopover(popover) {
+      popover.close()
+    },
+
     transitionToSettings() {
-      debugger;
-      this.get("router").transitionTo("user.settings");
+      this.router.transitionTo("user.settings");
     }
   },
   connect: function() {

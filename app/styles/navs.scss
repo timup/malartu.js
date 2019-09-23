@@ -1,6 +1,6 @@
 nav.navBar {
   z-index: z-index(top-bar, $fixed-element-stacking-order);
-  background-color: white;
+  background-color: color("white");
   position: fixed;
   top: 0px;
   height: $topNavHeight;
@@ -10,29 +10,34 @@ nav.navBar {
   // padding: 15px 2%; // no padding so other elements don't have to deal with it
   left: $sidebarWidth;
   width: calc(100% - #{$sidebarWidth});
+
   &.sidebarSubNav-open {
     left: $sidebarWidth + $subNavWidth;
     width: calc(100% - #{$sidebarWidth} - #{$subNavWidth});
   }
+
   a.brand {
     display: inline-block;
-    width: 100px;
-    margin-left: 10px;
+    overflow: hidden;
+    margin-left: spacing(extra-loose);
     height: calc(#{$topNavHeight} - 1px);
+    width: 100px;
+
     svg {
       width: 100px;
       g path.colored { fill: $lightgray; }
     }
-    overflow: hidden;
+    
     img {
       width: 100px;
       height: $topNavHeight;
     }
   }
+
   .rightSide{
     display: flex;
     float: right;
-    padding-right: rem(32px);
+    padding-right: spacing(extra-loose);
 
     .ember-basic-dropdown-trigger[aria-expanded="true"] {
       a {
@@ -47,15 +52,18 @@ nav.navBar {
       align-items: center;
       height: $topNavHeight;
       line-height: $topNavHeight;
-      padding: 0px 15px;
+      padding: 0 spacing();
+      width: 56px;
+
       &.notifications {
         position: relative;
-        color: $lightgray;;
+        color: $lightgray;
+
         .count {
           position: absolute;
           top: 10px;
-          right: 15px;
-          background-color: red;
+          right: 14px;
+          background-color: color("red");
           border-radius: 50px;
           font-size: 10px;
           font-weight: 400;
@@ -67,25 +75,29 @@ nav.navBar {
           z-index: z-index(nav, $fixed-element-stacking-order)
         }
       }
-    }
-    a.settings {
-      position: relative;
-      #userLogo {
-        position: absolute;
-        top: 10px;
-        left: 10px;
-        height: 25px; width: 25px;
-        border-radius: 50px;
+
+      &.settings {
+        color: color("ink", "light");
+        display: flex;
+        width: auto;
+
+        .userLogo {
+          height: 25px;
+          width: 25px;
+          border-radius: 50px;
+        }
+
+        .userName {
+          margin-left: spacing(tight);
+        }
       }
-      color: $gray;
-      padding-left: 45px;
     }
   }
 }
+
 body.dragging-element nav.navBar {
   display: none;
 }
-
 
 .rightSideNav {
   background-color: $lightergray;
@@ -107,13 +119,17 @@ body.dragging-element nav.navBar {
     overflow: auto;
     padding: 0px 5px 0px 0px;
   }
+
   .malartu-input {
     margin: 10px 0px;
   }
+
   .done { display: block; text-align: center; margin: 10px 10px; width: calc(100% - 20px); }
+
   .actions {
     margin: 10px 10px 150px 10px;
     color: $orange;
+
     a {
       float: left;
       width: calc(50% - 5px);

@@ -10,21 +10,19 @@
   {{#if user.loggedIn}}
     <div class="rightSide">
       <a class="helpCenter hover" href={{helpCenterUrl}} target="_blank">
-        {{malartu-icon source="question-mark_major_monotone" color="inkLightest"}}
+        {{malartu-icon 
+          source="question-mark_major_monotone" 
+          color="inkLightest"
+        }}
       </a>
       {{#link-to "notifications" class="notifications hover" style=(if (gt user.notifications 0) (concat "color: " user.theme.html.primary))}}
         {{#if (gt user.notifications 0)}}
           <div class="count"> {{user.notifications}} </div>
         {{/if}}
-        <span style="{{if (gt user.notifications 0) (concat "color: " user.theme.html.primary)}}">
-          {{!-- {{fa-icon "bell" prefix="far"}} --}}
-
-          {{malartu-icon 
-            backdrop=true
-            color="inkLightest"
-            source="notification_major_monotone" 
-          }}
-        </span>
+        {{malartu-icon 
+          color="inkLightest"
+          source="notification_major_monotone" 
+        }}
       {{/link-to}}
 
       {{#malartu-popover
@@ -33,32 +31,37 @@
       }}
         {{#popover.activator}}
           <a href="#" class="settings hover">
-            <img src="{{user.user.logo}}" id="userLogo" onerror="this.src='https://s3.amazonaws.com/public.malartu.co/Malartu-U.png'">
-            {{user.user.first_name}}
+            <img src="{{user.user.logo}}" class="userLogo" id="userLogo" onerror="this.src='https://s3.amazonaws.com/public.malartu.co/Malartu-U.png'">
+            {{#if user.user.first_name}}
+              <span class="userName">
+                {{user.user.first_name}}
+              </span>
+            {{/if}}
           </a>
         {{/popover.activator}}
 
         {{#popover.content}}
           {{malartu-action-list
-            items=(array
+            sections=(array
               (hash
-                text="Settings"
-                onAction=(action "transitionToSettings")
-              )
-              (hash
-                text="Sign Out"
-                onAction=(action "signOut")
+                title=(concat user.user.first_name " " user.user.last_name)
+                items=(array
+                  (hash
+                    text="Settings"
+                    onAction=(action "transitionToSettings")
+                  )
+                  (hash
+                    text="Sign Out"
+                    onAction=(action "signOut")
+                  )
+                )
               )
             )
+            onActionAnyItem=(action "closePopover" popover)
           }}
         {{/popover.content}}
       {{/malartu-popover}}
 
-
-      {{!-- {{#link-to "user.settings" class="settings hover"}}
-        
-      {{/link-to}} --}}
-      {{!-- <a href="#" class="hover" {{action "signOut"}}>Sign Out</a> --}}
     </div>
   {{else}}
     <div class="rightSide">
