@@ -1,15 +1,16 @@
 nav.navBar {
-  z-index: z-index(top-bar, $fixed-element-stacking-order);
   background-color: color("white");
-  position: fixed;
-  top: 0px;
-  height: $topNavHeight;
   border-bottom: 1px solid $lightergray;
   box-shadow: $mdepth-1;
-  left: 0px;
+  display: flex;
+  justify-content: space-between;
+  height: $topNavHeight;
+  position: fixed;
   // padding: 15px 2%; // no padding so other elements don't have to deal with it
   left: $sidebarWidth;
+  top: 0px;
   width: calc(100% - #{$sidebarWidth});
+  z-index: z-index(top-bar, $fixed-element-stacking-order);
 
   &.sidebarSubNav-open {
     left: $sidebarWidth + $subNavWidth;
@@ -36,6 +37,7 @@ nav.navBar {
 
   .rightSide{
     display: flex;
+    align-items: center;
     float: right;
     padding-right: spacing(extra-loose);
 

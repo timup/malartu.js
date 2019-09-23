@@ -21,7 +21,7 @@ export default Component.extend({
   }),
 
   actions: {
-    signOut: function() {
+    logOut: function() {
       this.get("user").removeSession();
     },
 

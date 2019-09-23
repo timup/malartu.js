@@ -7,65 +7,67 @@
     {{/if}}
   </a>
 
-  {{#if user.loggedIn}}
+  
     <div class="rightSide">
-      <a class="helpCenter hover" href={{helpCenterUrl}} target="_blank">
-        {{malartu-icon 
-          source="question-mark_major_monotone" 
-          color="inkLightest"
-        }}
-      </a>
-      {{#link-to "notifications" class="notifications hover" style=(if (gt user.notifications 0) (concat "color: " user.theme.html.primary))}}
-        {{#if (gt user.notifications 0)}}
-          <div class="count"> {{user.notifications}} </div>
-        {{/if}}
-        {{malartu-icon 
-          color="inkLightest"
-          source="notification_major_monotone" 
-        }}
-      {{/link-to}}
+      {{#if user.loggedIn}}
+        <a class="helpCenter hover" href={{helpCenterUrl}} target="_blank">
+          {{malartu-icon 
+            source="question-mark_major_monotone" 
+            color="inkLightest"
+          }}
+        </a>
+        {{#link-to "notifications" class="notifications hover" style=(if (gt user.notifications 0) (concat "color: " user.theme.html.primary))}}
+          {{#if (gt user.notifications 0)}}
+            <div class="count"> {{user.notifications}} </div>
+          {{/if}}
+          {{malartu-icon 
+            color="inkLightest"
+            source="notification_major_monotone" 
+          }}
+        {{/link-to}}
 
-      {{#malartu-popover
-        fullWidth=true
-        as |popover|
-      }}
-        {{#popover.activator}}
-          <a href="#" class="settings hover">
-            <img src="{{user.user.logo}}" class="userLogo" id="userLogo" onerror="this.src='https://s3.amazonaws.com/public.malartu.co/Malartu-U.png'">
-            {{#if user.user.first_name}}
-              <span class="userName">
-                {{user.user.first_name}}
-              </span>
-            {{/if}}
-          </a>
-        {{/popover.activator}}
+        {{#malartu-popover
+          fullWidth=true
+          as |popover|
+        }}
+          {{#popover.activator}}
+            <a href="#" class="settings hover">
+              <img src="{{user.user.logo}}" class="userLogo" id="userLogo" onerror="this.src='https://s3.amazonaws.com/public.malartu.co/Malartu-U.png'">
+              {{#if user.user.first_name}}
+                <span class="userName">
+                  {{user.user.first_name}}
+                </span>
+              {{/if}}
+            </a>
+          {{/popover.activator}}
 
-        {{#popover.content}}
-          {{malartu-action-list
-            sections=(array
-              (hash
-                title=(concat user.user.first_name " " user.user.last_name)
-                items=(array
-                  (hash
-                    text="Settings"
-                    onAction=(action "transitionToSettings")
-                  )
-                  (hash
-                    text="Sign Out"
-                    onAction=(action "signOut")
+          {{#popover.content}}
+            {{malartu-action-list
+              sections=(array
+                (hash
+                  title=(concat user.user.first_name " " user.user.last_name)
+                  items=(array
+                    (hash
+                      text="Settings"
+                      onAction=(action "transitionToSettings")
+                    )
+                    (hash
+                      text="Log out"
+                      onAction=(action "logOut")
+                    )
                   )
                 )
               )
-            )
-            onActionAnyItem=(action "closePopover" popover)
-          }}
-        {{/popover.content}}
-      {{/malartu-popover}}
-
+              onActionAnyItem=(action "closePopover" popover)
+            }}
+          {{/popover.content}}
+        {{/malartu-popover}}
+      {{else}}
+        {{malartu-button
+          text="Log in"
+          size="medium"
+          plain=true
+        }}
+      {{/if}}
     </div>
-  {{else}}
-    <div class="rightSide">
-      {{#link-to 'login'}}Sign In{{/link-to}}
-    </div>
-  {{/if}}
 </nav>
