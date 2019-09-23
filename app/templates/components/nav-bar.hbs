@@ -32,7 +32,12 @@
         }}
           {{#popover.activator}}
             <a href="#" class="settings hover">
-              <img src="{{user.user.logo}}" class="userLogo" id="userLogo" onerror="this.src='https://s3.amazonaws.com/public.malartu.co/Malartu-U.png'">
+              {{malartu-avatar
+                initials=(first-letter-helper user.user.first_name)
+                name=user.user.first_name
+                size="small"
+                source=user.user.logo
+              }}
               {{#if user.user.first_name}}
                 <span class="userName">
                   {{user.user.first_name}}
