@@ -42,10 +42,17 @@
           {{#if formulaInputs}}
             {{#each formulaInputs as |helpText i|}}
               {{#if (or (gt editingMetric.formula.length i) (and (eq i formulaInputs.length) (eq i editingMetric.formula.length)))}}
-                <div class="formulaMetric" data-type="{{get (get editingMetric.formula i) "type"}}" data-name="{{get (get editingMetric.formula i) "name"}}" data-id={{get (get editingMetric.formula i) "id"}}>
+                {{!-- <div class="formulaMetric" data-type="{{get (get editingMetric.formula i) "type"}}" data-name="{{get (get editingMetric.formula i) "name"}}" data-id={{get (get editingMetric.formula i) "id"}}>
                   <a class="remove" href="#" {{action "deleteMe" i}}>{{fa-icon "times"}}</a>
                   {{get (get editingMetric.formula i) "name"}}
-                </div>
+                </div> --}}
+
+                {{metric-editor/formula-metric
+                  metricId=(get (get editingMetric.formula i) "id")
+                  name=(get (get editingMetric.formula i) "name")
+                  type=(get (get editingMetric.formula i) "type")
+                  onRemove=(action "deleteMe")
+                }}
               {{else}}
                 <div class="helpText">
                   {{#if (gt i 0)}}, {{/if}}
@@ -55,10 +62,18 @@
             {{/each}}
           {{else}}
             {{#each editingMetric.formula as |metric i |}}
-              <div class="formulaMetric" data-type="{{metric.type}}" data-name="{{metric.name}}" data-id={{metric.id}}>
+              {{!-- <div class="formulaMetric" data-type="{{metric.type}}" data-name="{{metric.name}}" data-id={{metric.id}}>
                 <a class="remove" href="#" {{action "deleteMe" i}}>{{fa-icon "times"}}</a>
                 {{metric.name}}
-              </div>
+              </div> --}}
+
+              {{metric-editor/formula-metric
+                metricId=metric.id
+                name=metric.name
+                type=metric.type
+                onRemove=(action "deleteMe")
+                onClick=(action "selectMetric" metric.name)
+              }}
             {{/each}}
           {{/if}}
         </div>

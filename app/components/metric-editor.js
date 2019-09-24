@@ -4,10 +4,17 @@ import { later } from '@ember/runloop';
 import { computed, set } from '@ember/object';
 
 export default Component.extend({
+
   ajax: service(),
+
   user: service(),
+
   toast: service(),
+
+  selectedMetric: null,
+
   steps: [{name: "Data", url: "/i2/dashboard/elements/data"}],
+
   didInsertElement: function() {
     var t = this;
     if(this.editingMetric.function && this.editingMetric.function == "if") {
@@ -15,6 +22,7 @@ export default Component.extend({
     }
     later((function() { t.formulaSortable(); }), 500);
   },
+
   metricsAllowed: computed("editingMetric.function", function() {
     var func = this.get("editingMetric.function");
     if(["avg", "cgr", "gain/loss", "-gain/loss", "sgr"].includes(func)){
@@ -25,6 +33,7 @@ export default Component.extend({
       return 100;
     }
   }),
+
   formulaInputs: computed("editingMetric.{function,formula.length}", function() {
     var func = this.get("editingMetric.function");
     if("dso" == func){
@@ -35,6 +44,7 @@ export default Component.extend({
       return null;
     }
   }),
+
   setIf: function() {
     var formula = this.editingMetric.formula;
     this.set("ifMetric", formula[0]);
@@ -55,9 +65,13 @@ export default Component.extend({
     }
     this.set("ifSteps", steps);
   },
+
   actions: {
+
     add: function(type) { this.set("adding", type); },
+
     stopAdding: function() { this.set("adding", null); },
+
     addMetricInto: function(metric, extras) {
       if(metric.user_defined || (metric.kind && metric.kind == "user_defined")){
         metric.type = "user_defined";
@@ -78,6 +92,7 @@ export default Component.extend({
         this.editingMetric.formula.pushObject(metric);
       }
     },
+
     addNumber: function() {
       var number = document.getElementById("CMnumber").value;
       if(this.editingMetric.function && this.editingMetric.function == "if") {
@@ -90,10 +105,12 @@ export default Component.extend({
       }
       this.send("stopAdding");
     },
+
     addOperator: function(operator) {
       this.get("editingMetric.formula").pushObject({type: "operator", name: operator});
       this.send("stopAdding");
     },
+
     addFunction: function(func) {
       if(this.get("editingMetric.function") == func){
         set(this.get("editingMetric"), "function", "eval");
@@ -105,6 +122,7 @@ export default Component.extend({
       }
       this.send("stopAdding");
     },
+
     deleteMe: function(index) {
       var item = this.get("editingMetric.formula")[index];
       this.get("editingMetric.formula").removeObject(item);
@@ -114,16 +132,23 @@ export default Component.extend({
     addStep: function() {
       this.ifSteps.pushObject({operator: {type: "operator", name: ">"}, compared: {}, return: {}});
     },
+
     removeStep: function(index) {
       var steps = this.ifSteps.filter(function(s, i) {
         return i != index;
       });
       this.set("ifSteps", steps);
     },
+
     selectIfStepItem: function(index, field) {
       this.set("stepIndex", index);
       this.set("stepField", field);
     },
+
+    selectMetric(metric) {
+      console.log(metric);
+    },
+
     setStepField: function(index, field, type, value) {
       var step = this.ifSteps[index];
       set(step, field, {name: value, type: type});
