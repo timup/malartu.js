@@ -21,6 +21,9 @@
       {{#each object.columns as |column|}}
         <div class="malartuColumn">{{column.name}}</div>
       {{/each}}
+      {{#if object.rowTotals}}
+        <div class="malartuColumn"> TOTAL </div>
+      {{/if}}
     </div>
     {{#each object.rows as |row|}}
       {{#if (not row.hidden)}}
@@ -49,6 +52,11 @@
               {{/if}}
             </div>
           {{/each}}
+          {{#if object.rowTotals}}
+            <div class="malartuColumn">
+              {{number-helper (get rowTotals row.id) type=row.numberType decimals=object.decimalPlaces}}
+            </div>
+          {{/if}}
         </div>
       {{/if}}
     {{/each}}
@@ -59,6 +67,9 @@
             {{get columnTotals column.id}}
           </div>
         {{/each}}
+        {{#if object.rowTotals}}
+          <div class="malartuColumn"> </div>
+        {{/if}}
       </div>
     {{/if}}
   </div>

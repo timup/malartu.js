@@ -22,14 +22,16 @@
         {{/if}}
         <option value='table' selected={{eq object.kind 'table'}}><span>Table</span></option>
       </select>
-      {{#if (eq object.kind "table")}}
-        <div class="optionGroup marginRightLG">
-          <a href="#" class="option" {{action "setField" "alignment" "left"}} style="{{if (eq object.alignment "left") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-left"}}</a>
-          <a href="#" class="option" {{action "setField" "alignment" "center"}} style="{{if (eq object.alignment "center") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-justify"}}</a>
-          <a href="#" class="option" {{action "setField" "alignment" "right"}} style="{{if (eq object.alignment "right") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-right"}}</a>
-        </div>
-      {{/if}}
+    {{/if}}
+    {{#if (or (eq object.kind "table") (eq object.kind "sheet"))}}
+      <div class="optionGroup marginRightLG">
+        <a href="#" class="option" {{action "setField" "alignment" "left"}} style="{{if (eq object.alignment "left") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-left"}}</a>
+        <a href="#" class="option" {{action "setField" "alignment" "center"}} style="{{if (eq object.alignment "center") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-justify"}}</a>
+        <a href="#" class="option" {{action "setField" "alignment" "right"}} style="{{if (eq object.alignment "right") (concat "color:" user.theme.html.primary)}}">{{fa-icon "align-right"}}</a>
+      </div>
+    {{/if}}
 
+    {{#if (not-eq object.kind "sheet")}}
       <div class="optionGroup marginRightLG">
         <a href="#" class="option" {{action "setField" "numberType" "number"}} style="{{if (eq object.numberType "number") (concat "color:" user.theme.html.primary)}}">{{fa-icon "hashtag"}}</a>
         <a href="#" class="option" {{action "setField" "numberType" "dollar"}} style="{{if (eq object.numberType "dollar") (concat "color:" user.theme.html.primary)}}">{{fa-icon "dollar-sign"}}</a>
@@ -155,7 +157,7 @@
         }}
       {{/if}}
 
-      {{#if (eq object.kind "table")}}
+      {{#if (or (eq object.kind "table") (eq object.kind "sheet"))}}
         {{malartu-checkbox
           label="Show row totals"
           checked=object.rowTotals
