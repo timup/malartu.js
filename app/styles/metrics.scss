@@ -126,6 +126,10 @@
           display: none;
         }
         &:hover .remove { display: block; }
+
+        &.focused {
+          border: 2px solid green;
+        }
       }
       .helpText {
         color: $lightgray;

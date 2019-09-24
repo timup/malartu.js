@@ -5025,6 +5025,14 @@ ember-cli@^3.10.1:
     watch-detector "^0.1.0"
     yam "^1.0.0"
 
+ember-click-outside@^1.1.0:
+  version "1.1.0"
+  resolved "https://registry.yarnpkg.com/ember-click-outside/-/ember-click-outside-1.1.0.tgz#637f1f4d350a2d7a97aa52003e9e0e0f955a3e1f"
+  integrity sha512-o3M7u2a11fDV0OGx/ATjkzsFDCUtW0/RxD8Sy19H//OAHRBWHLEPI+ebzAVSup1bS5fKz+XVRHlRoBux0FyT+Q==
+  dependencies:
+    ember-cli-babel "^6.6.0"
+    ember-cli-htmlbars "^2.0.1"
+
 ember-collapsible-panel@^3.2.1:
   version "3.2.1"
   resolved "https://registry.yarnpkg.com/ember-collapsible-panel/-/ember-collapsible-panel-3.2.1.tgz#4b06f495e5122aea4940c4da6161d5bcf40c08f7"

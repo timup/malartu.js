@@ -146,7 +146,8 @@ export default Component.extend({
     },
 
     selectMetric(metric) {
-      console.log(metric);
+      console.log("selecting metric")
+      this.set("selectedMetric", metric);
     },
 
     setStepField: function(index, field, type, value) {
@@ -163,6 +164,11 @@ export default Component.extend({
       }else if(this.get("editingMetric.custom")){
         this.saveCustom();
       }
+    },
+
+    unselectMetric() {
+      console.log("unselecting metric")
+      this.set("selectedMetric", null);
     }
   },
 

@@ -1,2 +1,5 @@
-<a class="remove" href="#" {{action onRemove}}>{{fa-icon "times"}}</a>
-{{name}}
+<ClickOutside @onClickOutside={{action handleBlur}}>
+  <a class="remove" href="#" {{action onRemove}}>{{fa-icon "times"}}</a>
+  {{name}}
+</ClickOutside>
+
