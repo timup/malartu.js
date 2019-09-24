@@ -10,10 +10,6 @@ export default Component.extend({
 
   toast: service(),
 
-  editingFormulaMetric: false,
-
-  selectedFormulaMetric: null,
-
   steps: [{ name: "Data", url: "/i2/dashboard/elements/data" }],
 
   didInsertElement: function() {
@@ -50,14 +46,6 @@ export default Component.extend({
       }
     }
   ),
-
-  formulaMetricEditable: computed("selectedFormulaMetric", function() {
-    if (this.selectedFormulaMetric) {
-      return ["custom", "user_defined"].includes(
-        this.selectedFormulaMetric.type
-      );
-    }
-  }),
 
   setIf: function() {
     var formula = this.editingMetric.formula;
@@ -153,6 +141,10 @@ export default Component.extend({
       this.send("stopAdding");
     },
 
+    editFormulaMetric(index, value) {
+      set(this.get(`editingMetric.formula.${index}`), "option", value);
+    },
+
     deleteMe: function(index) {
       var item = this.get("editingMetric.formula")[index];
       this.get("editingMetric.formula").removeObject(item);
@@ -160,7 +152,6 @@ export default Component.extend({
 
     deleteMetric(metric) {
       this.get("editingMetric.formula").removeObject(metric);
-      this.set("editingFormulaMetric", false);
     },
 
     // If Functions
@@ -184,12 +175,6 @@ export default Component.extend({
       this.set("stepField", field);
     },
 
-    selectMetric(metric) {
-      // if (["operator", "number"].includes(metric.type)){return;}
-      this.set("selectedFormulaMetric", metric);
-      this.set("editingFormulaMetric", true);
-    },
-
     setStepField: function(index, field, type, value) {
       var step = this.ifSteps[index];
       set(step, field, { name: value, type: type });
@@ -205,10 +190,6 @@ export default Component.extend({
         this.saveCustom();
       }
     },
-
-    unselectMetric() {
-      console.log("unselect metric");
-    }
   },
 
   formulaSortable: function() {
@@ -224,6 +205,7 @@ export default Component.extend({
       });
     }
   },
+
   reloadFromFormula: function() {
     var formulas = document.getElementById("formulaEditor");
     var editor = this;
@@ -305,8 +287,9 @@ export default Component.extend({
       }
       set(this.editingMetric, "formula", formula);
     }
-    debugger;
+
     this.set("editingMetric.name", document.getElementById("CMname").value);
+
     if (this.get("editingMetric.id")) {
       this.get("ajax")
         .put(

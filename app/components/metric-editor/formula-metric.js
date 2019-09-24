@@ -1,8 +1,5 @@
 import Component from "@ember/component";
 import { computed } from "@ember/object";
-// import { on } from '@ember/object/evented';
-// import { next } from '@ember/runloop';
-// import ClickOutsideMixin from 'ember-click-outside/mixin';
 
 export default Component.extend({
   attributeBindings: ["dataId:data-id", "dataName:data-name", "dataType:data-type"],
@@ -21,6 +18,20 @@ export default Component.extend({
 
   dataType: computed("type", function() {
     return this.type;
+  }),
+
+  isEditable: computed("type", function() {
+    return ["custom", "user_defined"].includes(
+      this.type
+    );
+  }),
+
+  isLastPrior: computed("option", function() {
+    return this.option === "prior_1"
+  }),
+
+  isBudget: computed("option", function() {
+    return this.option === "budget"
   }),
 
   /**
@@ -62,16 +73,6 @@ export default Component.extend({
   type: null,
 
   /**
-   * Callback when focus is removed
-   *
-   * @property onRemove
-   * @type {Function}
-   * @default noop
-   * @public
-   */
-  onBlur() {},
-
-  /**
    * Callback when clicked
    *
    * @property onClick
@@ -91,24 +92,8 @@ export default Component.extend({
    */
   onRemove() {},
 
-  click() {
-    this.handleClick(...arguments);
-  },
-
-  handleBlur(event) {
-    if (this.focused) {
-      this.onBlur(event)
-    } else {
-      return;
-    }
-  },
-
-  handleClick() {
-    let { metricId, onClick } = this.getProperties("onClick");
-
-    if (onClick) {
-      onClick(metricId);
-    }
+  handleChange(field, value) {
+    this.onChange(field, value)
   }
 
 });

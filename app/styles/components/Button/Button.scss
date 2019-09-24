@@ -149,6 +149,16 @@ $spinner-size: rem(20px);
     margin-right: 0;
   }
 
+  &.Malartu-Button--destructive {
+    color: color('red', 'dark');
+
+    &:hover,
+    &:active,
+    &:focus {
+      color: color('red', 'darker');
+    }
+  }
+
   &.Malartu-Button--disabled {
     background: none;
   }

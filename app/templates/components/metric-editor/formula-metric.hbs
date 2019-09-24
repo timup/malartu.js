@@ -1,5 +1,39 @@
-<ClickOutside @onClickOutside={{action handleBlur}}>
-  <a class="remove" href="#" {{action onRemove}}>{{fa-icon "times"}}</a>
-  {{name}}
-</ClickOutside>
+{{#malartu-popover
+  horizontalPosition="right"
+  fullWidth=true
+  sectioned=true
+  as |popover|
+}}
+  {{#popover.activator}}
+    <div class="formulaMetricContent">
+      {{name}}
+    </div>
+  {{/popover.activator}}
 
+  {{#popover.content}}
+    <div class="formulaMetricEditor">
+      {{#malartu-form-layout as |formLayout|}}
+        {{#if isEditable }}
+          {{malartu-radio-button
+            label="Last prior"
+            checked=isLastPrior
+            value="prior_1"
+            onChange=(action handleChange)
+          }}
+          {{malartu-radio-button
+            label="Budget"
+            checked=isBudget
+            value="budget"
+            onChange=(action handleChange)
+          }}
+        {{/if}}
+        {{malartu-button 
+          text="Remove"
+          onClick=onRemove
+          destructive=true
+          plain=true
+        }}
+      {{/malartu-form-layout}}
+    </div>
+  {{/popover.content}}
+{{/malartu-popover}}
