@@ -5,7 +5,7 @@
   as |popover|
 }}
   {{#popover.activator}}
-    <div class="formulaMetricContent">
+    <div class="formulaMetricContent {{if popover.dd.isOpen "selected"}}">
       {{name}}
     </div>
   {{/popover.activator}}

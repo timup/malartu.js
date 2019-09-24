@@ -2,7 +2,11 @@ import Component from "@ember/component";
 import { computed } from "@ember/object";
 
 export default Component.extend({
-  attributeBindings: ["dataId:data-id", "dataName:data-name", "dataType:data-type"],
+  attributeBindings: [
+    "dataId:data-id",
+    "dataName:data-name",
+    "dataType:data-type"
+  ],
 
   classNames: ["formulaMetric"],
 
@@ -21,17 +25,15 @@ export default Component.extend({
   }),
 
   isEditable: computed("type", function() {
-    return ["custom", "user_defined"].includes(
-      this.type
-    );
+    return ["custom", "user_defined"].includes(this.type);
   }),
 
   isLastPrior: computed("option", function() {
-    return this.option === "prior_1"
+    return this.option === "prior_1";
   }),
 
   isBudget: computed("option", function() {
-    return this.option === "budget"
+    return this.option === "budget";
   }),
 
   /**
@@ -93,7 +95,6 @@ export default Component.extend({
   onRemove() {},
 
   handleChange(field, value) {
-    this.onChange(field, value)
+    this.onChange(field, value);
   }
-
 });
