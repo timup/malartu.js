@@ -157,7 +157,7 @@
         }}
       {{/if}}
 
-      {{#if (eq object.kind "table")}}
+      {{#if (or (eq object.kind "table") (eq object.kind "sheet"))}}
         {{malartu-checkbox
           label="Show row totals"
           checked=object.rowTotals
