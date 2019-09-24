@@ -57,15 +57,50 @@
             {{/each}}
           {{else}}
             {{#each editingMetric.formula as |metric i |}}
-              {{metric-editor/formula-metric
-                focused=(eq selectedMetric metric)
-                metricId=metric.id
-                name=metric.name
-                onRemove=(action "deleteMe")
-                onClick=(action "selectMetric" metric)
-                onBlur=(action "unselectMetric")
-                type=metric.type
+              {{#malartu-popover
+                fullWidth=true
+                horizontalPosition="left"
+                sectioned=true
+                as |popover|
               }}
+                {{#popover.activator}}
+                  {{metric-editor/formula-metric
+                    focused=(eq selectedMetric metric)
+                    metricId=metric.id
+                    name=metric.name
+                    onRemove=(action "deleteMe")
+                    onClick=(action "selectMetric" metric)
+                    onBlur=(action "unselectMetric")
+                    type=metric.type
+                  }}
+                {{/popover.activator}}
+                {{#popover.content}}
+                  {{#if editingFormulaMetric}}
+                    <div class="formulaMetricEditor">
+                      Editing {{metric.name}}
+                      {{#malartu-form-layout as |formLayout|}}
+                        {{#formLayout.group
+                          condensed=true
+                        }}
+                          {{#if formulaMetricEditable }}
+                            {{malartu-checkbox
+                              label="Last prior"
+                              checked=false
+                              onChange=(action (mut selectedValue))
+                            }}
+                            {{malartu-checkbox
+                              label="Budget"
+                              checked=false
+                              onChange=(action (mut selectedValue))
+                            }}
+                          {{/if}}
+                        {{/formLayout.group}}
+                        {{malartu-button text="Remove" onClick=(action "deleteMetric" metric)}}
+                      {{/malartu-form-layout}}
+                    </div>
+                  {{/if}}
+                {{/popover.content}}
+              {{/malartu-popover}}
             {{/each}}
           {{/if}}
         </div>

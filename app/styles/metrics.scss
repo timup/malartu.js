@@ -110,25 +110,37 @@
       color: white;
     }
     #formulaEditor {
+
       .formulaMetric {
-        display: inline-block;
-        border: 1px solid $lightgray;
-        box-shadow: $mdepth-3;
         background-color: $lightestgray;
-        padding: 5px 15px 5px 10px;
+        border: 1px solid $lightgray;
         border-radius: $borderRadius;
+        box-shadow: $mdepth-3;
+        cursor: pointer;
+        display: inline-block;
         margin: 5px 1px 5px 1px;
+        padding: 5px 15px 5px 10px;
         position: relative;
+
         .remove {
           position: absolute;
           top: -5px; right: -2px;
           font-size: 10px;
           display: none;
         }
+
         &:hover .remove { display: block; }
 
         &.focused {
           border: 2px solid green;
+        }
+
+        &.sortable-chosen,
+        &.sortable-ghost {
+          cursor: move !important; /* fallback if grab cursor is unsupported */
+          cursor: grab !important;
+          cursor: -moz-grab !important;
+          cursor: -webkit-grab !important;
         }
       }
       .helpText {

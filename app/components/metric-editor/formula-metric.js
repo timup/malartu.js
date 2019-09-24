@@ -62,14 +62,14 @@ export default Component.extend({
   type: null,
 
   /**
-   * Callback when removed
+   * Callback when focus is removed
    *
    * @property onRemove
    * @type {Function}
    * @default noop
    * @public
    */
-  onRemove() {},
+  onBlur() {},
 
   /**
    * Callback when clicked
@@ -81,8 +81,26 @@ export default Component.extend({
    */
   onClick() {},
 
+  /**
+   * Callback when removed
+   *
+   * @property onRemove
+   * @type {Function}
+   * @default noop
+   * @public
+   */
+  onRemove() {},
+
   click() {
     this.handleClick(...arguments);
+  },
+
+  handleBlur(event) {
+    if (this.focused) {
+      this.onBlur(event)
+    } else {
+      return;
+    }
   },
 
   handleClick() {
@@ -91,27 +109,6 @@ export default Component.extend({
     if (onClick) {
       onClick(metricId);
     }
-  },
-
-
-  handleBlur(event) {
-    if (this.focused) {
-      this.onBlur(event)
-    } else {
-      return;
-    }
   }
 
-
-  // clickOutside(event) {
-  //   this.send('handleBlur', event);
-  // },
-
-  // _attachClickOutsideHandler: on('didInsertElement', function() {
-  //   next(this, this.addClickOutsideListener);
-  // }),
-
-  // _removeClickOutsideHandler: on('willDestroyElement', function() {
-  //   this.removeClickOutsideListener();
-  // })
 });
