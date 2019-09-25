@@ -1,6 +1,4 @@
 import Component from '@ember/component';
-// import { isNone } from '@ember/utils';
-// import { getRectForNode } from '../../utils/shopify/geometry';
 import layout from '../../templates/components/malartu-popover/content';
 
 export default Component.extend({
@@ -72,59 +70,4 @@ export default Component.extend({
    */
   uniqueId: null,
 
-  didRender() {
-    this._super(...arguments);
-
-    // Position the tip div correctly.
-    // const uniqueId = this.get('uniqueId');
-    // if (isNone(uniqueId)) {
-    //   return;
-    // }
-
-    // const trigger = document.querySelector(
-    //   `div.ember-basic-dropdown-trigger[data-ebd-id="${uniqueId}-trigger"]`
-    // );
-    // const content = document.querySelector(
-    //   `div#ember-basic-dropdown-content-${uniqueId}`
-    // );
-
-    // if (isNone(trigger) || isNone(content)) {
-    //   return;
-    // }
-
-    // const triggerRect = getRectForNode(trigger);
-    // const left = `${triggerRect.width / 2 +
-    //   (triggerRect.left - getRectForNode(content).left)}px`;
-    // const toolTip = document.querySelector('div.Malartu-Popover__Tip');
-
-    // if (toolTip) {
-    //   toolTip.style.left = left;
-    // }
-
-    // if (content) {
-    //   content.style.left = left;
-    // }
-
-    // // Set the height explicitly so the popover displays on Safari.
-    // const pane = document.querySelector('div.Malartu-Popover__Pane') || content;
-
-    // if (isNone(pane)) {
-    //   return;
-    // }
-
-    // const paneContent = pane.firstElementChild;
-    // const paneContentRect = getRectForNode(paneContent);
-    // const popoverContent = document.querySelector(
-    //   'div.Malartu-Popover__Content'
-    // );
-    // const height = `${paneContentRect.height}px`;
-
-    // if (popoverContent) {
-    //   popoverContent.style.height = height;
-    // }
-
-    // if (content) {
-    //   content.style.height = height;
-    // }
-  },
 });
