@@ -21,6 +21,10 @@ export default Controller.extend({
 
   modalOpen: false,
 
+  queryParams: {
+    searchValue: "query"
+  },
+
   searchValue: null,
 
   selectedTemplate: null,
@@ -35,16 +39,13 @@ export default Controller.extend({
     function() {
       if (this.searchValue) {
         let self = this;
-        let query = self.searchValue.toLowerCase()
+        let query = self.searchValue.toLowerCase();
         return self.store.peekAll("template").filter(function(template) {
-          return (template.name
-            .toLowerCase()
-            .includes(query) ||
-            template.kind
-            .toLowerCase()
-            .includes(query) ||
+          return (
+            template.name.toLowerCase().includes(query) ||
+            template.kind.toLowerCase().includes(query) ||
             template.integrations.some(function(integration) {
-              return integration.toLowerCase().includes(query)
+              return integration.toLowerCase().includes(query);
             })
           );
         });
@@ -60,14 +61,16 @@ export default Controller.extend({
     },
 
     consoleLog(value) {
-      console.log(value)
+      console.log(value);
     },
 
     filterTemplates(query) {
       if (query.length > 2) {
         this.set("searchValue", query);
       } else {
-        if (query === "") {this.set("searchValue", query);}
+        if (query === "") {
+          this.set("searchValue", query);
+        }
         return;
       }
     },
@@ -90,7 +93,7 @@ export default Controller.extend({
     let self = this;
     let template = this.store.peekRecord("template", templateId);
     var filter = {};
-    if(this.user.filter) {
+    if (this.user.filter) {
       var split = this.user.filter.split("=");
       filter[split[0]] = split[1];
     }
@@ -101,7 +104,7 @@ export default Controller.extend({
         self.set("buildButtonLoading", false);
         self.set("modalOpen", false);
         let { dashboard, warnings } = response;
-        self.set('dashboard', dashboard);
+        self.set("dashboard", dashboard);
         self.dashboards.add(dashboard);
 
         if (warnings.length) {
@@ -111,8 +114,9 @@ export default Controller.extend({
             self.transitionToRoute("dashboard/show", dashboard.sid);
           }
         }
-      }).catch(function(error) {
-        self.handleErrors(error)
+      })
+      .catch(function(error) {
+        self.handleErrors(error);
       });
   },
 
@@ -142,7 +146,7 @@ export default Controller.extend({
       messages.push(missingMetricMessage);
       this.set("showWarningAction", true);
     } else {
-      messages.push("An unknown error has occured.")
+      messages.push("An unknown error has occured.");
       this.set("showWarningAction", false);
     }
 
