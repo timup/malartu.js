@@ -1,0 +1,143 @@
+{{#malartu-resource-list/item
+  itemId=item.id
+  accessibilityLabel=accessibilityLabel
+}}
+  {{#malartu-layout as |layout| }}
+  {{!-- {{#malartu-card 
+    primaryFooterAction=(hash
+      text="Get template"
+      onAction=(action selectTemplate item.id)
+    )
+    as |card|
+  }} --}}
+    {{#layout.section}}
+      {{#malartu-stack 
+        alignment="center" 
+        as |stack|
+      }}
+        {{malartu-icon 
+          color="indigo"
+          source="domain-new_major_monotone" 
+        }}
+        {{#stack.item}}
+          {{#malartu-heading}}
+            {{item.name}}
+          {{/malartu-heading}}
+          {{malartu-caption text=(capitalize item.kind)}}
+        {{/stack.item}}
+      {{/malartu-stack}}
+    {{/layout.section}}
+
+    {{#layout.section
+      title="Details"
+    }}
+      {{#malartu-text-container}}
+        {{item.description}}
+      {{/malartu-text-container}}
+    {{/layout.section}}
+
+    {{#if item.integrations}}
+      {{#layout.section 
+        subdued=true
+      }}
+        {{#malartu-stack 
+          alignment="center"
+          spacing="tight"
+          as |stack|
+        }}
+          {{#malartu-text-style variation="subdued"}}
+            Uses metrics from:
+          {{/malartu-text-style}}
+          {{#each item.integrations as |integration| }}
+            {{#malartu-thumbnail
+              source=(asset-helper integration=integration)
+              size="small"
+              name=(concat integration " thumbnail")
+            }}
+              {{malartu-tooltip text=(integration-display-name integration)}}
+            {{/malartu-thumbnail}}
+          {{/each}}
+        {{/malartu-stack}}
+      {{/layout.section}}
+
+      {{#layout.section}}
+        {{#malartu-stack 
+          alignment="center"
+          distribution="trailing"
+          spacing="tight"
+          as |stack|
+        }}
+          {{malartu-button
+            text="Get template"
+            primary=true
+            onClick=(action selectTemplate item.id) 
+          }}
+        {{/malartu-stack}}
+      {{/layout.section}}
+    {{/if}}
+  {{!-- {{/malartu-card}} --}}
+  {{/malartu-layout}}
+{{/malartu-resource-list/item}}
+
+{{!-- {{#layout.section}}
+  {{#malartu-card 
+    primaryFooterAction=(hash
+      text="Get template"
+      onAction=(action "selectTemplate" template.id)
+    )
+    as |card|
+  }}
+    {{#card.section}}
+      {{#malartu-stack 
+        alignment="center" 
+        as |stack|
+      }}
+        {{malartu-icon 
+          color="indigo"
+          source="domain-new_major_monotone" 
+        }}
+        {{#stack.item}}
+          {{#malartu-heading}}
+            {{template.name}}
+          {{/malartu-heading}}
+          {{malartu-caption text=(capitalize template.kind)}}
+        {{/stack.item}}
+      {{/malartu-stack}}
+    {{/card.section}}
+
+    {{#card.section
+      title="Details"
+    }}
+      {{#malartu-text-container}}
+        {{template.description}}
+      {{/malartu-text-container}}
+    {{/card.section}}
+
+    {{#if template.integrations}}
+      {{#card.section 
+        subdued=true
+      }}
+        {{#malartu-stack 
+          alignment="center"
+          spacing="tight"
+          as |stack|
+        }}
+          {{#malartu-text-style variation="subdued"}}
+            Uses metrics from:
+          {{/malartu-text-style}}
+          {{#each template.integrations as |integration| }}
+
+              {{#malartu-thumbnail
+                source=(asset-helper integration=integration)
+                size="small"
+                name=(concat integration " thumbnail")
+              }}
+                {{malartu-tooltip text=(integration-display-name integration)}}
+              {{/malartu-thumbnail}}
+
+          {{/each}}
+        {{/malartu-stack}}
+      {{/card.section}}
+    {{/if}}
+  {{/malartu-card}}
+{{/layout.section}} --}}

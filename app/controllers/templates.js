@@ -1,5 +1,6 @@
 import Controller from "@ember/controller";
 import { inject as service } from "@ember/service";
+import { computed } from "@ember/object";
 
 const emptyTemplatesImage = "/assets/images/empty-state/under-construction.svg";
 
@@ -20,16 +21,57 @@ export default Controller.extend({
 
   modalOpen: false,
 
+  searchValue: null,
+
   selectedTemplate: null,
 
   showErrors: false,
 
   showWarningAction: false,
 
+  filteredTemplates: computed(
+    "model.templates.value.@each",
+    "searchValue",
+    function() {
+      if (this.searchValue) {
+        let self = this;
+        let query = self.searchValue.toLowerCase()
+        return self.store.peekAll("template").filter(function(template) {
+          return (template.name
+            .toLowerCase()
+            .includes(query) ||
+            template.kind
+            .toLowerCase()
+            .includes(query) ||
+            template.integrations.some(function(integration) {
+              return integration.toLowerCase().includes(query)
+            })
+          );
+        });
+      } else {
+        return this.get("model.templates.value");
+      }
+    }
+  ),
+
   actions: {
     closeModal() {
       this.set("modalOpen", false);
     },
+
+    consoleLog(value) {
+      console.log(value)
+    },
+
+    filterTemplates(query) {
+      if (query.length > 2) {
+        this.set("searchValue", query);
+      } else {
+        if (query === "") {this.set("searchValue", query);}
+        return;
+      }
+    },
+
     hideErrors() {
       this.set("showErrors", false);
     },

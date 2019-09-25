@@ -37,7 +37,28 @@
         {{/layout.section}}
       {{/if}}
 
-      {{#each model.templates.value as |template|}}
+      {{#layout.section}}
+        {{#malartu-card}}
+          {{malartu-resource-list
+            resourceName=(hash
+              singular="template"
+              plural="templates"
+            )
+            items=filteredTemplates
+            itemComponent=(component 
+              "malartu-resource-list/items/template" 
+              selectTemplate=(action "selectTemplate")
+              layout=layout
+            )
+            filterControl=(component "malartu-resource-list/filter-control"
+              searchValue=searchValue
+              onSearchChange=(action "filterTemplates")
+            )
+          }}
+        {{/malartu-card}}
+      {{/layout.section}}
+
+      {{!-- {{#each model.templates.value as |template|}}
         {{#layout.section}}
           {{#malartu-card 
             primaryFooterAction=(hash
@@ -100,7 +121,9 @@
             {{/if}}
           {{/malartu-card}}
         {{/layout.section}}
-      {{/each}}
+      {{/each}} --}}
+
+
     {{/malartu-layout}}
 
     {{#malartu-footer-help}}
