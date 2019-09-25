@@ -171,16 +171,14 @@
           checked=object.beginAtZero
           onChange=(action (mut object.beginAtZero))
         }}
+        
+        {{malartu-checkbox
+          label="Label metric values"
+          checked=object.showDataLabels
+          onChange=(action "setField" "showDataLabels" (not object.showDataLabels))
+        }}
 
-        {{#if user.user.admin}}
-          {{malartu-checkbox
-            label="Label metric values"
-            checked=object.showDataLabels
-            onChange=(action "setField" "showDataLabels" (not object.showDataLabels))
-          }}
-        {{/if}}
-
-        {{#if (and (eq object.kind "bar") user.user.admin)}}
+        {{#if (eq object.kind "bar")}}
           {{malartu-checkbox
             label="Customize axis labels"
             checked=object.showAxisLabels
