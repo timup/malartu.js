@@ -58,7 +58,6 @@
           {{else}}
             {{#each editingMetric.formula as |metric index|}}
               {{metric-editor/formula-metric
-                focused=(eq selectedFormulaMetric metric)
                 metricId=metric.id
                 name=metric.name
                 onRemove=(action "deleteMe" index)

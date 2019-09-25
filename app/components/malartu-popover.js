@@ -119,11 +119,6 @@ export default Component.extend({
    */
   onClose() {},
 
-
-  horizontalPosition: null,
-
-  renderInPlace: false,
-
   /**
    * @private
    */

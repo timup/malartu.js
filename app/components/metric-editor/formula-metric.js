@@ -1,28 +1,27 @@
 import Component from "@ember/component";
 import { computed } from "@ember/object";
 
+
 export default Component.extend({
-  attributeBindings: [
-    "dataId:data-id",
-    "dataName:data-name",
-    "dataType:data-type"
-  ],
+  // attributeBindings: [
+  //   "dataId:data-id",
+  //   "dataName:data-name",
+  //   "dataType:data-type"
+  // ],
 
   classNames: ["formulaMetric"],
 
-  classNameBindings: ["focused"],
+  // dataId: computed("metricId", function() {
+  //   return this.metricId;
+  // }),
 
-  dataId: computed("metricId", function() {
-    return this.metricId;
-  }),
+  // dataName: computed("name", function() {
+  //   return this.name;
+  // }),
 
-  dataName: computed("name", function() {
-    return this.name;
-  }),
-
-  dataType: computed("type", function() {
-    return this.type;
-  }),
+  // dataType: computed("type", function() {
+  //   return this.type;
+  // }),
 
   isEditable: computed("type", function() {
     return ["custom", "user_defined"].includes(this.type);
@@ -45,14 +44,6 @@ export default Component.extend({
    * @public
    */
   metricId: null,
-
-  /**
-   * @property focused
-   * @type {Boolean}
-   * @default false
-   * @private
-   */
-  focused: false,
 
   /**
    * The content to display inside the metric.
