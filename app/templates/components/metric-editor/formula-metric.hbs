@@ -12,20 +12,25 @@
 
   {{#popover.content}}
     <div class="formulaMetricEditor">
-      {{#malartu-form-layout as |formLayout|}}
+      {{#malartu-form-layout}}
         {{#if isEditable }}
-          {{malartu-radio-button
-            label="Last prior"
-            checked=isLastPrior
-            value="prior_1"
-            onChange=(action handleChange)
+          {{#malartu-stack
+            vertical=true
+            spacing="tight"
           }}
-          {{malartu-radio-button
-            label="Budget"
-            checked=isBudget
-            value="budget"
-            onChange=(action handleChange)
-          }}
+            {{malartu-radio-button
+              label="Last prior"
+              checked=isLastPrior
+              value="prior_1"
+              onChange=(action handleChange)
+            }}
+            {{malartu-radio-button
+              label="Budget"
+              checked=isBudget
+              value="budget"
+              onChange=(action handleChange)
+            }}
+          {{/malartu-stack}}
         {{/if}}
         {{malartu-button 
           text="Remove"

@@ -3,25 +3,25 @@ import { computed } from "@ember/object";
 
 
 export default Component.extend({
-  // attributeBindings: [
-  //   "dataId:data-id",
-  //   "dataName:data-name",
-  //   "dataType:data-type"
-  // ],
+  attributeBindings: [
+    "dataId:data-id",
+    "dataName:data-name",
+    "dataType:data-type"
+  ],
 
   classNames: ["formulaMetric"],
 
-  // dataId: computed("metricId", function() {
-  //   return this.metricId;
-  // }),
+  dataId: computed("metricId", function() {
+    return this.metricId;
+  }),
 
-  // dataName: computed("name", function() {
-  //   return this.name;
-  // }),
+  dataName: computed("name", function() {
+    return this.name;
+  }),
 
-  // dataType: computed("type", function() {
-  //   return this.type;
-  // }),
+  dataType: computed("type", function() {
+    return this.type;
+  }),
 
   isEditable: computed("type", function() {
     return ["custom", "user_defined"].includes(this.type);
