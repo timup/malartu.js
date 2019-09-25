@@ -24,10 +24,10 @@ export default Component.extend({
   }),
 
   isEditable: computed("type", function() {
-    return ["custom", "user_defined"].includes(this.type);
+    return ["metric", "custom", "user_defined"].includes(this.type);
   }),
 
-  isLastPrior: computed("option", function() {
+  isLastPeriod: computed("option", function() {
     return this.option === "prior_1";
   }),
 

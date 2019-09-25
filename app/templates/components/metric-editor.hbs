@@ -45,8 +45,10 @@
                 {{metric-editor/formula-metric
                   metricId=(get (get editingMetric.formula i) "id")
                   name=(get (get editingMetric.formula i) "name")
+                  onRemove=(action "deleteMe" i)
+                  onChange=(action "editFormulaMetric" i)
+                  option=(get (get editingMetric.formula i) "option")
                   type=(get (get editingMetric.formula i) "type")
-                  onRemove=(action "deleteMe")
                 }}
               {{else}}
                 <div class="helpText">
