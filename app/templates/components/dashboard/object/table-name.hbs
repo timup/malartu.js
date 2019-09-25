@@ -3,10 +3,12 @@
       {{#if (gt child.formula.length 0)}}
         <div class="malartuColumn smallScrollX indent{{indent}} align-{{row.nameAlignment}} cursorHover hover" {{action "dropdown" child}} style="border-left: 1px solid {{user.theme.html.primary}}">
           {{child.name}}
+          {{if (eq child.option "budget") "budget" (if (eq child.option "prior_1") "last period")}}
         </div>
       {{else}}
         <div class="malartuColumn smallScrollX indent{{indent}} align-{{row.nameAlignment}}">
           {{child.name}}
+          {{if (eq child.option "budget") "budget" (if (eq child.option "prior_1") "last period")}}
         </div>
       {{/if}}
   </div>
