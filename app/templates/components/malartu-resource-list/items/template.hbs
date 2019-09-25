@@ -1,6 +1,7 @@
 {{#malartu-resource-list/item
   itemId=item.id
   accessibilityLabel=accessibilityLabel
+  onClick=(action selectTemplate item.id) 
 }}
   {{#malartu-layout as |layout| }}
   {{!-- {{#malartu-card 
@@ -59,8 +60,8 @@
           {{/each}}
         {{/malartu-stack}}
       {{/layout.section}}
-
-      {{#layout.section}}
+    {{/if}}
+      {{!-- {{#layout.section}}
         {{#malartu-stack 
           alignment="center"
           distribution="trailing"
@@ -73,8 +74,8 @@
             onClick=(action selectTemplate item.id) 
           }}
         {{/malartu-stack}}
-      {{/layout.section}}
-    {{/if}}
+      {{/layout.section}} --}}
+    
   {{!-- {{/malartu-card}} --}}
   {{/malartu-layout}}
 {{/malartu-resource-list/item}}
