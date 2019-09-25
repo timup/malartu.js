@@ -6,26 +6,21 @@
     {{#each (array 1 2) as |index|}}
       {{#layout.section}}
         {{#malartu-card
-          primaryFooterAction=(hash
-            text="Get template"
-            disabled=true
-            onAction=(transition-to "dashboard")
-          )
           as |card|
         }}
           {{#card.section}}
             {{malartu-skeleton-display-text size="large"}}
           {{/card.section}}
 
-          {{#card.section title="Details"}}
+          {{#card.section}}
             {{#malartu-text-container}}
               {{malartu-skeleton-body-text}}
             {{/malartu-text-container}}
           {{/card.section}}
 
-          {{#card.section subdued=true}}
+          {{#card.section}}
             {{#malartu-stack spacing="tight" alignment="center"}}
-              {{#malartu-text-style variation="subdued"}}
+              {{#malartu-text-style}}
                 Uses metrics from:
               {{/malartu-text-style}}
               {{malartu-skeleton-thumbnail size="small"}}
