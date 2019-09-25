@@ -23,6 +23,10 @@ export default Component.extend({
     return this.type;
   }),
 
+  isActual: computed("option", function() {
+    return this.option === null;
+  }),
+
   isEditable: computed("type", function() {
     return ["metric", "custom", "user_defined"].includes(this.type);
   }),

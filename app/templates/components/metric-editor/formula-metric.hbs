@@ -23,6 +23,12 @@
             spacing="tight"
           }}
             {{malartu-radio-button
+              label="Actual"
+              checked=isActual
+              value=null
+              onChange=(action handleChange)
+            }}
+            {{malartu-radio-button
               label="Last period"
               checked=isLastPeriod
               value="prior_1"
