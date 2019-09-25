@@ -3,16 +3,23 @@
   separator=true
 }}
   {{#malartu-layout as |layout|}}
-    {{#each (array 1 2) as |index|}}
+    {{#each (array 1) as |index|}}
       {{#layout.section}}
         {{#malartu-card
           as |card|
         }}
           {{#card.section}}
-            {{malartu-skeleton-display-text size="large"}}
+            {{malartu-text-field
+              icon="search_minor"
+              placeholder="Search templates"
+            }}
           {{/card.section}}
 
           {{#card.section}}
+            {{malartu-skeleton-display-text size="large"}}
+          {{/card.section}}
+
+          {{#card.section title="Details"}}
             {{#malartu-text-container}}
               {{malartu-skeleton-body-text}}
             {{/malartu-text-container}}
