@@ -56,12 +56,12 @@
     border: 1px solid $lightergray;
     border-radius: $borderRadius;
 
-    h4 { font-size: 14px; margin: 5px 0px 0px 0px; text-align: center; min-height: 20px; }
+    h4 { font-size: 14px; margin: spacing("extra-tight") spacing("tight") 0px spacing("tight"); text-align: left; min-height: 20px; }
     .displayPeriod {
       font-size: 10px; color: $gray;
       line-height: 10px;
-      text-align: center;
-      margin: 0px 0px 5px 0px;
+      text-align: left;
+      margin: 0px spacing("tight") spacing("extra-tight") spacing("tight");
     }
     position: relative;
 
