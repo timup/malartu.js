@@ -109,24 +109,53 @@
       border-bottom-left-radius: $borderRadius;
       color: white;
     }
+
     #formulaEditor {
+
       .formulaMetric {
         display: inline-block;
-        border: 1px solid $lightgray;
-        box-shadow: $mdepth-3;
-        background-color: $lightestgray;
-        padding: 5px 15px 5px 10px;
-        border-radius: $borderRadius;
-        margin: 5px 1px 5px 1px;
-        position: relative;
+
         .remove {
           position: absolute;
           top: -5px; right: -2px;
           font-size: 10px;
           display: none;
         }
+
         &:hover .remove { display: block; }
+
+        &.sortable-chosen,
+        &.sortable-ghost {
+          cursor: move !important; /* fallback if grab cursor is unsupported */
+          cursor: grab !important;
+          cursor: -moz-grab !important;
+          cursor: -webkit-grab !important;
+        }
       }
+
+      .formulaMetricContent {
+        // background-color: color('sky', 'lighter');
+        border: 1px solid $lightgray;
+        border-radius: $borderRadius;
+        box-shadow: $mdepth-3;
+        cursor: pointer;
+        margin: 5px 1px 5px 1px;
+        padding: 5px 15px 5px 10px;
+        position: relative;
+
+        &:hover {
+          @include state(hover);
+        }
+
+        &.selected {
+          @include state(selected);
+
+          &:hover {
+            @include state(selected, hover);
+          }
+        }
+      }
+
       .helpText {
         color: $lightgray;
         display: inline-block;
@@ -134,6 +163,7 @@
       }
     }
   }
+
   .ifEditor {
     div, select, a { vertical-align: top; }
     div.malartu-input {
@@ -200,6 +230,11 @@
     }
   }
 }
+
+.formulaMetricEditor {
+  // min-width: 200px;
+}
+
 //
 // .addObjects, .addMetrics {
 //   .center {

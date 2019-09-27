@@ -1,0 +1,54 @@
+{{#malartu-popover
+  preferredPosition="below"
+  fullWidth=true
+  sectioned=true
+  as |popover|
+}}
+  {{#popover.activator}}
+    <div class="formulaMetricContent {{if popover.dd.isOpen "selected"}}">
+      {{name}}
+      {{#if (or isBudget isLastPeriod)}}
+        {{if isBudget " budget"}}
+        {{if isLastPeriod " last period"}}
+      {{/if}}
+    </div>
+  {{/popover.activator}}
+
+  {{#popover.content}}
+    <div class="formulaMetricEditor">
+      {{#malartu-form-layout}}
+        {{#if isEditable }}
+          {{#malartu-stack
+            vertical=true
+            spacing="tight"
+          }}
+            {{malartu-radio-button
+              label="Actual"
+              checked=isActual
+              value=null
+              onChange=(action handleChange)
+            }}
+            {{malartu-radio-button
+              label="Last period"
+              checked=isLastPeriod
+              value="prior_1"
+              onChange=(action handleChange)
+            }}
+            {{malartu-radio-button
+              label="Budget"
+              checked=isBudget
+              value="budget"
+              onChange=(action handleChange)
+            }}
+          {{/malartu-stack}}
+        {{/if}}
+        {{malartu-button 
+          text="Remove"
+          onClick=onRemove
+          destructive=true
+          plain=true
+        }}
+      {{/malartu-form-layout}}
+    </div>
+  {{/popover.content}}
+{{/malartu-popover}}

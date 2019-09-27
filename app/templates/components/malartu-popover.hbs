@@ -6,9 +6,10 @@
 }}
   {{yield
     (hash
-      activator=(component dd.trigger style=triggerStyle)
+      dd=dd
+      activator=(component dd.Trigger style=triggerStyle)
       content=(component "malartu-popover/content"
-        contentComponent=dd.content
+        contentComponent=dd.Content
         uniqueId=dd.uniqueId
         sectioned=sectioned
         fullWidth=fullWidth

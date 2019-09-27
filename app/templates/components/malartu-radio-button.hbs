@@ -1,0 +1,27 @@
+{{#malartu-choice
+  inputId=_id
+  label=label
+  labelHidden=labelHidden
+  disabled=disabled
+  helpText=helpText
+}}
+  <span data-test-radio-button class="Malartu-RadioButton">
+    <input
+      data-test-radio-button-input
+      type="radio"
+      class="Malartu-RadioButton__Input"
+      id={{_id}}
+      name={{name}}
+      value={{value}}
+      checked={{checked}}
+      disabled={{disabled}}
+      aria-describedby={{describedBy}}
+      onchange={{action onChange value="target.value"}}
+      onfocus={{action onFocus}}
+      onblur={{action onBlur}}
+    >
+
+    <span data-test-radio-button-backdrop class="Malartu-RadioButton__Backdrop"></span>
+    <span data-test-radio-button-icon class="Malartu-RadioButton__Icon"></span>
+  </span>
+{{/malartu-choice}}

@@ -42,10 +42,14 @@
           {{#if formulaInputs}}
             {{#each formulaInputs as |helpText i|}}
               {{#if (or (gt editingMetric.formula.length i) (and (eq i formulaInputs.length) (eq i editingMetric.formula.length)))}}
-                <div class="formulaMetric" data-type="{{get (get editingMetric.formula i) "type"}}" data-name="{{get (get editingMetric.formula i) "name"}}" data-id={{get (get editingMetric.formula i) "id"}}>
-                  <a class="remove" href="#" {{action "deleteMe" i}}>{{fa-icon "times"}}</a>
-                  {{get (get editingMetric.formula i) "name"}}
-                </div>
+                {{metric-editor/formula-metric
+                  metricId=(get (get editingMetric.formula i) "id")
+                  name=(get (get editingMetric.formula i) "name")
+                  onRemove=(action "deleteMe" i)
+                  onChange=(action "editFormulaMetric" i)
+                  option=(get (get editingMetric.formula i) "option")
+                  type=(get (get editingMetric.formula i) "type")
+                }}
               {{else}}
                 <div class="helpText">
                   {{#if (gt i 0)}}, {{/if}}
@@ -54,11 +58,15 @@
               {{/if}}
             {{/each}}
           {{else}}
-            {{#each editingMetric.formula as |metric i |}}
-              <div class="formulaMetric" data-type="{{metric.type}}" data-name="{{metric.name}}" data-id={{metric.id}}>
-                <a class="remove" href="#" {{action "deleteMe" i}}>{{fa-icon "times"}}</a>
-                {{metric.name}}
-              </div>
+            {{#each editingMetric.formula as |metric index|}}
+              {{metric-editor/formula-metric
+                metricId=metric.id
+                name=metric.name
+                onRemove=(action "deleteMe" index)
+                onChange=(action "editFormulaMetric" index)
+                option=metric.option
+                type=metric.type
+              }}
             {{/each}}
           {{/if}}
         </div>
