@@ -14,7 +14,7 @@ export default Component.extend({
     });
   },
   permissionForDashboard: computed("permissions.length", "dashboard", "permission", function() {
-    var userID = this.permission.for_id;
+    var userID = this.permission.forId;
     if(this.permissions){
       return this.permissions.filter(function(p) {
         return p.for_id == userID;

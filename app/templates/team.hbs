@@ -21,8 +21,8 @@
               plural="members"
             )
             items=filteredPermissions
-            itemComponent=(component 
-              "malartu-resource-list/items/permission" 
+            itemComponent=(component
+              "malartu-resource-list/items/permission"
               editUser=(action "editUser")
             )
             filterControl=(component "malartu-resource-list/filter-control"
@@ -34,7 +34,7 @@
       {{/layout.section}}
 
       {{#if model.invites.value}}
-        {{#layout.section 
+        {{#layout.section
           secondary=true
         }}
           {{#malartu-card
@@ -59,9 +59,9 @@
     {{/malartu-layout}}
 
     {{#malartu-footer-help}}
-      Learn more about managing 
-      {{malartu-button 
-        text="Teams" 
+      Learn more about managing
+      {{malartu-button
+        text="Teams"
         url='https://help.malartu.co/'
         external=true
         plain=true
@@ -75,8 +75,8 @@
   open=showingEditUserModal
   sectioned=true
   title=(concat "Editing " editingPermission.email)
-  primaryAction=(hash 
-    text="Done" 
+  primaryAction=(hash
+    text="Done"
     onAction=(action "closeModal")
   )
 }}
