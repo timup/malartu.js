@@ -40,27 +40,31 @@ export default Controller.extend({
     "type",
     function() {
       let self = this;
-      if (self.searchValue) {
-        let query = self.searchValue.toLowerCase();
-        return self.store.peekAll("template").filter(function(template) {
-          return (
-            (template.kind === self.type &&
-              template.name.toLowerCase().includes(query)) ||
-            template.kind.toLowerCase().includes(query) ||
-            template.integrations.some(function(integration) {
-              return integration.toLowerCase().includes(query);
-            })
-          );
+      let templates;
+
+      if (self.type) {
+        templates = self.store.peekAll("template").filter(function(template) {
+          return (template.kind === self.type)
         });
       } else {
-        if (self.type) {
-          return self.store.peekAll("template").filter(function(template) {
-            return template.kind === self.type;
-          });
-        } else {
-          return self.get("model.templates.value");
-        }
+        templates = self.get("model.templates.value");
       }
+
+      if (self.searchValue) {
+        let query = self.searchValue.toLowerCase();
+        return templates.filter(function(template) {
+          return (
+            template.name.toLowerCase().includes(query) ||
+            template.kind.toLowerCase().includes(query)
+            // ||
+            // template.integrations.some(function(integration) {
+            //   return integration.toLowerCase().includes(query);
+            // })
+          );
+        });
+      }
+
+      return templates;
     }
   ),
 
