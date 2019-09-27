@@ -22,7 +22,8 @@ export default Controller.extend({
   modalOpen: false,
 
   queryParams: {
-    searchValue: "query"
+    searchValue: "query",
+    type: null
   },
 
   searchValue: null,
@@ -36,13 +37,15 @@ export default Controller.extend({
   filteredTemplates: computed(
     "model.templates.value.@each",
     "searchValue",
+    "type",
     function() {
-      if (this.searchValue) {
-        let self = this;
+      let self = this;
+      if (self.searchValue) {
         let query = self.searchValue.toLowerCase();
         return self.store.peekAll("template").filter(function(template) {
           return (
-            template.name.toLowerCase().includes(query) ||
+            (template.kind === self.type &&
+              template.name.toLowerCase().includes(query)) ||
             template.kind.toLowerCase().includes(query) ||
             template.integrations.some(function(integration) {
               return integration.toLowerCase().includes(query);
@@ -50,7 +53,13 @@ export default Controller.extend({
           );
         });
       } else {
-        return this.get("model.templates.value");
+        if (self.type) {
+          return self.store.peekAll("template").filter(function(template) {
+            return template.kind === self.type;
+          });
+        } else {
+          return self.get("model.templates.value");
+        }
       }
     }
   ),

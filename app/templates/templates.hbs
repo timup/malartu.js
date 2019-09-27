@@ -2,7 +2,7 @@
   {{partial "templates/bones"}}
 {{else if model.templates.value}}
   {{#malartu-page
-    title="Templates"
+    title=(if type (concat (capitalize type) " Templates") "Templates")
     separator=true
   }}
     {{#malartu-layout as |layout|}}
