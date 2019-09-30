@@ -20,6 +20,7 @@ export default Controller.extend({
     updateTemplate: function(id, name, value) {
       var data = {};
       data[name] = value;
+      if(name == "json") { data[name] = JSON.parse(value); }
       this.get("ajax").put("/i2/admin/templates/"+id, {template: data}).then(() => {
         set(this.viewingTemplate, name, value);
       }, (e)=> {
@@ -33,7 +34,8 @@ export default Controller.extend({
       var data = {
         name: document.getElementById('templateName').value,
         description: document.getElementById('templateDescription').value,
-        live: document.getElementById('templateLive').value,
+        kind: document.getElementById('templateKind').value,
+        live: false,
       };
       this.get("ajax").post("/i2/admin/templates", {template: data}).then((resp) => {
         this.model.templates.pushObject(resp.template);
@@ -45,8 +47,11 @@ export default Controller.extend({
   },
   templateList: computed("model.templates.length", function() {
     return (this.model.templates || []).map(function(s) {
-      set(s, "message", s.name + " - " + s.id);
+      set(s, "message", s.name + " - " + s.id + " (" + s.kind + ")");
       return s;
     });
-  })
+  }),
+  jsonView: computed("viewingTemplate.{id,json}", function() {
+    return JSON.stringify(this.viewingTemplate.json, null, 2);
+  }),
 });

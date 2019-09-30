@@ -39,11 +39,18 @@
         <textarea name="name" rows="5" cols="80" class="malartu-input full" onchange={{action (action "updateTemplate" viewingTemplate.id "description") value="target.value"}}>{{viewingTemplate.description}}</textarea>
       </div>
       <div>
-        Week:
+        Live:
         <select class="malartu-input thin" name="timezone" onchange={{action (action "updateTemplate" viewingTemplate.id "live") value="target.value"}}>
           <option value=false selected={{not viewingTemplate.live}}>False</option>
           <option value=true selected={{viewingTemplate.live}}>True</option>
         </select>
+      </div>
+      <div>
+        {{viewTemplate.kind}}
+      </div>
+      <div>
+        JSON
+        <textarea name="name" rows="5" cols="80" class="malartu-input full" id="templateJSON" onchange={{action (action "updateTemplate" viewingTemplate.id "json") value="target.value"}}>{{jsonView}}</textarea>
       </div>
     {{/malartu-text-container}}
   {{/modal.section}}
@@ -69,10 +76,10 @@
         <textarea name="name" rows="5" cols="80" class="malartu-input full" id="templateDescription">{{viewingTemplate.description}}</textarea>
       </div>
       <div>
-        Week:
-        <select class="malartu-input thin" name="timezone" id="templateLive">
-          <option value=false selected={{not viewingTemplate.live}}>False</option>
-          <option value=true selected={{viewingTemplate.live}}>True</option>
+        Kind:
+        <select class="malartu-input thin" name="kind" id="templateKind">
+          <option value="block">Block</option>
+          <option value="board">Board</option>
         </select>
       </div>
     {{/malartu-text-container}}
