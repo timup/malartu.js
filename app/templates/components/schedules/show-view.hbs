@@ -16,10 +16,17 @@
         external=true
         onAction=(action "upgradeModal")
       )
-      (hash
-        text=(concat "Activate " integrationName)
-        external=true
-        onAction=(action "activate")
+      (if schedule.authentication_url
+        (hash
+          text=(concat "Activate " integrationName)
+          external=true
+          onAction=(action "activate")
+        )
+        (hash
+          text=(concat "Activate " integrationName)
+          external=true
+          onAction=(action "getAuthInfoOrReload")
+        )
       )
     )
   )
@@ -157,4 +164,22 @@
       {{malartu-list/icon-item text="Choose a template to start with" icon="circle-minus-outline_minor" color="yellow"}}
     {{/malartu-list}}
   {{/modal.section}}
+{{/malartu-modal}}
+
+
+{{#malartu-modal
+  sectioned=false
+  open=getInfo
+  title="Please enter your Shopify Shop Name"
+  onClose=(action "closeInfo")
+  primaryAction=(hash
+    text="Activate"
+    onAction=(action "checkInfo")
+  )
+    as |modal|
+  }}
+    {{#modal.section subdued=true}}
+      <input type="text" class="malartu-input" id="shopifyShopName" value="{{schedule.extras.shop}}" placeholder="my-shop-name">
+      .myshopify.com
+    {{/modal.section}}
 {{/malartu-modal}}
