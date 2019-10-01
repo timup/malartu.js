@@ -66,6 +66,8 @@ export function assetHelper(params, hash) {
       return '/assets/images/targetthrb.png';
     case 'laxo':
       return '/assets/images/laxo.png';
+    case 'spinemd':
+      return '/assets/images/vsi.png';
   }
   return '';
 }
