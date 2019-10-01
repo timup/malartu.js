@@ -48,19 +48,24 @@ nav.navBar {
     }
 
     a {
-      vertical-align: top;
       display: flex;
       justify-content: center;
       align-items: center;
       height: $topNavHeight;
       line-height: $topNavHeight;
       padding: 0 spacing();
+      vertical-align: top;
       width: 56px;
+
+      &.notifications,
+      &.helpCenter {
+        color: $lightgray;
+        font-size: 1.1em;
+      }
 
       &.notifications {
         position: relative;
-        color: $lightgray;
-
+        
         .count {
           position: absolute;
           top: 10px;

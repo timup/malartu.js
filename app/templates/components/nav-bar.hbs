@@ -10,20 +10,16 @@
   
     <div class="rightSide">
       {{#if user.loggedIn}}
-        <a class="helpCenter hover" href={{helpCenterUrl}} target="_blank">
-          {{malartu-icon 
-            source="question-mark_major_monotone" 
-            color="inkLightest"
-          }}
+        <a class="helpCenter hover" href={{helpCenterUrl}} target="_blank" style="{{concat "color: " user.theme.html.primary}}">
+          {{fa-icon "question-circle" prefix="far"}}
         </a>
         {{#link-to "notifications" class="notifications hover" style=(if (gt user.notifications 0) (concat "color: " user.theme.html.primary))}}
           {{#if (gt user.notifications 0)}}
             <div class="count"> {{user.notifications}} </div>
           {{/if}}
-          {{malartu-icon 
-            color="inkLightest"
-            source="notification_major_monotone" 
-          }}
+          <span style="{{if (gt user.notifications 0) (concat "color: " user.theme.html.primary)}}">
+            {{fa-icon "bell" prefix="far"}}
+          </span>
         {{/link-to}}
 
         {{#malartu-popover
