@@ -3,8 +3,13 @@ import { inject as service } from '@ember/service';
 import { later } from '@ember/runloop';
 
 export default Component.extend({
+
   user: service(),
+
   windowView: service(),
+
+  classNames: ['Malartu-SideNav'],
+
   didInsertElement: function() {
     var sideBar = this;
     later((function() { sideBar.keyBindings(); }), 2000);

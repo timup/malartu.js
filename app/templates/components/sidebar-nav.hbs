@@ -1,19 +1,24 @@
 {{#if user.loggedIn}}
-  <div class="sidebarNav" style="background-color: {{user.theme.html.primary}}">
-    <a href="#" class="accountIcon {{if (eq user.filter null) "active"}}" {{action "setAccountFilter" null}}>
-      {{first-letter-helper user.customer.name}}
-    </a>
 
-    {{#each user.accounts as |account i|}}
-      <a href="#" class="accountIcon tooltip hover right {{if (eq user.filter (concat "client_id=" account.id)) "active" "nonActive"}}" {{action "setAccountFilter" (concat "client_id=" account.id)}} style="background-color: {{get user.theme.rgb.charts (math-helper (math-helper i 1 operator='+') user.theme.rgb.charts.length operator='%')}}">
-        {{first-letter-helper account.name}}
-        <img src="{{account.logo}}" alt="">
-        <div class="tip">{{account.name}}</div>
+    <div class="sidebarNav" style="background-color: {{user.theme.html.primary}}">
+      <a href="#" class="accountIcon {{if (eq user.filter null) "active"}}" {{action "setAccountFilter" null}}>
+        {{first-letter-helper user.customer.name}}
       </a>
-    {{/each}}
-  </div>
 
-  {{sidebar/sub-nav section=subSection}}
+      {{#each user.accounts as |account i|}}
+        <a href="#" class="accountIcon tooltip hover right {{if (eq user.filter (concat "client_id=" account.id)) "active" "nonActive"}}" {{action "setAccountFilter" (concat "client_id=" account.id)}} style="background-color: {{get user.theme.rgb.charts (math-helper (math-helper i 1 operator='+') user.theme.rgb.charts.length operator='%')}}">
+          {{first-letter-helper account.name}}
+          <img src="{{account.logo}}" alt="">
+          <div class="tip">{{account.name}}</div>
+        </a>
+      {{/each}}
+    </div>
+
+    {{sidebar/sub-nav section=subSection}}
+    <div class="Malartu-SideNav__MobileToggle">
+      XXX
+    </div>
+
 {{else}}
   <div class="sidebarNav cartoon" style={{if user.theme.html.primary (concat "background-color:" user.theme.html.primary)}}>
   </div>
