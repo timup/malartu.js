@@ -1,11 +1,10 @@
-import Component from '@ember/component';
-import { inject as service } from '@ember/service';
-import { Socket } from '../phoenix.min';
-import { observer } from '@ember/object';
-import config from 'malartu-frontend/config/environment';
+import Component from "@ember/component";
+import { inject as service } from "@ember/service";
+import { Socket } from "../phoenix.min";
+import { computed, observer } from "@ember/object";
+import config from "malartu-frontend/config/environment";
 
 export default Component.extend({
-
   router: service(),
 
   user: service(),
@@ -14,10 +13,21 @@ export default Component.extend({
 
   helpCenterUrl: "https://help.malartu.co/knowledge/",
 
-  tagName: '',
+  tagName: "",
 
   userObserver: observer("user.user.id", function() {
     this.connect();
+  }),
+
+  userDisplayName: computed("user.user.{firstName,lastName,email}", function() {
+    let user = this.user.user;
+    if (user.firstName && user.lastName) {
+      return `${user.firstName} ${user.lastName}`;
+    } else if (user.firstName && !user.lastName) {
+      return user.firstName;
+    } else {
+      return user.email;
+    }
   }),
 
   actions: {
@@ -26,7 +36,7 @@ export default Component.extend({
     },
 
     closePopover(popover) {
-      popover.close()
+      popover.close();
     },
 
     transitionToSettings() {
@@ -35,19 +45,20 @@ export default Component.extend({
   },
   connect: function() {
     const component = this;
-    const socket = new Socket(config.APP.websockets+"/socket", {params: {token: this.user.user.id}})
+    const socket = new Socket(config.APP.websockets + "/socket", {
+      params: { token: this.user.user.id }
+    });
     socket.connect();
 
     const channel = socket.channel(`notifications:${this.user.user.id}`);
-    channel.join().receive('ok', () => {
-    });
+    channel.join().receive("ok", () => {});
 
-    channel.on('notification', (response)=> {
+    channel.on("notification", response => {
       component.user.addNotification(1);
     });
   },
   replaceUserLogo: function() {
     var logo = document.getElementById("userLogo");
     logo.src = "/assets/images/Malartu-U.png";
-  },
+  }
 });
