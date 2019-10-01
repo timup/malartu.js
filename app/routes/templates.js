@@ -14,5 +14,6 @@ export default Route.extend({
   deactivate() {
     this.controller.set("showErrors", false);
     this.controller.set("buildButtonLoading", false);
+    this.controller.set("searchValue", null);
   }
 });

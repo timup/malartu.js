@@ -3,16 +3,18 @@
   separator=true
 }}
   {{#malartu-layout as |layout|}}
-    {{#each (array 1 2) as |index|}}
+    {{#each (array 1) as |index|}}
       {{#layout.section}}
         {{#malartu-card
-          primaryFooterAction=(hash
-            text="Get template"
-            disabled=true
-            onAction=(transition-to "dashboard")
-          )
           as |card|
         }}
+          {{#card.section}}
+            {{malartu-text-field
+              icon="search_minor"
+              placeholder="Search templates"
+            }}
+          {{/card.section}}
+
           {{#card.section}}
             {{malartu-skeleton-display-text size="large"}}
           {{/card.section}}
@@ -23,9 +25,9 @@
             {{/malartu-text-container}}
           {{/card.section}}
 
-          {{#card.section subdued=true}}
+          {{#card.section}}
             {{#malartu-stack spacing="tight" alignment="center"}}
-              {{#malartu-text-style variation="subdued"}}
+              {{#malartu-text-style}}
                 Uses metrics from:
               {{/malartu-text-style}}
               {{malartu-skeleton-thumbnail size="small"}}

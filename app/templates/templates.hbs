@@ -2,7 +2,7 @@
   {{partial "templates/bones"}}
 {{else if model.templates.value}}
   {{#malartu-page
-    title="Templates"
+    title=(if type (concat (capitalize type) " Templates") "Templates")
     separator=true
   }}
     {{#malartu-layout as |layout|}}
@@ -37,70 +37,25 @@
         {{/layout.section}}
       {{/if}}
 
-      {{#each model.templates.value as |template|}}
-        {{#layout.section}}
-          {{#malartu-card 
-            primaryFooterAction=(hash
-              text="Get template"
-              onAction=(action "selectTemplate" template.id)
+      {{#layout.section}}
+        {{#malartu-card}}
+          {{malartu-resource-list
+            resourceName=(hash
+              singular="template"
+              plural="templates"
             )
-            as |card|
+            items=filteredTemplates
+            itemComponent=(component 
+              "malartu-resource-list/items/template" 
+              selectTemplate=(action "selectTemplate")
+            )
+            filterControl=(component "malartu-resource-list/filter-control"
+              searchValue=searchValue
+              onSearchChange=(action "filterTemplates")
+            )
           }}
-            {{#card.section}}
-              {{#malartu-stack 
-                alignment="center" 
-                as |stack|
-              }}
-                {{malartu-icon 
-                  color="indigo"
-                  source="domain-new_major_monotone" 
-                }}
-                {{#stack.item}}
-                  {{#malartu-heading}}
-                    {{template.name}}
-                  {{/malartu-heading}}
-                  {{malartu-caption text=(capitalize template.kind)}}
-                {{/stack.item}}
-              {{/malartu-stack}}
-            {{/card.section}}
-
-            {{#card.section
-              title="Details"
-            }}
-              {{#malartu-text-container}}
-                {{template.description}}
-              {{/malartu-text-container}}
-            {{/card.section}}
-
-            {{#if template.integrations}}
-              {{#card.section 
-                subdued=true
-              }}
-                {{#malartu-stack 
-                  alignment="center"
-                  spacing="tight"
-                  as |stack|
-                }}
-                  {{#malartu-text-style variation="subdued"}}
-                    Uses metrics from:
-                  {{/malartu-text-style}}
-                  {{#each template.integrations as |integration| }}
-
-                      {{#malartu-thumbnail
-                        source=(asset-helper integration=integration)
-                        size="small"
-                        name=(concat integration " thumbnail")
-                      }}
-                        {{malartu-tooltip text=(integration-display-name integration)}}
-                      {{/malartu-thumbnail}}
-
-                  {{/each}}
-                {{/malartu-stack}}
-              {{/card.section}}
-            {{/if}}
-          {{/malartu-card}}
-        {{/layout.section}}
-      {{/each}}
+        {{/malartu-card}}
+      {{/layout.section}}
     {{/malartu-layout}}
 
     {{#malartu-footer-help}}

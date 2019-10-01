@@ -1,5 +1,6 @@
 import Controller from "@ember/controller";
 import { inject as service } from "@ember/service";
+import { computed } from "@ember/object";
 
 const emptyTemplatesImage = "/assets/images/empty-state/under-construction.svg";
 
@@ -20,16 +21,73 @@ export default Controller.extend({
 
   modalOpen: false,
 
+  queryParams: {
+    searchValue: "query",
+    type: null
+  },
+
+  searchValue: null,
+
   selectedTemplate: null,
 
   showErrors: false,
 
   showWarningAction: false,
 
+  filteredTemplates: computed(
+    "model.templates.value.@each",
+    "searchValue",
+    "type",
+    function() {
+      let self = this;
+      let templates;
+
+      if (self.type) {
+        templates = self.store.peekAll("template").filter(function(template) {
+          return (template.kind === self.type)
+        });
+      } else {
+        templates = self.get("model.templates.value");
+      }
+
+      if (self.searchValue) {
+        let query = self.searchValue.toLowerCase();
+        return templates.filter(function(template) {
+          return (
+            template.name.toLowerCase().includes(query) ||
+            template.kind.toLowerCase().includes(query)
+            // ||
+            // template.integrations.some(function(integration) {
+            //   return integration.toLowerCase().includes(query);
+            // })
+          );
+        });
+      }
+
+      return templates;
+    }
+  ),
+
   actions: {
     closeModal() {
       this.set("modalOpen", false);
     },
+
+    consoleLog(value) {
+      console.log(value);
+    },
+
+    filterTemplates(query) {
+      if (query.length > 2) {
+        this.set("searchValue", query);
+      } else {
+        if (query === "") {
+          this.set("searchValue", query);
+        }
+        return;
+      }
+    },
+
     hideErrors() {
       this.set("showErrors", false);
     },
@@ -48,7 +106,7 @@ export default Controller.extend({
     let self = this;
     let template = this.store.peekRecord("template", templateId);
     var filter = {};
-    if(this.user.filter) {
+    if (this.user.filter) {
       var split = this.user.filter.split("=");
       filter[split[0]] = split[1];
     }
@@ -59,7 +117,7 @@ export default Controller.extend({
         self.set("buildButtonLoading", false);
         self.set("modalOpen", false);
         let { dashboard, warnings } = response;
-        self.set('dashboard', dashboard);
+        self.set("dashboard", dashboard);
         self.dashboards.add(dashboard);
 
         if (warnings.length) {
@@ -69,8 +127,9 @@ export default Controller.extend({
             self.transitionToRoute("dashboard/show", dashboard.sid);
           }
         }
-      }).catch(function(error) {
-        self.handleErrors(error)
+      })
+      .catch(function(error) {
+        self.handleErrors(error);
       });
   },
 
@@ -100,7 +159,7 @@ export default Controller.extend({
       messages.push(missingMetricMessage);
       this.set("showWarningAction", true);
     } else {
-      messages.push("An unknown error has occured.")
+      messages.push("An unknown error has occured.");
       this.set("showWarningAction", false);
     }
 
