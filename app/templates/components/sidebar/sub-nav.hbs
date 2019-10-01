@@ -53,11 +53,6 @@
           {{#link-to "document-reader" class="hover link sub-link"}}Document Reader{{/link-to}}
         {{/malartu-collapsible}}
 
-        {{!-- {{#link-to "templates" class="hover link"}}{{fa-icon "window-restore"}} &nbsp; Templates{{/link-to}} --}}
-
-        {{!--
-            Templates collapse for different types 
-         --}}
         <a class="hover link dropdown" onclick={{action "handleTemplatesClick"}}>
           {{#malartu-stack 
             alignment="center" 
@@ -75,8 +70,8 @@
           open=templatesMenuOpen
         }}
           {{#link-to route="templates" query=(hash type="board") class="hover link sub-link"}}Boards{{/link-to}}
-          {{#link-to route="templates" query=(hash type="block") class="hover link sub-link"}}Blocks{{/link-to}}
-          {{#link-to route="templates" query=(hash type="metric") class="hover link sub-link"}}Metrics{{/link-to}}
+          {{!-- {{#link-to route="templates" query=(hash type="block") class="hover link sub-link"}}Blocks{{/link-to}} --}}
+          {{!-- {{#link-to route="templates" query=(hash type="metric") class="hover link sub-link"}}Metrics{{/link-to}} --}}
         {{/malartu-collapsible}}
 
         {{#if (and user.customer.plan.consolidate (not user.account.client))}}
