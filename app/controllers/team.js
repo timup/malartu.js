@@ -2,6 +2,7 @@ import Controller from "@ember/controller";
 import { inject as service } from "@ember/service";
 import { computed } from "@ember/object";
 import { set } from "@ember/object";
+import { task } from "ember-concurrency";
 
 export default Controller.extend({
   ajax: service(),
@@ -17,9 +18,27 @@ export default Controller.extend({
   searchValue: null,
 
   showingEditUserModal: false,
+  permissions: computed("user.account.{id,client}", function() {
+    if(this.user.user && this.user.user.id){
+      return this.get("permissionsTask").perform();
+    }else {
+      return {};
+    }
+  }),
+
+  permissionsTask: task(function*() {
+    this.store.unloadAll("permission")
+    if(this.user.account && this.user.account.client){
+      let permissions = yield this.store.findAll("permission", { adapterOptions: { prefix: `/clients/${this.user.account.id}/` } });
+      return permissions;
+    }else{
+      let permissions = yield this.store.findAll("permission", { adapterOptions: { prefix: '/customer/' } });
+      return permissions;
+    }
+  }).cancelOn("deactivate"),
 
   filteredPermissions: computed(
-    "model.permissions.value.@each.name",
+    "permissions.value.@each.name",
     "searchValue",
     function() {
       if (this.searchValue) {
@@ -34,7 +53,7 @@ export default Controller.extend({
           );
         });
       } else {
-        return this.get("model.permissions.value");
+        return this.get("permissions.value");
       }
     }
   ),
@@ -47,7 +66,7 @@ export default Controller.extend({
           response => {
             var permission = response.permission;
             permission.email = user.email;
-            this.get("model.permissions").pushObject(permission);
+            this.get("permissions").pushObject(permission);
           },
           e => {
             this.get("toast").toast({ response: e });
@@ -57,6 +76,7 @@ export default Controller.extend({
 
     closeModal() {
       this.set("showingEditUserModal", false)
+      this.set("showAccountInvite", false)
     },
 
     editUser: function(id) {
@@ -73,7 +93,14 @@ export default Controller.extend({
             .request("/i2/team/" + permission.forId)
             .then(
               response => {
-                this.set("clients", response.clients);
+                var clients = response.clients;
+                var account = this.user.account;
+                if(account.client){
+                  clients = clients.filter(function(c) {
+                    return c.id == account.id;
+                  });
+                }
+                this.set("clients", clients);
                 // Filter out all dashboards with in client via
                 var dashboards = response.dashboards;
                 // Filter only this Customer Dashboards
@@ -119,7 +146,17 @@ export default Controller.extend({
     },
 
     goToInvites: function() {
-      this.router.transitionTo("invite");
+      if(this.user.account.client) {
+        if(this.showAccountInvite){
+          this.user.setAccountFilter(null);
+          this.router.transitionTo("invite");
+          this.set("showAccountInvite", false);
+        }else{
+          this.set("showAccountInvite", true);
+        }
+      }else{
+        this.router.transitionTo("invite");
+      }
     },
 
     setClientPermission: function(email, client, view) {

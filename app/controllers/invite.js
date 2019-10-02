@@ -61,6 +61,9 @@ export default Controller.extend({
         this.get('toast').toast({message: "Email must be valid"});
       }
     },
+    clearAccountFilter: function() {
+      this.user.setAccountFilter(null);
+    },
     // Prevent Propagation
     prevent: function() { },
   },

@@ -25,8 +25,9 @@ export default Service.extend({
     this.setUser();
   },
   setUser: function() {
-    this.get('ajax').request('/i2/me').then((resp) => {
+    return this.get('ajax').request('/i2/me').then((resp) => {
       this.userAttrs(resp);
+      return { user: this.user, account: this.account };
     }, (e)=> {
       if(e.status == 402) {
         this.userAttrs(e.body);
