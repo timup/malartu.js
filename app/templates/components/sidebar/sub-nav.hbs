@@ -16,7 +16,7 @@
             {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
           {{/each}}
         </div>
-        
+
 
         {{#if (gt dashboards.shared.length 0)}}
           {{#malartu-subheading tagName="h4" class="group-title"}}
@@ -32,9 +32,9 @@
 
       {{#if user.customer.id}}
         <a class="hover link dropdown" onclick={{action "handleDataClick"}}>
-          {{#malartu-stack 
-            alignment="center" 
-            distribution="equalSpacing" 
+          {{#malartu-stack
+            alignment="center"
+            distribution="equalSpacing"
             as |stack|
           }}
             {{#stack.item}}
@@ -54,13 +54,13 @@
         {{/malartu-collapsible}}
 
         <a class="hover link dropdown" onclick={{action "handleTemplatesClick"}}>
-          {{#malartu-stack 
-            alignment="center" 
-            distribution="equalSpacing" 
+          {{#malartu-stack
+            alignment="center"
+            distribution="equalSpacing"
             as |stack|
           }}
             {{#stack.item}}
-              {{fa-icon "window-restore"}} 
+              {{fa-icon "window-restore"}}
               &nbsp; Templates
             {{/stack.item}}
             {{fa-icon "caret-down" class="rotatable"}}
@@ -80,26 +80,28 @@
         {{#link-to "grouping" class="hover link"}}{{fa-icon "layer-group"}} &nbsp; Grouping{{/link-to}}
 
 
-        <a class="hover link dropdown" onclick={{action "handleSettingsClick"}}>
-          {{#malartu-stack 
-            alignment="center" 
-            distribution="equalSpacing" 
-            as |stack|
+        {{#if (view-helper "admin" user.account.view)}}
+          <a class="hover link dropdown" onclick={{action "handleSettingsClick"}}>
+            {{#malartu-stack
+              alignment="center"
+              distribution="equalSpacing"
+              as |stack|
+            }}
+              {{#stack.item}}
+                {{fa-icon "cog"}}
+                &nbsp; Admin
+              {{/stack.item}}
+              {{fa-icon "caret-down" class="rotatable"}}
+            {{/malartu-stack}}
+          </a>
+          {{#malartu-collapsible
+            open=settingsMenuOpen
           }}
-            {{#stack.item}}
-              {{fa-icon "cog"}} 
-              &nbsp; Admin
-            {{/stack.item}}
-            {{fa-icon "caret-down" class="rotatable"}}
-          {{/malartu-stack}}
-        </a>
-        {{#malartu-collapsible
-          open=settingsMenuOpen
-        }}
-          {{#link-to "settings" class="hover link sub-link"}}Settings{{/link-to}}
-          {{#link-to "team" class="hover link sub-link"}}Team{{/link-to}}
-          {{#link-to "goals" class="hover link sub-link"}}Alerts & Goals{{/link-to}}
-        {{/malartu-collapsible}}
+            {{#link-to "settings" class="hover link sub-link"}}Settings{{/link-to}}
+            {{#link-to "team" class="hover link sub-link"}}Team{{/link-to}}
+            {{#link-to "goals" class="hover link sub-link"}}Alerts & Goals{{/link-to}}
+          {{/malartu-collapsible}}
+        {{/if}}
 
       {{/if}}
     </div>
