@@ -17,6 +17,14 @@ nav.navBar {
     width: calc(100% - #{$sidebarWidth} - #{$subNavWidth});
   }
 
+  @media #{$small-and-down} {
+    &.sidebarNav-open,
+    &.sidebarNav-close {
+      left: 0;
+      width: 100vw;
+    }
+  }
+
   a.brand {
     display: inline-block;
     overflow: hidden;
@@ -165,12 +173,28 @@ body.dragging-element nav.navBar {
 }
 
 .Malartu-SideNav {
-  height: 100vh;
+  min-height: 100vh;
+  position: fixed;
   width: calc(#{$subNavWidth} + #{$sidebarWidth});
+  z-index: z-index(nav, $fixed-element-stacking-order);
+
+  @media #{$small-and-down} {
+    &.Malartu-SideNav--open {
+      left: 0;
+      transform: translateX(0);
+      transition: transform duration() easing();
+    }
+
+    &.Malartu-SideNav--closed {
+      left: 0;
+      transform: translateX(-100%);
+      transition: transform duration() easing();
+    }
+  }
 
   .sidebarNav {
     width: $sidebarWidth;
-    height: 100%;
+    min-height: 100vh;
     position: absolute;
     left: 0; top: 0;
     background-color: $lightgray;
@@ -349,9 +373,27 @@ body.dragging-element nav.navBar {
       }
     }
   }
-  
+
   .Malartu-SideNav__MobileToggle {
-    position: absolute;
+    display: none;
+  }
+
+  @media #{$small-and-down} {
+    .Malartu-SideNav__MobileToggle {
+      background-color: $lightergray;
+      display: flex;
+      height: $topNavHeight;
+      padding: spacing(tight);
+      position: absolute;
+      right: 0px;
+      z-index: 99999;
+
+      &.closed {
+        opacity: 0.75;
+        transform: translateX(36px);
+        transition: transform duration() easing();
+      }
+    }
   }
   
 }

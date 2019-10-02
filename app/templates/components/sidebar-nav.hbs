@@ -15,8 +15,9 @@
     </div>
 
     {{sidebar/sub-nav section=subSection}}
-    <div class="Malartu-SideNav__MobileToggle">
-      XXX
+
+    <div class="Malartu-SideNav__MobileToggle {{if (eq sideNav "open") "open" "closed"}}" onclick={{action "toggleMobileNav"}}>
+      {{malartu-icon source="mobile-hamburger_major_monotone" color="white"}}
     </div>
 
 {{else}}
