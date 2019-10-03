@@ -31,6 +31,10 @@ export default Component.extend({
   }),
 
   actions: {
+    launchHelpCenter() {
+      window.open(this.helpCenterUrl);
+    },
+
     logOut: function() {
       this.get("user").removeSession();
     },
@@ -43,6 +47,7 @@ export default Component.extend({
       this.router.transitionTo("user.settings");
     }
   },
+
   connect: function() {
     const component = this;
     const socket = new Socket(config.APP.websockets + "/socket", {
@@ -57,6 +62,7 @@ export default Component.extend({
       component.user.addNotification(1);
     });
   },
+
   replaceUserLogo: function() {
     var logo = document.getElementById("userLogo");
     logo.src = "/assets/images/Malartu-U.png";

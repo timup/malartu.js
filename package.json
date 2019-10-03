@@ -61,6 +61,7 @@
     "ember-lifeline": "^4.1.5",
     "ember-load-initializers": "^1.0.0",
     "ember-resolver": "^4.0.0",
+    "ember-responsive": "^3.0.5",
     "ember-route-helpers": "^2.1.1",
     "ember-router-scroll": "^1.2.1",
     "ember-source": "~3.12.0",

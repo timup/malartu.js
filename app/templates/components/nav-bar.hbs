@@ -43,33 +43,52 @@
 
         {{#popover.content}}
           {{malartu-action-list
-            sections=(array
-              (hash
-                title=userDisplayName
-                items=(array
-                  (hash
-                    text="Help center"
-                    icon="question-mark_major_monotone"
-                    onAction=(action "transitionToSettings")
+            sections=(if (media "isSmall") 
+              (array
+                (hash
+                  title=userDisplayName
+                  items=(array
+                    (hash
+                      text="Help center"
+                      icon="question-mark_major_monotone"
+                      onAction=(action "launchHelpCenter")
+                    )
+                    (hash
+                      text="Notifications"
+                      icon="notification_major_monotone"
+                      onAction=(transition-to "notifications")
+                    )
                   )
-                  (hash
-                    text="Notifications"
-                    icon="notification_major_monotone"
-                    onAction=(action "logOut")
+                )
+                (hash
+                  items=(array
+                    (hash
+                      text="Settings"
+                      icon="settings_minor"
+                      onAction=(action "transitionToSettings")
+                    )
+                    (hash
+                      text="Log out"
+                      icon="log-out_minor"
+                      onAction=(action "logOut")
+                    )
                   )
                 )
               )
-              (hash
-                items=(array
-                  (hash
-                    text="Settings"
-                    icon="settings_minor"
-                    onAction=(action "transitionToSettings")
-                  )
-                  (hash
-                    text="Log out"
-                    icon="log-out_minor"
-                    onAction=(action "logOut")
+              (array
+                (hash
+                  title=userDisplayName
+                  items=(array
+                    (hash
+                      text="Settings"
+                      icon="settings_minor"
+                      onAction=(action "transitionToSettings")
+                    )
+                    (hash
+                      text="Log out"
+                      icon="log-out_minor"
+                      onAction=(action "logOut")
+                    )
                   )
                 )
               )
