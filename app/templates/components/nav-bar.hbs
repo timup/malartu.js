@@ -10,10 +10,10 @@
   
     <div class="rightSide">
       {{#if user.loggedIn}}
-        <a class="helpCenter hover" href={{helpCenterUrl}} target="_blank" style="{{concat "color: " user.theme.html.primary}}">
+        <a class="helpCenter hover hide-on-small-only" href={{helpCenterUrl}} target="_blank" style="{{concat "color: " user.theme.html.primary}}">
           {{fa-icon "question-circle" prefix="far"}}
         </a>
-        {{#link-to "notifications" class="notifications hover" style=(if (gt user.notifications 0) (concat "color: " user.theme.html.primary))}}
+        {{#link-to "notifications" class="notifications hover hide-on-small-only" style=(if (gt user.notifications 0) (concat "color: " user.theme.html.primary))}}
           {{#if (gt user.notifications 0)}}
             <div class="count"> {{user.notifications}} </div>
           {{/if}}
@@ -35,7 +35,7 @@
                 source=user.user.logo
               }}
               {{#if user.user.first_name}}
-                <span class="userName">
+                <span class="userName hide-on-small-only">
                   {{user.user.first_name}}
                 </span>
               {{/if}}
@@ -47,6 +47,20 @@
               sections=(array
                 (hash
                   title=userDisplayName
+                  items=(array
+                    (hash
+                      text="Help center"
+                      icon="question-mark_major_monotone"
+                      onAction=(action "transitionToSettings")
+                    )
+                    (hash
+                      text="Notifications"
+                      icon="notification_major_monotone"
+                      onAction=(action "logOut")
+                    )
+                  )
+                )
+                (hash
                   items=(array
                     (hash
                       text="Settings"

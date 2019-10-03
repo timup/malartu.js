@@ -16,9 +16,15 @@
 
     {{sidebar/sub-nav section=subSection}}
 
-    <div class="Malartu-SideNav__MobileToggle {{if (eq sideNav "open") "open" "closed"}}" onclick={{action "toggleMobileNav"}}>
-      {{malartu-icon source="mobile-hamburger_major_monotone" color="white"}}
-    </div>
+    {{!-- <div class="Malartu-SideNav__MobileToggle {{if (eq sideNav "open") "open" "closed"}}" onclick={{action "toggleMobileNav"}}> --}}
+      {{malartu-button 
+        plain=true 
+        icon=(if (eq sideNav "open") "mobile-cancel_major_monotone" "mobile-hamburger_major_monotone")
+        class=(concat "Malartu-SideNav__MobileToggle " (if (eq sideNav "open") "open" "closed"))
+        onClick=(action "toggleMobileNav")
+      }}
+      {{!-- {{malartu-icon source="mobile-hamburger_major_monotone" color="white"}} --}}
+    {{!-- </div> --}}
 
 {{else}}
   <div class="sidebarNav cartoon" style={{if user.theme.html.primary (concat "background-color:" user.theme.html.primary)}}>

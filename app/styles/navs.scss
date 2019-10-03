@@ -41,6 +41,12 @@ nav.navBar {
       width: 100px;
       height: $topNavHeight;
     }
+
+    @media #{$small-and-down} {
+      position: absolute;
+      left: 50%;
+      margin-left: -50px;
+    }
   }
 
   .rightSide{
@@ -48,6 +54,13 @@ nav.navBar {
     align-items: center;
     float: right;
     padding-right: spacing(extra-loose);
+
+    @media #{$small-and-down} {
+      padding-right: 0;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
 
     .ember-basic-dropdown-trigger[aria-expanded="true"] {
       a {
@@ -380,18 +393,19 @@ body.dragging-element nav.navBar {
 
   @media #{$small-and-down} {
     .Malartu-SideNav__MobileToggle {
-      background-color: $lightergray;
       display: flex;
-      height: $topNavHeight;
-      padding: spacing(tight);
+      margin: spacing(extra-tight);
       position: absolute;
-      right: 0px;
-      z-index: 99999;
+      right: -8px;
+      z-index: z-index(nav, $fixed-element-stacking-order);
 
       &.closed {
-        opacity: 0.75;
         transform: translateX(36px);
         transition: transform duration() easing();
+      }
+
+      &.open {
+        right: 0px;
       }
     }
   }
