@@ -7,25 +7,70 @@
     {{/if}}
   </a>
 
-  {{#if user.loggedIn}}
+  
     <div class="rightSide">
-      {{#link-to "notifications" class="notifications hover" style=(if (gt user.notifications 0) (concat "color: " user.theme.html.primary))}}
-        {{#if (gt user.notifications 0)}}
-          <div class="count"> {{user.notifications}} </div>
-        {{/if}}
-        <span style="{{if (gt user.notifications 0) (concat "color: " user.theme.html.primary)}}">
-          {{fa-icon "bell" prefix="far"}}
-        </span>
-      {{/link-to}}
-      {{#link-to "user.settings" class="settings hover"}}
-        <img src="{{user.user.logo}}" id="userLogo" onerror="this.src='https://s3.amazonaws.com/public.malartu.co/Malartu-U.png'">
-        {{user.user.first_name}}
-      {{/link-to}}
-      <a href="#" class="hover" {{action "signOut"}}>Sign Out</a>
+      {{#if user.loggedIn}}
+        <a class="helpCenter hover" href={{helpCenterUrl}} target="_blank" style="{{concat "color: " user.theme.html.primary}}">
+          {{fa-icon "question-circle" prefix="far"}}
+        </a>
+        {{#link-to "notifications" class="notifications hover" style=(if (gt user.notifications 0) (concat "color: " user.theme.html.primary))}}
+          {{#if (gt user.notifications 0)}}
+            <div class="count"> {{user.notifications}} </div>
+          {{/if}}
+          <span style="{{if (gt user.notifications 0) (concat "color: " user.theme.html.primary)}}">
+            {{fa-icon "bell" prefix="far"}}
+          </span>
+        {{/link-to}}
+
+        {{#malartu-popover
+          fullWidth=true
+          as |popover|
+        }}
+          {{#popover.activator}}
+            <a href="#" class="settings hover">
+              {{malartu-avatar
+                initials=(first-letter-helper user.user.first_name)
+                name=user.user.first_name
+                size="small"
+                source=user.user.logo
+              }}
+              {{#if user.user.first_name}}
+                <span class="userName">
+                  {{user.user.first_name}}
+                </span>
+              {{/if}}
+            </a>
+          {{/popover.activator}}
+
+          {{#popover.content}}
+            {{malartu-action-list
+              sections=(array
+                (hash
+                  title=userDisplayName
+                  items=(array
+                    (hash
+                      text="Settings"
+                      icon="settings_minor"
+                      onAction=(action "transitionToSettings")
+                    )
+                    (hash
+                      text="Log out"
+                      icon="log-out_minor"
+                      onAction=(action "logOut")
+                    )
+                  )
+                )
+              )
+              onActionAnyItem=(action "closePopover" popover)
+            }}
+          {{/popover.content}}
+        {{/malartu-popover}}
+      {{else}}
+        {{malartu-button
+          text="Log in"
+          size="medium"
+          plain=true
+        }}
+      {{/if}}
     </div>
-  {{else}}
-    <div class="rightSide">
-      {{#link-to 'login'}}Sign In{{/link-to}}
-    </div>
-  {{/if}}
 </nav>
