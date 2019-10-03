@@ -39,20 +39,39 @@ $ember-basic-dropdown-content-background-color: none;
 // @import url(https://fonts.googleapis.com/css?family=Lato:900,700,400,300);
 // $font-primary: 'Lato', sans-serif;
 
-.outlet {
-  // padding: 15px 2%; // no padding so other elements don't have to deal with it
-  margin-top: $topNavHeight;
-  margin-left: $sidebarWidth;
-  &.sidebarSubNav-open { margin-left: $sidebarWidth + $subNavWidth; }
+.Malartu-ApplicationFrame {
+  display: flex;
+  align-items: stretch;
 
-  // Widths
-  &.rightSideNav-open {
-    width: calc(100% - #{$rightSideNavWidth} - #{$sidebarWidth});
-    &.sidebarSubNav-open {
-      width: calc(100% - #{$rightSideNavWidth} - #{$sidebarWidth} - #{$subNavWidth});
+  .outlet {
+    margin-top: $topNavHeight;
+    width: calc(100vw - (#{$subNavWidth} + #{$sidebarWidth}));
+
+    &.sidebarSubNav-open { margin-left: $sidebarWidth + $subNavWidth; }
+
+    // Widths
+    &.rightSideNav-open {
+
+      width: calc(100% - #{$rightSideNavWidth} - #{$sidebarWidth});
+
+      &.sidebarSubNav-open {
+
+        width: calc(100% - #{$rightSideNavWidth} - #{$sidebarWidth} - #{$subNavWidth});
+      }
+
+    }
+
+    @media #{$small-and-down} {
+      &.sidebarNav-open,
+      &.sidebarNav-close  {
+        margin-left: 0;
+        position: absolute;
+        width: 100vw;
+      }
     }
   }
 }
+
 
 .no-select {
   -webkit-touch-callout: none;
