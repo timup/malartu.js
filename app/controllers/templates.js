@@ -11,6 +11,8 @@ export default Controller.extend({
 
   buildButtonLoading: false,
 
+  buildModalOpen: true,
+
   dashboard: null,
 
   emptyTemplatesImage,
@@ -19,7 +21,7 @@ export default Controller.extend({
 
   errorState: "warning",
 
-  modalOpen: false,
+  detailsModalOpen: false,
 
   queryParams: {
     searchValue: "query",
@@ -70,7 +72,8 @@ export default Controller.extend({
 
   actions: {
     closeModal() {
-      this.set("modalOpen", false);
+      this.set("detailsModalOpen", false);
+      this.set("buildModalOpen", false);
     },
 
     consoleLog(value) {
@@ -91,11 +94,13 @@ export default Controller.extend({
     hideErrors() {
       this.set("showErrors", false);
     },
+
     selectTemplate(templateId) {
       let template = this.store.peekRecord("template", templateId);
       this.set("selectedTemplate", template);
-      this.set("modalOpen", true);
+      this.set("detailsModalOpen", true);
     },
+
     useTemplate(templateId) {
       this.set("buildButtonLoading", true);
       this.buildTemplate(templateId);
@@ -115,7 +120,7 @@ export default Controller.extend({
       .build(filter)
       .then(function(response) {
         self.set("buildButtonLoading", false);
-        self.set("modalOpen", false);
+        self.set("detailsModalOpen", false);
         let { dashboard, warnings } = response;
         self.set("dashboard", dashboard);
         self.dashboards.add(dashboard);

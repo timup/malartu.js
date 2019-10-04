@@ -1,0 +1,11 @@
+{{#swiper-container 
+  options=swiperOptions
+}}
+  {{#if hasBlock}}
+    {{yield
+      (hash
+        slide=(component "malartu-carousel/slide")
+      )
+    }}
+  {{/if}}
+{{/swiper-container}}

@@ -84,7 +84,7 @@
   sectioned=false
   title=selectedTemplate.name
   onClose=(action "closeModal")
-  open=modalOpen
+  open=detailsModalOpen
   primaryAction=(hash 
     text="Use template" 
     onAction=(action "useTemplate" selectedTemplate.id)
@@ -129,5 +129,33 @@
         plain=true
       }}
     {{/malartu-text-container}}
+  {{/modal.section}}
+{{/malartu-modal}}
+
+{{#malartu-modal
+  sectioned=false
+  title="Your template is being built"
+  onClose=(action "closeModal")
+  open=buildModalOpen
+  primaryAction=(hash 
+    text="Go to dashboard" 
+    onAction=(transition-to "dashboard")
+  )
+  as |modal|
+}}
+  {{#modal.section}}
+    {{#malartu-text-container}}
+      Take this time to learn the basic functionality of Malartu:
+    {{/malartu-text-container}}
+    {{#malartu-carousel as |carousel|}}
+      {{#carousel.slide}}
+        {{malartu-heading text="How to edit a block"}}
+        {{malartu-video matcher="gwt3i0fjf7" popover=true}}
+      {{/carousel.slide}}
+      {{#carousel.slide}}
+        {{malartu-heading text="How to edit a block"}}
+        {{malartu-video matcher="gwt3i0fjf7" popover=true}}
+      {{/carousel.slide}}
+    {{/malartu-carousel}}
   {{/modal.section}}
 {{/malartu-modal}}
