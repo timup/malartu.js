@@ -41,11 +41,13 @@
 
         {{#if user.customer.plan.client}}
         <!-- Has Client -->
-          {{#layout.section
-            fullWidth=true
-          }}
-            {{command-center openClientID=clientID}}
-          {{/layout.section}}
+          {{#if (not user.account.client)}}
+            {{#layout.section
+              fullWidth=true
+            }}
+              {{command-center openClientID=clientID}}
+            {{/layout.section}}
+          {{/if}}
         {{/if}}
       {{else}}
         <!-- No customer -->
