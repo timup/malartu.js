@@ -122,6 +122,21 @@
           display: none;
         }
 
+        &.formulaMetric--focused {
+          .formulaMetricContent {
+            @include state(focused);
+            transition: background-image duration() easing();
+          }
+        }
+
+        &.formulaMetric--blurred {
+          .formulaMetricContent {
+            box-shadow: none;
+            background-image: none;
+            transition: box-shadow duration() easing(), background-image duration() easing();
+          }
+        }
+
         &:hover .remove { display: block; }
 
         &.sortable-chosen,
@@ -229,10 +244,6 @@
       width: 100%; height: 100%;
     }
   }
-}
-
-.formulaMetricEditor {
-  // min-width: 200px;
 }
 
 //

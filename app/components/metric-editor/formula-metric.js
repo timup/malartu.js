@@ -1,8 +1,10 @@
 import Component from "@ember/component";
 import { computed } from "@ember/object";
-
+import { inject as service } from "@ember/service";
 
 export default Component.extend({
+  scroller: service(),
+
   attributeBindings: [
     "dataId:data-id",
     "dataName:data-name",
@@ -10,6 +12,11 @@ export default Component.extend({
   ],
 
   classNames: ["formulaMetric"],
+
+  classNameBindings: [
+    "focused:formulaMetric--focused",
+    "focused::formulaMetric--blurred"
+  ],
 
   dataId: computed("metricId", function() {
     return this.metricId;
@@ -38,6 +45,16 @@ export default Component.extend({
   isBudget: computed("option", function() {
     return this.option === "budget";
   }),
+
+  /**
+   * Set focus on the metric element
+   *
+   * @property focused
+   * @type {Boolean}
+   * @default false
+   * @public
+   */
+  focused: false,
 
   /**
    * Unique identifier for the metric
@@ -91,5 +108,24 @@ export default Component.extend({
 
   handleChange(field, value) {
     this.onChange(field, value);
+  },
+
+  didInsertElement() {
+    let self = this;
+    self._super(...arguments);
+    // debugger;
+
+    // if (self.existingMetrics.includes(self.dataId)) {
+    //   return;
+    // } else {
+    // self.element.focus();
+    self.scroller.scrollToElement(self.element, {
+      container: "dashboardAddObjects"
+    });
+    self.set("focused", true);
+    setTimeout(function() {
+      self.set("focused", false);
+    }, 2000);
+    // }
   }
 });

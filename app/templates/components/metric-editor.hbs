@@ -43,6 +43,7 @@
             {{#each formulaInputs as |helpText i|}}
               {{#if (or (gt editingMetric.formula.length i) (and (eq i formulaInputs.length) (eq i editingMetric.formula.length)))}}
                 {{metric-editor/formula-metric
+                  existingMetrics=existingMetrics
                   metricId=(get (get editingMetric.formula i) "id")
                   name=(get (get editingMetric.formula i) "name")
                   onRemove=(action "deleteMe" i)
@@ -60,6 +61,7 @@
           {{else}}
             {{#each editingMetric.formula as |metric index|}}
               {{metric-editor/formula-metric
+                existingMetrics=existingMetrics
                 metricId=metric.id
                 name=metric.name
                 onRemove=(action "deleteMe" index)
