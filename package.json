@@ -49,7 +49,6 @@
     "ember-cli-uglify": "^2.0.0",
     "ember-collapsible-panel": "^3.2.1",
     "ember-concurrency": "^1.0.0",
-    "ember-concurrency-scroll": "^1.0.0",
     "ember-context": "^0.1.0",
     "ember-css-transitions": "^0.1.16",
     "ember-data": "~3.12.0",

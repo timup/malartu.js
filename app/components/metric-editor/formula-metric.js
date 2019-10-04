@@ -1,10 +1,7 @@
 import Component from "@ember/component";
 import { computed } from "@ember/object";
-import { inject as service } from "@ember/service";
 
 export default Component.extend({
-  scroller: service(),
-
   attributeBindings: [
     "dataId:data-id",
     "dataName:data-name",
@@ -119,9 +116,7 @@ export default Component.extend({
     //   return;
     // } else {
     // self.element.focus();
-    self.scroller.scrollToElement(self.element, {
-      container: "dashboardAddObjects"
-    });
+
     self.set("focused", true);
     setTimeout(function() {
       self.set("focused", false);

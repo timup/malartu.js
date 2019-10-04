@@ -110,6 +110,10 @@ export default Component.extend({
       } else {
         this.editingMetric.formula.pushObject(metric);
       }
+
+      this.get("toast").toast({
+        message: `${metric.name} added to formula`
+      });
     },
 
     addNumber: function() {
@@ -126,6 +130,9 @@ export default Component.extend({
         });
       }
       this.send("stopAdding");
+      this.get("toast").toast({
+        message: `${number} added to formula`
+      });
     },
 
     addOperator: function(operator) {
@@ -134,6 +141,9 @@ export default Component.extend({
         name: operator
       });
       this.send("stopAdding");
+      this.get("toast").toast({
+        message: `Operator added to formula`
+      });
     },
 
     addFunction: function(func) {
