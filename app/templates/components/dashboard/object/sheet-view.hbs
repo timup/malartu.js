@@ -35,8 +35,8 @@
     {{#if (gt increments.length 1)}}
       <div class="malartuRow header columns{{max}} align-{{object.alignment}}">
         {{#each increments as |i|}}
-          {{#each object.columns as |column|}}
-            <div class="malartuColumn">{{date-helper (column-helper column=column cells=object.cells data=data offset=i) object}}</div>
+          {{#each object.columns as |column colIndex|}}
+            <div class="malartuColumn {{if (and (eq colIndex 0) (gt increments.length 1)) "bordered-left"}}">{{date-helper (column-helper column=column cells=object.cells data=data offset=i) object}}</div>
           {{/each}}
         {{/each}}
         {{#if object.rowTotals}}
@@ -48,8 +48,8 @@
       {{#if (not row.hidden)}}
         <div class="malartuRow columns{{max}} bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}} align-{{row.alignment}}">
           {{#each increments as |i|}}
-            {{#each object.columns as |column|}}
-              <div class="malartuColumn {{if (gt max 1) "bordered-left"}}" data-metric-id={{cell-helper row=row column=column cells=object.cells data=data return="id"}}>
+            {{#each object.columns as |column colIndex|}}
+              <div class="malartuColumn {{if (and (eq colIndex 0) (gt increments.length 1)) "bordered-left"}}" data-metric-id={{cell-helper row=row column=column cells=object.cells data=data return="id"}}>
                 {{number-helper (cell-helper row=row column=column cells=object.cells data=data return="data" offset=i) type=row.numberType decimals=object.decimalPlaces}}
                 {{#if (and (eq mode "edit"))}}
                   {{#if (and (eq editingCell.rowID row.id) (eq editingCell.columnID column.id) (eq i 0))}}
