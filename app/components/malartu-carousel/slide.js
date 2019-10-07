@@ -1,5 +1,7 @@
 import Component from '@ember/component';
 
 export default Component.extend({
-  classNames: ["swiper-slide"]
+  classNames: ["swiper-slide"],
+
+  title: null,
 });

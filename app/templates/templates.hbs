@@ -147,13 +147,21 @@
     {{#malartu-text-container}}
       Take this time to learn the basic functionality of Malartu:
     {{/malartu-text-container}}
+    <br>
     {{#malartu-carousel as |carousel|}}
-      {{#carousel.slide}}
-        {{malartu-heading text="How to edit a block"}}
+      {{#carousel.slide
+        title="How to edit a block"
+      }}
         {{malartu-video matcher="gwt3i0fjf7" popover=true}}
       {{/carousel.slide}}
-      {{#carousel.slide}}
-        {{malartu-heading text="How to edit a block"}}
+      {{#carousel.slide
+        title="How to edit some stuff"
+      }}
+        {{malartu-video matcher="gwt3i0fjf7" popover=true}}
+      {{/carousel.slide}}
+      {{#carousel.slide
+        title="Stufff stuff"
+      }}
         {{malartu-video matcher="gwt3i0fjf7" popover=true}}
       {{/carousel.slide}}
     {{/malartu-carousel}}

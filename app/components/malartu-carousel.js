@@ -1,7 +1,11 @@
 import Component from "@ember/component";
 import { computed } from "@ember/object";
+import layout from '../templates/components/malartu-carousel';
 
 export default Component.extend({
+  layout,
+
+  classNames: ["Malartu-Carousel"],
 
   /**
    * Display carousel navigation arrows
@@ -26,8 +30,8 @@ export default Component.extend({
   swiperOptions: computed("navigation", "pagination", function() {
     let navigationOptions = this.navigation
       ? {
-          nextEl: ".swiper-button-next",
-          prevEl: ".swiper-button-prev"
+          nextEl: ".Malartu-Carousel--Button__next",
+          prevEl: ".Malartu-Carousel--Button__previous"
         }
       : {};
 
@@ -37,9 +41,10 @@ export default Component.extend({
         }
       : {};
 
-    return { 
-      navigation: navigationOptions, 
-      pagination: paginationOptions 
+    return {
+      autoHeight: true,
+      navigation: navigationOptions,
+      pagination: paginationOptions,
     };
   })
 });

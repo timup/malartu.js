@@ -132,8 +132,10 @@ export default Controller.extend({
             self.transitionToRoute("dashboard/show", dashboard.sid);
           }
         }
+        // debugger;
       })
       .catch(function(error) {
+        // debugger;
         self.handleErrors(error);
       });
   },
