@@ -134,19 +134,27 @@
 
 {{#malartu-modal
   sectioned=false
-  title="Your template is being built"
   onClose=(action "closeModal")
   open=buildModalOpen
   primaryAction=(hash 
+    disabled=(not templateBuildSuccess)
     text="Go to dashboard" 
     onAction=(transition-to "dashboard")
   )
+  title="Your template is being built"
   as |modal|
 }}
   {{#modal.section}}
-    {{#malartu-text-container}}
-      Take this time to learn the basic functionality of Malartu:
-    {{/malartu-text-container}}
+    {{#malartu-banner
+      title=(if templateBuildSuccess
+        "Your template is ready to rock."
+        "We are collecting the data necessary to build your template."
+      )
+      status=(if templateBuildSuccess "success" "warning")
+      icon=(if templateBuildSuccess "circle-tick_major_twotone" "clock_major_twotone")
+    }}
+      Take this time to learn the basic functionality of Malartu.
+    {{/malartu-banner}}
     <br>
     {{#malartu-carousel as |carousel|}}
       {{#carousel.slide
