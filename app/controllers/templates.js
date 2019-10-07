@@ -1,7 +1,7 @@
 import Controller from "@ember/controller";
 import { inject as service } from "@ember/service";
 import { computed } from "@ember/object";
-import TemplateBuildError from '../adapters/template-build-error';
+import TemplateBuildError from "../adapters/template-build-error";
 
 const emptyTemplatesImage = "/assets/images/empty-state/under-construction.svg";
 
@@ -121,8 +121,7 @@ export default Controller.extend({
 
     template.build(filter).then(
       function(response) {
-        self.set("buildButtonLoading", false);
-        self.set("detailsModalOpen", false);
+        self.clearTemplateBuild();
         self.set("templateBuildSuccess", true);
         let { dashboard, warnings } = response;
         self.set("dashboard", dashboard);
@@ -136,10 +135,10 @@ export default Controller.extend({
             self.set("buildModalOpen", true);
           }
         }
-        // debugger;
       },
       function(error) {
         self.handleErrors(error);
+        self.clearTemplateBuild();
       }
     );
   },
@@ -148,8 +147,7 @@ export default Controller.extend({
     let messages = [];
 
     if (error instanceof TemplateBuildError) {
-      this.set("buildModalOpen", true);
-      messages.push(error.message);
+      return this.set("buildModalOpen", true);
     }
 
     messages.push("A server error prevented the template from being built.");
@@ -183,5 +181,10 @@ export default Controller.extend({
     this.set("errorState", "warning");
     this.set("errorMessages", messages);
     this.set("showErrors", true);
+  },
+
+  clearTemplateBuild() {
+    this.set("buildButtonLoading", false);
+    this.set("detailsModalOpen", false);
   }
 });
