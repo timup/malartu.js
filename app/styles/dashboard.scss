@@ -207,6 +207,10 @@
           overflow: auto;
           max-height: 150px;
           z-index: $zindex4;
+
+          .increment {
+            a { display: inline-block; }
+          }
         }
         .malartu-input {
           margin: 0px;

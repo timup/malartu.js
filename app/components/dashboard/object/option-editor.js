@@ -244,13 +244,18 @@ export default Component.extend({
       return r.id == id;
     })[0];
 
-    this.get('ajax').put('/i2/dashboards/'+sid+'/objects/'+this.get("object.id")+"/"+type+"s/"+id, data).then(() => {
+    this.get('ajax').put('/i2/dashboards/'+sid+'/objects/'+this.get("object.id")+"/"+type+"s/"+id, data).then((resp) => {
       if(directional) { set(directional, field, value); }
+      if(["budget", "prior"].includes(field)){
+        set(this.get("object"), "cells", resp.object.cells);
+        this.getMetrics(this.object.id); // fetch updated metrics for object
+      }
+
       var overrides = ["alignment", "barType", "chartType", "decimalPlaces", "numberType", "showGoal"];
       if(overrides.includes(field)) {
         set(this.get("object"), "updated", this.get("random").hex(10));
       }
-      this.send("showOptions", null);
+      // this.send("showOptions", null);
     }, ()=> {
     });
   },

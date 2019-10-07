@@ -210,6 +210,27 @@
               <div class="column">
                 <a href="#" class="remove" {{action "removeColumn" column.id}}>{{fa-icon "times"}}</a>
                 {{input type="text" name="column"  class="malartu-input full" value=column.name change=(action "setColumnField" column.id "name" column.name)}}
+
+                {{#if (eq object.kind "sheet")}}
+                  <a href="#" class="options" {{action "showOptions" column.id}}>{{fa-icon "ellipsis-v"}}</a>
+                  {{#if (eq showOptionsFor column.id)}}
+                    <div class="modalBackground" {{action "showOptions" null}}> </div>
+                    <div class="options">
+                      {{malartu-checkbox
+                        label="Show budget"
+                        checked=(column-helper column=column cells=object.cells return="budget")
+                        onChange=(action "setColumnField" column.id "budget" (not (column-helper column=column cells=object.cells return="budget")))
+                      }}
+
+                      <div class="increment">
+                        <div class="label">Vs Prior: </div>
+                        <a href="#" {{action "setColumnField" column.id "prior" (math-helper (column-helper column=column cells=object.cells return="prior") 1 operator="-")}} style="color: {{user.theme.html.primary}}">{{fa-icon "minus"}}</a>
+                        <div class="value">{{column-helper column=column cells=object.cells return="prior"}}</div>
+                        <a href="#" {{action "setColumnField" column.id "prior" (math-helper (column-helper column=column cells=object.cells return="prior") 1)}} style="color: {{user.theme.html.primary}}">{{fa-icon "plus"}}</a>
+                      </div>
+                    </div>
+                  {{/if}}
+                {{/if}}
               </div>
               {{#if (eq object.kind "table")}}
                 <div class="optionGroup marginRight">
