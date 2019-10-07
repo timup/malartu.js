@@ -3,6 +3,11 @@
     <div class="malartuRow title">
       <div class="malartuColumn"></div>
     </div>
+    {{#if (gt increments.length 1)}}
+      <div class="malartuRow title">
+        <div class="malartuColumn"></div>
+      </div>
+    {{/if}}
     {{#each object.rows as |row|}}
       {{#if (not row.hidden)}}
         <div class="malartuRow title bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}}">
@@ -18,39 +23,55 @@
   </div>
   <div class="tableContent frozen smallScrollX">
     <div class="malartuRow header columns{{max}} align-{{object.alignment}}">
-      {{#each object.columns as |column|}}
-        <div class="malartuColumn">{{column.name}}</div>
+      {{#each increments as |i|}}
+        {{#each object.columns as |column|}}
+          <div class="malartuColumn">{{column.name}}</div>
+        {{/each}}
       {{/each}}
       {{#if object.rowTotals}}
         <div class="malartuColumn"> TOTAL </div>
       {{/if}}
     </div>
+    {{#if (gt increments.length 1)}}
+      <div class="malartuRow header columns{{max}} align-{{object.alignment}}">
+        {{#each increments as |i|}}
+          {{#each object.columns as |column|}}
+            <div class="malartuColumn">{{date-helper (column-helper column=column cells=object.cells data=data offset=i) object}}</div>
+          {{/each}}
+        {{/each}}
+        {{#if object.rowTotals}}
+          <div class="malartuColumn"> </div>
+        {{/if}}
+      </div>
+    {{/if}}
     {{#each object.rows as |row|}}
       {{#if (not row.hidden)}}
         <div class="malartuRow columns{{max}} bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}} align-{{row.alignment}}">
-          {{#each object.columns as |column|}}
-            <div class="malartuColumn {{if (gt max 1) "bordered-left"}}" data-metric-id={{cell-helper row=row column=column cells=object.cells data=data return="id"}}>
-              {{number-helper (cell-helper row=row column=column cells=object.cells data=data return="data") type=row.numberType decimals=object.decimalPlaces}}
-              {{#if (eq mode "edit")}}
-                {{#if (and (eq editingCell.rowID row.id) (eq editingCell.columnID column.id))}}
-                  <!-- Editing This Cell -->
-                  <a href="#" {{action "stopEditingCell"}}>{{fa-icon "times"}}</a>
-                {{else}}
-                  <!-- Edit -->
-                  {{#if (cell-helper row=row column=column cells=object.cells)}}
-                    <a href="#" class="tooltip left">
-                      {{fa-icon "question-circle"}}
-                      <div class="tip">
-                        {{cell-helper row=row column=column cells=object.cells return="name"}}
-                      </div>
-                    </a>
-                    <a href="#" class="editCell" {{action "editCell" object row column}}>{{fa-icon "pencil-alt"}}</a>
+          {{#each increments as |i|}}
+            {{#each object.columns as |column|}}
+              <div class="malartuColumn {{if (gt max 1) "bordered-left"}}" data-metric-id={{cell-helper row=row column=column cells=object.cells data=data return="id"}}>
+                {{number-helper (cell-helper row=row column=column cells=object.cells data=data return="data" offset=i) type=row.numberType decimals=object.decimalPlaces}}
+                {{#if (and (eq mode "edit"))}}
+                  {{#if (and (eq editingCell.rowID row.id) (eq editingCell.columnID column.id) (eq i 0))}}
+                    <!-- Editing This Cell -->
+                    <a href="#" {{action "stopEditingCell"}}>{{fa-icon "times"}}</a>
                   {{else}}
-                    <a href="#" {{action "editCell" object row column}}>{{fa-icon "plus"}}</a>
+                    <!-- Edit -->
+                    {{#if (cell-helper row=row column=column cells=object.cells)}}
+                      <a href="#" class="tooltip left">
+                        {{fa-icon "question-circle"}}
+                        <div class="tip">
+                          {{cell-helper row=row column=column cells=object.cells return="name"}}
+                        </div>
+                      </a>
+                      {{#if (eq i 0)}}<a href="#" class="editCell" {{action "editCell" object row column}}>{{fa-icon "pencil-alt"}}</a>{{/if}}
+                    {{else if (eq i 0)}}
+                      <a href="#" {{action "editCell" object row column}}>{{fa-icon "plus"}}</a>
+                    {{/if}}
                   {{/if}}
                 {{/if}}
-              {{/if}}
-            </div>
+              </div>
+            {{/each}}
           {{/each}}
           {{#if object.rowTotals}}
             <div class="malartuColumn">

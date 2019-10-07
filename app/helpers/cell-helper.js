@@ -5,6 +5,7 @@ export function viewHelper(params, hash) {
   var row = hash.row;
   var column = hash.column;
   var cells = hash.cells;
+  var offset = hash.offset || 0;
   var cell = cells.filter(function(cell) {
     return cell.row_id == row.id && cell.column_id == column.id;
   })[0];
@@ -18,7 +19,7 @@ export function viewHelper(params, hash) {
       var cellData = hash.data.cells.filter(function(c) {
         return c.id == cell.id;
       })[0];
-      if(cellData) { return cellData.values[0].value; }
+      if(cellData) { return cellData.values[offset].value; }
     }else{
       return "";
     }
