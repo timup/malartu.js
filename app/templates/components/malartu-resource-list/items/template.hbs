@@ -22,15 +22,6 @@
       {{/malartu-stack}}
     {{/layout.section}}
 
-    {{#layout.section}}
-      <div class="Malartu-TemplateItem__details">
-        {{malartu-subheading text="Details"}}
-        {{#malartu-text-container}}
-          {{item.description}}
-        {{/malartu-text-container}}
-      </div>
-    {{/layout.section}}
-
     {{#if item.integrations}}
       {{#layout.section 
         subdued=true
@@ -55,5 +46,15 @@
         {{/malartu-stack}}
       {{/layout.section}}
     {{/if}}
+
+    {{#layout.section}}
+      <div class="Malartu-TemplateItem__details">
+        {{malartu-subheading text="Details"}}
+        {{#malartu-text-container}}
+          {{item.description}}
+        {{/malartu-text-container}}
+      </div>
+    {{/layout.section}}
+
   {{/malartu-layout}}
 {{/malartu-resource-list/item}}
