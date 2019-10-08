@@ -18,7 +18,7 @@ export default Controller.extend({
 
   templateStatusCode: null,
 
-  hasRequiredSchedules: computed("schedules", function() {
+  hasRequiredSchedules: computed("model.schedules.value", function() {
     let self = this;
     let activeIntegrations = self.get("model.schedules.value").map(schedule => {
       if (schedule.active) {
