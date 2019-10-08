@@ -13,7 +13,7 @@
           as |stack|
         }}
           {{malartu-icon 
-            color="indigo"
+            color=(if hasRequiredSchedules "indigo" "inkLightest")
             source="domain-new_major_monotone" 
           }}
           {{#stack.item}}
@@ -32,16 +32,11 @@
               as |stack|
             }}
               {{#each item.integrations as |integration| }}
-                {{#malartu-thumbnail
+                {{malartu-thumbnail
                   source=(asset-helper integration=integration)
                   size="small"
                   name=(concat integration " thumbnail")
                 }}
-                  {{!-- {{malartu-tooltip 
-                    position="right"
-                    text=(integration-display-name integration) 
-                  }} --}}
-                {{/malartu-thumbnail}}
               {{/each}}
             {{/malartu-stack}}
           {{/if}}

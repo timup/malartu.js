@@ -48,14 +48,43 @@
           {{/layout.section}}
         {{/if}}
 
+        {{#unless hasRequiredSchedules}}
+          {{#layout.section}}
+            {{#malartu-banner 
+              title="You need more data to build this template."
+              status="info"
+              action=(hash
+                text="Activate integrations"
+                onAction=(transition-to "schedules")
+              )
+            }}
+              This template requires metrics from integrations that you do not have.  Activate additional integrations to use this template.
+            {{/malartu-banner}}
+          {{/layout.section}}
+        {{/unless}}
+
         {{#layout.section}}
           {{#malartu-card
-            title="Details"
-            sectioned=true
+            as |card|
           }}
-            {{#malartu-text-container}}
-              {{model.template.value.description}}
-            {{/malartu-text-container}}
+            {{#card.section title="Integrations"}}
+              {{#each model.template.value.integrations as |integration|}}
+                {{#malartu-thumbnail
+                  source=(asset-helper integration=integration)
+                  size="large"
+                  name=(concat integration " thumbnail")
+                }}
+                  {{malartu-tooltip 
+                    text=(integration-display-name integration) 
+                  }}
+                {{/malartu-thumbnail}}
+              {{/each}}
+            {{/card.section}}
+            {{#card.section title="Description"}}
+              {{#malartu-text-container}}
+                {{model.template.value.description}}
+              {{/malartu-text-container}}
+            {{/card.section}}
           {{/malartu-card}}
         {{/layout.section}}
       {{/malartu-layout}}
