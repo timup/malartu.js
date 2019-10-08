@@ -1,6 +1,7 @@
 import Controller from "@ember/controller";
 import { inject as service } from "@ember/service";
 import { computed } from "@ember/object";
+import { task } from "ember-concurrency";
 import TemplateBuildError from "../adapters/template-build-error";
 
 const emptyTemplatesImage = "/assets/images/empty-state/under-construction.svg";
@@ -39,6 +40,8 @@ export default Controller.extend({
 
   templateBuildSuccess: false,
 
+  templateStatusCode: null,
+
   filteredTemplates: computed(
     "model.templates.value.@each",
     "searchValue",
@@ -72,6 +75,15 @@ export default Controller.extend({
       return templates;
     }
   ),
+
+  userFilter: computed("user.filter", function() {
+    let filter = {};
+    if (this.user.filter) {
+      let split = this.user.filter.split("=");
+      filter[split[0]] = split[1];
+    }
+    return filter;
+  }),
 
   actions: {
     closeModal() {
@@ -113,16 +125,14 @@ export default Controller.extend({
   buildTemplate(templateId) {
     let self = this;
     let template = this.store.peekRecord("template", templateId);
-    var filter = {};
-    if (this.user.filter) {
-      var split = this.user.filter.split("=");
-      filter[split[0]] = split[1];
-    }
+    self.set("templateStatusCode", null);
 
-    template.build(filter).then(
+    template.build(this.userFilter).then(
       function(response) {
         self.clearTemplateBuild();
         self.set("templateBuildSuccess", true);
+        self.set("templateStatusCode", 201);
+
         let { dashboard, warnings } = response;
         self.set("dashboard", dashboard);
         self.dashboards.add(dashboard);
@@ -131,8 +141,8 @@ export default Controller.extend({
           self.handleWarnings(warnings);
         } else {
           if (dashboard) {
-            // self.transitionToRoute("dashboard/show", dashboard.sid);
-            self.set("buildModalOpen", true);
+            self.transitionToRoute("dashboard/show", dashboard.sid);
+            // self.set("buildModalOpen", true);
           }
         }
       },
@@ -147,7 +157,9 @@ export default Controller.extend({
     let messages = [];
 
     if (error instanceof TemplateBuildError) {
-      return this.set("buildModalOpen", true);
+      this.set("templateErrorStatus", 424);
+      this.set("buildModalOpen", true);
+      return this.templateBuildTask.perform();
     }
 
     messages.push("A server error prevented the template from being built.");
@@ -186,5 +198,26 @@ export default Controller.extend({
   clearTemplateBuild() {
     this.set("buildButtonLoading", false);
     this.set("detailsModalOpen", false);
-  }
+  },
+
+  templateBuildTask: task(function*(template) {
+    let self = this;
+    while (!self.templateBuildSuccess && self.templateStatusCode === 424) {
+      yield template.build(self.userFilter).then(function(response){
+        self.set("templateBuildSuccess", true);
+        self.set("templateStsatusCode", 201);
+        
+        let { dashboard } = response;
+        self.set("dashboard", dashboard);
+        self.dashboards.add(dashboard);
+      }, function(error){
+        if (error instanceof TemplateBuildError) {
+          console.log('building template: ' + new Date().toLocaleString());
+          return self.set("buildModalOpen", true);
+        } else {
+          self.set("templateStsatusCode", 500);
+        }
+      });
+    }
+  })
 });

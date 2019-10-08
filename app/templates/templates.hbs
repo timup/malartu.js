@@ -139,7 +139,7 @@
   primaryAction=(hash 
     disabled=(not templateBuildSuccess)
     text="Go to dashboard" 
-    onAction=(transition-to "dashboard")
+    onAction=(if dashboard (transition-to "dashboard/show" dashboard.sid) (transition-to "dashboard"))
   )
   title="Your template is being built"
   as |modal|
