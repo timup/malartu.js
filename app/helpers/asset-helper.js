@@ -68,6 +68,8 @@ export function assetHelper(params, hash) {
       return '/assets/images/laxo.png';
     case 'spinemd':
       return '/assets/images/vsi.png';
+    case 'nitneil':
+      return '/assets/images/nitneil.png';
   }
   return '';
 }
