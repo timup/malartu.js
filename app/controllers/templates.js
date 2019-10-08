@@ -206,7 +206,7 @@ export default Controller.extend({
       yield template.build(self.userFilter).then(function(response){
         self.set("templateBuildSuccess", true);
         self.set("templateStsatusCode", 201);
-        
+
         let { dashboard } = response;
         self.set("dashboard", dashboard);
         self.dashboards.add(dashboard);
@@ -219,5 +219,5 @@ export default Controller.extend({
         }
       });
     }
-  })
+  }).cancelOn('deactivate')
 });
