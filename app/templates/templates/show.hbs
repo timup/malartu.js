@@ -13,6 +13,7 @@
       separator=true
       primaryAction=(hash
         disabled=(not hasRequiredSchedules)
+        loading=buildButtonLoading
         text="Use template"
         onAction=(action "useTemplate")
       )
@@ -100,4 +101,50 @@
       {{/malartu-footer-help}}
     {{/malartu-page}}
   {{/if}}
+
+  {{#malartu-modal
+    sectioned=false
+    onClose=(action "closeModal")
+    open=buildModalOpen
+    primaryAction=(hash 
+      disabled=(not templateBuildSuccess)
+      text="Go to dashboard" 
+      onAction=(if dashboard (transition-to "dashboard/show" dashboard.sid) (transition-to "dashboard"))
+    )
+    title="Your template is being built"
+    as |modal|
+  }}
+    {{#modal.section}}
+      {{#malartu-banner
+        title=(if templateBuildSuccess
+          "Your template is ready to rock."
+          "We are collecting the data necessary to build your template."
+        )
+        status=(if templateBuildSuccess "success" "warning")
+        icon=(if templateBuildSuccess "circle-tick_major_twotone" "clock_major_twotone")
+      }}
+        {{#unless templateBuildSuccess}}
+          Take this time to learn the basic functionality of Malartu.
+        {{/unless}}
+      {{/malartu-banner}}
+      <br>
+      {{#malartu-carousel as |carousel|}}
+        {{#carousel.slide
+          title="Video 1"
+        }}
+          {{malartu-video matcher="gwt3i0fjf7" popover=true}}
+        {{/carousel.slide}}
+        {{#carousel.slide
+          title="Video 2"
+        }}
+          {{malartu-video matcher="gwt3i0fjf7" popover=true}}
+        {{/carousel.slide}}
+        {{#carousel.slide
+          title="Video 3"
+        }}
+          {{malartu-video matcher="gwt3i0fjf7" popover=true}}
+        {{/carousel.slide}}
+      {{/malartu-carousel}}
+    {{/modal.section}}
+  {{/malartu-modal}}
 </div>

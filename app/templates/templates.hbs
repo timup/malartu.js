@@ -1,148 +1,37 @@
-{{#if model.templates.isRunning}}
-  {{partial "templates/bones"}}
-{{else if model.templates.value}}
-  {{#malartu-page
-    title=(if type (concat (capitalize type) " Templates") "Templates")
-    separator=true
-  }}
-    {{#malartu-layout as |layout|}}
-
-      {{#layout.section}}
-        {{#malartu-card}}
-          {{malartu-resource-list
-            resourceName=(hash
-              singular="template"
-              plural="templates"
-            )
-            items=filteredTemplates
-            itemComponent=(component 
-              "malartu-resource-list/items/template" 
-              selectTemplate=(action "selectTemplate")
-              schedules=(if model.schedules.isRunning (array ) model.schedules.value)
-            )
-            filterControl=(component "malartu-resource-list/filter-control"
-              searchValue=searchValue
-              onSearchChange=(action "filterTemplates")
-            )
-          }}
-        {{/malartu-card}}
-      {{/layout.section}}
-    {{/malartu-layout}}
-
-    {{#malartu-footer-help}}
-      Learn more about using 
-      {{malartu-button 
-        text="Templates" 
-        url='https://help.malartu.co/'
-        external=true
-        plain=true
-      }}
-    {{/malartu-footer-help}}
-  {{/malartu-page}}
-{{else}}
-  {{malartu-empty-state
-    heading="We're hard at work building templates"
-    image=emptyTemplatesImage
-    text="Use templates to kick start your next dashboard project."
-    action=(hash
-      text="Go to dashboard"
-      onAction=(transition-to "dashboard")
-    )
-  }}
-{{/if}}
-
-{{#malartu-modal
-  sectioned=false
-  title=selectedTemplate.name
-  onClose=(action "closeModal")
-  open=detailsModalOpen
-  primaryAction=(hash 
-    text="Use template" 
-    onAction=(action "useTemplate" selectedTemplate.id)
-    loading=buildButtonLoading
-  )
-  secondaryActions=(array 
-    (hash 
-      text="Cancel" 
-      onAction=(action "closeModal")
-    )
-  )
-  as |modal|
+{{#malartu-page
+  title=(if type (concat (capitalize type) " Templates") "Templates")
+  separator=true
 }}
-  {{#modal.section}}
-    {{#malartu-text-container}}
-      This template uses metrics from the following data sources:
-    {{/malartu-text-container}}
-  {{/modal.section}}
-
-  {{#modal.section 
-    subdued=true
-  }}
-    {{#malartu-stack spacing="tight"}}
-      {{#each selectedTemplate.integrations as |integration|}}
-        {{#malartu-thumbnail
-          source=(asset-helper integration=integration)
-          size="small"
-          name=(concat integration " thumbnail")
+  {{#malartu-layout as |layout|}}
+    {{#layout.section}}
+      {{#malartu-card}}
+        {{malartu-resource-list
+          loading=model.templates.isRunning
+          resourceName=(hash
+            singular="template"
+            plural="templates"
+          )
+          items=filteredTemplates
+          itemComponent=(component 
+            "malartu-resource-list/items/template" 
+            schedules=(if model.schedules.isRunning (array ) model.schedules.value)
+          )
+          filterControl=(component "malartu-resource-list/filter-control"
+            searchValue=searchValue
+            onSearchChange=(action "filterTemplates")
+          )
         }}
-          {{malartu-tooltip text=(integration-display-name integration)}}
-        {{/malartu-thumbnail}}
-      {{/each}}
-    {{/malartu-stack}}
-  {{/modal.section}}
+      {{/malartu-card}}
+    {{/layout.section}}
+  {{/malartu-layout}}
 
-  {{#modal.section}}
-    {{#malartu-text-container}}
-      You are not required to integrate with each, but block elements won't function properly if their metrics can't be found.
-      {{malartu-button
-        text="View integrations"
-        onClick=(transition-to "schedules")
-        plain=true
-      }}
-    {{/malartu-text-container}}
-  {{/modal.section}}
-{{/malartu-modal}}
-
-{{#malartu-modal
-  sectioned=false
-  onClose=(action "closeModal")
-  open=buildModalOpen
-  primaryAction=(hash 
-    disabled=(not templateBuildSuccess)
-    text="Go to dashboard" 
-    onAction=(if dashboard (transition-to "dashboard/show" dashboard.sid) (transition-to "dashboard"))
-  )
-  title="Your template is being built"
-  as |modal|
-}}
-  {{#modal.section}}
-    {{#malartu-banner
-      title=(if templateBuildSuccess
-        "Your template is ready to rock."
-        "We are collecting the data necessary to build your template."
-      )
-      status=(if templateBuildSuccess "success" "warning")
-      icon=(if templateBuildSuccess "circle-tick_major_twotone" "clock_major_twotone")
+  {{#malartu-footer-help}}
+    Learn more about using 
+    {{malartu-button 
+      text="Templates" 
+      url='https://help.malartu.co/'
+      external=true
+      plain=true
     }}
-      Take this time to learn the basic functionality of Malartu.
-    {{/malartu-banner}}
-    <br>
-    {{#malartu-carousel as |carousel|}}
-      {{#carousel.slide
-        title="Video 1"
-      }}
-        {{malartu-video matcher="gwt3i0fjf7" popover=true}}
-      {{/carousel.slide}}
-      {{#carousel.slide
-        title="Video 2"
-      }}
-        {{malartu-video matcher="gwt3i0fjf7" popover=true}}
-      {{/carousel.slide}}
-      {{#carousel.slide
-        title="Video 3"
-      }}
-        {{malartu-video matcher="gwt3i0fjf7" popover=true}}
-      {{/carousel.slide}}
-    {{/malartu-carousel}}
-  {{/modal.section}}
-{{/malartu-modal}}
+  {{/malartu-footer-help}}
+{{/malartu-page}}
