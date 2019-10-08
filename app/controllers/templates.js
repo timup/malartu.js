@@ -142,7 +142,6 @@ export default Controller.extend({
         } else {
           if (dashboard) {
             self.transitionToRoute("dashboard/show", dashboard.sid);
-            // self.set("buildModalOpen", true);
           }
         }
       },

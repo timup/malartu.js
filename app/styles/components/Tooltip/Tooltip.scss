@@ -16,7 +16,7 @@ $content-max-width: rem(200px);
   user-select: none;
   pointer-events: none;
   position: absolute;
-  z-index: 2;
+  z-index: z-index(toast, $fixed-element-stacking-order);
   font-size: 14px;
   font-family: inherit;
   border-radius: border-radius();
