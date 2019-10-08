@@ -6,9 +6,12 @@
     "malartu-avatar"
     size="small"
     name=item.name
-    initials=(trim-string (if item.name item.name item.email) 0 1)
+    initials=(if userName
+      (first-letter-helper userName)
+      (first-letter-helper item.email)
+    )
   )
 }}
-  {{malartu-heading text=(if item.name item.name item.email) tagName="h3"}}
+  {{malartu-heading text=(if userName userName item.email) tagName="h3"}}
   {{malartu-caption text=item.email}}
 {{/malartu-resource-list/item}}

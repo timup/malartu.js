@@ -28,7 +28,10 @@
         {{#popover.activator}}
           <a href="#" class="settings hover">
             {{malartu-avatar
-              initials=(first-letter-helper user.user.first_name)
+              initials=(if user.user.first_name 
+                (first-letter-helper user.user.first_name)
+                (first-letter-helper user.user.email)
+              )
               name=user.user.first_name
               size="small"
               source=user.user.logo
