@@ -10,7 +10,7 @@ export default Component.extend({
       }
     });
     return activeIntegrations.some(integration => {
-      return self.get("integrations").includes(integration);
+      return self.get("item.integrations").includes(integration);
     });
   })
 });
