@@ -312,7 +312,7 @@ export default Component.extend({
     addSheet: function() {
       var sid = this.get("dashboard.sid");
       var params = {
-        object: { columns: [], rows: [], name: "", kind: "sheet" }
+        object: { columns: [], rows: [], name: "", kind: "sheet", display_increment: "year" }
       };
       this.get("ajax")
         .post("/i2/dashboards/" + sid + "/objects", params)

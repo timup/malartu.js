@@ -120,7 +120,12 @@ export default Component.extend({
     var name = this.object.name;
     var rows = [];
     // Push Columns
-    var names = this.object.columns.mapBy("name");
+    var names = [];
+    for (var z = 0; z < this.data.dates.length; z++) {
+      for (var y = 0; y < this.object.columns.length; y++) {
+        names.pushObject(this.object.columns[y].name);
+      }
+    }
     names.unshift("");
     rows.pushObject(names);
     for (var a = 0; a < this.object.rows.length; a++) {
@@ -128,22 +133,25 @@ export default Component.extend({
       var row = this.object.rows[a];
       // Add Row Name
       csvRow.pushObject(row.name);
-      for (var b = 0; b < this.object.columns.length; b++) {
-        var column = this.object.columns[b];
-        var cell = this.object.cells.filter(function(c) {
-          return c.row_id == row.id && c.column_id == column.id;
-        })[0];
-        if (cell) {
-          var cellData = this.data.cells.filter(function(c) {
-            return c.id == cell.id;
+      // Add Columns
+      for (var i = 0; i < this.data.dates.length; i++) {
+        for (var b = 0; b < this.object.columns.length; b++) {
+          var column = this.object.columns[b];
+          var cell = this.object.cells.filter(function(c) {
+            return c.row_id == row.id && c.column_id == column.id;
           })[0];
-          if (cellData && cellData.values.length > 0) {
-            csvRow.pushObject(cellData.values[0].value);
+          if (cell) {
+            var cellData = this.data.cells.filter(function(c) {
+              return c.id == cell.id;
+            })[0];
+            if (cellData && cellData.values.length > 0) {
+              csvRow.pushObject(cellData.values[i].value);
+            } else {
+              csvRow.pushObject("");
+            }
           } else {
             csvRow.pushObject("");
           }
-        } else {
-          csvRow.pushObject("");
         }
       }
       rows.pushObject(csvRow);

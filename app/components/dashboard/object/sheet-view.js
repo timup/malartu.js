@@ -5,6 +5,17 @@ export default Component.extend({
   data: computed("objectData", function() {
     return this.get("objectData");
   }),
+  increments: computed("objectData", function() {
+    var number = 1;
+    if(this.objectData && this.objectData.dates && this.objectData.dates.length > 0){
+      number = this.objectData.dates.length;
+    }
+    var increments = [];
+    for (var i = 0; i < number; i++) {
+      increments.pushObject(i);
+    }
+    return increments;
+  }),
   columnTotals: computed("objectData", "object.decimalPlaces", function() {
     var cells = this.object.cells;
     var totals = {};
