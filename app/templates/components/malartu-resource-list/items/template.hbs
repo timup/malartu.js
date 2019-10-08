@@ -1,4 +1,6 @@
-{{#malartu-card subdued=true}}
+{{#malartu-card 
+  subdued=(not hasRequiredSchedules)
+}}
   {{#malartu-resource-list/item
     itemId=item.id
     accessibilityLabel=accessibilityLabel
