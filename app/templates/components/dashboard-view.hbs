@@ -50,8 +50,9 @@
 
   <div class="actions hide-on-medium-and-down">
     {{#if (and (not-eq mode "edit") (view-helper "admin" view))}} <a href="#" class="action circle" {{action "togglePermissions"}}>{{fa-icon "users"}}</a>{{/if}}
-    {{#if (view-helper "write" view)}}<a href="#" class="action first" {{action "toggleMode"}}>{{if (eq mode "edit") "View" "Edit"}}</a><!--
-      -->{{#if (and (not-eq mode "edit") user.user.admin)}}<a href="#" class="action" {{action "savePdf"}}>{{fa-icon "download"}}</a>{{/if}}<!--
+    {{#if (view-helper "write" view)}}<a href="#" class="action first" {{action "toggleMode"}}>{{if (eq mode "edit") "View" "Edit"}}</a>{{/if}}<!--
+    -->{{#if (not-eq mode "edit")}}<a href="#" class="action" {{action "savePdf"}}>{{fa-icon "download"}}</a>{{/if}}<!--
+    -->{{#if (view-helper "write" view)}}<!--
       -->{{#if (and (eq mode "edit") (view-helper "write" user.account.view))}}<a href="#" class="action" {{action "copyDashboard"}}>{{fa-icon "copy"}}</a>{{/if}}<!--
       --><a href="#" class="action" {{action "snapshot"}}>{{fa-icon "camera"}}</a><!--
  -->{{/if}}<!--
