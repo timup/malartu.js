@@ -17,10 +17,12 @@
             source="domain-new_major_monotone" 
           }}
           {{#stack.item}}
-            {{#malartu-heading}}
-              {{item.name}}
-            {{/malartu-heading}}
-            {{malartu-caption text=(capitalize item.kind)}}
+            {{#malartu-text-style 
+              variation=(if hasRequiredSchedules "" "subdued")
+            }}
+              {{malartu-heading text=item.name}}
+              {{malartu-caption text=(capitalize item.kind)}}
+            {{/malartu-text-style}}
           {{/stack.item}}
 
           {{#if item.integrations}}
@@ -35,10 +37,10 @@
                   size="small"
                   name=(concat integration " thumbnail")
                 }}
-                  {{malartu-tooltip 
+                  {{!-- {{malartu-tooltip 
                     position="right"
                     text=(integration-display-name integration) 
-                  }}
+                  }} --}}
                 {{/malartu-thumbnail}}
               {{/each}}
             {{/malartu-stack}}
