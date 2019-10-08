@@ -60,7 +60,8 @@
         <option value="month" selected={{eq object.display_increment "month"}}>Month</option>
         <option value="quarter" selected={{eq object.display_increment "quarter"}}>Quarter</option>
         <option value="year" selected={{eq object.display_increment "year"}}>Year</option>
-        <option value="ttm" selected={{eq object.display_increment "ttm"}}>TTM</option>
+        {{#if (not-eq object.kind "sheet")}}<option value="ttm" selected={{eq object.display_increment "ttm"}}>TTM</option>{{/if}}
+        {{#if (eq object.kind "sheet")}}<option value="full" selected={{eq object.display_increment "full"}}>Entire Period</option>{{/if}}
       </select>
     {{/if}}
 
