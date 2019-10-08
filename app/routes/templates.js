@@ -12,7 +12,6 @@ export default Route.extend({
 
   schedulesTask: task(function*() {
     let schedules = yield this.store.findAll("schedule");
-    console.log(schedules);
     return schedules;
   }).cancelOn("deactivate"),
 

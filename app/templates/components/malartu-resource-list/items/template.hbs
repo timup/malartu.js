@@ -1,10 +1,10 @@
 {{#malartu-card 
   subdued=(not hasRequiredSchedules)
-}}
+}}  
   {{#malartu-resource-list/item
     itemId=item.id
     accessibilityLabel=accessibilityLabel
-    onClick=(action selectTemplate item.id) 
+    onClick=(transition-to "templates/show") 
   }}
     {{#malartu-layout as |layout| }}
       {{#layout.section}}
