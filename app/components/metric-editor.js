@@ -24,7 +24,7 @@ export default Component.extend({
 
   metricsAllowed: computed("editingMetric.function", function() {
     var func = this.get("editingMetric.function");
-    if (["avg", "cgr", "gain/loss", "-gain/loss", "sgr"].includes(func)) {
+    if (["avg", "bestfit", "cgr", "gain/loss", "-gain/loss", "sgr"].includes(func)) {
       return 1;
     } else if (["dso", "ma"].includes(func)) {
       return 2;
