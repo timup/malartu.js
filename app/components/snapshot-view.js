@@ -13,7 +13,11 @@ export default Component.extend({
       this.set("snapshot", response.snapshot);
       this.set("view", response.view);
       this.get("user").set("theme", response.theme);
-      set(this.user.customer, "subdomain", response.customer.subdomain);
+      if(this.user && this.user.customer){
+        set(this.user.customer, "subdomain", response.customer.subdomain);
+      }else{
+        set(this.user, "customer", response.customer);
+      }
       this.set("loaded", true);
     }, ()=> {
       this.set("loaded", true);
