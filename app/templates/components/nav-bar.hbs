@@ -1,7 +1,7 @@
 <nav class="navBar sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}">
   <a href="/dashboard" class="brand">
     {{#if (and user.customer.subdomain (gt user.customer.subdomain.length 1) (not-eq user.customer.subdomain "app"))}}
-      <img src="{{asset-helper integration=user.customer.subdomain}}" alt="">
+      {{malartu-url-image url=user.customer.subdomain_url}}
     {{else}}
       {{icons/malartu-logo height=45}}
     {{/if}}
@@ -28,7 +28,7 @@
         {{#popover.activator}}
           <a href="#" class="settings hover">
             {{malartu-avatar
-              initials=(if user.user.first_name 
+              initials=(if user.user.first_name
                 (first-letter-helper user.user.first_name)
                 (first-letter-helper user.user.email)
               )
@@ -46,7 +46,7 @@
 
         {{#popover.content}}
           {{malartu-action-list
-            sections=(if (media "isSmall") 
+            sections=(if (media "isSmall")
               (array
                 (hash
                   title=userDisplayName

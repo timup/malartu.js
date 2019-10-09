@@ -13,6 +13,7 @@ export default Component.extend({
       this.set("snapshot", response.snapshot);
       this.set("view", response.view);
       this.get("user").set("theme", response.theme);
+      set(this.user.customer, "subdomain", response.customer.subdomain);
       this.set("loaded", true);
     }, ()=> {
       this.set("loaded", true);
@@ -38,5 +39,10 @@ export default Component.extend({
       }, ()=> {
       });
     },
-  }
+  },
+  willDestroyElement: function() {
+    // this.get("user").set("theme", this.previous.theme);
+    // set(this.user.customer, "subdomain", this.previous.subdomain);
+    this.user.setUser();
+  },
 });

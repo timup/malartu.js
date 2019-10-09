@@ -48,28 +48,6 @@ export function assetHelper(params, hash) {
       return '/assets/images/zapier.png';
     case 'Malartu-U':
       return '/assets/images/Malartu-U.png';
-    case 'kervello':
-      return '/assets/images/kervello.png';
-    case 'neilspangler':
-      return '/assets/images/neilspangler.png';
-    case 'beanlogix':
-      return '/assets/images/beanlogix.png';
-    case 'naturalpathbookkeeping':
-      return '/assets/images/naturalpathbookkeeping.png';
-    case 'totallybooked':
-      return '/assets/images/totallybooked.png';
-    case 'peterfreuler':
-      return '/assets/images/peterfreuler.png';
-    case 'resultscfo':
-      return '/assets/images/resultscfo.png';
-    case 'targetthrb':
-      return '/assets/images/targetthrb.png';
-    case 'laxo':
-      return '/assets/images/laxo.png';
-    case 'spinemd':
-      return '/assets/images/vsi.png';
-    case 'nitneil':
-      return '/assets/images/nitneil.png';
   }
   return '';
 }
