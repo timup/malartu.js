@@ -21,10 +21,18 @@
               <option value="<" selected={{eq step.operator.name "<"}}> &lt;</option>
               <option value="<=" selected={{eq step.operator.name "<="}}> &le;</option>
             </select>
-            <div class="malartu-input in-line min" {{action "selectIfStepItem" i "compared"}} type="text" style="{{if (and (eq stepIndex i) (eq stepField "compared")) (concat "border: 1px solid " user.theme.html.primary)}}">
-              {{step.compared.name}}
+            {{#if (eq ifMetric.type "variable")}}
+              <input class="malartu-input" type="text" value="{{step.compared.name}}" disabled>
+            {{else}}
+              <div class="malartu-input in-line min" {{action "selectIfStepItem" i "compared"}} type="text" style="{{if (and (eq stepIndex i) (eq stepField "compared")) (concat "border: 1px solid " user.theme.html.primary)}}">
+                {{step.compared.name}}
+              </div>
+            {{/if}}
+
+            <div class="malartu-input in-line min" {{action "selectIfStepItem" i "return"}} type="text" style="{{if (and (eq stepIndex i) (eq stepField "return")) (concat "border: 1px solid " user.theme.html.primary)}}">
+              {{step.return.name}}
             </div>
-            <input class="malartu-input" type="number" value="{{step.return.name}}" onchange={{action (action "setStepField" i "return" "number") value="target.value"}} {{action "selectIfStepItem" i "return"}}>
+            <!-- <input class="malartu-input" type="number" value="{{step.return.name}}" onchange={{action (action "setStepField" i "return" "number") value="target.value"}} {{action "selectIfStepItem" i "return"}}> -->
             <a href="#" class="remove" {{action "removeStep" i}}>{{fa-icon "times"}}</a>
           </div>
         {{/each}}
@@ -97,7 +105,7 @@
       </div>
     {{/if}}
 
-    {{#if (or (not-eq editingMetric.function "if") (eq stepField "compared"))}}
+    {{#if (or (not-eq editingMetric.function "if") (eq stepField "compared") (eq stepField "return"))}}
       <div class="option">
         <a href="#" class="type" {{action "add" "number"}}>Numbers</a>
         {{#if (eq adding "number")}}
@@ -111,6 +119,12 @@
             </div>
           </div>
         {{/if}}
+      </div>
+    {{/if}}
+
+    {{#if (and (eq editingMetric.function "if") (eq stepField "metric"))}}
+      <div class="option">
+        <a href="#" class="type" {{action "addDate"}}>Date</a>
       </div>
     {{/if}}
   {{/if}}
@@ -137,7 +151,7 @@
     </div>
   {{/if}}
 
-  {{#if (or (not-eq editingMetric.function "if") (or (eq stepField "metric") (eq stepField "compared")))}}
+  {{#if (or (not-eq editingMetric.function "if") (or (eq stepField "metric") (eq stepField "compared") (eq stepField "return")))}}
     {{#if (lt editingMetric.formula.length metricsAllowed)}}
       {{dashboard/add-object
         steps=(array (hash name="Data" url="/i2/dashboard/elements/data"))

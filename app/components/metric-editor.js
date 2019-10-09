@@ -96,7 +96,7 @@ export default Component.extend({
       if (this.editingMetric.function && this.editingMetric.function == "if") {
         if (this.stepField == "metric") {
           this.set("ifMetric", metric);
-        } else if (this.stepField == "compared") {
+        } else if (this.stepField == "compared" || this.stepField == "return") {
           var step = this.ifSteps[this.stepIndex];
           set(step, this.stepField, metric);
         }
@@ -105,10 +105,22 @@ export default Component.extend({
       }
     },
 
+    addDate: function() {
+      if (this.editingMetric.function && this.editingMetric.function == "if") {
+        if (this.stepField == "metric") {
+          this.set("ifMetric", { type: "variable", name: "$date" });
+          for (var i = 0; i < this.ifSteps.length; i++) {
+            var step = this.ifSteps[i];
+            set(step, "compared", { type: "variable", name: "$today" });
+          }
+        }
+      }
+    },
+
     addNumber: function() {
       var number = document.getElementById("CMnumber").value;
       if (this.editingMetric.function && this.editingMetric.function == "if") {
-        if (this.stepField == "compared") {
+        if (this.stepField == "compared" || this.stepField == "return") {
           var step = this.ifSteps[this.stepIndex];
           set(step, this.stepField, { type: "number", name: number });
         }
@@ -156,9 +168,11 @@ export default Component.extend({
 
     // If Functions
     addStep: function() {
+      var compared = {};
+      if(this.ifMetric.type == "variable") { compared = {type: "variable", name: "$today"}; }
       this.ifSteps.pushObject({
         operator: { type: "operator", name: ">" },
-        compared: {},
+        compared: compared,
         return: {}
       });
     },
