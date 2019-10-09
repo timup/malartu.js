@@ -4,6 +4,21 @@
 }}
   {{#malartu-layout as |layout|}}
     {{#if (eq user.filter null)}}
+      {{! Customer Trial Ending}}
+      {{#if (and user.account.trial.on_trial (not user.account.client))}}
+        {{#layout.section fullWidth=true}}
+          {{#malartu-banner
+            status="warning"
+            action=(hash
+              text="Go to billing"
+              onAction=(transition-to "plan")
+            )
+          }}
+            Your trial ends in {{user.account.trial.in_words}}! To keep your boards and data sources active, setup your payment information in the billing section.
+          {{/malartu-banner}}
+        {{/layout.section}}
+      {{/if}}
+
       {{#layout.section fullWidth=true}}
         <div class="containerElement customerSettings">
           <div class="top" style="background-color: {{user.theme.html.primary}}">Settings</div>
@@ -64,10 +79,18 @@
             {{#malartu-card
               title=(concat "Current Plan: " model.plan.name)
               sectioned=false
-              headerActions=(array
-                (hash
-                  text="Update Credit Card"
-                  onAction=(action "toggleBilling")
+              headerActions=(if user.customer.trial.on_trial
+                (array
+                  (hash
+                    text="Continue to Billing"
+                    onAction=(transition-to "plan")
+                  )
+                )
+                (array
+                  (hash
+                    text="Update Credit Card"
+                    onAction=(action "toggleBilling")
+                  )
                 )
               )
               as |card|

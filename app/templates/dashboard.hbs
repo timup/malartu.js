@@ -6,6 +6,36 @@
     }}
       {{#if user.user.id}}
         {{#malartu-layout as |layout|}}
+          {{! Customer Trial Ending}}
+          {{#if (and user.account.trial.on_trial (not user.account.client))}}
+            {{#layout.section fullWidth=true}}
+              {{#malartu-banner
+                status="warning"
+                action=(hash
+                  text="Go to billing"
+                  onAction=(transition-to "plan")
+                )
+              }}
+                Your trial ends in {{user.account.trial.in_words}}! To keep your boards and data sources active, setup your payment information in the billing section.
+              {{/malartu-banner}}
+            {{/layout.section}}
+          {{/if}}
+
+          {{! Client Trial Ending}}
+          {{#if (and user.account.trial.on_trial user.account.client)}}
+            {{#layout.section fullWidth=true}}
+              {{#malartu-banner
+                action=(hash
+                  text="Update Details"
+                  onAction=(action "goTo")
+                )
+              }}
+                {{user.account.name}} trial ends in {{user.account.trial.in_words}}!
+              {{/malartu-banner}}
+            {{/layout.section}}
+          {{/if}}
+
+          {{! Upgrade banner}}
           {{#if limited}}
             {{#layout.section fullWidth=true}}
               {{#malartu-banner
