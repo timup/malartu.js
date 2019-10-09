@@ -9,6 +9,7 @@ export default Component.extend({
   bar: "schedule",
   loading: true,
   clientChange: observer("user.filter", "filter", function() {
+    this.set('filter', null);
     this.fetchSchedule();
   }),
   integrationName: computed("schedule.integration", function() {
