@@ -1,27 +1,29 @@
 <div class="malartuTable striped dynamic">
   <div class="tableFrozen">
-    <div class="malartuRow title">
-      <div class="malartuColumn"></div>
-    </div>
-    {{#if (gt increments.length 1)}}
+    {{#if (not object.hideLabels)}}
       <div class="malartuRow title">
         <div class="malartuColumn"></div>
       </div>
-    {{/if}}
-    {{#each object.rows as |row|}}
-      {{#if (not row.hidden)}}
-        <div class="malartuRow title bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}}">
-          <div class="malartuColumn smallScrollX align-{{row.nameAlignment}}">{{row.name}}</div>
+      {{#if (gt increments.length 1)}}
+        <div class="malartuRow title">
+          <div class="malartuColumn"></div>
         </div>
       {{/if}}
-    {{/each}}
+      {{#each object.rows as |row|}}
+        {{#if (not row.hidden)}}
+          <div class="malartuRow title bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}}">
+            <div class="malartuColumn smallScrollX align-{{row.nameAlignment}}">{{row.name}}</div>
+          </div>
+        {{/if}}
+      {{/each}}
+    {{/if}}
     {{#if object.columnTotals}}
       <div class="malartuRow columns{{max}} bold-true">
         <div class="malartuColumn {{if (gt max 1) "bordered-left"}}">TOTAL</div>
       </div>
     {{/if}}
   </div>
-  <div class="tableContent frozen smallScrollX">
+  <div class="tableContent {{if (not object.hideLabels) "frozen"}} smallScrollX">
     <div class="malartuRow header columns{{max}} align-{{object.alignment}}">
       {{#each increments as |i|}}
         {{#each object.columns as |column|}}
