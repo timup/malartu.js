@@ -1,59 +1,48 @@
-{{#malartu-resource-list/item
-  itemId=item.id
-  accessibilityLabel=accessibilityLabel
-  onClick=(action selectTemplate item.id) 
-}}
-  {{#malartu-layout as |layout| }}
-    {{#layout.section}}
-      {{#malartu-stack 
-        alignment="center" 
-        as |stack|
-      }}
-        {{malartu-icon 
-          color="indigo"
-          source="domain-new_major_monotone" 
-        }}
-        {{#stack.item}}
-          {{#malartu-heading}}
-            {{item.name}}
-          {{/malartu-heading}}
-          {{malartu-caption text=(capitalize item.kind)}}
-        {{/stack.item}}
-      {{/malartu-stack}}
-    {{/layout.section}}
-
-    {{#layout.section}}
-      <div class="Malartu-TemplateItem__details">
-        {{malartu-subheading text="Details"}}
-        {{#malartu-text-container}}
-          {{item.description}}
-        {{/malartu-text-container}}
-      </div>
-    {{/layout.section}}
-
-    {{#if item.integrations}}
-      {{#layout.section 
-        subdued=true
-      }}
+{{#malartu-card 
+  subdued=(not hasRequiredSchedules)
+}}  
+  {{#malartu-resource-list/item
+    itemId=item.id
+    accessibilityLabel=accessibilityLabel
+    onClick=(transition-to "templates/show") 
+  }}
+    {{#malartu-layout as |layout| }}
+      {{#layout.section}}
         {{#malartu-stack 
-          alignment="center"
-          spacing="tight"
+          alignment="center" 
           as |stack|
         }}
-          {{#malartu-text-style variation="subdued"}}
-            Uses metrics from:
-          {{/malartu-text-style}}
-          {{#each item.integrations as |integration| }}
-            {{#malartu-thumbnail
-              source=(asset-helper integration=integration)
-              size="small"
-              name=(concat integration " thumbnail")
+          {{malartu-icon 
+            color=(if hasRequiredSchedules "indigo" "inkLightest")
+            source="domain-new_major_monotone" 
+          }}
+          {{#stack.item}}
+            {{#malartu-text-style 
+              variation=(if hasRequiredSchedules "" "subdued")
             }}
-              {{malartu-tooltip text=(integration-display-name integration)}}
-            {{/malartu-thumbnail}}
-          {{/each}}
+              {{malartu-heading text=item.name}}
+              {{malartu-caption text=(capitalize item.kind)}}
+            {{/malartu-text-style}}
+          {{/stack.item}}
+
+          {{#if item.integrations}}
+            {{#malartu-stack 
+              alignment="center"
+              spacing="tight"
+              as |stack|
+            }}
+              {{#each item.integrations as |integration| }}
+                {{malartu-thumbnail
+                  source=(asset-helper integration=integration)
+                  size="small"
+                  name=(concat integration " thumbnail")
+                }}
+              {{/each}}
+            {{/malartu-stack}}
+          {{/if}}
         {{/malartu-stack}}
       {{/layout.section}}
-    {{/if}}
-  {{/malartu-layout}}
-{{/malartu-resource-list/item}}
+
+    {{/malartu-layout}}
+  {{/malartu-resource-list/item}}
+{{/malartu-card}}

@@ -2,9 +2,18 @@ import Route from "@ember/routing/route";
 import { task } from "ember-concurrency";
 
 export default Route.extend({
+
   model: function() {
-    return { templates: this.get("templatesTask").perform() };
+    return { 
+      templates: this.get("templatesTask").perform(),
+      schedules: this.get("schedulesTask").perform()
+    };
   },
+
+  schedulesTask: task(function*() {
+    let schedules = yield this.store.findAll("schedule");
+    return schedules;
+  }).cancelOn("deactivate"),
 
   templatesTask: task(function*() {
     let templates = yield this.store.findAll("template");

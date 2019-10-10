@@ -7,7 +7,7 @@ export default Component.extend({
   layout,
 
   /**
-   * The content to display inside the popover
+   * The content to display inside the tooltip
    *
    * @property text
    * @type {String}
@@ -17,7 +17,7 @@ export default Component.extend({
   text: null,
 
   /**
-   * Show or hide the Popover
+   * Show or hide the tooltip
    *
    * TODO: not implemented
    *
@@ -27,5 +27,15 @@ export default Component.extend({
    * @public
    */
   active: false,
+
+  /**
+   * The side on which to display the tooltip
+   *
+   * @property position
+   * @type {String}
+   * @default "top"
+   * @public
+   */
+  position: "top",
 
 });

@@ -1,6 +1,5 @@
 <div class="Malartu-Template">
   {{#if model.template.isRunning}}
-  {{!-- {{#if true}} --}}
     {{partial "templates/show/bones"}}
   {{else}}
     {{#malartu-page
@@ -13,20 +12,80 @@
       title=model.template.value.name
       separator=true
       primaryAction=(hash
-        disabled=true
+        disabled=(not hasRequiredSchedules)
+        loading=buildButtonLoading
         text="Use template"
-        onAction=(transition-to "dashboards")
+        onAction=(action "useTemplate")
       )
     }}
       {{#malartu-layout as |layout|}}
+        {{#if showErrors }}
+          {{#layout.section}}
+            {{#malartu-banner 
+              title="There was an issue building this template" 
+              status=errorState
+              onDismiss=(action "hideErrors")
+              action=(if showWarningAction 
+                (hash
+                  text="Check integrations"
+                  onAction=(transition-to "schedules")
+                )
+              )
+              secondaryAction=(if showWarningAction 
+                (hash
+                  text="Go to dashboard"
+                  onAction=(transition-to "dashboard/show" dashboard)
+                )
+              )
+            }}
+              {{#malartu-list as |list|}}
+                {{#each errorMessages as |message|}}
+                  {{#list.item}}
+                    {{message}}
+                  {{/list.item}}
+                {{/each}}
+              {{/malartu-list}}
+            {{/malartu-banner}}
+          {{/layout.section}}
+        {{/if}}
+
+        {{#unless hasRequiredSchedules}}
+          {{#layout.section}}
+            {{#malartu-banner 
+              title="You need more data to build this template."
+              status="info"
+              action=(hash
+                text="Activate integrations"
+                onAction=(transition-to "schedules")
+              )
+            }}
+              This template requires metrics from integrations that you do not have.  Activate additional integrations to use this template.
+            {{/malartu-banner}}
+          {{/layout.section}}
+        {{/unless}}
+
         {{#layout.section}}
           {{#malartu-card
-            title="Details"
-            sectioned=true
+            as |card|
           }}
-            {{#malartu-text-container}}
-              {{model.template.value.description}}
-            {{/malartu-text-container}}
+            {{#card.section title="Integrations"}}
+              {{#each model.template.value.integrations as |integration|}}
+                {{#malartu-thumbnail
+                  source=(asset-helper integration=integration)
+                  size="large"
+                  name=(concat integration " thumbnail")
+                }}
+                  {{malartu-tooltip 
+                    text=(integration-display-name integration) 
+                  }}
+                {{/malartu-thumbnail}}
+              {{/each}}
+            {{/card.section}}
+            {{#card.section title="Description"}}
+              {{#malartu-text-container}}
+                {{model.template.value.description}}
+              {{/malartu-text-container}}
+            {{/card.section}}
           {{/malartu-card}}
         {{/layout.section}}
       {{/malartu-layout}}
@@ -42,4 +101,50 @@
       {{/malartu-footer-help}}
     {{/malartu-page}}
   {{/if}}
+
+  {{#malartu-modal
+    sectioned=false
+    onClose=(action "closeModal")
+    open=buildModalOpen
+    primaryAction=(hash 
+      disabled=(not templateBuildSuccess)
+      text="Go to dashboard" 
+      onAction=(if dashboard (transition-to "dashboard/show" dashboard.sid) (transition-to "dashboard"))
+    )
+    title="Your template is being built"
+    as |modal|
+  }}
+    {{#modal.section}}
+      {{#malartu-banner
+        title=(if templateBuildSuccess
+          "Your template is ready to rock."
+          "We are collecting the data necessary to build your template."
+        )
+        status=(if templateBuildSuccess "success" "warning")
+        icon=(if templateBuildSuccess "circle-tick_major_twotone" "clock_major_twotone")
+      }}
+        {{#unless templateBuildSuccess}}
+          Take this time to learn the basic functionality of Malartu.
+        {{/unless}}
+      {{/malartu-banner}}
+      <br>
+      {{#malartu-carousel as |carousel|}}
+        {{#carousel.slide
+          title="Edit a board"
+        }}
+          {{malartu-video matcher="1zz93odwy6"}}
+        {{/carousel.slide}}
+        {{#carousel.slide
+          title="Custom metrics"
+        }}
+          {{malartu-video matcher="jbak96xeq1"}}
+        {{/carousel.slide}}
+        {{#carousel.slide
+          title="Add a new user"
+        }}
+          {{malartu-video matcher="vhqdf4quqs"}}
+        {{/carousel.slide}}
+      {{/malartu-carousel}}
+    {{/modal.section}}
+  {{/malartu-modal}}
 </div>
