@@ -63,6 +63,11 @@ Router.map(function() {
 Router.reopen({
   didTransition() {
     this.url.reloaded();
+    var hsq = window._hsq;
+    if(hsq){
+      hsq.push(['setPath', window.location.pathname + window.location.search]);
+      hsq.push(['trackPageView']);
+    }
   }
 });
 
