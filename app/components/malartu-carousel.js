@@ -43,8 +43,12 @@ export default Component.extend({
 
     return {
       autoHeight: true,
+      grabCursor: true,
+      // allowTouchMove: false,
       navigation: navigationOptions,
       pagination: paginationOptions,
+      
+
     };
   })
 });

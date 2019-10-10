@@ -105,7 +105,7 @@
   {{#malartu-modal
     sectioned=false
     onClose=(action "closeModal")
-    open=buildModalOpen
+    open=true
     primaryAction=(hash 
       disabled=(not templateBuildSuccess)
       text="Go to dashboard" 
@@ -130,19 +130,19 @@
       <br>
       {{#malartu-carousel as |carousel|}}
         {{#carousel.slide
-          title="Video 1"
+          title="Edit a board"
         }}
-          {{malartu-video matcher="gwt3i0fjf7" popover=true}}
+          {{malartu-video matcher="1zz93odwy6"}}
         {{/carousel.slide}}
         {{#carousel.slide
-          title="Video 2"
+          title="Custom metrics"
         }}
-          {{malartu-video matcher="gwt3i0fjf7" popover=true}}
+          {{malartu-video matcher="jbak96xeq1"}}
         {{/carousel.slide}}
         {{#carousel.slide
-          title="Video 3"
+          title="Add a new user"
         }}
-          {{malartu-video matcher="gwt3i0fjf7" popover=true}}
+          {{malartu-video matcher="vhqdf4quqs"}}
         {{/carousel.slide}}
       {{/malartu-carousel}}
     {{/modal.section}}

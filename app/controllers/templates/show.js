@@ -143,7 +143,6 @@ export default Controller.extend({
   templateBuildTask: task(function*(template) {
     let self = this;
     while (!self.templateBuildSuccess && self.templateStatusCode === 424) {
-      console.log('template build task')
       yield template.build(self.userFilter).then(
         function(response) {
           self.set("templateBuildSuccess", true);
@@ -155,7 +154,6 @@ export default Controller.extend({
         },
         function(error) {
           if (error instanceof TemplateBuildError) {
-            console.log("building template: " + new Date().toLocaleString());
             return self.set("buildModalOpen", true);
           } else {
             self.set("templateStsatusCode", 500);
