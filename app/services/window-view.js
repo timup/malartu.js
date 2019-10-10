@@ -18,7 +18,7 @@ export default Service.extend({
     }
 
     if (this.sideNav === "close") {
-      return "closed"
+      return "closed";
     }
 
     if(this.router.currentRoute.name == "setup"){

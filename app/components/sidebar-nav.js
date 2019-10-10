@@ -45,12 +45,12 @@ export default Component.extend({
       this.url.setParam("pop", value);
     },
     stop: function() { },
-  },
-  toggleMobileNav() {
-    if (this.sideNavOpen) {
-      this.windowView.close("sidebarNav");
-    } else {
-      this.windowView.open("sidebarNav");
+    toggleMobileNav() {
+      if (this.sideNavOpen) {
+        this.windowView.close("sidebarNav");
+      } else {
+        this.windowView.open("sidebarNav");
+      }
     }
-  }
+  },
 });

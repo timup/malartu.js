@@ -82,7 +82,6 @@
         {{#link-to "grouping" class="hover link"}}{{fa-icon "layer-group"}} &nbsp; Grouping{{/link-to}}
 
 
-<<<<<<< HEAD
         {{#if (view-helper "admin" user.account.view)}}
           <a class="hover link dropdown" onclick={{action "handleSettingsClick"}}>
             {{#malartu-stack
@@ -105,29 +104,6 @@
             {{#link-to "goals" class="hover link sub-link"}}Alerts & Goals{{/link-to}}
           {{/malartu-collapsible}}
         {{/if}}
-=======
-        <a class="hover link dropdown" onclick={{action "handleSettingsClick"}}>
-          {{#malartu-stack
-            alignment="center"
-            distribution="equalSpacing"
-            as |stack|
-          }}
-            {{#stack.item}}
-              {{fa-icon "cog"}}
-              &nbsp; Admin
-            {{/stack.item}}
-            {{fa-icon "caret-down" class="rotatable"}}
-          {{/malartu-stack}}
-        </a>
-        {{#malartu-collapsible
-          open=settingsMenuOpen
-        }}
-          {{#link-to "settings" class="hover link sub-link"}}Settings{{/link-to}}
-          {{#link-to "team" class="hover link sub-link"}}Team{{/link-to}}
-          {{#link-to "goals" class="hover link sub-link"}}Alerts & Goals{{/link-to}}
-        {{/malartu-collapsible}}
->>>>>>> a60838a... Onboarding
-
       {{/if}}
     </div>
   </div>

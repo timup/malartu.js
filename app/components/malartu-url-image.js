@@ -29,7 +29,6 @@ export default Component.extend({
 
   data: computed("url", function() {
     if(this.url){
-      console.log(this.get("dataTask").perform(this.url));
       return this.get("dataTask").perform(this.url);
     }
   }),
