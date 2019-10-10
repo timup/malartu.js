@@ -105,7 +105,7 @@
   {{#malartu-modal
     sectioned=false
     onClose=(action "closeModal")
-    open=true
+    open=buildModalOpen
     primaryAction=(hash 
       disabled=(not templateBuildSuccess)
       text="Go to dashboard" 
