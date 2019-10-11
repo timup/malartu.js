@@ -1,8 +1,13 @@
 {{#malartu-page
-  title=title
   fullWidth=true
 }}
-  <p>{{description}}</p>
-
-  <button {{action "send" callToAction}} class="mbtn green spaced">{{callToAction}}</button>
+  {{malartu-empty-state
+    heading=title
+    image="/assets/images/empty-state/questions.svg"
+    text=description
+    action=(hash
+      text=callToAction
+      onAction=(action "send" callToAction)
+    )
+  }}
 {{/malartu-page}}
