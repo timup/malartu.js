@@ -78,6 +78,10 @@
                   text="Export to CSV"
                   onAction=(action "export")
                 )
+                (hash
+                  text="Set goals"
+                  onAction=(transition-to "goals" (query-params chartId=object.id dashboardSid=dashboard.sid))
+                )
               )
             }}
           </div>

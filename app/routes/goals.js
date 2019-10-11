@@ -10,14 +10,15 @@ export default Route.extend(notLoggedIn, {
   model: function() {
     return {goals: this.get("goalsTask").perform()}
   },
-  
+
   afterModel: function(model, transition) {
     // TODO - capture transition params from link-to routes
     //
-    // var params = transition.queryParams;
-    // if (params.sid && params.dashboard) {
-    //   this.controllerFor("goals").addGoalsFrom(params.sid, params.dashboard);
-    // }
+    let { chartId, dashboardSid } = transition.to.queryParams;
+
+    if (chartId && dashboardSid) {
+      this.controllerFor("goals").addGoalsFrom(chartId, dashboardSid);
+    }
     // if (params.from) {
     //   this.controllerFor("goals").set("from", params.from);
     // }
