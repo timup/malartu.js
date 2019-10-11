@@ -1,9 +1,10 @@
 import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
-import { observer } from '@ember/object';
+import { computed, observer } from '@ember/object';
 
 export default Controller.extend({
   ajax: service(),
+  dashboards: service(),
   router: service(),
   url: service(),
   user: service(),
@@ -16,6 +17,21 @@ export default Controller.extend({
       this.set("limited", false);
     });
   }),
+  filteredDashboards: computed(
+    "dashboards.dashboards.@each",
+    "searchValue",
+    function() {
+      let self = this;
+      let dashboards = self.dashboards.shared;
+      if (self.searchValue) {
+        let query = self.searchValue.toLowerCase();
+        return dashboards.filter(function(dashboard) {
+          return dashboard.name.toLowerCase().includes(query);
+        });
+      }
+      return dashboards;
+    }
+  ),
   actions: {
     goTo() {
       if(this.user.customer.plan.client){
@@ -31,6 +47,16 @@ export default Controller.extend({
     },
     setParam: function(value) {
       this.url.setParam("pop", value);
+    },
+    filterDashboards(query) {
+      if (query.length > 2) {
+        this.set("searchValue", query);
+      } else {
+        if (query === "") {
+          this.set("searchValue", query);
+        }
+        return;
+      }
     }
   }
 });

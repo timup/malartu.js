@@ -6,18 +6,17 @@
       {{#link-to "dashboard" class="hover link"}}{{fa-icon "home"}} &nbsp; Home{{/link-to}}
 
       <div class="group">
-
-        {{#malartu-subheading tagName="h4" class="group-title"}}
-          Boards <a href="#" {{action "createDashboard"}} class="hover">{{fa-icon "plus-circle"}}</a>
-        {{/malartu-subheading}}
-        <div class="divider"></div>
-        <div class="group-scroll {{if (gte dashboards.owned.length 5) "inset" ""}}">
-          {{#each dashboards.owned as |dashboard|}}
-            {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
-          {{/each}}
-        </div>
-
-
+        {{#if user.customer.id}}
+          {{#malartu-subheading tagName="h4" class="group-title"}}
+            Boards <a href="#" {{action "createDashboard"}} class="hover">{{fa-icon "plus-circle"}}</a>
+          {{/malartu-subheading}}
+          <div class="divider"></div>
+          <div class="group-scroll {{if (gte dashboards.owned.length 5) "inset" ""}}">
+            {{#each dashboards.owned as |dashboard|}}
+              {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
+            {{/each}}
+          </div>
+        {{/if}}
         {{#if (gt dashboards.shared.length 0)}}
           {{#malartu-subheading tagName="h4" class="group-title"}}
             Shared with Me

@@ -14,11 +14,16 @@ export default Component.extend({
 
   classNameBindings: [
     "sideNavOpen:Malartu-SideNav--open",
-    "sideNavOpen::Malartu-SideNav--closed"
+    "sideNavOpen::Malartu-SideNav--closed",
+    "sideSubNavOpen:Malartu-SideSubNav--open",
+    "sideSubNavOpen::Malartu-SideSubNav--closed",
   ],
 
   sideNavOpen: computed("sideNav", function() {
     return this.sideNav === "open" ? true : false;
+  }),
+  sideSubNavOpen: computed("windowView.sidebarSubNav", function() {
+    return this.windowView.sidebarSubNav === "open" ? true : false;
   }),
 
   didInsertElement: function() {

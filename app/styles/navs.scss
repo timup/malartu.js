@@ -193,10 +193,12 @@ body.dragging-element nav.navBar {
 .Malartu-SideNav {
   min-height: 100vh;
   position: fixed;
-  width: calc(#{$subNavWidth} + #{$sidebarWidth});
+  width: $sidebarWidth;
   z-index: z-index(nav, $fixed-element-stacking-order);
 
-
+  &.Malartu-SideSubNav--open {
+    width: calc(#{$subNavWidth} + #{$sidebarWidth});
+  }
 
   @media #{$small-and-down} {
     &.Malartu-SideNav--open {

@@ -1,0 +1,45 @@
+{{#malartu-skeleton-page
+  title=""
+}}
+  {{#malartu-layout as |layout|}}
+    {{#layout.section oneHalf=true}}
+      {{#each (array 1) as |index|}}
+        {{#malartu-card
+          as |card|
+        }}
+          {{#card.section}}
+            {{#malartu-stack
+              alignment="top"
+              as |stack|
+            }}
+              {{malartu-skeleton-thumbnail size="large"}}
+              {{#stack.item fill=true}}
+                {{malartu-skeleton-body-text lines=8}}
+              {{/stack.item}}
+            {{/malartu-stack}}
+          {{/card.section}}
+        {{/malartu-card}}
+      {{/each}}
+    {{/layout.section}}
+
+    {{#layout.section oneHalf=true}}
+      {{#each (array 1) as |index|}}
+        {{#malartu-card
+          as |card|
+        }}
+          {{#card.section}}
+            {{#malartu-stack
+              alignment="top"
+              as |stack|
+            }}
+              {{#stack.item fill=true}}
+              {{malartu-skeleton-body-text lines=8}}
+
+              {{/stack.item}}
+            {{/malartu-stack}}
+          {{/card.section}}
+        {{/malartu-card}}
+      {{/each}}
+    {{/layout.section}}
+  {{/malartu-layout}}
+{{/malartu-skeleton-page}}
