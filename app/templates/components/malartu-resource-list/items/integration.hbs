@@ -1,7 +1,7 @@
 {{#malartu-card subdued=(not item.integrated)}}
   {{#malartu-resource-list/item
     itemId=item.uid
-    onClick=(if item.integrated (transition-to "schedules/show") (action "returnNull"))
+    onClick=(if item.integrated (action "moveToSchedule" item.uid) (action "returnNull"))
     media=(component
       "malartu-thumbnail"
       source=(asset-helper integration=item.uid)
@@ -17,9 +17,9 @@
       )
     )
   }}
-    {{#malartu-stack 
-      alignment="center" 
-      distribution="equalSpacing" 
+    {{#malartu-stack
+      alignment="center"
+      distribution="equalSpacing"
       as |stack|
     }}
       {{#stack.item}}

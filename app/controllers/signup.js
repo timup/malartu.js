@@ -40,8 +40,10 @@ export default Controller.extend({
         this.get("user").logIn(response.user);
         if(this.get("to")){
           this.transitionToRoute(this.get("to"));
-        }else{
+        }else if(response.user.customer_id){
           this.transitionToRoute("dashboard");
+        }else{
+          this.transitionToRoute("setup");
         }
       }, (e)=> {
         this.get('toast').toast({response: e});

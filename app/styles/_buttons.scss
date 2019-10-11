@@ -22,7 +22,7 @@
   &.spaced { margin: 24px 0px; }
 
   &:disabled {
-    background-color: $lightgray;
+    background-color: $lightgray !important;
     &:hover { opacity: 1; cursor: not-allowed;}
   }
 }

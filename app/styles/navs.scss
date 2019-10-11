@@ -21,7 +21,7 @@ nav.navBar {
     &.sidebarNav-open,
     &.sidebarNav-close {
       left: 0;
-      width: 100vw;
+      width: 100%;
     }
   }
 
@@ -36,7 +36,7 @@ nav.navBar {
       width: 100px;
       g path.colored { fill: $lightgray; }
     }
-    
+
     img {
       width: 100px;
       height: $topNavHeight;
@@ -90,7 +90,7 @@ nav.navBar {
 
       &.notifications {
         position: relative;
-        
+
         .count {
           position: absolute;
           top: 10px;
@@ -193,8 +193,12 @@ body.dragging-element nav.navBar {
 .Malartu-SideNav {
   min-height: 100vh;
   position: fixed;
-  width: calc(#{$subNavWidth} + #{$sidebarWidth});
+  width: $sidebarWidth;
   z-index: z-index(nav, $fixed-element-stacking-order);
+
+  &.Malartu-SideSubNav--open {
+    width: calc(#{$subNavWidth} + #{$sidebarWidth});
+  }
 
   @media #{$small-and-down} {
     &.Malartu-SideNav--open {
@@ -218,7 +222,7 @@ body.dragging-element nav.navBar {
     background-color: $lightgray;
     overflow: visible;
     z-index: $zindex1;
-  
+
     a.accountIcon {
       display: block;
       margin: 15px auto;
@@ -234,7 +238,8 @@ body.dragging-element nav.navBar {
       box-shadow: $mdepth-4;
       position: relative;
       opacity: 0.5;
-  
+
+      &.noOpacity { opacity: 1; }
       &.active {
         opacity: 1;
         &:after {
@@ -270,36 +275,36 @@ body.dragging-element nav.navBar {
     background-color: $lightergray;
     padding: 0px 0px 5px 0px;
     overflow-y: auto;
-  
+
     .group-nav {
       max-height: 350px;
       margin-bottom: 1.5rem;
     }
-  
+
     .group {
       margin-top: 1rem;
       margin-bottom: 1.5rem;
-  
+
       .group-title {
         color: color('ink', 'light');
-  
+
         &:hover {
           color: color('ink');
         }
       }
-  
+
       .divider {
         border-bottom: border();
       }
-  
+
       .group-scroll {
         max-height: 160px;
         overflow: auto;
-  
+
         &.inset {
           box-shadow: inset 0 -5px 30px -35px color('ink');
         }
-  
+
         // Adds a persistent macos style scrollbar
         //
         // &::-webkit-scrollbar {
@@ -313,7 +318,7 @@ body.dragging-element nav.navBar {
         // }
       }
     }
-  
+
     h3 {
       white-space: nowrap;
       overflow-x: auto;
@@ -341,36 +346,36 @@ body.dragging-element nav.navBar {
         color: $gray;
       }
     }
-  
+
     .link {
       display: block;
       padding: 8px 15px;
       min-height: 15px;
       color: $gray;
       font-size: 14px;
-  
+
       &.sub-link {
         padding-left: 3rem;
         &:last-child {
           margin-bottom: 0.5rem;
         }
       }
-  
+
       &.dropdown {
         padding: 8px 0px;
-  
+
         .Malartu-Stack {
           margin-left: auto;
           padding-right: 15px;
         }
       }
-  
+
       svg.rotated {
         transform: rotate(180deg);
         transition: transform easing() duration('fast');
       }
     }
-  
+
     &.cartoon {
       .topBar {
         border-radius: $borderRadius;
@@ -379,7 +384,7 @@ body.dragging-element nav.navBar {
         height: 15px;
         background-color: $lightgray;
       }
-  
+
       .bar {
         border-radius: $borderRadius;
         margin: 5px 10px;
@@ -414,5 +419,5 @@ body.dragging-element nav.navBar {
       }
     }
   }
-  
+
 }

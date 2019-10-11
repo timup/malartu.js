@@ -25,6 +25,7 @@ module.exports = function(defaults) {
   app.import('vendor/mousetrap.min.js');
   app.import('vendor/pikaday.min.js');
   app.import("node_modules/sortablejs/Sortable.min.js");
+  app.import("node_modules/shepherd.js/dist/js/shepherd.min.js");
 
   // Use `app.import` to add additional libraries to the generated
   // output files.

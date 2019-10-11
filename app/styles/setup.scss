@@ -1,0 +1,46 @@
+$width: 400px;
+.setup {
+  height: 100vh;
+  position: relative;
+  .form {
+    width: $width;
+    padding: spacing(extra-loose) spacing(base);
+    margin: 0;
+    background-color: white;
+    height: 100vh;
+    overflow-y: auto;
+    padding-bottom: calc(2 * #{spacing(extra-loose)});
+    .questions {
+      margin: spacing(base-tight) 0px;
+      input.malartu-input {
+        margin: spacing(extra-tight) 0px;
+      }
+    }
+    button { float: right; }
+    @media #{$small-and-down} {
+      width: 100%;
+    }
+  }
+
+  .fill {
+    @media #{$small-and-down} {
+      display: none;
+    }
+    position: absolute;
+    left: $width;
+    padding: 10%;
+    height: 100vh;
+    width: calc(100% - $width);
+    .Malartu-DisplayText {
+      margin-bottom: spacing(base);
+    }
+    overflow: hidden;
+    img.Malartu-Image {
+      position: absolute;
+      z-index: -10;
+      width: 400px;
+      right: -40px;
+      bottom: 40px;
+    }
+  }
+}

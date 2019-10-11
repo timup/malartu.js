@@ -5,6 +5,7 @@ export default Component.extend({
   ajax: service(),
   dashboards: service(),
   router: service(),
+  url: service(),
   user: service(),
 
   dataMenuOpen: false,

@@ -1,10 +1,12 @@
 import EmberRouter from "@ember/routing/router";
 import RouterScroll from "ember-router-scroll";
 import config from "./config/environment";
+import { inject as service } from '@ember/service';
 
 const Router = EmberRouter.extend(RouterScroll, {
   location: config.locationType,
-  rootURL: config.rootURL
+  rootURL: config.rootURL,
+  url: service()
 });
 
 Router.map(function() {
@@ -55,6 +57,18 @@ Router.map(function() {
   this.route("user", function() {
     this.route("settings");
   });
+  this.route('setup');
+});
+
+Router.reopen({
+  didTransition() {
+    this.url.reloaded();
+    var hsq = window._hsq;
+    if(hsq){
+      hsq.push(['setPath', window.location.pathname + window.location.search]);
+      hsq.push(['trackPageView']);
+    }
+  }
 });
 
 export default Router;
