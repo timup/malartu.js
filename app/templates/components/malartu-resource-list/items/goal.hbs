@@ -1,13 +1,7 @@
 {{#malartu-resource-list/item
   itemId=itemId
-  url=item.url
   accessibilityLabel=accessibilityLabel
-  shortcutActions= (array
-    (hash
-      text="Edit"
-      onAction=(action "edit" item.id)
-    )
-  )
+  onClick=(action "edit" item.id)
 }}
   {{#malartu-stack alignment="top" distribution="fillEvenly" spacing="loose" as |stack|}}
 
@@ -23,7 +17,7 @@
     {{#stack.item}}
       {{#malartu-stack vertical=true spacing="extraTight"}}
         {{malartu-subheading text="Previous"}}
-        {{malartu-text-style text=previous variation=previousSign}}
+        {{malartu-text-style text=previousValue variation=previousSign}}
       {{/malartu-stack}}
     {{/stack.item}}
 

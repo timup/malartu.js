@@ -7,10 +7,6 @@ export default Controller.extend({
   
   emptyGoalsImage,
 
-  goals: computed("model", function() {
-    return this.model;
-  }),
-
   actions: {
     backToDashboard(dashboardId) {
       this.transitionToRoute("dashboard/show", dashboardId);

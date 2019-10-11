@@ -13,21 +13,22 @@
         icon="clock_minor"
         text="Edit alert schedule"
         onAction=(transition-to "goals.alerts/schedule")
-        disabled=(not goals)
+        disabled=(not model.goals.value)
       )
     )
   }}
     {{#malartu-layout as |layout|}}
       {{#layout.section}}
-        {{#if goals}}
+        {{#if (or model.goals.isRunning model.goals.value)}}
           {{#malartu-card}}
             {{malartu-resource-list
               resourceName=(hash
                 singular="goal"
                 plural="goals"
               )
-              items=goals
+              items=model.goals.value
               itemComponent="malartu-resource-list/items/goal"
+              loading=model.goals.isRunning
               selectedItems=selectedItems
               onSelectionChange=(action (mut selectedItems))
               promotedBulkActions=(array

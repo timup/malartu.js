@@ -10,18 +10,12 @@ export default Component.extend({
 
   // `item` and `itemId` will be passed in by `malartu-resource-list`.
   item: null,
+
   itemId: null,
 
   accessibilityLabel: computed("item.name", function() {
     return `View details for ${this.get("item.name")}`;
   }).readOnly(),
-
-  previous: computed("item", function() {
-    // const goal = this.store.query("goal", { filter: { rid: this.item.rid } });
-    // return goal.previousValue
-
-    return 12345
-  }),
 
   previousSign: computed("previous", function() {
     if (this.operator === 'greater') {
@@ -37,6 +31,10 @@ export default Component.extend({
        return 'negative'
       }
     }
+  }),
+
+  previousValue: computed("item.previousValue", function() {
+    return this.get("item.previousValue") ? this.get("item.previousValue") : "-"
   }),
 
   operator: computed('item.operator', function() {
