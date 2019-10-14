@@ -92,7 +92,6 @@
   {{/if}}
 </div>
 
-
 {{#malartu-visually-hidden}}
   <div class="dashboardView print" id="dashboardView">
     <div class="Malartu-DashboardCoverPage" id="coverView">
@@ -120,7 +119,7 @@
       </div>
     </div>
     {{#if loaded}}
-      <div class="objectGrid" id="objectGrid-print">
+      <div class="objectGrid clearfix" id="objectGrid-print">
         {{#each dashboard.objects as |object index| ~}}<!--
       -->{{dashboard/object-view
             index=index

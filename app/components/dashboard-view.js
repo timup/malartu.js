@@ -525,6 +525,9 @@ export default Component.extend({
     let pdfScale =
       pdfScaleRatio < 0.5 ? 0.5 : pdfScaleRatio > 1 ? 1 : pdfScaleRatio;
 
+    console.log("dashboard height:", dashboard.clientHeight);
+    console.log("pages:", pages);
+    console.log("pdf scale ratio:", pdfScaleRatio);
     let options = {
       margin: [0.5, 0.375, 0.5, 0.375],
       filename: `${self.dashboard.name} - ${self.user.account.name}.pdf`,
