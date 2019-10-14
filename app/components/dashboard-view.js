@@ -8,6 +8,8 @@ import moment from "moment";
 import Trianglify from "trianglify";
 
 const pdfDownload = "/assets/images/download.svg";
+const pdfPageHeight = 1632;
+const pdfPageWidth = 2112;
 
 export default Component.extend({
   ajax: service(),
@@ -37,6 +39,10 @@ export default Component.extend({
   loaded: false,
 
   pdfDownload,
+
+  pdfPageHeight,
+
+  pdfPageWidth,
 
   pdfProgress: 0,
 
@@ -106,13 +112,13 @@ export default Component.extend({
   }),
 
   theme: computed("user.theme", function() {
-    if(this.user && this.user.theme){
+    if (this.user && this.user.theme) {
       return {
         primary: this.user.theme.primary || "5d9d3c",
         secondary: this.user.theme.secondary || "88bf4a",
         tertiary: this.user.theme.tertiary || null
       };
-    }else{
+    } else {
       return {
         primary: "5d9d3c",
         secondary: "88bf4a",
@@ -312,7 +318,13 @@ export default Component.extend({
     addSheet: function() {
       var sid = this.get("dashboard.sid");
       var params = {
-        object: { columns: [], rows: [], name: "", kind: "sheet", display_increment: "year" }
+        object: {
+          columns: [],
+          rows: [],
+          name: "",
+          kind: "sheet",
+          display_increment: "year"
+        }
       };
       this.get("ajax")
         .post("/i2/dashboards/" + sid + "/objects", params)
@@ -375,15 +387,20 @@ export default Component.extend({
     },
     copyDashboard: function() {
       var sid = this.get("dashboard.sid");
-      this.get("ajax").post("/i2/dashboards/" + sid +"/copy").then((response) => {
-        this.get("dashboards").add(response.dashboard);
-        this.get("router").transitionTo(
-          "dashboard/show",
-          response.dashboard.sid
+      this.get("ajax")
+        .post("/i2/dashboards/" + sid + "/copy")
+        .then(
+          response => {
+            this.get("dashboards").add(response.dashboard);
+            this.get("router").transitionTo(
+              "dashboard/show",
+              response.dashboard.sid
+            );
+          },
+          e => {
+            this.get("toast").toast({ response: e });
+          }
         );
-      }, (e) => {
-        this.get('toast').toast({response: e});
-      })
     },
 
     delete: function() {
@@ -503,6 +520,14 @@ export default Component.extend({
     let self = this;
     this.set("showPdfModal", true);
     let dashboard = document.getElementById("dashboardView");
+    let pages = Math.ceil(dashboard.clientHeight / this.pdfPageHeight);
+    let pdfScaleRatio = 8 / pages;
+    let pdfScale =
+      pdfScaleRatio < 0.5 ? 0.5 : pdfScaleRatio > 1 ? 1 : pdfScaleRatio;
+
+    console.log("dashboard height:", dashboard.clientHeight);
+    console.log("pages:", pages);
+    console.log("pdf scale ratio:", pdfScaleRatio);
     let options = {
       margin: [0.5, 0.375, 0.5, 0.375],
       filename: `${self.dashboard.name} - ${self.user.account.name}.pdf`,
@@ -510,7 +535,12 @@ export default Component.extend({
         mode: ["legacy"]
       },
       image: { type: "jpeg" },
-      html2canvas: { useCORS: true, width: 2112 },
+      html2canvas: {
+        useCORS: true,
+        width: this.pdfPageWidth,
+        // height: this.pdfPageHeight,
+        scale: pdfScale
+      },
       jsPDF: {
         unit: "in",
         format: "letter",
