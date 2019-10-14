@@ -79,7 +79,7 @@ export default Component.extend({
   },
 
   exportCSV: function() {
-    var name = this.object.name;
+    var name = this.object.name || "Undefined";
     var rows = [];
     var dates = [];
     for (var a = 0; a < this.data.dates.length; a++) {
@@ -93,7 +93,7 @@ export default Component.extend({
       var data = this.data.rows.filter(function(r) {
         return r.id == row.id;
       })[0];
-      rowData.pushObject(row.name);
+      rowData.pushObject("\"" + row.name + "\"");
       for (var j = 0; j < data.values.length; j++) {
         var value = data.values[j];
         rowData.pushObject(value.value);
