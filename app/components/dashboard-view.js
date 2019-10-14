@@ -522,8 +522,7 @@ export default Component.extend({
     let dashboard = document.getElementById("dashboardView");
     let pages = Math.ceil(dashboard.clientHeight / this.pdfPageHeight);
     let pdfScaleRatio = 8 / pages;
-    let pdfScale =
-      pdfScaleRatio < 0.5 ? 0.5 : pdfScaleRatio > 1 ? 1 : pdfScaleRatio;
+    let pdfScale = pdfScaleRatio < 0.5 ? 0.5 : pdfScaleRatio > 1 ? 1 : 0.5;
 
     console.log("dashboard height:", dashboard.clientHeight);
     console.log("pages:", pages);
