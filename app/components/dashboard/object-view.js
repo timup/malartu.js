@@ -5,6 +5,8 @@ import { inject as service } from "@ember/service";
 export default Component.extend({
   ajax: service(),
 
+  dateDisplay: service(),
+
   user: service(),
 
   tagName: "",
@@ -117,7 +119,7 @@ export default Component.extend({
   },
 
   exportSheetCSV: function() {
-    var name = this.object.name;
+    var name = this.object.name || "Undefined";
     var rows = [];
     // Push Columns
     var names = [];
@@ -126,32 +128,78 @@ export default Component.extend({
         names.pushObject(this.object.columns[y].name);
       }
     }
+    // Row Totals
+    if(this.object.rowTotals){
+      // Multi Period Row per Column total
+      if(this.data.dates.length > 1) {
+        for (var y = 0; y < this.object.columns.length; y++) {
+          names.pushObject(this.object.columns[y].name + " Total");
+        }
+      }
+    }
     names.unshift("");
     rows.pushObject(names);
+    // Add in Dates for Multi-Period Sheets
+    if(this.data.dates.length > 1) {
+      var dates = [""];
+      for (var x = 0; x < this.data.dates.length; x++) {
+        for (var w = 0; w < this.object.columns.length; w++) {
+          dates.pushObject(this.dateDisplay.dateFor(this.data.dates[x], this.object));
+        }
+      }
+      rows.pushObject(dates);
+    }
+    // Add in Rows
     for (var a = 0; a < this.object.rows.length; a++) {
       var csvRow = [];
       var row = this.object.rows[a];
       // Add Row Name
-      csvRow.pushObject(row.name);
+      csvRow.pushObject("\"" + (row.name || "") + "\"");
       // Add Columns
+      var column;
       for (var i = 0; i < this.data.dates.length; i++) {
         for (var b = 0; b < this.object.columns.length; b++) {
-          var column = this.object.columns[b];
-          var cell = this.object.cells.filter(function(c) {
+          column = this.object.columns[b];
+          var cells = this.object.cells.filter(function(c) {
             return c.row_id == row.id && c.column_id == column.id;
-          })[0];
-          if (cell) {
-            var cellData = this.data.cells.filter(function(c) {
-              return c.id == cell.id;
-            })[0];
-            if (cellData && cellData.values.length > 0) {
-              csvRow.pushObject(cellData.values[i].value);
+          }).mapBy("id");
+          if (cells.length > 0) {
+            var cellsData = this.data.cells.filter(function(c) {
+              return cells.includes(c.id);
+            });
+            if (cellsData[0] && cellsData[0].values.length > 0) {
+              csvRow.pushObject(cellsData[0].values[i].value);
             } else {
               csvRow.pushObject("");
             }
           } else {
             csvRow.pushObject("");
           }
+        }
+      }
+      // Row Totals
+      if(this.object.rowTotals){
+        // Multi Period Row per Column total
+        if(this.data.dates.length > 1) {
+          for (var j = 0; j < this.object.columns.length; j++) {
+            column = this.object.columns[j];
+            var rowColumnCells = this.object.cells.filter(function(c) {
+              return c.row_id == row.id && c.column_id == column.id;
+            }).mapBy("id");
+            var dataCells = this.data.cells.filter(function(c) {
+              return rowColumnCells.includes(c.id);
+            }).map(function(c) {
+              return c.values.map(function(v) { return v.value; });
+            });
+            csvRow.pushObject(
+              this.data.dates.map(function(n, i) {
+                return dataCells.reduce(function(a, b) { return a + b[i]; }, 0);
+              }).reduce(function(a, b) { return a + b; }, 0).toPrecision()
+            );
+          }
+        }else{
+          // Normal rowTotals
+          csvRow.pushObject(csvRow.reduce(function(a, b) { return a + Number(b); }, 0).toPrecision());
         }
       }
       rows.pushObject(csvRow);
