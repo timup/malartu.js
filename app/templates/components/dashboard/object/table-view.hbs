@@ -39,10 +39,10 @@
     <!-- Header Row -->
     <div class="malartuRow header columns{{max}} align-{{object.alignment}}">
       {{#each datesFormatted as |date i |}}
-        {{#if (not-eq object.prior 0)}}
+        {{#if (or (not-eq object.prior 0) hasNextToDate)}}
           <div class="malartuColumn subGrid">
             <div class="subColumn smallScrollX">{{date}}</div>
-            <div class="subColumn smallScrollX">{{date-helper (get nextToDate i) object}}</div>
+            <div class="subColumn smallScrollX">{{date-helper (get nextToDate i) (get nextToObjects i)}}</div>
             {{#if object.variance}}<div class="subColumn smallScrollX">Variance</div>{{/if}}
             {{#if object.variancePercent}}<div class="subColumn smallScrollX">Var %</div>{{/if}}
           </div>
