@@ -66,6 +66,32 @@ export default Component.extend({
     }
     return totals;
   }),
+  columnRowTotal: computed("objectData", "object.decimalPlaces", function() {
+    var sheetView = this;
+    var cells = sheetView.object.cells;
+    var data = {};
+    for (var i = 0; i < sheetView.object.rows.length; i++) {
+      var row = sheetView.object.rows[i];
+      var rowColumns = {};
+      for (var j = 0; j < sheetView.object.columns.length; j++) {
+        var column = sheetView.object.columns[j];
+        var rowColumnCells = cells.filter(function(c) {
+          return c.row_id == row.id && c.column_id == column.id;
+        }).mapBy("id");
+        var dataCells = sheetView.objectData.cells.filter(function(c) {
+          return rowColumnCells.includes(c.id);
+        }).map(function(c) {
+          return c.values.map(function(v) { return v.value; });
+        });
+        var increments = sheetView.increments;
+        rowColumns[column.id] = increments.map(function(i) {
+          return dataCells.reduce(function(a, b) { return a + b[i]; }, 0);
+        }).reduce(function(a, b) { return a + b; }, 0);
+      }
+      data[row.id] = rowColumns;
+    }
+    return data;
+  }),
   actions: {
     editCell: function(object, row, column) {
       this.editCell({objectID: object.id, rowID: row.id, columnID: column.id});
