@@ -78,6 +78,8 @@ $subColumnWidth: 85px;
         position: absolute;
         top: -2px; right: 0px;
         color: $gray;
+        z-index: $zindex1;
+
       }
 
       // Sub Columns

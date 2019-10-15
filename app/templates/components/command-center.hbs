@@ -63,9 +63,9 @@
   onClose=(action "showSettings" null)
   primaryAction=(if viewSettingFor.active
     (hash
-      destructive=true
-      text="Deactivate"
-      onAction=(action "deactivate" viewSettingFor)
+      text="Save"
+      loading=savingClient
+      onAction=(action "saveClient")
     )
     (hash
       destructive=false
@@ -74,14 +74,22 @@
     )
   )
   secondaryActions=(array
-    (hash
-      text="Close"
-      onAction=(action "showSettings" null)
+    (if viewSettingFor.active
+      (hash
+        destructive=true
+        text="Deactivate"
+        onAction=(action "deactivate" viewSettingFor)
+      )
+      (hash
+        text="Save"
+        loading=savingClient
+        onAction=(action "saveClient")
+      )
     )
   )
   as |modal|
 }}
-  {{#modal.section}}
+  {{#modal.section subdued=true}}
     {{#malartu-text-container spacing="Loose"}}
       <div>Name <input type="text" class="malartu-input thin" value="{{viewSettingFor.name}}" onchange={{action (action "updateClient" viewSettingFor.id "name") value="target.value"}}></div>
       <div>
@@ -103,17 +111,24 @@
 
       <div>
         Plan:
-        <select class="malartu-input thin w150" name="timezone" onchange={{action "updatePlan" value="target.value"}}>
+        <select class="malartu-input thin w150" name="timezone" onchange={{action (action "updateClient" viewSettingFor.id "plan_id") value="target.value"}}>
           {{#each plans as |plan|}}
-            <option value="{{plan.id}}" selected={{eq viewSettingFor.plan_id plan.id}}>{{plan.name}}</option>
+            <option value="{{plan.id}}" selected={{eq viewSettingFor.plan_id plan.id}}>{{plan.name}} - ${{math-helper plan.price 100 operator="/"}}</option>
           {{/each}}
         </select>
       </div>
 
-      {{#if (and (eq viewSettingFor.plan.name "Essential") (gte viewSettingFor.integrations viewSettingFor.limits.integrations))}}
-        {{malartu-banner
-          text=(concat "You're advising " user.account.name " with boards created from one data source. Wouldn’t it be great to know what’s driving those outcomes?")
-        }}
+      {{#if viewSettingFor.active}}
+        {{#if (and updates.plan_id (not-eq updates.plan_id viewSettingFor.plan_id))}}
+          {{malartu-banner
+            status="info"
+            text=(concat "Changing the plan for " viewSettingFor.name " will result in the new billing amount above. This will be reflected in the next billing period")
+          }}
+        {{else if (and (eq viewSettingFor.plan.name "Essential") (gte viewSettingFor.integrations viewSettingFor.limits.integrations))}}
+          {{malartu-banner
+            text=(concat "You're advising " viewSettingFor.name " with boards created from one data source. Wouldn’t it be great to know what’s driving those outcomes?")
+          }}
+        {{/if}}
       {{/if}}
     {{/malartu-text-container}}
   {{/modal.section}}
