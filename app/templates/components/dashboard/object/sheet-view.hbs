@@ -35,7 +35,7 @@
       {{#if object.rowTotals}}
         {{#if (gt increments.length 1)}}
           {{#each object.columns as |column|}}
-            <div class="malartuColumn">{{column.name}} Total</div>
+            <div class="malartuColumn">{{column.name}} {{if (not object.showTotalsOnly) "Total"}}</div>
           {{/each}}
         {{else}}
           <div class="malartuColumn"> TOTAL </div>

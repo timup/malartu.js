@@ -84,7 +84,7 @@ export default Component.extend({
           return c.values.map(function(v) { return v.value; });
         });
         var increments = sheetView.increments;
-        rowColumns[column.id] = increments.map(function(i) {
+        rowColumns[column.id] = increments.map(function(i, h) {
           return dataCells.reduce(function(a, b) { return a + b[i]; }, 0);
         }).reduce(function(a, b) { return a + b; }, 0);
       }
