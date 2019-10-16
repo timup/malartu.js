@@ -30,7 +30,7 @@
                   <td>{{client.plan.name}}</td>
                   <td>{{if client.active "Active" "Deactivated"}}</td>
                   <td class="{{if (gte client.integrations client.limits.integrations) "in-orange"}}">{{client.integrations}} / {{client.limits.integrations}}</td>
-                  <td>{{if client.trial_end_at (time-helper client.trial_end_at) "N/A"}}</td>
+                  <td>{{if client.trial_end_at (concat "Ends: " (time-helper client.trial_end_at)) "N/A"}}</td>
                   <td><a href="#" {{action "showSettings" client}}>{{fa-icon "ellipsis-h" class="in-gray"}}</a></td>
                 </tr>
               {{/each}}
