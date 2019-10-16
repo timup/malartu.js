@@ -62,14 +62,27 @@ export default Component.extend({
         });
       }
     },
-    updateClient: function(clientID, field, value) {
+    saveClient: function() {
       var data = {};
-      data[field] = value;
-      this.get("ajax").put("/i2/clients/"+clientID, data).then((r) => {
-        set(this.viewSettingFor, field, value);
+      if(this.updates.name) { data.name = this.updates.name; }
+      if(this.updates.timezone) { data.timezone = this.updates.timezone; }
+      if(this.updates.week) { data.week = this.updates.week; }
+      if(this.updates.plan_id) { data.plan_id = Number(this.updates.plan_id); }
+      this.set("savingClient", true);
+      this.get("ajax").put("/i2/clients/"+this.viewSettingFor.id, data).then((r) => {
+        set(this.viewSettingFor, "name", r.client.name);
+        set(this.viewSettingFor, "timezone", r.client.timezone);
+        set(this.viewSettingFor, "week", r.client.week);
+        set(this.viewSettingFor, "plan_id", r.client.plan_id);
+        this.set("savingClient", false);
+        this.showSettings(null);
+        this.fetchClients();
       }, (e)=> {
         this.get("toast").toast({response: e});
       });
+    },
+    updateClient: function(clientID, field, value) {
+      set(this.updates, field, value);
     },
     uploadLogo: function(client, target) {
       var formData = new FormData();
@@ -79,15 +92,14 @@ export default Component.extend({
         set(client, "logo", response.client.logo+"?"+this.get("random").hex(5));
       });
     },
-    updatePlan: function(id) {
-      if(!confirm('Are you sure? This will change the billing.')) { return true; } else{
-        this.send("updateClient", this.viewSettingFor.id, "plan_id", Number(id));
-      }
-    },
     showSettings: function(client) {
-      this.set("viewSettingFor", client);
-      // Remove auto pop up
-      if(!client) { this.set("openClientID", null); }
+      this.showSettings(client);
     },
+  },
+  showSettings(client) {
+    this.set("updates", {});
+    this.set("viewSettingFor", client);
+    // Remove auto pop up
+    if(!client) { this.set("openClientID", null); }
   }
 });
