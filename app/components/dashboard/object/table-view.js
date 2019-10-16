@@ -23,6 +23,26 @@ export default Component.extend({
       return [];
     }
   }),
+  hasNextToDate: computed("data", function() {
+    var dates = this.nextToDate;
+    if((dates || []).length == 0) { return false; }
+    var hasNull = (dates || []).filter(function(d) {
+      return d == null;
+    });
+    console.log(hasNull);
+    return hasNull.length == 0;
+  }),
+  nextToObjects: computed("object.{rows.length,period,display_increment}", function() {
+    var def = this.object.display_increment;
+    console.log();
+    return this.object.rows.map(function(row) {
+      if(row.nextTo){
+        return {display_increment: row.nextTo.display_increment || def};
+      }else{
+        return {display_increment: def};
+      }
+    });
+  }),
   objectRows: computed("object", "object.rows.length", "objectData", function() {
     if(!this.object.topX || this.object.topX <= 0){
       return this.object.rows;
