@@ -1,10 +1,13 @@
 import Component from '@ember/component';
 import { inject as service } from '@ember/service';
 import { computed } from '@ember/object';
+import { later } from '@ember/runloop';
 
 export default Component.extend({
   ajax: service(),
   random: service(),
+  router: service(),
+  toast: service(),
   user: service(),
   windowView: service(),
   tagName: "",
@@ -58,6 +61,15 @@ export default Component.extend({
     editMetricFor: function(customMetric) {
       this.forClient(this.get("client"));
       this.setEditingCM(customMetric);
+      if(!this.steps || this.steps.length <= 0) { this.get('toast').toast({message: "Clients need an active schedule to consolidate data"}); }
+    },
+    switchAndGoto: function(client, path) {
+      var clientView = this;
+      clientView.get('toast').toast({message: "Switching to client " + client.name});
+      later((function() {
+        clientView.user.setAccountFilter("client_id="+client.id);
+        clientView.router.transitionTo(path);
+      }), 600);
     },
     stopEditing: function() {
       this.forClient(null);
@@ -70,6 +82,7 @@ export default Component.extend({
     toggleUnmappedMetrics: function() {
       this.forClient(this.get("client"));
       this.set("showUnmapped", !this.get("showUnmapped"));
+      if(!this.steps || this.steps.length <= 0) { this.get('toast').toast({message: "Clients need an active schedule to consolidate data"}); }
     },
 
     // Clear formula metric with a 0

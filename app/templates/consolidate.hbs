@@ -9,8 +9,8 @@
   {{#if user.account.plan.consolidate}}
     <div id="addObjectSpacer"></div>
     <div class="consolidate">
-      {{consolidate-view filter="ProfitAndLoss" clients=model.clients mode=mode}}
-      {{consolidate-view filter="BalanceSheet" clients=model.clients mode=mode}}
+      {{consolidate-view filter="ProfitAndLoss" clients=clients.value mode=mode}}
+      {{consolidate-view filter="BalanceSheet" clients=clients.value mode=mode}}
     </div>
   {{/if}}
 {{/malartu-page}}
