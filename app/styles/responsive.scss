@@ -70,14 +70,23 @@ $medium-only: "only screen and (min-width : #{$small-screen-up}) and (max-width 
 
 
 .smallScrollX {
-  overflow-x: hidden !important;
+  overflow-x: auto !important;
 
   &:hover {
     overflow-x: auto !important;
+
+    &::-webkit-scrollbar {
+      opacity: 1 !important;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #888;
+    }
   }
 
   &::-webkit-scrollbar {
-    height: 2px !important;
+    height: 4px !important;
+    opacity: 0 !important;
   }
   /* Track */
   &::-webkit-scrollbar-track {
@@ -86,7 +95,7 @@ $medium-only: "only screen and (min-width : #{$small-screen-up}) and (max-width 
 
   /* Handle */
   &::-webkit-scrollbar-thumb {
-    background: #888;
+    background: rgba(255,255,255,0);
   }
 
   /* Handle on hover */
