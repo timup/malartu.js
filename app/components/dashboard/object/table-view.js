@@ -29,12 +29,10 @@ export default Component.extend({
     var hasNull = (dates || []).filter(function(d) {
       return d == null;
     });
-    console.log(hasNull);
     return hasNull.length == 0;
   }),
   nextToObjects: computed("object.{rows.length,period,display_increment}", function() {
     var def = this.object.display_increment;
-    console.log();
     return this.object.rows.map(function(row) {
       if(row.nextTo){
         return {display_increment: row.nextTo.display_increment || def};
