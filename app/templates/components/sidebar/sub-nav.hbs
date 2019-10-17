@@ -75,7 +75,7 @@
           {{!-- {{#link-to route="templates" query=(hash type="metric") class="hover link sub-link"}}Metrics{{/link-to}} --}}
         {{/malartu-collapsible}}
 
-        {{#if (and user.customer.plan.consolidate (not user.account.client))}}
+        {{#if user.account.plan.consolidate}}
           {{#link-to "consolidate" class="hover link"}}{{fa-icon "th-large"}} &nbsp; Consolidate{{/link-to}}
         {{/if}}
         {{#link-to "grouping" class="hover link"}}{{fa-icon "layer-group"}} &nbsp; Grouping{{/link-to}}

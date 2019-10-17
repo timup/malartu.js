@@ -1,6 +1,6 @@
 import Component from '@ember/component';
 import { inject as service } from '@ember/service';
-import { computed, set } from '@ember/object';
+import { computed, observer, set } from '@ember/object';
 
 export default Component.extend({
   ajax: service(),
@@ -16,7 +16,9 @@ export default Component.extend({
     var cms = this.get("customMetrics") || [];
     return cms.filter(function(cm) { return cm.top_level; }).sortBy("order");
   }),
-  didInsertElement: function() {
+  didInsertElement() { this.fetchCustomMetrics(); },
+  userFilterObs: observer("user.filter", function() { this.fetchCustomMetrics(); }),
+  fetchCustomMetrics() {
     this.get("ajax").request("/i2/custom_metrics?consolidate="+this.get("filter")).then((response) => {
       this.set("customMetrics", response.custom_metrics);
     }, ()=> {

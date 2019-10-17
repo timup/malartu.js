@@ -65,7 +65,8 @@
       border: 1px solid $lightgray;
       text-align: center;
       color: white;
-      a { color: white; }
+      a { color: white; height: 44px; display: block; }
+      a.addSchedule, a.addClient { padding: 15px 0px; font-size: 16px;}
       &.mode-grouping{
         // margin-bottom: 41px;
       }
