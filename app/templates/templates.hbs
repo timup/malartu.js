@@ -12,9 +12,9 @@
             plural="templates"
           )
           items=filteredTemplates
-          itemComponent=(component 
-            "malartu-resource-list/items/template" 
-            schedules=(if model.schedules.isRunning (array ) model.schedules.value)
+          itemComponent=(component
+            "malartu-resource-list/items/template"
+            schedules=(if schedules.isRunning (array ) schedules.value)
           )
           filterControl=(component "malartu-resource-list/filter-control"
             searchValue=searchValue
@@ -23,12 +23,14 @@
         }}
       {{/malartu-card}}
     {{/layout.section}}
+
+    <input type="hidden" name="" value="{{user.filter}}">
   {{/malartu-layout}}
 
   {{#malartu-footer-help}}
-    Learn more about using 
-    {{malartu-button 
-      text="Templates" 
+    Learn more about using
+    {{malartu-button
+      text="Templates"
       url='https://help.malartu.co/'
       external=true
       plain=true

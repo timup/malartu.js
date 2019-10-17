@@ -5,6 +5,8 @@ import { task } from "ember-concurrency";
 import TemplateBuildError from "../../adapters/template-build-error";
 
 export default Controller.extend({
+  ajax: service(),
+
   dashboards: service(),
 
   user: service(),
@@ -27,9 +29,9 @@ export default Controller.extend({
 
   templateStatusCode: null,
 
-  hasRequiredSchedules: computed("model.schedules.value", function() {
+  hasRequiredSchedules: computed("user.filter", "schedules.value", function() {
     let self = this;
-    let activeIntegrations = self.get("model.schedules.value").map(schedule => {
+    let activeIntegrations = (self.schedules.value || []).map(schedule => {
       if (schedule.active) {
         return schedule.integration;
       }
@@ -49,6 +51,18 @@ export default Controller.extend({
     }
     return filter;
   }),
+
+  schedules: computed("user.filter", function() {
+    return this.get("schedulesTask").perform();
+  }),
+  schedulesTask: task(function*() {
+    let schedules = yield this.get("ajax").request("/i2/schedules").then((resp) => {
+      return resp.schedules;
+    }, (e)=> {
+      return [];
+    });
+    return schedules;
+  }).cancelOn("deactivate"),
 
   actions: {
     closeModal() {

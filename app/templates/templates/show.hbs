@@ -21,17 +21,17 @@
       {{#malartu-layout as |layout|}}
         {{#if showErrors }}
           {{#layout.section}}
-            {{#malartu-banner 
-              title="There was an issue building this template" 
+            {{#malartu-banner
+              title="There was an issue building this template"
               status=errorState
               onDismiss=(action "hideErrors")
-              action=(if showWarningAction 
+              action=(if showWarningAction
                 (hash
                   text="Check integrations"
                   onAction=(transition-to "schedules")
                 )
               )
-              secondaryAction=(if showWarningAction 
+              secondaryAction=(if showWarningAction
                 (hash
                   text="Go to dashboard"
                   onAction=(transition-to "dashboard/show" dashboard)
@@ -51,7 +51,7 @@
 
         {{#unless hasRequiredSchedules}}
           {{#layout.section}}
-            {{#malartu-banner 
+            {{#malartu-banner
               title="You need more data to build this template."
               status="info"
               action=(hash
@@ -75,8 +75,8 @@
                   size="large"
                   name=(concat integration " thumbnail")
                 }}
-                  {{malartu-tooltip 
-                    text=(integration-display-name integration) 
+                  {{malartu-tooltip
+                    text=(integration-display-name integration)
                   }}
                 {{/malartu-thumbnail}}
               {{/each}}
@@ -91,9 +91,9 @@
       {{/malartu-layout}}
 
       {{#malartu-footer-help}}
-        Learn more about working with 
-        {{malartu-button 
-          text="Templates" 
+        Learn more about working with
+        {{malartu-button
+          text="Templates"
           url='https://help.malartu.co/'
           external=true
           plain=true
@@ -106,9 +106,9 @@
     sectioned=false
     onClose=(action "closeModal")
     open=buildModalOpen
-    primaryAction=(hash 
+    primaryAction=(hash
       disabled=(not templateBuildSuccess)
-      text="Go to dashboard" 
+      text="Go to dashboard"
       onAction=(if dashboard (transition-to "dashboard/show" dashboard.sid) (transition-to "dashboard"))
     )
     title="Your template is being built"
@@ -147,4 +147,5 @@
       {{/malartu-carousel}}
     {{/modal.section}}
   {{/malartu-modal}}
+  <input type="hidden" name="" value="{{user.filter}}">
 </div>
