@@ -29,25 +29,16 @@
               items=model.goals.value
               itemComponent="malartu-resource-list/items/goal"
               loading=model.goals.isRunning
-              selectedItems=selectedItems
-              onSelectionChange=(action (mut selectedItems))
               promotedBulkActions=(array
                 (hash
-                  content="Delete goals"
-                  onAction=(action "consoleLog" "delete goals")
-                )
-              )
-              bulkActions=(array
-                (hash
-                  text="Add alerts"
-                  onAction=(action "consoleLog" "add alerts")
-                )
-                (hash
-                  text="Disable alerts"
-                  onAction=(action "consoleLog" "delete goals")
+                  content=(if (eq selectedItems.length 1) "Delete goal" "Delete goals")
+                  onAction=(action "deleteGoals")
+                  disabled=(if (lt selectedItems.length 1) true)
                 )
               )
               shortcutAction=(action "editGoal")
+              selectedItems=selectedItems
+              onSelectionChange=(action (mut selectedItems))
             }}
           {{/malartu-card}}
         {{else}}

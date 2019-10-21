@@ -1,6 +1,7 @@
 import Controller from "@ember/controller";
-import { computed } from "@ember/object";
+// import { computed } from "@ember/object";
 import { inject as service } from "@ember/service";
+import layout from "../templates/goals";
 
 const emptyGoalsImage = "/assets/images/empty-state/goals.svg";
 
@@ -8,6 +9,8 @@ export default Controller.extend({
   ajax: service(),
 
   user: service(),
+
+  layout,
 
   emptyGoalsImage,
 
@@ -17,23 +20,33 @@ export default Controller.extend({
 
   dashboardSid: null,
 
+  selectedItems: "",
+
   actions: {
     backToDashboard(dashboardId) {
       this.transitionToRoute("dashboard/show", dashboardId);
     },
-    showAlertSchedule() {
-      console.log("show alert schedule");
+
+    deleteGoals() {
+      this.get("selectedItems").forEach(goalId => {
+        this.deleteGoal(goalId);
+      });
     },
+
     editGoal(goalId) {
       this.transitionToRoute("goals.edit", goalId);
     },
+
     consoleLog(args) {
       console.log(args);
+    },
+
+    showAlertSchedule() {
+      console.log("show alert schedule");
     }
   },
 
   addGoal(metric, displayIncrement) {
-
     let goal = this.store.createRecord("goal", {
       displayIncrement: displayIncrement,
       green: 0,
@@ -47,10 +60,10 @@ export default Controller.extend({
 
     goal
       .save({
-        adapterOptions: { filter: this.get('user.filter') }
+        adapterOptions: { filter: this.get("user.filter") }
       })
       .then(response => {
-        this.setProperties({chartId: null, dashboardSid: null});
+        this.setProperties({ chartId: null, dashboardSid: null });
         console.log(response);
       })
       .catch(error => {
@@ -71,6 +84,22 @@ export default Controller.extend({
         });
       })
       .catch(error => {
+        console.log(error);
+      });
+  },
+
+  deleteGoal(goalId) {
+    console.log(goalId);
+
+    let goal = this.store.peekRecord("goal", goalId);
+
+    goal
+      .destroyRecord()
+      .then(() => {
+        this.get("selectedItems").removeObject(goalId);
+      })
+      .catch(error => {
+        goal.rollbackAttributes();
         console.log(error);
       });
   },
