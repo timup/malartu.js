@@ -1,11 +1,11 @@
 import Component from "@ember/component";
 import { inject as service } from "@ember/service";
 import { computed } from "@ember/object";
+import { task } from "ember-concurrency";
 
 import layout from "../../../templates/components/malartu-resource-list/items/goal";
 
 export default Component.extend({
-
   ajax: service(),
 
   tagName: "",
@@ -16,7 +16,7 @@ export default Component.extend({
 
   itemId: null,
 
-  previousValue: "",
+  // previousValue: "",
 
   accessibilityLabel: computed("item.name", function() {
     return `Edit ${this.get("item.name")} goal`;
@@ -55,17 +55,13 @@ export default Component.extend({
     }
   }),
 
-  // previousValue: computed("item", function() {
-
-  //   this.ajax.request(`/i2/goals/${this.item.id}/data`).then(response => {
-  //     let previousValue = response.value;
-  //     return previousValue;
-  //   })
-
-  //   // return this.get("item.previousValue")
-  //   //   ? this.get("item.previousValue")
-  //   //   : "-";
-  // }),
+  previousValue: computed("item.id", function() {
+    if (this.get("item.id")) {
+      return this.previousValueTask.perform(this.get("item.id"))
+    } else {
+      return {value: "-", isRunning: true}
+    }
+  }),
 
   operator: computed("item.operator", function() {
     return this.item.operator;
@@ -81,12 +77,14 @@ export default Component.extend({
     }
   },
 
-  didInsertElement() {
-    this._super(...arguments);
+  previousValueTask: task(function*(id) {
     let self = this;
-    self.ajax.request(`/i2/goals/${this.item.id}/data`).then(response => {
-      let previousValue = response.value;
-      self.set('previousValue', previousValue);
-    });
-  }
+    let previousValue;
+    yield self.ajax
+      .request(`/i2/goals/${this.get("item.id")}/data`)
+      .then(response => {
+        previousValue = response.value;
+      });
+    return previousValue;
+  }).cancelOn("deactivate")
 });

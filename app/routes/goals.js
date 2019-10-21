@@ -12,17 +12,11 @@ export default Route.extend(notLoggedIn, {
   },
 
   afterModel: function(model, transition) {
-    // TODO - capture transition params from link-to routes
-    //
     let { chartId, dashboardSid } = transition.to.queryParams;
 
     if (chartId && dashboardSid) {
       this.controllerFor("goals").addGoalsFrom(chartId, dashboardSid);
     }
-    // if (params.from) {
-    //   this.controllerFor("goals").set("from", params.from);
-    // }
-    // this.controllerFor("goals").set("from", 1);
   },
 
   resetController(controller, isExiting) {

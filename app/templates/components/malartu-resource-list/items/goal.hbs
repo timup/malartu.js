@@ -17,7 +17,11 @@
     {{#stack.item}}
       {{#malartu-stack vertical=true spacing="extraTight"}}
         {{malartu-subheading text="Previous"}}
-        {{malartu-text-style text=previousValue variation=previousSign}}
+        {{#if previousValue.isRunning}}
+          {{malartu-spinner size="small"}}
+        {{else}}
+          {{malartu-text-style text=previousValue.value variation=previousSign}}
+        {{/if}}
       {{/malartu-stack}}
     {{/stack.item}}
 
