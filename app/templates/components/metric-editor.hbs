@@ -1,6 +1,8 @@
 {{#if editingMetric.custom}}
-  <h4>Custom Metric Editor</h4>
-  <input class="malartu-input" type="text" value="{{editingMetric.name}}" id="CMname" placeholder="Metric Name">
+  {{#if (not phantom)}}
+    <h4>Custom Metric Editor</h4>
+    <input class="malartu-input" type="text" value="{{editingMetric.name}}" id="CMname" placeholder="Metric Name">
+  {{/if}}
 
   {{#if (eq editingMetric.function "if")}}
     <div class="ifEditor">

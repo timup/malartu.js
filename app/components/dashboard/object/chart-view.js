@@ -114,21 +114,23 @@ export default Component.extend({
       datasets.pushObject(set);
 
       if (row.nextTo && data.nextTo) {
-        var name = row.nextTo.name;
-        if (row.nextTo.budget) {
-          name += " Budget";
+        for (var j = 0; j < row.nextTo.length; j++) {
+          var nextTo = row.nextTo[j];
+
+          var name = nextTo.name;
+          if (nextTo.budget) { name += " Budget"; }
+          var nextToChart = {
+            label: name,
+            type: chart.chartJSType(row, chart.get("object")) || type,
+            data: data.values.map(function(v) { return v.nextTo[j]; }),
+            backgroundColor: colors[colorInt].replace(", 1)", ", 0.6)"),
+            borderColor: colors[colorInt].replace(", 1)", ", 0.6)"),
+            dates: data.values.map(function(v) { return v.nextToDate[j]; }), // Used in the callback for correct date
+            showLine: true
+          };
+          this.changeFor(chart, row, nextToChart);
+          datasets.pushObject(nextToChart);
         }
-        var nextTo = {
-          label: name,
-          type: chart.chartJSType(row, chart.get("object")) || type,
-          data: data.values.mapBy("nextTo"),
-          backgroundColor: colors[colorInt].replace(", 1)", ", 0.6)"),
-          borderColor: colors[colorInt].replace(", 1)", ", 0.6)"),
-          dates: data.values.mapBy("nextToDate"), // Used in the callback for correct date
-          showLine: true
-        };
-        this.changeFor(chart, row, nextTo);
-        datasets.pushObject(nextTo);
       }
     }
     var labels = chart.get("objectData.dates");

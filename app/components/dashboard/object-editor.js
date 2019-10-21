@@ -15,6 +15,8 @@ export default Component.extend({
 
   view: "options",
 
+  forecast: false,
+
   objectData: computed("dashboardData.length", function() {
     if (this.get("dashboardData")) {
       var objectID = this.get("object.id");
@@ -28,7 +30,7 @@ export default Component.extend({
 
   didInsertElement: function() {
     var editor = this;
-    document.onkeyup = function(e) {
+    document.onkeydown = function(e) {
       if (e.key == "Escape") {
         editor.send("done");
       }
@@ -65,7 +67,7 @@ export default Component.extend({
             this.get("toast").toast({ message: "Copied Object" });
             if (this.get("dashboard.sid") == dashboard) {
               // TODO: move to object
-              this.get("dashboard.objects").pushObject(response.object);
+              this.get("objects").pushObject(response.object);
               this.getMetrics(this.get(response.object.id)); // fetch metrics
               this.scrollToObject(response.object.id, 200);
             } else {
@@ -91,7 +93,7 @@ export default Component.extend({
           )
           .then(
             response => {
-              this.set("dashboard.objects", response.objects);
+              this.set("objects", response.objects);
               this.send("done");
             },
             () => {}

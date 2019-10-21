@@ -6,6 +6,10 @@ import config from './config/environment';
 const App = Application.extend({
   modulePrefix: config.modulePrefix,
   podModulePrefix: config.podModulePrefix,
+  customEvents: {
+    // add support for the paste event
+    mouseover: "mouseOver"
+  },
   Resolver
 });
 

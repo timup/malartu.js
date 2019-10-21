@@ -1,14 +1,41 @@
-{{#each children as |child|}}
+{{#each children as |child rowIndex|}}
   <div class="malartuRow  columns{{max}} bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}} align-{{row.alignment}}">
     {{#each child.values as |value i|}}
-      <div class="malartuColumn {{if row.nextTo "subGrid"}} {{if (gt max 1) "bordered-left"}}">
-        <div class="subColumn smallScrollX">{{number-helper (get value 1) decimals=row.decimalPlaces type="number"}}</div>
-        {{#if (get child.nextTo i)}}
-          <div class="subColumn smallScrollX">{{number-helper (get (get child.nextTo i) 1) decimals=row.decimalPlaces type="number"}}</div>
+    <div class="malartuColumn {{if (gt row.nextTo.length 0) "subGrid"}} {{if (gt max 1) "bordered-left"}}">
+        {{#if forecast}}
+          {{malartu-table/editable-cell
+            editable=(not child.formula)
+            value=(get value 1)
+            row=rowIndex column=i
+            type="number"
+
+            copySelection=(action "copySelection")
+            deleteSelection=(action "deleteSelection")
+            editCell=(action "editCell")
+            onCellClick=(action "cellClicked")
+            onMouseUp=(action "onMouseUp")
+            onMouseDown=(action "onMouseDown")
+            pasteSelection=(action "pasteSelection")
+            selectCell=(action "selectCell")
+            onUpdate=(action "updateValue" i rowIndex)
+
+            editingCell=editingCell
+            selectedCell=selectedCell
+            selectedCells=selectedCells
+
+            stateId=uniqueId
+          }}
+        {{else}}
+          <div class="subColumn smallScrollX">{{number-helper (get value 1) decimals=row.decimalPlaces type="number"}}</div>
+        {{/if}}
+
+        {{! Next To}}
+        {{#each child.nextTo as |nextTo nextToIndex|}}
+          <div class="subColumn smallScrollX">{{number-helper (get (get nextTo i) 1) decimals=row.decimalPlaces type="number"}}</div>
           {{#if row.nextTo.variance}}
             <div class="subColumn smallScrollX">
               {{number-helper
-                (math-helper (get value 1) (get (get child.nextTo i) 1) operator="-")
+                (math-helper (get value 1) (get (get nextTo i) 1) operator="-")
                 decimals=row.decimalPlaces type="number"}}
             </div>
           {{/if}}
@@ -19,7 +46,7 @@
                 (math-helper
                   (math-helper
                     (number-helper
-                      (math-helper (get value 1) (get (get child.nextTo i) 1) operator="-")
+                      (math-helper (get value 1) (get (get nextTo i) 1) operator="-")
                       decimals=row.decimalPlaces type="number")
                     (get value 1)
                     operator="/"
@@ -32,7 +59,7 @@
               }}
             </div>
           {{/if}}
-        {{/if}}
+        {{/each}}
       </div>
     {{/each}}
     {{#if object.rowTotals}}
@@ -44,10 +71,14 @@
   </div>
   {{#if child.showChildren}}
     {{dashboard/object/table-row
+      forecast=forecast
+      dashboard=dashboard
       object=object
       row=row
+      dates=dates
       children=child.formula
-      data=data
-      max=max}}
+      max=max
+      getMetrics=(action "getMetrics")
+    }}
   {{/if}}
 {{/each}}

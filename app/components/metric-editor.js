@@ -10,6 +10,16 @@ export default Component.extend({
 
   toast: service(),
 
+  /**
+   * If the metric is not to be persisted
+   *
+   * @property text
+   * @type {Boolean}
+   * @default false
+   * @public
+   */
+  phantom: false,
+
   steps: [{ name: "Data", url: "/i2/dashboard/elements/data" }],
 
   didInsertElement: function() {
@@ -304,33 +314,47 @@ export default Component.extend({
       set(this.editingMetric, "formula", formula);
     }
 
-    this.set("editingMetric.name", document.getElementById("CMname").value);
 
-    if (this.get("editingMetric.id")) {
+    if (this.phantom) {
+      console.log(this.get("editingMetric"));
       this.get("ajax")
-        .put(
-          "/i2/custom_metrics/" + this.get("editingMetric.id"),
-          this.get("editingMetric")
-        )
+        .post("/i2/custom_metrics/validate", this.get("editingMetric"))
         .then(
-          () => {
-            this.stopEditing();
+          (response) => {
+            this.savedMetric(response.custom_metric);
           },
           e => {
             this.get("toast").toast({ response: e });
           }
         );
-    } else {
-      this.get("ajax")
-        .post("/i2/custom_metrics", this.get("editingMetric"))
-        .then(
-          () => {
-            this.stopEditing();
-          },
-          e => {
-            this.get("toast").toast({ response: e });
-          }
-        );
+    }else{
+      this.set("editingMetric.name", document.getElementById("CMname").value);
+      if (this.get("editingMetric.id")) {
+        this.get("ajax")
+          .put(
+            "/i2/custom_metrics/" + this.get("editingMetric.id"),
+            this.get("editingMetric")
+          )
+          .then(
+            () => {
+              this.stopEditing();
+            },
+            e => {
+              this.get("toast").toast({ response: e });
+            }
+          );
+      } else {
+        this.get("ajax")
+          .post("/i2/custom_metrics", this.get("editingMetric"))
+          .then(
+            () => {
+              this.stopEditing();
+            },
+            e => {
+              this.get("toast").toast({ response: e });
+            }
+          );
+      }
     }
   },
   saveUDM: function() {

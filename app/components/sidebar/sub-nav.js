@@ -13,14 +13,16 @@ export default Component.extend({
   templatesMenuOpen: false,
 
   actions: {
-    createDashboard: function() {
+    createDashboard: function(forecast = false) {
       this.get("ajax")
-        .post("/i2/dashboards")
+        .post("/i2/dashboards", {forecast: forecast})
         .then(
           response => {
             this.get("dashboards").add(response.dashboard);
+            var route = "dashboard";
+            if(forecast) { route = "forecasts"; }
             this.get("router").transitionTo(
-              "dashboard/show",
+              route + "/show",
               response.dashboard.sid
             );
           },

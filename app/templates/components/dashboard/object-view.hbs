@@ -22,8 +22,17 @@
 
     {{#if (gt object.rows.length 0)}}
       {{!show when data is loaded or a sheet without cells}}
-      {{#if (or data (and (eq object.kind "sheet") (eq object.cells.length 0)))}}
-        {{#if (eq object.kind "sheet")}}
+      {{#if (or data (and (eq object.kind "sheet") (eq object.cells.length 0)) (eq object.kind "table"))}}
+        {{#if forecast}}
+          {{dashboard/object/table-view
+            forecast=true
+            dashboard=dashboard
+            object=object
+            objectData=data
+            editRowFormula=(action "editRowFormula")
+            getMetrics=(action "getMetrics")
+          }}
+        {{else if (eq object.kind "sheet")}}
           {{!Sheets can load to be able to add cells}}
           {{dashboard/object/sheet-view dashboard=dashboard object=object objectData=data mode=mode editingCell=editingCell editCell=(action "editCell")}}
         {{else if (eq object.kind "table")}}

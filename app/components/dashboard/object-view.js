@@ -41,6 +41,9 @@ export default Component.extend({
     editObject: function(id) {
       this.editObject(id);
     },
+    editRowFormula: function(id) {
+      this.editRowFormula(this.object.id, id);
+    },
     export: function() {
       if (this.object.kind == "sheet") {
         this.exportSheetCSV();
@@ -48,6 +51,7 @@ export default Component.extend({
         this.exportCSV();
       }
     },
+    getMetrics(filter) { this.getMetrics(filter); },
     sizeUp: function() {
       var size = this.get("object.size");
       if ((size < 5 && !['sheet', 'table'].includes(this.object.kind)) || size < 4) {

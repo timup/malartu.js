@@ -4,7 +4,7 @@
     <div class="title">Name</div>
     <input type="text" class="malartu-input bottom full" value="{{object.name}}" onchange={{action "setName" value="target.value"}}>
 
-    {{#if (not-eq object.kind "sheet")}}
+    {{#if (and (not-eq object.kind "sheet") (not forecast))}}
       <div class="title">Type</div>
       <select class="malartu-input bottom full" onchange={{action "setKind" value="target.value"}}>
         <option value='bar' selected={{eq object.kind 'bar'}}><span>Bar</span></option>
@@ -98,100 +98,165 @@
     {{/if}}
 
     <div class="options">
-      <div class="increment">
-        <div class="label">Decimal Places</div>
-        <a href="#" {{action "setField" "decimalPlaces" (math-helper object.decimalPlaces 1 operator="-")}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "minus"}}</a>
-        <div class="value">{{object.decimalPlaces}}</div>
-        <a href="#" {{action "setField" "decimalPlaces" (math-helper object.decimalPlaces 1)}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "plus"}}</a>
-      </div>
-
       {{#if (not-eq object.kind "sheet")}}
-        {{#if (not object.budget)}}
-          <div class="increment">
-            <div class="label">Vs Prior Periods: </div>
-            <a href="#" {{action "setField" "prior" (math-helper object.prior 1 operator="-")}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "minus"}}</a>
-            <div class="value">{{object.prior}}</div>
-            <a href="#" {{action "setField" "prior" (math-helper object.prior 1)}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "plus"}}</a>
-          </div>
-        {{/if}}
+        {{#if (not forecast)}}
+          {{#if (and (not object.budget) (eq object.forecasts.length 0))}}
+            <div class="increment">
+              <div class="label">Vs Prior Periods: </div>
+              <a href="#" {{action "setField" "prior" (math-helper object.prior 1 operator="-")}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "minus"}}</a>
+              <div class="value">{{object.prior}}</div>
+              <a href="#" {{action "setField" "prior" (math-helper object.prior 1)}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "plus"}}</a>
+            </div>
+          {{/if}}
 
-        {{#if (eq object.prior 0)}}
-          {{malartu-checkbox
-            label="Show budget"
-            checked=object.budget
-            onChange=(action (mut object.budget))
-          }}
-        {{/if}}
-
-        {{#if (or (eq object.kind "table") (eq object.kind "number"))}}
-          {{#if (or object.budget (not-eq object.prior 0))}}
-            {{#if (not-eq object.kind "number")}}
-              {{malartu-checkbox
-                label="Variance"
-                checked=object.variance
-                onChange=(action (mut object.variance))
-              }}
-            {{/if}}
-
+          {{#if (and (eq object.prior 0) (eq object.forecasts.length 0))}}
             {{malartu-checkbox
-              label="Variance %"
-              checked=object.variancePercent
-              onChange=(action (mut object.variancePercent))
+              label="Show budget"
+              checked=object.budget
+              onChange=(action (mut object.budget))
             }}
+          {{/if}}
+        {{/if}}
+
+        {{#if (and (not object.budget) (eq object.prior 0) (gt forecastList.length 0))}}
+          <a href="#" class="hover dropdown" onclick={{action "toggleForecastList"}}>
+            {{#malartu-label}}
+              {{#malartu-stack
+                alignment="center"
+                distribution="equalSpacing"
+                as |stack|
+              }}
+                {{#stack.item}}
+                  Forecasts {{if (gt object.forecasts.length 0) (concat "(" object.forecasts.length " selected)")}}
+                {{/stack.item}}
+                {{#if showForecastList}}
+                  {{fa-icon "caret-up"}}
+                {{else}}
+                  {{fa-icon "caret-down"}}
+                {{/if}}
+              {{/malartu-stack}}
+            {{/malartu-label}}
+          </a>
+
+          {{#malartu-collapsible
+            open=showForecastList
+          }}
+            {{malartu-option-list
+              classNames=(array "forecastView")
+              allowMultiple=true
+              options=forecastList
+              onChange=(action "toggleForecast")
+              selected=this.object.forecasts
+            }}
+          {{/malartu-collapsible}}
+        {{/if}}
+
+        {{#if (not forecast)}}
+          {{#if (or (eq object.kind "table") (eq object.kind "number"))}}
+            {{#if (or object.budget (not-eq object.prior 0) (gt object.forecasts.length 0))}}
+              {{#if (not-eq object.kind "number")}}
+                <div>
+                  {{malartu-checkbox
+                    label="Variance"
+                    checked=object.variance
+                    onChange=(action (mut object.variance))
+                  }}
+                </div>
+              {{/if}}
+
+              <div>
+                {{malartu-checkbox
+                  label="Variance %"
+                  checked=object.variancePercent
+                  onChange=(action (mut object.variancePercent))
+                }}
+              </div>
+            {{/if}}
           {{/if}}
         {{/if}}
       {{/if}}
 
-      {{#malartu-form-layout}}
+
+      <a href="#" class="hover dropdown" onclick={{action "toggle" "showBlockOptions"}}>
+        {{#malartu-label}}
+          {{#malartu-stack
+            alignment="center"
+            distribution="equalSpacing"
+            as |stack|
+          }}
+            {{#stack.item}}
+              Block Options
+            {{/stack.item}}
+            {{#if showBlockOptions}}
+              {{fa-icon "caret-up"}}
+            {{else}}
+              {{fa-icon "caret-down"}}
+            {{/if}}
+          {{/malartu-stack}}
+        {{/malartu-label}}
+      </a>
+
+      {{#malartu-collapsible
+        open=showBlockOptions
+      }}
+        {{#if (not forecast)}}
+          <div class="increment">
+            <div class="label">Decimal Places</div>
+            <a href="#" {{action "setField" "decimalPlaces" (math-helper object.decimalPlaces 1 operator="-")}} style="color: {{user.theme.html.primary}}">{{fa-icon "minus"}}</a>
+            <div class="value">{{object.decimalPlaces}}</div>
+            <a href="#" {{action "setField" "decimalPlaces" (math-helper object.decimalPlaces 1)}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "plus"}}</a>
+          </div>
+
+          {{#if (or (eq object.kind "table") (eq object.kind "sheet"))}}
+            {{malartu-checkbox
+              label="Show column totals"
+              checked=object.columnTotals
+              onChange=(action (mut object.columnTotals))
+            }}
+          {{/if}}
+
+          {{#if (or (eq object.kind "table") (eq object.kind "sheet"))}}
+            {{malartu-checkbox
+              label="Show row totals"
+              checked=object.rowTotals
+              onChange=(action (mut object.rowTotals))
+            }}
+          {{/if}}
+
+          {{#if (and (not-eq object.kind "table") (not-eq object.kind "sheet") (not-eq object.kind "number"))}}
+            {{malartu-checkbox
+              label="Zero axis"
+              checked=object.beginAtZero
+              onChange=(action (mut object.beginAtZero))
+            }}
+
+            {{malartu-checkbox
+              label="Label metric values"
+              checked=object.showDataLabels
+              onChange=(action "setField" "showDataLabels" (not object.showDataLabels))
+            }}
+
+            {{#if (eq object.kind "bar")}}
+              {{malartu-checkbox
+                label="Customize axis labels"
+                checked=object.showAxisLabels
+                onChange=(action "setField" "showAxisLabels" (not object.showAxisLabels))
+              }}
+            {{/if}}
+          {{/if}}
+
+          <!-- <div class="checkbox">
+            {{input type="checkbox" name="showGoal" checked=object.showGoal id="showGoal"}}
+            <label for="showGoal">Show Goals</label>
+          </div> -->
+        {{/if}}
+
         {{malartu-checkbox
           label="Show dates"
           checked=object.showDates
           onChange=(action (mut object.showDates))
         }}
-      {{/malartu-form-layout}}
-
-      {{#if (or (eq object.kind "table") (eq object.kind "sheet"))}}
-        {{malartu-checkbox
-          label="Show column totals"
-          checked=object.columnTotals
-          onChange=(action (mut object.columnTotals))
-        }}
-      {{/if}}
-
-      {{#if (or (eq object.kind "table") (eq object.kind "sheet"))}}
-        {{malartu-checkbox
-          label="Show row totals"
-          checked=object.rowTotals
-          onChange=(action (mut object.rowTotals))
-        }}
-      {{/if}}
-
-      {{#if (and (not-eq object.kind "table") (not-eq object.kind "sheet") (not-eq object.kind "number"))}}
-        {{malartu-checkbox
-          label="Zero axis"
-          checked=object.beginAtZero
-          onChange=(action (mut object.beginAtZero))
-        }}
-
-        {{malartu-checkbox
-          label="Label metric values"
-          checked=object.showDataLabels
-          onChange=(action "setField" "showDataLabels" (not object.showDataLabels))
-        }}
-
-        {{#if (eq object.kind "bar")}}
-          {{malartu-checkbox
-            label="Customize axis labels"
-            checked=object.showAxisLabels
-            onChange=(action "setField" "showAxisLabels" (not object.showAxisLabels))
-          }}
-        {{/if}}
-      {{/if}}
-
-      <!-- <div class="checkbox">
-        {{input type="checkbox" name="showGoal" checked=object.showGoal id="showGoal"}}
-        <label for="showGoal">Show Goals</label>
-      </div> -->
+      {{/malartu-collapsible}}
     </div>
 
     {{#if (and (eq object.kind "bar") user.user.admin object.showAxisLabels)}}
@@ -204,7 +269,28 @@
 
     {{#if (and (eq object.kind "sheet") (not reload))}}
       <div class="columns">
-        <h5>Columns</h5>
+        <a href="#" class="hover dropdown" onclick={{action "toggle" "showColumns"}}>
+          {{#malartu-label}}
+            {{#malartu-stack
+              alignment="center"
+              distribution="equalSpacing"
+              as |stack|
+            }}
+              {{#stack.item}}
+                Columns
+              {{/stack.item}}
+              {{#if showColumns}}
+                {{fa-icon "caret-up"}}
+              {{else}}
+                {{fa-icon "caret-down"}}
+              {{/if}}
+            {{/malartu-stack}}
+          {{/malartu-label}}
+        </a>
+
+        {{#malartu-collapsible
+          open=showColumns
+        }}
         <div id="objectColumns">
           {{#each object.columns as |column|}}
             <div class="objectColumn" data-column-id="{{column.id}}">
@@ -250,11 +336,33 @@
           {{/each}}
         </div>
         <a href="#" {{action "add" "columns"}} style="color: {{{user.theme.html.primary}}}">+ Add Column</a>
+      {{/malartu-collapsible}}
       </div>
     {{/if}}
 
     <div class="rows">
-      <h5>Rows</h5>
+      <a href="#" class="hover dropdown" onclick={{action "toggle" "showRows"}}>
+        {{#malartu-label}}
+          {{#malartu-stack
+            alignment="center"
+            distribution="equalSpacing"
+            as |stack|
+          }}
+            {{#stack.item}}
+              Rows
+            {{/stack.item}}
+            {{#if showRows}}
+              {{fa-icon "caret-up"}}
+            {{else}}
+              {{fa-icon "caret-down"}}
+            {{/if}}
+          {{/malartu-stack}}
+        {{/malartu-label}}
+      </a>
+
+      {{#malartu-collapsible
+        open=showRows
+      }}
       <div id="objectRows">
         {{#each object.rows as |row|}}
           <div class="objectRow hidden-{{row.hidden}}" data-row-id="{{row.id}}">
@@ -317,6 +425,7 @@
       {{else if (eq object.kind "table")}}
         <a href="#" {{action "addBlackRow"}} style="color: {{{user.theme.html.primary}}}">+ Add Blank Row</a>
       {{/if}}
+      {{/malartu-collapsible}}
     </div>
   {{else}} <!-- Text -->
     {{text-editor
@@ -327,7 +436,7 @@
   {{/if}}
 
 
-  {{#if (eq object.kind "table")}}
+  {{#if (and (eq object.kind "table") (not forecast))}}
     <div class="objectActions">
       {{#if (gt copies.length 0)}}
         <div>Copy Object For Section:</div>

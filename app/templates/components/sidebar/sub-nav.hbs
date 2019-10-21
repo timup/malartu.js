@@ -27,6 +27,17 @@
             {{/each}}
           </div>
         {{/if}}
+        {{#if user.customer.id}}
+          {{#malartu-subheading tagName="h4" class="group-title"}}
+            Forecasts <a href="#" {{action "createDashboard" true}} class="hover">{{fa-icon "plus-circle"}}</a>
+          {{/malartu-subheading}}
+          <div class="divider"></div>
+          <div class="group-scroll {{if (gte dashboards.owned.length 5) "inset" ""}}">
+            {{#each dashboards.forecasts as |dashboard|}}
+              {{#link-to "forecasts/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
+            {{/each}}
+          </div>
+        {{/if}}
       </div>
 
       {{#if user.customer.id}}
