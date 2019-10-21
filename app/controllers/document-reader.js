@@ -22,6 +22,8 @@ export default Controller.extend({
     image/jpg,\
     .jpeg,\
     image/jpeg,\
+    .pdf,\
+    application/pdf,\
     application/vnd.ms-excel,",
 
   files: "",
