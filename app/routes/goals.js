@@ -25,6 +25,12 @@ export default Route.extend(notLoggedIn, {
     // this.controllerFor("goals").set("from", 1);
   },
 
+  resetController(controller, isExiting) {
+    if (isExiting) {
+      controller.setProperties({dashboardSid: null, chartId: null});
+    }
+  },
+
   goalsTask: task(function*() {
     let goals = yield this.store.findAll("goal");
     return goals;

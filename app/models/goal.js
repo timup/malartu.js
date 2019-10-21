@@ -4,13 +4,15 @@ const { Model, attr, belongsTo, hasMany } = DS;
 
 export default Model.extend({
   alerts: hasMany("alert"),
-  customer: belongsTo("customer"),
+  customerId: attr("number"),
   displayIncrement: attr("string"),
   green: attr("number"),
-  metricUid: attr("string"),
+  metricId: attr("number"),
   name: attr("string"),
   operator: attr("string"),
   previousValue: attr("number"),
   red: attr("number"),
   valuesSet: attr("boolean"),
+  userDefined: attr("boolean"),
+  custom: attr("boolean")
 });
