@@ -8,13 +8,19 @@
     onAction=(action "save")
     loading=saveButtonLoading
   )
+  secondaryActions=(array
+    (hash
+      text="Delete"
+      onAction=(action "delete")
+    )
+  )
   as |modal|
 }}
   {{#modal.section}}
     {{#malartu-form}}
       {{#malartu-form-layout as |formLayout|}}
         {{#formLayout.group}}
-          {{malartu-text-field label="Name" value=model.name helpText=(concat "Metric ID: " model.metric_uid)}}
+          {{malartu-text-field label="Name" value=model.goal.value.name helpText=(concat "Metric ID: " model.metric_uid)}}
         {{/formLayout.group}}
 
         {{#formLayout.group}}
@@ -23,11 +29,11 @@
             options=(array
               (hash
                 label="Yearly"
-                value="yearly"
+                value="year"
               )
               (hash
                 label="Quarterly"
-                value="quarterly"
+                value="quarter"
               )
               (hash
                 label="TTM"
@@ -35,20 +41,20 @@
               )
               (hash
                 label="Monthly"
-                value="monthly"
+                value="month"
               )
               (hash
                 label="Weekly"
-                value="weekly"
+                value="week"
               )
               (hash
-                label="Daily "
-                value="daily"
+                label="Daily"
+                value="day"
               )
             )
-            value=model.display_increment
-            onChange=(action (mut model.display_increment))
-            helpText=(concat "Alerts will be sent " model.display_increment)
+            value=model.goal.value.displayIncrement
+            onChange=(action (mut model.goal.value.displayIncrement))
+            helpText=(concat "Alerts will be sent " period)
           }}
         {{/formLayout.group}}
 
@@ -70,8 +76,8 @@
               value=selectedGood
               onChange=(action (mut selectedGood))
             )
-            value=model.green
-            onChange=(action (mut model.green))
+            value=model.goal.value.green
+            onChange=(action (mut model.goal.value.green))
             suffix=(component "malartu-icon" source="caret-up_minor" color="green")
           }}
           {{malartu-text-field 
@@ -91,8 +97,8 @@
               value=selectedBad
               onChange=(action (mut selectedBad))
             )
-            value=model.red
-            onChange=(action (mut model.red))
+            value=model.goal.value.red
+            onChange=(action (mut model.goal.value.red))
             suffix=(component "malartu-icon" source="caret-down_minor" color="red")
           }}
         {{/formLayout.group}}
@@ -100,27 +106,29 @@
     {{/malartu-form}}
   {{/modal.section}}
 
-  {{#modal.section}}
-    {{!-- {{malartu-heading text="Alerts"}} --}}
-    {{#malartu-card 
-      title="Alerts"
-    }}
-      {{malartu-resource-list
+  {{#if model.goal.value.alerts }}
+    {{#modal.section}}
+      {{!-- {{malartu-heading text="Alerts"}} --}}
+      {{#malartu-card 
         title="Alerts"
-        resourceName=(hash
-          singular="alert"
-          plural="alerts"
-        )
-        items=model.alerts
-        itemComponent="malartu-resource-list/items/alert"
-        shortcutAction=(action "consoleLog" "edit alert")
-        alternateTool=(component 
-          'malartu-button'
-          plain=true
-          text="Manage alerts" 
-          onClick=(action "consoleLog" "manage alerts")
-        )
       }}
-    {{/malartu-card}}
-  {{/modal.section}}
+        {{malartu-resource-list
+          title="Alerts"
+          resourceName=(hash
+            singular="alert"
+            plural="alerts"
+          )
+          items=model.goal.value.alerts
+          itemComponent="malartu-resource-list/items/alert"
+          shortcutAction=(action "consoleLog" "edit alert")
+          alternateTool=(component 
+            'malartu-button'
+            plain=true
+            text="Manage alerts" 
+            onClick=(action "consoleLog" "manage alerts")
+          )
+        }}
+      {{/malartu-card}}
+    {{/modal.section}}
+  {{/if}}
 {{/malartu-modal}}
