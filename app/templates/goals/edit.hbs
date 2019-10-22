@@ -10,9 +10,15 @@
   )
   secondaryActions=(array
     (hash
-      text="Delete"
-      onAction=(action "delete")
+      text="Cancel"
+      onAction=(action "closeModal")
     )
+  )
+  footer=(component
+    "malartu-button"
+    text="Delete goal"
+    plain=true
+    onClick=(action "delete")
   )
   as |modal|
 }}
@@ -20,7 +26,12 @@
     {{#malartu-form}}
       {{#malartu-form-layout as |formLayout|}}
         {{#formLayout.group}}
-          {{malartu-text-field label="Name" value=model.goal.value.name helpText=(concat "Metric ID: " model.metric_uid)}}
+          {{malartu-text-field 
+            label="Name" 
+            value=model.goal.value.name 
+            helpText=(concat "Metric ID: " model.metric_uid)
+            onChange=(action (mut model.goal.value.name))
+          }}
         {{/formLayout.group}}
 
         {{#formLayout.group}}
