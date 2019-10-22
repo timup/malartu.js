@@ -26,6 +26,22 @@ export default Controller.extend({
     }
   }),
 
+  selectedGood: computed("model.goal.value.operator", function() {
+    if (this.get("model.goal.value.operator") === "greater") {
+      return "above"
+    } else {
+      return "below"
+    }
+  }),
+
+  selectedBad: computed("model.goal.value.operator", function() {
+    if (this.get("model.goal.value.operator") === "greater") {
+      return "below"
+    } else {
+      return "above"
+    }
+  }),
+
   actions: {
     closeModal() {
       this.model.goal.value.rollbackAttributes();
@@ -52,6 +68,22 @@ export default Controller.extend({
         .catch(error => {
           console.log(error);
         });
+    },
+
+    handleOperatorChange(field, value) {
+      if (field === "good") {
+        if (value === "above") {
+          this.set("model.goal.value.operator", "greater")
+        } else {
+          this.set("model.goal.value.operator", "less")
+        }
+      } else {
+        if (value === "above") {
+          this.set("model.goal.value.operator", "less")
+        } else {
+          this.set("model.goal.value.operator", "greater")
+        }
+      }
     },
 
     save() {

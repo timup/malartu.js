@@ -85,7 +85,7 @@
                 )
               )
               value=selectedGood
-              onChange=(action (mut selectedGood))
+              onChange=(action "handleOperatorChange" "good")
             )
             value=model.goal.value.green
             onChange=(action (mut model.goal.value.green))
@@ -106,7 +106,7 @@
                 )
               )
               value=selectedBad
-              onChange=(action (mut selectedBad))
+              onChange=(action "handleOperatorChange" "bad")
             )
             value=model.goal.value.red
             onChange=(action (mut model.goal.value.red))
@@ -117,29 +117,34 @@
     {{/malartu-form}}
   {{/modal.section}}
 
-  {{#if model.goal.value.alerts }}
+  
     {{#modal.section}}
       {{!-- {{malartu-heading text="Alerts"}} --}}
       {{#malartu-card 
         title="Alerts"
+        sectioned=true
       }}
-        {{malartu-resource-list
-          title="Alerts"
-          resourceName=(hash
-            singular="alert"
-            plural="alerts"
-          )
-          items=model.goal.value.alerts
-          itemComponent="malartu-resource-list/items/alert"
-          shortcutAction=(action "consoleLog" "edit alert")
-          alternateTool=(component 
-            'malartu-button'
-            plain=true
-            text="Manage alerts" 
-            onClick=(action "consoleLog" "manage alerts")
-          )
-        }}
+        {{#if model.goal.value.alerts }}
+          {{malartu-resource-list
+            title="Alerts"
+            resourceName=(hash
+              singular="alert"
+              plural="alerts"
+            )
+            items=model.goal.value.alerts
+            itemComponent="malartu-resource-list/items/alert"
+            shortcutAction=(action "consoleLog" "edit alert")
+            alternateTool=(component 
+              'malartu-button'
+              plain=true
+              text="Manage alerts" 
+              onClick=(action "consoleLog" "manage alerts")
+            )
+          }}
+        {{else}}
+          No alerts set
+        {{/if}}
       {{/malartu-card}}
     {{/modal.section}}
-  {{/if}}
+  
 {{/malartu-modal}}
