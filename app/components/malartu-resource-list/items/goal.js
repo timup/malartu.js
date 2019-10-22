@@ -39,15 +39,15 @@ export default Component.extend({
     }
   }),
 
-  previousSign: computed("previous", function() {
-    if (this.operator === "greater") {
-      if (this.previous >= this.item.green) {
+  previousSign: computed("previousValue", "item.{green,red,operator}", function() {
+    if (this.item.operator === "greater") {
+      if (this.previousValue.value >= this.item.green) {
         return "positive";
       } else {
         return "negative";
       }
     } else {
-      if (this.previous <= this.item.green) {
+      if (this.previousValue.value <= this.item.green) {
         return "positive";
       } else {
         return "negative";
@@ -57,15 +57,15 @@ export default Component.extend({
 
   previousValue: computed("item.id", function() {
     if (this.get("item.id")) {
-      return this.previousValueTask.perform(this.get("item.id"))
+      return this.previousValueTask.perform(this.get("item.id"));
     } else {
-      return {value: "-", isRunning: true}
+      return { value: "-", isRunning: true };
     }
   }),
 
-  operator: computed("item.operator", function() {
-    return this.item.operator;
-  }),
+  // operator: computed("item.operator", function() {
+  //   return this.item.operator;
+  // }),
 
   url: computed("item", function() {
     return `/${this.item.id}/edit`;
