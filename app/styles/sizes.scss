@@ -7,14 +7,25 @@
       overflow: hidden;
       .number {
         text-align: center;
-        font-size: 5vw;
         position: absolute;
-        top: calc(50% - 2.5vw);
+
         width: 100%;
         .variance {
           padding-top: 25px;
           display: inline-block;
           font-size: 12px;
+        }
+
+        font-size: 60px;
+        top: calc(50% - 30px);
+        @media #{$medium-and-up} {
+          font-size: 60px;
+          top: calc(50% - 20px);
+        }
+
+        @media #{$large-and-up} {
+          font-size: 80px;
+          top: calc(50% - 20px);
         }
       }
       .nextTo {
@@ -25,6 +36,9 @@
           color: $gray;
         }
       }
+    }
+    @media #{$large-and-up} {
+      &.size-1 .numberView .number { font-size: 40px; top: calc(50% - 20px); }
     }
     .malartu-u-animation { margin: 100px auto; }
     min-height: 25px;
@@ -51,6 +65,8 @@
         width: calc(100% - 10px - 2px);
       }
     }
+
+
 
     margin: 5px;
     border: 1px solid $lightergray;
