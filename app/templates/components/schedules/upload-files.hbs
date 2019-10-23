@@ -1,0 +1,76 @@
+{{#malartu-layout as |layout|}}
+  {{#layout.section}}
+    {{#malartu-card}}
+      <div class="container scheduleView">
+        <img src="{{asset-helper integration=schedule.integration}}" alt="">
+
+        {{#malartu-form-layout}}
+          {{#malartu-form-layout/group}}
+            {{#if (gt timeframes.length 1)}}
+              {{#malartu-form-layout/item}}
+              <label for="timeframe">Upload for</label>
+              <select class="malartu-input" id="timeframe" onchange={{action "timeframeUpdate" value="target.value"}} style="width: 150px; height: 25px; font-size: 14px;display: inline-block">
+                {{#each timeframes as |tf|}}
+                  <option value="{{tf}}" selected={{eq pull.schedule tf}}>{{tf}}</option>
+                {{/each}}
+              </select>
+              {{/malartu-form-layout/item}}
+            {{else}}
+              <label for="timeframe">Upload for</label>
+              <input type="text" class="malartu-input" id="timeframe" value="{{timeframe}}" disabled>
+            {{/if}}
+          {{/malartu-form-layout/group}}
+
+          {{#malartu-form-layout/group}}
+            {{#malartu-form-layout/item}}
+              <label for="reportDate">Select Upload Date:</label>
+              <span class="uploadFiles">
+                {{date-picker
+                  inputID="reportDate"
+                  placeholder="Report Date"
+                  selectDate=(action "selectDate")
+                }}
+              </span>
+            {{/malartu-form-layout/item}}
+          {{/malartu-form-layout/group}}
+
+          {{#malartu-form-layout/group}} {{malartu-form-layout/item}} {{/malartu-form-layout/group}}
+          {{#malartu-form-layout/group}} {{malartu-form-layout/item}} {{/malartu-form-layout/group}}
+        {{/malartu-form-layout}}
+      </div>
+    {{/malartu-card}}
+  {{/layout.section}}
+
+  {{#if (and timeframe date)}}
+    {{#layout.annotatedSection
+      title=(concat "Uploading for " uploadingFor)
+      description=(concat "Accepted Reports: " acceptedReports)
+    }}
+      {{#malartu-drop-zone
+        accept=acceptedFileTypes
+        allowMultiple=true
+        dropOnPage=true
+        type="file"
+        onDrop=(action "handleFileDrop")
+        as |dropZone|
+      }}
+        {{#if (eq status "uploading")}}
+          {{#malartu-stack
+            alignment="center"
+            distribution="center"
+          }}
+            <div style="height:100%;">
+              {{malartu-spinner
+                accessibilityLabel="uploading document"
+              }}
+            </div>
+          {{/malartu-stack}}
+        {{else}}
+          {{dropZone.fileUpload
+            actionTitle="Add Reports"
+          }}
+        {{/if}}
+      {{/malartu-drop-zone}}
+    {{/layout.annotatedSection}}
+  {{/if}}
+{{/malartu-layout}}

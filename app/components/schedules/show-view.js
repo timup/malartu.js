@@ -15,14 +15,13 @@ export default Component.extend({
   }),
   integrationName: computed("schedule.integration", function() {
     if (this.schedule) {
-      if (this.schedule.integration === "quickbooks_enterprise") {
-        return "Quickbooks Enterprise";
-      }
-      return (
-        this.get("schedule.integration")
-          .charAt(0)
-          .toUpperCase() + this.get("schedule.integration").slice(1)
-      );
+      var split = this.schedule.integration.split("_");
+      console.log(split);
+      split = split.map(function(word) {
+        return word.charAt(0).toUpperCase() + word.slice(1);
+      });
+      console.log(split);
+      return split.join(" ");
     } else {
       return "";
     }
@@ -30,6 +29,9 @@ export default Component.extend({
   didInsertElement: function() {
     this.fetchSchedule();
   },
+  excelSchedule: computed("schedule.integration", function() {
+    return this.schedule && ["club_ready"].includes(this.schedule.integration);
+  }),
   fetchSchedule: function() {
     this.get("ajax")
       .request("/i2/schedules/" + this.get("integration") + this.filterParam())

@@ -205,6 +205,16 @@ export default Component.extend({
           {
             category: "operational",
             description:
+              "Connect fitness business operational data from Club Ready.",
+            name: "Club Ready",
+            timeframes: ["monthly"],
+            uid: "club_ready",
+            active: false,
+            integrated: true
+          },
+          {
+            category: "operational",
+            description:
               "Connect time tracking, invoice, and expense data from Harvest.",
             name: "Harvest",
             timeframes: ["monthly"],
