@@ -11,7 +11,7 @@
     primaryAction=(hash
       icon="edit_minor"
       text="Edit goal"
-      onAction=(if model.goal.value (transition-to "goals.show.edit" model.goal.value.id) (transition-to "goals"))
+      onAction=(transition-to "goals.show.edit")
       disabled=model.goal.isRunning
     )
   }}
@@ -22,7 +22,7 @@
           headerActions=(array
             (hash
               text="Manage alerts"
-              onAction=(action "consoleLog" "manage alerts")
+              onAction=(transition-to "goals.show.alerts")
             )
           )
           as |card|
