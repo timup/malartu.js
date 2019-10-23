@@ -4,13 +4,13 @@ import { task } from "ember-concurrency";
 export default Route.extend({
   model: function(params) {
     return {
-      goal: this.get("goalTask").perform(params.id),
-      alerts: this.get("alertsTask").perform(params.id)
+      goal: this.get("goalTask").perform(params.goal_id),
+      alerts: this.get("alertsTask").perform(params.goal_id)
     };
   },
-
+  
   goalTask: task(function*(id) {
-    let goal = yield this.store.findRecord("goal", id, {include: 'alerts'});
+    let goal = yield this.store.findRecord("goal", id);
     return goal;
   }).cancelOn("deactivate"),
 

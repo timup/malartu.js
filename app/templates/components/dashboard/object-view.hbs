@@ -64,14 +64,20 @@
   {{else}}
     {{#if (and (not-eq object.kind "text") (not-eq print true))}}
       <div class="info">
-        <a href="#" {{action "toggleInfo"}}>
-          <span class="fa-layers fa-lg">
-            <FaIcon @icon="circle" @prefix="far"/>
-            <FaIcon @icon="info" @transform="shrink-6"/>
-          </span>
-        </a>
-        {{#if showInfo}}
-          <div class="infoList">
+        {{#malartu-popover 
+          fullWidth=true
+          as |popover|
+        }}
+          {{#popover.activator}}
+            {{malartu-button
+              icon="horizontal-dots_minor"
+              plain=true
+              size="slim"
+              onClick=(action "toggleInfo")
+            }}
+          {{/popover.activator}}
+
+          {{#popover.content}}
             {{malartu-action-list
               items=(array
                 (hash
@@ -79,13 +85,46 @@
                   onAction=(action "export")
                 )
                 (hash
-                  text="Set goals"
+                  text="View goals"
+                  onAction=(transition-to "goals")
+                )
+                (hash
+                  text="Create goals from metrics"
+                  onAction=(transition-to "goals" (query-params chartId=object.id dashboardSid=dashboard.sid))
+                )
+              )
+              onActionAnyItem=(action popover.close)
+            }}
+          {{/popover.content}}
+        {{/malartu-popover}}
+
+        {{!-- {{malartu-button
+          icon="horizontal-dots_minor"
+          plain=true
+          size="slim"
+          onClick=(action "toggleInfo")
+        }}
+
+        {{#if showInfo}}
+          <div class="infoList">nav
+            {{malartu-action-list
+              items=(array
+                (hash
+                  text="Export to CSV"
+                  onAction=(action "export")
+                )
+                (hash
+                  text="View goals"
+                  onAction=(transition-to "goals")
+                )
+                (hash
+                  text="Create goals from metrics"
                   onAction=(transition-to "goals" (query-params chartId=object.id dashboardSid=dashboard.sid))
                 )
               )
             }}
           </div>
-        {{/if}}
+        {{/if}} --}}
       </div>
     {{/if}}
   {{/if}}
