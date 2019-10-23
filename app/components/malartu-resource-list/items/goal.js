@@ -18,6 +18,7 @@ export default Component.extend({
 
   // previousValue: "",
 
+
   accessibilityLabel: computed("item.name", function() {
     return `Edit ${this.get("item.name")} goal`;
   }).readOnly(),
@@ -86,5 +87,5 @@ export default Component.extend({
         previousValue = response.value;
       });
     return previousValue;
-  }).cancelOn("deactivate")
+  }).cancelOn("deactivate"),
 });

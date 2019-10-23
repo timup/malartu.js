@@ -1,7 +1,13 @@
 {{#malartu-resource-list/item
   itemId=item.id
   accessibilityLabel=accessibilityLabel
-  onClick=(action "edit" item.id)
+  onClick=(transition-to "goals.show")
+  shortcutActions=(array
+    (hash
+      text="Edit"
+      onAction=(action "edit" item.id)
+    )
+  )
 }}
   {{#malartu-stack alignment="top" distribution="fillEvenly" spacing="loose" as |stack|}}
 
@@ -71,7 +77,6 @@
       {{#malartu-stack vertical=true spacing="extraTight"}}
         {{malartu-subheading text="Alerts" tagName="h3"}}
         {{#malartu-stack alignment="fill" spacing="extraTight" as |stack|}}
-
           {{#if item.alerts}}
             {{#each item.alerts as |alert|}}
               {{#stack.item}}

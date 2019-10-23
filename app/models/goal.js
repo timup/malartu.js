@@ -1,6 +1,6 @@
 import DS from "ember-data";
 
-const { Model, attr, belongsTo, hasMany } = DS;
+const { Model, attr, hasMany } = DS;
 
 export default Model.extend({
   alerts: hasMany("alert"),

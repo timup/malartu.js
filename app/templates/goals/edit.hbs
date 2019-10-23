@@ -123,27 +123,29 @@
       {{#malartu-card 
         title="Alerts"
         sectioned=true
+        headerActions=(array
+          (hash
+            text="Manage alerts"
+            onAction=(action "consoleLog" "manage alerts")
+          )
+        )
       }}
-        {{#if model.goal.value.alerts }}
-          {{malartu-resource-list
-            title="Alerts"
-            resourceName=(hash
-              singular="alert"
-              plural="alerts"
-            )
-            items=model.goal.value.alerts
-            itemComponent="malartu-resource-list/items/alert"
-            shortcutAction=(action "consoleLog" "edit alert")
-            alternateTool=(component 
-              'malartu-button'
-              plain=true
-              text="Manage alerts" 
-              onClick=(action "consoleLog" "manage alerts")
-            )
-          }}
-        {{else}}
-          No alerts set
-        {{/if}}
+        {{#malartu-stack alignment="fill" spacing="extraTight" as |stack|}}
+          {{#if model.alerts.value}}
+            {{#each model.alerts.value as |alert|}}
+              {{#stack.item}}
+                {{malartu-avatar 
+                  customer=false
+                  name=alert.name 
+                  initials=(trim-string alert.name 0 1) 
+                  size="small"
+                }}
+              {{/stack.item}}
+            {{/each}}
+          {{else}}
+           {{malartu-text-style text="No alerts set" variation="subdued"}}
+          {{/if}}
+        {{/malartu-stack}}
       {{/malartu-card}}
     {{/modal.section}}
   

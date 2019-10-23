@@ -3,13 +3,12 @@
   onClose=(action "closeModal")
   open=modalOpen
 }}
-
   {{malartu-resource-list
     resourceName=(hash
       singular="alert"
       plural="alerts"
     )
-    items=model
+    items=model.alerts.value
     itemComponent="malartu-resource-list/items/alert"
     selectedItems=selectedItems
     onSelectionChange=(action (mut selectedItems))
@@ -31,5 +30,4 @@
     )
     shortcutAction=(action "editAlert")
   }}
-
 {{/malartu-modal}}

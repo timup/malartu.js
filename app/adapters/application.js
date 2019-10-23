@@ -4,6 +4,16 @@ import config from 'malartu-frontend/config/environment';
 
 export default DS.RESTAdapter.extend({
   host: `${config.APP.backend}/i2`,
+
+  urlTemplate: '{+host}/{pathForType}{/id}{?query}',
+
+  // eslint-disable-next-line ember/avoid-leaking-state-in-ember-objects
+  urlSegments: {
+    query: function(type, id, snapshot, query) {
+      if (query) { return query; }
+    },
+  },
+
   init() {
     this._super(...arguments);
 
@@ -12,10 +22,12 @@ export default DS.RESTAdapter.extend({
       "malartu-Web-Secret": this.fetchCookie("malartuSecret")
     });
   },
+
   fetchCookie: function(name) {
     var match = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
     if (match) return atob(match[2]);
   },
+
   urlForFindRecord(id, modelName, snapshot) {
     let url = this._super(...arguments);
     let query = get(snapshot, 'adapterOptions.query');
