@@ -6,7 +6,8 @@ export default Component.extend({
   attributeBindings: [
     "dataId:data-id",
     "dataName:data-name",
-    "dataType:data-type"
+    "dataType:data-type",
+    "dataOption:data-option"
   ],
 
   classNames: ["formulaMetric"],
@@ -18,6 +19,11 @@ export default Component.extend({
   dataName: computed("name", function() {
     return this.name;
   }),
+
+  dataOption: computed("option", function() {
+    return this.option;
+  }),
+
 
   dataType: computed("type", function() {
     return this.type;

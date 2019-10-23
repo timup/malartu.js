@@ -79,16 +79,17 @@ export default Component.extend({
       this.set("adding", null);
     },
 
-    addMetricInto: function(metric, extras) {
+    addMetricInto: function(base, extras) {
+      var metric = Object.assign({}, base);
       if (
         metric.user_defined ||
         (metric.kind && metric.kind == "user_defined")
       ) {
-        metric.type = "user_defined";
+        set(metric, "type", "user_defined");
       } else if (metric.custom) {
-        metric.type = "custom";
+        set(metric, "type", "custom");
       } else {
-        metric.type = "metric";
+        set(metric, "type", "metric");
       }
       if (extras.client && extras.client.length > 1) {
         set(metric, "name", extras.client + " - " + metric.name);
@@ -240,6 +241,7 @@ export default Component.extend({
         formula.pushObject({
           id: Number(item.getAttribute("data-id")),
           name: item.getAttribute("data-name"),
+          option: item.getAttribute("data-option"),
           type: item.getAttribute("data-type")
         });
       }
