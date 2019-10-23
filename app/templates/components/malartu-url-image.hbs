@@ -1,4 +1,4 @@
-{{#if (and data.isSuccessful url)}}
+{{#if (and data.isSuccessful data.value)}}
   <img src="{{data.value}}" alt="">
 {{else if errorImage}}
   <img src="{{data.value}}" alt="">
