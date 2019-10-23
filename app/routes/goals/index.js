@@ -15,7 +15,7 @@ export default Route.extend(notLoggedIn, {
     let { chartId, dashboardSid } = transition.to.queryParams;
 
     if (chartId && dashboardSid) {
-      this.controllerFor("goals").addGoalsFrom(chartId, dashboardSid);
+      this.controllerFor("goals.index").addGoalsFrom(chartId, dashboardSid);
     }
   },
 

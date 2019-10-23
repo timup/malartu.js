@@ -34,8 +34,9 @@ Router.map(function() {
   this.route("home", { path: "/" });
   this.route("invite");
   this.route("goals", function() {
-    this.route("edit", { path: "/:goal_id/edit" });
-    this.route("show", { path: "/:goal_id" });
+    this.route("show", { path: ":goal_id" }, function() {
+      this.route("edit", { path: "edit" });
+    });
     // this.route("alerts", { path: ":id/alerts" });
     // this.route("alerts/schedule");
   });

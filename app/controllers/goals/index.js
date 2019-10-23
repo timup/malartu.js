@@ -33,7 +33,7 @@ export default Controller.extend({
     },
 
     editGoal(goalId) {
-      this.transitionToRoute("goals.edit", goalId);
+      this.transitionToRoute("goals.show.edit", goalId);
     },
 
     consoleLog(args) {
@@ -61,18 +61,16 @@ export default Controller.extend({
       .save({
         adapterOptions: { filter: this.get("user.filter") }
       })
-      .then(response => {
+      .then(() => {
         this.setProperties({ chartId: null, dashboardSid: null });
-        console.log(response);
       })
       .catch(error => {
         console.log(error);
+        this.setProperties({ chartId: null, dashboardSid: null });
       });
   },
 
   addGoalsFrom(chartId, dashboardSid) {
-    console.log(chartId, dashboardSid);
-
     this.fetchChartMetrics(dashboardSid, chartId)
       .then(response => {
         let { object } = response;
@@ -88,8 +86,6 @@ export default Controller.extend({
   },
 
   deleteGoal(goalId) {
-    console.log(goalId);
-
     let goal = this.store.peekRecord("goal", goalId);
 
     goal
