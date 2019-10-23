@@ -1,1 +1,28 @@
-{{outlet}}
+<div class="Malartu-Goals">
+  {{#malartu-page
+    title=model.goal.value.name
+    separator=true
+    breadcrumbs=(array 
+      (hash
+        content="Alerts & Goals"
+        onAction=(transition-to "goals")
+      )
+    )
+  }}
+    {{#malartu-layout as |layout|}}
+      {{#layout.section}}
+        
+
+        {{#malartu-footer-help}}
+          Learn how to create new goals in the 
+          {{malartu-button 
+            text="Malartu University" 
+            onClick=(transition-to 'dashboard') 
+            plain=true
+          }}
+        {{/malartu-footer-help}}
+      {{/layout.section}}
+    {{/malartu-layout}}
+  {{/malartu-page}}
+  {{outlet}}
+</div>
