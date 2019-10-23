@@ -29,7 +29,7 @@
           {{malartu-text-field 
             label="Name" 
             value=model.goal.value.name 
-            helpText=(concat "Metric ID: " model.metric_uid)
+            helpText=(concat "Metric ID: " model.metricId)
             onChange=(action (mut model.goal.value.name))
           }}
         {{/formLayout.group}}
@@ -117,9 +117,7 @@
     {{/malartu-form}}
   {{/modal.section}}
 
-  
-    {{#modal.section}}
-      {{!-- {{malartu-heading text="Alerts"}} --}}
+    {{!-- {{#modal.section}}
       {{#malartu-card 
         title="Alerts"
         sectioned=true
@@ -147,6 +145,6 @@
           {{/if}}
         {{/malartu-stack}}
       {{/malartu-card}}
-    {{/modal.section}}
+    {{/modal.section}} --}}
   
 {{/malartu-modal}}

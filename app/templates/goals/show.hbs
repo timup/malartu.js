@@ -18,47 +18,74 @@
     {{#malartu-layout as |layout|}}
       {{#layout.section}}
         {{#malartu-card
-          title="Metric parameters"
-          sectioned=true
+          title="Alerts"
+          headerActions=(array
+            (hash
+              text="Manage alerts"
+              onAction=(action "consoleLog" "manage alerts")
+            )
+          )
           as |card|
         }}
-          {{#if (eq model.goal.value.operator "greater")}}
-            {{#malartu-stack spacing="extraTight" vertical=true as |stack|}}
-              {{#stack.item}}
-                {{#malartu-stack alignment="center" distribution="leading" spacing="extraTight" wrap=false}}
-                  {{malartu-icon source="thumbs-up_minor" color="sky"}}
-                  {{malartu-icon source="caret-up_minor" color="green"}} 
-                  {{malartu-text-style variation="positive" text=model.goal.value.green}}
-                {{/malartu-stack}}
-              {{/stack.item}}
-              {{#stack.item}}
-                {{#malartu-stack alignment="center" distribution="leading" spacing="extraTight" wrap=false}}
-                  {{malartu-icon source="thumbs-down_minor" color="sky"}}
-                  {{malartu-icon source="caret-down_minor" color="red"}} 
-                  {{malartu-text-style variation="negative" text=model.goal.value.red}}
-                {{/malartu-stack}}
-              {{/stack.item}}
+          {{#card.section}}
+            {{#malartu-stack alignment="fill" as |stack|}}
+              {{#if model.alerts.value}}
+                {{#each model.alerts.value as |alert|}}
+                  {{#stack.item}}
+                    {{malartu-avatar 
+                      customer=false
+                      name=alert.name 
+                      initials=(trim-string alert.name 0 1) 
+                      size="small"
+                    }}
+                  {{/stack.item}}
+                {{/each}}
+              {{else}}
+              {{malartu-text-style text="No alerts set" variation="subdued"}}
+              {{/if}}
             {{/malartu-stack}}
-          {{else}}
-            {{#malartu-stack spacing="extraTight" vertical=true as |stack|}}
-              {{#stack.item}}
-                {{#malartu-stack distribution="leading" spacing="extraTight" wrap=false}}
-                  {{malartu-icon source="thumbs-up_minor" color="sky"}}
-                  {{malartu-icon source="caret-down_minor" color="green"}} 
-                  {{malartu-text-style variation="positive" text=model.goal.value.green}}
-                {{/malartu-stack}}
-              {{/stack.item}}
-              {{#stack.item}}
-                {{#malartu-stack distribution="leading" spacing="extraTight" wrap=false}}
-                  {{malartu-icon source="thumbs-down_minor" color="sky"}}
-                  {{malartu-icon source="caret-up_minor" color="red"}} 
-                  {{malartu-text-style variation="negative" text=model.goal.value.red}}
-                {{/malartu-stack}}
-              {{/stack.item}}
-            {{/malartu-stack}}
-          {{/if}}
+          {{/card.section}}
+
+          {{#card.section
+            title="Metric Parameters"
+          }}
+            {{#if (eq model.goal.value.operator "greater")}}
+              {{#malartu-stack vertical=true as |stack|}}
+                {{#stack.item}}
+                  {{#malartu-stack alignment="center" distribution="leading" spacing="extraTight" wrap=false}}
+                    {{malartu-icon source="thumbs-up_minor" color="sky"}}
+                    {{malartu-icon source="caret-up_minor" color="green"}} 
+                    {{malartu-text-style variation="positive" text=model.goal.value.green}}
+                  {{/malartu-stack}}
+                {{/stack.item}}
+                {{#stack.item}}
+                  {{#malartu-stack alignment="center" distribution="leading" spacing="extraTight" wrap=false}}
+                    {{malartu-icon source="thumbs-down_minor" color="sky"}}
+                    {{malartu-icon source="caret-down_minor" color="red"}} 
+                    {{malartu-text-style variation="negative" text=model.goal.value.red}}
+                  {{/malartu-stack}}
+                {{/stack.item}}
+              {{/malartu-stack}}
+            {{else}}
+              {{#malartu-stack spacing="extraTight" vertical=true as |stack|}}
+                {{#stack.item}}
+                  {{#malartu-stack distribution="leading" spacing="extraTight" wrap=false}}
+                    {{malartu-icon source="thumbs-up_minor" color="sky"}}
+                    {{malartu-icon source="caret-down_minor" color="green"}} 
+                    {{malartu-text-style variation="positive" text=model.goal.value.green}}
+                  {{/malartu-stack}}
+                {{/stack.item}}
+                {{#stack.item}}
+                  {{#malartu-stack distribution="leading" spacing="extraTight" wrap=false}}
+                    {{malartu-icon source="thumbs-down_minor" color="sky"}}
+                    {{malartu-icon source="caret-up_minor" color="red"}} 
+                    {{malartu-text-style variation="negative" text=model.goal.value.red}}
+                  {{/malartu-stack}}
+                {{/stack.item}}
+              {{/malartu-stack}}
+            {{/if}}
+          {{/card.section}}
         {{/malartu-card}}
-        
       {{/layout.section}}
 
       {{#layout.section secondary=true}}
