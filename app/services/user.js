@@ -11,6 +11,7 @@ export default Service.extend({
   loggedIn: false,
   loaded: false,
   filter: null,
+  clientId: null,
   notifications: 0,
   initializeFromCookie: function() {
     this.setKeys(this.fetchCookie('malartuToken'), this.fetchCookie('malartuSecret'));
@@ -99,6 +100,8 @@ export default Service.extend({
     this.get("ajax").set("filter", filter);
     this.set("filter", filter);
     if(filter){
+      let clientId = filter.replace("client_id=", "");
+      this.set("clientId", clientId);
       document.cookie = "accountFilter="+btoa(filter)+"; path=/;";
     }else{
       this.deleteCookie("accountFilter");
@@ -110,6 +113,8 @@ export default Service.extend({
     var filter = this.fetchCookie("accountFilter");
     if(filter) {
       this.set("filter", filter);
+      let clientId = filter.replace("client_id=", "");
+      this.set("clientId", clientId);
       this.get("ajax").set("filter", filter);
     }
   },

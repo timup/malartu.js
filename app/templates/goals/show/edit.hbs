@@ -29,7 +29,7 @@
           {{malartu-text-field 
             label="Name" 
             value=model.goal.value.name 
-            helpText=(concat "Metric ID: " model.metricId)
+            helpText=(concat "Metric ID: " model.goal.value.metricId)
             onChange=(action (mut model.goal.value.name))
           }}
         {{/formLayout.group}}

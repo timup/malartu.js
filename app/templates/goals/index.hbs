@@ -27,7 +27,10 @@
                 plural="goals"
               )
               items=model.goals.value
-              itemComponent="malartu-resource-list/items/goal"
+              itemComponent=(component 
+                "malartu-resource-list/items/goal"
+                alerts=alerts
+              )
               loading=model.goals.isRunning
               promotedBulkActions=(array
                 (hash

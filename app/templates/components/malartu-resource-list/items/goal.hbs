@@ -83,14 +83,15 @@
                 {{malartu-avatar 
                   customer=false
                   name=alert.name 
-                  initials=(trim-string alert.name 0 1) 
+                  initials=(trim-string alert.name 0 1)
+                  tooltip=(component "malartu-tooltip" text=alert.name position="right") 
                   size="small"
                 }}
               {{/stack.item}}
             {{/each}}
           {{else}}
-           {{malartu-text-style text="No alerts set" variation="subdued"}}
-          {{/if}}
+            {{malartu-text-style text="No alerts set" variation="subdued"}}
+          {{/if}} 
         {{/malartu-stack}}
       {{/malartu-stack}}
     {{/stack.item}}

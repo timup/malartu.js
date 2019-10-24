@@ -1,17 +1,22 @@
 import DS from "ember-data";
 import { get } from "@ember/object";
-import config from 'malartu-frontend/config/environment';
+import config from "malartu-frontend/config/environment";
+import { inject as service } from "@ember/service";
 
 export default DS.RESTAdapter.extend({
+  user: service(),
+
   host: `${config.APP.backend}/i2`,
 
-  urlTemplate: '{+host}/{pathForType}{/id}{?query}',
+  urlTemplate: "{+host}/{pathForType}{/id}{?query}",
 
   // eslint-disable-next-line ember/avoid-leaking-state-in-ember-objects
   urlSegments: {
     query: function(type, id, snapshot, query) {
-      if (query) { return query; }
-    },
+      if (query) {
+        return query;
+      }
+    }
   },
 
   init() {
@@ -30,12 +35,12 @@ export default DS.RESTAdapter.extend({
 
   urlForFindRecord(id, modelName, snapshot) {
     let url = this._super(...arguments);
-    let query = get(snapshot, 'adapterOptions.query');
+    let query = get(snapshot, "adapterOptions.query");
     // assumes that query is a string... not key/value pair
-    // 
+    //
     // const params = new URLSearchParams(Object.entries(query))
     if (query) {
-      url += '?' + query; // assumes no query params are present already
+      url += "?" + query; // assumes no query params are present already
     }
     return url;
   }

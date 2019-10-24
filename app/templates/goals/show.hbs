@@ -36,6 +36,7 @@
                       customer=false
                       name=alert.name 
                       initials=(trim-string alert.name 0 1) 
+                      tooltip=(component "malartu-tooltip" text=alert.name)
                       size="small"
                     }}
                   {{/stack.item}}

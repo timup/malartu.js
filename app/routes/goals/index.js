@@ -4,11 +4,17 @@ import { inject as service } from "@ember/service";
 import { task } from "ember-concurrency";
 
 export default Route.extend(notLoggedIn, {
-
   toast: service(),
 
+  user: service(),
+
+  goalsLoaded: false,
+
   model: function() {
-    return {goals: this.get("goalsTask").perform()}
+    return {
+      alerts: this.get("alertsTask").perform(),
+      goals: this.get("goalsTask").perform(),
+    }
   },
 
   afterModel: function(model, transition) {
@@ -21,12 +27,17 @@ export default Route.extend(notLoggedIn, {
 
   resetController(controller, isExiting) {
     if (isExiting) {
-      controller.setProperties({dashboardSid: null, chartId: null});
+      controller.setProperties({ dashboardSid: null, chartId: null });
     }
   },
+
+  alertsTask: task(function*() {
+    let alerts = yield this.store.findAll("alert");
+    return alerts;
+  }).cancelOn("deactivate"),
 
   goalsTask: task(function*() {
     let goals = yield this.store.findAll("goal");
     return goals;
-  }).cancelOn('deactivate')
+  }).cancelOn("deactivate")
 });

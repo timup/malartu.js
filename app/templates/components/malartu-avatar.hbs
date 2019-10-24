@@ -1,3 +1,4 @@
+
 {{#if shouldShowInitials}}
   <span class="Malartu-Avatar__Initials">
     <svg class="Malartu-Avatar__Svg" viewBox="0 0 48 48">
@@ -13,6 +14,10 @@
       </text>
     </svg>
   </span>
+{{/if}}
+
+{{#if tooltip}}
+  {{tooltip}}
 {{/if}}
 
 {{#if shouldShowImage}}

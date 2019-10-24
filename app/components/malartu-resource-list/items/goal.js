@@ -16,9 +16,6 @@ export default Component.extend({
 
   itemId: null,
 
-  // previousValue: "",
-
-
   accessibilityLabel: computed("item.name", function() {
     return `Edit ${this.get("item.name")} goal`;
   }).readOnly(),
@@ -63,10 +60,6 @@ export default Component.extend({
       return { value: "-", isRunning: true };
     }
   }),
-
-  // operator: computed("item.operator", function() {
-  //   return this.item.operator;
-  // }),
 
   url: computed("item", function() {
     return `/${this.item.id}/edit`;
