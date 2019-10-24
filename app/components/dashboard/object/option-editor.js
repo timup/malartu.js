@@ -144,7 +144,7 @@ export default Component.extend({
     copyRowFor: function(row, name) {
       var sid = this.get("dashboard.sid");
       var component =this;
-      this.get('ajax').post('/i2/dashboards/'+sid+'/objects/'+this.get("object.id")+"/rows/"+row.id+"/copy?replaceWith="+name).then((response) => {
+      this.get('ajax').post('/i2/dashboards/'+sid+'/objects/'+this.get("object.id")+"/rows/"+row.id+"/copy", { replaceWith: name }).then((response) => {
         var cells = response.copies;
         var dup = Object.assign({}, row);
         dup.name = name;
@@ -172,7 +172,7 @@ export default Component.extend({
       dup.name = name;
       dup.id = null;
       dup.rows = [];
-      this.get('ajax').post('/i2/dashboards/'+sid+'/objects/'+this.object.id+"/rows/"+this.object.rows[0].id+"/copy?replaceWith="+name).then((response) => {
+      this.get('ajax').post('/i2/dashboards/'+sid+'/objects/'+this.object.id+"/rows/"+this.object.rows[0].id+"/copy", {replaceWith: name}).then((response) => {
         for (var i = 0; i < response.copies.length; i++) {
           var row = response.copies[i];
           dup.rows.pushObject(row);
