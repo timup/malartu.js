@@ -4,13 +4,17 @@ import { inject as service } from "@ember/service";
 export default Controller.extend({
   toast: service(),
 
-  modalOpen: true,
+  addButtonLoading: false,
 
-  selectedItems: "",
+  modalOpen: true,
 
   newAlertName: "",
 
   newAlertDestination: "email",
+
+  newAlertIdentifier: "",
+
+  selectedItems: "",
 
   actions: {
     addAlert() {
@@ -31,18 +35,23 @@ export default Controller.extend({
   },
 
   createAlert() {
+    this.set('addButtonLoading', true);
+
     let alert = this.store.createRecord("alert", {
       name: this.get("newAlertName"),
       delivery: this.get("newAlertDestination"),
+      identifier: this.get("newAlertIdentifier"),
       goal: this.get("model.goal.value")
     });
 
     alert
       .save()
       .then(() => {
-        this.toast("Alert created");
+        this.resetAlertForm()
+        this.get("toast").toast({ message: "Alert created" });
       })
       .catch(error => {
+        this.set('addButtonLoading', false);
         alert.rollbackAttributes();
         console.log(error);
       });
@@ -55,10 +64,20 @@ export default Controller.extend({
       .destroyRecord()
       .then(() => {
         this.get("selectedItems").removeObject(alertId);
+        // this.get("toast").toast({ message: "Alert deleted" });
       })
       .catch(error => {
         alert.rollbackAttributes();
         console.log(error);
       });
+  },
+
+  resetAlertForm() {
+    this.setProperties({
+      newAlertName: "",
+      newAlertDestination: "email",
+      newAlertIdentifier: "",
+      addButtonLoading: false
+    });
   }
 });

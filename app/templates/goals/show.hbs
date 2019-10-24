@@ -29,8 +29,8 @@
         }}
           {{#card.section}}
             {{#malartu-stack alignment="fill" as |stack|}}
-              {{#if model.alerts.value}}
-                {{#each model.alerts.value as |alert|}}
+              {{#if model.goal.value.alerts}}
+                {{#each model.goal.value.alerts as |alert|}}
                   {{#stack.item}}
                     {{malartu-avatar 
                       customer=false

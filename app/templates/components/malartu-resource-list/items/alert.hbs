@@ -10,5 +10,5 @@
   )
 }}
   {{malartu-heading text=item.name tagName="h3"}}
-  {{malartu-caption text="alert endpoint"}}
+  {{malartu-caption text=(concat (capitalize item.delivery) " - " item.identifier)}}
 {{/malartu-resource-list/item}}

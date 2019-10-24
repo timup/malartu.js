@@ -45,9 +45,9 @@ export default Controller.extend({
   actions: {
     closeModal() {
       this.model.goal.value.rollbackAttributes();
-      this.set("modalOpen", false);
-      this.transitionToRoute("goals");
-      this.set("modalOpen", true);
+      // this.set("modalOpen", false);
+      this.transitionToRoute("goals.show");
+      // this.set("modalOpen", true);
     },
 
     consoleLog(args) {
@@ -64,6 +64,7 @@ export default Controller.extend({
         .destroyRecord()
         .then(() => {
           this.transitionToRoute("goals");
+          this.get("toast").toast({ message: "Goal deleted" });
         })
         .catch(error => {
           console.log(error);
@@ -98,14 +99,15 @@ export default Controller.extend({
       .save()
       .then(function() {
         self.set("saveButtonLoading", false);
-        self.transitionToRoute("goals");
+        self.transitionToRoute("goals.show");
         self.get("toast").toast({ message: "Goal saved" });
       })
       .catch(error => {
         self.model.value.goal.rollbackAttributes();
         self.set("saveButtonLoading", false);
-        self.transitionToRoute("goals");
-        self.get("toast").toast({ message: error });
+        console.log(error)
+        // self.transitionToRoute("goals");
+        // self.get("toast").toast({ message: error });
       });
   }
 });

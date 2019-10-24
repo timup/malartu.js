@@ -12,22 +12,19 @@
 }}
   {{#modal.section}}
     {{#malartu-form-layout as |formLayout|}}
+      {{malartu-text-field 
+        label="Name"
+        value=newAlertName
+        onChange=(action (mut newAlertName))
+      }}
       {{#formLayout.group}}
           {{#malartu-stack alignment="trailing" distribution="equalSpacing" as |stack|}}
-          {{#stack.item
-            fill=true
-          }}
-            {{malartu-text-field 
-              label="Name"
-              value=newAlertName
-              onChange=(action (mut newAlertName))
-            }}
-          {{/stack.item}}
+          
           {{#stack.item
             fill=true
           }}
             {{malartu-select 
-              label="Destination" 
+              label="Type" 
               options=(array
                 (hash
                   label="Email"
@@ -46,7 +43,17 @@
               onChange=(action (mut newAlertDestination))
             }}
           {{/stack.item}}
+          {{#stack.item
+            fill=true
+          }}
+            {{malartu-text-field 
+              label=(if (eq newAlertDestination "email") "Address" (if (eq newAlertDestination "slack") "Webhook Address" "Phone Number")) 
+              value=newAlertIdentifier
+              onChange=(action (mut newAlertIdentifier))
+            }}
+          {{/stack.item}}
           {{malartu-button
+            loading=addButtonLoading
             primary=true 
             text="Add alert" 
             onClick=(action "addAlert")
@@ -61,7 +68,7 @@
       singular="alert"
       plural="alerts"
     )
-    items=model.alerts.value
+    items=model.goal.value.alerts
     itemComponent="malartu-resource-list/items/alert"
     loading=model.alerts.isRunning
     selectedItems=selectedItems
