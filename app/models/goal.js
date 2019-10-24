@@ -3,7 +3,7 @@ import DS from "ember-data";
 const { Model, attr, hasMany } = DS;
 
 export default Model.extend({
-  alerts: hasMany("alert"),
+  alerts: hasMany("alert", { async: true }),
   customerId: attr("number"),
   displayIncrement: attr("string"),
   green: attr("number"),

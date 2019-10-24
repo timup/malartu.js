@@ -1,8 +1,61 @@
 {{#malartu-modal 
-  title="Alerts"
+  title="Manage alerts"
   onClose=(action "closeModal")
   open=modalOpen
+  secondaryActions=(array 
+    (hash
+      text="Back"
+      onAction=(action "closeModal")
+    )
+  )
+  as |modal|
 }}
+  {{#modal.section}}
+    {{#malartu-form-layout as |formLayout|}}
+      {{#formLayout.group}}
+          {{#malartu-stack alignment="trailing" distribution="equalSpacing" as |stack|}}
+          {{#stack.item
+            fill=true
+          }}
+            {{malartu-text-field 
+              label="Name"
+              value=newAlertName
+              onChange=(action (mut newAlertName))
+            }}
+          {{/stack.item}}
+          {{#stack.item
+            fill=true
+          }}
+            {{malartu-select 
+              label="Destination" 
+              options=(array
+                (hash
+                  label="Email"
+                  value="email"
+                )
+                (hash
+                  label="Slack"
+                  value="slack"
+                )
+                (hash
+                  label="SMS"
+                  value="sms"
+                )
+              )
+              value=newAlertDestination
+              onChange=(action (mut newAlertDestination))
+            }}
+          {{/stack.item}}
+          {{malartu-button
+            primary=true 
+            text="Add alert" 
+            onClick=(action "addAlert")
+          }}
+        {{/malartu-stack}}
+      {{/formLayout.group}}
+    {{/malartu-form-layout}}
+  {{/modal.section}}
+
   {{malartu-resource-list
     resourceName=(hash
       singular="alert"
@@ -10,24 +63,14 @@
     )
     items=model.alerts.value
     itemComponent="malartu-resource-list/items/alert"
+    loading=model.alerts.isRunning
     selectedItems=selectedItems
     onSelectionChange=(action (mut selectedItems))
     promotedBulkActions=(array
       (hash
-        content="Delete alerts"
-        onAction=(action "consoleLog" "delete goals")
+        content=(if (eq selectedItems.length 1) "Delete alert" "Delete alerts")
+        onAction=(action "deleteAlerts")
       )
     )
-    bulkActions=(array
-      (hash
-        text="Add alerts"
-        onAction=(action "consoleLog" "add alerts")
-      )
-      (hash
-        text="Disable alerts"
-        onAction=(action "consoleLog" "delete goals")
-      )
-    )
-    shortcutAction=(action "editAlert")
   }}
 {{/malartu-modal}}

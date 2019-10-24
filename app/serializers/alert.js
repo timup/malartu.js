@@ -4,5 +4,9 @@ import { decamelize } from '@ember/string';
 export default DS.RESTSerializer.extend({
   keyForAttribute(key) {
     return decamelize(key);
+  },
+
+  keyForRelationship() {
+    return "goal_id";
   }
 });
