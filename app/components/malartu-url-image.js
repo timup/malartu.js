@@ -34,8 +34,12 @@ export default Component.extend({
   }),
 
   dataTask: task(function*(url) {
-    let data = yield this.request(url);
-    return url;
+    let data = yield this.request(url).then((d) => {
+      return url;
+    }, ()=> {
+      return null;
+    });
+    return data;
   }).cancelOn("deactivate"),
 
   request(url) {

@@ -27,16 +27,32 @@
   title=(if loading (component "malartu-badge" text="loading") (if user.account.client (concat user.account.name "'s " integrationName) integrationName))
   titleMetadata=(component "malartu-badge" text=(if schedule.active "active" "inactive") status=(if schedule.active "success" ""))
 }}
+  {{#if (and schedule.active excelSchedule)}}
+    {{schedules/upload-files schedule=schedule updateSchedule=(action "updateField") layout=layout}}
 
-  {{#malartu-layout as |layout|}}
+    <div style="height: 20px"></div>
 
-    {{#layout.section}}
-      {{#malartu-card sectioned=true}}
+    {{#malartu-card sectioned=true}}
+      <div class="container scheduleView">
+        <div class="stackedBars elementMargin">
+          <div class="stackedBar closed {{if (eq bar "pulls") "open"}}">
+            <div class="top" {{action "openBar" "pulls"}}> Data Pulls </div>
+            <div class="body">
+              {{#if (eq bar "pulls")}}
+                {{schedules/data-pulls schedule=schedule filter=filter openBar=openBar}}
+              {{/if}}
+            </div>
+          </div>
+        </div>
+      </div>
+    {{/malartu-card}}
+  {{else if schedule.active}}
+    {{#malartu-layout as |layout|}}
+      {{#layout.section}}
+        {{#malartu-card sectioned=true}}
+          <div class="container scheduleView">
+            <img src="{{asset-helper integration=schedule.integration}}" alt="">
 
-        <div class="container scheduleView">
-          <img src="{{asset-helper integration=schedule.integration}}" alt="">
-
-          {{#if schedule.active}}
             <div class="stackedBars elementMargin">
               <div class="stackedBar {{if (eq bar "schedule") "open"}}">
                 <div class="top" {{action "openBar" "schedule"}}> Data Schedule </div>
@@ -61,14 +77,21 @@
                 </div>
               </div>
             </div>
-          {{/if}}
-
-        </div>
-
-      {{/malartu-card}}
-    {{/layout.section}}
-
-  {{/malartu-layout}}
+          </div>
+        {{/malartu-card}}
+      {{/layout.section}}
+    {{/malartu-layout}}
+  {{else}}
+    {{#malartu-layout as |layout|}}
+      {{#layout.section}}
+        {{#malartu-card sectioned=true}}
+          <div class="container scheduleView">
+            <img src="{{asset-helper integration=schedule.integration}}" alt="">
+          </div>
+        {{/malartu-card}}
+      {{/layout.section}}
+    {{/malartu-layout}}
+  {{/if}}
 
   {{#malartu-footer-help}}
    Learn more about connecting with {{integrationName}} in the

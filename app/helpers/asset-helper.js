@@ -4,6 +4,8 @@ export function assetHelper(params, hash) {
   switch(hash.integration){
     case 'api':
       return '/assets/images/api.png';
+    case 'club_ready':
+      return '/assets/images/club_ready.png';
     case 'excel':
       return '/assets/images/palm-reader.png';
     case 'facebook_ads':
