@@ -16,12 +16,18 @@ export function viewHelper(params, hash) {
     return name;
   }else if(cell && hash.return == "id") {
     return cell.metric.metric_id;
+  }else if(cell && hash.return == "cellId") {
+    return cell.id;
   }else if(cell && hash.return == "data") {
     if(hash.data) {
       var cellData = hash.data.cells.filter(function(c) {
         return c.id == cell.id;
       })[0];
-      if(cellData) { return cellData.values[offset].value; }
+      if(cellData && cellData.values[offset]) {
+        return cellData.values[offset].value;
+      }else {
+        return 0.0;
+      }
     }else{
       return "";
     }
