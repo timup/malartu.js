@@ -1,6 +1,7 @@
 import Controller from "@ember/controller";
 import { inject as service } from "@ember/service";
 import layout from "../../templates/goals/index";
+import { A } from "@ember/array";
 
 const emptyGoalsImage = "/assets/images/empty-state/goals.svg";
 
@@ -13,6 +14,8 @@ export default Controller.extend({
 
   emptyGoalsImage,
 
+  addedMetricWarnings: null,
+
   queryParams: ["chartId", "dashboardSid"],
 
   chartId: null,
@@ -20,6 +23,8 @@ export default Controller.extend({
   dashboardSid: null,
 
   selectedItems: "",
+
+  showWarningBanner: false,
 
   actions: {
     backToDashboard(dashboardId) {
@@ -38,6 +43,10 @@ export default Controller.extend({
 
     consoleLog(args) {
       console.log(args);
+    },
+
+    hideWarningBanner() {
+      this.set("showWarningBanner", false);
     },
 
     showAlertSchedule() {
@@ -62,11 +71,11 @@ export default Controller.extend({
         adapterOptions: { filter: this.get("user.filter") }
       })
       .then(() => {
-        this.setProperties({ chartId: null, dashboardSid: null });
+        // this.setProperties({ chartId: null, dashboardSid: null });
       })
       .catch(error => {
         console.log(error);
-        this.setProperties({ chartId: null, dashboardSid: null });
+        // this.setProperties({ chartId: null, dashboardSid: null });
       });
   },
 
@@ -77,12 +86,18 @@ export default Controller.extend({
         let displayIncrement = object.display_increment;
 
         object.rows.forEach(row => {
-          this.addGoal(row.metric, displayIncrement);
+          if (this.validateMetric(row.metric)) {
+            this.addGoal(row.metric, displayIncrement);
+          } else {
+            this.addMetricWarning(row.metric);
+          }
         });
       })
       .catch(error => {
         console.log(error);
       });
+
+    this.setProperties({ chartId: null, dashboardSid: null });
   },
 
   deleteGoal(goalId) {
@@ -99,9 +114,32 @@ export default Controller.extend({
       });
   },
 
+  addMetricWarning(metric) {
+    let warning = `${metric.name} was not added, a goal for this metric already exists.`;
+
+    if (this.get("addedMetricWarnings") === null) {
+      this.set("addedMetricWarnings", A([warning]));
+    } else {
+      this.get("addedMetricWarnings").pushObject(warning);
+    }
+    this.set("showWarningBanner", true);
+  },
+
   fetchChartMetrics(dashboardSid, chartId) {
     return this.ajax.request(
       "/i2/dashboards/" + dashboardSid + "/objects/" + chartId
     );
+  },
+
+  validateMetric(metric) {
+    let goalMetricIds = this.get("model.goals.value").map(
+      goal => goal.metricId
+    );
+
+    if (goalMetricIds.includes(metric.metric_id)) {
+      return false;
+    } else {
+      return true;
+    }
   }
 });

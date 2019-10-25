@@ -18,6 +18,22 @@
     )
   }}
     {{#malartu-layout as |layout|}}
+      {{#if (and addedMetricWarnings showWarningBanner)}}
+        {{#layout.section}}
+          {{#malartu-banner 
+            title="There was an issue adding goals:" 
+            status="warning"
+          }}
+            {{#malartu-list type="bullet" as |list|}}
+              {{#each addedMetricWarnings as |warning|}}
+                {{list.item text=warning}}
+              {{/each}}
+            {{/malartu-list}}
+          {{/malartu-banner}}
+        {{/layout.section}}
+      {{/if}}
+      
+
       {{#layout.section}}
         {{#if (or model.goals.isRunning model.goals.value)}}
           {{#malartu-card}}
@@ -46,12 +62,13 @@
           {{/malartu-card}}
         {{else}}
           {{malartu-empty-state
-            heading="This is the goals empty state heading text"
+            heading="Set goals to track progress"
             image=emptyGoalsImage
-            text="Sure is nice to have some goals in life"
+            text="Goals can be created for any metric, with automated alerts to keep you up to date"
             action=(hash
-              text="Add a goal"
-              onAction=(action "consoleLog" "add a goal action")
+              text="Learn more"
+              url="https://www.malartu.co/university"
+              external=true
             )
           }}
         {{/if}}
@@ -60,7 +77,8 @@
           Learn how to create new goals in the 
           {{malartu-button 
             text="Malartu University" 
-            onClick=(transition-to 'dashboard') 
+            url="https://www.malartu.co/university"
+            external=true
             plain=true
           }}
         {{/malartu-footer-help}}

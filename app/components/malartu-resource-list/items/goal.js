@@ -41,14 +41,18 @@ export default Component.extend({
     if (this.item.operator === "greater") {
       if (this.previousValue.value >= this.item.green) {
         return "positive";
-      } else {
+      } else if (this.previousValue.value <= this.item.red) {
         return "negative";
+      } else {
+        return "subdued";
       }
     } else {
       if (this.previousValue.value <= this.item.green) {
         return "positive";
+      } else if (this.previousValue.value >= this.item.red) {
+        return "negative"
       } else {
-        return "negative";
+        return "subdued";
       }
     }
   }),

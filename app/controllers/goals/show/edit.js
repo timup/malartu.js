@@ -104,7 +104,7 @@ export default Controller.extend({
         if (isNaN(value)) {
           this.set("redError", "Goal range must be a number");
         } else {
-          this.set("model.goal.value.green", value);
+          this.set("model.goal.value.red", value);
           this.set("redError", null);
         }
       } else {

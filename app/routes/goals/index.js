@@ -27,7 +27,12 @@ export default Route.extend(notLoggedIn, {
 
   resetController(controller, isExiting) {
     if (isExiting) {
-      controller.setProperties({ dashboardSid: null, chartId: null });
+      controller.setProperties({ 
+        dashboardSid: null, 
+        chartId: null ,
+        addedMetricWarnings: null,
+        showWarningBanner: false
+      });
     }
   },
 
