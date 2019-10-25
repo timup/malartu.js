@@ -22,6 +22,19 @@
   )
   as |modal|
 }}
+  
+  {{#if showErrorBanner}}
+    {{#modal.section}}
+      {{#malartu-banner 
+        title="Goal could not be saved:" 
+        status="critical"
+        onDismiss=(action "hideErrorBanner")
+      }}
+        Please check the errors below.
+      {{/malartu-banner}}
+    {{/modal.section}}
+  {{/if}}
+
   {{#modal.section}}
     {{#malartu-form}}
       {{#malartu-form-layout as |formLayout|}}
@@ -30,7 +43,8 @@
             label="Name" 
             value=model.goal.value.name 
             helpText=(concat "Metric ID: " model.goal.value.metricId)
-            onChange=(action (mut model.goal.value.name))
+            onChange=(action "handleNameChange")
+            error=nameError
           }}
         {{/formLayout.group}}
 
@@ -88,8 +102,9 @@
               onChange=(action "handleOperatorChange" "good")
             )
             value=model.goal.value.green
-            onChange=(action (mut model.goal.value.green))
+            onChange=(action "handleGreenChange")
             suffix=(component "malartu-icon" source="caret-up_minor" color="green")
+            error=greenError
           }}
           {{malartu-text-field 
             label="Bad"
@@ -109,8 +124,9 @@
               onChange=(action "handleOperatorChange" "bad")
             )
             value=model.goal.value.red
-            onChange=(action (mut model.goal.value.red))
+            onChange=(action "handleRedChange")
             suffix=(component "malartu-icon" source="caret-down_minor" color="red")
+            error=redError
           }}
         {{/formLayout.group}}
       {{/malartu-form-layout}}
