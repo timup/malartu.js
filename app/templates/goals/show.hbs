@@ -48,43 +48,47 @@
           {{/card.section}}
 
           {{#card.section
-            title="Metric Parameters"
+            title="Range"
           }}
-            {{#if (eq model.goal.value.operator "greater")}}
-              {{#malartu-stack vertical=true as |stack|}}
-                {{#stack.item}}
+            {{#malartu-stack
+              as |stack|
+            }}
+
+              {{#stack.item fill=true}}
+                {{#malartu-stack distribution="center" alignment="center" vertical=true}}
+                  {{malartu-display-text text="Good" size="small"}} 
+                  {{malartu-icon source="thumbs-up_major_twotone" color="skyDark"}}
                   {{#malartu-stack alignment="center" distribution="leading" spacing="extraTight" wrap=false}}
-                    {{malartu-icon source="thumbs-up_minor" color="sky"}}
-                    {{malartu-icon source="caret-up_minor" color="green"}} 
-                    {{malartu-text-style variation="positive" text=model.goal.value.green}}
+                    {{malartu-icon 
+                      source=(if (eq model.goal.value.operator "greater") "caret-up_minor" "caret-down_minor")
+                      color="greenDark"
+                    }}
+                    {{#malartu-display-text}} 
+                      {{malartu-text-style variation="positive" text=model.goal.value.green}}
+                    {{/malartu-display-text}}
                   {{/malartu-stack}}
-                {{/stack.item}}
-                {{#stack.item}}
+                {{/malartu-stack}}
+              {{/stack.item}}
+
+              <div class="Malartu-Stack__VerticalDivider"></div>
+
+              {{#stack.item fill=true}}
+                {{#malartu-stack distribution="center" alignment="center" vertical=true}}
+                  {{malartu-display-text text="Bad" size="small"}} 
+                  {{malartu-icon source="thumbs-down_major_twotone" color="skyDark"}}
                   {{#malartu-stack alignment="center" distribution="leading" spacing="extraTight" wrap=false}}
-                    {{malartu-icon source="thumbs-down_minor" color="sky"}}
-                    {{malartu-icon source="caret-down_minor" color="red"}} 
-                    {{malartu-text-style variation="negative" text=model.goal.value.red}}
+                    {{malartu-icon 
+                      source=(if (eq model.goal.value.operator "greater") "caret-down_minor" "caret-up_minor")
+                      color="redDark"
+                    }} 
+                    {{#malartu-display-text}}
+                      {{malartu-text-style variation="negative" text=model.goal.value.red}}
+                    {{/malartu-display-text}}
                   {{/malartu-stack}}
-                {{/stack.item}}
-              {{/malartu-stack}}
-            {{else}}
-              {{#malartu-stack spacing="extraTight" vertical=true as |stack|}}
-                {{#stack.item}}
-                  {{#malartu-stack distribution="leading" spacing="extraTight" wrap=false}}
-                    {{malartu-icon source="thumbs-up_minor" color="sky"}}
-                    {{malartu-icon source="caret-down_minor" color="green"}} 
-                    {{malartu-text-style variation="positive" text=model.goal.value.green}}
-                  {{/malartu-stack}}
-                {{/stack.item}}
-                {{#stack.item}}
-                  {{#malartu-stack distribution="leading" spacing="extraTight" wrap=false}}
-                    {{malartu-icon source="thumbs-down_minor" color="sky"}}
-                    {{malartu-icon source="caret-up_minor" color="red"}} 
-                    {{malartu-text-style variation="negative" text=model.goal.value.red}}
-                  {{/malartu-stack}}
-                {{/stack.item}}
-              {{/malartu-stack}}
-            {{/if}}
+                {{/malartu-stack}}
+              {{/stack.item}}
+
+            {{/malartu-stack}}
           {{/card.section}}
         {{/malartu-card}}
       {{/layout.section}}
@@ -108,7 +112,8 @@
           Learn how to create new goals in the 
           {{malartu-button 
             text="Malartu University" 
-            onClick=(transition-to 'dashboard') 
+            url="https://malartu.co/university"
+            external=true
             plain=true
           }}
         {{/malartu-footer-help}}

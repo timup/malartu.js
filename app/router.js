@@ -19,12 +19,6 @@ Router.map(function() {
     this.route("schedules");
     this.route("templates");
   });
-  // this.route("alerts", {path: "/goals"}, function() {
-  //   this.route("index", { path: "/:goal_id/alerts" });
-  //   // this.route("endpoint", function() {
-  //   //   this.route("confirm", { path: "/:id" });
-  //   // });
-  // });
   this.route("consolidate");
   this.route("dashboard");
   this.route("dashboard/show", { path: "dashboards/:sid" });
@@ -40,8 +34,7 @@ Router.map(function() {
         
       })
     });
-    // this.route("alerts", { path: ":id/alerts" });
-    // this.route("alerts/schedule");
+    this.route("alerts/schedule");
   });
   this.route("grouping");
   this.route("login");

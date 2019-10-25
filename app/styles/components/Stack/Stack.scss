@@ -109,3 +109,9 @@
 .Malartu-Stack__Item--fill {
   flex: 1 1 auto;
 }
+
+.Malartu-Stack__VerticalDivider {
+  position: relative;
+  border-left: 1px solid color(sky);
+  height: 100%;
+}
