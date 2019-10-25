@@ -103,7 +103,11 @@
             )
             value=model.goal.value.green
             onChange=(action "handleGreenChange")
-            suffix=(component "malartu-icon" source="caret-up_minor" color="green")
+            suffix=(component 
+              "malartu-icon" 
+              source=(if (eq model.goal.value.operator "greater") "caret-up_minor" "caret-down_minor")
+              color="green"
+            )
             error=greenError
           }}
           {{malartu-text-field 
@@ -125,7 +129,11 @@
             )
             value=model.goal.value.red
             onChange=(action "handleRedChange")
-            suffix=(component "malartu-icon" source="caret-down_minor" color="red")
+            suffix=(component 
+              "malartu-icon" 
+              source=(if (eq model.goal.value.operator "greater") "caret-down_minor" "caret-up_minor")
+              color="red"
+            )
             error=redError
           }}
         {{/formLayout.group}}
