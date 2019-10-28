@@ -19,11 +19,6 @@ Router.map(function() {
     this.route("schedules");
     this.route("templates");
   });
-  this.route("alerts", function() {
-    this.route("endpoint", function() {
-      this.route("confirm", { path: "/:id" });
-    });
-  });
   this.route("consolidate");
   this.route("dashboard");
   this.route("dashboard/show", { path: "dashboards/:sid" });
@@ -33,8 +28,12 @@ Router.map(function() {
   this.route("home", { path: "/" });
   this.route("invite");
   this.route("goals", function() {
-    this.route("edit", { path: ":id/edit" });
-    this.route("alerts", { path: ":id/alerts" });
+    this.route("show", { path: ":goal_id" }, function() {
+      this.route("edit", { path: "edit" });
+      this.route("alerts", { path: "alerts" }, function() {
+        
+      })
+    });
     this.route("alerts/schedule");
   });
   this.route("grouping");

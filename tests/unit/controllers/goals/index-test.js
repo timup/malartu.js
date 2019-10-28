@@ -1,12 +1,12 @@
 import { module, test } from 'qunit';
 import { setupTest } from 'ember-qunit';
 
-module('Unit | Transform | time period', function(hooks) {
+module('Unit | Controller | goals/index', function(hooks) {
   setupTest(hooks);
 
   // Replace this with your real tests.
   test('it exists', function(assert) {
-    let transform = this.owner.lookup('transform:time-period');
-    assert.ok(transform);
+    let controller = this.owner.lookup('controller:goals/index');
+    assert.ok(controller);
   });
 });

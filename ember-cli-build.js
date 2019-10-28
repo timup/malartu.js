@@ -10,7 +10,7 @@ module.exports = function(defaults) {
     },
     svgJar: {
       inline: {
-        copypastaGen: (assetId) => `{{malartu-icon "${assetId}"}}`,
+        copypastaGen: (assetId) => `{{malartu-icon source="${assetId}"}}`,
         optimizer: {}
       },
       sourceDirs: [

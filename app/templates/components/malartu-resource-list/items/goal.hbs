@@ -1,8 +1,8 @@
 {{#malartu-resource-list/item
-  itemId=itemId
-  url=item.url
+  itemId=item.id
   accessibilityLabel=accessibilityLabel
-  shortcutActions= (array
+  onClick=(transition-to "goals.show")
+  shortcutActions=(array
     (hash
       text="Edit"
       onAction=(action "edit" item.id)
@@ -14,21 +14,25 @@
     {{!-- .Malartu-Stack-Item__withMinWidth sets a min width for consistent alignment --}}
     {{#stack.item class="Malartu-Stack-Item__withMinWidth"}}
       {{malartu-heading text=item.name tagName="h3"}}
-      {{malartu-text-style
+      {{!-- {{malartu-text-style
         variation="subdued"
-        text=item.metric_uid
-      }}
+        text=(concat "Metric ID " item.metricId)
+      }} --}}
     {{/stack.item}}
 
     {{#stack.item}}
       {{#malartu-stack vertical=true spacing="extraTight"}}
         {{malartu-subheading text="Previous"}}
-        {{malartu-text-style text=previous variation=previousSign}}
+        {{#if previousValue.isRunning}}
+          {{malartu-spinner size="small" color="inkLightest"}}
+        {{else}}
+          {{malartu-text-style text=previousValue.value variation=previousSign}}
+        {{/if}}
       {{/malartu-stack}}
     {{/stack.item}}
 
     {{#stack.item}}
-      {{malartu-subheading text=(concat (capitalize item.display_increment) " goal") tagName="h3"}}
+      {{malartu-subheading text=(concat (capitalize period) " goal") tagName="h3"}}
 
       {{!-- TODO - clean up this logic --}}
       {{#if (eq item.operator "greater")}}
@@ -73,21 +77,21 @@
       {{#malartu-stack vertical=true spacing="extraTight"}}
         {{malartu-subheading text="Alerts" tagName="h3"}}
         {{#malartu-stack alignment="fill" spacing="extraTight" as |stack|}}
-
           {{#if item.alerts}}
             {{#each item.alerts as |alert|}}
               {{#stack.item}}
                 {{malartu-avatar 
                   customer=false
                   name=alert.name 
-                  initials=(trim-string alert.name 0 1) 
+                  initials=(trim-string alert.name 0 1)
+                  tooltip=(component "malartu-tooltip" text=alert.name position="right") 
                   size="small"
                 }}
               {{/stack.item}}
             {{/each}}
           {{else}}
-           {{malartu-text-style text="No alerts set" variation="subdued"}}
-          {{/if}}
+            {{malartu-text-style text="No alerts set" variation="subdued"}}
+          {{/if}} 
         {{/malartu-stack}}
       {{/malartu-stack}}
     {{/stack.item}}

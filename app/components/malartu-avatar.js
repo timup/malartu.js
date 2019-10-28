@@ -114,6 +114,14 @@ export default Component.extend({
   role: 'img',
 
   /**
+   * Optional tooltip component
+   * @property tooltip
+   * @private
+   * @type {Component}
+   */
+  tooltip: null,
+
+  /**
    * @property hasError
    * @type {Boolean}
    * @default false

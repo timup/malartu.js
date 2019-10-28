@@ -1,46 +1,68 @@
 import Component from "@ember/component";
+import { inject as service } from "@ember/service";
 import { computed } from "@ember/object";
+import { task } from "ember-concurrency";
 
 import layout from "../../../templates/components/malartu-resource-list/items/goal";
 
 export default Component.extend({
+  ajax: service(),
+
   tagName: "",
 
   layout,
 
-  // `item` and `itemId` will be passed in by `malartu-resource-list`.
   item: null,
+
   itemId: null,
 
   accessibilityLabel: computed("item.name", function() {
-    return `View details for ${this.get("item.name")}`;
+    return `Edit ${this.get("item.name")} goal`;
   }).readOnly(),
 
-  previous: computed("item", function() {
-    // const goal = this.store.query("goal", { filter: { rid: this.item.rid } });
-    // return goal.previousValue
-
-    return 12345
+  period: computed("item.displayIncrement", function() {
+    switch (this.get("item.displayIncrement")) {
+      case "year":
+        return "yearly";
+      case "month":
+        return "monthly";
+      case "quarter":
+        return "quarterly";
+      case "week":
+        return "weekly";
+      case "day":
+        return "daily";
+      default:
+        return this.get("item.displayIncrement");
+    }
   }),
 
-  previousSign: computed("previous", function() {
-    if (this.operator === 'greater') {
-      if (this.previous >= this.item.green) {
-        return 'positive'
+  previousSign: computed("previousValue", "item.{green,red,operator}", function() {
+    if (this.item.operator === "greater") {
+      if (this.previousValue.value >= this.item.green) {
+        return "positive";
+      } else if (this.previousValue.value <= this.item.red) {
+        return "negative";
       } else {
-       return 'negative'
+        return "subdued";
       }
     } else {
-      if (this.previous <= this.item.green) {
-        return 'positive'
+      if (this.previousValue.value <= this.item.green) {
+        return "positive";
+      } else if (this.previousValue.value >= this.item.red) {
+        return "negative"
       } else {
-       return 'negative'
+        return "subdued";
       }
     }
   }),
 
-  operator: computed('item.operator', function() {
-    return this.item.operator
+  previousValue: computed("item.id", function() {
+    if (this.get("item.id")) {
+      return this.previousValueTask.perform(this.get("item.id"));
+    } else {
+      return { value: "-", isRunning: true };
+    }
   }),
 
   url: computed("item", function() {
@@ -51,5 +73,16 @@ export default Component.extend({
     edit(goalId) {
       return this.shortcutAction(goalId);
     }
-  }
+  },
+
+  previousValueTask: task(function*(id) {
+    let self = this;
+    let previousValue;
+    yield self.ajax
+      .request(`/i2/goals/${this.get("item.id")}/data`)
+      .then(response => {
+        previousValue = response.value;
+      });
+    return previousValue;
+  }).cancelOn("deactivate"),
 });

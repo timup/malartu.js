@@ -1,15 +1,18 @@
-import DS from 'ember-data';
+import DS from "ember-data";
 
-const { Model, attr, belongsTo, hasMany } = DS;
+const { Model, attr, hasMany } = DS;
 
 export default Model.extend({
-  alerts: hasMany('alert'),
-  customer: belongsTo('customer'),
-  display_increment: attr('time-period'),
-  green: attr('number'),
-  metric_uid: attr('string'),
-  name: attr('string'),
-  operator: attr('string'),
-  red: attr('number'),
-  values_set: attr('boolean'),
+  alerts: hasMany("alert", { async: true }),
+  customerId: attr("number"),
+  displayIncrement: attr("string"),
+  green: attr("number"),
+  metricId: attr("number"),
+  name: attr("string"),
+  operator: attr("string"),
+  previousValue: attr("number"),
+  red: attr("number"),
+  valuesSet: attr("boolean"),
+  userDefined: attr("boolean"),
+  custom: attr("boolean")
 });

@@ -1,5 +1,5 @@
 {{#malartu-resource-list/item
-  itemId=itemId
+  itemId=item.id
   url=item.url
   accessibilityLabel=accessibilityLabel
   media=(component
@@ -8,16 +8,7 @@
     name=item.name
     initials=(trim-string item.name 0 1)
   )
-  shortcutActions= (array
-    (hash
-      text="Edit"
-      onAction=(action "edit" itemId)
-    )
-  )
 }}
-  
   {{malartu-heading text=item.name tagName="h3"}}
-  {{malartu-caption text="alert endpoint"}}
-
-  
+  {{malartu-caption text=(concat (capitalize item.delivery) " - " item.identifier)}}
 {{/malartu-resource-list/item}}

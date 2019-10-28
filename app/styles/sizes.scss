@@ -110,7 +110,14 @@
     &:hover { .actions { display: block; }}
     .info {
       position: absolute;
-      top: 5px; right: 5px;
+      top: spacing(tight); right: spacing(tight);
+
+      .ember-basic-dropdown-trigger[aria-expanded=true] {
+        button {
+          @include state(active);
+        }
+      }
+
       a {
         display: block;;
         font-size: 12px;

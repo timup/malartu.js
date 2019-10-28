@@ -64,24 +64,47 @@
   {{else}}
     {{#if (and (not-eq object.kind "text") (not-eq print true))}}
       <div class="info">
-        <a href="#" {{action "toggleInfo"}}>
-          <span class="fa-layers fa-lg">
-            <FaIcon @icon="circle" @prefix="far"/>
-            <FaIcon @icon="info" @transform="shrink-6"/>
-          </span>
-        </a>
-        {{#if showInfo}}
-          <div class="infoList">
+        {{#malartu-popover 
+          fullWidth=true
+          as |popover|
+        }}
+          {{#popover.activator}}
+            {{malartu-button
+              icon="horizontal-dots_minor"
+              plain=true
+              size="slim"
+              onClick=(action "toggleInfo")
+            }}
+          {{/popover.activator}}
+
+          {{#popover.content}}
             {{malartu-action-list
-              items=(array
-                (hash
-                  text="Export to CSV"
-                  onAction=(action "export")
+              items=(if (not-eq object.kind "sheet")
+                (array
+                  (hash
+                    text="Export to CSV"
+                    onAction=(action "export")
+                  )
+                  (hash
+                    text="View goals"
+                    onAction=(transition-to "goals.index")
+                  )
+                  (hash
+                    text="Create goals from metrics"
+                    onAction=(transition-to "goals.index" (query-params chartId=object.id dashboardSid=dashboard.sid))
+                  )
+                )
+                (array
+                  (hash
+                    text="Export to CSV"
+                    onAction=(action "export")
+                  )
                 )
               )
+              onActionAnyItem=(action popover.close)
             }}
-          </div>
-        {{/if}}
+          {{/popover.content}}
+        {{/malartu-popover}}
       </div>
     {{/if}}
   {{/if}}
