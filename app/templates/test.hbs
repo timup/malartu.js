@@ -1,0 +1,26 @@
+{{malartu-page
+  title="Test"
+  primaryAction=(hash
+    text="Test Action"
+    onAction=(action (mut testProp) (if testProp false true))
+  )
+}}
+
+
+{{!-- {{#malartu-sheet
+  open=testProp
+  title="Test Modal"
+  onClose=(action (mut testProp) false)
+  text="this is the sheet"
+}}
+{{/malartu-sheet}} --}}
+
+
+{{outlet}}
+
+
+{{#if testProp}}
+  {{#transition-group transitionName="example" class="title"}}
+    <h1>Transition</h1>
+  {{/transition-group}}
+{{/if}}

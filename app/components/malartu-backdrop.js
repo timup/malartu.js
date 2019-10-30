@@ -24,7 +24,7 @@ export default Component.extend({
   /**
    * Callback when backdrop is clicked
    *
-   * @property onClose
+   * @property onClick
    * @type {Function}
    * @default noop
    * @public
