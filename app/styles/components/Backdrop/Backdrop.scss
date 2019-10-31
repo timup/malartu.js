@@ -20,7 +20,8 @@ $backdrop-color: rgba(33, 43, 54, 0.4);
 }
 
 .Malartu-Backdrop--transparent {
-  background-color: transparent;
+  background-color: rgba(0,0,0,0);
+  pointer-events: none;
 }
 
 @keyframes fade-in {

@@ -1,0 +1,55 @@
+$sheet-desktop-width: rem(380px);
+
+.Malartu-Sheet__Container {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background-color: color("white");
+  box-shadow: shadow(layer);
+
+  will-change: transform;
+  transition: transform duration(slow) easing(base);
+  transform-origin: right;
+
+  @media screen and (-ms-high-contrast: active) {
+    border-left: border();
+  }
+
+  @include frame-when-nav-displayed {
+    right: 0;
+    width: $sheet-desktop-width;
+  }
+
+  &:focus {
+    outline: 0;
+  }
+}
+
+.Malartu-Sheet__Content {
+  position: fixed;
+  z-index: z-index('modal', $fixed-element-stacking-order);
+  top: $topNavHeight;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: calc(100% - $topNavHeight);
+
+  @include frame-when-nav-displayed {
+    left: auto;
+    width: $sheet-desktop-width;
+  }
+}
+
+.Malartu-Sheet-enter {
+  transform: translateX(100%);
+}
+.Malartu-Sheet-enter.Malartu-Sheet-enter-active {
+  transform: translateX(0%);
+}
+.Malartu-Sheet-leave {
+  transform: translateX(0%);
+}
+.Malartu-Sheet-leave.Malartu-Sheet-leave-active {
+  transform: translateX(100%);
+}
