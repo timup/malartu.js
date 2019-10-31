@@ -1,0 +1,15 @@
+{{#malartu-stack vertical=true}}
+  {{#malartu-stack 
+    alignment="center" 
+    distribution="equalSpacing"
+  }}
+    {{malartu-heading text="Add objects"}}
+    {{malartu-button
+      onClick=onClose 
+      icon="mobile-cancel_major_twotone"
+      plain=true
+    }}
+  {{/malartu-stack}}
+  {{yield}}
+
+{{/malartu-stack}}

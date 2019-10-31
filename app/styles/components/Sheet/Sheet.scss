@@ -7,6 +7,7 @@ $sheet-desktop-width: rem(380px);
   height: 100%;
   background-color: color("white");
   box-shadow: shadow(layer);
+  z-index: z-index("content", $global-elements);
 
   will-change: transform;
   transition: transform duration(slow) easing(base);

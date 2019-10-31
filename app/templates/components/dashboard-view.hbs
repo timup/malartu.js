@@ -49,18 +49,30 @@
     )
   )
   secondaryActions=(if (eq mode "view") 
-    (array
-      (hash
-        text="Share"
-        icon="share-ios_minor"
-        onAction=(action "togglePermissions")
+    (if hasAdminPermissions
+
+      (array
+        (hash
+          text="Share"
+          icon="share-ios_minor"
+          onAction=(action "togglePermissions")
+        )
+        (hash
+          text="Download"
+          icon="save_minor"
+          onAction=(action "savePdf")
+        )
       )
-      (hash
-        text="Download"
-        icon="save_minor"
-        onAction=(action "savePdf")
+
+      (array
+        (hash
+          text="Download"
+          icon="save_minor"
+          onAction=(action "savePdf")
+        )
       )
     )
+    
     (array
       (hash
         text="Add objects"
@@ -75,7 +87,7 @@
       (hash
         text="Delete dashboard"
         icon="trash-alt"
-        onAction=(action "copyDashboard")
+        onAction=(action "confirmDeletion")
       )
     )
   )
@@ -85,6 +97,11 @@
         title="Settings"
         icon="settings_major_monotone"
         actions=(array
+          (hash
+            text="Dashboard details"
+            icon="solid-clipboard-list"
+            onAction=(action (mut dummy))
+          )
           (hash
             text="Team permissions"
             icon="solid-users"
@@ -264,8 +281,10 @@
 {{/malartu-modal}}
 
 {{#malartu-sheet
-  open=showAddObjectsSheet
-  onClose=(action (mut showAddObjectsSheet) (if showAddObjectsSheet false true))
+  open=true
+  onClose=(action (mut showAddObjectsSheet) false)
 }}
-  <h1>Add objects</h1>
+  {{dashboard/object-picker
+    onClose=(action (mut showAddObjectsSheet) false)
+  }}
 {{/malartu-sheet}}

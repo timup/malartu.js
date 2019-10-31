@@ -113,6 +113,11 @@ export default Component.extend({
     `);
   }),
 
+  hasAdminPermissions: computed("view", function(){
+    let permission = this.get("viewService").canView("admin", this.get("view"));
+    return permission;
+  }),
+
   hasWritePermissions: computed("view", function(){
     let permission = this.get("viewService").canView("write", this.get("view"));
     return permission;
