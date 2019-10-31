@@ -39,6 +39,61 @@
   {{dashboard/snapshots-view dashboard=dashboard done=(action "toggleSnapshots")}}
 {{/if}}
 
+{{#malartu-page
+  fullWidth=true
+  separator=true
+  title=dashboard.name
+  primaryAction=(hash
+    text=(if (eq mode "edit") "View" "Edit")
+    onAction=(action "toggleMode")
+  )
+  secondaryActions=(if (eq mode "view") 
+    (array
+      (hash
+        text="Download PDF"
+        icon="save_minor"
+        onAction=(action "savePdf")
+      )
+    )
+    (array
+      (hash
+        text="Copy dashboard"
+        icon="copy"
+        onAction=(action "copyDashboard")
+      )
+    )
+  )
+  actionGroups=(array
+    (hash
+      title="Snapshots"
+      actions=(array
+        (hash
+          text="Take snapshot"
+          icon="camera"
+          onAction=(action "snapshot")
+        )
+        (hash
+          text="View snapshots"
+          icon="images"
+          onAction=(action "toggleSnapshots")
+        )
+      )
+    )
+    (hash
+      title="Settings"
+      actions=(array
+        (hash
+          text="User permissions"
+          icon="users"
+          onAction=(action "togglePermissions")
+        )
+      )
+    )
+  )
+}}
+
+{{/malartu-page}}
+
 <div class="container dashboardTop">
   <div class="dashboardName">
     {{#if (eq mode "edit")}}

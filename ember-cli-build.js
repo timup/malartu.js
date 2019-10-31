@@ -14,7 +14,8 @@ module.exports = function(defaults) {
         optimizer: {}
       },
       sourceDirs: [
-        'node_modules/@shopify/polaris-icons/images/'
+        'node_modules/@shopify/polaris-icons/images/',
+        'public/assets/icons/'
       ]
     },
     babel: {
