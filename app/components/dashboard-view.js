@@ -48,6 +48,8 @@ export default Component.extend({
 
   reportFooterDisclaimer: "This is the default disclaimer text",
 
+  showAddObjectsSheet: false,
+
   showErrors: false,
 
   showPermissions: false,
@@ -111,6 +113,11 @@ export default Component.extend({
     `);
   }),
 
+  hasWritePermissions: computed("view", function(){
+    let permission = this.get("viewService").canView("write", this.get("view"));
+    return permission;
+  }),
+
   theme: computed("user.theme", function() {
     if (this.user && this.user.theme) {
       return {
@@ -142,20 +149,22 @@ export default Component.extend({
   }),
 
   fetchDashboard: function() {
-    var component = this;
-    var dashboard = this.get("dashboards.dashboards").filter(function(d) {
-      return d.sid == component.get("sid");
-    })[0];
-    if (dashboard) {
-      this.get("ajax")
-        .request("/i2/dashboards/" + dashboard.sid)
-        .then(
-          response => {
-            this.set("dashboard", response.dashboard);
-            // Update the current theme to the Dashboard Owners
-            this.get("user").set("theme", response.theme);
-            this.set("view", response.view);
+    // var component = this;
+    // var dashboard = this.get("dashboards.dashboards").filter(function(d) {
+    //   return d.sid == component.get("sid");
+    // })[0];
 
+    let { dashboard } = this.getProperties("dashboard");
+
+    // if (dashboard) {
+      // this.get("ajax")
+      //   .request("/i2/dashboards/" + dashboard.sid)
+      //   .then(
+      //     response => {
+            // this.set("dashboard", response.dashboard);
+            // Update the current theme to the Dashboard Owners
+            this.get("user").set("theme", dashboard.theme);
+            // this.set("view", response.view);
             this.get("ajax")
               .request("/i2/dashboards/" + dashboard.sid + "/objects")
               .then(
@@ -168,12 +177,12 @@ export default Component.extend({
                   this.set("loaded", true);
                 }
               );
-          },
-          () => {}
-        );
-    } else {
-      console.warn("No Dashboard found", component.get("sid"));
-    }
+          // },
+          // () => {}
+        // );
+    // } else {
+    //   console.warn("No Dashboard found", component.get("sid"));
+    // }
   },
 
   getAllMetrics: function() {
@@ -385,6 +394,7 @@ export default Component.extend({
     confirmDeletion: function() {
       this.set("showDeleteConfirmation", true);
     },
+
     copyDashboard: function() {
       var sid = this.get("dashboard.sid");
       this.get("ajax")
@@ -470,6 +480,10 @@ export default Component.extend({
             () => {}
           );
       }
+    },
+
+    showAddObjectsSheet() {
+      this.set("showAddObjectsSheet", true);
     },
 
     snapshot: function() {
