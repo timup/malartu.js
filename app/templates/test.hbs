@@ -7,20 +7,17 @@
 }}
 
 
-{{!-- {{#malartu-sheet
+{{#malartu-sheet
   open=testProp
   title="Test Modal"
   onClose=(action (mut testProp) false)
   text="this is the sheet"
 }}
-{{/malartu-sheet}} --}}
+  {{#malartu-card
+    title="THE SHEET"
+  }}
+  {{/malartu-card}}
+{{/malartu-sheet}}
 
 
 {{outlet}}
-
-
-{{#if testProp}}
-  {{#transition-group transitionName="example" class="title"}}
-    <h1>Transition</h1>
-  {{/transition-group}}
-{{/if}}

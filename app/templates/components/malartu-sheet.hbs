@@ -1,9 +1,7 @@
 {{#if open}}
-  {{#transition-group transitionClass="Malartu-Sheet"}}
-    <div class="Malartu-Sheet__Container">
-      <div role="dialog" tabIndex="-1" class="Malartu-Sheet__Content">
-        {{yield}}
-      </div>
+  {{#transition-group transitionClass="Malartu-Sheet" class="Malartu-Sheet__Container"}}
+    <div role="dialog" tabIndex="-1" class="Malartu-Sheet__Content">
+      {{yield}}
     </div>
   {{/transition-group}}
   {{malartu-backdrop 
