@@ -2,6 +2,11 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+  max-width: none;
+
+  @media only screen and (max-width: 769px) {
+    max-width: calc(100% - #{$sidebarWidth} - #{$subNavWidth});
+  }
 }
 
 .Malartu-ObjectPicker__Content,
