@@ -26,7 +26,7 @@
 {{/if}}
 
 {{#if (and showPermissions (not-eq mode "edit"))}}
-  {{dashboard/permisison-view dashboard=dashboard done=(action "togglePermissions")}}
+  {{!-- {{dashboard/permisison-view dashboard=dashboard done=(action "togglePermissions")}} --}}
 {{else if (and showSnapshots (not-eq mode "edit"))}}
   {{dashboard/snapshots-view dashboard=dashboard done=(action "toggleSnapshots")}}
 {{/if}}
@@ -272,6 +272,24 @@
     {{/malartu-text-container}}
   {{/modal.section}}
 {{/malartu-modal}}
+
+
+{{#malartu-modal
+  sectioned=false
+  title="Team Permissions"
+  open=showPermissions
+  onClose=(action "togglePermissions")
+  primaryAction=(hash
+    text="Done"
+    onAction=(action "togglePermissions")
+  )
+  as |modal|
+}}
+  {{#modal.section}}
+    {{dashboard/permisison-view dashboard=dashboard done=(action "togglePermissions")}}
+  {{/modal.section}}
+{{/malartu-modal}}
+
 
 {{#malartu-sheet
   open=showAddObjectsSheet
