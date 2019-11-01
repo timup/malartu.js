@@ -1,4 +1,4 @@
-{{#malartu-stack vertical=true}}
+<div class="Malartu-ObjectPicker__Heading">
   {{#malartu-stack 
     alignment="center" 
     distribution="equalSpacing"
@@ -10,7 +10,9 @@
       plain=true
     }}
   {{/malartu-stack}}
+</div>
 
+<div class="Malartu-ObjectPicker__Content">
   {{#malartu-card
     title=(component
       "malartu-card/heading"
@@ -26,6 +28,7 @@
     secondaryFooterAction=(hash
       text="Add table"
       onAction=addTable
+      position="left"
     )
     sectioned=true
   }}
@@ -50,6 +53,7 @@
     secondaryFooterAction=(hash
       text="Add sheet"
       onAction=addSheet
+      position="left"
     )
     sectioned=true
   }}
@@ -74,6 +78,7 @@
     secondaryFooterAction=(hash
       text="Add text"
       onAction=addText
+      position="left"
     )
     sectioned=true
   }}
@@ -82,5 +87,15 @@
       Text can be formatted as a heading, or in long form to record notes.
     {{/malartu-text-container}}
   {{/malartu-card}}
+</div>
 
-{{/malartu-stack}}
+<div class="Malartu-ObjectPicker__Footer">
+  {{malartu-button
+    text="Cancel"
+  }}
+
+  {{malartu-button
+    text="Done"
+    primary=true
+  }}
+</div>

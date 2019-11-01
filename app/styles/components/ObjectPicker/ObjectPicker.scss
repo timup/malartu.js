@@ -1,3 +1,29 @@
 .Malartu-ObjectPicker {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.Malartu-ObjectPicker__Content,
+.Malartu-ObjectPicker__Heading {
   padding: spacing();
+}
+
+.Malartu-ObjectPicker__Heading {
+  border-bottom: border();
+}
+
+.Malartu-ObjectPicker__Content {
+  height: 100%;
+  -webkit-overflow-scrolling: touch;
+  overflow-y: auto;
+}
+
+.Malartu-ObjectPicker__Footer {
+  align-items: center;
+  border-top: border();
+  display: flex;
+  justify-content: space-between;
+  padding: spacing();
+  width: 100%;
 }
