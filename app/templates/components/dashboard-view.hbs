@@ -10,8 +10,9 @@
       scrollToObject=(action "scrollToObject")
     }}
   {{/if}}
-  <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
-    {{#if editingObject}}
+  
+  {{#if editingObject}}
+    <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
       {{dashboard/add-object
         addMetric=(action "addMetric")
         addSheet=(action "addSheet")
@@ -19,18 +20,9 @@
         addText=(action "addText")
         steps=stepsBy
       }}
-    {{else}}
-      {{dashboard/add-object
-        addMetric=(action "addMetric")
-        addSheet=(action "addSheet")
-        addTable=(action "addTable")
-        addText=(action "addText")
-        steps=stepsBy
-      }}
-    {{/if}}
-  </div>
-
-  <div class="addObjectSpacer" id="addObjectSpacer"></div>
+    </div>
+    <div class="addObjectSpacer" id="addObjectSpacer"></div>
+  {{/if}}
 {{/if}}
 
 {{#if (and showPermissions (not-eq mode "edit"))}}
@@ -131,11 +123,10 @@
       )
     )
   )
+  separator=true
 }}
 
-{{/malartu-page}}
-
-<div class="container dashboardTop">
+{{!-- <div class="container dashboardTop">
   <div class="dashboardName">
     {{#if (eq mode "edit")}}
       <input class="dashboardName malartu-input" value={{dashboard.name}} onchange={{action "setName" value="target.value"}}>
@@ -156,37 +147,39 @@
  -->{{#if (and (eq mode "edit") user.user.admin)}}<a href="#" class="action" {{action "asTemplate"}}>{{fa-icon "stop"}}</a>{{/if}}<!--
  -->{{#if (and (eq mode "edit") (view-helper "admin" view))}}<a href="#" class="action" {{action "confirmDeletion"}}>{{fa-icon "trash"}}</a>{{/if}}
   </div>
-</div>
+</div> --}}
 
-<div class="dashboardView">
-  {{#if showErrors}}
-    {{#malartu-banner
-      title="PDF generation for this dashboard has failed."
-      status="critical"
-      onDismiss=(action "hideErrors")
-    }}
-      Please refresh the page and try again.
-    {{/malartu-banner}}
-  {{/if}}
-  {{#if loaded}}
-    <div class="objectGrid" id="objectGrid">
-      {{#each dashboard.objects as |object| ~}}<!--
-      -->{{dashboard/object-view
-            object=object
-            mode=mode
-            dashboard=dashboard
-            dashboardData=dashboardData
-            editingCell=editingCell
-            editingObject=editingObject
-            editCell=(action "editCell")
-            editObject=(action "editObject")}}<!--
-      -->{{~/each}}
-    </div>
-    <div class="dashboardPadding"></div>
-  {{else}}
-    Loading...
-  {{/if}}
-</div>
+  <div class="dashboardView">
+    {{#if showErrors}}
+      {{#malartu-banner
+        title="PDF generation for this dashboard has failed."
+        status="critical"
+        onDismiss=(action "hideErrors")
+      }}
+        Please refresh the page and try again.
+      {{/malartu-banner}}
+    {{/if}}
+    {{#if loaded}}
+      <div class="objectGrid" id="objectGrid">
+        {{#each dashboard.objects as |object| ~}}<!--
+        -->{{dashboard/object-view
+              object=object
+              mode=mode
+              dashboard=dashboard
+              dashboardData=dashboardData
+              editingCell=editingCell
+              editingObject=editingObject
+              editCell=(action "editCell")
+              editObject=(action "editObject")}}<!--
+        -->{{~/each}}
+      </div>
+      <div class="dashboardPadding"></div>
+    {{else}}
+      Loading...
+    {{/if}}
+  </div>
+
+{{/malartu-page}}
 
 {{#malartu-visually-hidden}}
   <div class="dashboardView print" id="dashboardView">

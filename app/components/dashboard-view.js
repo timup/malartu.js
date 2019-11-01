@@ -346,8 +346,8 @@ export default Component.extend({
           response => {
             var object = response.object;
             this.get("dashboard.objects").pushObject(object);
-            this.set("editingObject", object);
-            this.get("windowView").open("rightSideNav");
+            // this.set("editingObject", object);
+            // this.get("windowView").open("rightSideNav");
           },
           error => {
             console.warn(error);
@@ -365,8 +365,8 @@ export default Component.extend({
           response => {
             var object = response.object;
             this.get("dashboard.objects").pushObject(object);
-            this.set("editingObject", object);
-            this.get("windowView").open("rightSideNav");
+            // this.set("editingObject", object);
+            // this.get("windowView").open("rightSideNav");
           },
           error => {
             console.warn(error);
@@ -456,6 +456,7 @@ export default Component.extend({
       })[0];
       this.set("editingObject", object);
       this.get("windowView").open("rightSideNav");
+      this.set("showAddObjectsSheet", false);
     },
 
     getMetrics: function(filter) {
