@@ -10,6 +10,77 @@
       plain=true
     }}
   {{/malartu-stack}}
-  {{yield}}
+
+  {{#malartu-card
+    title=(component
+      "malartu-card/heading"
+      icon="solid-table"
+      text="Table"
+    )
+    headerActions=(array
+      (hash
+        text="Learn more"
+        onAction=(action "learnMore" )
+      )
+    )
+    secondaryFooterAction=(hash
+      text="Add table"
+      onAction=addTable
+    )
+    sectioned=true
+  }}
+    {{#malartu-text-container}}
+      A table is best used for displaying metric data in a time series.  
+      If you want to analyze data across several dates, a table is for you.
+    {{/malartu-text-container}}
+  {{/malartu-card}}
+
+  {{#malartu-card
+    title=(component
+      "malartu-card/heading"
+      icon="solid-th"
+      text="Sheet"
+    )
+    headerActions=(array
+      (hash
+        text="Learn more"
+        onAction=(action "learnMore" )
+      )
+    )
+    secondaryFooterAction=(hash
+      text="Add sheet"
+      onAction=addSheet
+    )
+    sectioned=true
+  }}
+    {{#malartu-text-container}}
+      A classic spreadsheet. Unlike tables, where the columns represent a date, 
+      a sheet gives you full control over the column display.
+    {{/malartu-text-container}}
+  {{/malartu-card}}
+
+  {{#malartu-card
+    title=(component
+      "malartu-card/heading"
+      icon="solid-font"
+      text="Text"
+    )
+    headerActions=(array
+      (hash
+        text="Learn more"
+        onAction=(action "learnMore" )
+      )
+    )
+    secondaryFooterAction=(hash
+      text="Add text"
+      onAction=addText
+    )
+    sectioned=true
+  }}
+    {{#malartu-text-container}}
+      Use the text object to add an unstructured body of text to the dashboard.
+      Text can be formatted as a heading, or in long form to record notes.
+    {{/malartu-text-container}}
+  {{/malartu-card}}
 
 {{/malartu-stack}}

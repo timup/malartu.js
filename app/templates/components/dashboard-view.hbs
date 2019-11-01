@@ -281,10 +281,13 @@
 {{/malartu-modal}}
 
 {{#malartu-sheet
-  open=true
+  open=showAddObjectsSheet
   onClose=(action (mut showAddObjectsSheet) false)
 }}
   {{dashboard/object-picker
+    addSheet=(action "addSheet")
+    addTable=(action "addTable")
+    addText=(action "addText")
     onClose=(action (mut showAddObjectsSheet) false)
   }}
 {{/malartu-sheet}}
