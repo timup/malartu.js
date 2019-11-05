@@ -1,0 +1,40 @@
+<div onclick={{action "handleClick"}}
+  role="combobox"
+  aria-expanded="{{popoverActive}}"
+  aria-owns="{{comboBoxId}}"
+  aria-controls="{{comboBoxId}}"
+  aria-haspopup="true"
+  onfocus={{action "handleFocus"}}
+  onblur={{action "handleBlur"}}
+  tabIndex="0"
+>
+  {{#malartu-popover 
+    fullWidth=true
+    onClose=handlePopoverClose
+    as |popover|  
+  }}
+    {{#popover.activator}}
+      {{malartu-autocomplete/text-field
+        comboBoxId=comboBoxId
+      }}
+    {{/popover.activator}}
+
+    {{#popover.content}}
+      <div
+        id="{{comboBoxId}}"
+        role="listbox"
+        aria-multiselectable="{{allowMultiple}}"
+      >
+        {{malartu-option-list
+          role="presentation"
+          optionRole="option"
+          options=options
+          onChange=(action "selectOptions")
+          selected=selectedOptions
+          title=listTitle
+          allowMultiple=allowMultiple
+        }}
+      </div>
+    {{/popover.content}}
+  {{/malartu-popover}}
+</div>

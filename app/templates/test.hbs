@@ -1,0 +1,23 @@
+{{#malartu-page
+  title="Autocomplete test"
+}}
+  {{#malartu-card
+    sectioned=true
+  }}
+    {{malartu-autocomplete
+      listTitle="Test Autocomplete"
+      options=(array
+        (hash
+          label="one"
+          value="one"
+        )
+        (hash
+          label="two"
+          value="two"
+        )
+      )
+    }}
+  {{/malartu-card}}
+{{/malartu-page}}
+
+{{outlet}}

@@ -120,6 +120,16 @@ export default Component.extend({
   onClose() {},
 
   /**
+   * Callback when popover is opened
+   *
+   * @property onOpen
+   * @type {Function}
+   * @default noop
+   * @public
+   */
+  onOpen() {},
+
+  /**
    * @private
    */
   verticalPosition: computed('preferredPosition', {
@@ -201,7 +211,7 @@ export default Component.extend({
   },
 
   actions: {
-    onOpen() {
+    onOpen(args) {
       // Check to see if `preferredPosition` is set to `mostSpace`
       // onOpen, since user could have scrolled vertically since
       // the time the component originally rendered.
@@ -210,6 +220,8 @@ export default Component.extend({
       if (preferredPosition === 'mostSpace') {
         this.set('verticalPosition', this.getMostVerticalSpace());
       }
+
+      this.onOpen(args)
     },
   },
 });
