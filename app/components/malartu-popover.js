@@ -19,6 +19,8 @@ export default Component.extend({
 
   layout,
 
+  contentClass: null,
+
   /**
    * The content to display inside the popover
    *
