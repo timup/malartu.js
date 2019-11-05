@@ -129,6 +129,8 @@ export default Component.extend({
    */
   onOpen() {},
 
+  horizontalPosition: "auto-right",
+
   /**
    * @private
    */
