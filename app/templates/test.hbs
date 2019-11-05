@@ -5,6 +5,7 @@
     sectioned=true
   }}
     {{malartu-autocomplete
+      label="Autocomplete"
       listTitle="Test Autocomplete"
       options=(array
         (hash
@@ -16,8 +17,11 @@
           value="two"
         )
       )
+      onSelect=(action "consoleLog")
+      textField=(component
+        "malartu-autocomplete/text-field"
+        onChange=(action "consoleLog")
+      )
     }}
   {{/malartu-card}}
 {{/malartu-page}}
-
-{{outlet}}
