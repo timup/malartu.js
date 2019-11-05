@@ -4,6 +4,8 @@ export default helper(function integrationDisplayName([integration]) {
   switch (integration) {
     case "api":
       return "Malartu API";
+    case "club_ready":
+      return "Club Ready";
     case "excel":
       return "Excel";
     case "facebook_ads":
