@@ -39,8 +39,17 @@
             {{fa-icon "angle-double-right"}}&nbsp;
 
             <div class="actions">
+              {{#if (and metricsAdded (gt metricsAdded.length 0) (array-contains metricsAdded (concat "metric:" element.id))) }}
+                {{malartu-badge text="Grouped"}}
+              {{/if}}
               <button class="mbtn white thin" {{action "stepToMetric" element true bubbles=false}}>Add Section</button>
             </div>
+          {{else}}
+            {{#if (and metricsAdded (gt metricsAdded.length 0) (array-contains metricsAdded (concat element.kind ":" element.id))) }}
+              <div class="actions">
+                {{malartu-badge text="Grouped"}}
+              </div>
+            {{/if}}
           {{/if}}
           {{element.name}}
         </a>

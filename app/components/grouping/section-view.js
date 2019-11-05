@@ -11,6 +11,15 @@ export default Component.extend({
   user: service(),
   windowView: service(),
   editing: [],
+  metricsInGroup: computed("editing.{@each,@each.formula.@each}", function() {
+    if (this.editing[0]){
+      return (this.editing[0].formula || []).map(function(f) {
+        return f.type + ":" + f.id;
+      });
+    }else{
+      return null;
+    }
+  }),
   topCustomMetrics: computed("reloadSort", "customMetrics.length", function() {
     var cms = this.get("customMetrics") || [];
     return cms.filter(function(cm) { return cm.top_level; }).sortBy("order");
