@@ -15,6 +15,11 @@ $containerPadding: 5%;
     line-height: $elementHeaderHeight;
     text-align: center;
     color: white;
+    .actions {
+      a { color: white; }
+      float: right;
+      padding: 6px 4px;
+    }
   }
   .body {
     width: 100%;

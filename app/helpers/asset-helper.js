@@ -2,6 +2,8 @@ import { helper } from '@ember/component/helper';
 
 export function assetHelper(params, hash) {
   switch(hash.integration){
+    case 'malartu':
+      return '/assets/images/malartu.svg';
     case 'api':
       return '/assets/images/api.png';
     case 'club_ready':
