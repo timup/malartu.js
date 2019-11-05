@@ -25,7 +25,7 @@
           <div class="body padded">
             <div class="logo">
               <img src="{{user.customer.logo}}" onerror="this.src='https://s3.amazonaws.com/public.malartu.co/Malartu-U.png'">
-              <button type="button" class="mbtn white" {{action "chooseFile"}}>Upload</button>
+              <button type="button" class="mbtn white" {{action "chooseFile" "logo"}}>Upload</button>
               <input type="file" style="display:none" id="logo" onchange={{action "upload" value="target"}}>
             </div>
             <div class="fields">
@@ -34,6 +34,12 @@
                   {{#if user.user.admin}}
                     Subdomain: <input type="text" class="malartu-input" value="{{user.customer.subdomain}}" onchange={{action (action "updateCustomer" "subdomain") value="target.value"}}>
                     <small>Changing this could break branding images!</small>
+                    {{#if (gt user.customer.subdomain.length 0)}}
+                      <div class="">
+                        <button type="button" class="mbtn white" {{action "chooseFile" "subdomain"}}>Upload Subdomain</button>
+                        <input type="file" style="display:none" id="subdomain" onchange={{action "uploadSubdomain" value="target"}}>
+                      </div>
+                    {{/if}}
                   {{else}}
                     Subdomain: <input type="text" disabled class="malartu-input" value="{{user.customer.subdomain}}">
                   {{/if}}
@@ -63,9 +69,14 @@
 
       {{#layout.section fullWidth=true}}
         <div class="containerElement">
-          <div class="top" style="background-color: {{user.theme.html.primary}}">Themes</div>
+          <div class="top" style="background-color: {{user.theme.html.primary}}">
+            Themes
+            <div class="actions">
+              <a href="#" {{action "toggleTheme"}}>{{malartu-fa-icon icon="plus-circle"}}</a>
+            </div>
+          </div>
           <div class="body padded">
-            {{settings/theme-view}}
+            {{settings/theme-view themes=themes.value}}
           </div>
         </div>
       {{/layout.section}}
@@ -159,3 +170,85 @@
     {{/modal.section}}
   {{/malartu-modal}}
 {{/malartu-page}}
+
+{{#malartu-modal
+  sectioned=false
+  title="Create a Theme"
+  onClose=(action "toggleTheme")
+  primaryAction=(hash
+    text="Create"
+    onAction=(action "addTheme")
+  )
+  secondaryActions=(array
+    (hash
+      text="Cancel"
+      onAction=(action "toggleTheme")
+    )
+  )
+  open=addingTheme
+  as |modal|
+}}
+  {{#modal.section
+    subdued=true
+  }}
+    <div class="themeColor" style="background-color: {{{chart1}}}">
+    </div>
+    {{input type="text" class="malartu-input" placeholder="#ffffff" value=chart1}}
+  {{/modal.section}}
+
+  {{#modal.section
+    subdued=true
+  }}
+    <div class="themeColor" style="background-color: {{{chart2}}}">
+    </div>
+    {{input type="text" class="malartu-input" placeholder="#ffffff" value=chart2}}
+  {{/modal.section}}
+
+  {{#modal.section
+    subdued=true
+  }}
+    <div class="themeColor" style="background-color: {{{chart3}}}">
+    </div>
+    {{input type="text" class="malartu-input" placeholder="#ffffff" value=chart3}}
+  {{/modal.section}}
+
+  {{#modal.section
+    subdued=true
+  }}
+    <div class="themeColor" style="background-color: {{{chart4}}}">
+    </div>
+    {{input type="text" class="malartu-input" placeholder="#ffffff" value=chart4}}
+  {{/modal.section}}
+
+  {{#modal.section
+    subdued=true
+  }}
+    <div class="themeColor" style="background-color: {{{chart5}}}">
+    </div>
+    {{input type="text" class="malartu-input" placeholder="#ffffff" value=chart5}}
+  {{/modal.section}}
+
+  {{#modal.section
+    subdued=true
+  }}
+    <div class="themeColor" style="background-color: {{{chart6}}}">
+    </div>
+    {{input type="text" class="malartu-input" placeholder="#ffffff" value=chart6}}
+  {{/modal.section}}
+
+  {{#modal.section
+    subdued=true
+  }}
+    <div class="themeColor" style="background-color: {{{chart7}}}">
+    </div>
+    {{input type="text" class="malartu-input" placeholder="#ffffff" value=chart7}}
+  {{/modal.section}}
+
+  {{#modal.section
+    subdued=true
+  }}
+    <div class="themeColor" style="background-color: {{{chart8}}}">
+    </div>
+    {{input type="text" class="malartu-input" placeholder="#ffffff" value=chart8}}
+  {{/modal.section}}
+{{/malartu-modal}}
