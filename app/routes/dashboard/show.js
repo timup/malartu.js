@@ -11,17 +11,13 @@ export default Route.extend(NotLoggedIn, {
     }; 
   },
 
-  // model: function(params) { 
-  //   return params; 
-  // },
-
   dashboardTask: task(function*(dashboardSid){
     let dashboard = yield this.store.queryRecord('dashboard', { dashboardSid: dashboardSid });
     return dashboard;
   }),
 
-  objectsTask: task(function*(dashboardSid){
-    let objects = yield this.store.query('object', { dashboardSid: dashboardSid });
-    return objects;
-  }),
+  // objectsTask: task(function*(dashboardSid){
+  //   let objects = yield this.store.query('object', { dashboardSid: dashboardSid });
+  //   return objects;
+  // }),
 });

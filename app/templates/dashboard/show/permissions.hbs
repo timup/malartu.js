@@ -1,0 +1,53 @@
+{{#malartu-modal
+  sectioned=false
+  title="Team Permissions"
+  open=true
+  onClose=(transition-to "dashboard/show")
+  primaryAction=(hash
+    text="Done"
+    onAction=(transition-to "dashboard/show")
+  )
+  as |modal|
+}}
+  {{!-- <div class="permissionView">
+    <div class="top">
+      <input class="malartu-input thin" placeholder="Search Users">
+      <a href="#" {{action "toggleUserSearch"}} class="mbtn white border-lightgray hover">{{fa-icon "user"}} Add Malartu User</a>
+      <a href="/invite" class="mbtn white border-lightgray hover">{{fa-icon "envelope"}} Invite New User</a>
+      <a href="#" {{action "done"}} class="mbtn" style="background-color: {{user.theme.html.primary}}">Done</a>
+    </div>
+
+    {{#each permissions as |permission|}}
+      <div class="permission">
+        <div class="email">{{permission.email}}</div>
+        <select class="malartu-input thin" name="" {{action "updatePermission" permission.id on="change"}} id="permission{{permission.id}}">
+          <option value="admin" selected={{eq permission.view "admin"}}>Admin</option>
+          <option value="write" selected={{eq permission.view "write"}}>Write</option>
+          <option value="read" selected={{eq permission.view "read"}}>Read</option>
+        </select>
+      </div>
+    {{/each}}
+  </div> --}}
+
+  {{!-- {{#if showUserSearch}}
+    <div class="modalBackground" {{action "toggleUserSearch"}}></div>
+    <div class="modal small">
+      {{add-user addUser=(action "addUser")}}
+    </div>
+  {{/if}} --}}
+
+
+  {{malartu-resource-list
+    resourceName=(hash
+      singular="user"
+      plural="users"
+    )
+    items=model.permissions.value
+    itemComponent=(component 
+      "malartu-resource-list/items/dashboard/permission"
+      updatePermission=(action "updatePermission")
+    )
+    loading=model.permissions.isRunning
+  }}
+
+{{/malartu-modal}}

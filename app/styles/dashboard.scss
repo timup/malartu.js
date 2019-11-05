@@ -319,12 +319,14 @@
 }
 
 .permissionView{
-  background-color: white;
-  border-bottom: 1px solid $lightgray;
-  padding: 25px 10px;
+  // background-color: white;
+  // border-bottom: 1px solid $lightgray;
+  // padding: 25px 10px;
+
   .top {
     margin-bottom: 15px;
   }
+  
   .permission {
     text-align: center;
     display: inline-block;
