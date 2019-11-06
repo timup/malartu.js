@@ -17,11 +17,9 @@ export default Component.extend({
   integrationName: computed("schedule.integration", function() {
     if (this.schedule) {
       var split = this.schedule.integration.split("_");
-      console.log(split);
       split = split.map(function(word) {
         return word.charAt(0).toUpperCase() + word.slice(1);
       });
-      console.log(split);
       return split.join(" ");
     } else {
       return "";
@@ -111,7 +109,6 @@ export default Component.extend({
             .request("/i2/schedules/" + this.get("integration") + this.filterParam("shop::"+shop.value))
             .then(
               resp => {
-                console.log(resp);
                 window.location = resp.schedule.authentication_url;
               },
               () => {}

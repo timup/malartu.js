@@ -21,8 +21,7 @@ export default Component.extend({
   }),
 
   acceptedFileTypes:
-    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,\
-    application/vnd.ms-excel,",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 
   acceptedReports: computed("schedule.integration", function() {
     switch(this.schedule.integration){
@@ -43,10 +42,10 @@ export default Component.extend({
       this.set("timeframe", value);
     },
     handleFileDrop(files, acceptedFiles, rejectedFiles) {
-      this.set("status", "uploading");
       this.set("rejectedFiles", rejectedFiles);
       this.set("showErrors", rejectedFiles.length > 0);
       if (acceptedFiles.length) {
+        this.set("status", "uploading");
         var formData = new FormData();
         for (var i = 0; i < acceptedFiles.length; i++) {
           var file = acceptedFiles[i];
