@@ -55,6 +55,9 @@
     -->{{#if (view-helper "write" view)}}<!--
       -->{{#if (and (eq mode "edit") (view-helper "write" user.account.view))}}<a href="#" class="action" {{action "copyDashboard"}}>{{fa-icon "copy"}}</a>{{/if}}<!--
       --><a href="#" class="action" {{action "snapshot"}}>{{fa-icon "camera"}}</a><!--
+      -->{{#if (eq mode "edit")}}<!--
+        --><a href="#" class="action" {{action "togglePickObjectsPeriod"}}>{{fa-icon "calendar-alt"}}</a><!--
+      -->{{/if}}<!--
  -->{{/if}}<!--
  -->{{#if (not-eq mode "edit")}}<a href="#" class="action" {{action "toggleSnapshots"}}>{{fa-icon "file" prefix="far"}}</a>{{/if}}<!--
  -->{{#if (and (eq mode "edit") user.user.admin)}}<a href="#" class="action" {{action "asTemplate"}}>{{fa-icon "stop"}}</a>{{/if}}<!--
@@ -182,4 +185,57 @@
       {{input type="text" value=deleteName class="malartu-input full"}}
     {{/malartu-text-container}}
   {{/modal.section}}
+{{/malartu-modal}}
+
+
+{{#malartu-modal
+  open=(and (eq mode "edit") pickObjectsPeriod)
+  title="Update Period for all objects"
+  primaryAction=(hash
+    text="Update All"
+    onAction=(action "saveObjectsPeriod")
+  )
+  secondaryActions=(array
+    (hash
+      text="Cancel"
+      onAction=(action "togglePickObjectsPeriod")
+    )
+  )
+  onClose=(action "togglePickObjectsPeriod")
+
+  as |modal|
+}}
+  {{#modal.section}}
+    Choose a period for {{dashboard.name}}
+    <select class="malartu-input bottom full" onchange={{action "setObjectsPeriod" value="target.value"}}>
+      <option value="yesterday" selected={{eq object.period "yesterday"}}>{{period-helper period="yesterday"}}</option>
+      <option value="this_week" selected={{eq object.period "this_week"}}>{{period-helper period="this_week"}}</option>
+      <option value="month_to_date" selected={{eq object.period "month_to_date"}}>{{period-helper period="month_to_date"}}</option>
+      <option value="quarter_to_date" selected={{eq object.period "quarter_to_date"}}>{{period-helper period="quarter_to_date"}}</option>
+      <option value="quarter_to_last_month" selected={{eq object.period "quarter_to_last_month"}}>{{period-helper period="quarter_to_last_month"}}</option>
+      <option value="year_to_date" selected={{eq object.period "year_to_date"}}>{{period-helper period="year_to_date"}}</option>
+      <option value="year_to_last_month" selected={{eq object.period "year_to_last_month"}}>{{period-helper period="year_to_last_month"}}</option>
+      <option value="last_week" selected={{eq object.period "last_week"}}>{{period-helper period="last_week"}}</option>
+      <option value="last_month" selected={{eq object.period "last_month"}}>{{period-helper period="last_month"}}</option>
+      <option value="last_6_months" selected={{eq object.period "last_6_months"}}>{{period-helper period="last_6_months"}}</option>
+      <option value="last_12_months" selected={{eq object.period "last_12_months"}}>{{period-helper period="last_12_months"}}</option>
+      <option value="last_quarter" selected={{eq object.period "last_quarter"}}>{{period-helper period="last_quarter"}}</option>
+      <option value="last_year" selected={{eq object.period "last_year"}}>{{period-helper period="last_year"}}</option>
+      <option value="last_30_days" selected={{eq object.period "last_30_days"}}>{{period-helper period="last_30_days"}}</option>
+      <option value="last_60_days" selected={{eq object.period "last_60_days"}}>{{period-helper period="last_60_days"}}</option>
+      <option value="last_90_days" selected={{eq object.period "last_90_days"}}>{{period-helper period="last_90_days"}}</option>
+      <option value="last_3_years" selected={{eq object.period "last_3_years"}}>{{period-helper period="last_3_years"}}</option>
+      <option value="last_5_years" selected={{eq object.period "last_5_years"}}>{{period-helper period="last_5_years"}}</option>
+      <option value="custom" selected={{showCustomDates}}>Custom</option>
+    </select>
+  {{/modal.section}}
+
+  {{#if (eq objectsPeriod "custom")}}
+    {{#modal.section subdued=true}}
+      {{#malartu-form-layout}}
+        {{date-picker value=customFromDate inputID="customFrom" selectDate=(action "setCustomDate")}}
+        {{date-picker value=customToDate inputID="customTo" selectDate=(action "setCustomDate")}}
+      {{/malartu-form-layout}}
+    {{/modal.section}}
+  {{/if}}
 {{/malartu-modal}}

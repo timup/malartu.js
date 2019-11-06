@@ -54,6 +54,8 @@ export default Component.extend({
 
   showPdfModal: false,
 
+  pickObjectsPeriod: false,
+
   mode: "view", // view or edit
 
   dashboard: {},
@@ -513,6 +515,44 @@ export default Component.extend({
 
     scrollToObject: function(id, delay) {
       this.scrollToObject(id, delay);
+    },
+
+    /*
+    / Dashboard Objects Master Date Picker Actions
+    /
+    */
+    saveObjectsPeriod() {
+      var data = {period: this.objectsPeriod}
+      if(this.objectsPeriod == "custom") {
+        if (!this.customObjectsPeriod){
+          this.toast.toast({message: "You must pick your custom dates"});
+          return false;
+        }else{
+          data.period = this.customObjectsPeriod
+        }
+      }
+      this.get("ajax").put("/i2/dashboards/"+this.dashboard.sid, data).then(() => {
+        this.set("pickObjectsPeriod", false)
+        this.toast.toast({message: "Updated. Refreshing your screen.."});
+        later((function() {
+          window.location.reload();
+        }), 800);
+      }, (e)=> {
+        this.get("toast").toast({response: e});
+      });
+    },
+    setCustomDate() {
+      var from = document.getElementById('customFrom');
+      var to = document.getElementById('customTo');
+      if(from && to && from.value && to.value){
+        this.set('customObjectsPeriod', from.value+","+to.value);
+      }
+    },
+    setObjectsPeriod(value) {
+      this.set("objectsPeriod", value);
+    },
+    togglePickObjectsPeriod() {
+      this.set("pickObjectsPeriod", !this.pickObjectsPeriod);
     }
   },
 
