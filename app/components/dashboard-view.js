@@ -335,6 +335,7 @@ export default Component.extend({
             var object = response.object;
             this.get("dashboard.objects").pushObject(object);
             this.set("editingObject", object);
+            this.scrollToObject(object.id);
             this.get("windowView").open("rightSideNav");
           },
           error => {
@@ -354,6 +355,7 @@ export default Component.extend({
             var object = response.object;
             this.get("dashboard.objects").pushObject(object);
             this.set("editingObject", object);
+            this.scrollToObject(object.id);
             this.get("windowView").open("rightSideNav");
           },
           error => {
@@ -372,6 +374,7 @@ export default Component.extend({
           response => {
             var object = response.object;
             this.get("dashboard.objects").pushObject(object);
+            this.scrollToObject(object.id);
           },
           error => {
             console.warn(error);
