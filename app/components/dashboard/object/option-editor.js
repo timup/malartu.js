@@ -2,6 +2,7 @@ import Component from '@ember/component';
 import { inject as service } from '@ember/service';
 import { computed, set, observer } from '@ember/object';
 import { later } from '@ember/runloop';
+import { task } from 'ember-concurrency'
 
 export default Component.extend({
 
@@ -55,13 +56,22 @@ export default Component.extend({
       return period.split(',')[1];
     }
   }),
+  orderedTask: task(function*(fnc, params) {
+    let val = yield this[fnc](...params);
+    return val;
+  }).enqueue(),
+
+  add(plural) {
+    var sid = this.get("dashboard.sid");
+    return this.get('ajax').post('/i2/dashboards/'+sid+'/objects/'+this.get("object.id")+"/"+plural).then((response) => {
+      set(this.get("object"), plural, response.object[plural]);
+      return response;
+    }, () => {
+    });
+  },
   actions: {
     add: function(plural) {
-      var sid = this.get("dashboard.sid");
-      this.get('ajax').post('/i2/dashboards/'+sid+'/objects/'+this.get("object.id")+"/"+plural).then((response) => {
-        set(this.get("object"), plural, response.object[plural]);
-      }, () => {
-      });
+      this.orderedTask.perform('add', [plural]);
     },
     addBlackRow: function() {
       var row = { name: "", metric: {} };
@@ -138,8 +148,8 @@ export default Component.extend({
         });
       }
     },
-    setColumnField: function(id, field, value) { this.saveDirectionalField("column", id, field, value); },
-    setRowField: function(id, field, value) { this.saveDirectionalField("row", id, field, value); },
+    setColumnField: function(id, field, value) { this.orderedTask.perform('saveDirectionalField', ["column", id, field, value]); },
+    setRowField: function(id, field, value) { this.orderedTask.perform('saveDirectionalField', ["row", id, field, value]); },
 
     copyRowFor: function(row, name) {
       var sid = this.get("dashboard.sid");
@@ -234,7 +244,7 @@ export default Component.extend({
     }, ()=> {
     });
   },
-  saveDirectionalField: function(type, id, field, value) {
+  saveDirectionalField(type, id, field, value) {
     var sid = this.get("dashboard.sid");
     var directional = {};
     directional[field] = value;
@@ -243,8 +253,7 @@ export default Component.extend({
     directional = this.get("object."+type+"s").filter(function(r) {
       return r.id == id;
     })[0];
-
-    this.get('ajax').put('/i2/dashboards/'+sid+'/objects/'+this.get("object.id")+"/"+type+"s/"+id, data).then((resp) => {
+    return this.get('ajax').put('/i2/dashboards/'+sid+'/objects/'+this.get("object.id")+"/"+type+"s/"+id, data).then((resp) => {
       if(directional) { set(directional, field, value); }
       if(["budget", "prior"].includes(field)){
         set(this.get("object"), "cells", resp.object.cells);
@@ -255,7 +264,7 @@ export default Component.extend({
       if(overrides.includes(field)) {
         set(this.get("object"), "updated", this.get("random").hex(10));
       }
-      // this.send("showOptions", null);
+      return resp;
     }, ()=> {
     });
   },
