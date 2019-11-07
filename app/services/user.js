@@ -104,6 +104,7 @@ export default Service.extend({
       this.set("clientId", clientId);
       document.cookie = "accountFilter="+btoa(filter)+"; path=/;";
     }else{
+      this.set("clientId", null);
       this.deleteCookie("accountFilter");
     }
     this.setUser();

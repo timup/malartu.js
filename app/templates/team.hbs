@@ -1,4 +1,4 @@
-{{#if (or permissions.isRunning model.invites.isRunning)}}
+{{#if (or permissions.isRunning invites.isRunning)}}
   {{partial "team/bones"}}
 {{else}}
   {{#malartu-page
@@ -33,7 +33,7 @@
         {{/malartu-card}}
       {{/layout.section}}
 
-      {{#if model.invites.value}}
+      {{#if invites.value}}
         {{#layout.section
           secondary=true
         }}
@@ -45,7 +45,7 @@
                 singular="invite"
                 plural="invites"
               )
-              items=model.invites.value
+              items=invites.value
               itemComponent="malartu-resource-list/items/invite"
             }}
           {{/malartu-card}}
