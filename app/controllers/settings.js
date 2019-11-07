@@ -49,7 +49,6 @@ export default Controller.extend({
     uploadSubdomain: function(target) {
       var formData = new FormData();
       var file = target.files[0];
-      console.log(file);
       if(file.type == "image/png"){
         if(file.size <= 100000) { // 100 kb
           formData.append("file", file);
@@ -67,7 +66,6 @@ export default Controller.extend({
     }
   },
   themes: computed(function() {
-    console.log("HERE");
     return this.themesTask.perform();
   }),
   themesTask: task(function*() {
@@ -76,7 +74,6 @@ export default Controller.extend({
     }, ()=> {
       return [];
     });
-    console.log(themes);
     return themes;
   }).cancelOn("deactivate")
 

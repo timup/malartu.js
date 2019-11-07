@@ -18,6 +18,8 @@ Router.map(function() {
     this.route("schedules/show", { path: "schedules/:id" });
     this.route("schedules");
     this.route("templates");
+    this.route('data_pulls');
+    this.route('data_pulls/show', {path: "/data_pulls/:id"});
   });
   this.route("consolidate");
   this.route("dashboard");
