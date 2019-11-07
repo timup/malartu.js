@@ -4,11 +4,13 @@
 }}
   {{#malartu-layout as |layout|}}
     {{#layout.section fullWidth=true}}
-      {{malartu-resource-list
-        items=templateList
-        itemComponent="malartu-resource-list/notification-item"
-        onItemClick=(action "viewTemplate")
-      }}
+      {{#malartu-card}}
+        {{malartu-resource-list
+          items=templateList
+          itemComponent="malartu-resource-list/notification-item"
+          onItemClick=(action "viewTemplate")
+        }}
+      {{/malartu-card}}
     {{/layout.section}}
     {{#layout.section oneHalf=true}}
       {{malartu-button onClick=(action "new") text="Create a Template"}}
