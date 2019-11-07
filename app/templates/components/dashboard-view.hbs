@@ -25,11 +25,6 @@
   {{/if}}
 {{/if}}
 
-{{#if (and showPermissions (not-eq mode "edit"))}}
-  {{!-- {{dashboard/permisison-view dashboard=dashboard done=(action "togglePermissions")}} --}}
-{{else if (and showSnapshots (not-eq mode "edit"))}}
-  {{dashboard/snapshots-view dashboard=dashboard done=(action "toggleSnapshots")}}
-{{/if}}
 
 {{#malartu-page
   fullWidth=true
@@ -117,7 +112,7 @@
           (hash
             text="View snapshots"
             icon="images"
-            onAction=(action "toggleSnapshots")
+            onAction=(transition-to "dashboard/show.snapshots")
           )
         )
       )

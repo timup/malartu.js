@@ -533,7 +533,7 @@ export default Component.extend(
     }).readOnly(),
 
     spinnerSize: computed("items.length", function() {
-      return this.get("items.length") < 2 ? "small" : "large";
+      return "large";
     }).readOnly(),
 
     context: computed(

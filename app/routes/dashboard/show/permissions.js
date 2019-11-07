@@ -29,7 +29,7 @@ export default Route.extend(NotLoggedIn, {
         response => {
           return response.users;
         },
-        e => {
+        () => {
           return [];
         }
       );

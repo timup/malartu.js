@@ -20,9 +20,12 @@ Router.map(function() {
     this.route("templates");
   });
   this.route("consolidate");
-  this.route("dashboard");
+  this.route("dashboard");    
   this.route("dashboard/show", { path: "dashboards/:sid" }, function() {
     this.route("permissions");
+    this.route("snapshots", { path: "snapshots" }, function() {
+      this.route("show", { path: ":snapshot_id" })
+    });
   });
   this.route("document-reader", function() {
     this.route("confirm", { path: ":document_id/confirm" });

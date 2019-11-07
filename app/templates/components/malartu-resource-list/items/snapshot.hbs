@@ -1,0 +1,16 @@
+{{#malartu-resource-list/item
+  itemId=item.sid
+  accessibilityLabel=accessibilityLabel
+  media=(component
+    "malartu-icon"
+    source="camera_major_twotone"
+    backdrop=true
+    color="inkLighter"
+  )
+  onClick=(transition-to "snapshot" dashboardSid)
+}}
+  {{#malartu-stack alignment="center"}}
+    {{malartu-heading text=item.name tagName="h3"}}
+    <p>{{createdAt}}</p>
+  {{/malartu-stack}}
+{{/malartu-resource-list/item}}
