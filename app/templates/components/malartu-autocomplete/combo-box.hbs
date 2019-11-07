@@ -10,14 +10,18 @@
 >
   {{#malartu-popover 
     fullWidth=true
-    onClose=handlePopoverClose
+    onClose=(action "handlePopoverClose")
+    onOpen=(action "handlePopoverOpen")
     horizontalPosition="left"
     matchTriggerWidth=true
     wrapperClass="Malartu-Autocomplete__ComboBox-Content"
     as |popover|  
   }}
     {{#popover.activator}}
-      {{component textField}}
+      {{component 
+        textField
+        label=label
+      }}
     {{/popover.activator}}
 
     {{#popover.content}}

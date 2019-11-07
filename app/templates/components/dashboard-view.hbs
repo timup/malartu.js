@@ -97,7 +97,7 @@
           (hash
             text="Team permissions"
             icon="solid-users"
-            onAction=(action "togglePermissions")
+            onAction=(transition-to "dashboard/show.permissions")
             disabled=(not (view-helper "admin" view))
           )
         )

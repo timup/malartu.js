@@ -114,6 +114,8 @@ export default Component.extend({
    */
   onSelect() {},
 
+  popover: null,
+
   popoverActive: false,
 
   popoverWasActive: false,
@@ -130,11 +132,22 @@ export default Component.extend({
     handleBlur() {},
 
     handleClick() {
-      console.log("handle click");
-      this.toggleProperty("popoverActive");
+      const { popoverActive } = this.getProperties("popoverActive");
+      !popoverActive && this.set("popoverActive", true);
     },
 
     handleFocus() {},
+
+    handlePopoverClose() {
+      const { popoverActive } = this.getProperties("popoverActive");
+      popoverActive && this.set("popoverActive", false);
+    },
+
+    handlePopoverOpen(popover) {
+      const { popoverActive } = this.getProperties("popoverActive");
+      !popoverActive && this.set("popoverActive", true);
+      this.set("popover", popover);
+    },
 
     selectOptions(selected) {
       const { onSelect, allowMultiple } = this.getProperties(
@@ -145,15 +158,10 @@ export default Component.extend({
       selected && onSelect(selected);
 
       if (!allowMultiple) {
+        this.get("popover.actions").close();
         this.resetVisuallySelectedOptions();
         this.setProperties({ popoverActive: false, popoverWasActive: false });
       }
-    }
-  },
-
-  handlePopoverClose() {
-    if (this.get("popoverActive")) {
-      return false;
     }
   },
 
