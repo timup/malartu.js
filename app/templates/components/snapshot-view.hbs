@@ -1,40 +1,74 @@
-{{#if loaded}}
-  {{#if snapshot.id}}
-    <div class="container dashboardTop">
-      {{#if user.loggedIn}}
-        {{#link-to "dashboard/show" model.sid}}
-          {{fa-icon "angle-left"}} Dashboard
-        {{/link-to}}
-      {{/if}}
-      <div class="dashboardName">
-        {{#if (eq mode "edit")}}
-          <input class="dashboardName malartu-input" value={{snapshot.name}} onchange={{action "setName" value="target.value"}}>
-        {{else}}
-          {{malartu-page/header title=snapshot.name}}
-        {{/if}}
-      </div>
+{{#malartu-page
+  title=snapshot.name
+  subtitle=createdAt
+  breadcrumbs=(array
+    (hash
+      content="Dashboard"
+      onAction=(transition-to "dashboard/show" model.sid)
+    )
+  )
+  titleMetadata=(component
+    "malartu-badge"
+    text=(if snapshot.public "public" "private")
+    status=(if snapshot.public "success" "attention")
+  )
+  fullWidth=true
+  separator=true
+  secondaryActions=(if (view-helper "admin" view) 
+    (array
+      (hash
+        text=(if snapshot.public "Make private" "Make public")
+        icon=(if snapshot.public "lock_major_monotone" "team_major_monotone")
+        onAction=(action "makePublic" (not snapshot.public))
+      )
+      (hash
+        text="Delete"
+        icon="trash-alt"
+        onAction=(action "delete")
+      )
+    )
+  )
+}}
 
-      {{#if (view-helper "admin" view)}}
-        <div class="actions hide-on-medium-and-down">
-          <a href="#" class="action first" {{action "makePublic" (not snapshot.public)}}>{{#if snapshot.public}}{{fa-icon "lock"}}{{else}}{{fa-icon "share-alt"}}{{/if}}</a><!--
-          --><a href="#" class="action last" {{action "delete"}}>{{fa-icon "trash"}}</a>
+  {{#if loaded}}
+    {{#if snapshot.id}}
+      {{!-- <div class="container dashboardTop">
+        {{#if user.loggedIn}}
+          {{#link-to "dashboard/show" model.sid}}
+            {{fa-icon "angle-left"}} Dashboard
+          {{/link-to}}
+        {{/if}}
+        <div class="dashboardName">
+          {{#if (eq mode "edit")}}
+            <input class="dashboardName malartu-input" value={{snapshot.name}} onchange={{action "setName" value="target.value"}}>
+          {{else}}
+            {{malartu-page/header title=snapshot.name}}
+          {{/if}}
         </div>
-      {{/if}}
-    </div>
-    <div class="dashboardView">
-        <div class="objectGrid">
-          {{#each snapshot.objects as |object| ~}}<!--
-          -->{{dashboard/object-view
-                object=object
-                mode="view"
-                dashboard=snapshot
-                dashboardData=snapshot.data}}<!--
-          -->{{~/each}}
-        </div>
-    </div>
+
+        {{#if (view-helper "admin" view)}}
+          <div class="actions hide-on-medium-and-down">
+            <a href="#" class="action first" {{action "makePublic" (not snapshot.public)}}>{{#if snapshot.public}}{{fa-icon "lock"}}{{else}}{{fa-icon "share-alt"}}{{/if}}</a><!--
+            --><a href="#" class="action last" {{action "delete"}}>{{fa-icon "trash"}}</a>
+          </div>
+        {{/if}}
+      </div> --}}
+      <div class="dashboardView">
+          <div class="objectGrid">
+            {{#each snapshot.objects as |object| ~}}<!--
+            -->{{dashboard/object-view
+                  object=object
+                  mode="view"
+                  dashboard=snapshot
+                  dashboardData=snapshot.data}}<!--
+            -->{{~/each}}
+          </div>
+      </div>
+    {{else}}
+      Snapshot Not Found....
+    {{/if}}
   {{else}}
-    Snapshot Not Found....
+    Loading....
   {{/if}}
-{{else}}
-  Loading....
-{{/if}}
+
+{{/malartu-page}}

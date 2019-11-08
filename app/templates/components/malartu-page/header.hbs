@@ -66,6 +66,12 @@
           {{/unless}}
         </div>
 
+        {{#if subtitle}}
+          <div class="Malartu-Page-Header__SubTitle">
+            <p>{{subtitle}}</p>
+          </div>
+        {{/if}}
+
         {{#if (or primaryAction hasSecondaryActions hasActionGroups)}}
           <div class="Malartu-Page-Header__Actions">
             {{#if (or hasSecondaryActions hasActionGroups)}}
