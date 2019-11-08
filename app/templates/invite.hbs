@@ -21,7 +21,7 @@
         {{/layout.section}}
         {{#layout.section fullWidth=true}}
           {{malartu-heading tagName="h5" text="Select Access"}}
-          <a class="inviteAccess hover" {{action "add" (if user.account.client "Client" "Customer") user.account.id}} style="{{if (array-contains permissionString (concat (if user.account.client "Client" "Customer") user.account.id)) (concat "background-color: " user.theme.rgb.primarySoft)}}" href="#" >
+          <a class="inviteAccess hover" {{action "add" (if user.account.client "Client" "Customer") user.account.id}} style="{{{if (array-contains permissionString (concat (if user.account.client "Client" "Customer") user.account.id)) (concat "background-color: " user.theme.rgb.primarySoft)}}}" href="#" >
             <div class="name">{{user.account.name}}</div>
 
             <select class="malartu-input" id="customerLevel" {{action "prevent" bubbles=false}}>
@@ -37,7 +37,7 @@
             {{malartu-heading tagName="h5" text="Clients you Manage:"}}
             <!-- Only show the other account when given access to the top account -->
             {{#each user.accounts as |account|}}
-              <a class="inviteAccess hover" href="#" {{action "add" "Client" account.id}} style="{{if (array-contains permissionString (concat "Client" account.id)) (concat "background-color: " user.theme.rgb.primarySoft)}}">
+              <a class="inviteAccess hover" href="#" {{action "add" "Client" account.id}} style="{{{if (array-contains permissionString (concat "Client" account.id)) (concat "background-color: " user.theme.rgb.primarySoft)}}}">
                 <div class="name">{{account.name}}</div>
 
                 <select class="malartu-input" id="clientLevel{{account.id}}" {{action "prevent" bubbles=false}}>
@@ -50,7 +50,7 @@
                 <div class="clientDashboards">
                   {{malartu-heading tagName="h6" text="Dashboards"}}
                   {{#each (filter-helper dashboards.dashboards field="filter" value=(concat "client_id=" account.id)) as |dashboard|}}
-                    <a class="inviteAccess hover" href="#" {{action "add" "Dashboard" dashboard.id}} style="{{if (array-contains permissionString (concat "Dashboard" dashboard.id)) (concat "background-color: " user.theme.rgb.primarySoft)}}">
+                    <a class="inviteAccess hover" href="#" {{action "add" "Dashboard" dashboard.id}} style="{{{if (array-contains permissionString (concat "Dashboard" dashboard.id)) (concat "background-color: " user.theme.rgb.primarySoft)}}}">
                       <div class="name">{{dashboard.name}}</div>
 
                       <select class="malartu-input" id="dashboardLevel{{dashboard.id}}" {{action "prevent" bubbles=false}}>
@@ -70,7 +70,7 @@
         {{#layout.section fullWidth=true}}
           {{malartu-heading tagName="h5" text="Your Dashboards:"}}
           {{#each dashboards.owned as |dashboard|}}
-            <a class="inviteAccess hover" href="#" {{action "add" "Dashboard" dashboard.id}} style="{{if (array-contains permissionString (concat "Dashboard" dashboard.id)) (concat "background-color: " user.theme.rgb.primarySoft)}}">
+            <a class="inviteAccess hover" href="#" {{action "add" "Dashboard" dashboard.id}} style="{{{if (array-contains permissionString (concat "Dashboard" dashboard.id)) (concat "background-color: " user.theme.rgb.primarySoft)}}}">
               <div class="name">{{dashboard.name}}</div>
 
               <select class="malartu-input" id="dashboardLevel{{dashboard.id}}" {{action "prevent" bubbles=false}}>
@@ -84,7 +84,7 @@
 
         {{#layout.section fullWidth=true}}
           <div class="actions">
-            <button type="submit" class="mbtn" disabled={{eq permissions.length 0}} style="background-color: {{user.theme.html.primary}}" {{action "invite"}}>Invite</button>
+            <button type="submit" class="mbtn" disabled={{eq permissions.length 0}} style="background-color: {{{user.theme.html.primary}}}" {{action "invite"}}>Invite</button>
           </div>
         {{/layout.section}}
       {{/if}}

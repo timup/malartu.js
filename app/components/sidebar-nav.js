@@ -33,15 +33,32 @@ export default Component.extend({
     }, 2000);
   },
   keyBindings: function() {
-    // for (var i = 0; i < this.get("user.account.accounts").length; i++) {
-    //   // TODO: Keyshortcuts
-    // }
+    var component = this;
+    document.addEventListener('keydown', function(e) {
+      if (e.key == "Shift") { component.set("shifting", true); }
+    });
+
+    document.addEventListener('keyup', function(e) {
+      var numbers = [48, 49, 50, 51, 52, 53, 54, 55, 56, 57];
+      if (e.key == "Shift") { component.set("shifting", false); }
+      else if(component.shifting && numbers.includes(e.keyCode)) {
+        var index = numbers.indexOf(e.keyCode);
+        if(index == 0) {
+          component.send("setAccountFilter", null);
+        }else{
+          var account = component.get("user.accounts")[index - 1];
+          if(account) {
+            component.send("setAccountFilter", "client_id="+account.id);
+          }
+        }
+      }
+    });
   },
   actions: {
     setAccountFilter: function(filter) {
       this.get("user").setAccountFilter(filter);
       if(window.location.pathname.includes('/dashboards/')){
-        window.location = '/dashboard';
+        this.router.transitionTo('dashboard');
       }else if(this.url.pop == "goToClient") {
         this.url.setParam("pop", "goToIntegrations");
       }

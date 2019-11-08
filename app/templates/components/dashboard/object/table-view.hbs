@@ -12,7 +12,7 @@
       {{#each objectRows as |row|}}
         <div class="malartuRow title bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}}" data-metric-id="{{row.metric.metric_id}}">
           {{#if (child-data-helper row=row data=data presence=true)}}
-            <div class="malartuColumn smallScrollX align-{{row.nameAlignment}} hover cursorHover" {{action "dropdown" row.id}} style="border-left: 1px solid {{user.theme.html.primary}}">
+            <div class="malartuColumn smallScrollX align-{{row.nameAlignment}} hover cursorHover" {{action "dropdown" row.id}} style="border-left: 1px solid {{{user.theme.html.primary}}}">
               {{row.name}}
             </div>
           {{else}}

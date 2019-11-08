@@ -12,7 +12,7 @@
         {{timeframe}}s
       {{/if}}
       ?
-      <div class="days" id='days' style="color: {{user.theme.html.primary}}">
+      <div class="days" id='days' style="color: {{{user.theme.html.primary}}}">
         {{#if (gt current 1)}}
           <div class="prev" {{action 'numberTo' prev}}>{{prev}}</div>
         {{/if}}
@@ -43,7 +43,7 @@
       <div class="pickBy"><a href='#' {{action 'changeTo' 'days'}}>Or pick by days</a></div>
     </div>
   {{/if}}
-  <div class="submit"><button class='mbtn' {{action 'requestRepull'}} style="background-color: {{user.theme.html.primary}}">Submit</button></div>
+  <div class="submit"><button class='mbtn' {{action 'requestRepull'}} style="background-color: {{{user.theme.html.primary}}}">Submit</button></div>
   {{#if limit}}
     <div class='limit'>You are limited to request {{limit}} days in a single day</div>
   {{/if}}

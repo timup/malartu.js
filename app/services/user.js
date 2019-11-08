@@ -51,9 +51,12 @@ export default Service.extend({
     this.set("notifications", this.get("notifications") + value);
   },
   userAttrs: function(resp) {
-    console.log(resp);
+    if(config.APP.environment == "development") { console.log(resp); }
     this.set("account", resp.account);
-    this.set("accounts", resp.accounts);
+    // Don't reset accounts unless needed
+    if(JSON.stringify(this.accounts || []) != JSON.stringify(resp.accounts)) {
+      this.set("accounts", resp.accounts);
+    }
     this.set("user", resp.user);
     this.set("email", resp.account);
     this.set("customer", resp.customer);

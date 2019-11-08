@@ -7,7 +7,7 @@
       <div class="help">The first of the following tests will "win" and be returned as the final results.</div>
       <div class="if">
         <span>If</span>
-        <div class="malartu-input in-line min" {{action "selectIfStepItem" null "metric"}} type="text" style="{{if (eq stepField "metric") (concat "border: 1px solid " user.theme.html.primary)}}">
+        <div class="malartu-input in-line min" {{action "selectIfStepItem" null "metric"}} type="text" style="{{{if (eq stepField "metric") (concat "border: 1px solid " user.theme.html.primary)}}}">
           {{ifMetric.name}}
         </div>
       </div>
@@ -24,12 +24,12 @@
             {{#if (eq ifMetric.type "variable")}}
               <input class="malartu-input" type="text" value="{{step.compared.name}}" disabled>
             {{else}}
-              <div class="malartu-input in-line min" {{action "selectIfStepItem" i "compared"}} type="text" style="{{if (and (eq stepIndex i) (eq stepField "compared")) (concat "border: 1px solid " user.theme.html.primary)}}">
+              <div class="malartu-input in-line min" {{action "selectIfStepItem" i "compared"}} type="text" style="{{{if (and (eq stepIndex i) (eq stepField "compared")) (concat "border: 1px solid " user.theme.html.primary)}}}">
                 {{step.compared.name}}
               </div>
             {{/if}}
 
-            <div class="malartu-input in-line min" {{action "selectIfStepItem" i "return"}} type="text" style="{{if (and (eq stepIndex i) (eq stepField "return")) (concat "border: 1px solid " user.theme.html.primary)}}">
+            <div class="malartu-input in-line min" {{action "selectIfStepItem" i "return"}} type="text" style="{{{if (and (eq stepIndex i) (eq stepField "return")) (concat "border: 1px solid " user.theme.html.primary)}}}">
               {{step.return.name}}
             </div>
 
@@ -42,7 +42,7 @@
   {{else}}
     <div class="formulaEditor {{if (eq editingMetric.function "eval") "full"}}">
       {{#if (not-eq editingMetric.function "eval")}}
-        <div class="function" style="background-color: {{user.theme.html.primary}}">{{editingMetric.function}}</div>
+        <div class="function" style="background-color: {{{user.theme.html.primary}}}">{{editingMetric.function}}</div>
       {{/if}}
 
       {{#if (not reloading)}}
@@ -84,7 +84,7 @@
     </div>
   {{/if}}
   <div class="save">
-    <button type="button" class="mbtn lg" {{action "save"}} style="background-color: {{user.theme.html.primary}}">Save</button>
+    <button type="button" class="mbtn lg" {{action "save"}} style="background-color: {{{user.theme.html.primary}}}">Save</button>
   </div>
 
   {{#if (lt editingMetric.formula.length metricsAllowed)}}
@@ -94,12 +94,12 @@
         {{#if (eq adding "operator")}}
           <div class="optionWindowBackground" {{action "stopAdding"}}></div>
           <div class="optionWindow">
-            <a href="#" class="optionBtn" style="color: {{user.theme.html.primary}}" {{action "addOperator" "+"}}>+</a>
-            <a href="#" class="optionBtn" style="color: {{user.theme.html.primary}}" {{action "addOperator" "-"}}>-</a>
-            <a href="#" class="optionBtn" style="color: {{user.theme.html.primary}}" {{action "addOperator" "*"}}>*</a>
-            <a href="#" class="optionBtn" style="color: {{user.theme.html.primary}}" {{action "addOperator" "/"}}>/</a>
-            <a href="#" class="optionBtn" style="color: {{user.theme.html.primary}}" {{action "addOperator" "("}}>(</a>
-            <a href="#" class="optionBtn" style="color: {{user.theme.html.primary}}" {{action "addOperator" ")"}}>)</a>
+            <a href="#" class="optionBtn" style="color: {{{user.theme.html.primary}}}" {{action "addOperator" "+"}}>+</a>
+            <a href="#" class="optionBtn" style="color: {{{user.theme.html.primary}}}" {{action "addOperator" "-"}}>-</a>
+            <a href="#" class="optionBtn" style="color: {{{user.theme.html.primary}}}" {{action "addOperator" "*"}}>*</a>
+            <a href="#" class="optionBtn" style="color: {{{user.theme.html.primary}}}" {{action "addOperator" "/"}}>/</a>
+            <a href="#" class="optionBtn" style="color: {{{user.theme.html.primary}}}" {{action "addOperator" "("}}>(</a>
+            <a href="#" class="optionBtn" style="color: {{{user.theme.html.primary}}}" {{action "addOperator" ")"}}>)</a>
           </div>
         {{/if}}
       </div>
@@ -114,7 +114,7 @@
             <div class="inputGrouped">
               <form>
                 <input class="malartu-input" type="number" placeholder="1" id="CMnumber">
-                <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addNumber"}}>{{fa-icon "check"}}</button>
+                <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addNumber"}}>{{fa-icon "check"}}</button>
               </form>
             </div>
           </div>
@@ -136,16 +136,16 @@
         <div class="optionWindowBackground" {{action "stopAdding"}}></div>
         <div class="optionWindow">
           <div class="inputGrouped">
-            <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addFunction" "avg"}}>Average</button>
-            <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addFunction" "bestfit"}}>Bestfit</button>
-            <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addFunction" "cgr"}}>CGR</button>
-            <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addFunction" "dso"}}>Days Sales Outstanding</button>
-            <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addFunction" "gain/loss"}}>Gain/Loss</button>
-            <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addFunction" "-gain/loss"}}>- Gain/Loss</button>
-            <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addFunction" "if"}}>If</button>
-            <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addFunction" "ma"}}>Moving Average</button>
-            <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addFunction" "sgr"}}>Simple Growth Rate</button>
-            <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addFunction" "sum"}}>Sum</button>
+            <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addFunction" "avg"}}>Average</button>
+            <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addFunction" "bestfit"}}>Bestfit</button>
+            <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addFunction" "cgr"}}>CGR</button>
+            <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addFunction" "dso"}}>Days Sales Outstanding</button>
+            <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addFunction" "gain/loss"}}>Gain/Loss</button>
+            <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addFunction" "-gain/loss"}}>- Gain/Loss</button>
+            <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addFunction" "if"}}>If</button>
+            <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addFunction" "ma"}}>Moving Average</button>
+            <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addFunction" "sgr"}}>Simple Growth Rate</button>
+            <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addFunction" "sum"}}>Sum</button>
           </div>
         </div>
       {{/if}}
@@ -171,5 +171,5 @@
     <option value="mode" selected={{eq editingMetric.aggregate "mode"}}>Mode</option>
     <option value="sum" selected={{eq editingMetric.aggregate "sum"}}>Sum</option>
   </select>
-  <button type="button" class="mbtn lg" {{action "save"}} style="background-color: {{user.theme.html.primary}}">Save</button>
+  <button type="button" class="mbtn lg" {{action "save"}} style="background-color: {{{user.theme.html.primary}}}">Save</button>
 {{/if}}
