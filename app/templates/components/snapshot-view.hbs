@@ -32,27 +32,6 @@
 
   {{#if loaded}}
     {{#if snapshot.id}}
-      {{!-- <div class="container dashboardTop">
-        {{#if user.loggedIn}}
-          {{#link-to "dashboard/show" model.sid}}
-            {{fa-icon "angle-left"}} Dashboard
-          {{/link-to}}
-        {{/if}}
-        <div class="dashboardName">
-          {{#if (eq mode "edit")}}
-            <input class="dashboardName malartu-input" value={{snapshot.name}} onchange={{action "setName" value="target.value"}}>
-          {{else}}
-            {{malartu-page/header title=snapshot.name}}
-          {{/if}}
-        </div>
-
-        {{#if (view-helper "admin" view)}}
-          <div class="actions hide-on-medium-and-down">
-            <a href="#" class="action first" {{action "makePublic" (not snapshot.public)}}>{{#if snapshot.public}}{{fa-icon "lock"}}{{else}}{{fa-icon "share-alt"}}{{/if}}</a><!--
-            --><a href="#" class="action last" {{action "delete"}}>{{fa-icon "trash"}}</a>
-          </div>
-        {{/if}}
-      </div> --}}
       <div class="dashboardView">
           <div class="objectGrid">
             {{#each snapshot.objects as |object| ~}}<!--

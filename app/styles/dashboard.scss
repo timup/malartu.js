@@ -29,8 +29,6 @@
 }
 
 .dashboardView {
-  // margin-left: calc(#{$containerPadding} - 5px);
-  // margin-right: calc(#{$containerPadding} - 5px);
   margin-left: -5px;
   margin-right: -10px;
   padding-bottom: 55px;
@@ -319,10 +317,6 @@
 }
 
 .permissionView{
-  // background-color: white;
-  // border-bottom: 1px solid $lightgray;
-  // padding: 25px 10px;
-
   .top {
     margin-bottom: 15px;
   }

@@ -60,7 +60,6 @@ Router.map(function() {
     this.route("settings");
   });
   this.route("setup");
-  this.route('test');
 });
 
 Router.reopen({

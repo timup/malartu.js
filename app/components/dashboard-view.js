@@ -154,40 +154,22 @@ export default Component.extend({
   }),
 
   fetchDashboard: function() {
-    // var component = this;
-    // var dashboard = this.get("dashboards.dashboards").filter(function(d) {
-    //   return d.sid == component.get("sid");
-    // })[0];
-
     let { dashboard } = this.getProperties("dashboard");
 
-    // if (dashboard) {
-      // this.get("ajax")
-      //   .request("/i2/dashboards/" + dashboard.sid)
-      //   .then(
-      //     response => {
-            // this.set("dashboard", response.dashboard);
-            // Update the current theme to the Dashboard Owners
-            this.get("user").set("theme", dashboard.theme);
-            // this.set("view", response.view);
-            this.get("ajax")
-              .request("/i2/dashboards/" + dashboard.sid + "/objects")
-              .then(
-                response => {
-                  set(this.get("dashboard"), "objects", response.objects);
-                  this.set("loaded", true);
-                  this.getAllMetrics();
-                },
-                () => {
-                  this.set("loaded", true);
-                }
-              );
-          // },
-          // () => {}
-        // );
-    // } else {
-    //   console.warn("No Dashboard found", component.get("sid"));
-    // }
+    this.get("user").set("theme", dashboard.theme);
+
+    this.get("ajax")
+      .request("/i2/dashboards/" + dashboard.sid + "/objects")
+      .then(
+        response => {
+          set(this.get("dashboard"), "objects", response.objects);
+          this.set("loaded", true);
+          this.getAllMetrics();
+        },
+        () => {
+          this.set("loaded", true);
+        }
+      );
   },
 
   getAllMetrics: function() {
@@ -346,8 +328,6 @@ export default Component.extend({
           response => {
             var object = response.object;
             this.get("dashboard.objects").pushObject(object);
-            // this.set("editingObject", object);
-            // this.get("windowView").open("rightSideNav");
           },
           error => {
             console.warn(error);
@@ -365,8 +345,6 @@ export default Component.extend({
           response => {
             var object = response.object;
             this.get("dashboard.objects").pushObject(object);
-            // this.set("editingObject", object);
-            // this.get("windowView").open("rightSideNav");
           },
           error => {
             console.warn(error);
