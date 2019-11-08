@@ -74,10 +74,10 @@ export default Component.extend({
     Mousetrap.unbind("shift+e");
   },
 
-  shortCuts: observer("view", function() {
+  shortCuts: computed("view", function() {
     var editor = this;
     if (this.viewService.canView("write", this.view)) {
-      Mousetrap.bind("shift+e", function() {
+      return Mousetrap.bind("shift+e", function() {
         editor.send("toggleMode");
       });
     }
