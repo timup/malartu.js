@@ -67,11 +67,20 @@
             {{#each increments as |i|}}
               {{#each object.columns as |column colIndex|}}
                 <div class="malartuColumn {{if (and (eq colIndex 0) (gt increments.length 1)) "bordered-left"}}" data-cell-id={{cell-helper row=row column=column cells=object.cells data=data return="cellId"}} data-metric-id={{cell-helper row=row column=column cells=object.cells data=data return="id"}}>
-                  {{number-helper (cell-helper row=row column=column cells=object.cells data=data return="data" offset=i) type=row.numberType decimals=object.decimalPlaces}}
                   {{#if (and (eq mode "edit"))}}
                     {{#if (and (eq editingCell.rowID row.id) (eq editingCell.columnID column.id) (eq i 0))}}
                       <!-- Editing This Cell -->
-                      <a href="#" {{action "stopEditingCell"}}>{{fa-icon "times"}}</a>
+                      <a href="#" {{action "removeCell" row column }} class="in-orange">{{fa-icon "times"}}</a>
+                    {{/if}}
+                  {{/if}}
+
+                  {{! Data}}
+                  {{number-helper (cell-helper row=row column=column cells=object.cells data=data return="data" offset=i) type=row.numberType decimals=object.decimalPlaces}}
+
+                  {{#if (and (eq mode "edit"))}}
+                    {{#if (and (eq editingCell.rowID row.id) (eq editingCell.columnID column.id) (eq i 0))}}
+                      <!-- Editing This Cell -->
+                      <a href="#" {{action "stopEditingCell"}}>{{fa-icon "check"}}</a>
                     {{else}}
                       <!-- Edit -->
                       {{#if (cell-helper row=row column=column cells=object.cells)}}

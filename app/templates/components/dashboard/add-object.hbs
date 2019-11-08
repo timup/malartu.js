@@ -59,9 +59,9 @@
           <a href="#" class="element custom" {{action "stepToMetric" element}}>
             {{element.name}}
             <div class="actions">
-              <a href="#" {{action "startEditor" element bubbles=false}} style="color: {{user.theme.html.primary}}">{{fa-icon "pencil-alt"}}</a>
+              <a href="#" {{action "startEditor" element bubbles=false}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "pencil-alt"}}</a>
               {{#if (eq step.name "Custom Metric")}}
-                <a href="#" {{action "copyMetric" element bubbles=false}} style="color: {{user.theme.html.primary}}">{{fa-icon "copy"}}</a>
+                <a href="#" {{action "copyMetric" element bubbles=false}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "copy"}}</a>
               {{/if}}
               <a href="#" {{action "deleteMetric" element bubbles=false}} class="in-orange">{{fa-icon "trash"}}</a>
             </div>
@@ -91,7 +91,7 @@
         <!-- else -->
         <a href="#" class="element {{element.type}}" {{action "stepTo" element}}>
           {{#if (eq element.type "block")}}
-            <div class="icon" style="color: {{user.theme.html.primary}}">{{fa-icon element.icon}}</div>
+            <div class="icon" style="color: {{{user.theme.html.primary}}}">{{fa-icon element.icon}}</div>
           {{else if (eq element.type "dropdown")}}
             {{fa-icon "angle-double-right"}}&nbsp;
           {{/if}}

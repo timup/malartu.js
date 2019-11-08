@@ -1,7 +1,7 @@
 {{#if allowed}}
   {{#if (view-helper 'read' user.account.view)}}
     <div class="containerElement">
-      <div class="top" style="background-color: {{user.theme.html.primary}}">Client Details</div>
+      <div class="top" style="background-color: {{{user.theme.html.primary}}}">Client Details</div>
       <div class="body">
         <table class="malartuTable commandCenterTable full striped">
           <thead>
@@ -46,7 +46,7 @@
   {{/if}}
 
   {{#if (view-helper 'admin' user.account.view)}}
-    <button class="addClient mbtn full" style="background-color: {{user.theme.html.primary}}" {{action "addClient"}}>
+    <button class="addClient mbtn full" style="background-color: {{{user.theme.html.primary}}}" {{action "addClient"}}>
       Add Client
     </button>
 

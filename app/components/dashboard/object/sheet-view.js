@@ -1,8 +1,10 @@
 import Component from '@ember/component';
 import { computed } from '@ember/object';
+import { inject as service } from '@ember/service';
 
 export default Component.extend({
-  data: computed("objectData", function() {
+  ajax: service(),
+  data: computed("objectData", "object.cells.@each", function() {
     return this.get("objectData");
   }),
   increments: computed("objectData", function() {
@@ -97,5 +99,27 @@ export default Component.extend({
       this.editCell({objectID: object.id, rowID: row.id, columnID: column.id});
     },
     stopEditingCell: function() { this.editCell(null); },
+    removeCell(row, column) {
+      if(!confirm('Are you sure? This can not be undone.')) { return true; } else{
+        var base =
+          "/i2/dashboards/" +
+          this.dashboard.sid +
+          "/objects/" +
+          this.object.id;
+        var cell = this.object.cells.filter(function(c) {
+          return c.row_id == row.id && c.column_id == column.id;
+        })[0];
+        this.get("ajax")
+          .delete(base + "/cells/" + row.id + "/" + column.id)
+          .then(() => {
+            this.object.cells.removeObject(cell);
+            this.set("editingCell", null);
+            console.log(this.object.cells);
+          },
+          e => {
+            this.get("toast").toast({ response: e });
+          });
+      }
+    }
   }
 });

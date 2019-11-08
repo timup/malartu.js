@@ -5,7 +5,7 @@
   {{#malartu-layout as |layout|}}
     {{#layout.section fullWidth=true}}
     <div class="containerElement userSettings">
-      <div class="top" style="background-color: {{user.theme.html.primary}}">Settings</div>
+      <div class="top" style="background-color: {{{user.theme.html.primary}}}">Settings</div>
       <div class="body padded">
         <div class="">
           <div class="logo">
@@ -34,7 +34,7 @@
           <input type="password" value="" placeholder="New Password Confirmation" id="password_confirmation" class="malartu-input"><br><br>
           <div>
             <input type="password" value="" placeholder="Current Password" id="existing_password" class="malartu-input">
-            <button type="button" {{action "updatePassword"}} class="mbtn lg" style="background-color: {{user.theme.html.primary}}">Change</button>
+            <button type="button" {{action "updatePassword"}} class="mbtn lg" style="background-color: {{{user.theme.html.primary}}}">Change</button>
           </div>
         {{else}}
           <a href="#" {{action "toggleChangingPassword"}}>Change Password</a>

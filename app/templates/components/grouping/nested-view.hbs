@@ -5,8 +5,8 @@
     <div class="count">{{customMetric.formula.length}} {{if (eq customMetric.formula.length 1) "metric" "metrics"}}</div>
   </div>
   <div class="actions">
-    {{#if (gt currentIndex 0)}}<a href="#" {{action "sendMoveUp" customMetric currentIndex}} style="color: {{user.theme.html.primary}}">{{fa-icon "caret-up"}}</a>{{/if}}
-    <a href="#" {{action "sendMoveDown" customMetric currentIndex}} style="color: {{user.theme.html.primary}}">{{fa-icon "caret-down"}}</a>
+    {{#if (gt currentIndex 0)}}<a href="#" {{action "sendMoveUp" customMetric currentIndex}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "caret-up"}}</a>{{/if}}
+    <a href="#" {{action "sendMoveDown" customMetric currentIndex}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "caret-down"}}</a>
     <a href="#" {{action "sendDelete" customMetric}} class="delete in-orange">{{fa-icon "trash"}}</a>
   </div>
 
@@ -27,12 +27,12 @@
         toggleMetricEditing=(action "toggleMetricEditing")
       }}
     {{else}}
-      <div class="metric indent{{math-helper indent 1}}" style="border: 1px solid {{user.theme.html.primary}}">
+      <div class="metric indent{{math-helper indent 1}}" style="border: 1px solid {{{user.theme.html.primary}}}">
         {{input type="checkbox" class="groupCheckbox" change=(action "toggleMetricEditing" formula customMetric.id)}}
         {{formula.name}}
         <div class="actions">
-          {{#if (gt formulaIndex 0)}}<a href="#" {{action "moveUp" formula formulaIndex}} style="color: {{user.theme.html.primary}}">{{fa-icon "caret-up"}}</a>{{/if}}
-          <a href="#" {{action "moveDown" formula formulaIndex}} style="color: {{user.theme.html.primary}}">{{fa-icon "caret-down"}}</a>
+          {{#if (gt formulaIndex 0)}}<a href="#" {{action "moveUp" formula formulaIndex}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "caret-up"}}</a>{{/if}}
+          <a href="#" {{action "moveDown" formula formulaIndex}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "caret-down"}}</a>
           <a href="#" {{action "delete" formula}} class="delete in-orange">{{fa-icon "trash"}}</a>
         </div>
       </div>

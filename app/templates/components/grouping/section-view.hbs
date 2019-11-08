@@ -13,7 +13,7 @@
 {{/if}}
 
 <div class="section">
-  <a href="#" {{action "editSection" (if (eq sectionEditing section.name) null section.name)}} class="top" style="background-color: {{user.theme.html.primary}}">
+  <a href="#" {{action "editSection" (if (eq sectionEditing section.name) null section.name)}} class="top" style="background-color: {{{user.theme.html.primary}}}">
     {{#if (eq sectionEditing section.name)}}
       {{fa-icon "caret-down"}}
     {{else}}
@@ -34,7 +34,7 @@
 
   {{#if (eq sectionEditing section.name)}}
     <div class="moveTo">
-      <button href="#" class="mbtn sm" style="background-color: {{user.theme.html.primary}}" {{action "addGrouping"}}>+ Add Grouping</button>
+      <button href="#" class="mbtn sm" style="background-color: {{{user.theme.html.primary}}}" {{action "addGrouping"}}>+ Add Grouping</button>
       <button type="button" class="mbtn sm white"{{action "toggleGroupTitles"}} disabled={{eq editing.length 0}}>Move to Group</button>
       {{#if showGroupTitles}}
         <div class="modalBackground" {{action "toggleGroupTitles"}}></div>

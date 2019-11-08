@@ -3,7 +3,7 @@
 {{/if}}
 <div class="malartuObject {{object.kind}} mode-{{mode}} size-{{object.size}} {{if (eq editingObject.id objectId) 'editingObject'}}" id="{{objectId}}" data-id={{objectId}}>
   {{#if (eq mode "edit")}}
-    <a href="#" class="edit" style="color: {{user.theme.html.primary}}" {{action "editObject" objectId}}>{{fa-icon "pencil-alt"}}</a>
+    <a href="#" class="edit" style="color: {{{user.theme.html.primary}}}" {{action "editObject" objectId}}>{{fa-icon "pencil-alt"}}</a>
   {{/if}}
   {{#if (not-eq object.kind "text")}}
 
@@ -25,7 +25,7 @@
       {{#if (or data (and (eq object.kind "sheet") (eq object.cells.length 0)))}}
         {{#if (eq object.kind "sheet")}}
           {{!Sheets can load to be able to add cells}}
-          {{dashboard/object/sheet-view object=object objectData=data mode=mode editingCell=editingCell editCell=(action "editCell")}}
+          {{dashboard/object/sheet-view dashboard=dashboard object=object objectData=data mode=mode editingCell=editingCell editCell=(action "editCell")}}
         {{else if (eq object.kind "table")}}
           {{dashboard/object/table-view object=object objectData=data}}
         {{else if (or (eq object.kind "bar") (eq object.kind "line") (eq object.kind "stacked") (eq object.kind "pie") (eq object.kind "scatter"))}}
@@ -64,7 +64,7 @@
   {{else}}
     {{#if (and (not-eq object.kind "text") (not-eq print true))}}
       <div class="info">
-        {{#malartu-popover 
+        {{#malartu-popover
           fullWidth=true
           as |popover|
         }}
