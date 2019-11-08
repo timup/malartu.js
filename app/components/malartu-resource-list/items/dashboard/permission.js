@@ -28,6 +28,12 @@ export default Component.extend({
     handleUpdatePermission(value) {
       let id = this.get("itemId");
       this.updatePermission(id, value);
+    },
+
+    delete() {
+      this.item.destroyRecord({
+        adapterOptions: { dashboardSid: this.get("dashboardSid") }
+      });
     }
-  },
+  }
 });

@@ -22,24 +22,34 @@
       {{malartu-caption text=item.email}}
     {{/stack.item}}
 
-    {{malartu-select
-      options=(array
-        (hash
-          label="Read"
-          value="read"
-        )
-        (hash
-          label="Write"
-          value="write"
-        )
-        (hash
-          label="Admin"
-          value="admin"
-        )
-      )
-      onChange=(action "handleUpdatePermission")
-      value=item.view
-    }}
-
+    {{#stack.item}}
+      {{#malartu-stack 
+        alignment="center"
+      }}
+        {{malartu-button
+          icon="delete_major_monotone"
+          plain=true
+          onClick=(action "delete")
+        }}
+        {{malartu-select
+          options=(array
+            (hash
+              label="Read"
+              value="read"
+            )
+            (hash
+              label="Write"
+              value="write"
+            )
+            (hash
+              label="Admin"
+              value="admin"
+            )
+          )
+          onChange=(action "handleUpdatePermission")
+          value=item.view
+        }}
+      {{/malartu-stack}}
+    {{/stack.item}}
   {{/malartu-stack}}
 {{/malartu-resource-list/item}}
