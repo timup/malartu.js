@@ -39,6 +39,23 @@
           title=listTitle
           allowMultiple=allowMultiple
         }}
+
+        {{#if (eq options.length 0)}}
+          <div class="Malartu-Autocomplete-ComboBox__EmptyState">
+            {{#malartu-stack 
+              alignment="center"
+              vertical=true
+              as |stack|
+            }}
+              {{#stack.item}}
+                {{malartu-icon source="search_minor"}}
+                {{#malartu-text-container}}
+                  Could not find any results
+                {{/malartu-text-container}}
+              {{/stack.item}}
+            {{/malartu-stack}}
+          </div>
+        {{/if}}
       </div>
     {{/popover.content}}
   {{/malartu-popover}}
