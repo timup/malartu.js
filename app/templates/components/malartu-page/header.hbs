@@ -78,18 +78,20 @@
               <div class="Malartu-Page-Header__SecondaryActions">
                 <div class="Malartu-Page-Header__IndividualActions">
                   {{#each secondaryActions as |secondaryAction|}}
-                    <div class="Malartu-Page-Header__IndividualAction">
-                      {{malartu-page/action
-                        text=secondaryAction.text
-                        disclosure=secondaryAction.disclosure
-                        url=secondaryAction.url
-                        external=secondaryAction.external
-                        icon=secondaryAction.icon
-                        accessibilityLabel=secondaryAction.accessibilityLabel
-                        disabled=secondaryAction.disabled
-                        onAction=(action secondaryAction.onAction)
-                      }}
-                    </div>
+                    {{#if secondaryAction}}
+                      <div class="Malartu-Page-Header__IndividualAction">
+                        {{malartu-page/action
+                          text=secondaryAction.text
+                          disclosure=secondaryAction.disclosure
+                          url=secondaryAction.url
+                          external=secondaryAction.external
+                          icon=secondaryAction.icon
+                          accessibilityLabel=secondaryAction.accessibilityLabel
+                          disabled=secondaryAction.disabled
+                          onAction=(action secondaryAction.onAction)
+                        }}
+                      </div>
+                    {{/if}}
                   {{/each}}
 
                   {{#each actionGroups as |actionGroup|}}

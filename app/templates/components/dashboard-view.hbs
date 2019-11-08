@@ -25,7 +25,6 @@
   {{/if}}
 {{/if}}
 
-
 {{#malartu-page
   fullWidth=true
   title=dashboard.name
@@ -33,6 +32,7 @@
     (hash
       text=(if (eq mode "edit") "View" "Edit")
       onAction=(action "toggleMode")
+      primary=(eq mode "edit")
     )
   )
   secondaryActions=(if (eq mode "view") 
@@ -71,10 +71,19 @@
         icon="duplicate_minor"
         onAction=(action "copyDashboard")
       )
-      (hash
-        text="Delete dashboard"
-        icon="trash-alt"
-        onAction=(action "confirmDeletion")
+      (if user.user.admin
+        (hash
+          text="Make template"
+          icon="pied-piper-hat"
+          onAction=(action "asTemplate")
+        )
+      )
+      (if (view-helper "admin" view)
+        (hash
+          text="Delete dashboard"
+          icon="trash-alt"
+          onAction=(action "confirmDeletion")
+        )
       )
     )
   )
@@ -107,7 +116,7 @@
             text="Take snapshot"
             icon="solid-camera"
             onAction=(action "snapshot")
-            disabled=(eq mode "edit")
+            disabled=(or (eq mode "edit") (not (view-helper "write" view)))
           )
           (hash
             text="View snapshots"
@@ -120,30 +129,6 @@
   )
   separator=true
 }}
-
-{{!-- <div class="container dashboardTop">
-  <div class="dashboardName">
-    {{#if (eq mode "edit")}}
-      <input class="dashboardName malartu-input" value={{dashboard.name}} onchange={{action "setName" value="target.value"}}>
-    {{else}}
-      {{malartu-page/header title=dashboard.name}}
-    {{/if}}
-  </div>
-
-  <div class="actions hide-on-medium-and-down">
-    {{#if (and (not-eq mode "edit") (view-helper "admin" view))}} <a href="#" class="action circle" {{action "togglePermissions"}}>{{fa-icon "users"}}</a>{{/if}}
-    {{#if (view-helper "write" view)}}<a href="#" class="action first" {{action "toggleMode"}}>{{if (eq mode "edit") "View" "Edit"}}</a>{{/if}}<!--
-    -->{{#if (not-eq mode "edit")}}<a href="#" class="action" {{action "savePdf"}}>{{fa-icon "download"}}</a>{{/if}}<!--
-    -->{{#if (view-helper "write" view)}}<!--
-      -->{{#if (and (eq mode "edit") (view-helper "write" user.account.view))}}<a href="#" class="action" {{action "copyDashboard"}}>{{fa-icon "copy"}}</a>{{/if}}<!--
-      --><a href="#" class="action" {{action "snapshot"}}>{{fa-icon "camera"}}</a><!--
- -->{{/if}}<!--
- -->{{#if (not-eq mode "edit")}}<a href="#" class="action" {{action "toggleSnapshots"}}>{{fa-icon "file" prefix="far"}}</a>{{/if}}<!--
- -->{{#if (and (eq mode "edit") user.user.admin)}}<a href="#" class="action" {{action "asTemplate"}}>{{fa-icon "stop"}}</a>{{/if}}<!--
- -->{{#if (and (eq mode "edit") (view-helper "admin" view))}}<a href="#" class="action" {{action "confirmDeletion"}}>{{fa-icon "trash"}}</a>{{/if}}
-  </div>
-</div> --}}
-
   <div class="dashboardView">
     {{#if showErrors}}
       {{#malartu-banner
@@ -173,7 +158,6 @@
       Loading...
     {{/if}}
   </div>
-
 {{/malartu-page}}
 
 {{#malartu-visually-hidden}}
