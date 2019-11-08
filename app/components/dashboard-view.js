@@ -67,6 +67,7 @@ export default Component.extend({
   didInsertElement: function() {
     this.fetchDashboard();
     this.set("steps", [{ name: "Browse", url: "/i2/dashboard/elements" }]);
+    this.set("dashboardName", this.get("dashboard.name"));
   },
 
   willDestroyElement: function() {
@@ -117,12 +118,12 @@ export default Component.extend({
     `);
   }),
 
-  hasAdminPermissions: computed("view", function(){
+  hasAdminPermissions: computed("view", function() {
     let permission = this.get("viewService").canView("admin", this.get("view"));
     return permission;
   }),
 
-  hasWritePermissions: computed("view", function(){
+  hasWritePermissions: computed("view", function() {
     let permission = this.get("viewService").canView("write", this.get("view"));
     return permission;
   }),
@@ -470,6 +471,7 @@ export default Component.extend({
             () => {}
           );
       }
+      this.set("showDetailsModal", false);
     },
 
     showAddObjectsSheet() {
