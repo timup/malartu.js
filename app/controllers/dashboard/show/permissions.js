@@ -58,7 +58,11 @@ export default Controller.extend({
     },
 
     filterUsers(value) {
-      this.setProperties({ searchValue: value, autocompleteValue: value });
+      this.setProperties({ 
+        searchValue: value, 
+        autocompleteValue: value,
+        selectedUser: {email: value}
+      });
     },
 
     selectUser(selected) {
