@@ -18,6 +18,24 @@ export default Controller.extend({
   searchValue: null,
 
   showingEditUserModal: false,
+
+  invites: computed("user.account.{id,client}", function() {
+    if(this.user.user && this.user.user.id){
+      return this.get("invitesTask").perform();
+    }else {
+      return {};
+    }
+  }),
+
+  invitesTask: task(function*() {
+    this.store.unloadAll("invite")
+    let invites = yield this.store.findAll("invite");
+    let filteredInvites = invites.filter(function(invite) {
+      return !invite.complete;
+    });
+    return filteredInvites;
+  }).cancelOn("deactivate"),
+
   permissions: computed("user.account.{id,client}", function() {
     if(this.user.user && this.user.user.id){
       return this.get("permissionsTask").perform();
