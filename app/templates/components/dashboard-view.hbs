@@ -96,7 +96,7 @@
           (hash
             text="Dashboard details"
             icon="solid-clipboard-list"
-            onAction=(action (mut dummy))
+            onAction=(action (mut showDetailsModal) true)
           )
           (hash
             text="Team permissions"
@@ -250,6 +250,30 @@
       {{input type="text" value=deleteName class="malartu-input full"}}
     {{/malartu-text-container}}
   {{/modal.section}}
+{{/malartu-modal}}
+
+{{#malartu-modal
+  sectioned=false
+  title="Edit dashboard details"
+  open=showDetailsModal
+  onClose=(action "closeModal" "showDetailsModal")
+  primaryAction=(hash
+    text="Save"
+    onAction=(action "setName")
+  )
+  secondaryActions=(array
+    (hash
+      text="Cancel"
+      onAction=(action "closeModal" "showDetailsModal")
+    )
+  )
+  sectioned=true
+}}
+  {{malartu-text-field
+    label="Name"
+    value=dashboard.name
+    onChange=(action (mut dashboardName))
+  }}
 {{/malartu-modal}}
 
 {{#malartu-sheet

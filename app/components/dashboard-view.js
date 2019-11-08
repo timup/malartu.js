@@ -34,6 +34,8 @@ export default Component.extend({
 
   dashboardCanvases: null,
 
+  dashboardName: null,
+
   dateNow: moment().format("DD MMMM, YYYY"),
 
   loaded: false,
@@ -49,6 +51,8 @@ export default Component.extend({
   reportFooterDisclaimer: "This is the default disclaimer text",
 
   showAddObjectsSheet: false,
+
+  showDetailsModal: false,
 
   showErrors: false,
 
@@ -449,7 +453,8 @@ export default Component.extend({
       this.createDashboardPdf();
     },
 
-    setName: function(name) {
+    setName() {
+      const name = this.get("dashboardName");
       if (this.get("dashboard.name") != name) {
         this.get("ajax")
           .put("/i2/dashboards/" + this.get("dashboard.sid"), { name: name })
@@ -460,6 +465,7 @@ export default Component.extend({
                 this.get("dashboard"),
                 response.dashboard
               );
+              this.set("showDetailsModal", false);
             },
             () => {}
           );
