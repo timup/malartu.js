@@ -183,3 +183,27 @@
       .myshopify.com
     {{/modal.section}}
 {{/malartu-modal}}
+
+
+{{#malartu-modal
+  sectioned=false
+  open=getMindbodyCredentials
+  title="Enter your MINDBODY credentials"
+  onClose=(action "toggle" "getMindbodyCredentials")
+  primaryAction=(hash
+    text="Activate"
+    onAction=(action "checkInfo")
+  )
+    as |modal|
+  }}
+    {{#modal.section subdued=true}}
+      {{malartu-label text="MINDBODY Site ID" id="username"}}
+      <input type="text" class="malartu-input" id="siteid" placeholder="MINDBODY Site ID">
+
+      {{malartu-label text="MINDBODY Username" id="username"}}
+      <input type="text" class="malartu-input" id="username" placeholder="MINDBODY Username">
+
+      {{malartu-label text="MINDBODY Password" id="password"}}
+      <input type="password" class="malartu-input" id="password">
+    {{/modal.section}}
+{{/malartu-modal}}

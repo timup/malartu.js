@@ -20,7 +20,7 @@ export default Component.extend({
   didInsertElement: function () {
     var modal = this;
     document.onkeyup = function(e) {
-      if(e.key == "Escape"){ modal.onClose(); }
+      if(modal.open && e.key == "Escape"){ modal.onClose(); }
     };
   },
 
