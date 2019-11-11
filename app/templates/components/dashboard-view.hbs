@@ -27,7 +27,7 @@
 
 {{#malartu-page
   fullWidth=true
-  title=dashboard.name
+  title=(if (eq mode "edit") (concat "Editing " dashboard.name) dashboard.name)
   primaryAction=(if hasWritePermissions
     (hash
       text=(if (eq mode "edit") "View" "Edit")
@@ -291,3 +291,11 @@
 {{#malartu-visually-hidden}}
   {{shortCuts}}
 {{/malartu-visually-hidden}}
+
+{{#if (eq mode "edit")}}
+<div class="Malartu-Dashboard__EditBanner">
+  {{#malartu-text-container}}
+    Edit Mode
+  {{/malartu-text-container}}
+</div>
+{{/if}}
