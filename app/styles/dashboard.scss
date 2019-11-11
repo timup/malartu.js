@@ -71,6 +71,16 @@
     .malartuObject {
       border: none;
 
+      h4 {
+        font-size: 28px;
+        line-height: 40px;
+      }
+
+      .displayPeriod {
+        font-size: 20px;
+        line-height: 24px;
+      }
+
       &.text {
         font-size: 24px;
         line-height: 32px;
@@ -87,6 +97,24 @@
           }
         }
       }
+
+      &.table {
+        .malartuTable {
+          .malartuRow {
+            font-size: 20px;
+
+            .malartuColumn {
+              font-size: 20px;
+              height: 40px;
+
+              .subColumn {
+                font-size: 18px;
+              }
+            }
+          }
+        }
+      }
+
     }
   }
 }
