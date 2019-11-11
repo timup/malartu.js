@@ -46,8 +46,6 @@ export default Component.extend({
 
   pdfProgress: 0,
 
-  reportFooterDisclaimer: "This is the default disclaimer text",
-
   showErrors: false,
 
   showPermissions: false,
@@ -111,6 +109,13 @@ export default Component.extend({
     return Ember.String.htmlSafe(`
       background-image: url("${this.coverPageArt}");
     `);
+  }),
+
+  reportFooterDisclaimer: computed("user", function() {
+    let accountName = this.get("user.account.name");
+    let dateNow = this.get("dateNow");
+
+    return `Prepared for ${accountName} - ${dateNow}`;
   }),
 
   theme: computed("user.theme", function() {
