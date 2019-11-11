@@ -1,7 +1,7 @@
 import Controller from "@ember/controller";
 import { computed } from "@ember/object";
 import { inject as service } from "@ember/service";
-import { task } from "ember-concurrency";
+import { task, timeout } from "ember-concurrency";
 import TemplateBuildError from "../../adapters/template-build-error";
 
 export default Controller.extend({
@@ -36,11 +36,10 @@ export default Controller.extend({
         return schedule.integration;
       }
     });
-    return activeIntegrations.some(integration => {
-      return self
-        .get("model.template.value.integrations")
-        .includes(integration);
-    });
+    var compared = this.model.template.value.integrations.map(function(i) {
+      return activeIntegrations.includes(i);
+    }).uniq();
+    return compared.length == 1 && compared[0];
   }),
 
   userFilter: computed("user.filter", function() {
@@ -154,7 +153,7 @@ export default Controller.extend({
     this.set("showErrors", true);
   },
 
-  templateBuildTask: task(function*(template) {
+  templateBuildTask: task(function*(template, delay = 300) {
     let self = this;
     while (!self.templateBuildSuccess && self.templateStatusCode === 424) {
       yield template.build(self.userFilter).then(
@@ -170,10 +169,12 @@ export default Controller.extend({
           if (error instanceof TemplateBuildError) {
             return self.set("buildModalOpen", true);
           } else {
-            self.set("templateStsatusCode", 500);
+            self.set("templateStatusCode", 500);
           }
         }
       );
+      yield timeout(delay);
+      delay = delay * 1.5;
     }
   }).cancelOn("deactivate")
 });

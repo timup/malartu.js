@@ -5,6 +5,7 @@ import { observer, computed } from "@ember/object";
 export default Component.extend({
   ajax: service(),
   router: service(),
+  toast: service(),
   url: service(),
   user: service(),
   bar: "schedule",
@@ -98,8 +99,47 @@ export default Component.extend({
         this.router.transitionTo("settings");
       }
     },
+    closeInfo() {
+      this.set("getInfo", false);
+    },
+    // Used to verify the Information (if applicable) needed before Authentication
+    checkInfo() {
+      if(this.schedule.integration == "shopify") {
+        var shop = document.getElementById('shopifyShopName');
+        if(shop && shop.value && shop.value.length > 0) {
+          this.get("ajax")
+            .request("/i2/schedules/" + this.get("integration") + this.filterParam("shop::"+shop.value))
+            .then(
+              resp => {
+                console.log(resp);
+                window.location = resp.schedule.authentication_url;
+              },
+              () => {}
+            );
+        }else{
+          this.get('toast').toast({message: "Please enter your Shopify shop name"});
+        }
+      }
+    },
+    // Display a modal (if applicable) for information needed before Authentication
+    //   or reloads the schedule when authentication_url is not present ie on disconnect
+    getAuthInfoOrReload() {
+      if(this.schedule.integration == "shopify") {
+        this.set("getInfo", true);
+      }else{
+        // reload when authentication_url is missing
+        this.get("ajax")
+          .request("/i2/schedules/" + this.get("integration") + this.filterParam())
+          .then(
+            resp => {
+              window.location = resp.schedule.authentication_url;
+            },
+            () => {}
+          );
+      }
+    }
   },
-  filterParam: function() {
+  filterParam: function(extras = "") {
     var filter = "?";
     if (this.get("filter") && this.get("filter").length > 0) {
       filter = filter + this.get("filter");
@@ -107,6 +147,8 @@ export default Component.extend({
     if (this.get("pop") && this.get("pop").length > 0) {
       filter = filter + "&pop=" + this.get("pop");
     }
+    if(extras) { filter += "&extras="+extras; }
+
     return filter;
   }
 });

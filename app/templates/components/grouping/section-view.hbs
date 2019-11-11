@@ -4,6 +4,7 @@
       <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
         {{dashboard/add-object
           steps=steps
+          metricsAdded=metricsInGroup
           addMetric=(action "addMetric")
         }}
       </div>
