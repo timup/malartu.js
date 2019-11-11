@@ -229,7 +229,6 @@ export default Component.extend({
   },
 
   dataLabelOptions() {
-    let self = this;
     return {
       align: "end",
       anchor: "end",
@@ -244,7 +243,7 @@ export default Component.extend({
         return value !== 0; // display labels for all but 0 values
       },
       font: {
-        size: 10
+        size: this.print ? 20 : 10
       },
       padding: 2
     };
@@ -305,7 +304,7 @@ export default Component.extend({
           clamp: !this.object.beginAtZero,
           color: "#666",
           font: {
-            size: 12
+            size: this.print ? 24 : 12
           },
           formatter: function(value, context) {
             return truncateString(context.dataset.label, 20);
@@ -330,7 +329,7 @@ export default Component.extend({
           clamp: !self.object.beginAtZero,
           color: "#666",
           font: {
-            size: 11
+            size: this.print ? 22 : 11
           },
           formatter: function(value, context) {
             return self.dateDisplay.dateFor(
@@ -407,10 +406,10 @@ export default Component.extend({
         display: this.chartDisplayLegend(),
         position: "top",
         labels: {
-          fontSize: 10,
-          padding: 5,
+          fontSize: this.print ? 20 : 10,
+          padding: this.print ? 10 : 5,
           usePointStyle: true,
-          boxWidth: 4
+          boxWidth: this.print ? 8 : 4
         }
       },
       scales: {
@@ -425,6 +424,7 @@ export default Component.extend({
             ticks: {
               beginAtZero: chart.get("object.beginAtZero") == true,
               display: type != "pie",
+              fontSize: this.print ? 24 : 12,
               suggestedMax: this.objectMaxValue * 1.1,
               userCallback: xAxesCallback
             }
@@ -436,6 +436,7 @@ export default Component.extend({
             stacked: type == "stacked",
             ticks: {
               beginAtZero: chart.get("object.beginAtZero") == true,
+              fontSize: this.print ? 24 : 12,
               suggestedMax: this.objectMaxValue * 1.1,
               userCallback: yAxesCallback
             }
