@@ -332,7 +332,8 @@ export default Component.extend({
         .then(
           response => {
             var object = response.object;
-            this.get("dashboard.objects").pushObject(object);
+            this.get("dashboard.objects").pushObject(object); 
+            this.get("toast").toast({ message: "Sheet added to dashboard" });
           },
           error => {
             console.warn(error);
@@ -350,6 +351,7 @@ export default Component.extend({
           response => {
             var object = response.object;
             this.get("dashboard.objects").pushObject(object);
+            this.get("toast").toast({ message: "Table added to dashboard" });
           },
           error => {
             console.warn(error);
@@ -367,6 +369,7 @@ export default Component.extend({
           response => {
             var object = response.object;
             this.get("dashboard.objects").pushObject(object);
+            this.get("toast").toast({ message: "Text block added to dashboard" });
           },
           error => {
             console.warn(error);
