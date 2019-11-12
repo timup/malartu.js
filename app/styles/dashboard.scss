@@ -388,7 +388,7 @@
 
   .Malartu-Dashboard__EditBannerText {
     @include truncate;
-    width: 150px;
+    max-width: 150px;
     font-style: italic;
   }
 }

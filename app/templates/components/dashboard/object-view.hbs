@@ -106,6 +106,14 @@
                     text="Export to CSV"
                     onAction=(action "export")
                   )
+                  (hash	
+                    text="View goals"	
+                    onAction=(transition-to "goals.index")	
+                  )	
+                  (hash	
+                    text="Create goals from metrics"	
+                    onAction=(transition-to "goals.index" (query-params chartId=object.id dashboardSid=dashboard.sid))	
+                  )
                 )
                 (array
                   (hash
