@@ -104,6 +104,11 @@
             onAction=(transition-to "dashboard/show.permissions")
             disabled=(not (view-helper "admin" view))
           )
+          (hash
+            text="Set time period"
+            icon="solid-calendar-alt"
+            onAction=(action "togglePickObjectsPeriod")
+          )
         )
       )
     )
