@@ -1,0 +1,10 @@
+{{#malartu-stack 
+  alignment="trailing" 
+  spacing="tight" 
+  as |stack|
+}}
+  {{malartu-icon source=(if (eq goal.operator "greater") "caret-up_minor" "caret-down_minor") color="green"}}
+  {{goal.green}} 
+  {{malartu-icon source=(if (eq goal.operator "greater") "caret-down_minor" "caret-up_minor") color="red"}} 
+  {{goal.red}}
+{{/malartu-stack}}
