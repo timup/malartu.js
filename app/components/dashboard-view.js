@@ -34,6 +34,8 @@ export default Component.extend({
 
   dashboardCanvases: null,
 
+  dashboardName: null,
+
   dateNow: moment().format("DD MMMM, YYYY"),
 
   loaded: false,
@@ -45,6 +47,12 @@ export default Component.extend({
   pdfPageWidth,
 
   pdfProgress: 0,
+
+  reportFooterDisclaimer: "This is the default disclaimer text",
+
+  showAddObjectsSheet: false,
+
+  showDetailsModal: false,
 
   showErrors: false,
 
@@ -61,16 +69,17 @@ export default Component.extend({
   didInsertElement: function() {
     this.fetchDashboard();
     this.set("steps", [{ name: "Browse", url: "/i2/dashboard/elements" }]);
+    this.set("dashboardName", this.get("dashboard.name"));
   },
 
   willDestroyElement: function() {
     Mousetrap.unbind("shift+e");
   },
 
-  shortCuts: observer("view", function() {
+  shortCuts: computed("view", function() {
     var editor = this;
     if (this.viewService.canView("write", this.view)) {
-      Mousetrap.bind("shift+e", function() {
+      return Mousetrap.bind("shift+e", function() {
         editor.send("toggleMode");
       });
     }
@@ -118,6 +127,16 @@ export default Component.extend({
     return `Prepared for ${accountName} - ${dateNow}`;
   }),
 
+  hasAdminPermissions: computed("view", function() {
+    let permission = this.get("viewService").canView("admin", this.get("view"));
+    return permission;
+  }),
+
+  hasWritePermissions: computed("view", function() {
+    let permission = this.get("viewService").canView("write", this.get("view"));
+    return permission;
+  }),
+
   theme: computed("user.theme", function() {
     if (this.user && this.user.theme) {
       return {
@@ -149,38 +168,22 @@ export default Component.extend({
   }),
 
   fetchDashboard: function() {
-    var component = this;
-    var dashboard = this.get("dashboards.dashboards").filter(function(d) {
-      return d.sid == component.get("sid");
-    })[0];
-    if (dashboard) {
-      this.get("ajax")
-        .request("/i2/dashboards/" + dashboard.sid)
-        .then(
-          response => {
-            this.set("dashboard", response.dashboard);
-            // Update the current theme to the Dashboard Owners
-            this.get("user").set("theme", response.theme);
-            this.set("view", response.view);
+    let { dashboard } = this.getProperties("dashboard");
 
-            this.get("ajax")
-              .request("/i2/dashboards/" + dashboard.sid + "/objects")
-              .then(
-                response => {
-                  set(this.get("dashboard"), "objects", response.objects);
-                  this.set("loaded", true);
-                  this.getAllMetrics();
-                },
-                () => {
-                  this.set("loaded", true);
-                }
-              );
-          },
-          () => {}
-        );
-    } else {
-      console.warn("No Dashboard found", component.get("sid"));
-    }
+    this.get("user").set("theme", dashboard.theme);
+
+    this.get("ajax")
+      .request("/i2/dashboards/" + dashboard.sid + "/objects")
+      .then(
+        response => {
+          set(this.get("dashboard"), "objects", response.objects);
+          this.set("loaded", true);
+          this.getAllMetrics();
+        },
+        () => {
+          this.set("loaded", true);
+        }
+      );
   },
 
   getAllMetrics: function() {
@@ -341,7 +344,7 @@ export default Component.extend({
             this.get("dashboard.objects").pushObject(object);
             this.set("editingObject", object);
             this.scrollToObject(object.id);
-            this.get("windowView").open("rightSideNav");
+            this.get("toast").toast({ message: "Sheet added to dashboard" });
           },
           error => {
             console.warn(error);
@@ -361,7 +364,7 @@ export default Component.extend({
             this.get("dashboard.objects").pushObject(object);
             this.set("editingObject", object);
             this.scrollToObject(object.id);
-            this.get("windowView").open("rightSideNav");
+            this.get("toast").toast({ message: "Table added to dashboard" });
           },
           error => {
             console.warn(error);
@@ -380,6 +383,7 @@ export default Component.extend({
             var object = response.object;
             this.get("dashboard.objects").pushObject(object);
             this.scrollToObject(object.id);
+            this.get("toast").toast({ message: "Text block added to dashboard" });
           },
           error => {
             console.warn(error);
@@ -395,6 +399,7 @@ export default Component.extend({
     confirmDeletion: function() {
       this.set("showDeleteConfirmation", true);
     },
+
     copyDashboard: function() {
       var sid = this.get("dashboard.sid");
       this.get("ajax")
@@ -451,6 +456,7 @@ export default Component.extend({
       })[0];
       this.set("editingObject", object);
       this.get("windowView").open("rightSideNav");
+      this.set("showAddObjectsSheet", false);
     },
 
     getMetrics: function(filter) {
@@ -465,7 +471,8 @@ export default Component.extend({
       this.createDashboardPdf();
     },
 
-    setName: function(name) {
+    setName() {
+      const name = this.get("dashboardName");
       if (this.get("dashboard.name") != name) {
         this.get("ajax")
           .put("/i2/dashboards/" + this.get("dashboard.sid"), { name: name })
@@ -476,10 +483,16 @@ export default Component.extend({
                 this.get("dashboard"),
                 response.dashboard
               );
+              this.set("showDetailsModal", false);
             },
             () => {}
           );
       }
+      this.set("showDetailsModal", false);
+    },
+
+    showAddObjectsSheet() {
+      this.set("showAddObjectsSheet", true);
     },
 
     snapshot: function() {

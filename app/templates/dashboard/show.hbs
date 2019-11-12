@@ -1,5 +1,11 @@
-{{#if dashboards.loaded}}
-  {{dashboard-view sid=model.sid}}
+{{#if (and dashboards.loaded (not model.dashboard.isRunning))}}
+  {{dashboard-view 
+    sid=model.sid
+    dashboard=model.dashboard.value
+    view=model.dashboard.value.view
+  }}
 {{else}}
   Loading...
 {{/if}}
+
+{{outlet}}

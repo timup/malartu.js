@@ -7,6 +7,7 @@ $sheet-desktop-width: rem(380px);
   height: 100%;
   background-color: color("white");
   box-shadow: shadow(layer);
+  z-index: z-index("content", $global-elements);
 
   will-change: transform;
   transition: transform duration(slow) easing(base);
@@ -33,7 +34,6 @@ $sheet-desktop-width: rem(380px);
   right: 0;
   bottom: 0;
   left: 0;
-  height: calc(100% - $topNavHeight);
 
   @include frame-when-nav-displayed {
     left: auto;

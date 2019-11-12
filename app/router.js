@@ -1,7 +1,7 @@
 import EmberRouter from "@ember/routing/router";
 import RouterScroll from "ember-router-scroll";
 import config from "./config/environment";
-import { inject as service } from '@ember/service';
+import { inject as service } from "@ember/service";
 
 const Router = EmberRouter.extend(RouterScroll, {
   location: config.locationType,
@@ -22,8 +22,13 @@ Router.map(function() {
     this.route('data_pulls/show', {path: "/data_pulls/:id"});
   });
   this.route("consolidate");
-  this.route("dashboard");
-  this.route("dashboard/show", { path: "dashboards/:sid" });
+  this.route("dashboard");    
+  this.route("dashboard/show", { path: "dashboards/:sid" }, function() {
+    this.route("permissions");
+    this.route("snapshots", { path: "snapshots" }, function() {
+      this.route("show", { path: ":snapshot_id" })
+    });
+  });
   this.route("document-reader", function() {
     this.route("confirm", { path: ":document_id/confirm" });
   });
@@ -32,9 +37,7 @@ Router.map(function() {
   this.route("goals", function() {
     this.route("show", { path: ":goal_id" }, function() {
       this.route("edit", { path: "edit" });
-      this.route("alerts", { path: "alerts" }, function() {
-        
-      })
+      this.route("alerts", { path: "alerts" });
     });
     this.route("alerts/schedule");
   });
@@ -58,16 +61,16 @@ Router.map(function() {
   this.route("user", function() {
     this.route("settings");
   });
-  this.route('setup');
+  this.route("setup");
 });
 
 Router.reopen({
   didTransition() {
     this.url.reloaded();
     var hsq = window._hsq;
-    if(hsq){
-      hsq.push(['setPath', window.location.pathname + window.location.search]);
-      hsq.push(['trackPageView']);
+    if (hsq) {
+      hsq.push(["setPath", window.location.pathname + window.location.search]);
+      hsq.push(["trackPageView"]);
     }
   }
 });

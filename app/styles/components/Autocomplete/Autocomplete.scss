@@ -1,0 +1,11 @@
+.Malartu-Autocomplete__Loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: spacing(tight) spacing();
+}
+
+.Malartu-Popover.Malartu-Autocomplete__ComboBox-Content {
+  margin-left: spacing() + 2rem;
+}

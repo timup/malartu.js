@@ -10,8 +10,9 @@
       scrollToObject=(action "scrollToObject")
     }}
   {{/if}}
-  <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
-    {{#if editingObject}}
+  
+  {{#if editingObject}}
+    <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
       {{dashboard/add-object
         addMetric=(action "addMetric")
         addSheet=(action "addSheet")
@@ -19,81 +20,145 @@
         addText=(action "addText")
         steps=stepsBy
       }}
-    {{else}}
-      {{dashboard/add-object
-        addMetric=(action "addMetric")
-        addSheet=(action "addSheet")
-        addTable=(action "addTable")
-        addText=(action "addText")
-        steps=stepsBy
-      }}
-    {{/if}}
-  </div>
-
-  <div class="addObjectSpacer" id="addObjectSpacer"></div>
-{{/if}}
-
-{{#if (and showPermissions (not-eq mode "edit"))}}
-  {{dashboard/permisison-view dashboard=dashboard done=(action "togglePermissions")}}
-{{else if (and showSnapshots (not-eq mode "edit"))}}
-  {{dashboard/snapshots-view dashboard=dashboard done=(action "toggleSnapshots")}}
-{{/if}}
-
-<div class="container dashboardTop">
-  <div class="dashboardName">
-    {{#if (eq mode "edit")}}
-      <input class="dashboardName malartu-input" value={{dashboard.name}} onchange={{action "setName" value="target.value"}}>
-    {{else}}
-      {{malartu-page/header title=dashboard.name}}
-    {{/if}}
-  </div>
-
-  <div class="actions hide-on-medium-and-down">
-    {{#if (and (not-eq mode "edit") (view-helper "admin" view))}} <a href="#" class="action circle" {{action "togglePermissions"}}>{{fa-icon "users"}}</a>{{/if}}
-    {{#if (view-helper "write" view)}}<a href="#" class="action first" {{action "toggleMode"}}>{{if (eq mode "edit") "View" "Edit"}}</a>{{/if}}<!--
-    -->{{#if (not-eq mode "edit")}}<a href="#" class="action" {{action "savePdf"}}>{{fa-icon "download"}}</a>{{/if}}<!--
-    -->{{#if (view-helper "write" view)}}<!--
-      -->{{#if (and (eq mode "edit") (view-helper "write" user.account.view))}}<a href="#" class="action" {{action "copyDashboard"}}>{{fa-icon "copy"}}</a>{{/if}}<!--
-      --><a href="#" class="action" {{action "snapshot"}}>{{fa-icon "camera"}}</a><!--
-      -->{{#if (eq mode "edit")}}<!--
-        --><a href="#" class="action" {{action "togglePickObjectsPeriod"}}>{{fa-icon "calendar-alt"}}</a><!--
-      -->{{/if}}<!--
- -->{{/if}}<!--
- -->{{#if (not-eq mode "edit")}}<a href="#" class="action" {{action "toggleSnapshots"}}>{{fa-icon "file" prefix="far"}}</a>{{/if}}<!--
- -->{{#if (and (eq mode "edit") user.user.admin)}}<a href="#" class="action" {{action "asTemplate"}}>{{fa-icon "stop"}}</a>{{/if}}<!--
- -->{{#if (and (eq mode "edit") (view-helper "admin" view))}}<a href="#" class="action" {{action "confirmDeletion"}}>{{fa-icon "trash"}}</a>{{/if}}
-  </div>
-</div>
-
-<div class="dashboardView">
-  {{#if showErrors}}
-    {{#malartu-banner
-      title="PDF generation for this dashboard has failed."
-      status="critical"
-      onDismiss=(action "hideErrors")
-    }}
-      Please refresh the page and try again.
-    {{/malartu-banner}}
-  {{/if}}
-  {{#if loaded}}
-    <div class="objectGrid" id="objectGrid">
-      {{#each dashboard.objects as |object| ~}}<!--
-      -->{{dashboard/object-view
-            object=object
-            mode=mode
-            dashboard=dashboard
-            dashboardData=dashboardData
-            editingCell=editingCell
-            editingObject=editingObject
-            editCell=(action "editCell")
-            editObject=(action "editObject")}}<!--
-      -->{{~/each}}
     </div>
-    <div class="dashboardPadding"></div>
-  {{else}}
-    Loading...
+    <div class="addObjectSpacer" id="addObjectSpacer"></div>
   {{/if}}
-</div>
+{{/if}}
+
+{{#malartu-page
+  fullWidth=true
+  title=(if (eq mode "edit") (concat "Editing " dashboard.name) dashboard.name)
+  primaryAction=(if hasWritePermissions
+    (hash
+      text=(if (eq mode "edit") "View" "Edit")
+      onAction=(action "toggleMode")
+      primary=(eq mode "edit")
+    )
+  )
+  secondaryActions=(if (eq mode "view") 
+    (if hasAdminPermissions
+
+      (array
+        (hash
+          text="Share"
+          icon="share-ios_minor"
+          onAction=(transition-to "dashboard/show.permissions")
+        )
+        (hash
+          text="Download"
+          icon="save_minor"
+          onAction=(action "savePdf")
+        )
+      )
+
+      (array
+        (hash
+          text="Download"
+          icon="save_minor"
+          onAction=(action "savePdf")
+        )
+      )
+    )
+    
+    (array
+      (hash
+        text="Add blocks"
+        icon="add_major_monotone"
+        onAction=(action "showAddObjectsSheet")
+      )
+      (hash
+        text="Copy dashboard"
+        icon="duplicate_minor"
+        onAction=(action "copyDashboard")
+      )
+      (if user.user.admin
+        (hash
+          text="Make template"
+          icon="pied-piper-hat"
+          onAction=(action "asTemplate")
+        )
+      )
+      (if (view-helper "admin" view)
+        (hash
+          text="Delete dashboard"
+          icon="trash-alt"
+          onAction=(action "confirmDeletion")
+        )
+      )
+    )
+  )
+  actionGroups=(if (eq mode "edit")
+    (array
+      (hash
+        title="Settings"
+        icon="settings_major_monotone"
+        actions=(array
+          (hash
+            text="Dashboard details"
+            icon="solid-clipboard-list"
+            onAction=(action (mut showDetailsModal) true)
+          )
+          (hash
+            text="Team permissions"
+            icon="solid-users"
+            onAction=(transition-to "dashboard/show.permissions")
+            disabled=(not (view-helper "admin" view))
+          )
+        )
+      )
+    )
+    (array
+      (hash
+        title="Snapshots"
+        icon="camera_major_monotone"
+        actions=(array
+          (hash
+            text="Take snapshot"
+            icon="solid-camera"
+            onAction=(action "snapshot")
+            disabled=(or (eq mode "edit") (not (view-helper "write" view)))
+          )
+          (hash
+            text="View snapshots"
+            icon="images"
+            onAction=(transition-to "dashboard/show.snapshots")
+          )
+        )
+      )
+    )
+  )
+  separator=true
+}}
+  <div class="dashboardView">
+    {{#if showErrors}}
+      {{#malartu-banner
+        title="PDF generation for this dashboard has failed."
+        status="critical"
+        onDismiss=(action "hideErrors")
+      }}
+        Please refresh the page and try again.
+      {{/malartu-banner}}
+    {{/if}}
+    {{#if loaded}}
+      <div class="objectGrid" id="objectGrid">
+        {{#each dashboard.objects as |object| ~}}<!--
+        -->{{dashboard/object-view
+              object=object
+              mode=mode
+              dashboard=dashboard
+              dashboardData=dashboardData
+              editingCell=editingCell
+              editingObject=editingObject
+              editCell=(action "editCell")
+              editObject=(action "editObject")}}<!--
+        -->{{~/each}}
+      </div>
+      <div class="dashboardPadding"></div>
+    {{else}}
+      Loading...
+    {{/if}}
+  </div>
+{{/malartu-page}}
 
 {{#malartu-visually-hidden}}
   <div class="dashboardView print" id="dashboardView">
@@ -187,7 +252,6 @@
   {{/modal.section}}
 {{/malartu-modal}}
 
-
 {{#malartu-modal
   open=(and (eq mode "edit") pickObjectsPeriod)
   title="Update Period for all objects"
@@ -239,3 +303,68 @@
     {{/modal.section}}
   {{/if}}
 {{/malartu-modal}}
+
+{{#malartu-modal
+  sectioned=false
+  title="Edit dashboard details"
+  open=showDetailsModal
+  onClose=(action "closeModal" "showDetailsModal")
+  primaryAction=(hash
+    text="Save"
+    onAction=(action "setName")
+      onAction=(action "closeModal" "showDetailsModal")
+    )
+  )
+  sectioned=true
+}}
+  {{malartu-text-field
+    label="Name"
+    value=dashboard.name
+    onChange=(action (mut dashboardName))
+  }}
+{{/malartu-modal}}
+
+{{#malartu-sheet
+  open=showAddObjectsSheet
+  onClose=(action (mut showAddObjectsSheet) false)
+}}
+  {{dashboard/object-picker
+    addSheet=(action "addSheet")
+    addTable=(action "addTable")
+    addText=(action "addText")
+    onClose=(action (mut showAddObjectsSheet) false)
+  }}
+{{/malartu-sheet}}
+
+{{#malartu-visually-hidden}}
+  {{shortCuts}}
+{{/malartu-visually-hidden}}
+
+{{#if (eq mode "edit")}}
+<div class="Malartu-Dashboard__EditBanner">
+  {{#malartu-stack 
+    alignment="center" 
+    distribution="center"
+    spacing="extraTight"
+  }}
+    {{malartu-icon 
+      backdrop=true 
+      color="inkLighter"
+      source="circle-alert_major_twotone"
+    }}
+    {{#malartu-text-container}}
+      <div class="Malartu-Dashboard__EditBannerText">
+        Editing {{dashboard.name}}
+      </div>
+    {{/malartu-text-container}}
+    {{#malartu-text-container}}
+      -
+    {{/malartu-text-container}}
+    {{malartu-button
+      plain=true
+      text="View"
+      onClick=(action "toggleMode")
+    }}
+  {{/malartu-stack}}
+</div>
+{{/if}}

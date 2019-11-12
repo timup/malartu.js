@@ -63,7 +63,7 @@
 {{/with}}
 
 {{#if (or primaryFooterAction secondaryFooterAction)}}
-  <div class="Malartu-Card__Footer">
+  <div class="Malartu-Card__Footer {{if (eq secondaryFooterAction.position "left") "Malartu-Card__Footer--left-aligned"}}">
     {{#malartu-button-group as |buttonGroup|}}
       {{#if secondaryFooterAction}}
         {{#buttonGroup.item}}
