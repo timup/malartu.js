@@ -48,8 +48,6 @@ export default Component.extend({
 
   pdfProgress: 0,
 
-  reportFooterDisclaimer: "This is the default disclaimer text",
-
   showAddObjectsSheet: false,
 
   showDetailsModal: false,

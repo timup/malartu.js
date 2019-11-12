@@ -3,13 +3,25 @@ import { computed } from '@ember/object';
 import { inject as service } from '@ember/service';
 
 export default Component.extend({
+
   user: service(),
+
+  goal: computed("objectGoals", function() {
+    if (this.objectGoals) {
+      let goal = this.objectGoals.firstObject
+      return (this.object.display_increment === goal.displayIncrement) ? goal : null
+    } else {
+      return null;
+    }
+  }),
+
   number: computed("objectData", function() {
     if(this.get("objectData").rows && this.get("objectData").rows.length > 0){
       var row = this.get("objectData").rows[0];
       return row.values[0].value;
     }
   }),
+
   nextTo: computed("objectData", function() {
     if(this.get("objectData").rows && this.get("objectData").rows.length > 0){
       var row = this.get("objectData").rows[0];

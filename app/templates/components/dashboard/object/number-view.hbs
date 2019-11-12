@@ -18,4 +18,11 @@
       {{number-helper nextTo type=object.numberType decimals=object.decimalPlaces}}
     </div>
   {{/if}}
+
+  {{#if goal}}
+    <div class="goal">
+      <div class="label">Goal</div>
+      {{goal.green}}
+    </div>
+  {{/if}}
 </div>

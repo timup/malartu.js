@@ -26,6 +26,18 @@ export default Component.extend({
     }
   }),
 
+  goals: computed("goals.[]", function() {
+    if (this.dashboardGoals) {
+      let self = this;
+      return this.dashboardGoals.filter(function(goal) {
+        let dataMetricIds = self.data.rows.map((row)=>{return row.metric.metric_id})
+        return dataMetricIds.includes(goal.metricId)
+      })
+    } else {
+      return null;
+    }
+  }),
+
   objectId: computed("object.id", function() {
     if (this.print) {
       return `${this.get("object.id")}-print`;

@@ -36,6 +36,18 @@
           color: $gray;
         }
       }
+
+      .goal {
+        position: absolute;
+        bottom: 5px; 
+        right: 5px;
+        text-align: right;
+
+        .label {
+          font-size: 11px;
+          color: $gray;
+        }
+      }
     }
     @media #{$large-and-up} {
       &.size-1 .numberView .number { font-size: 40px; top: calc(50% - 20px); }
