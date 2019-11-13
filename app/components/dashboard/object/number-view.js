@@ -5,12 +5,15 @@ import { inject as service } from "@ember/service";
 export default Component.extend({
   user: service(),
 
-  goal: computed("objectGoals", function() {
-    if (this.objectGoals) {
-      let goal = this.objectGoals.firstObject;
-      return this.object.display_increment === goal.displayIncrement
-        ? goal
-        : null;
+  goal: computed("objectGoals", "object.{showGoal,display_increment,period}", function() {
+    if (this.objectGoals && this.object.showGoal) {
+      let self = this;
+      
+      let goal = this.objectGoals.find(goal => {
+        return goal.displayIncrement === self.object.display_increment;
+      })
+
+      return goal;
     } else {
       return null;
     }
