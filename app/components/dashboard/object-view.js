@@ -26,13 +26,20 @@ export default Component.extend({
     }
   }),
 
-  goals: computed("goals.[]", function() {
+  goals: computed("goals.[]", "object.display_increment", function() {
     if (this.dashboardGoals) {
       let self = this;
       return this.dashboardGoals.filter(function(goal) {
-        let dataMetricIds = self.data.rows.map((row)=>{return row.metric.metric_id})
-        return dataMetricIds.includes(goal.metricId)
-      })
+        // ensure that goals are in the same increment as blocks
+        if (goal.displayIncrement !== self.object.display_increment) {
+          return null;
+        }
+
+        let dataMetricIds = self.data.rows.map(row => {
+          return row.metric.metric_id;
+        });
+        return dataMetricIds.includes(goal.metricId);
+      });
     } else {
       return null;
     }
@@ -66,7 +73,10 @@ export default Component.extend({
     getMetrics(filter) { this.getMetrics(filter); },
     sizeUp: function() {
       var size = this.get("object.size");
-      if ((size < 5 && !['sheet', 'table'].includes(this.object.kind)) || size < 4) {
+      if (
+        (size < 5 && !["sheet", "table"].includes(this.object.kind)) ||
+        size < 4
+      ) {
         this.saveField("size", size + 1);
       }
     },
@@ -111,7 +121,7 @@ export default Component.extend({
       var data = this.data.rows.filter(function(r) {
         return r.id == row.id;
       })[0];
-      rowData.pushObject("\"" + row.name + "\"");
+      rowData.pushObject('"' + row.name + '"');
       for (var j = 0; j < data.values.length; j++) {
         var value = data.values[j];
         rowData.pushObject(value.value);
@@ -145,9 +155,9 @@ export default Component.extend({
       }
     }
     // Row Totals
-    if(this.object.rowTotals){
+    if (this.object.rowTotals) {
       // Multi Period Row per Column total
-      if(this.data.dates.length > 1) {
+      if (this.data.dates.length > 1) {
         for (var y = 0; y < this.object.columns.length; y++) {
           names.pushObject(this.object.columns[y].name + " Total");
         }
@@ -156,11 +166,13 @@ export default Component.extend({
     names.unshift("");
     rows.pushObject(names);
     // Add in Dates for Multi-Period Sheets
-    if(this.data.dates.length > 1) {
+    if (this.data.dates.length > 1) {
       var dates = [""];
       for (var x = 0; x < this.data.dates.length; x++) {
         for (var w = 0; w < this.object.columns.length; w++) {
-          dates.pushObject(this.dateDisplay.dateFor(this.data.dates[x], this.object));
+          dates.pushObject(
+            this.dateDisplay.dateFor(this.data.dates[x], this.object)
+          );
         }
       }
       rows.pushObject(dates);
@@ -170,15 +182,17 @@ export default Component.extend({
       var csvRow = [];
       var row = this.object.rows[a];
       // Add Row Name
-      csvRow.pushObject("\"" + (row.name || "") + "\"");
+      csvRow.pushObject('"' + (row.name || "") + '"');
       // Add Columns
       var column;
       for (var i = 0; i < this.data.dates.length; i++) {
         for (var b = 0; b < this.object.columns.length; b++) {
           column = this.object.columns[b];
-          var cells = this.object.cells.filter(function(c) {
-            return c.row_id == row.id && c.column_id == column.id;
-          }).mapBy("id");
+          var cells = this.object.cells
+            .filter(function(c) {
+              return c.row_id == row.id && c.column_id == column.id;
+            })
+            .mapBy("id");
           if (cells.length > 0) {
             var cellsData = this.data.cells.filter(function(c) {
               return cells.includes(c.id);
@@ -194,28 +208,47 @@ export default Component.extend({
         }
       }
       // Row Totals
-      if(this.object.rowTotals){
+      if (this.object.rowTotals) {
         // Multi Period Row per Column total
-        if(this.data.dates.length > 1) {
+        if (this.data.dates.length > 1) {
           for (var j = 0; j < this.object.columns.length; j++) {
             column = this.object.columns[j];
-            var rowColumnCells = this.object.cells.filter(function(c) {
-              return c.row_id == row.id && c.column_id == column.id;
-            }).mapBy("id");
-            var dataCells = this.data.cells.filter(function(c) {
-              return rowColumnCells.includes(c.id);
-            }).map(function(c) {
-              return c.values.map(function(v) { return v.value; });
-            });
+            var rowColumnCells = this.object.cells
+              .filter(function(c) {
+                return c.row_id == row.id && c.column_id == column.id;
+              })
+              .mapBy("id");
+            var dataCells = this.data.cells
+              .filter(function(c) {
+                return rowColumnCells.includes(c.id);
+              })
+              .map(function(c) {
+                return c.values.map(function(v) {
+                  return v.value;
+                });
+              });
             csvRow.pushObject(
-              this.data.dates.map(function(n, i) {
-                return dataCells.reduce(function(a, b) { return a + b[i]; }, 0);
-              }).reduce(function(a, b) { return a + b; }, 0).toPrecision()
+              this.data.dates
+                .map(function(n, i) {
+                  return dataCells.reduce(function(a, b) {
+                    return a + b[i];
+                  }, 0);
+                })
+                .reduce(function(a, b) {
+                  return a + b;
+                }, 0)
+                .toPrecision()
             );
           }
-        }else{
+        } else {
           // Normal rowTotals
-          csvRow.pushObject(csvRow.reduce(function(a, b) { return a + Number(b); }, 0).toPrecision());
+          csvRow.pushObject(
+            csvRow
+              .reduce(function(a, b) {
+                return a + Number(b);
+              }, 0)
+              .toPrecision()
+          );
         }
       }
       rows.pushObject(csvRow);
