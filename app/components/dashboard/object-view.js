@@ -34,10 +34,11 @@ export default Component.extend({
         if (goal.displayIncrement !== self.object.display_increment) {
           return null;
         }
-
+        // get all metric ids on block
         let dataMetricIds = self.data.rows.map(row => {
           return row.metric.metric_id;
         });
+        // is goal metric on block? r
         return dataMetricIds.includes(goal.metricId);
       });
     } else {

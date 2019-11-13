@@ -22,6 +22,8 @@ export default Controller.extend({
 
   dashboardSid: null,
 
+  displayIncrement: null,
+
   selectedItems: "",
 
   showWarningBanner: false,
@@ -86,7 +88,7 @@ export default Controller.extend({
         let displayIncrement = object.display_increment;
 
         object.rows.forEach(row => {
-          if (this.validateMetric(row.metric)) {
+          if (this.validateMetric(row.metric, displayIncrement)) {
             this.addGoal(row.metric, displayIncrement);
           } else {
             this.addMetricWarning(row.metric);
@@ -131,13 +133,34 @@ export default Controller.extend({
     );
   },
 
-  validateMetric(metric) {
-    let goalMetricIds = this.get("model.goals.value").map(
+  validateMetric(metric, displayIncrement) {
+
+    const goals = this.get("model.goals.value");
+
+    let goalMetricIds = goals.map(
       goal => goal.metricId
     );
-
+    
     if (goalMetricIds.includes(metric.metric_id)) {
-      return false;
+      // there is already a goal with the same metric id
+
+      // get all goals for metric
+      let goalsOnMetric = goals.filter(goal => {
+        return goal.metricId === metric.metric_id;
+      });
+
+      // get all periods for goals
+      let goalPeriods = goalsOnMetric.map(goal => 
+        goal.displayIncrement
+      )
+      
+      // is there an exisiting goal with this period
+      if (goalPeriods.includes(displayIncrement)) {
+        return false;
+      } else {
+        return true;
+      }
+      
     } else {
       return true;
     }
