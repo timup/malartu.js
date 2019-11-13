@@ -1,4 +1,4 @@
-<div class="addObjects" id="addObjects">
+<div class="addObjects {{if standalone "addObjects--Standalone"}}" id="addObjects">
   <div class="search">
     {{input value=search type="text" class="malartu-input extraThin" placeholder="search" autofocus=true id=(concat "addObjectSearch" within)}}
   </div>
@@ -10,7 +10,7 @@
   </div>
 
   {{#if editor}}
-    {{metric-editor editingMetric=editingMetric stopEditing=(action "stopEditor")}}
+    {{metric-editor editingMetric=editingMetric stopEditing=(action "stopEditor") standalone=standalone}}
   {{else}}
     {{#if (not stepFilter)}}
       {{#if (eq step.name "Custom Metric")}}

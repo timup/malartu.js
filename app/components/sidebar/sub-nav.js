@@ -33,6 +33,10 @@ export default Component.extend({
       this.rotateIcon(event.target);
       this.toggleProperty("dataMenuOpen");
     },
+    handleMetricsClick(event) {
+      this.rotateIcon(event.target);
+      this.toggleProperty("metricMenuOpen");
+    },
     handleSettingsClick(event) {
       this.rotateIcon(event.target);
       this.toggleProperty("settingsMenuOpen");

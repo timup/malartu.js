@@ -75,10 +75,29 @@
           {{!-- {{#link-to route="templates" query=(hash type="metric") class="hover link sub-link"}}Metrics{{/link-to}} --}}
         {{/malartu-collapsible}}
 
-        {{#if user.account.plan.consolidate}}
-          {{#link-to "consolidate" class="hover link"}}{{fa-icon "th-large"}} &nbsp; Consolidate{{/link-to}}
-        {{/if}}
-        {{#link-to "grouping" class="hover link"}}{{fa-icon "layer-group"}} &nbsp; Grouping{{/link-to}}
+        <a class="hover link dropdown" onclick={{action "handleMetricsClick"}}>
+          {{#malartu-stack
+            alignment="center"
+            distribution="equalSpacing"
+            as |stack|
+          }}
+            {{#stack.item}}
+              {{fa-icon "cubes"}}
+              &nbsp; Metrics
+            {{/stack.item}}
+            {{fa-icon "caret-down" class="rotatable"}}
+          {{/malartu-stack}}
+        </a>
+        {{#malartu-collapsible
+          open=metricMenuOpen
+        }}
+          {{#if user.account.plan.consolidate}}
+            {{#link-to consolidate class="hover link sub-link"}}Consolidate{{/link-to}}
+          {{/if}}
+          {{#link-to "metrics.show" "custom" class="hover link sub-link"}}Custom{{/link-to}}
+          {{#link-to "grouping" class="hover link sub-link"}}Grouping{{/link-to}}
+          {{#link-to "metrics.show" "user_defined" class="hover link sub-link"}}User-Defined{{/link-to}}
+        {{/malartu-collapsible}}
 
 
         {{#if (view-helper "admin" user.account.view)}}
