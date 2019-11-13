@@ -70,7 +70,6 @@
         {{/if}}
       </div>
 
-<<<<<<< HEAD
       {{#if object.budget}}
         <!-- Budget Row Titles -->
         <div class="malartuRow columns{{max}} align-{{object.alignment}}">
@@ -120,38 +119,6 @@
               {{else}}
                 {{#if row.metric}}
                   <div class="subColumn smallScrollX">{{data-helper row=row date=date data=data type=row.numberType decimalPlaces=row.decimalPlaces}}</div>
-=======
-    <!-- Rows -->
-    {{#each objectRows as |row|}}
-      <div class="malartuRow columns{{max}} bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}} align-{{row.alignment}}">
-        {{#each data.dates as |date|}}
-          <div class="malartuColumn {{if row.nextTo "subGrid"}} {{if (gt max 1) "bordered-left"}}">
-            {{#if row.metric}}
-              <div class="subColumn smallScrollX">
-                {{data-helper 
-                  row=row 
-                  date=date 
-                  data=data 
-                  type=row.numberType 
-                  decimalPlaces=row.decimalPlaces
-                }}
-              </div>
-            {{/if}}
-            {{#if row.nextTo}}
-              <div class="subColumn smallScrollX">{{data-helper row=row date=date data=data field="nextTo" type=row.numberType decimalPlaces=row.decimalPlaces}}</div>
-              {{#if row.metric.metric_id}}
-                {{#if row.nextTo.variance}}
-                  <div class="subColumn smallScrollX">
-                    {{number-helper
-                        (math-helper
-                          (data-helper row=row date=date data=data type="number" decimalPlaces=row.decimalPlaces)
-                          (data-helper row=row date=date data=data field="nextTo" type="number" decimalPlaces=row.decimalPlaces)
-                          operator="-")
-                      decimals=row.decimalPlaces
-                      type=row.numberType
-                    }}
-                  </div>
->>>>>>> 38b60bd... chart view goals options, display
                 {{/if}}
               {{/if}}
 
@@ -238,21 +205,7 @@
           {{#if object.rowTotals}}
             <div class="malartuColumn"></div>
           {{/if}}
-<<<<<<< HEAD
         </div>
-=======
-        {{/if}}
-      </div>
-
-      {{#if row.showChildren}}
-        {{dashboard/object/table-row
-          object=object
-          row=row
-          children=(child-data-helper row=row data=data)
-          data=data
-          max=max
-        }}
->>>>>>> 38b60bd... chart view goals options, display
       {{/if}}
     {{else}}
       <div class="malartuRow">
