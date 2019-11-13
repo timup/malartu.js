@@ -39,16 +39,18 @@ export default Component.extend({
     });
 
     document.addEventListener('keyup', function(e) {
-      var numbers = [48, 49, 50, 51, 52, 53, 54, 55, 56, 57];
-      if (e.key == "Shift") { component.set("shifting", false); }
-      else if(component.shifting && numbers.includes(e.keyCode)) {
-        var index = numbers.indexOf(e.keyCode);
-        if(index == 0) {
-          component.send("setAccountFilter", null);
-        }else{
-          var account = component.get("user.accounts")[index - 1];
-          if(account) {
-            component.send("setAccountFilter", "client_id="+account.id);
+      if(e.target.tagName != "INPUT") {
+        var numbers = [48, 49, 50, 51, 52, 53, 54, 55, 56, 57];
+        if (e.key == "Shift") { component.set("shifting", false); }
+        else if(component.shifting && numbers.includes(e.keyCode)) {
+          var index = numbers.indexOf(e.keyCode);
+          if(index == 0) {
+            component.send("setAccountFilter", null);
+          }else{
+            var account = component.get("user.accounts")[index - 1];
+            if(account) {
+              component.send("setAccountFilter", "client_id="+account.id);
+            }
           }
         }
       }
