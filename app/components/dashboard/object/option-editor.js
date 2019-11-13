@@ -50,6 +50,9 @@ export default Component.extend({
   showDates: observer("object.showDates", function() {
     this.send("setField", "showDates", this.get("object.showDates"));
   }),
+  showGoal: observer("object.showGoal", function() {
+    this.send("setField", "showGoal", this.get("object.showGoal"));
+  }),
   variance: observer("object.variance", function() {
     this.send("setField", "variance", this.get("object.variance"));
   }),

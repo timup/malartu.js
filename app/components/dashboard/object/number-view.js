@@ -18,6 +18,9 @@ export default Component.extend({
 
   goalVariation: computed("number", "goal", function() {
     const { goal, number } = this.getProperties("goal", "number");
+    if (!goal) {
+      return null;
+    }
     if (number >= goal.green) {
       return "positive";
     } else if (number <= goal.red) {

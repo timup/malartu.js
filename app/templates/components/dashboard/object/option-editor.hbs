@@ -178,6 +178,26 @@
         {{/if}}
       {{/if}}
 
+<<<<<<< HEAD
+=======
+      {{#if (and (not (gt object.rows.length 1)) (not-eq object.kind "sheet"))}}
+        {{#malartu-form-layout}}
+          {{malartu-checkbox
+            label="Show goal"
+            checked=object.showGoal
+            onChange=(action (mut object.showGoal))
+          }}
+        {{/malartu-form-layout}}
+      {{/if}}
+
+      {{#malartu-form-layout}}
+        {{malartu-checkbox
+          label="Show dates"
+          checked=object.showDates
+          onChange=(action (mut object.showDates))
+        }}
+      {{/malartu-form-layout}}
+>>>>>>> 38b60bd... chart view goals options, display
 
       <a href="#" class="hover dropdown" onclick={{action "toggle" "showBlockOptions"}}>
         {{#malartu-label}}
@@ -209,6 +229,7 @@
             <a href="#" {{action "setField" "decimalPlaces" (math-helper object.decimalPlaces 1)}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "plus"}}</a>
           </div>
 
+<<<<<<< HEAD
           {{#if (or (eq object.kind "table") (eq object.kind "sheet"))}}
             {{malartu-checkbox
               label="Show column totals"
@@ -224,6 +245,24 @@
               onChange=(action (mut object.rowTotals))
             }}
           {{/if}}
+=======
+      {{#if (and (not-eq object.kind "table") (not-eq object.kind "sheet") (not-eq object.kind "number"))}}
+        {{#malartu-form-layout}}
+          {{malartu-checkbox
+            label="Zero axis"
+            checked=object.beginAtZero
+            onChange=(action (mut object.beginAtZero))
+          }}
+        {{/malartu-form-layout}}
+
+        {{#malartu-form-layout}}
+          {{malartu-checkbox
+            label="Label metric values"
+            checked=object.showDataLabels
+            onChange=(action "setField" "showDataLabels" (not object.showDataLabels))
+          }}
+        {{/malartu-form-layout}}
+>>>>>>> 38b60bd... chart view goals options, display
 
           {{#if (and (not-eq object.kind "table") (not-eq object.kind "sheet") (not-eq object.kind "number"))}}
             {{malartu-checkbox

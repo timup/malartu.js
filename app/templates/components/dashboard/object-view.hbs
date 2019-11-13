@@ -46,6 +46,7 @@
           {{dashboard/object/table-view 
             object=object 
             objectData=data
+            objectGoals=goals
           }}
         {{else if (or (eq object.kind "bar") (eq object.kind "line") (eq object.kind "stacked") (eq object.kind "pie") (eq object.kind "scatter"))}}
           {{dashboard/object/chart-view

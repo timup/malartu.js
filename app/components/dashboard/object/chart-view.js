@@ -5,6 +5,7 @@ import { observer, computed } from "@ember/object";
 
 import Chart from "chart.js";
 import ChartDataLabels from "chartjs-plugin-datalabels";
+import * as ChartAnnotation from "chartjs-plugin-annotation";
 
 import Tokens from "../../../utils/malartu-tokens/index.common";
 import truncateString from "../../../utils/truncate-string";
@@ -47,6 +48,21 @@ export default Component.extend({
       this.run();
     }
   ),
+
+  goal: computed("objectGoals", function() {
+    if (
+      this.objectGoals &&
+      this.objectGoals.length === 1 &&
+      this.object.rows.length === 1
+    ) {
+      let goal = this.objectGoals.firstObject;
+      return this.object.display_increment === goal.displayIncrement
+        ? goal
+        : null;
+    } else {
+      return null;
+    }
+  }),
 
   objectRows: computed(
     "object",
@@ -195,8 +211,8 @@ export default Component.extend({
     let chartOptions = {
       plugins:
         this.object.showDataLabels || this.object.showAxisLabels
-          ? [ChartDataLabels]
-          : [],
+          ? [ChartAnnotation, ChartDataLabels]
+          : [ChartAnnotation],
       type: this.chartJSType(this.get("object"), this.get("object")),
       data: {
         labels: labels,
@@ -370,6 +386,55 @@ export default Component.extend({
     return options;
   },
 
+  goalAnnotationOptions() {
+    const goal = this.get("goal");
+    const showGoal = this.get("object.showGoal");
+
+    let labelOptions = {
+      cornerRadius: 3,
+      fontSize: 10,
+      position: "left",
+      enabled: true,
+      xPadding: 4,
+      yPadding: 4
+    };
+
+    if (goal && showGoal) {
+      return [
+        {
+          type: "line",
+          mode: "horizontal",
+          scaleID: "y-axis-0",
+          value: goal.red,
+          borderColor: "rgb(191, 7, 17)", // color red, dark
+          borderWidth: 1.3,
+          borderDash: [4, 4],
+          borderDashOffset: 5,
+          label: {
+            ...labelOptions,
+            content: goal.red
+          }
+        },
+        {
+          type: "line",
+          mode: "horizontal",
+          scaleID: "y-axis-0",
+          value: goal.green,
+          borderColor: "rgb(16, 128, 67)", // color green, dark
+          borderWidth: 1.3,
+          borderDash: [4, 4],
+          borderDashOffset: 5,
+          label: {
+            ...labelOptions,
+            content: goal.green
+          }
+        }
+      ];
+    } else {
+      return [];
+    }
+  },
+
   options: function(type) {
     var chart = this;
     var xAxesCallback = function(value) {
@@ -502,6 +567,9 @@ export default Component.extend({
             }
           }
         }
+      },
+      annotation: {
+        annotations: [...this.goalAnnotationOptions()]
       }
     };
 

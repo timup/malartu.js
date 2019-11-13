@@ -5,7 +5,9 @@ import EditableTable from 'malartu-frontend/mixins/editable-table';
 
 export default Component.extend(EditableTable, {
   dateDisplay: service(),
+
   user: service(),
+
   displayRows: [],
 
   /**
@@ -47,12 +49,14 @@ export default Component.extend(EditableTable, {
       return [];
     }
   }),
+
   datesFormatted: computed("data", function() {
     var tableView = this;
     return this.get("data.dates").map(function(date){
       return tableView.dateDisplay.dateFor(date, tableView.object);
     });
   }),
+
   max: computed("object.{rows,updated}", function() {
     var columns = this.get("object.rows").map(function(r) {
       var columns = 1;
