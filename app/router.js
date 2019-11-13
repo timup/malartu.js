@@ -22,7 +22,7 @@ Router.map(function() {
     this.route('data_pulls/show', {path: "/data_pulls/:id"});
   });
   this.route("consolidate");
-  this.route("dashboard");    
+  this.route("dashboard");
   this.route("dashboard/show", { path: "dashboards/:sid" }, function() {
     this.route("permissions");
     this.route("snapshots", { path: "snapshots" }, function() {
@@ -62,6 +62,10 @@ Router.map(function() {
     this.route("settings");
   });
   this.route("setup");
+
+  this.route('metrics', function() {
+    this.route('show', {path: "/:type"});
+  });
 });
 
 Router.reopen({

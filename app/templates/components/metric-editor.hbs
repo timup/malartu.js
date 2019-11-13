@@ -155,6 +155,7 @@
   {{#if (or (not-eq editingMetric.function "if") (or (eq stepField "metric") (eq stepField "compared") (eq stepField "return")))}}
     {{#if (lt editingMetric.formula.length metricsAllowed)}}
       {{dashboard/add-object
+        standalone=standalone
         steps=(array (hash name="Data" url="/i2/dashboard/elements/data"))
         within="editor"
         addMetric=(action "addMetricInto")}}

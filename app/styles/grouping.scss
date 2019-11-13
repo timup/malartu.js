@@ -1,7 +1,7 @@
 .groupings {
   .section {
     $indent: 15px;
-    margin: 0px 0px 25px 0px;
+    // margin: 0px 0px 25px 0px;
     .top {
       display: block;
       padding: 2px 2px;;
@@ -43,6 +43,7 @@
       }
     }
     .groupings {
+      padding: spacing('tight') spacing('base-tight');
       .grouping, .metric {
         position: relative;
         margin: 5px 0px;

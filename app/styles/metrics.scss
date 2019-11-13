@@ -1,6 +1,9 @@
 .addObjects {
   position: relative;
   background-color: white;
+  &.addObjects--Standalone {
+    background: transparent;
+  }
   .metricNav {
     padding: 0px 10px 0px 0px;
     margin-bottom: 10px;
@@ -230,6 +233,11 @@
     }
   }
 }
+
+.addObjectsPadding {
+  padding: spacing('base') spacing('base');
+}
+
 
 .formulaMetricEditor {
   // min-width: 200px;
