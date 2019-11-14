@@ -30,6 +30,7 @@ export default Component.extend({
       .then(
         response => {
           this.set("snapshot", response.snapshot);
+          this.set("goals", response.snapshot.goals);
           this.set("view", response.view);
           this.get("user").set("theme", response.theme);
           if (this.user && this.user.customer) {
