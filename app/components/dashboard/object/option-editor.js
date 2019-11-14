@@ -302,6 +302,7 @@ export default Component.extend({
       Sortable.create(objectRows, {
         animation: 150,
         sort: true,
+        handle: '.row',
         onUpdate: function() {
           var rows = document.getElementsByClassName("objectRow");
           var batch = [];
