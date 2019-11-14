@@ -132,7 +132,7 @@ body.dragging-element nav.navBar {
   top: 0px; right: 0px;
   height: 100%;
   width: $rightSideNavWidth;
-  overflow-y: auto;
+  overflow-y: scroll;
 
   &.topNav-open {
     top: $topNavHeight;
