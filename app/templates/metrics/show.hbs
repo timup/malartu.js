@@ -2,8 +2,10 @@
   title=(if (eq model.type "custom") "Custom Metric" "User-Defined Metrics")
   fullWidth=true
 }}
-  {{#malartu-card}}
-    <div class="addObjectsPadding">
+  {{#malartu-card
+    sectioned=true
+  }}
+    <div class="addObjectsScrollable">
       {{#if (eq model.type "custom")}}
         {{dashboard/add-object
           standalone=true

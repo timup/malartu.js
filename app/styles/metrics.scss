@@ -234,8 +234,8 @@
   }
 }
 
-.addObjectsPadding {
-  padding: spacing('base') spacing('base');
+.addObjectsScrollable {
+  overflow-y: scroll; 
 }
 
 
