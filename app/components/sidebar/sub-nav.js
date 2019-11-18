@@ -1,5 +1,7 @@
 import Component from "@ember/component";
 import { inject as service } from "@ember/service";
+import { computed } from '@ember/object';
+import config from 'malartu-frontend/config/environment';
 
 export default Component.extend({
   ajax: service(),
@@ -11,6 +13,9 @@ export default Component.extend({
   dataMenuOpen: false,
   settingsMenuOpen: false,
   templatesMenuOpen: false,
+  environment: computed(function() {
+    return config.APP.environment;
+  }),
 
   actions: {
     createDashboard: function(forecast = false) {

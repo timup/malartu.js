@@ -3,6 +3,7 @@ import { inject as service } from '@ember/service';
 import { computed, set, observer } from '@ember/object';
 import { later } from '@ember/runloop';
 import { task } from 'ember-concurrency'
+import config from 'malartu-frontend/config/environment';
 
 export default Component.extend({
 
@@ -15,6 +16,10 @@ export default Component.extend({
   toast: service(),
 
   user: service(),
+
+  environment: computed(function() {
+    return config.APP.environment;
+  }),
 
   singlePeriod: computed("objectData.dates", function(){
     return this.objectData.dates.length <= 1

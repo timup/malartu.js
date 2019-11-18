@@ -27,7 +27,7 @@
             {{/each}}
           </div>
         {{/if}}
-        {{#if user.customer.id}}
+        {{#if (and user.customer.id (not-eq environment "production"))}}
           {{#malartu-subheading tagName="h4" class="group-title"}}
             Forecasts <a href="#" {{action "createDashboard" true}} class="hover">{{fa-icon "plus-circle"}}</a>
           {{/malartu-subheading}}

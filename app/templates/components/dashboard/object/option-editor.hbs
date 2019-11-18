@@ -118,6 +118,7 @@
           {{/if}}
         {{/if}}
 
+        {{#if (not-eq environment "production")}}
         {{#if (and (not object.budget) (eq object.prior 0) (gt forecastList.length 0))}}
           <a href="#" class="hover dropdown" onclick={{action "toggleForecastList"}}>
             {{#malartu-label}}
@@ -149,6 +150,7 @@
               selected=this.object.forecasts
             }}
           {{/malartu-collapsible}}
+        {{/if}}
         {{/if}}
 
         {{#if (not forecast)}}
