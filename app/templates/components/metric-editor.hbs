@@ -20,6 +20,7 @@
               <option value=">=" selected={{eq step.operator.name ">="}}> &ge;</option>
               <option value="<" selected={{eq step.operator.name "<"}}> &lt;</option>
               <option value="<=" selected={{eq step.operator.name "<="}}> &le;</option>
+              <option value="==" selected={{eq step.operator.name "=="}}> ==</option>
             </select>
             {{#if (eq ifMetric.type "variable")}}
               <input class="malartu-input" type="text" value="{{step.compared.name}}" disabled>
