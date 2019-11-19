@@ -15,17 +15,21 @@
             <div class="malartuColumn smallScrollX align-{{row.nameAlignment}} hover cursorHover" {{action "dropdown" row.id}} style="border-left: 1px solid {{{user.theme.html.primary}}}">
               {{row.name}}
 
-              <div class="hoverLeft" {{action "editFormula" row bubbles=false}}>
-                {{fa-icon "pencil-alt"}}
-              </div>
+              {{#if forecast}}
+                <div class="hoverLeft" {{action "editFormula" row bubbles=false}}>
+                  {{fa-icon "pencil-alt"}}
+                </div>
+              {{/if}}
             </div>
           {{else}}
             <div class="malartuColumn smallScrollX align-{{row.nameAlignment}}">
               {{row.name}}
 
-              <div class="hoverLeft" {{action "editFormula" row bubbles=false}}>
-                {{fa-icon "plus"}}
-              </div>
+              {{#if forecast}}
+                <div class="hoverLeft" {{action "editFormula" row bubbles=false}}>
+                  {{fa-icon "plus"}}
+                </div>
+              {{/if}}
             </div>
           {{/if}}
         </div>

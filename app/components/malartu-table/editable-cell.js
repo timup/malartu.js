@@ -68,7 +68,6 @@ export default Component.extend({
   mouseDown(){
     this.onMouseDown(this.column, this.row);
   },
-  // mouseOver() { console.log('mouseOver', this.column, this.row); },
   mouseUp(){
     this.onMouseUp(this.column, this.row);
   },

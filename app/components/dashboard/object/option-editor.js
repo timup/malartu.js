@@ -26,9 +26,14 @@ export default Component.extend({
   }),
 
   showForecastList: false,
+  showBlockOptions: true,
+  showColumns: true,
+  showRows: true,
 
   didInsertElement: function() {
     this.set("showCustomDates", this.object.period.includes(","));
+    var editor = this;
+    later((function() { editor.sortColumns(); editor.sortRows(); }), 200);
   },
   beginAtZero: observer("object.beginAtZero", function() {
     this.send("setField", "beginAtZero", this.get("object.beginAtZero"));

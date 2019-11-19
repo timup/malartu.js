@@ -29,10 +29,10 @@ export default Component.extend(EditableTable, {
       return [{display_increment: def}];
     }
   }),
-  objectRows: computed("object.rows.length", function() {
+  objectRows: computed("object.rows.length", "objectData", function() {
     if(!this.object.topX || this.object.topX <= 0){
       return this.object.rows;
-    }else{
+    }else if(this.data){
       var topX = this.object.topX;
       var objectRows = this.object.rows;
       var rows = this.data.rows.sort(function(r, z) {
@@ -43,6 +43,8 @@ export default Component.extend(EditableTable, {
         })[0];
       });
       return rows;
+    }else{
+      return [];
     }
   }),
   datesFormatted: computed("data", function() {
@@ -114,37 +116,4 @@ export default Component.extend(EditableTable, {
   value(x, y) {
     return this.data.rows[y].values[x].value;
   }
-
-
-
-
-
-
-
-  // keysDown: {},
-  //
-  // didInsertElement() {
-  //   var component = this;
-  //   window.addEventListener("keydown", function(e) {
-  //     component.keydown(e.keyCode);
-  //   });
-  //   window.addEventListener("keyup", function(e) {
-  //     component.keyup(e.keyCode);
-  //   });
-  // },
-  // willDestroyElement() {
-  //   window.onkeydown = null;
-  //   window.onkeyup = null;
-  // },
-  //
-  //
-  //
-  // keyup(code) {
-  //   console.log("keyup", code, this);
-  //   set(this.keysDown, String(code), false);
-  // },
-  // keydown(code) {
-  //   console.log("keydown", code);
-  //   set(this.keysDown, String(code), true);
-  // },
 });
