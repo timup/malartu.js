@@ -11,7 +11,7 @@
       scrollToObject=(action "scrollToObject")
     }}
   {{/if}}
-  
+
   {{#if editingObject}}
     <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
       {{dashboard/add-object
@@ -36,7 +36,7 @@
       primary=(eq mode "edit")
     )
   )
-  secondaryActions=(if (eq mode "view") 
+  secondaryActions=(if (eq mode "view")
     (if hasAdminPermissions
 
       (array
@@ -60,7 +60,7 @@
         )
       )
     )
-    
+
     (array
       (hash
         text="Add blocks"
@@ -159,10 +159,10 @@
               editObject=(action "editObject")}}<!--
         -->{{~/each}}
       </div>
-      <div class="dashboardPadding"></div>
     {{else}}
-      Loading...
+      {{partial "dashboard/show/bones"}}
     {{/if}}
+    <div class="dashboardPadding"></div>
   </div>
 {{/malartu-page}}
 
@@ -346,13 +346,13 @@
 
 {{#if (eq mode "edit")}}
 <div class="Malartu-Dashboard__EditBanner">
-  {{#malartu-stack 
-    alignment="center" 
+  {{#malartu-stack
+    alignment="center"
     distribution="center"
     spacing="extraTight"
   }}
-    {{malartu-icon 
-      backdrop=true 
+    {{malartu-icon
+      backdrop=true
       color="inkLighter"
       source="circle-alert_major_twotone"
     }}
