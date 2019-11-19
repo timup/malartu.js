@@ -4,11 +4,12 @@
     {{#if (eq view "JSON")}}
       {{dashboard/object/code-editor dashboard=dashboard object=object}}
     {{else}}
-      {{dashboard/object/option-editor 
-        dashboard=dashboard 
+      {{dashboard/object/option-editor
+        dashboard=dashboard
+        forecast=forecast
         object=object
-        objectData=objectData 
-        editObject=(action "editObject") 
+        objectData=objectData
+        editObject=(action "editObject")
         getMetrics=(action "getMetrics")
       }}
     {{/if}}

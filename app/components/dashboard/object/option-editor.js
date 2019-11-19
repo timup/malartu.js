@@ -3,10 +3,13 @@ import { inject as service } from '@ember/service';
 import { computed, set, observer } from '@ember/object';
 import { later } from '@ember/runloop';
 import { task } from 'ember-concurrency'
+import config from 'malartu-frontend/config/environment';
 
 export default Component.extend({
 
   ajax: service(),
+
+  dashboards: service(),
 
   random: service(),
 
@@ -14,14 +17,23 @@ export default Component.extend({
 
   user: service(),
 
+  environment: computed(function() {
+    return config.APP.environment;
+  }),
+
   singlePeriod: computed("objectData.dates", function(){
     return this.objectData.dates.length <= 1
   }),
 
+  showForecastList: false,
+  showBlockOptions: true,
+  showColumns: true,
+  showRows: true,
+
   didInsertElement: function() {
+    this.set("showCustomDates", this.object.period.includes(","));
     var editor = this;
     later((function() { editor.sortColumns(); editor.sortRows(); }), 200);
-    this.set("showCustomDates", this.object.period.includes(","));
   },
   beginAtZero: observer("object.beginAtZero", function() {
     this.send("setField", "beginAtZero", this.get("object.beginAtZero"));
@@ -60,6 +72,15 @@ export default Component.extend({
     let val = yield this[fnc](...params);
     return val;
   }).enqueue(),
+
+  forecastList: computed("dashboards.forecasts.@each", function() {
+    var dashboard = this.dashboard;
+    return this.dashboards.forecasts.filter(function(f) {
+      return dashboard.sid != f.sid;
+    }).map(function(f) {
+      return {value: f.sid, label: f.name};
+    });
+  }),
 
   add(plural) {
     var sid = this.get("dashboard.sid");
@@ -200,7 +221,22 @@ export default Component.extend({
       }, (e) => {
         this.get('toast').toast({response: e});
       });
-    }
+    },
+
+
+    toggleForecast(a) {
+
+      var existing = Object.assign([], this.object.forecasts);
+      let difference = a.filter(x => !existing.includes(x));
+      let removed = existing.filter(x => !a.includes(x));
+      if(difference[0]) { existing.pushObject(difference[0]); }
+      if(removed[0]) { existing.removeObject(removed[0]); }
+
+      this.orderedTask.perform("saveField", ["forecasts", existing]);
+    },
+    toggleForecastList() { this.set("showForecastList", !this.showForecastList); },
+
+    toggle(field) { this.set(field, !this.get(field)); }
   },
 
   saveField: function(field, value) {
@@ -215,7 +251,7 @@ export default Component.extend({
       // Reload Metrics
       if(bincr != response.object.display_increment ||
          bperiod != response.object.period ||
-         ["budget", "prior", "cells"].includes(field)
+         ["budget", "prior", "cells", "forecasts"].includes(field)
        ) {
         this.getMetrics(this.get("object.id"));
       }
@@ -269,7 +305,10 @@ export default Component.extend({
     });
   },
 
-  sortObserver: observer("object.rows", "object.columns", "object", function() { this.sortRows(); this.sortColumns(); }),
+  sortObserver: observer("showColumns", "showRows", "object.rows", "object.columns", "object", function() {
+    var editor = this;
+    later((function() { editor.sortColumns(); editor.sortRows(); }), 200);
+  }),
   sortColumns: function() {
     var sid = this.get("dashboard.sid");
     var objectColumnss = document.getElementById("objectColumns");

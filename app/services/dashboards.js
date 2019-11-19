@@ -13,7 +13,14 @@ export default Service.extend({
     var accountID = this.get("user.customer.id");
     var userFilter = this.get("user.filter");
     return this.get("dashboards").filter(function(d) {
-      return d.customer_id == accountID && userFilter == d.filter;
+      return d.forecast == false && d.customer_id == accountID && userFilter == d.filter;
+    });
+  }),
+  forecasts: computed('dashboards.length', 'refreshID', 'user.customer.id', function() {
+    var accountID = this.get("user.customer.id");
+    var userFilter = this.get("user.filter");
+    return this.get("dashboards").filter(function(d) {
+      return d.forecast == true && d.customer_id == accountID && userFilter == d.filter;
     });
   }),
   shared: computed('dashboards.length', 'refreshID', 'user.customer.id', function() {

@@ -1,0 +1,74 @@
+{{#if (and (eq mode "edit") (not moving))}}
+  {{#if editingObject}}
+    {{dashboard/object-editor
+      forecast=true
+      dashboard=dashboard.value.dashboard
+      objects=objects.value.objects
+      dashboardData=dashboardData
+      object=editingObject
+      doneEditingObject=(action "doneEditingObject")
+      editObject=(action "editObject")
+      getMetrics=(action "getMetrics")
+      scrollToObject=(action "scrollToObject")
+    }}
+  {{/if}}
+
+  {{#if editingRowFormula.id}}
+    <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
+      <div class="addObjects">
+        <b>Edit {{editingRowFormula.name}} formula</b>
+        <div style="float: right">
+          <a href="#" {{action "stopFormula"}}>Cancel</a>
+        </div>
+
+        {{metric-editor
+          phantom=true
+          savedMetric=(action "saveFormula")
+          editingMetric=phantomMetric
+        }}
+      </div>
+    </div>
+  {{else if editingObject}}
+    <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
+      {{dashboard/add-object
+        addMetric=(action "addMetric")
+        steps=stepsBy
+      }}
+    </div>
+  {{/if}}
+
+  <div class="addObjectSpacer" id="addObjectSpacer"></div>
+{{/if}}
+
+
+<div class="container dashboardTop">
+  <div class="dashboardName">
+    {{#if (eq mode "edit")}}
+      <input class="dashboardName malartu-input" value={{dashboard.value.dashboard.name}} onchange={{action "setName" value="target.value"}}>
+    {{else}}
+      {{malartu-page/header title=dashboard.value.dashboard.name}}
+    {{/if}}
+  </div>
+  <div class="actions hide-on-medium-and-down">
+    <a href="#" class="action" {{action "addObject"}}>{{fa-icon "plus"}}</a>
+  </div>
+</div>
+
+<div class="dashboardView">
+  <div class="objectGrid" id="objectGrid">
+    {{#each objects.value.objects as |object| ~}}<!--
+    -->{{dashboard/object-view
+          forecast=true
+          object=object
+          mode=mode
+          dashboard=dashboard.value.dashboard
+          dashboardData=dashboardData
+          editingCell=editingCell
+          editingObject=editingObject
+          editRowFormula=(action "editRowFormula")
+          editObject=(action "editObject")
+          getMetrics=(action "getMetrics")
+       }}<!--
+    -->{{~/each}}
+  </div>
+</div>

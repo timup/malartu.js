@@ -114,7 +114,6 @@ export default Component.extend({
           .then(() => {
             this.object.cells.removeObject(cell);
             this.set("editingCell", null);
-            console.log(this.object.cells);
           },
           e => {
             this.get("toast").toast({ response: e });

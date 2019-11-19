@@ -46,6 +46,7 @@ Router.map(function() {
   this.route("document-reader", function() {
     this.route("confirm", { path: ":document_id/confirm" });
   });
+  this.route('forecasts/show', { path: "forecasts/:sid" });
   this.route("home", { path: "/" });
   this.route("invite");
   this.route("goals", function() {

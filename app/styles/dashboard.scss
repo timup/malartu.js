@@ -56,15 +56,15 @@
       line-height: 0;
       height: 0;
     }
-  
+
     .clearfix {
       display: inline-block;
     }
-    
+
     // html[xmlns] .clearfix {
     //   display: block;
     // }
-    
+
     // * html .clearfix {
     //   height: 1%;
     // }
@@ -207,7 +207,7 @@
 
 .optionEditor {
   h3 { margin: 0px 0px 10px 0px;; font-size: 16px;}
-  padding: 10px;
+  padding: spacing('base-tight');
   h5 { margin: 15px 0px; }
   .title {
     color: $gray;
@@ -221,6 +221,20 @@
       &:last-of-type { margin-left: 10px; float: right; }
     }
     height: 45px;
+  }
+  .dropdown {
+    padding: spacing('tight') spacing('tight');
+    margin: 0 calc(#{spacing('base-tight')} * -1);
+    display: block;
+    color: $gray;
+    &:hover { opacity: 0.8; }
+  }
+  .forecastView {
+    background-color: white;
+    border-radius: spacing('extra-tight');
+    border: 1px solid $lightgray;
+    max-height: 250px;
+    overflow-y: auto;
   }
   .malartu-input.full.bottom { margin: 0px 0px 10px 0px; }
   .rows, .columns {

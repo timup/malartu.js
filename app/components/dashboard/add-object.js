@@ -38,7 +38,8 @@ export default Component.extend({
   removeSearch: function() {
     this.set("search", null);
     // refocus on search
-    document.getElementById('addObjectSearch').focus();
+    var s = document.getElementById('addObjectSearch');
+    if (s) { s.focus(); }
   },
   actions: {
     stepBackTo: function(index) {
