@@ -71,7 +71,7 @@ export default Component.extend(EditableTable, {
   maxRowIndex: computed("max", function() {
     var columns = this.get("object.rows").map(function(r) {
       var columns = 1;
-      if(r.nextTo) {
+      if(r.nextTo && r.metric && r.metric.metric_id) {
         for (var i = 0; i < r.nextTo.length; i++) {
           var nt = r.nextTo[i];
           columns += 1;
