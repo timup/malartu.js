@@ -1,0 +1,29 @@
+{{#if hasBlock}}
+  {{yield}}
+{{else}}
+  {{#malartu-stack
+    alignment="left"
+    spacing="loose"
+    vertical=true
+  }}
+    {{#malartu-text-container}}
+      This {{kind}} is empty. Add metrics to see data.
+    {{/malartu-text-container}}
+
+    {{#malartu-text-container}}
+      {{text}}
+    {{/malartu-text-container}}
+
+    {{#if editing}}
+      {{malartu-button primary=true onClick=onAction text="Add Metrics"}}
+    {{/if}}
+  {{/malartu-stack}}
+
+  <img
+    data-test-empty-state-image
+    role="presentation"
+    alt=""
+    class="Malartu-EmptyState__Image"
+    src={{image}}
+  >
+{{/if}}

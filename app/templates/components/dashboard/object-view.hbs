@@ -52,7 +52,19 @@
         {{animations/malartu-u}}
       {{/if}}
     {{else}}
-      No Rows added
+      {{dashboard/object/empty-object
+        kind=object.kind
+        onAction=(action "editObject" objectId)
+        text=(if (eq object.kind "sheet")
+          "A classic spreadsheet. Unlike tables, where the columns represent a date, a sheet gives you full control over the column display."
+          "A table is best used for displaying metric data in a time series. Tables can be visualized as bar, line, or pie charts as well as a traditional table format."
+        )
+        editing=(eq mode "edit")
+        image=(if (eq object.kind "sheet")
+          "/assets/images/empty-state/empty-squares.svg"
+          "/assets/images/empty-state/empty-rectangles.svg"
+        )
+      }}
     {{/if}}
 
   {{else}}

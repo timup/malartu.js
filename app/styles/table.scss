@@ -20,10 +20,11 @@ $subColumnWidth: 85px;
   }
   .tableContent {
     display: inline-block;
-    width: calc(100% - #{$fixedColumnWidth});
+    width: 100%;
     overflow-y: hidden;
     overflow-x: auto;
     &.frozen {
+      width: calc(100% - #{$fixedColumnWidth});
       margin-left: $fixedColumnWidth; // padding
     }
   }

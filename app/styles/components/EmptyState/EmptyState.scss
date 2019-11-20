@@ -107,3 +107,17 @@ $illustration-width-cropped: calc(
     width: $illustration-width;
   }
 }
+
+.Malartu-EmptyObject {
+  padding: spacing('base') spacing('tight') spacing('extra-loose') spacing('tight');
+  &.Malartu-EmptyObject--Editing {
+    padding: spacing('base') spacing('tight');
+  }
+  position: relative;
+  overflow: hidden;
+  .Malartu-EmptyState__Image {
+    position: absolute;
+    bottom: 0px; right: spacing("tight");
+    width: 180px;
+  }
+}
