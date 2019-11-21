@@ -1,74 +1,121 @@
-{{#if (and (eq mode "edit") (not moving))}}
-  {{#if editingObject}}
-    {{dashboard/object-editor
-      forecast=true
-      dashboard=dashboard.value.dashboard
-      objects=objects.value.objects
-      dashboardData=dashboardData
-      object=editingObject
-      doneEditingObject=(action "doneEditingObject")
-      editObject=(action "editObject")
-      getMetrics=(action "getMetrics")
-      scrollToObject=(action "scrollToObject")
-    }}
-  {{/if}}
+{{#if (and dashboard.isFinished objects.isFinished)}}
+  {{#if (and (eq mode "edit") (not moving))}}
+    {{#if editingObject}}
+      {{dashboard/object-editor
+        forecast=true
+        dashboard=dashboard.value.dashboard
+        objects=objects.value.objects
+        dashboardData=dashboardData
+        object=editingObject
+        doneEditingObject=(action "doneEditingObject")
+        editObject=(action "editObject")
+        getMetrics=(action "getMetrics")
+        scrollToObject=(action "scrollToObject")
+      }}
+    {{/if}}
 
-  {{#if editingRowFormula.id}}
-    <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
-      <div class="addObjects">
-        <b>Edit {{editingRowFormula.name}} formula</b>
-        <div style="float: right">
-          <a href="#" {{action "stopFormula"}}>Cancel</a>
+    {{#if editingRowFormula.id}}
+      <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
+        <div class="addObjects">
+          <b>Edit {{editingRowFormula.name}} formula</b>
+          <div style="float: right">
+            <a href="#" {{action "stopFormula"}}>Cancel</a>
+          </div>
+
+          {{metric-editor
+            phantom=true
+            savedMetric=(action "saveFormula")
+            editingMetric=phantomMetric
+          }}
         </div>
-
-        {{metric-editor
-          phantom=true
-          savedMetric=(action "saveFormula")
-          editingMetric=phantomMetric
+      </div>
+    {{else if editingObject}}
+      <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
+        {{dashboard/add-object
+          addMetric=(action "addMetric")
+          steps=stepsBy
         }}
       </div>
-    </div>
-  {{else if editingObject}}
-    <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
-      {{dashboard/add-object
-        addMetric=(action "addMetric")
-        steps=stepsBy
-      }}
-    </div>
+    {{/if}}
+
+    <div class="addObjectSpacer" id="addObjectSpacer"></div>
   {{/if}}
 
-  <div class="addObjectSpacer" id="addObjectSpacer"></div>
+  {{#malartu-page
+    fullWidth=true
+    title=dashboard.value.dashboard.name
+    secondaryActions=(array
+      (if (view-helper "write" dashboard.value.view)
+        (hash
+          text="Add block"
+          icon="add_major_monotone"
+          onAction=(action "addObject")
+        )
+      )
+      (if (view-helper "admin" dashboard.value.view)
+        (hash
+          text="Delete dashboard"
+          icon="trash-alt"
+          onAction=(action "confirmDeletion")
+        )
+      )
+    )
+    separator=true
+  }}
+    <div class="dashboardView">
+      <div class="objectGrid" id="objectGrid">
+        {{#each objects.value.objects as |object| ~}}<!--
+        -->{{dashboard/object-view
+              forecast=true
+              object=object
+              mode=mode
+              dashboard=dashboard.value.dashboard
+              dashboardData=dashboardData
+              editingCell=editingCell
+              editingObject=editingObject
+              editRowFormula=(action "editRowFormula")
+              editObject=(action "editObject")
+              getMetrics=(action "getMetrics")
+           }}<!--
+        -->{{~/each}}
+      </div>
+    </div>
+  {{/malartu-page}}
+
+
+  {{#malartu-modal
+    sectioned=false
+    title="Confirm Dashboard Deletion"
+    open=showDeleteConfirmation
+    onClose=(action "confirmDeletion")
+    primaryAction=(hash
+      destructive=true
+      text="Confirm"
+      onAction=(action "delete")
+    )
+    secondaryActions=(array
+      (hash
+        text="Cancel"
+        onAction=(action "confirmDeletion")
+      )
+    )
+    as |modal|
+  }}
+    {{#modal.section}}
+      {{#malartu-text-container}}
+        Type "{{dashboard.value.dashboard.name}}" to confirm the dashboard deletion:
+        {{input type="text" value=deleteName class="malartu-input full"}}
+      {{/malartu-text-container}}
+    {{/modal.section}}
+  {{/malartu-modal}}
+{{else}}
+  {{#malartu-skeleton-page
+    title=""
+    primaryAction=true
+    secondaryActions=3
+    fullWidth=true
+    separator=true
+  }}
+    {{partial "dashboard/show/bones"}}
+  {{/malartu-skeleton-page}}
 {{/if}}
-
-
-<div class="container dashboardTop">
-  <div class="dashboardName">
-    {{#if (eq mode "edit")}}
-      <input class="dashboardName malartu-input" value={{dashboard.value.dashboard.name}} onchange={{action "setName" value="target.value"}}>
-    {{else}}
-      {{malartu-page/header title=dashboard.value.dashboard.name}}
-    {{/if}}
-  </div>
-  <div class="actions hide-on-medium-and-down">
-    <a href="#" class="action" {{action "addObject"}}>{{fa-icon "plus"}}</a>
-  </div>
-</div>
-
-<div class="dashboardView">
-  <div class="objectGrid" id="objectGrid">
-    {{#each objects.value.objects as |object| ~}}<!--
-    -->{{dashboard/object-view
-          forecast=true
-          object=object
-          mode=mode
-          dashboard=dashboard.value.dashboard
-          dashboardData=dashboardData
-          editingCell=editingCell
-          editingObject=editingObject
-          editRowFormula=(action "editRowFormula")
-          editObject=(action "editObject")
-          getMetrics=(action "getMetrics")
-       }}<!--
-    -->{{~/each}}
-  </div>
-</div>
