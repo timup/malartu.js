@@ -16,7 +16,10 @@ export default Helper.extend({
   columns: function(hash) {
     return hash.data.rows.map(function(r) {
       if(hash.field == "nextTo"){
-        return r.values.mapBy(hash.field)[hash.index][0];
+        if(r.values.mapBy(hash.field)[hash.index]){
+          return r.values.mapBy(hash.field)[hash.index][0];
+        }
+        return 0.0;
       }else{
         return r.values.mapBy(hash.field)[hash.index];
       }

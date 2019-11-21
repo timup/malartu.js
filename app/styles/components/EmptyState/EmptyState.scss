@@ -120,4 +120,9 @@ $illustration-width-cropped: calc(
     bottom: 0px; right: spacing("tight");
     width: 180px;
   }
+
+  .Malartu-EmptyState__Link {
+    position: absolute;
+    bottom: spacing("base"); right: spacing("extra-loose");
+  }
 }
