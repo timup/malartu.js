@@ -12,18 +12,18 @@
     )
     (if limited
       (hash
-        text=(concat "Activate " integrationName)
+        text=(concat "Activate " schedule.name)
         external=true
         onAction=(action "upgradeModal")
       )
       (if schedule.authentication_url
         (hash
-          text=(concat "Activate " integrationName)
+          text=(concat "Activate " schedule.name)
           external=true
           onAction=(action "activate")
         )
         (hash
-          text=(concat "Activate " integrationName)
+          text=(concat "Activate " schedule.name)
           external=true
           onAction=(action "getAuthInfoOrReload")
         )
@@ -31,7 +31,7 @@
     )
   )
   separator=true
-  title=(if loading (component "malartu-badge" text="loading") (if user.account.client (concat user.account.name "'s " integrationName) integrationName))
+  title=(if loading (component "malartu-badge" text="loading") (if user.account.client (concat user.account.name "'s " schedule.name) schedule.name))
   titleMetadata=(component "malartu-badge" text=(if schedule.active "active" "inactive") status=(if schedule.active "success" ""))
 }}
   {{#if (and schedule.active excelSchedule)}}
@@ -101,7 +101,7 @@
   {{/if}}
 
   {{#malartu-footer-help}}
-   Learn more about connecting with {{integrationName}} in the
+   Learn more about connecting with {{schedule.name}} in the
     {{malartu-button
       text="Malartu University"
       url='https://help.malartu.co/knowledge/data-sources'
@@ -153,7 +153,7 @@
 }}
   {{#modal.section}}
     {{#malartu-text-container}}
-      Build your first board using a {{integrationName}} template
+      Build your first board using a {{schedule.name}} template
     {{/malartu-text-container}}
   {{/modal.section}}
 

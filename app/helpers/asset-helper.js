@@ -18,10 +18,14 @@ export function assetHelper(params, hash) {
       return '/assets/images/google_analytics.png';
     case 'harvest':
       return '/assets/images/harvest.png';
+    case 'hubspot':
+      return '/assets/images/hubspot.png';
     case 'icontact':
       return '/assets/images/icontact.png';
     case 'mailchimp':
       return '/assets/images/mailchimp.png';
+    case 'mindbody':
+      return '/assets/images/mindbody.png';
     case 'neon':
       return '/assets/images/neon.png';
     case 'quickbooks':

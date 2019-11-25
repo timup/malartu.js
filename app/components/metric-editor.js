@@ -29,7 +29,21 @@ export default Component.extend({
     }
     later(function() {
       t.formulaSortable();
+      Mousetrap.bind("fn+=", function() { t.send("addOperator", "+"); });
+      Mousetrap.bind("fn+-", function() { t.send("addOperator", "-"); });
+      Mousetrap.bind("fn+8", function() { t.send("addOperator", "*"); });
+      Mousetrap.bind("fn+/", function() { t.send("addOperator", "/"); });
+      Mousetrap.bind("fn+9", function() { t.send("addOperator", "("); });
+      Mousetrap.bind("fn+0", function() { t.send("addOperator", ")"); });
     }, 500);
+  },
+  willDestroyElement() {
+    Mousetrap.unbind("fn+=");
+    Mousetrap.unbind("fn+-");
+    Mousetrap.unbind("fn+8");
+    Mousetrap.unbind("fn+/");
+    Mousetrap.unbind("fn+9");
+    Mousetrap.unbind("fn+0");
   },
 
   metricsAllowed: computed("editingMetric.function", function() {

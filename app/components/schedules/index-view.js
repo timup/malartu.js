@@ -71,7 +71,7 @@ export default Component.extend({
             timeframes: ["daily"],
             uid: "shopify",
             active: false,
-            integrated: false
+            integrated: true
           }
         ],
         Financial: [
@@ -99,10 +99,10 @@ export default Component.extend({
             category: "financial",
             description: "Connect financial data from Square.",
             name: "Square",
-            timeframes: ["monthly", "daily"],
+            timeframes: ["daily"],
             uid: "square",
             active: false,
-            integrated: false
+            integrated: true
           },
           {
             category: "financial",
@@ -186,10 +186,10 @@ export default Component.extend({
             category: "marketing",
             description: "Connect email marketing data from Mailchimp.",
             name: "Mailchimp",
-            timeframes: ["monthly", "daily", "quarterly"],
+            timeframes: ["daily"],
             uid: "mailchimp",
             active: false,
-            integrated: false
+            integrated: true
           },
           {
             category: "marketing",
@@ -205,7 +205,7 @@ export default Component.extend({
           {
             category: "operational",
             description:
-              "Connect fitness business operational data from Club Ready.",
+              "Connect business management data from ClubReady.",
             name: "Club Ready",
             timeframes: ["monthly"],
             uid: "club_ready",
@@ -221,6 +221,26 @@ export default Component.extend({
             uid: "harvest",
             active: false,
             integrated: true
+          },
+          {
+            category: "operational",
+            description:
+              "Connect sales and marketing data from Hubspot.",
+            name: "Hubspot",
+            timeframes: ["daily"],
+            uid: "hubspot",
+            active: false,
+            integrated: true
+          },
+          {
+            category: "operational",
+            description:
+              "Connect business management data from MINDBODY.",
+            name: "MINDBODY",
+            timeframes: ["daily"],
+            uid: "mindbody",
+            active: false,
+            integrated: false
           },
           {
             category: "financial",
