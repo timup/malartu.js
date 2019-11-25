@@ -26,7 +26,7 @@ export default Component.extend(EditableTable, {
     set(this.data.rows[y].values[x], 1, value);
   },
   value(x, y) {
-    return this.data.rows[y].values[x][1]
+    return this.data.rows[y].values[x][1];
   }
 
 });

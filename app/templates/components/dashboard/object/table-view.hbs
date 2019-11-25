@@ -153,7 +153,7 @@
                               (data-helper row=row date=date data=data type="number" decimalPlaces=row.decimalPlaces)
                               (get (get (get (get (get data.rows rowIndex) "values") dateIndex) "nextTo") nextToIndex)
                               operator="-")
-                            (data-helper row=row date=date data=data type="number" decimalPlaces=row.decimalPlaces)
+                            (get (get (get (get (get data.rows rowIndex) "values") dateIndex) "nextTo") nextToIndex)
                             operator="/")
                           decimals=row.decimalPlaces
                           type="percent"

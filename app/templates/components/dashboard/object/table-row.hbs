@@ -32,7 +32,7 @@
         {{! Next To}}
         {{#each child.nextTo as |nextTo nextToIndex|}}
           <div class="subColumn smallScrollX">{{number-helper (get (get nextTo i) 1) decimals=row.decimalPlaces type="number"}}</div>
-          {{#if row.nextTo.variance}}
+          {{#if (get (get row.nextTo nextToIndex) 'variance')}}
             <div class="subColumn smallScrollX">
               {{number-helper
                 (math-helper (get value 1) (get (get nextTo i) 1) operator="-")
@@ -40,19 +40,13 @@
             </div>
           {{/if}}
 
-          {{#if row.nextTo.variancePercent}}
+          {{#if (get (get row.nextTo nextToIndex) 'variancePercent')}}
             <div class="subColumn smallScrollX">
               {{number-helper
                 (math-helper
-                  (math-helper
-                    (number-helper
-                      (math-helper (get value 1) (get (get nextTo i) 1) operator="-")
-                      decimals=row.decimalPlaces type="number")
-                    (get value 1)
-                    operator="/"
-                  )
-                  "100"
-                  operator="*"
+                  (math-helper (get value 1) (get (get nextTo i) 1) operator="-")
+                  (get (get nextTo i) 1)
+                  operator="/"
                 )
                 decimals=row.decimalPlaces
                 type="percent"
