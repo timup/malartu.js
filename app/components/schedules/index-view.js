@@ -206,7 +206,7 @@ export default Component.extend({
             category: "operational",
             description:
               "Connect business management data from ClubReady.",
-            name: "Club Ready",
+            name: "ClubReady",
             timeframes: ["monthly"],
             uid: "club_ready",
             active: false,
