@@ -10,10 +10,15 @@ export default Service.extend({
     var id = this.get("random").hex(20);
     if(toast.response){
       var response = toast.response;
-      console.log(response);
       console.log("TODO: Report", response);
+      var error = "Something went wrong";
+      if(response.body && response.body.error){
+        error = response.body.error;
+      }else if(response.error) {
+        error = response.error;
+      }
       toast = {
-        message: response.body.error || "Something went wrong.",
+        message: error,
         delay: defaultDelay,
         id: id
       };

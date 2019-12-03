@@ -1,9 +1,11 @@
 import Controller from "@ember/controller";
 import { inject as service } from "@ember/service";
 import { inject as controller } from "@ember/controller";
+import { later } from '@ember/runloop';
 
 export default Controller.extend({
   ajax: service(),
+  toast: service(),
   windowView: service(),
 
   childController: controller("document-reader.confirm"),
@@ -81,6 +83,7 @@ export default Controller.extend({
 
   uploadFile(formData) {
     this.set("status", "uploading");
+    var controller = this;
     this.ajax
       .file("/i2/documents/", formData)
       .then(response => {
@@ -88,7 +91,17 @@ export default Controller.extend({
         this.transitionToRoute("document-reader.confirm", document.sid);
       })
       .catch(function(error) {
-        console.log(error);
+        controller.set("status", "reloading");
+        controller.toast.toast({response: error});
+        later((function() {
+          controller.setProperties({
+            acceptedFiles: "",
+            files: "",
+            rejectedFiles: "",
+            status: "start",
+            showDocReader: true
+          });
+        }), 400);
       });
   }
 });
