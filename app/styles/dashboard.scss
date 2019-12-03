@@ -184,7 +184,8 @@
   border-bottom: 1px solid $lightergray;
   padding: 5px 20px 15px 20px;
   max-height: 300px;
-  overflow-x: auto;;
+  overflow-x: auto;
+  overflow-y: scroll;
   background-color: white;
 
   &.sidebarSubNav-open {

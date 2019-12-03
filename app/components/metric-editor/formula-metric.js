@@ -1,7 +1,6 @@
 import Component from "@ember/component";
 import { computed } from "@ember/object";
 
-
 export default Component.extend({
   attributeBindings: [
     "dataId:data-id",
@@ -11,6 +10,11 @@ export default Component.extend({
   ],
 
   classNames: ["formulaMetric"],
+
+  classNameBindings: [
+    "focused:formulaMetric--focused",
+    "focused::formulaMetric--blurred"
+  ],
 
   dataId: computed("metricId", function() {
     return this.metricId;
@@ -44,6 +48,16 @@ export default Component.extend({
   isBudget: computed("option", function() {
     return this.option === "budget";
   }),
+
+  /**
+   * Set focus on the metric element
+   *
+   * @property focused
+   * @type {Boolean}
+   * @default false
+   * @public
+   */
+  focused: false,
 
   /**
    * Unique identifier for the metric
@@ -97,5 +111,15 @@ export default Component.extend({
 
   handleChange(field, value) {
     this.onChange(field, value);
+  },
+
+  didInsertElement() {
+    let self = this;
+    self._super(...arguments);
+
+    self.set("focused", true);
+    setTimeout(function() {
+      self.set("focused", false);
+    }, 2000);
   }
 });
