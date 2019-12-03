@@ -30,6 +30,15 @@
       )
     )
   )
+  secondaryActions=(if (and (not user.account.client) schedule.active)
+    (array
+      (hash
+        text=(concat "Share Data" (if (gt shares.value.length 0) (concat " (" shares.value.length ")") ""))
+        icon="share_minor"
+        onAction=(action "toggleShares")
+      )
+    )
+  )
   separator=true
   title=(if loading (component "malartu-badge" text="loading") (if user.account.client (concat user.account.name "'s " schedule.name) schedule.name))
   titleMetadata=(component "malartu-badge" text=(if schedule.active "active" "inactive") status=(if schedule.active "success" ""))
@@ -184,7 +193,6 @@
     {{/modal.section}}
 {{/malartu-modal}}
 
-
 {{#malartu-modal
   sectioned=false
   open=getMindbodyCredentials
@@ -206,4 +214,59 @@
       {{malartu-label text="MINDBODY Password" id="password"}}
       <input type="password" class="malartu-input" id="password">
     {{/modal.section}}
+{{/malartu-modal}}
+
+
+{{#malartu-modal
+  open=showShares
+  title="Share your data with..."
+  onClose=(action "toggleShares")
+  secondaryActions=(array
+    (hash
+      text="Done"
+      onAction=(action "toggleShares")
+    )
+  )
+    as |modal|
+  }}
+    {{#modal.section}}
+      {{#malartu-stack
+        alignment="trailing"
+        distribution="equalSpacing"
+        as |stack|
+      }}
+        {{#stack.item
+          fill=true
+        }}
+          {{malartu-autocomplete
+            listTitle="Share with"
+            options=shareWith
+            onSelect=(action "selectShare")
+            textField=(component
+              "malartu-autocomplete/text-field"
+              onChange=(action "filterCustomers")
+              value=autocompleteValue
+            )
+          }}
+        {{/stack.item}}
+
+        {{malartu-button
+          text="Share"
+          onClick=(action "shareTo")
+          disabled=(not selectedShare)
+        }}
+      {{/malartu-stack}}
+    {{/modal.section}}
+
+    {{#modal.section subdued=true}}
+      {{malartu-resource-list
+        updateShare=(action "updateShare")
+        items=shares.value
+        itemComponent=(component
+          "malartu-resource-list/items/share"
+          deleteShare=(action "deleteShare")
+          updateShare=(action "updateShare")
+        )
+      }}
+  {{/modal.section}}
 {{/malartu-modal}}

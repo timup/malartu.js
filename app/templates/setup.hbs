@@ -3,14 +3,60 @@
     {{#malartu-stack vertical=false distribution="equalSpacing" as |stack|}}
       <div class="form">
         {{#malartu-stack vertical=true distribution="fill" spacing="base" as |s|}}
+          {{malartu-display-text size="large" text="What type of account"}}
+          <p>Help us understand...........</p>
+
+          <div class="questions">
+            {{#s.item fill=true}}
+              Why are you setting this account up?
+              <select class="malartu-input full" id="plan" {{action "valid" on="change"}}>
+                <option value=""></option>
+                <option value="Essential">My Company</option>
+                <option value="Advisor">My Clients</option>
+              </select>
+
+              What is the name of your team?
+              <input type="text" class="malartu-input full" id="customerName" autocomplete="off" {{action "valid" on="keyUp"}}>
+            {{/s.item}}
+          </div>
+          <button type="button" {{action "next"}} disabled={{not valid}} class="mbtn" style="background-color: {{{user.theme.html.primary}}}">Next</button>
+        {{/malartu-stack}}
+      </div>
+
+      {{#stack.item fill=true}}
+      {{/stack.item}}
+
+      <div class="fill">
+        {{malartu-heading tagName="h1" text="Build relevant insights ✨ "}}
+        {{malartu-display-text size="smalll" text="Malartu is powerful enough to provide relevant insights specific to your client, while simple enough to master without technical chops."}}
+
+        {{#malartu-list type="icon" as |list|}}
+          {{malartu-list/icon-item icon="circle-tick-outline_minor" color="green" text="Build custom calculations without code" backdrop=true}}
+          {{malartu-list/icon-item icon="circle-tick-outline_minor" color="green" text="Create custom visualizations" backdrop=true}}
+          {{malartu-list/icon-item icon="circle-tick-outline_minor" color="green" text="Create templates for use with certain clients" backdrop=true}}
+          {{malartu-list/icon-item icon="circle-tick-outline_minor" color="green" text="Get certified as a Malartu Partner Advisor" backdrop=true}}
+          {{malartu-list/icon-item icon="circle-tick-outline_minor" color="green" text="And more!" backdrop=true}}
+        {{/malartu-list}}
+
+        <img
+          data-test-empty-state-image
+          role="presentation"
+          alt=""
+          class="Malartu-Image"
+          src="/assets/images/undraw_business_plan.svg"
+        >
+
+      </div>
+    {{/malartu-stack}}
+  {{else if (eq step 1)}}
+    {{#malartu-stack vertical=false distribution="equalSpacing" as |stack|}}
+      <div class="form">
+        {{#malartu-stack vertical=true distribution="fill" spacing="base" as |s|}}
           {{malartu-display-text text="Tell us a bit about yourself…" size="large"}}
           <p>Tell us about you and your team so we can customize your account just for you.</p>
 
           <div class="questions">
             {{#s.item fill=true}}
-              What is the name of your team?
-              <input type="text" class="malartu-input full" id="customerName" autocomplete="off" {{action "valid" on="change"}}>
-
               How many clients do you have?
               <select class="malartu-input full" id="clientCount" {{action "valid" on="change"}}>
                 <option value=""></option>
@@ -89,7 +135,7 @@
         </div>
       {{/stack.item}}
     {{/malartu-stack}}
-  {{else if (eq step 1)}}
+  {{else if (eq step 2)}}
     {{#malartu-stack vertical=false distribution="equalSpacing" as |stack|}}
       <div class="form">
         {{#malartu-stack vertical=true distribution="fill" spacing="base" as |s|}}
@@ -135,7 +181,7 @@
 
       </div>
     {{/malartu-stack}}
-  {{else if (eq step 2)}}
+  {{else if (eq step 3)}}
     {{#malartu-stack vertical=false distribution="equalSpacing" as |stack|}}
       <div class="form">
         {{#malartu-stack vertical=true distribution="fill" spacing="base" as |s|}}

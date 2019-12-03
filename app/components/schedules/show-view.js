@@ -1,6 +1,7 @@
 import Component from "@ember/component";
 import { inject as service } from "@ember/service";
-import { observer, computed } from "@ember/object";
+import { observer, computed, set } from "@ember/object";
+import { task, timeout } from 'ember-concurrency';
 
 export default Component.extend({
   ajax: service(),
@@ -10,6 +11,7 @@ export default Component.extend({
   user: service(),
   bar: "schedule",
   loading: true,
+  autocompleteValue: null,
   clientChange: observer("user.filter", "filter", function() {
     this.set('filter', null);
     this.fetchSchedule();
@@ -24,6 +26,17 @@ export default Component.extend({
     } else {
       return "";
     }
+  }),
+  shares: computed("schedule.integration", function() {
+    return this.sharesTask.perform();
+  }),
+  sharesTask: task(function *() {
+    let ajax = yield this.get("ajax").request("/i2/schedules/"+this.schedule.integration+"/shares").then((r) => {
+      return r.shares;
+    }, (e)=> {
+      this.get("toast").toast({response: e});
+    });
+    return ajax;
   }),
   didInsertElement: function() {
     this.fetchSchedule();
@@ -66,6 +79,10 @@ export default Component.extend({
     goToTemplates: function() {
       this.router.transitionTo("templates", {queryParams: {query: this.schedule.integration}});
     },
+    filterCustomers(value) {
+      this.set("selectedShare", null);
+      this.searchTask.perform(value);
+    },
     removeParam: function(key) {
       this.url.removeParam(key);
     },
@@ -74,6 +91,48 @@ export default Component.extend({
         this.set("bar", null);
       } else {
         this.set("bar", bar);
+      }
+    },
+    selectShare(ids) {
+      let customerId = ids[0];
+      if(customerId){
+        this.set("selectedShare", customerId);
+      }
+    },
+    shareTo() {
+      if(this.selectedShare){
+        this.get("ajax").post("/i2/schedules/"+this.schedule.integration+"/shares", {customer_id: this.selectedShare}).then((r) => {
+          this.shares.value.pushObject(r.share);
+        }, (e)=> {
+          this.toast.toast({response: e});
+        });
+      }
+    },
+    toggleShares() {
+      this.set("showShares", !this.showShares);
+    },
+    deleteShare(id) {
+      if(!confirm('Are you sure?')) { return true; } else{
+        var share = this.shares.value.filter(function(s) { return s.id == id; })[0];
+        this.get("ajax").delete("/i2/schedules/"+this.schedule.integration+"/shares/"+id).then(() => {
+          this.shares.value.removeObject(share);
+        }, (e)=> {
+          this.toast.toast({response: e});
+        });
+      }
+    },
+    updateShare(id, field, value) {
+      var share = this.shares.value.filter(function(s) {
+        return s.id == id;
+      })[0];
+      if(share) {
+        var data = {};
+        data[field] = value;
+        this.get("ajax").put("/i2/schedules/"+this.schedule.integration+"/shares/"+id, {share: data}).then(() => {
+          set(share, field, value);
+        }, (e)=> {
+          this.toast.toast({response: e});
+        });
       }
     },
     updateField: function(field) {
@@ -174,5 +233,18 @@ export default Component.extend({
     if(extras) { filter += "&extras="+extras; }
 
     return filter;
-  }
+  },
+  searchTask: task(function *(v) {
+    yield timeout(1200);
+    this.searchHTTPTask.perform(v);
+  }).restartable(),
+  searchHTTPTask: task(function *(value) {
+    yield this.get("ajax").request("/i2/schedules/"+this.schedule.integration+"/sharewith?email="+value).then((r) => {
+      this.set("shareWith", [{
+        value: r.user.customer_id,
+        label: r.user.email
+      }]);
+    }, ()=> {
+    });
+  }).keepLatest(),
 });
