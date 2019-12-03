@@ -110,17 +110,10 @@ export default Component.extend({
   didInsertElement() {
     let self = this;
     self._super(...arguments);
-    // debugger;
-
-    // if (self.existingMetrics.includes(self.dataId)) {
-    //   return;
-    // } else {
-    // self.element.focus();
 
     self.set("focused", true);
     setTimeout(function() {
       self.set("focused", false);
     }, 2000);
-    // }
   }
 });

@@ -47,13 +47,6 @@ export default Component.extend({
     }
   ),
 
-  existingMetrics: computed("editingMetric.formula", function() {
-    let metricIds = this.get("editingMetric.formula").map((metric) => {
-      return metric.id;
-    });
-    return metricIds;
-  }),
-
   setIf: function() {
     var formula = this.editingMetric.formula;
     this.set("ifMetric", formula[0]);
