@@ -4,15 +4,16 @@
     {{#if (eq view "JSON")}}
       {{dashboard/object/code-editor dashboard=dashboard object=object}}
     {{else}}
-      {{dashboard/object/option-editor 
-        dashboard=dashboard 
+      {{dashboard/object/option-editor
+        dashboard=dashboard
+        forecast=forecast
         object=object
-        objectData=objectData 
-        editObject=(action "editObject") 
+        objectData=objectData
+        editObject=(action "editObject")
         getMetrics=(action "getMetrics")
       }}
     {{/if}}
-    <button class="done mbtn hover md" style="background-color: {{user.theme.html.primary}}" href="#" {{action "done"}}>Done</button>
+    <button class="done mbtn hover md" style="background-color: {{{user.theme.html.primary}}}" href="#" {{action "done"}}>Done</button>
     <div class="actions">
       <a class="mbtn hover white first" href="#" {{action "copyObject"}}>Copy</a>
       <a class="mbtn hover orange" href="#" {{action "deleteObject"}}>Delete</a>

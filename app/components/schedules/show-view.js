@@ -5,22 +5,22 @@ import { observer, computed } from "@ember/object";
 export default Component.extend({
   ajax: service(),
   router: service(),
+  toast: service(),
+  url: service(),
   user: service(),
   bar: "schedule",
   loading: true,
   clientChange: observer("user.filter", "filter", function() {
+    this.set('filter', null);
     this.fetchSchedule();
   }),
   integrationName: computed("schedule.integration", function() {
     if (this.schedule) {
-      if (this.schedule.integration === "quickbooks_enterprise") {
-        return "Quickbooks Enterprise";
-      }
-      return (
-        this.get("schedule.integration")
-          .charAt(0)
-          .toUpperCase() + this.get("schedule.integration").slice(1)
-      );
+      var split = this.schedule.integration.split("_");
+      split = split.map(function(word) {
+        return word.charAt(0).toUpperCase() + word.slice(1);
+      });
+      return split.join(" ");
     } else {
       return "";
     }
@@ -28,6 +28,9 @@ export default Component.extend({
   didInsertElement: function() {
     this.fetchSchedule();
   },
+  excelSchedule: computed("schedule.integration", function() {
+    return this.schedule && ["club_ready"].includes(this.schedule.integration);
+  }),
   fetchSchedule: function() {
     this.get("ajax")
       .request("/i2/schedules/" + this.get("integration") + this.filterParam())
@@ -60,6 +63,12 @@ export default Component.extend({
           );
       }
     },
+    goToTemplates: function() {
+      this.router.transitionTo("templates", {queryParams: {query: this.schedule.integration}});
+    },
+    removeParam: function(key) {
+      this.url.removeParam(key);
+    },
     openBar: function(bar) {
       if (this.get("bar") == bar) {
         this.set("bar", null);
@@ -88,12 +97,55 @@ export default Component.extend({
         this.router.transitionTo("settings");
       }
     },
-  },
-  filterParam: function() {
-    var filter = "";
-    if (this.get("filter") && this.get("filter").length > 0) {
-      filter = "?" + this.get("filter");
+    closeInfo() {
+      this.set("getInfo", false);
+    },
+    // Used to verify the Information (if applicable) needed before Authentication
+    checkInfo() {
+      if(this.schedule.integration == "shopify") {
+        var shop = document.getElementById('shopifyShopName');
+        if(shop && shop.value && shop.value.length > 0) {
+          this.get("ajax")
+            .request("/i2/schedules/" + this.get("integration") + this.filterParam("shop::"+shop.value))
+            .then(
+              resp => {
+                window.location = resp.schedule.authentication_url;
+              },
+              () => {}
+            );
+        }else{
+          this.get('toast').toast({message: "Please enter your Shopify shop name"});
+        }
+      }
+    },
+    // Display a modal (if applicable) for information needed before Authentication
+    //   or reloads the schedule when authentication_url is not present ie on disconnect
+    getAuthInfoOrReload() {
+      if(this.schedule.integration == "shopify") {
+        this.set("getInfo", true);
+      }else{
+        // reload when authentication_url is missing
+        this.get("ajax")
+          .request("/i2/schedules/" + this.get("integration") + this.filterParam())
+          .then(
+            resp => {
+              window.location = resp.schedule.authentication_url;
+            },
+            () => {}
+          );
+      }
     }
+  },
+  filterParam: function(extras = "") {
+    var filter = "?";
+    if (this.get("filter") && this.get("filter").length > 0) {
+      filter = filter + this.get("filter");
+    }
+    if (this.get("pop") && this.get("pop").length > 0) {
+      filter = filter + "&pop=" + this.get("pop");
+    }
+    if(extras) { filter += "&extras="+extras; }
+
     return filter;
   }
 });

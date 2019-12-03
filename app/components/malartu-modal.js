@@ -1,5 +1,5 @@
 import Component from '@ember/component';
-import layout from '../templates/components/malartu-page';
+import layout from '../templates/components/malartu-modal';
 
 const SIZES = {
   small: 'small',

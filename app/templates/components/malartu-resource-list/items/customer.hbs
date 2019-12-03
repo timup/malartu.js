@@ -1,0 +1,28 @@
+{{#malartu-card}}
+  {{#malartu-resource-list/item
+    itemId=item.id
+    accessibilityLabel=accessibilityLabel
+    onClick=(transition-to "admin.customers/show")
+  }}
+    {{#malartu-layout as |layout| }}
+      {{#layout.section}}
+        {{#malartu-stack
+          alignment="center"
+          as |stack|
+        }}
+          {{malartu-fa-icon
+            icon="briefcase" size="2x"
+            color="inkLightest"
+          }}
+          {{#stack.item}}
+            {{#malartu-text-style}}
+              {{malartu-heading text=item.name}}
+              {{malartu-caption text=(concat "ID: " item.id)}}
+            {{/malartu-text-style}}
+          {{/stack.item}}
+        {{/malartu-stack}}
+      {{/layout.section}}
+
+    {{/malartu-layout}}
+  {{/malartu-resource-list/item}}
+{{/malartu-card}}

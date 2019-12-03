@@ -25,6 +25,9 @@ export default Component.extend({
     },
     returnNull() {
       return null;
+    },
+    moveToSchedule(uid) {
+      this.moveToSchedule(uid);
     }
   },
 
@@ -34,7 +37,7 @@ export default Component.extend({
   //   var myJSONStr = {
   //     "text": `${this.item.name} requested`,
   //   };
-    
+
   //   req.open("POST", webHookUrl,true);
   //   req.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
   //   req.send(JSON.stringify(myJSONStr));

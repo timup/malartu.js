@@ -1,10 +1,26 @@
 import EmberRouter from "@ember/routing/router";
 import RouterScroll from "ember-router-scroll";
 import config from "./config/environment";
+import { inject as service } from "@ember/service";
 
 const Router = EmberRouter.extend(RouterScroll, {
   location: config.locationType,
-  rootURL: config.rootURL
+  rootURL: config.rootURL,
+  url: service(),
+  windowView: service(),
+  init() {
+    this._super(...arguments);
+    var router = this;
+    this.on('routeDidChange', () => {
+      router.url.reloaded();
+      var hsq = window._hsq;
+      if (hsq) {
+        hsq.push(["setPath", window.location.pathname + window.location.search]);
+        hsq.push(["trackPageView"]);
+      }
+      router.windowView.close("rightSideNav");
+    });
+  }
 });
 
 Router.map(function() {
@@ -16,23 +32,28 @@ Router.map(function() {
     this.route("schedules/show", { path: "schedules/:id" });
     this.route("schedules");
     this.route("templates");
-  });
-  this.route("alerts", function() {
-    this.route("endpoint", function() {
-      this.route("confirm", { path: "/:id" });
-    });
+    this.route('data_pulls');
+    this.route('data_pulls/show', {path: "/data_pulls/:id"});
   });
   this.route("consolidate");
   this.route("dashboard");
-  this.route("dashboard/show", { path: "dashboards/:sid" });
+  this.route("dashboard/show", { path: "dashboards/:sid" }, function() {
+    this.route("permissions");
+    this.route("snapshots", { path: "snapshots" }, function() {
+      this.route("show", { path: ":snapshot_id" })
+    });
+  });
   this.route("document-reader", function() {
     this.route("confirm", { path: ":document_id/confirm" });
   });
+  this.route('forecasts/show', { path: "forecasts/:sid" });
   this.route("home", { path: "/" });
   this.route("invite");
   this.route("goals", function() {
-    this.route("edit", { path: ":id/edit" });
-    this.route("alerts", { path: ":id/alerts" });
+    this.route("show", { path: ":goal_id" }, function() {
+      this.route("edit", { path: "edit" });
+      this.route("alerts", { path: "alerts" });
+    });
     this.route("alerts/schedule");
   });
   this.route("grouping");
@@ -54,6 +75,11 @@ Router.map(function() {
   this.route("templates/show", { path: "templates/:template_id" });
   this.route("user", function() {
     this.route("settings");
+  });
+  this.route("setup");
+
+  this.route('metrics', function() {
+    this.route('show', {path: "/:type"});
   });
 });
 

@@ -9,6 +9,9 @@ export default Component.extend({
   user: service(),
   tagName: '',
   steps: [{name: "Browse", url: "/i2/dashboard/elements"}],
+
+  standalone: false,
+
   didInsertElement: function() {
     var latestStep = this.steps[this.steps.length - 1];
     this.set("elements", latestStep.elements);
@@ -35,7 +38,8 @@ export default Component.extend({
   removeSearch: function() {
     this.set("search", null);
     // refocus on search
-    document.getElementById('addObjectSearch').focus();
+    var s = document.getElementById('addObjectSearch');
+    if (s) { s.focus(); }
   },
   actions: {
     stepBackTo: function(index) {

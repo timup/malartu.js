@@ -1,0 +1,30 @@
+{{#malartu-page
+  title="Data Pulls"
+  fullWidth=true
+  secondaryActions=(array
+    (hash
+      text="View Schedule"
+      onAction=(transition-to (concat "/admin/schedules/" model.schedule_id))
+    )
+  )
+}}
+  {{#malartu-layout as |layout|}}
+    {{#layout.section fullWidth=true}}
+      {{malartu-badge text=(concat "Schedule: " model.schedule_id)}}
+      {{malartu-badge text=model.status status=(if (eq model.status "complete") "success" (if (eq model.status "failed") "warning" "info"))}}
+      {{malartu-badge text=model.batch}}
+      {{malartu-badge text=model.date}}
+      {{malartu-badge text=model.timeframe}}
+      {{malartu-badge text=(concat "archived: " model.archived)}}
+      {{malartu-badge text=(concat "Updated at: " model.updated_at)}}
+    {{/layout.section}}
+
+    {{#layout.section fullWidth=true}}
+      {{#malartu-card}}
+        {{#malartu-text-container}}
+          {{model.message}}
+        {{/malartu-text-container}}
+      {{/malartu-card}}
+    {{/layout.section}}
+  {{/malartu-layout}}
+{{/malartu-page}}

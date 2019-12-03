@@ -7,14 +7,25 @@
       overflow: hidden;
       .number {
         text-align: center;
-        font-size: 5vw;
         position: absolute;
-        top: calc(50% - 2.5vw);
+
         width: 100%;
         .variance {
           padding-top: 25px;
           display: inline-block;
           font-size: 12px;
+        }
+
+        font-size: 60px;
+        top: calc(50% - 30px);
+        @media #{$medium-and-up} {
+          font-size: 60px;
+          top: calc(50% - 20px);
+        }
+
+        @media #{$large-and-up} {
+          font-size: 80px;
+          top: calc(50% - 20px);
         }
       }
       .nextTo {
@@ -26,6 +37,9 @@
         }
       }
     }
+    @media #{$large-and-up} {
+      &.size-1 .numberView .number { font-size: 40px; top: calc(50% - 20px); }
+    }
     .malartu-u-animation { margin: 100px auto; }
     min-height: 25px;
     display: inline-block;
@@ -35,11 +49,16 @@
     &.size-1 { width: calc(33.3% - 10px - 2px);; }
     &.size-2 { width: calc(50% - 10px - 2px); }
     &.size-3 { width: calc(66.66% - 10px - 2px); }
-    &.size-4 { width: calc(100% - 10px - 2px); }
-    &.size-5 {
-      width: calc(100% - 10px - 2px);
-      height: 500px;
-      .malartu-u-animation { margin: 175px auto; }
+    &.size-4, .table { width: calc(100% - 10px - 2px); }
+    &.table, &.sheet {
+      &.size-5, .table { width: calc(100% - 10px - 2px); }
+    }
+    &.bar, &.line, &.number, &.stacked, &.pie, &.scatter {
+      &.size-5 {
+        width: calc(100% - 10px - 2px);
+        height: 500px;
+        .malartu-u-animation { margin: 175px auto; }
+      }
     }
 
     @media only screen and (max-width : #{$medium-screen}) {
@@ -51,6 +70,11 @@
         width: calc(100% - 10px - 2px);
       }
     }
+    &.text {
+      min-height: 32px;
+    }
+
+
 
     margin: 5px;
     border: 1px solid $lightergray;
@@ -94,7 +118,14 @@
     &:hover { .actions { display: block; }}
     .info {
       position: absolute;
-      top: 5px; right: 5px;
+      top: spacing(tight); right: spacing(tight);
+
+      .ember-basic-dropdown-trigger[aria-expanded=true] {
+        button {
+          @include state(active);
+        }
+      }
+
       a {
         display: block;;
         font-size: 12px;

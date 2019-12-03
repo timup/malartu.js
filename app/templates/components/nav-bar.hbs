@@ -1,7 +1,7 @@
 <nav class="navBar sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}">
   <a href="/dashboard" class="brand">
     {{#if (and user.customer.subdomain (gt user.customer.subdomain.length 1) (not-eq user.customer.subdomain "app"))}}
-      <img src="{{asset-helper integration=user.customer.subdomain}}" alt="">
+      {{malartu-url-image url=user.customer.subdomain_url errorImage=(asset-helper integration="malartu")}}
     {{else}}
       {{icons/malartu-logo height=45}}
     {{/if}}
@@ -9,14 +9,14 @@
 
   {{#if user.loggedIn}}
     <div class="rightSide loggedIn">
-      <a class="helpCenter hover hide-on-small-only" href={{helpCenterUrl}} target="_blank" style="{{concat "color: " user.theme.html.primary}}">
+      <a class="helpCenter hover hide-on-small-only" href={{helpCenterUrl}} target="_blank" style="{{{concat "color: " user.theme.html.primary}}}">
         {{fa-icon "question-circle" prefix="far"}}
       </a>
       {{#link-to "notifications" class="notifications hover hide-on-small-only" style=(if (gt user.notifications 0) (concat "color: " user.theme.html.primary))}}
         {{#if (gt user.notifications 0)}}
           <div class="count"> {{user.notifications}} </div>
         {{/if}}
-        <span style="{{if (gt user.notifications 0) (concat "color: " user.theme.html.primary)}}">
+        <span style="{{{if (gt user.notifications 0) (concat "color: " user.theme.html.primary)}}}">
           {{fa-icon "bell" prefix="far"}}
         </span>
       {{/link-to}}
@@ -28,7 +28,10 @@
         {{#popover.activator}}
           <a href="#" class="settings hover">
             {{malartu-avatar
-              initials=(first-letter-helper user.user.first_name)
+              initials=(if user.user.first_name
+                (first-letter-helper user.user.first_name)
+                (first-letter-helper user.user.email)
+              )
               name=user.user.first_name
               size="small"
               source=user.user.logo
@@ -43,7 +46,7 @@
 
         {{#popover.content}}
           {{malartu-action-list
-            sections=(if (media "isSmall") 
+            sections=(if (media "isSmall")
               (array
                 (hash
                   title=userDisplayName
@@ -104,6 +107,7 @@
         text="Log in"
         size="medium"
         plain=true
+        onClick=(transition-to "login")
       }}
     </div>
   {{/if}}

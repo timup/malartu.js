@@ -1,10 +1,14 @@
 {{#if contentComponent}}
-  {{#component contentComponent class="Malartu-PositionedOverlay"}}
+  {{#component 
+    contentComponent 
+    class="Malartu-PositionedOverlay"
+  }}
     <div
       data-malartu-overlay="true"
       class="
         Malartu-Popover
         {{if fullWidth "Malartu-Popover--fullWidth"}}
+        {{wrapperClass}}
       "
     >
       {{!-- <div class="Malartu-Popover__Tip"></div> --}}
@@ -12,7 +16,7 @@
       <div class="Malartu-Popover__Wrapper">
         <div
           tabindex="-1"
-          class="Malartu-Popover__Content {{if fullHeight "Malartu-Popover__Content--fullHeight"}}"
+          class="Malartu-Popover__Content {{if fullHeight "Malartu-Popover__Content--fullHeight"}} {{ contentClass }}"
         >
           <div
             class="Malartu-Popover__Pane Malartu-Scrollable Malartu-Scrollable--vertical"

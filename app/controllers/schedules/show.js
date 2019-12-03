@@ -3,5 +3,5 @@ import { inject as service } from '@ember/service';
 
 export default Controller.extend({
   user: service(),
-  queryParams: ["filter"]
+  queryParams: ["filter", "pop"]
 });

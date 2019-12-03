@@ -10,6 +10,16 @@ export default Component.extend({
 
   toast: service(),
 
+  /**
+   * If the metric is not to be persisted
+   *
+   * @property text
+   * @type {Boolean}
+   * @default false
+   * @public
+   */
+  phantom: false,
+
   steps: [{ name: "Data", url: "/i2/dashboard/elements/data" }],
 
   didInsertElement: function() {
@@ -19,12 +29,26 @@ export default Component.extend({
     }
     later(function() {
       t.formulaSortable();
+      Mousetrap.bind("fn+=", function() { t.send("addOperator", "+"); });
+      Mousetrap.bind("fn+-", function() { t.send("addOperator", "-"); });
+      Mousetrap.bind("fn+8", function() { t.send("addOperator", "*"); });
+      Mousetrap.bind("fn+/", function() { t.send("addOperator", "/"); });
+      Mousetrap.bind("fn+9", function() { t.send("addOperator", "("); });
+      Mousetrap.bind("fn+0", function() { t.send("addOperator", ")"); });
     }, 500);
+  },
+  willDestroyElement() {
+    Mousetrap.unbind("fn+=");
+    Mousetrap.unbind("fn+-");
+    Mousetrap.unbind("fn+8");
+    Mousetrap.unbind("fn+/");
+    Mousetrap.unbind("fn+9");
+    Mousetrap.unbind("fn+0");
   },
 
   metricsAllowed: computed("editingMetric.function", function() {
     var func = this.get("editingMetric.function");
-    if (["avg", "cgr", "gain/loss", "-gain/loss", "sgr"].includes(func)) {
+    if (["avg", "bestfit", "cgr", "gain/loss", "-gain/loss", "sgr"].includes(func)) {
       return 1;
     } else if (["dso", "ma"].includes(func)) {
       return 2;
@@ -79,7 +103,8 @@ export default Component.extend({
       this.set("adding", null);
     },
 
-    addMetricInto: function(metric, extras) {
+    addMetricInto: function(base, extras) {
+      var metric = Object.assign({}, base);
       if (
         metric.user_defined ||
         (metric.kind && metric.kind == "user_defined")
@@ -96,7 +121,7 @@ export default Component.extend({
       if (this.editingMetric.function && this.editingMetric.function == "if") {
         if (this.stepField == "metric") {
           this.set("ifMetric", metric);
-        } else if (this.stepField == "compared") {
+        } else if (this.stepField == "compared" || this.stepField == "return") {
           var step = this.ifSteps[this.stepIndex];
           set(step, this.stepField, metric);
         }
@@ -109,10 +134,22 @@ export default Component.extend({
       });
     },
 
+    addDate: function() {
+      if (this.editingMetric.function && this.editingMetric.function == "if") {
+        if (this.stepField == "metric") {
+          this.set("ifMetric", { type: "variable", name: "$date" });
+          for (var i = 0; i < this.ifSteps.length; i++) {
+            var step = this.ifSteps[i];
+            set(step, "compared", { type: "variable", name: "$today" });
+          }
+        }
+      }
+    },
+
     addNumber: function() {
       var number = document.getElementById("CMnumber").value;
       if (this.editingMetric.function && this.editingMetric.function == "if") {
-        if (this.stepField == "compared") {
+        if (this.stepField == "compared" || this.stepField == "return") {
           var step = this.ifSteps[this.stepIndex];
           set(step, this.stepField, { type: "number", name: number });
         }
@@ -166,9 +203,11 @@ export default Component.extend({
 
     // If Functions
     addStep: function() {
+      var compared = {};
+      if(this.ifMetric.type == "variable") { compared = {type: "variable", name: "$today"}; }
       this.ifSteps.pushObject({
         operator: { type: "operator", name: ">" },
-        compared: {},
+        compared: compared,
         return: {}
       });
     },
@@ -236,6 +275,7 @@ export default Component.extend({
         formula.pushObject({
           id: Number(item.getAttribute("data-id")),
           name: item.getAttribute("data-name"),
+          option: item.getAttribute("data-option"),
           type: item.getAttribute("data-type")
         });
       }
@@ -298,33 +338,47 @@ export default Component.extend({
       set(this.editingMetric, "formula", formula);
     }
 
-    this.set("editingMetric.name", document.getElementById("CMname").value);
 
-    if (this.get("editingMetric.id")) {
+    if (this.phantom) {
+      console.log(this.get("editingMetric"));
       this.get("ajax")
-        .put(
-          "/i2/custom_metrics/" + this.get("editingMetric.id"),
-          this.get("editingMetric")
-        )
+        .post("/i2/custom_metrics/validate", this.get("editingMetric"))
         .then(
-          () => {
-            this.stopEditing();
+          (response) => {
+            this.savedMetric(response.custom_metric);
           },
           e => {
             this.get("toast").toast({ response: e });
           }
         );
-    } else {
-      this.get("ajax")
-        .post("/i2/custom_metrics", this.get("editingMetric"))
-        .then(
-          () => {
-            this.stopEditing();
-          },
-          e => {
-            this.get("toast").toast({ response: e });
-          }
-        );
+    }else{
+      this.set("editingMetric.name", document.getElementById("CMname").value);
+      if (this.get("editingMetric.id")) {
+        this.get("ajax")
+          .put(
+            "/i2/custom_metrics/" + this.get("editingMetric.id"),
+            this.get("editingMetric")
+          )
+          .then(
+            () => {
+              this.stopEditing();
+            },
+            e => {
+              this.get("toast").toast({ response: e });
+            }
+          );
+      } else {
+        this.get("ajax")
+          .post("/i2/custom_metrics", this.get("editingMetric"))
+          .then(
+            () => {
+              this.stopEditing();
+            },
+            e => {
+              this.get("toast").toast({ response: e });
+            }
+          );
+      }
     }
   },
   saveUDM: function() {

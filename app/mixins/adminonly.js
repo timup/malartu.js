@@ -1,15 +1,18 @@
 import Mixin from '@ember/object/mixin';
 import { inject as service } from '@ember/service';
-import { later } from '@ember/runloop';
+import { task } from "ember-concurrency";
 
 export default Mixin.create({
   user: service(),
   beforeModel: function(){
-    var mixin= this;
-    later((function() {
-      if(!mixin.get('user.user.admin')){
-        mixin.transitionTo('dashboard');
-      }
-    }), 1000);
-  }
+    var mixin = this;
+    return this.userTask.perform(mixin);
+  },
+  userTask: task(function*(mixin) {
+    let user = yield this.user.setUser();
+    if(!user || !user.user.admin){
+      mixin.transitionTo('dashboard');
+    }
+    return user;
+  })
 });

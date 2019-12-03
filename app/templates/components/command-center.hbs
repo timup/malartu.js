@@ -1,7 +1,7 @@
 {{#if allowed}}
   {{#if (view-helper 'read' user.account.view)}}
     <div class="containerElement">
-      <div class="top" style="background-color: {{user.theme.html.primary}}">Client Details</div>
+      <div class="top" style="background-color: {{{user.theme.html.primary}}}">Client Details</div>
       <div class="body">
         <table class="malartuTable commandCenterTable full striped">
           <thead>
@@ -30,7 +30,7 @@
                   <td>{{client.plan.name}}</td>
                   <td>{{if client.active "Active" "Deactivated"}}</td>
                   <td class="{{if (gte client.integrations client.limits.integrations) "in-orange"}}">{{client.integrations}} / {{client.limits.integrations}}</td>
-                  <td>{{if client.trial_end_at client.trial_end_at "N/A"}}</td>
+                  <td>{{if client.trial_end_at (concat "Ends: " (time-helper client.trial_end_at)) "N/A"}}</td>
                   <td><a href="#" {{action "showSettings" client}}>{{fa-icon "ellipsis-h" class="in-gray"}}</a></td>
                 </tr>
               {{/each}}
@@ -46,7 +46,7 @@
   {{/if}}
 
   {{#if (view-helper 'admin' user.account.view)}}
-    <button class="addClient mbtn full" style="background-color: {{user.theme.html.primary}}" {{action "addClient"}}>
+    <button class="addClient mbtn full" style="background-color: {{{user.theme.html.primary}}}" {{action "addClient"}}>
       Add Client
     </button>
 
@@ -63,9 +63,9 @@
   onClose=(action "showSettings" null)
   primaryAction=(if viewSettingFor.active
     (hash
-      destructive=true
-      text="Deactivate"
-      onAction=(action "deactivate" viewSettingFor)
+      text="Save"
+      loading=savingClient
+      onAction=(action "saveClient")
     )
     (hash
       destructive=false
@@ -74,14 +74,22 @@
     )
   )
   secondaryActions=(array
-    (hash
-      text="Close"
-      onAction=(action "showSettings" null)
+    (if viewSettingFor.active
+      (hash
+        destructive=true
+        text="Deactivate"
+        onAction=(action "deactivate" viewSettingFor)
+      )
+      (hash
+        text="Save"
+        loading=savingClient
+        onAction=(action "saveClient")
+      )
     )
   )
   as |modal|
 }}
-  {{#modal.section}}
+  {{#modal.section subdued=true}}
     {{#malartu-text-container spacing="Loose"}}
       <div>Name <input type="text" class="malartu-input thin" value="{{viewSettingFor.name}}" onchange={{action (action "updateClient" viewSettingFor.id "name") value="target.value"}}></div>
       <div>
@@ -103,17 +111,24 @@
 
       <div>
         Plan:
-        <select class="malartu-input thin w150" name="timezone" onchange={{action "updatePlan" value="target.value"}}>
+        <select class="malartu-input thin w150" name="timezone" onchange={{action (action "updateClient" viewSettingFor.id "plan_id") value="target.value"}}>
           {{#each plans as |plan|}}
-            <option value="{{plan.id}}" selected={{eq viewSettingFor.plan_id plan.id}}>{{plan.name}}</option>
+            <option value="{{plan.id}}" selected={{eq viewSettingFor.plan_id plan.id}}>{{plan.name}} - ${{math-helper plan.price 100 operator="/"}}</option>
           {{/each}}
         </select>
       </div>
 
-      {{#if (and (eq viewSettingFor.plan.name "Essential") (gte viewSettingFor.integrations viewSettingFor.limits.integrations))}}
-        {{malartu-banner
-          text=(concat "You're advising " user.account.name " with boards created from one data source. Wouldn’t it be great to know what’s driving those outcomes?")
-        }}
+      {{#if viewSettingFor.active}}
+        {{#if (and updates.plan_id (not-eq updates.plan_id viewSettingFor.plan_id))}}
+          {{malartu-banner
+            status="info"
+            text=(concat "Changing the plan for " viewSettingFor.name " will result in the new billing amount above. This will be reflected in the next billing period")
+          }}
+        {{else if (and (eq viewSettingFor.plan.name "Essential") (gte viewSettingFor.integrations viewSettingFor.limits.integrations))}}
+          {{malartu-banner
+            text=(concat "You're advising " viewSettingFor.name " with boards created from one data source. Wouldn’t it be great to know what’s driving those outcomes?")
+          }}
+        {{/if}}
       {{/if}}
     {{/malartu-text-container}}
   {{/modal.section}}

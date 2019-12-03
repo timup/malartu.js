@@ -1,0 +1,22 @@
+{{#malartu-modal
+  open=true
+  onClose=(action "closeModal")
+  title="Snapshots"
+}}
+  {{malartu-resource-list
+    resourceName=(hash
+      singular="sanpshot"
+      plural="snapshots"
+    )
+    items=filteredSnapshots
+    itemComponent=(component
+      "malartu-resource-list/items/snapshot"
+      dashboardSid=model.dashboardSid
+    )
+    loading=model.snapshots.isRunning
+    filterControl=(component "malartu-resource-list/filter-control"
+      searchValue=searchValue
+      onSearchChange=(action "filterSnapshots")
+    )
+  }}
+{{/malartu-modal}}

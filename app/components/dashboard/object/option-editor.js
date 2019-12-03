@@ -2,10 +2,14 @@ import Component from '@ember/component';
 import { inject as service } from '@ember/service';
 import { computed, set, observer } from '@ember/object';
 import { later } from '@ember/runloop';
+import { task } from 'ember-concurrency'
+import config from 'malartu-frontend/config/environment';
 
 export default Component.extend({
 
   ajax: service(),
+
+  dashboards: service(),
 
   random: service(),
 
@@ -13,14 +17,23 @@ export default Component.extend({
 
   user: service(),
 
+  environment: computed(function() {
+    return config.APP.environment;
+  }),
+
   singlePeriod: computed("objectData.dates", function(){
     return this.objectData.dates.length <= 1
   }),
 
+  showForecastList: false,
+  showBlockOptions: true,
+  showColumns: true,
+  showRows: true,
+
   didInsertElement: function() {
+    this.set("showCustomDates", this.object.period.includes(","));
     var editor = this;
     later((function() { editor.sortColumns(); editor.sortRows(); }), 200);
-    this.set("showCustomDates", this.object.period.includes(","));
   },
   beginAtZero: observer("object.beginAtZero", function() {
     this.send("setField", "beginAtZero", this.get("object.beginAtZero"));
@@ -55,13 +68,31 @@ export default Component.extend({
       return period.split(',')[1];
     }
   }),
+  orderedTask: task(function*(fnc, params) {
+    let val = yield this[fnc](...params);
+    return val;
+  }).enqueue(),
+
+  forecastList: computed("dashboards.forecasts.@each", function() {
+    var dashboard = this.dashboard;
+    return this.dashboards.forecasts.filter(function(f) {
+      return dashboard.sid != f.sid;
+    }).map(function(f) {
+      return {value: f.sid, label: f.name};
+    });
+  }),
+
+  add(plural) {
+    var sid = this.get("dashboard.sid");
+    return this.get('ajax').post('/i2/dashboards/'+sid+'/objects/'+this.get("object.id")+"/"+plural).then((response) => {
+      set(this.get("object"), plural, response.object[plural]);
+      return response;
+    }, () => {
+    });
+  },
   actions: {
     add: function(plural) {
-      var sid = this.get("dashboard.sid");
-      this.get('ajax').post('/i2/dashboards/'+sid+'/objects/'+this.get("object.id")+"/"+plural).then((response) => {
-        set(this.get("object"), plural, response.object[plural]);
-      }, () => {
-      });
+      this.orderedTask.perform('add', [plural]);
     },
     addBlackRow: function() {
       var row = { name: "", metric: {} };
@@ -138,13 +169,13 @@ export default Component.extend({
         });
       }
     },
-    setColumnField: function(id, field, value) { this.saveDirectionalField("column", id, field, value); },
-    setRowField: function(id, field, value) { this.saveDirectionalField("row", id, field, value); },
+    setColumnField: function(id, field, value) { this.orderedTask.perform('saveDirectionalField', ["column", id, field, value]); },
+    setRowField: function(id, field, value) { this.orderedTask.perform('saveDirectionalField', ["row", id, field, value]); },
 
     copyRowFor: function(row, name) {
       var sid = this.get("dashboard.sid");
       var component =this;
-      this.get('ajax').post('/i2/dashboards/'+sid+'/objects/'+this.get("object.id")+"/rows/"+row.id+"/copy?replaceWith="+name).then((response) => {
+      this.get('ajax').post('/i2/dashboards/'+sid+'/objects/'+this.get("object.id")+"/rows/"+row.id+"/copy", { replaceWith: name }).then((response) => {
         var cells = response.copies;
         var dup = Object.assign({}, row);
         dup.name = name;
@@ -172,7 +203,7 @@ export default Component.extend({
       dup.name = name;
       dup.id = null;
       dup.rows = [];
-      this.get('ajax').post('/i2/dashboards/'+sid+'/objects/'+this.object.id+"/rows/"+this.object.rows[0].id+"/copy?replaceWith="+name).then((response) => {
+      this.get('ajax').post('/i2/dashboards/'+sid+'/objects/'+this.object.id+"/rows/"+this.object.rows[0].id+"/copy", {replaceWith: name}).then((response) => {
         for (var i = 0; i < response.copies.length; i++) {
           var row = response.copies[i];
           dup.rows.pushObject(row);
@@ -190,7 +221,22 @@ export default Component.extend({
       }, (e) => {
         this.get('toast').toast({response: e});
       });
-    }
+    },
+
+
+    toggleForecast(a) {
+
+      var existing = Object.assign([], this.object.forecasts);
+      let difference = a.filter(x => !existing.includes(x));
+      let removed = existing.filter(x => !a.includes(x));
+      if(difference[0]) { existing.pushObject(difference[0]); }
+      if(removed[0]) { existing.removeObject(removed[0]); }
+
+      this.orderedTask.perform("saveField", ["forecasts", existing]);
+    },
+    toggleForecastList() { this.set("showForecastList", !this.showForecastList); },
+
+    toggle(field) { this.set(field, !this.get(field)); }
   },
 
   saveField: function(field, value) {
@@ -205,7 +251,7 @@ export default Component.extend({
       // Reload Metrics
       if(bincr != response.object.display_increment ||
          bperiod != response.object.period ||
-         ["budget", "prior", "cells"].includes(field)
+         ["budget", "prior", "cells", "forecasts"].includes(field)
        ) {
         this.getMetrics(this.get("object.id"));
       }
@@ -234,7 +280,7 @@ export default Component.extend({
     }, ()=> {
     });
   },
-  saveDirectionalField: function(type, id, field, value) {
+  saveDirectionalField(type, id, field, value) {
     var sid = this.get("dashboard.sid");
     var directional = {};
     directional[field] = value;
@@ -243,19 +289,26 @@ export default Component.extend({
     directional = this.get("object."+type+"s").filter(function(r) {
       return r.id == id;
     })[0];
-
-    this.get('ajax').put('/i2/dashboards/'+sid+'/objects/'+this.get("object.id")+"/"+type+"s/"+id, data).then(() => {
+    return this.get('ajax').put('/i2/dashboards/'+sid+'/objects/'+this.get("object.id")+"/"+type+"s/"+id, data).then((resp) => {
       if(directional) { set(directional, field, value); }
+      if(["budget", "prior"].includes(field)){
+        set(this.get("object"), "cells", resp.object.cells);
+        this.getMetrics(this.object.id); // fetch updated metrics for object
+      }
+
       var overrides = ["alignment", "barType", "chartType", "decimalPlaces", "numberType", "showGoal"];
       if(overrides.includes(field)) {
         set(this.get("object"), "updated", this.get("random").hex(10));
       }
-      this.send("showOptions", null);
+      return resp;
     }, ()=> {
     });
   },
 
-  sortObserver: observer("object.rows", "object.columns", "object", function() { this.sortRows(); this.sortColumns(); }),
+  sortObserver: observer("showColumns", "showRows", "object.rows", "object.columns", "object", function() {
+    var editor = this;
+    later((function() { editor.sortColumns(); editor.sortRows(); }), 200);
+  }),
   sortColumns: function() {
     var sid = this.get("dashboard.sid");
     var objectColumnss = document.getElementById("objectColumns");
@@ -288,6 +341,7 @@ export default Component.extend({
       Sortable.create(objectRows, {
         animation: 150,
         sort: true,
+        handle: '.row',
         onUpdate: function() {
           var rows = document.getElementsByClassName("objectRow");
           var batch = [];

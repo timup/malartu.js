@@ -5,7 +5,7 @@
   {{#if (gt users.length 0)}}
     <div class="users">
       {{#each users as |u|}}
-        <a href="#" class="user hover" {{action "addUser" u}} style="color: {{user.theme.html.primary}}">{{u.email}}</a>
+        <a href="#" class="user hover" {{action "addUser" u}} style="color: {{{user.theme.html.primary}}}">{{u.email}}</a>
       {{/each}}
     </div>
   {{/if}}

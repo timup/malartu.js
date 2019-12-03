@@ -2,8 +2,12 @@ import { helper } from '@ember/component/helper';
 
 export function assetHelper(params, hash) {
   switch(hash.integration){
+    case 'malartu':
+      return '/assets/images/malartu.svg';
     case 'api':
       return '/assets/images/api.png';
+    case 'club_ready':
+      return '/assets/images/club_ready.png';
     case 'excel':
       return '/assets/images/palm-reader.png';
     case 'facebook_ads':
@@ -14,10 +18,14 @@ export function assetHelper(params, hash) {
       return '/assets/images/google_analytics.png';
     case 'harvest':
       return '/assets/images/harvest.png';
+    case 'hubspot':
+      return '/assets/images/hubspot.png';
     case 'icontact':
       return '/assets/images/icontact.png';
     case 'mailchimp':
       return '/assets/images/mailchimp.png';
+    case 'mindbody':
+      return '/assets/images/mindbody.png';
     case 'neon':
       return '/assets/images/neon.png';
     case 'quickbooks':
@@ -48,26 +56,6 @@ export function assetHelper(params, hash) {
       return '/assets/images/zapier.png';
     case 'Malartu-U':
       return '/assets/images/Malartu-U.png';
-    case 'kervello':
-      return '/assets/images/kervello.png';
-    case 'neilspangler':
-      return '/assets/images/neilspangler.png';
-    case 'beanlogix':
-      return '/assets/images/beanlogix.png';
-    case 'naturalpathbookkeeping':
-      return '/assets/images/naturalpathbookkeeping.png';
-    case 'totallybooked':
-      return '/assets/images/totallybooked.png';
-    case 'peterfreuler':
-      return '/assets/images/peterfreuler.png';
-    case 'resultscfo':
-      return '/assets/images/resultscfo.png';
-    case 'targetthrb':
-      return '/assets/images/targetthrb.png';
-    case 'laxo':
-      return '/assets/images/laxo.png';
-    case 'spinemd':
-      return '/assets/images/vsi.png';
   }
   return '';
 }

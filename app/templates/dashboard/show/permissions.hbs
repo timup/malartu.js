@@ -1,0 +1,68 @@
+{{#malartu-modal
+  sectioned=false
+  title="Team permissions"
+  open=true
+  onClose=(transition-to "dashboard/show")
+  primaryAction=(hash
+    text="Done"
+    onAction=(transition-to "dashboard/show")
+  )
+  secondaryActions=(array
+    (hash
+      text="Cancel"
+      onAction=(transition-to "dashboard/show")
+    )
+  )
+  footer=(component
+    "malartu-button"
+    text="Invite new user"
+    plain=true
+    onClick=(transition-to "invite")
+  )
+  as |modal|
+}}
+  {{#modal.section}}
+    {{#malartu-stack
+      alignment="trailing"
+      distribution="equalSpacing"
+      as |stack|
+    }}
+      {{#stack.item
+        fill=true
+      }}
+        {{malartu-autocomplete
+          label="Add team member"
+          listTitle="Existing team members"
+          options=filteredUsers
+          onSelect=(action "selectUser")
+          textField=(component
+            "malartu-autocomplete/text-field"
+            onChange=(action "filterUsers")
+            value=autocompleteValue
+          )   
+        }}
+      {{/stack.item}}
+
+      {{malartu-button
+        text="Add member"
+        onClick=(action "addUser")
+        disabled=(not selectedUser)
+      }}
+    {{/malartu-stack}}
+  {{/modal.section}}
+
+  {{malartu-resource-list
+    resourceName=(hash
+      singular="user"
+      plural="users"
+    )
+    items=model.permissions.value
+    itemComponent=(component 
+      "malartu-resource-list/items/dashboard/permission"
+      updatePermission=(action "updatePermission")
+      dashboardSid=model.dashboardSid
+    )
+    loading=model.permissions.isRunning
+  }}
+
+{{/malartu-modal}}

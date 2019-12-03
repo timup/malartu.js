@@ -1,5 +1,5 @@
-<div class="chartOfAccounts">
-  <div class="schedule" style="background-color: {{user.theme.html.primary}}"><h4>{{filter}}</h4></div>
+<div class="chartOfAccounts mode-{{mode}}">
+  <div class="schedule" style="background-color: {{{user.theme.html.primary}}}"><h4>{{filter}}</h4></div>
   <div class="moveTo">
     {{#if (eq mode "grouping")}}
       <button type="button" {{action "toggleGroupTitles"}}>Move to Group</button>
@@ -65,9 +65,11 @@
   }}
 {{/each}}
 
-<div class="clientView">
-  <div class="schedule"><a href="#" {{action "addClient"}} style="color:black"><h4>+ Add Client</h4></a></div>
-</div>
+{{#if (not user.account.client)}}
+  <div class="clientView">
+    <div class="schedule"><a href="#" {{action "addClient"}} class="addClient" style="color:black"><h4>+ Add Client</h4></a></div>
+  </div>
+{{/if}}
 
 {{#if addingClient}}
   {{clients/add-client addClient=(action "addClient") clients=clients}}

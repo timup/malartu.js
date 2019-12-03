@@ -1,0 +1,9 @@
+{{#if icon}}
+  {{malartu-icon source=icon color=color backdrop=backdrop}}
+{{/if}}
+
+{{#if hasBlock}}
+  {{yield}}
+{{else}}
+  {{text}}
+{{/if}}

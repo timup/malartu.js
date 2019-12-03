@@ -3,7 +3,9 @@ import { task } from "ember-concurrency";
 
 export default Route.extend({
   model: function(params) {
-    return { template: this.get("templateTask").perform(params) };
+    return {
+      template: this.get("templateTask").perform(params)
+    };
   },
 
   templateTask: task(function*(params) {

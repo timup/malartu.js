@@ -5,7 +5,7 @@
 {{else}}
   <a href="#" {{action "editMetricFor" customMetric}} class="metric hover" style="{{if (and (eq editingCustomMetric.id customMetric.id) editingClient) (concat "border: 1px solid " user.theme.html.primary)}}">
     {{#if (and (eq editingCustomMetric.id customMetric.id) editingClient)}}
-      <a class="editingIndicator" {{action "stopEditing" null bubbles=false}} style="color: {{user.theme.html.primary}}">
+      <a class="editingIndicator" {{action "stopEditing" null bubbles=false}} style="color: {{{user.theme.html.primary}}}">
         {{fa-icon "check-circle"}}
       </a>
     {{/if}}

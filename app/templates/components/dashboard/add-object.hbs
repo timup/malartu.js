@@ -1,4 +1,4 @@
-<div class="addObjects" id="addObjects">
+<div class="addObjects {{if standalone "addObjects--Standalone"}}" id="addObjects">
   <div class="search">
     {{input value=search type="text" class="malartu-input extraThin" placeholder="search" autofocus=true id=(concat "addObjectSearch" within)}}
   </div>
@@ -10,7 +10,7 @@
   </div>
 
   {{#if editor}}
-    {{metric-editor editingMetric=editingMetric stopEditing=(action "stopEditor")}}
+    {{metric-editor editingMetric=editingMetric stopEditing=(action "stopEditor") standalone=standalone}}
   {{else}}
     {{#if (not stepFilter)}}
       {{#if (eq step.name "Custom Metric")}}
@@ -39,8 +39,17 @@
             {{fa-icon "angle-double-right"}}&nbsp;
 
             <div class="actions">
+              {{#if (and metricsAdded (gt metricsAdded.length 0) (array-contains metricsAdded (concat "metric:" element.id))) }}
+                {{malartu-badge text="Grouped"}}
+              {{/if}}
               <button class="mbtn white thin" {{action "stepToMetric" element true bubbles=false}}>Add Section</button>
             </div>
+          {{else}}
+            {{#if (and metricsAdded (gt metricsAdded.length 0) (array-contains metricsAdded (concat element.kind ":" element.id))) }}
+              <div class="actions">
+                {{malartu-badge text="Grouped"}}
+              </div>
+            {{/if}}
           {{/if}}
           {{element.name}}
         </a>
@@ -50,9 +59,9 @@
           <a href="#" class="element custom" {{action "stepToMetric" element}}>
             {{element.name}}
             <div class="actions">
-              <a href="#" {{action "startEditor" element bubbles=false}} style="color: {{user.theme.html.primary}}">{{fa-icon "pencil-alt"}}</a>
+              <a href="#" {{action "startEditor" element bubbles=false}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "pencil-alt"}}</a>
               {{#if (eq step.name "Custom Metric")}}
-                <a href="#" {{action "copyMetric" element bubbles=false}} style="color: {{user.theme.html.primary}}">{{fa-icon "copy"}}</a>
+                <a href="#" {{action "copyMetric" element bubbles=false}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "copy"}}</a>
               {{/if}}
               <a href="#" {{action "deleteMetric" element bubbles=false}} class="in-orange">{{fa-icon "trash"}}</a>
             </div>
@@ -82,7 +91,7 @@
         <!-- else -->
         <a href="#" class="element {{element.type}}" {{action "stepTo" element}}>
           {{#if (eq element.type "block")}}
-            <div class="icon" style="color: {{user.theme.html.primary}}">{{fa-icon element.icon}}</div>
+            <div class="icon" style="color: {{{user.theme.html.primary}}}">{{fa-icon element.icon}}</div>
           {{else if (eq element.type "dropdown")}}
             {{fa-icon "angle-double-right"}}&nbsp;
           {{/if}}

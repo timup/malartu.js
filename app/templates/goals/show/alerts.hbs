@@ -1,0 +1,83 @@
+{{#malartu-modal 
+  title="Manage alerts"
+  onClose=(action "closeModal")
+  open=modalOpen
+  secondaryActions=(array 
+    (hash
+      text="Back"
+      onAction=(action "closeModal")
+    )
+  )
+  as |modal|
+}}
+  {{#modal.section}}
+    {{#malartu-form-layout as |formLayout|}}
+      {{malartu-text-field 
+        label="Name"
+        value=newAlertName
+        onChange=(action (mut newAlertName))
+      }}
+      {{#formLayout.group}}
+          {{#malartu-stack alignment="trailing" distribution="equalSpacing" as |stack|}}
+          
+          {{#stack.item
+            fill=true
+          }}
+            {{malartu-select 
+              label="Type" 
+              options=(array
+                (hash
+                  label="Email"
+                  value="email"
+                )
+                (hash
+                  label="Slack"
+                  value="slack"
+                )
+                (hash
+                  label="SMS"
+                  value="sms"
+                )
+              )
+              value=newAlertDestination
+              onChange=(action (mut newAlertDestination))
+            }}
+          {{/stack.item}}
+          {{#stack.item
+            fill=true
+          }}
+            {{malartu-text-field 
+              label=(if (eq newAlertDestination "email") "Address" (if (eq newAlertDestination "slack") "Webhook Address" "Phone Number")) 
+              value=newAlertIdentifier
+              onChange=(action (mut newAlertIdentifier))
+            }}
+          {{/stack.item}}
+          {{malartu-button
+            loading=addButtonLoading
+            primary=true 
+            text="Add alert" 
+            onClick=(action "addAlert")
+          }}
+        {{/malartu-stack}}
+      {{/formLayout.group}}
+    {{/malartu-form-layout}}
+  {{/modal.section}}
+
+  {{malartu-resource-list
+    resourceName=(hash
+      singular="alert"
+      plural="alerts"
+    )
+    items=model.goal.value.alerts
+    itemComponent="malartu-resource-list/items/alert"
+    loading=model.alerts.isRunning
+    selectedItems=selectedItems
+    onSelectionChange=(action (mut selectedItems))
+    promotedBulkActions=(array
+      (hash
+        content=(if (eq selectedItems.length 1) "Delete alert" "Delete alerts")
+        onAction=(action "deleteAlerts")
+      )
+    )
+  }}
+{{/malartu-modal}}

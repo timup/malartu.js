@@ -114,21 +114,23 @@ export default Component.extend({
       datasets.pushObject(set);
 
       if (row.nextTo && data.nextTo) {
-        var name = row.nextTo.name;
-        if (row.nextTo.budget) {
-          name += " Budget";
+        for (var j = 0; j < row.nextTo.length; j++) {
+          var nextTo = row.nextTo[j];
+
+          var name = nextTo.name;
+          if (nextTo.budget) { name += " Budget"; }
+          var nextToChart = {
+            label: name,
+            type: chart.chartJSType(row, chart.get("object")) || type,
+            data: data.values.map(function(v) { return v.nextTo[j]; }),
+            backgroundColor: colors[colorInt].replace(", 1)", ", 0.6)"),
+            borderColor: colors[colorInt].replace(", 1)", ", 0.6)"),
+            dates: data.values.map(function(v) { return v.nextToDate[j]; }), // Used in the callback for correct date
+            showLine: true
+          };
+          this.changeFor(chart, row, nextToChart);
+          datasets.pushObject(nextToChart);
         }
-        var nextTo = {
-          label: name,
-          type: chart.chartJSType(row, chart.get("object")) || type,
-          data: data.values.mapBy("nextTo"),
-          backgroundColor: colors[colorInt].replace(", 1)", ", 0.6)"),
-          borderColor: colors[colorInt].replace(", 1)", ", 0.6)"),
-          dates: data.values.mapBy("nextToDate"), // Used in the callback for correct date
-          showLine: true
-        };
-        this.changeFor(chart, row, nextTo);
-        datasets.pushObject(nextTo);
       }
     }
     var labels = chart.get("objectData.dates");
@@ -229,7 +231,6 @@ export default Component.extend({
   },
 
   dataLabelOptions() {
-    let self = this;
     return {
       align: "end",
       anchor: "end",
@@ -244,7 +245,7 @@ export default Component.extend({
         return value !== 0; // display labels for all but 0 values
       },
       font: {
-        size: 10
+        size: this.print ? 20 : 10
       },
       padding: 2
     };
@@ -305,7 +306,7 @@ export default Component.extend({
           clamp: !this.object.beginAtZero,
           color: "#666",
           font: {
-            size: 12
+            size: this.print ? 24 : 12
           },
           formatter: function(value, context) {
             return truncateString(context.dataset.label, 20);
@@ -330,7 +331,7 @@ export default Component.extend({
           clamp: !self.object.beginAtZero,
           color: "#666",
           font: {
-            size: 11
+            size: this.print ? 22 : 11
           },
           formatter: function(value, context) {
             return self.dateDisplay.dateFor(
@@ -407,10 +408,10 @@ export default Component.extend({
         display: this.chartDisplayLegend(),
         position: "top",
         labels: {
-          fontSize: 10,
-          padding: 5,
+          fontSize: this.print ? 20 : 10,
+          padding: this.print ? 10 : 5,
           usePointStyle: true,
-          boxWidth: 4
+          boxWidth: this.print ? 8 : 4
         }
       },
       scales: {
@@ -425,6 +426,7 @@ export default Component.extend({
             ticks: {
               beginAtZero: chart.get("object.beginAtZero") == true,
               display: type != "pie",
+              fontSize: this.print ? 24 : 12,
               suggestedMax: this.objectMaxValue * 1.1,
               userCallback: xAxesCallback
             }
@@ -436,6 +438,7 @@ export default Component.extend({
             stacked: type == "stacked",
             ticks: {
               beginAtZero: chart.get("object.beginAtZero") == true,
+              fontSize: this.print ? 24 : 12,
               suggestedMax: this.objectMaxValue * 1.1,
               userCallback: yAxesCallback
             }

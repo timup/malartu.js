@@ -1,0 +1,46 @@
+.Malartu-Carousel {
+  
+  .swiper-container {
+
+    .swiper-wrapper {
+      padding-bottom: spacing(extra-loose);
+
+      .swiper-slide {
+        padding: 0 1.5 * spacing(extra-loose) spacing();
+      }
+    }
+
+    .swiper-pagination {
+      .swiper-pagination-bullet {
+        background-color: color(ink, light);
+      }
+    }
+  }
+
+  .Malartu-Carousel--Button__next,
+  .Malartu-Carousel--Button__previous {
+    margin-top: rem(44px) / 2;
+    position: absolute;
+    top: 50%;
+
+    .Malartu-Icon {
+      height: rem(30px);
+      width: rem(30px);
+    }
+  }
+
+  .Malartu-Carousel--Button__next {
+    right: 0;
+    margin-right: spacing();
+  }
+
+  .Malartu-Carousel--Button__previous {
+    left: 0;
+    margin-left: spacing();
+  }
+
+  .Malartu-Carousel--Slide-Title {
+    margin-bottom: spacing(tight);
+  }
+
+}

@@ -5,6 +5,7 @@ import { observer } from "@ember/object";
 export default Component.extend({
   ajax: service(),
   router: service(),
+  url: service(),
   user: service(),
   bar: "schedule",
   loading: true,
@@ -16,6 +17,16 @@ export default Component.extend({
   actions: {
     closeModal() {
       this.set("showingRequestModal", false);
+    },
+    moveToSchedule(uid) {
+      var params = "";
+      if(this.url.pop && this.url.pop.length > 0){
+        params = "?pop="+this.url.pop;
+      }
+      this.router.transitionTo("/schedules/"+uid+params);
+    },
+    setParam(key, value) {
+      this.url.setParam(key, value);
     },
     showRequestModal() {
       this.set("showingRequestModal", true);
@@ -60,7 +71,7 @@ export default Component.extend({
             timeframes: ["daily"],
             uid: "shopify",
             active: false,
-            integrated: false
+            integrated: true
           }
         ],
         Financial: [
@@ -88,10 +99,10 @@ export default Component.extend({
             category: "financial",
             description: "Connect financial data from Square.",
             name: "Square",
-            timeframes: ["monthly", "daily"],
+            timeframes: ["daily"],
             uid: "square",
             active: false,
-            integrated: false
+            integrated: true
           },
           {
             category: "financial",
@@ -175,10 +186,10 @@ export default Component.extend({
             category: "marketing",
             description: "Connect email marketing data from Mailchimp.",
             name: "Mailchimp",
-            timeframes: ["monthly", "daily", "quarterly"],
+            timeframes: ["daily"],
             uid: "mailchimp",
             active: false,
-            integrated: false
+            integrated: true
           },
           {
             category: "marketing",
@@ -194,12 +205,42 @@ export default Component.extend({
           {
             category: "operational",
             description:
+              "Connect business management data from ClubReady.",
+            name: "ClubReady",
+            timeframes: ["monthly"],
+            uid: "club_ready",
+            active: false,
+            integrated: true
+          },
+          {
+            category: "operational",
+            description:
               "Connect time tracking, invoice, and expense data from Harvest.",
             name: "Harvest",
             timeframes: ["monthly"],
             uid: "harvest",
             active: false,
             integrated: true
+          },
+          {
+            category: "operational",
+            description:
+              "Connect sales and marketing data from Hubspot.",
+            name: "Hubspot",
+            timeframes: ["daily"],
+            uid: "hubspot",
+            active: false,
+            integrated: true
+          },
+          {
+            category: "operational",
+            description:
+              "Connect business management data from MINDBODY.",
+            name: "MINDBODY",
+            timeframes: ["daily"],
+            uid: "mindbody",
+            active: false,
+            integrated: false
           },
           {
             category: "financial",

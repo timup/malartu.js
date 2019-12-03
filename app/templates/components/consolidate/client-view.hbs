@@ -25,14 +25,14 @@
 {{/if}}
 
 <div class="clientView">
-  <div class="schedule mode-{{mode}}" style="background-color: {{user.theme.html.primary}}">
+  <div class="schedule mode-{{mode}}" style="background-color: {{{user.theme.html.primary}}}">
     {{#if schedule}}
-      {{#link-to "schedules/show" schedule.integration (query-params filter=(concat "client_id=" client.id))}}
+      <a href="#" {{action "switchAndGoto" client (concat "/schedules/" schedule.integration)}}>
         <img src="{{asset-helper integration=schedule.integration}}" alt="">
         <div class="">{{client.name}}</div>
-      {{/link-to}}
+      </a>
     {{else}}
-      {{#link-to "schedules" (query-params filter=(concat "client_id=" client.id))}}Add Schedule{{/link-to}}
+      <a href="#" class="addSchedule" {{action "switchAndGoto" client "schedules"}}>Add Schedule</a>
       <div class="">{{client.name}}</div>
     {{/if}}
   </div>
@@ -40,7 +40,7 @@
     {{#if (gt unmapped.length 0)}}
       {{fa-icon "stop-circle" class="in-orange"}} {{unmapped.length}} unmapped metrics
       {{#if (and (eq editingClient.id client.id) showUnmapped)}}
-        <a class="editingIndicator" {{action "stopUnmapped" null bubbles=false}} style="color: {{user.theme.html.primary}}">
+        <a class="editingIndicator" {{action "stopUnmapped" null bubbles=false}} style="color: {{{user.theme.html.primary}}}">
           {{fa-icon "check-circle"}}
         </a>
       {{/if}}

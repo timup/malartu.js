@@ -4,16 +4,18 @@ import { observer } from '@ember/object';
 
 export default Component.extend({
   ajax: service(),
+  spacer: service(),
   toast: service(),
   user: service(),
   naming: false,
-  editing: [],
   sectionEditing: null,
   steps: [{name: "Data", url: "/i2/dashboard/elements/data?filter=By Datasource,User Defined Metric"}],
   didInsertElement: function() {
     this.fetchSections();
   },
   clientChange: observer("user.filter", function() {
+    this.set("sectionEditing", null);
+    this.spacer.setHeight();
     this.fetchSections();
   }),
   fetchSections: function() {

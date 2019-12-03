@@ -1,0 +1,55 @@
+{{#malartu-resource-list/item
+  itemId=item.id
+  accessibilityLabel=accessibilityLabel
+  onClick=(action (mut dummy))
+  media=(component
+    "malartu-avatar"
+    size="small"
+    name=item.name
+    initials=(if userName
+      (first-letter-helper userName)
+      (first-letter-helper item.email)
+    )
+  )
+}}
+  {{#malartu-stack
+    alignment="leading"
+    distribution="equalSpacing"
+    as |stack|
+  }}
+    {{#stack.item}}
+      {{malartu-heading text=(if userName userName item.email) tagName="h3"}}
+      {{malartu-caption text=item.email}}
+    {{/stack.item}}
+
+    {{#stack.item}}
+      {{#malartu-stack 
+        alignment="center"
+      }}
+        {{malartu-button
+          icon="delete_major_monotone"
+          plain=true
+          onClick=(action "delete")
+        }}
+        {{malartu-select
+          options=(array
+            (hash
+              label="Read"
+              value="read"
+            )
+            (hash
+              label="Write"
+              value="write"
+            )
+            (hash
+              label="Admin"
+              value="admin"
+            )
+          )
+          onChange=(action "handleUpdatePermission")
+          value=item.view
+        }}
+      {{/malartu-stack}}
+    {{/stack.item}}
+  {{/malartu-stack}}
+{{/malartu-resource-list/item}}

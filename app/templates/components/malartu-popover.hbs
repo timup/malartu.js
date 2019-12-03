@@ -1,8 +1,11 @@
 {{#basic-dropdown
   verticalPosition=verticalPosition
-  horizontalPosition="auto-right"
+  horizontalPosition=horizontalPosition
+  matchTriggerWidth=matchTriggerWidth
   onOpen=(action "onOpen")
   onClose=(action onClose)
+  disabled=disabled
+  registerAPI=registerAPI
   as |dd|
 }}
   {{yield
@@ -15,6 +18,8 @@
         sectioned=sectioned
         fullWidth=fullWidth
         fullHeight=fullHeight
+        contentClass=contentClass
+        wrapperClass=wrapperClass
       )
       open=(action dd.actions.open)
       close=(action dd.actions.close)

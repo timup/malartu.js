@@ -1,0 +1,90 @@
+<div class="Malartu-Goals">
+  {{#malartu-page
+    title="Alerts & Goals"
+    separator=true
+    breadcrumbs=(if from (array 
+      (hash
+        content="Back to dashboard"
+        onAction=(action "backToDashboard" from)
+      )
+    ))
+    secondaryActions=(array
+      (hash
+        icon="clock_minor"
+        text="Alert schedule"
+        onAction=(transition-to "goals.alerts/schedule")
+        disabled=true
+      )
+    )
+  }}
+    {{#malartu-layout as |layout|}}
+      {{#if (and addedMetricWarnings showWarningBanner)}}
+        {{#layout.section}}
+          {{#malartu-banner 
+            title="There was an issue adding goals:" 
+            status="warning"
+          }}
+            {{#malartu-list type="bullet" as |list|}}
+              {{#each addedMetricWarnings as |warning|}}
+                {{list.item text=warning}}
+              {{/each}}
+            {{/malartu-list}}
+          {{/malartu-banner}}
+        {{/layout.section}}
+      {{/if}}
+      
+
+      {{#layout.section}}
+        {{#if (or model.goals.isRunning model.goals.value)}}
+          {{#malartu-card}}
+            {{malartu-resource-list
+              resourceName=(hash
+                singular="goal"
+                plural="goals"
+              )
+              items=model.goals.value
+              itemComponent=(component 
+                "malartu-resource-list/items/goal"
+                alerts=alerts
+              )
+              loading=model.goals.isRunning
+              promotedBulkActions=(array
+                (hash
+                  content=(if (eq selectedItems.length 1) "Delete goal" "Delete goals")
+                  onAction=(action "deleteGoals")
+                  disabled=(if (lt selectedItems.length 1) true)
+                )
+              )
+              shortcutAction=(action "editGoal")
+              selectedItems=selectedItems
+              onSelectionChange=(action (mut selectedItems))
+            }}
+          {{/malartu-card}}
+        {{else}}
+          {{malartu-empty-state
+            heading="Set goals to track progress"
+            image=emptyGoalsImage
+            text="Goals can be created for any metric, with automated alerts to keep you up to date"
+            action=(hash
+              text="Learn more"
+              url="https://www.malartu.co/university"
+              external=true
+            )
+          }}
+        {{/if}}
+
+        {{#malartu-footer-help}}
+          Learn how to create new goals in the 
+          {{malartu-button 
+            text="Malartu University" 
+            url="https://www.malartu.co/university"
+            external=true
+            plain=true
+          }}
+        {{/malartu-footer-help}}
+      {{/layout.section}}
+    {{/malartu-layout}}
+  {{/malartu-page}}
+  {{outlet}}
+</div>
+

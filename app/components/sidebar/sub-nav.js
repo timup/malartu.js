@@ -1,25 +1,33 @@
 import Component from "@ember/component";
 import { inject as service } from "@ember/service";
+import { computed } from '@ember/object';
+import config from 'malartu-frontend/config/environment';
 
 export default Component.extend({
   ajax: service(),
   dashboards: service(),
   router: service(),
+  url: service(),
   user: service(),
 
   dataMenuOpen: false,
   settingsMenuOpen: false,
   templatesMenuOpen: false,
+  environment: computed(function() {
+    return config.APP.environment;
+  }),
 
   actions: {
-    createDashboard: function() {
+    createDashboard: function(forecast = false) {
       this.get("ajax")
-        .post("/i2/dashboards")
+        .post("/i2/dashboards", {forecast: forecast})
         .then(
           response => {
             this.get("dashboards").add(response.dashboard);
+            var route = "dashboard";
+            if(forecast) { route = "forecasts"; }
             this.get("router").transitionTo(
-              "dashboard/show",
+              route + "/show",
               response.dashboard.sid
             );
           },
@@ -31,6 +39,10 @@ export default Component.extend({
     handleDataClick(event) {
       this.rotateIcon(event.target);
       this.toggleProperty("dataMenuOpen");
+    },
+    handleMetricsClick(event) {
+      this.rotateIcon(event.target);
+      this.toggleProperty("metricMenuOpen");
     },
     handleSettingsClick(event) {
       this.rotateIcon(event.target);

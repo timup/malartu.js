@@ -1,5 +1,6 @@
 @import "components/ActionList";
 @import "components/Avatar";
+@import "components/Autocomplete";
 @import "components/Backdrop";
 @import "components/Badge";
 @import "components/Banner";
@@ -7,8 +8,9 @@
 @import "components/ButtonGroup";
 @import "components/Breadcrumbs";
 @import "components/CalloutCard";
-@import "components/Card";
 @import "components/Caption";
+@import "components/Card";
+@import "components/Carousel";
 @import "components/Checkbox";
 @import "components/Choice";
 @import "components/Connected";
@@ -29,6 +31,7 @@
 @import "components/List";
 @import "components/Modal";
 @import "components/OptionList";
+@import "components/ObjectPicker";
 @import "components/Page";
 @import "components/PageActions";
 @import "components/Popover";
@@ -36,6 +39,7 @@
 @import "components/RadioButton";
 @import "components/ResourceList";
 @import "components/Select";
+@import "components/Sheet";
 @import "components/SkeletonBodyText";
 @import "components/SkeletonDisplayText";
 @import "components/SkeletonPage";
@@ -49,4 +53,5 @@
 @import "components/TextStyle";
 @import "components/Thumbnail";
 @import "components/Tooltip";
+@import "components/Video";
 @import "components/VisuallyHidden";

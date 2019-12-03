@@ -32,7 +32,7 @@
         box-shadow: $mdepth-4;
         border: 1px solid $lightgray;
         border-radius: $borderRadius;
-        z-index: $zindex3;
+        z-index: $zindex4;
         padding: 10px 15px;
         overflow-x: auto;
         .title {
@@ -65,7 +65,8 @@
       border: 1px solid $lightgray;
       text-align: center;
       color: white;
-      a { color: white; }
+      a { color: white; height: 44px; display: block; }
+      a.addSchedule, a.addClient { padding: 15px 0px; font-size: 16px;}
       &.mode-grouping{
         // margin-bottom: 41px;
       }
@@ -87,7 +88,9 @@
     }
     .metrics {
       vertical-align: top;
-      .metric{        display: block;
+      .metric{
+        display: block;
+        overflow: visible;
         .name{
           border: 1px solid $lightgray;
           height: 30px;
@@ -117,7 +120,7 @@
         position: relative;
         .groupCheckbox {
           position: absolute;
-          left: -25px;
+          left: 0px;
           top: 5px;
           width: 15px;
           height: 15px;
@@ -149,6 +152,13 @@
       height: 30px;
       line-height: 30px;
       display: block;
+    }
+  }
+  .chartOfAccounts.mode-grouping {
+    .metrics {
+      .metric {
+        padding-left: 25px;
+      }
     }
   }
 }

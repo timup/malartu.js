@@ -11,6 +11,7 @@ export default Service.extend({
   loggedIn: false,
   loaded: false,
   filter: null,
+  clientId: null,
   notifications: 0,
   initializeFromCookie: function() {
     this.setKeys(this.fetchCookie('malartuToken'), this.fetchCookie('malartuSecret'));
@@ -50,9 +51,12 @@ export default Service.extend({
     this.set("notifications", this.get("notifications") + value);
   },
   userAttrs: function(resp) {
-    console.log(resp);
+    if(config.APP.environment == "development") { console.log(resp); }
     this.set("account", resp.account);
-    this.set("accounts", resp.accounts);
+    // Don't reset accounts unless needed
+    if(JSON.stringify(this.accounts || []) != JSON.stringify(resp.accounts)) {
+      this.set("accounts", resp.accounts);
+    }
     this.set("user", resp.user);
     this.set("email", resp.account);
     this.set("customer", resp.customer);
@@ -99,8 +103,11 @@ export default Service.extend({
     this.get("ajax").set("filter", filter);
     this.set("filter", filter);
     if(filter){
+      let clientId = filter.replace("client_id=", "");
+      this.set("clientId", clientId);
       document.cookie = "accountFilter="+btoa(filter)+"; path=/;";
     }else{
+      this.set("clientId", null);
       this.deleteCookie("accountFilter");
     }
     this.setUser();
@@ -110,6 +117,8 @@ export default Service.extend({
     var filter = this.fetchCookie("accountFilter");
     if(filter) {
       this.set("filter", filter);
+      let clientId = filter.replace("client_id=", "");
+      this.set("clientId", clientId);
       this.get("ajax").set("filter", filter);
     }
   },

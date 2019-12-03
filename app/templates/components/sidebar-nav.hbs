@@ -1,24 +1,56 @@
 {{#if user.loggedIn}}
-
-    <div class="sidebarNav" style="background-color: {{user.theme.html.primary}}">
-      <a href="#" class="accountIcon {{if (eq user.filter null) "active"}}" {{action "setAccountFilter" null}}>
+  <div class="sidebarNav" style="background-color: {{{user.theme.html.primary}}}">
+    {{#if user.customer.id}}
+      <a href="#" class="accountIcon tooltip right {{if (eq user.filter null) "active"}}" {{action "setAccountFilter" null}} id="mainAccount">
         {{first-letter-helper user.customer.name}}
+        {{#if (eq url.pop "advisorAccount")}}
+          {{shepherd-js step=(hash
+              id='example-step'
+              text='⚙️ This is your advisor account, you will manage all admin tasks here.'
+              attachTo=(hash
+                element='#mainAccount'
+                on='right'
+              )
+              next=(hash
+                  text="Next"
+              )
+            )
+            onNext=(action "setPop" "goToClient" bubbles=false)
+          }}
+        {{/if}}
       </a>
+    {{/if}}
 
+    <div id="clientAccounts">
       {{#each user.accounts as |account i|}}
-        <a href="#" class="accountIcon tooltip hover right {{if (eq user.filter (concat "client_id=" account.id)) "active" "nonActive"}}" {{action "setAccountFilter" (concat "client_id=" account.id)}} style="background-color: {{get user.theme.rgb.charts (math-helper (math-helper i 1 operator='+') user.theme.rgb.charts.length operator='%')}}">
+        <a href="#" class="accountIcon tooltip hover right {{if (eq user.filter (concat "client_id=" account.id)) "active" "nonActive"}}" {{action "setAccountFilter" (concat "client_id=" account.id)}} style="background-color: {{{get user.theme.rgb.charts (math-helper (math-helper i 1 operator='+') user.theme.rgb.charts.length operator='%')}}}">
           {{first-letter-helper account.name}}
-          <img src="{{account.logo}}" alt="">
+          {{malartu-url-image url=account.logo}}
           <div class="tip">{{account.name}}</div>
+
+          {{#if (and (eq i 0) (eq url.pop "goToClient"))}}
+            {{shepherd-js step=(hash
+                id='example-step'
+                text='<div>👷‍♀️ <b>These are your client accounts. </b></div> <div>Select a client icon to navigate to each account. </div> <div><b>Go ahead, select an account</b></div>'
+                attachTo=(hash
+                  element='#clientAccounts'
+                  on='right'
+                )
+              )
+            }}
+          {{/if}}
         </a>
       {{/each}}
     </div>
+  </div>
 
+  {{#if (eq windowView.sidebarSubNav "open")}}
     {{sidebar/sub-nav section=subSection}}
+  {{/if}}
 
     {{!-- <div class="Malartu-SideNav__MobileToggle {{if (eq sideNav "open") "open" "closed"}}" onclick={{action "toggleMobileNav"}}> --}}
-      {{malartu-button 
-        plain=true 
+      {{malartu-button
+        plain=true
         icon=(if (eq sideNav "open") "mobile-cancel_major_monotone" "mobile-hamburger_major_monotone")
         class=(concat "Malartu-SideNav__MobileToggle " (if (eq sideNav "open") "open" "closed"))
         onClick=(action "toggleMobileNav")
@@ -27,7 +59,7 @@
     {{!-- </div> --}}
 
 {{else}}
-  <div class="sidebarNav cartoon" style={{if user.theme.html.primary (concat "background-color:" user.theme.html.primary)}}>
+  <div class="sidebarNav cartoon" style={{{if user.theme.html.primary (concat "background-color:" user.theme.html.primary)}}}>
   </div>
   {{#if (eq windowView.sidebarSubNav "open")}}
     <div class="sidebarSubNav cartoon">

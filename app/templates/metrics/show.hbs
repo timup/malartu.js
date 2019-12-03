@@ -1,0 +1,34 @@
+{{#malartu-page
+  title=(if (eq model.type "custom") "Custom Metric" "User-Defined Metrics")
+  fullWidth=true
+}}
+  {{#malartu-card
+    sectioned=true
+  }}
+    <div class="addObjectsScrollable">
+      {{#if (eq model.type "custom")}}
+        {{dashboard/add-object
+          standalone=true
+          steps=(array
+            (hash
+              name="Custom Metric"
+              type="block"
+              url="/i2/custom_metrics"
+            )
+          )
+        }}
+      {{else if (eq model.type "user_defined")}}
+        {{dashboard/add-object
+          standalone=true
+          steps=(array
+            (hash
+              name="User Defined Metric"
+              type="block"
+              url="/i2/user_defined_metrics"
+            )
+          )
+        }}
+      {{/if}}
+    </div>
+  {{/malartu-card}}
+{{/malartu-page}}

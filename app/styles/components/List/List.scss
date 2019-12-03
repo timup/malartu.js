@@ -25,3 +25,15 @@
     margin-top: spacing(tight);
   }
 }
+
+.Malartu-List--typeIcon {
+  padding-left: spacing(extra-loose);
+  position: relative;
+  .Malartu-List__Item {
+    margin-bottom: spacing(loose);
+    .Malartu-Icon {
+      position: absolute;
+      left: 0;
+    }
+  }
+}

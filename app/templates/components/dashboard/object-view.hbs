@@ -3,7 +3,7 @@
 {{/if}}
 <div class="malartuObject {{object.kind}} mode-{{mode}} size-{{object.size}} {{if (eq editingObject.id objectId) 'editingObject'}}" id="{{objectId}}" data-id={{objectId}}>
   {{#if (eq mode "edit")}}
-    <a href="#" class="edit" style="color: {{user.theme.html.primary}}" {{action "editObject" objectId}}>{{fa-icon "pencil-alt"}}</a>
+    <a href="#" class="edit" style="color: {{{user.theme.html.primary}}}" {{action "editObject" objectId}}>{{fa-icon "pencil-alt"}}</a>
   {{/if}}
   {{#if (not-eq object.kind "text")}}
 
@@ -22,10 +22,19 @@
 
     {{#if (gt object.rows.length 0)}}
       {{!show when data is loaded or a sheet without cells}}
-      {{#if (or data (and (eq object.kind "sheet") (eq object.cells.length 0)))}}
-        {{#if (eq object.kind "sheet")}}
+      {{#if (or data (and (eq object.kind "sheet") (eq object.cells.length 0)) (eq object.kind "table"))}}
+        {{#if forecast}}
+          {{dashboard/object/table-view
+            forecast=true
+            dashboard=dashboard
+            object=object
+            objectData=data
+            editRowFormula=(action "editRowFormula")
+            getMetrics=(action "getMetrics")
+          }}
+        {{else if (eq object.kind "sheet")}}
           {{!Sheets can load to be able to add cells}}
-          {{dashboard/object/sheet-view object=object objectData=data mode=mode editingCell=editingCell editCell=(action "editCell")}}
+          {{dashboard/object/sheet-view dashboard=dashboard object=object objectData=data mode=mode editingCell=editingCell editCell=(action "editCell")}}
         {{else if (eq object.kind "table")}}
           {{dashboard/object/table-view object=object objectData=data}}
         {{else if (or (eq object.kind "bar") (eq object.kind "line") (eq object.kind "stacked") (eq object.kind "pie") (eq object.kind "scatter"))}}
@@ -43,7 +52,19 @@
         {{animations/malartu-u}}
       {{/if}}
     {{else}}
-      No Rows added
+      {{dashboard/object/empty-object
+        kind=object.kind
+        onAction=(action "editObject" objectId)
+        text=(if (eq object.kind "sheet")
+          "A classic spreadsheet. Unlike tables, where the columns represent a date, a sheet gives you full control over the column display."
+          "A table is best used for displaying metric data in a time series. Tables can be visualized as bar, line, or pie charts as well as a traditional table format."
+        )
+        editing=(eq mode "edit")
+        image=(if (eq object.kind "sheet")
+          "/assets/images/empty-state/empty-squares.svg"
+          "/assets/images/empty-state/empty-rectangles.svg"
+        )
+      }}
     {{/if}}
 
   {{else}}
@@ -64,24 +85,39 @@
   {{else}}
     {{#if (and (not-eq object.kind "text") (not-eq print true))}}
       <div class="info">
-        <a href="#" {{action "toggleInfo"}}>
-          <span class="fa-layers fa-lg">
-            <FaIcon @icon="circle" @prefix="far"/>
-            <FaIcon @icon="info" @transform="shrink-6"/>
-          </span>
-        </a>
-        {{#if showInfo}}
-          <div class="infoList">
+        {{#malartu-popover
+          fullWidth=true
+          as |popover|
+        }}
+          {{#popover.activator}}
+            {{malartu-button
+              icon="horizontal-dots_minor"
+              plain=true
+              size="slim"
+              onClick=(action "toggleInfo")
+            }}
+          {{/popover.activator}}
+
+          {{#popover.content}}
             {{malartu-action-list
-              items=(array
-                (hash
-                  text="Export to CSV"
-                  onAction=(action "export")
+              items=(if (not-eq object.kind "sheet")
+                (array
+                  (hash
+                    text="Export to CSV"
+                    onAction=(action "export")
+                  )
+                )
+                (array
+                  (hash
+                    text="Export to CSV"
+                    onAction=(action "export")
+                  )
                 )
               )
+              onActionAnyItem=(action popover.close)
             }}
-          </div>
-        {{/if}}
+          {{/popover.content}}
+        {{/malartu-popover}}
       </div>
     {{/if}}
   {{/if}}

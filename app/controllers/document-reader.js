@@ -16,6 +16,14 @@ export default Controller.extend({
     ".csv,\
     text/csv,\
     application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,\
+    .png,\
+    image/png,\
+    .jpg,\
+    image/jpg,\
+    .jpeg,\
+    image/jpeg,\
+    .pdf,\
+    application/pdf,\
     application/vnd.ms-excel,",
 
   files: "",

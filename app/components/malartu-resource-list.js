@@ -1,23 +1,23 @@
-import Component from '@ember/component';
-import { computed, get } from '@ember/object';
-import { guidFor } from '@ember/object/internals';
-import { gt } from '@ember/object/computed';
-import { htmlSafe } from '@ember/string';
-import { assert } from '@ember/debug';
-import ContextBoundEventListenersMixin from 'ember-lifeline/mixins/dom';
-import ContextBoundTasksMixin from 'ember-lifeline/mixins/run';
-import createContext from 'ember-context';
-import layout from '../templates/components/malartu-resource-list';
-import { computedIdVariation } from '../utils/id';
+import Component from "@ember/component";
+import { computed, get } from "@ember/object";
+import { guidFor } from "@ember/object/internals";
+import { gt } from "@ember/object/computed";
+import { htmlSafe } from "@ember/string";
+import { assert } from "@ember/debug";
+import ContextBoundEventListenersMixin from "ember-lifeline/mixins/dom";
+import ContextBoundTasksMixin from "ember-lifeline/mixins/run";
+import createContext from "ember-context";
+import layout from "../templates/components/malartu-resource-list";
+import { computedIdVariation } from "../utils/id";
 
-export const SELECT_ALL_ITEMS = 'All';
+export const SELECT_ALL_ITEMS = "All";
 
 export const context = createContext({
   selectMode: false,
   resourceName: {
-    singular: 'item',
-    plural: 'items',
-  },
+    singular: "item",
+    plural: "items"
+  }
 });
 
 const SMALL_SCREEN_WIDTH = 458;
@@ -32,7 +32,7 @@ export default Component.extend(
   ContextBoundEventListenersMixin,
   ContextBoundTasksMixin,
   {
-    tagName: '',
+    tagName: "",
 
     layout,
 
@@ -276,9 +276,9 @@ export default Component.extend(
      */
     previousSelectedItems: null,
 
-    itemsExist: gt('items.length', 0).readOnly(),
+    itemsExist: gt("items.length", 0).readOnly(),
 
-    selectId: computedIdVariation('id', 'Select').readOnly(),
+    selectId: computedIdVariation("id", "Select").readOnly(),
 
     /**
      * ID used to identify our wrapper element from other instances
@@ -290,8 +290,8 @@ export default Component.extend(
     /**
      * List of item/id tuples needed for rendering items
      */
-    itemsWithId: computed('items.[]', 'idForItem', function() {
-      let { items, idForItem } = this.getProperties('items', 'idForItem');
+    itemsWithId: computed("items.[]", "idForItem", function() {
+      let { items, idForItem } = this.getProperties("items", "idForItem");
       items = items || [];
       idForItem = idForItem || defaultIdForItem;
 
@@ -305,14 +305,14 @@ export default Component.extend(
     }).readOnly(),
 
     needsHeader: computed(
-      'selectable',
-      'sortOptions.length',
-      'alternateTool',
+      "selectable",
+      "sortOptions.length",
+      "alternateTool",
       function() {
         let { selectable, sortOptions, alternateTool } = this.getProperties(
-          'selectable',
-          'sortOptions',
-          'alternateTool'
+          "selectable",
+          "sortOptions",
+          "alternateTool"
         );
         return (
           selectable || (sortOptions && sortOptions.length > 0) || alternateTool
@@ -321,12 +321,12 @@ export default Component.extend(
     ).readOnly(),
 
     selectable: computed(
-      'promotedBulkActions.length',
-      'bulkActions.length',
+      "promotedBulkActions.length",
+      "bulkActions.length",
       function() {
         let { promotedBulkActions, bulkActions } = this.getProperties(
-          'promotedBulkActions',
-          'bulkActions'
+          "promotedBulkActions",
+          "bulkActions"
         );
         return Boolean(
           (promotedBulkActions && promotedBulkActions.length > 0) ||
@@ -336,14 +336,14 @@ export default Component.extend(
     ).readOnly(),
 
     bulkSelectState: computed(
-      'selectedItems.length',
-      'items.length',
+      "selectedItems.length",
+      "items.length",
       function() {
         let { selectedItems, items } = this.getProperties(
-          'selectedItems',
-          'items'
+          "selectedItems",
+          "items"
         );
-        let selectState = 'indeterminate';
+        let selectState = "indeterminate";
         if (
           !selectedItems ||
           (Array.isArray(selectedItems) && selectedItems.length === 0)
@@ -361,22 +361,22 @@ export default Component.extend(
     ).readOnly(),
 
     headerTitle: computed(
-      'resourceName.{singular,plural}',
-      'items.length',
-      'loading',
+      "resourceName.{singular,plural}",
+      "items.length",
+      "loading",
       function() {
         let { resourceName, items, loading } = this.getProperties(
-          'resourceName',
-          'items',
-          'loading'
+          "resourceName",
+          "items",
+          "loading"
         );
-        resourceName = resourceName || this.get('defaultResourceName');
+        resourceName = resourceName || this.get("defaultResourceName");
 
         let itemsCount = items.length;
         let resource =
           itemsCount === 1 && !loading
-            ? get(resourceName, 'singular')
-            : get(resourceName, 'plural');
+            ? get(resourceName, "singular")
+            : get(resourceName, "plural");
 
         return loading
           ? `Loading ${resource}`
@@ -385,12 +385,12 @@ export default Component.extend(
     ).readOnly(),
 
     bulkActionsLabel: computed(
-      'selectedItems.length',
-      'items.length',
+      "selectedItems.length",
+      "items.length",
       function() {
         let { selectedItems, items } = this.getProperties(
-          'selectedItems',
-          'items'
+          "selectedItems",
+          "items"
         );
         selectedItems = selectedItems || [];
 
@@ -404,16 +404,16 @@ export default Component.extend(
     ).readOnly(),
 
     bulkActionsAccessibilityLabel: computed(
-      'resourceName.{singular,plural}',
-      'selectedItems.length',
-      'items.length',
+      "resourceName.{singular,plural}",
+      "selectedItems.length",
+      "items.length",
       function() {
         let { resourceName, selectedItems, items } = this.getProperties(
-          'resourceName',
-          'selectedItems',
-          'items'
+          "resourceName",
+          "selectedItems",
+          "items"
         );
-        resourceName = resourceName || this.get('defaultResourceName');
+        resourceName = resourceName || this.get("defaultResourceName");
         selectedItems = selectedItems || [];
 
         let selectedItemsCount = selectedItems.length;
@@ -421,142 +421,142 @@ export default Component.extend(
         let allSelected = selectedItemsCount === totalItemsCount;
 
         if (totalItemsCount === 1 && allSelected) {
-          return `Deselect ${get(resourceName, 'singular')}`;
+          return `Deselect ${get(resourceName, "singular")}`;
         } else if (totalItemsCount === 1) {
-          return `Select ${get(resourceName, 'singular')}`;
+          return `Select ${get(resourceName, "singular")}`;
         } else if (allSelected) {
-          return `Deselect all ${items.length} ${get(resourceName, 'plural')}`;
+          return `Deselect all ${items.length} ${get(resourceName, "plural")}`;
         } else {
-          return `Select all ${items.length} ${get(resourceName, 'plural')}`;
+          return `Select all ${items.length} ${get(resourceName, "plural")}`;
         }
       }
     ).readOnly(),
 
     paginatedSelectAllText: computed(
-      'hasMoreItems',
-      'selectedItems',
-      'items.length',
-      'resourceName.plural',
+      "hasMoreItems",
+      "selectedItems",
+      "items.length",
+      "resourceName.plural",
       function() {
         let {
           hasMoreItems,
           selectedItems,
           items,
-          resourceName,
+          resourceName
         } = this.getProperties(
-          'hasMoreItems',
-          'selectedItems',
-          'items',
-          'resourceName'
+          "hasMoreItems",
+          "selectedItems",
+          "items",
+          "resourceName"
         );
-        resourceName = resourceName || this.get('defaultResourceName');
+        resourceName = resourceName || this.get("defaultResourceName");
 
-        if (!this.get('selectable') || !hasMoreItems) {
+        if (!this.get("selectable") || !hasMoreItems) {
           return;
         }
 
         if (selectedItems === SELECT_ALL_ITEMS) {
           return `All ${items.length}+ ${get(
             resourceName,
-            'plural'
+            "plural"
           )} in your store are selected.`;
         }
       }
     ).readOnly(),
 
     paginatedSelectAllAction: computed(
-      'hasMoreItems',
-      'selectedItems',
-      'items.length',
-      'resourceName.plural',
+      "hasMoreItems",
+      "selectedItems",
+      "items.length",
+      "resourceName.plural",
       function() {
         let {
           hasMoreItems,
           selectedItems,
           items,
-          resourceName,
+          resourceName
         } = this.getProperties(
-          'hasMoreItems',
-          'selectedItems',
-          'items',
-          'resourceName'
+          "hasMoreItems",
+          "selectedItems",
+          "items",
+          "resourceName"
         );
-        resourceName = resourceName || this.get('defaultResourceName');
+        resourceName = resourceName || this.get("defaultResourceName");
 
-        if (!this.get('selectable') || !hasMoreItems) {
+        if (!this.get("selectable") || !hasMoreItems) {
           return;
         }
 
         let actionText =
           selectedItems === SELECT_ALL_ITEMS
-            ? 'Undo'
+            ? "Undo"
             : `Select all ${items.length}+ ${get(
                 resourceName,
-                'plural'
+                "plural"
               )} in your store`;
 
         return {
           content: actionText,
-          onAction: () => this.handleSelectAllItemsInStore,
+          onAction: () => this.handleSelectAllItemsInStore
         };
       }
     ).readOnly(),
 
-    emptySearchResultTitle: computed('resourceName.plural', function() {
+    emptySearchResultTitle: computed("resourceName.plural", function() {
       let resourceName =
-        this.get('resourceName') || this.get('defaultResourceName');
+        this.get("resourceName") || this.get("defaultResourceName");
 
-      return `No ${get(resourceName, 'plural')} found`;
+      return `No ${get(resourceName, "plural")} found`;
     }).readOnly(),
 
     showEmptyState: computed(
-      'filterControl',
-      'itemsExist',
-      'loading',
+      "filterControl",
+      "itemsExist",
+      "loading",
       function() {
         let { filterControl, itemsExist, loading } = this.getProperties(
-          'filterControl',
-          'itemsExist',
-          'loading'
+          "filterControl",
+          "itemsExist",
+          "loading"
         );
 
         return filterControl && !itemsExist && !loading;
       }
     ).readOnly(),
 
-    spinnerStyle: computed('loadingPosition', function() {
-      let loadingPosition = this.get('loadingPosition');
+    spinnerStyle: computed("loadingPosition", function() {
+      let loadingPosition = this.get("loadingPosition");
       let defaultTopPadding = 8;
       let topPadding =
         loadingPosition > 0 ? loadingPosition : defaultTopPadding;
       return htmlSafe(`padding-top: ${topPadding}px`);
     }).readOnly(),
 
-    spinnerSize: computed('items.length', function() {
-      return this.get('items.length') < 2 ? 'small' : 'large';
+    spinnerSize: computed("items.length", function() {
+      return "large";
     }).readOnly(),
 
     context: computed(
-      'selectedItems.[]',
-      'resourceName',
-      'loading',
-      'selectMode',
-      'selectable',
+      "selectedItems.[]",
+      "resourceName",
+      "loading",
+      "selectMode",
+      "selectable",
       function() {
         let {
           selectedItems,
           resourceName,
           loading,
           selectMode,
-          selectable,
+          selectable
         } = this.getProperties(
-          'selectedItems',
-          'resourceName',
-          'loading',
-          'selectMode',
-          'selectable'
+          "selectedItems",
+          "resourceName",
+          "loading",
+          "selectMode",
+          "selectable"
         );
-        resourceName = resourceName || this.get('defaultResourceName');
+        resourceName = resourceName || this.get("defaultResourceName");
         return {
           selectable,
           selectedItems,
@@ -565,14 +565,14 @@ export default Component.extend(
           loading,
           onSelectionChange: (...args) => {
             return this.handleSelectionChange(...args);
-          },
+          }
         };
       }
     ).readOnly(),
 
     handleResize() {
       // This is needed to replicate the React implementation's `@debounce` decorator.
-      this.debounceTask('debouncedHandleResize', 0);
+      this.debounceTask("debouncedHandleResize", 0);
     },
 
     debouncedHandleResize() {
@@ -580,13 +580,13 @@ export default Component.extend(
       // is only rendered when `selectable` is truthy. We handle
       // that by bombing out of this handler when that condition
       // is met rather than dynamically managing event listeners.
-      if (!this.get('selectable')) {
+      if (!this.get("selectable")) {
         return;
       }
 
       let { selectedItems, selectMode } = this.getProperties(
-        'selectedItems',
-        'selectMode'
+        "selectedItems",
+        "selectMode"
       );
 
       if (
@@ -600,10 +600,10 @@ export default Component.extend(
     },
 
     setLoadingPosition() {
-      let listNode = this.get('listNode');
+      let listNode = this.get("listNode");
 
       if (listNode != null) {
-        if (typeof window === 'undefined') {
+        if (typeof window === "undefined") {
           return;
         }
 
@@ -616,7 +616,7 @@ export default Component.extend(
         let overflow = viewportHeight - overlay.height;
 
         let spinnerHeight =
-          this.get('items.length') === 1
+          this.get("items.length") === 1
             ? SMALL_SPINNER_HEIGHT
             : LARGE_SPINNER_HEIGHT;
 
@@ -625,7 +625,7 @@ export default Component.extend(
             ? (overlay.height - spinnerHeight) / 2
             : (viewportHeight - overlay.top - spinnerHeight) / 2;
 
-        this.set('loadingPosition', spinnerPosition);
+        this.set("loadingPosition", spinnerPosition);
       }
     },
 
@@ -634,12 +634,12 @@ export default Component.extend(
         onSelectionChange,
         selectedItems,
         items,
-        idForItem,
+        idForItem
       } = this.getProperties(
-        'onSelectionChange',
-        'selectedItems',
-        'items',
-        'idForItem'
+        "onSelectionChange",
+        "selectedItems",
+        "items",
+        "idForItem"
       );
       idForItem = idForItem || defaultIdForItem;
 
@@ -658,12 +658,12 @@ export default Component.extend(
         onSelectionChange,
         selectedItems,
         items,
-        idForItem,
+        idForItem
       } = this.getProperties(
-        'onSelectionChange',
-        'selectedItems',
-        'items',
-        'idForItem'
+        "onSelectionChange",
+        "selectedItems",
+        "items",
+        "idForItem"
       );
       idForItem = idForItem || defaultIdForItem;
 
@@ -694,8 +694,8 @@ export default Component.extend(
     },
 
     handleSelectMode(selectMode) {
-      let onSelectionChange = this.get('onSelectionChange');
-      this.set('selectMode', selectMode);
+      let onSelectionChange = this.get("onSelectionChange");
+      this.set("selectMode", selectMode);
       if (!selectMode && onSelectionChange) {
         onSelectionChange([]);
       }
@@ -706,12 +706,12 @@ export default Component.extend(
         onSelectionChange,
         selectedItems,
         items,
-        idForItem,
+        idForItem
       } = this.getProperties(
-        'onSelectionChange',
-        'selectedItems',
-        'items',
-        'idForItem'
+        "onSelectionChange",
+        "selectedItems",
+        "items",
+        "idForItem"
       );
       idForItem = idForItem || defaultIdForItem;
 
@@ -744,21 +744,21 @@ export default Component.extend(
     setListNode() {
       let listNode =
         document.querySelector(
-          `#${this.get('wrapperId')} ul.Malartu-ResourceList`
+          `#${this.get("wrapperId")} ul.Malartu-ResourceList`
         ) || null;
-      this.set('listNode', listNode);
+      this.set("listNode", listNode);
     },
 
     init() {
       this._super(...arguments);
 
-      let selectedItems = this.get('selectedItems');
+      let selectedItems = this.get("selectedItems");
       this.setProperties({
         defaultResourceName: {
-          singular: 'item',
-          plural: 'items',
+          singular: "item",
+          plural: "items"
         },
-        selectMode: Boolean(selectedItems && selectedItems.length > 0),
+        selectMode: Boolean(selectedItems && selectedItems.length > 0)
       });
     },
 
@@ -766,15 +766,15 @@ export default Component.extend(
       this._super(...arguments);
 
       assert(
-        'malartu-frontend::malartu-resource-list - itemComponent must be a component name or definition',
-        this.get('itemComponent')
+        "malartu-frontend::malartu-resource-list - itemComponent must be a component name or definition",
+        this.get("itemComponent")
       );
 
       // This logic is in the React implementation's
       // `componentWillReceiveProps` hook.
       let { selectedItems, previousSelectedItems } = this.getProperties(
-        'selectedItems',
-        'previousSelectedItems'
+        "selectedItems",
+        "previousSelectedItems"
       );
 
       if (
@@ -783,7 +783,7 @@ export default Component.extend(
         (!selectedItems || selectedItems.length === 0) &&
         !isSmallScreen()
       ) {
-        this.set('selectMode', false);
+        this.set("selectMode", false);
       }
 
       // This logic is in the React implementation's
@@ -799,8 +799,8 @@ export default Component.extend(
       //  }
 
       let { loading, previousLoading } = this.getProperties(
-        'loading',
-        'previousLoading'
+        "loading",
+        "previousLoading"
       );
 
       if (loading && !previousLoading) {
@@ -809,16 +809,16 @@ export default Component.extend(
 
       this.setProperties({
         previousSelectedItems: selectedItems,
-        previousLoading: loading,
+        previousLoading: loading
       });
     },
 
     didInsertElement() {
       this._super(...arguments);
 
-      this.addEventListener(window, 'resize', this.handleResize);
+      this.addEventListener(window, "resize", this.handleResize);
 
-      if (this.get('loading')) {
+      if (this.get("loading")) {
         this.setLoadingPosition();
       }
     },
@@ -827,7 +827,7 @@ export default Component.extend(
       this._super(...arguments);
 
       this.setListNode();
-    },
+    }
   }
 );
 
@@ -841,13 +841,15 @@ function defaultIdForItem(item, index) {
   // Not calling `item.hasOwnProperty` directly here because
   // it blows up if the passed-in item came from the `hash`
   // helper.
-  return Object.hasOwnProperty.call(item, 'id')
-    ? get(item, 'id')
+  return Object.hasOwnProperty.call(item, "id")
+    ? get(item, "id")
+    : item.id
+    ? item.id
     : index.toString();
 }
 
 function isSmallScreen() {
-  return typeof window === 'undefined'
+  return typeof window === "undefined"
     ? false
     : window.innerWidth <= SMALL_SCREEN_WIDTH;
 }

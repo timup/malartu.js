@@ -10,11 +10,12 @@ module.exports = function(defaults) {
     },
     svgJar: {
       inline: {
-        copypastaGen: (assetId) => `{{malartu-icon "${assetId}"}}`,
+        copypastaGen: (assetId) => `{{malartu-icon source="${assetId}"}}`,
         optimizer: {}
       },
       sourceDirs: [
-        'node_modules/@shopify/polaris-icons/images/'
+        'node_modules/@shopify/polaris-icons/images/',
+        'public/assets/icons/'
       ]
     },
     babel: {
@@ -25,6 +26,7 @@ module.exports = function(defaults) {
   app.import('vendor/mousetrap.min.js');
   app.import('vendor/pikaday.min.js');
   app.import("node_modules/sortablejs/Sortable.min.js");
+  app.import("node_modules/shepherd.js/dist/js/shepherd.min.js");
 
   // Use `app.import` to add additional libraries to the generated
   // output files.

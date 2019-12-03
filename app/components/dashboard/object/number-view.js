@@ -14,7 +14,7 @@ export default Component.extend({
     if(this.get("objectData").rows && this.get("objectData").rows.length > 0){
       var row = this.get("objectData").rows[0];
       if(row.nextTo){
-        return row.values[0].nextTo;
+        return row.values[0].nextTo[0];
       }else{
         return null;
       }
@@ -33,11 +33,11 @@ export default Component.extend({
   nextToLabel: computed("objectData", function() {
     if(this.get("objectData").rows && this.get("objectData").rows.length > 0){
       var row = this.get("objectData").rows[0];
-      if(row.nextTo){
-        if(row.nextTo.budget){
+      if(row.nextTo && row.nextTo[0]){
+        if(row.nextTo[0].budget){
           return "Budget";
         }else{
-          return row.values[0].nextToDate;
+          return row.values[0].nextToDate[0];
         }
       }else{
         return null;

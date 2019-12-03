@@ -29,9 +29,10 @@
 }
 
 .dashboardView {
-  margin-left: calc(#{$containerPadding} - 5px);
-  margin-right: calc(#{$containerPadding} - 5px);
+  margin-left: -5px;
+  margin-right: -10px;
   padding-bottom: 55px;
+
   .dashboardPadding {
     float: left;
     width: 100%;
@@ -43,8 +44,43 @@
     padding: 0;
     margin: 0;
 
+    #objectGrid-print {
+      width: 2112px !important;
+    }
+
+    .clearfix:after {
+      content: ".";
+      display: block;
+      clear: both;
+      visibility: hidden;
+      line-height: 0;
+      height: 0;
+    }
+
+    .clearfix {
+      display: inline-block;
+    }
+
+    // html[xmlns] .clearfix {
+    //   display: block;
+    // }
+
+    // * html .clearfix {
+    //   height: 1%;
+    // }
+
     .malartuObject {
       border: none;
+
+      h4 {
+        font-size: 28px;
+        line-height: 40px;
+      }
+
+      .displayPeriod {
+        font-size: 20px;
+        line-height: 24px;
+      }
 
       &.text {
         font-size: 24px;
@@ -62,6 +98,24 @@
           }
         }
       }
+
+      &.table {
+        .malartuTable {
+          .malartuRow {
+            font-size: 20px;
+
+            .malartuColumn {
+              font-size: 20px;
+              height: 40px;
+
+              .subColumn {
+                font-size: 18px;
+              }
+            }
+          }
+        }
+      }
+
     }
   }
 }
@@ -154,7 +208,7 @@
 
 .optionEditor {
   h3 { margin: 0px 0px 10px 0px;; font-size: 16px;}
-  padding: 10px;
+  padding: spacing('base-tight');
   h5 { margin: 15px 0px; }
   .title {
     color: $gray;
@@ -168,6 +222,20 @@
       &:last-of-type { margin-left: 10px; float: right; }
     }
     height: 45px;
+  }
+  .dropdown {
+    padding: spacing('tight') spacing('tight');
+    margin: 0 calc(#{spacing('base-tight')} * -1);
+    display: block;
+    color: $gray;
+    &:hover { opacity: 0.8; }
+  }
+  .forecastView {
+    background-color: white;
+    border-radius: spacing('extra-tight');
+    border: 1px solid $lightgray;
+    max-height: 250px;
+    overflow-y: auto;
   }
   .malartu-input.full.bottom { margin: 0px 0px 10px 0px; }
   .rows, .columns {
@@ -208,6 +276,10 @@
           overflow: auto;
           max-height: 150px;
           z-index: $zindex4;
+
+          .increment {
+            a { display: inline-block; }
+          }
         }
         .malartu-input {
           margin: 0px;
@@ -288,16 +360,35 @@
 }
 
 .permissionView{
-  background-color: white;
-  border-bottom: 1px solid $lightgray;
-  padding: 25px 10px;
   .top {
     margin-bottom: 15px;
   }
+
   .permission {
     text-align: center;
     display: inline-block;
     margin-right: 10px;
     select { margin-top: 5px; }
+  }
+}
+
+.Malartu-Dashboard__EditBanner {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  border: border();
+  border-radius: border-radius();
+  background-color: color(sky);
+  line-height: 32px;
+  width: 300px;
+  height: 32px;
+  margin-left: -32px;
+  text-align: center;
+  z-index: z-index(nav, $fixed-element-stacking-order);
+
+  .Malartu-Dashboard__EditBannerText {
+    @include truncate;
+    width: 150px;
+    font-style: italic;
   }
 }

@@ -6,18 +6,17 @@
       {{#link-to "dashboard" class="hover link"}}{{fa-icon "home"}} &nbsp; Home{{/link-to}}
 
       <div class="group">
-
-        {{#malartu-subheading tagName="h4" class="group-title"}}
-          Boards <a href="#" {{action "createDashboard"}} class="hover">{{fa-icon "plus-circle"}}</a>
-        {{/malartu-subheading}}
-        <div class="divider"></div>
-        <div class="group-scroll {{if (gte dashboards.owned.length 5) "inset" ""}}">
-          {{#each dashboards.owned as |dashboard|}}
-            {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
-          {{/each}}
-        </div>
-
-
+        {{#if user.customer.id}}
+          {{#malartu-subheading tagName="h4" class="group-title"}}
+            Boards <a href="#" {{action "createDashboard"}} class="hover">{{fa-icon "plus-circle"}}</a>
+          {{/malartu-subheading}}
+          <div class="divider"></div>
+          <div class="group-scroll {{if (gte dashboards.owned.length 5) "inset" ""}}">
+            {{#each dashboards.owned as |dashboard|}}
+              {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
+            {{/each}}
+          </div>
+        {{/if}}
         {{#if (gt dashboards.shared.length 0)}}
           {{#malartu-subheading tagName="h4" class="group-title"}}
             Shared with Me
@@ -28,30 +27,43 @@
             {{/each}}
           </div>
         {{/if}}
+        {{#if (and user.customer.id (not-eq environment "production"))}}
+          {{#malartu-subheading tagName="h4" class="group-title"}}
+            Forecasts <a href="#" {{action "createDashboard" true}} class="hover">{{fa-icon "plus-circle"}}</a>
+          {{/malartu-subheading}}
+          <div class="divider"></div>
+          <div class="group-scroll {{if (gte dashboards.owned.length 5) "inset" ""}}">
+            {{#each dashboards.forecasts as |dashboard|}}
+              {{#link-to "forecasts/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
+            {{/each}}
+          </div>
+        {{/if}}
       </div>
 
       {{#if user.customer.id}}
-        <a class="hover link dropdown" onclick={{action "handleDataClick"}}>
-          {{#malartu-stack
-            alignment="center"
-            distribution="equalSpacing"
-            as |stack|
-          }}
-            {{#stack.item}}
-              {{fa-icon "database"}}
-              &nbsp;
-              Data Sources
-            {{/stack.item}}
-            {{fa-icon "caret-down" class="rotatable"}}
-          {{/malartu-stack}}
-        </a>
+        <div class="dataSources">
+          <a class="hover link dropdown tooltip top" onclick={{action "handleDataClick"}}>
+            {{#malartu-stack
+              alignment="center"
+              distribution="equalSpacing"
+              as |stack|
+            }}
+              {{#stack.item}}
+                {{fa-icon "database"}}
+                &nbsp;
+                Data Sources
+              {{/stack.item}}
+              {{fa-icon "caret-down" class="rotatable"}}
+            {{/malartu-stack}}
+          </a>
 
-        {{#malartu-collapsible
-          open=dataMenuOpen
-        }}
-          {{#link-to "schedules" (query-params filter=null) class="hover link sub-link"}}Integrations{{/link-to}}
-          {{#link-to "document-reader" class="hover link sub-link"}}Document Reader{{/link-to}}
-        {{/malartu-collapsible}}
+          {{#malartu-collapsible
+            open=dataMenuOpen
+          }}
+            {{#link-to "schedules" (query-params filter=null pop=(if (eq url.pop "goToIntegrations") "connectSource")) class="hover link sub-link"}}Integrations{{/link-to}}
+            {{#link-to "document-reader" class="hover link sub-link"}}Document Reader{{/link-to}}
+          {{/malartu-collapsible}}
+        </div>
 
         <a class="hover link dropdown" onclick={{action "handleTemplatesClick"}}>
           {{#malartu-stack
@@ -74,10 +86,29 @@
           {{!-- {{#link-to route="templates" query=(hash type="metric") class="hover link sub-link"}}Metrics{{/link-to}} --}}
         {{/malartu-collapsible}}
 
-        {{#if (and user.customer.plan.consolidate (not user.account.client))}}
-          {{#link-to "consolidate" class="hover link"}}{{fa-icon "th-large"}} &nbsp; Consolidate{{/link-to}}
-        {{/if}}
-        {{#link-to "grouping" class="hover link"}}{{fa-icon "layer-group"}} &nbsp; Grouping{{/link-to}}
+        <a class="hover link dropdown" onclick={{action "handleMetricsClick"}}>
+          {{#malartu-stack
+            alignment="center"
+            distribution="equalSpacing"
+            as |stack|
+          }}
+            {{#stack.item}}
+              {{fa-icon "cubes"}}
+              &nbsp; Metrics
+            {{/stack.item}}
+            {{fa-icon "caret-down" class="rotatable"}}
+          {{/malartu-stack}}
+        </a>
+        {{#malartu-collapsible
+          open=metricMenuOpen
+        }}
+          {{#if user.account.plan.consolidate}}
+            {{#link-to "consolidate" class="hover link sub-link"}}Consolidate{{/link-to}}
+          {{/if}}
+          {{#link-to "metrics.show" "custom" class="hover link sub-link"}}Custom{{/link-to}}
+          {{#link-to "grouping" class="hover link sub-link"}}Grouping{{/link-to}}
+          {{#link-to "metrics.show" "user_defined" class="hover link sub-link"}}User-Defined{{/link-to}}
+        {{/malartu-collapsible}}
 
 
         {{#if (view-helper "admin" user.account.view)}}
@@ -99,13 +130,26 @@
           }}
             {{#link-to "settings" class="hover link sub-link"}}Settings{{/link-to}}
             {{#link-to "team" class="hover link sub-link"}}Team{{/link-to}}
-            {{#link-to "goals" class="hover link sub-link"}}Alerts & Goals{{/link-to}}
+            {{!-- {{#link-to "goals" class="hover link sub-link"}}Alerts & Goals{{/link-to}} --}}
           {{/malartu-collapsible}}
         {{/if}}
-
       {{/if}}
     </div>
   </div>
+
+  {{#if user.customer.id}}
+    {{#if (eq url.pop "goToIntegrations")}}
+      {{shepherd-js step=(hash
+          id='example-step'
+          text="✨ Here’s where to connect data sources. Go ahead, navigate to “Integrations” by selecting “Data Sources” > “Integrations”"
+          attachTo=(hash
+            element='.sidebarSubNav'
+            on='left'
+          )
+        )
+      }}
+    {{/if}}
+  {{/if}}
 {{else}}
   <div class="sidebarSubNav cartoon">
     <div class="topBar"> </div>

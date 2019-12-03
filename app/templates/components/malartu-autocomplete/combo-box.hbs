@@ -1,0 +1,62 @@
+<div onclick={{action "handleClick"}}
+  role="combobox"
+  aria-expanded="{{popoverActive}}"
+  aria-owns="{{comboBoxId}}"
+  aria-controls="{{comboBoxId}}"
+  aria-haspopup="true"
+  onfocus={{action "handleFocus"}}
+  onblur={{action "handleBlur"}}
+  tabIndex="0"
+>
+  {{#malartu-popover 
+    fullWidth=true
+    onClose=(action "handlePopoverClose")
+    onOpen=(action "handlePopoverOpen")
+    horizontalPosition="left"
+    matchTriggerWidth=true
+    wrapperClass="Malartu-Autocomplete__ComboBox-Content"
+    as |popover|  
+  }}
+    {{#popover.activator}}
+      {{component 
+        textField
+        label=label
+      }}
+    {{/popover.activator}}
+
+    {{#popover.content}}
+      <div
+        id="{{comboBoxId}}"
+        role="listbox"
+        aria-multiselectable="{{allowMultiple}}"
+      >
+        {{malartu-option-list
+          role="presentation"
+          optionRole="option"
+          options=options
+          onChange=(action "selectOptions")
+          selected=selectedOptions
+          title=listTitle
+          allowMultiple=allowMultiple
+        }}
+
+        {{#if (eq options.length 0)}}
+          <div class="Malartu-Autocomplete-ComboBox__EmptyState">
+            {{#malartu-stack 
+              alignment="center"
+              vertical=true
+              as |stack|
+            }}
+              {{#stack.item}}
+                {{malartu-icon source="search_minor"}}
+                {{#malartu-text-container}}
+                  Could not find any results
+                {{/malartu-text-container}}
+              {{/stack.item}}
+            {{/malartu-stack}}
+          </div>
+        {{/if}}
+      </div>
+    {{/popover.content}}
+  {{/malartu-popover}}
+</div>

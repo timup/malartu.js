@@ -1,6 +1,6 @@
-<div class="metric indent{{indent}}">
+<div class="metric indent{{indent}}" data-id={{customMetric.id}}>
   {{#if (eq editingCustomMetric.id customMetric.id)}}
-   <div class="editingIndicator" style="color: {{user.theme.html.primary}}">
+   <div class="editingIndicator" style="color: {{{user.theme.html.primary}}}">
      {{fa-icon "caret-right"}}
    </div>
   {{/if}}
@@ -10,7 +10,7 @@
   {{#if (eq mode "grouping")}}
     {{input type="checkbox" class="groupCheckbox" checked=seletedInEditing change=(action "toggleMetricEditing" customMetric parentID)}}
   {{/if}}
-  <div class="name smallScrollX">{{input type="text" value=metric.name change=(action "updateName" metric)}}</div>
+  <div class="name smallScrollX">{{input type="text" value=metric.name change=(action "updateName" metric) }}</div>
 
   {{#if (eq mode "grouping")}}
     <div class="ordering">

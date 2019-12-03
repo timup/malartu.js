@@ -1,13 +1,15 @@
 {{#if editingMetric.custom}}
-  <h4>Custom Metric Editor</h4>
-  <input class="malartu-input" type="text" value="{{editingMetric.name}}" id="CMname" placeholder="Metric Name">
+  {{#if (not phantom)}}
+    <h4>Custom Metric Editor</h4>
+    <input class="malartu-input" type="text" value="{{editingMetric.name}}" id="CMname" placeholder="Metric Name">
+  {{/if}}
 
   {{#if (eq editingMetric.function "if")}}
     <div class="ifEditor">
       <div class="help">The first of the following tests will "win" and be returned as the final results.</div>
       <div class="if">
         <span>If</span>
-        <div class="malartu-input in-line min" {{action "selectIfStepItem" null "metric"}} type="text" style="{{if (eq stepField "metric") (concat "border: 1px solid " user.theme.html.primary)}}">
+        <div class="malartu-input in-line min" {{action "selectIfStepItem" null "metric"}} type="text" style="{{{if (eq stepField "metric") (concat "border: 1px solid " user.theme.html.primary)}}}">
           {{ifMetric.name}}
         </div>
       </div>
@@ -20,11 +22,20 @@
               <option value=">=" selected={{eq step.operator.name ">="}}> &ge;</option>
               <option value="<" selected={{eq step.operator.name "<"}}> &lt;</option>
               <option value="<=" selected={{eq step.operator.name "<="}}> &le;</option>
+              <option value="==" selected={{eq step.operator.name "=="}}> ==</option>
             </select>
-            <div class="malartu-input in-line min" {{action "selectIfStepItem" i "compared"}} type="text" style="{{if (and (eq stepIndex i) (eq stepField "compared")) (concat "border: 1px solid " user.theme.html.primary)}}">
-              {{step.compared.name}}
+            {{#if (eq ifMetric.type "variable")}}
+              <input class="malartu-input" type="text" value="{{step.compared.name}}" disabled>
+            {{else}}
+              <div class="malartu-input in-line min" {{action "selectIfStepItem" i "compared"}} type="text" style="{{{if (and (eq stepIndex i) (eq stepField "compared")) (concat "border: 1px solid " user.theme.html.primary)}}}">
+                {{step.compared.name}}
+              </div>
+            {{/if}}
+
+            <div class="malartu-input in-line min" {{action "selectIfStepItem" i "return"}} type="text" style="{{{if (and (eq stepIndex i) (eq stepField "return")) (concat "border: 1px solid " user.theme.html.primary)}}}">
+              {{step.return.name}}
             </div>
-            <input class="malartu-input" type="number" value="{{step.return.name}}" onchange={{action (action "setStepField" i "return" "number") value="target.value"}} {{action "selectIfStepItem" i "return"}}>
+
             <a href="#" class="remove" {{action "removeStep" i}}>{{fa-icon "times"}}</a>
           </div>
         {{/each}}
@@ -34,7 +45,7 @@
   {{else}}
     <div class="formulaEditor {{if (eq editingMetric.function "eval") "full"}}">
       {{#if (not-eq editingMetric.function "eval")}}
-        <div class="function" style="background-color: {{user.theme.html.primary}}">{{editingMetric.function}}</div>
+        <div class="function" style="background-color: {{{user.theme.html.primary}}}">{{editingMetric.function}}</div>
       {{/if}}
 
       {{#if (not reloading)}}
@@ -76,7 +87,7 @@
     </div>
   {{/if}}
   <div class="save">
-    <button type="button" class="mbtn lg" {{action "save"}} style="background-color: {{user.theme.html.primary}}">Save</button>
+    <button type="button" class="mbtn lg" {{action "save"}} style="background-color: {{{user.theme.html.primary}}}">Save</button>
   </div>
 
   {{#if (lt editingMetric.formula.length metricsAllowed)}}
@@ -86,18 +97,18 @@
         {{#if (eq adding "operator")}}
           <div class="optionWindowBackground" {{action "stopAdding"}}></div>
           <div class="optionWindow">
-            <a href="#" class="optionBtn" style="color: {{user.theme.html.primary}}" {{action "addOperator" "+"}}>+</a>
-            <a href="#" class="optionBtn" style="color: {{user.theme.html.primary}}" {{action "addOperator" "-"}}>-</a>
-            <a href="#" class="optionBtn" style="color: {{user.theme.html.primary}}" {{action "addOperator" "*"}}>*</a>
-            <a href="#" class="optionBtn" style="color: {{user.theme.html.primary}}" {{action "addOperator" "/"}}>/</a>
-            <a href="#" class="optionBtn" style="color: {{user.theme.html.primary}}" {{action "addOperator" "("}}>(</a>
-            <a href="#" class="optionBtn" style="color: {{user.theme.html.primary}}" {{action "addOperator" ")"}}>)</a>
+            <a href="#" class="optionBtn" style="color: {{{user.theme.html.primary}}}" {{action "addOperator" "+"}}>+</a>
+            <a href="#" class="optionBtn" style="color: {{{user.theme.html.primary}}}" {{action "addOperator" "-"}}>-</a>
+            <a href="#" class="optionBtn" style="color: {{{user.theme.html.primary}}}" {{action "addOperator" "*"}}>*</a>
+            <a href="#" class="optionBtn" style="color: {{{user.theme.html.primary}}}" {{action "addOperator" "/"}}>/</a>
+            <a href="#" class="optionBtn" style="color: {{{user.theme.html.primary}}}" {{action "addOperator" "("}}>(</a>
+            <a href="#" class="optionBtn" style="color: {{{user.theme.html.primary}}}" {{action "addOperator" ")"}}>)</a>
           </div>
         {{/if}}
       </div>
     {{/if}}
 
-    {{#if (or (not-eq editingMetric.function "if") (eq stepField "compared"))}}
+    {{#if (or (not-eq editingMetric.function "if") (eq stepField "compared") (eq stepField "return"))}}
       <div class="option">
         <a href="#" class="type" {{action "add" "number"}}>Numbers</a>
         {{#if (eq adding "number")}}
@@ -106,11 +117,17 @@
             <div class="inputGrouped">
               <form>
                 <input class="malartu-input" type="number" placeholder="1" id="CMnumber">
-                <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addNumber"}}>{{fa-icon "check"}}</button>
+                <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addNumber"}}>{{fa-icon "check"}}</button>
               </form>
             </div>
           </div>
         {{/if}}
+      </div>
+    {{/if}}
+
+    {{#if (and (eq editingMetric.function "if") (eq stepField "metric"))}}
+      <div class="option">
+        <a href="#" class="type" {{action "addDate"}}>Date</a>
       </div>
     {{/if}}
   {{/if}}
@@ -122,24 +139,26 @@
         <div class="optionWindowBackground" {{action "stopAdding"}}></div>
         <div class="optionWindow">
           <div class="inputGrouped">
-            <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addFunction" "avg"}}>Average</button>
-            <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addFunction" "cgr"}}>CGR</button>
-            <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addFunction" "dso"}}>Days Sales Outstanding</button>
-            <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addFunction" "gain/loss"}}>Gain/Loss</button>
-            <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addFunction" "-gain/loss"}}>- Gain/Loss</button>
-            <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addFunction" "if"}}>If</button>
-            <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addFunction" "ma"}}>Moving Average</button>
-            <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addFunction" "sgr"}}>Simple Growth Rate</button>
-            <button type="submit" class="mbtn" style="background-color: {{user.theme.html.primary}}" {{action "addFunction" "sum"}}>Sum</button>
+            <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addFunction" "avg"}}>Average</button>
+            <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addFunction" "bestfit"}}>Bestfit</button>
+            <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addFunction" "cgr"}}>CGR</button>
+            <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addFunction" "dso"}}>Days Sales Outstanding</button>
+            <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addFunction" "gain/loss"}}>Gain/Loss</button>
+            <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addFunction" "-gain/loss"}}>- Gain/Loss</button>
+            <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addFunction" "if"}}>If</button>
+            <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addFunction" "ma"}}>Moving Average</button>
+            <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addFunction" "sgr"}}>Simple Growth Rate</button>
+            <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addFunction" "sum"}}>Sum</button>
           </div>
         </div>
       {{/if}}
     </div>
   {{/if}}
 
-  {{#if (or (not-eq editingMetric.function "if") (or (eq stepField "metric") (eq stepField "compared")))}}
+  {{#if (or (not-eq editingMetric.function "if") (or (eq stepField "metric") (eq stepField "compared") (eq stepField "return")))}}
     {{#if (lt editingMetric.formula.length metricsAllowed)}}
       {{dashboard/add-object
+        standalone=standalone
         steps=(array (hash name="Data" url="/i2/dashboard/elements/data"))
         within="editor"
         addMetric=(action "addMetricInto")}}
@@ -156,5 +175,5 @@
     <option value="mode" selected={{eq editingMetric.aggregate "mode"}}>Mode</option>
     <option value="sum" selected={{eq editingMetric.aggregate "sum"}}>Sum</option>
   </select>
-  <button type="button" class="mbtn lg" {{action "save"}} style="background-color: {{user.theme.html.primary}}">Save</button>
+  <button type="button" class="mbtn lg" {{action "save"}} style="background-color: {{{user.theme.html.primary}}}">Save</button>
 {{/if}}

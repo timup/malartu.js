@@ -1,5 +1,19 @@
-{{#if dashboards.loaded}}
-  {{dashboard-view sid=model.sid}}
+{{#if (and dashboards.loaded (not model.dashboard.isRunning))}}
+  {{dashboard-view
+    sid=model.sid
+    dashboard=model.dashboard.value
+    view=model.dashboard.value.view
+  }}
 {{else}}
-  Loading...
+  {{#malartu-skeleton-page
+    title=""
+    primaryAction=true
+    secondaryActions=3
+    fullWidth=true
+    separator=true
+  }}
+    {{partial "dashboard/show/bones"}}
+  {{/malartu-skeleton-page}}
 {{/if}}
+
+{{outlet}}

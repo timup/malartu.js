@@ -3,7 +3,7 @@
 {{else}}
   {{#malartu-page
     separator=true
-    title="Integrations"
+    title=(if user.account.client (concat user.account.name "'s Integrations") "Integrations")
   }}
 
     {{#malartu-layout as |layout|}}
@@ -31,11 +31,13 @@
                   singular="integration"
                   plural="integrations"
                 )
+                pop=url.pop
                 items=integrations
                 itemComponent=(component
                   "malartu-resource-list/items/integration"
                   showRequestModal=(action "showRequestModal")
                   activeSchedules=activeSchedules
+                  moveToSchedule=(action "moveToSchedule")
                 )
               }}
             {{/card.section}}
@@ -74,3 +76,28 @@
 {{/malartu-modal}}
 
 <input type="hidden" name="filter" value="{{user.filter}}">
+
+{{#malartu-modal
+  sectioned=false
+  title="✨ Connect a data source"
+  open=(eq url.pop "connectSource")
+  primaryAction=(hash
+    text="Choose an integration"
+    onAction=(action "setParam" "pop" "connectingSource")
+  )
+  as |modal|
+}}
+  {{#modal.section}}
+    {{#malartu-text-container spacing="loose"}}
+      Connect your first data source to build a board. Here’s what you’re going to do:
+    {{/malartu-text-container}}
+  {{/modal.section}}
+
+  {{#modal.section subdued=true}}
+    {{#malartu-list type="icon" as |list|}}
+      {{malartu-list/icon-item icon="circle-minus-outline_minor" color="yellow" text="Connect this client’s data source" backdrop=true}}
+      {{malartu-list/icon-item icon="circle-minus-outline_minor" color="yellow" text="Authenticate from the data source page" backdrop=true}}
+      {{malartu-list/icon-item icon="circle-minus-outline_minor" color="yellow" text="Choose a template to start with" backdrop=true}}
+    {{/malartu-list}}
+  {{/modal.section}}
+{{/malartu-modal}}

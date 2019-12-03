@@ -1,5 +1,6 @@
 import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
+import { computed } from '@ember/object';
 
 export default Controller.extend({
   ajax: service(),
@@ -23,7 +24,33 @@ export default Controller.extend({
       }, ()=> {
       });
     },
+    filterCustomers(query) {
+      if (query.length > 2) {
+        this.set("searchValue", query);
+      } else {
+        if (query === "") {
+          this.set("searchValue", query);
+        }
+        return;
+      }
+    }
   },
+  filteredCustomers: computed(
+    "customers.@each",
+    "filter",
+    "searchValue",
+    function() {
+      let self = this;
+      let customers = self.customers;
+      if (self.searchValue) {
+        let query = self.searchValue.toLowerCase();
+        return customers.filter(function(customer) {
+          return customer.name.toLowerCase().includes(query);
+        });
+      }
+      return customers;
+    }
+  ),
   getPlans: function() {
     this.get("ajax").request("/i2/plans").then((response) => {
       this.set("plans", response.plans);
