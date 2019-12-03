@@ -110,14 +110,17 @@ $illustration-width-cropped: calc(
 
 .Malartu-EmptyObject {
   padding: spacing('base') spacing('tight') spacing('extra-loose') spacing('tight');
+  position: relative;
+  overflow: hidden;
+
   &.Malartu-EmptyObject--Editing {
     padding: spacing('base') spacing('tight');
   }
-  position: relative;
-  overflow: hidden;
+
   .Malartu-EmptyState__Image {
     position: absolute;
-    bottom: 0px; right: spacing("tight");
+    bottom: -10px; 
+    right: spacing("tight");
     width: 180px;
   }
 
