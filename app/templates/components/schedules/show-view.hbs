@@ -8,34 +8,45 @@
   primaryAction=(if schedule.active
     (hash
       text="Deactivate"
+      disabled=(not-eq schedule.ownership.type "owned")
       onAction=(action "deactivate")
     )
     (if limited
       (hash
         text=(concat "Activate " schedule.name)
+        disabled=(not-eq schedule.ownership.type "owned")
         external=true
         onAction=(action "upgradeModal")
       )
       (if schedule.authentication_url
         (hash
           text=(concat "Activate " schedule.name)
+          disabled=(not-eq schedule.ownership.type "owned")
           external=true
           onAction=(action "activate")
         )
         (hash
           text=(concat "Activate " schedule.name)
+          disabled=(not-eq schedule.ownership.type "owned")
           external=true
           onAction=(action "getAuthInfoOrReload")
         )
       )
     )
   )
-  secondaryActions=(if (and (not user.account.client) schedule.active)
-    (array
+  secondaryActions=(array
+    (if (and (not user.account.client) (or schedule.active (gt shares.value.length 0)))
       (hash
         text=(concat "Share Data" (if (gt shares.value.length 0) (concat " (" shares.value.length ")") ""))
         icon="share_minor"
         onAction=(action "toggleShares")
+      )
+    )
+    (if (and (eq schedule.ownership.type "shared"))
+      (hash
+        text="Shared"
+        icon="share_minor"
+        onAction=(action "toggleSharedFrom")
       )
     )
   )
@@ -268,5 +279,30 @@
           updateShare=(action "updateShare")
         )
       }}
+  {{/modal.section}}
+{{/malartu-modal}}
+
+{{#malartu-modal
+  open=showSharedFrom
+  title="Shared Data"
+  onClose=(action "toggleSharedFrom")
+  primaryAction=(hash
+    text="Done"
+    onAction=(action "toggleSharedFrom")
+  )
+  secondaryActions=(array
+    (hash
+      destructive=true
+      text="Disable"
+      onAction=(action "toggleSharedFrom")
+    )
+  )
+    as |modal|
+  }}
+
+  {{#modal.section subdued=true}}
+    {{#malartu-text-container}}
+      This integration is shared from....
+    {{/malartu-text-container}}
   {{/modal.section}}
 {{/malartu-modal}}

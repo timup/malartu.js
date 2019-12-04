@@ -111,6 +111,9 @@ export default Component.extend({
     toggleShares() {
       this.set("showShares", !this.showShares);
     },
+    toggleSharedFrom() {
+      this.set("showSharedFrom", !this.showSharedFrom);
+    },
     deleteShare(id) {
       if(!confirm('Are you sure?')) { return true; } else{
         var share = this.shares.value.filter(function(s) { return s.id == id; })[0];
