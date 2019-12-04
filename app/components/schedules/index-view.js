@@ -78,6 +78,16 @@ export default Component.extend({
           {
             category: "financial",
             description:
+              "Connect financial data and accounting information from FreshBooks.",
+            name: "FreshBooks",
+            timeframes: ["monthly", "daily"],
+            uid: "freshbooks",
+            active: false,
+            integrated: false
+          },
+          {
+            category: "financial",
+            description:
               "Connect financial data and accounting information from QuickBooks online.",
             name: "QuickBooks",
             timeframes: ["monthly", "daily"],

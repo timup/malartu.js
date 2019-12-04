@@ -14,6 +14,8 @@ export function assetHelper(params, hash) {
       return '/assets/images/facebook-ads.png';
     case 'facebook':
       return '/assets/images/facebook.png';
+    case 'freshbooks':
+      return '/assets/images/freshbooks.png';
     case 'google_analytics':
       return '/assets/images/google_analytics.png';
     case 'harvest':
