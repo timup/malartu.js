@@ -17,22 +17,22 @@ export default Component.extend({
     this.fetchClients();
   }),
   fetchClients: function() {
-    this.get("ajax").request("/i2/clients").then((response) => {
-      this.set("allowed", true);
-      this.set("clients", response.clients);
-      if(this.openClientID) {
-        var id = this.openClientID;
-        var client = this.clients.filter(function(c) {
-          return c.id == id;
-        })[0];
-        if(client) { this.set("viewSettingFor", client); }
-      }
-      this.get("ajax").request("/i2/client/plans").then((response) => {
-        this.set("plans", response.plans);
-      }, ()=> {
-      });
-    }, ()=> {
-    });
+    // this.get("ajax").request("/i2/clients").then((response) => {
+    //   this.set("allowed", true);
+    //   this.set("clients", response.clients);
+    //   if(this.openClientID) {
+    //     var id = this.openClientID;
+    //     var client = this.clients.filter(function(c) {
+    //       return c.id == id;
+    //     })[0];
+    //     if(client) { this.set("viewSettingFor", client); }
+    //   }
+    //   this.get("ajax").request("/i2/client/plans").then((response) => {
+    //     this.set("plans", response.plans);
+    //   }, ()=> {
+    //   });
+    // }, ()=> {
+    // });
   },
   actions: {
     addClient: function() {

@@ -1,0 +1,20 @@
+{{#malartu-resource-list/item
+  itemId=itemId
+  accessibilityLabel=accessibilityLabel
+  media=(component
+    "malartu-url-image"
+    size="small"
+    url=item.logo
+    imageClass="Malartu-Avatar--sizeSmall"
+  )
+}}
+  {{#malartu-stack
+    alignment="leading"
+    distribution="equalSpacing"
+    as |stack|
+  }}
+    {{#stack.item}}
+      {{malartu-heading text=item.name tagName="h3"}}
+    {{/stack.item}}
+  {{/malartu-stack}}
+{{/malartu-resource-list/item}}

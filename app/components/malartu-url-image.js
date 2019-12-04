@@ -18,6 +18,16 @@ export default Component.extend({
   url: null,
 
   /**
+   * The Class to attach to the img
+   *
+   * @property text
+   * @type {String}
+   * @default null
+   * @public
+   */
+  imageClass: null,
+
+  /**
    * The URL to fetch the content to display inside the image as a backup
    *
    * @property text

@@ -1,11 +1,13 @@
 import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
 import { computed, observer } from '@ember/object';
+import { task } from "ember-concurrency";
 
 export default Controller.extend({
   ajax: service(),
   dashboards: service(),
   router: service(),
+  toast: service(),
   url: service(),
   user: service(),
   limited: false,
@@ -32,7 +34,62 @@ export default Controller.extend({
       return dashboards;
     }
   ),
+  waitingScheduleShares: computed("user.account.id", function() {
+    if(this.user.account.plan.client){
+      return this.scheduleSharesTask.perform();
+    }else{
+      return {value: []};
+    }
+  }),
+
+  clients: computed("user.account.id", function() {
+    return this.clientsTask.perform();
+  }),
+  clientsTask: task(function *() {
+    return yield this.get("ajax").request("/i2/clients").then((response) => {
+      return response.clients;
+    }, ()=> {
+      return [];
+    });
+  }),
+  plans: computed("user.account.id", function() {
+    return this.plansTask.perform();
+  }),
+  plansTask: task(function *() {
+    return yield this.get("ajax").request("/i2/client/plans").then((response) => {
+      return response.plans;
+    }, ()=> {
+      return [];
+    });
+  }),
+  scheduleSharesTask: task(function *() {
+    let shares = yield this.get("ajax").request("/i2/shares").then((r) => {
+      return r.shares;
+    }, (e)=> {
+      return [];
+    });
+    return shares;
+  }),
   actions: {
+    assignShare(share) {
+      this.set("assigningShare", share);
+    },
+    assignShareTo(confirmed, clientId) {
+      this.set("assigningShareTo", clientId);
+      if(confirmed) {
+        console.log(this.assigningShare, this.assigningShareTo, clientId, confirmed);
+        var url = "/i2/schedules/"+this.assigningShare.schedule.integration+"/shares/"+this.assigningShare.id;
+        this.get("ajax").put(url, {share: {client_id: this.assigningShareTo}}).then((r) => {
+          console.log(r);
+          this.waitingScheduleShares.value.removeObject(this.assigningShare);
+          this.toast.toast({message: "Success"});
+          this.set("assigningShare", null);
+          this.set("assigningShareTo", null);
+        }, (e)=> {
+          this.get("toast").toast({response: e});
+        });
+      }
+    },
     goTo() {
       if(this.user.customer.plan.client){
         this.set("clientID", this.user.account.id);

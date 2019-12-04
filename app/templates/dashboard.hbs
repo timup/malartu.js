@@ -57,6 +57,26 @@
             {{/layout.section}}
           {{/if}}
 
+          {{!Schedule Shares}}
+          {{#if (gt waitingScheduleShares.value.length 0)}}
+            {{#each waitingScheduleShares.value as |share|}}
+              {{#layout.section fullWidth=true }}
+                {{#malartu-banner
+                  action=(hash
+                    text="Add to existing Client"
+                    onAction=(action "assignShare" share)
+                  )
+                  secondaryAction=(hash
+                    text="Create a new Client"
+                    onAction=(action "assignShare" share)
+                  )
+                }}
+                  {{share.schedule.customer.name}} wants to share their {{humanize-helper text=share.schedule.integration}} data
+                {{/malartu-banner}}
+              {{/layout.section}}
+            {{/each}}
+          {{/if}}
+
           {{#if user.customer.id}}
             <!-- Belongs to a Customer -->
             {{#layout.section
@@ -77,7 +97,10 @@
                 {{#layout.section
                   fullWidth=true
                 }}
-                  {{command-center openClientID=clientID}}
+                  {{command-center
+                    clients=clients.value
+                    plans=plans.value
+                    openClientID=clientID}}
                 {{/layout.section}}
               {{/if}}
             {{/if}}
@@ -182,5 +205,30 @@
     {{#malartu-text-container}}
       Now, let’s take a quick tour and build your first board.
     {{/malartu-text-container}}
+  {{/modal.section}}
+{{/malartu-modal}}
+
+{{#malartu-modal
+  sectioned=false
+  title=(concat "Assign " (humanize-helper text=assigningShare.schedule.integration) " from " assigningShare.schedule.customer.name)
+  open=(and assigningShare (gt assigningShare.id 0))
+  onClose=(action "assignShare" null)
+  size="small"
+  primaryAction=(hash
+    text="Assign"
+    disabled=(not assigningShareTo)
+    onAction=(action "assignShareTo" true assigningShareTo)
+  )
+  as |modal|
+}}
+  {{#modal.section}}
+    {{malartu-resource-list
+      items=clients.value
+      itemComponent=(component
+        "malartu-resource-list/items/client"
+        handleClick=(action "assignShareTo" false)
+        selected=assignShareTo
+      )
+    }}
   {{/modal.section}}
 {{/malartu-modal}}
