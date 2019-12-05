@@ -1,16 +1,46 @@
 {{#malartu-page
-  title="Consolidate"
   fullWidth=true
+  title="Consolidate"
 }}
-  <div class="modes">
-    <a href="#" {{action "setMode" "consolidate"}} class="mode first" style={{{if (eq mode "consolidate") (concat "color: white; background-color: " user.theme.html.primary)}}}>Consolidate</a><!--
-    --><a href="#" {{action "setMode" "grouping"}} class="mode last" style={{{if (eq mode "grouping") (concat "color: white; background-color: " user.theme.html.primary)}}}>Group</a>
-  </div>
-  {{#if user.account.plan.consolidate}}
-    <div id="addObjectSpacer"></div>
-    <div class="consolidate">
-      {{consolidate-view filter="ProfitAndLoss" clients=clients.value mode=mode}}
-      {{consolidate-view filter="BalanceSheet" clients=clients.value mode=mode}}
+  {{#malartu-layout
+    as |layout|
+  }}
+
+    <div class="modes">
+      <a href="#" {{action "setMode" "consolidate"}} class="mode first" style={{{if (eq mode "consolidate") (concat "color: white; background-color: " user.theme.html.primary)}}}>Consolidate</a><!--
+      --><a href="#" {{action "setMode" "grouping"}} class="mode last" style={{{if (eq mode "grouping") (concat "color: white; background-color: " user.theme.html.primary)}}}>Group</a>
     </div>
-  {{/if}}
+
+
+    {{#if user.account.plan.consolidate}}
+      <div id="addObjectSpacer"></div>
+      {{!-- <div class="consolidate"> --}}
+
+
+        {{#each 
+          (array 
+            (hash value="ProfitAndLoss" name="Profit and Loss") 
+            (hash value="BalanceSheet" name="Balance Sheet") 
+          )
+          as |consolidation|
+        }}
+          {{#layout.section}}
+            {{#malartu-card
+              sectioned=true
+              title=consolidation.name
+            }}
+              <div class="consolidate">
+                {{consolidate-view 
+                  filter=consolidation.value 
+                  clients=clients.value 
+                  mode=mode
+                }}
+              </div>
+                
+            {{/malartu-card}}
+          {{/layout.section}}
+        {{/each}}
+      {{!-- </div> --}}
+    {{/if}}
+  {{/malartu-layout}}
 {{/malartu-page}}
