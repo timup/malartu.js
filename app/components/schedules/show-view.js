@@ -28,7 +28,11 @@ export default Component.extend({
     }
   }),
   shares: computed("schedule.integration", function() {
-    return this.sharesTask.perform();
+    if(this.schedule && this.schedule.integration) {
+      return this.sharesTask.perform();
+    }else{
+      return {};
+    }
   }),
   sharesTask: task(function *() {
     let ajax = yield this.get("ajax").request("/i2/schedules/"+this.schedule.integration+"/shares").then((r) => {
@@ -71,6 +75,8 @@ export default Component.extend({
           .then(
             resp => {
               this.set("schedule", resp.schedule);
+              this.fetchSchedule();
+              this.set("showSharedFrom", false);
             },
             () => {}
           );

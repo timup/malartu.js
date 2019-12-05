@@ -3,12 +3,11 @@
     {{#malartu-stack vertical=false distribution="equalSpacing" as |stack|}}
       <div class="form">
         {{#malartu-stack vertical=true distribution="fill" spacing="base" as |s|}}
-          {{malartu-display-text size="large" text="What type of account"}}
-          <p>Help us understand...........</p>
+          {{malartu-display-text size="large" text="Who is this account for?"}}
 
           <div class="questions">
             {{#s.item fill=true}}
-              Why are you setting this account up?
+              This account is for:
               <select class="malartu-input full" id="plan" {{action "valid" on="change"}}>
                 <option value=""></option>
                 <option value="Essential">My Company</option>

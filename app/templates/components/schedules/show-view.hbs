@@ -35,7 +35,7 @@
     )
   )
   secondaryActions=(array
-    (if (and (not user.account.client) (or schedule.active (gt shares.value.length 0)))
+    (if (and (not-eq schedule.ownership.type "shared") (or schedule.active (gt shares.value.length 0)))
       (hash
         text=(concat "Share Data" (if (gt shares.value.length 0) (concat " (" shares.value.length ")") ""))
         icon="share_minor"
@@ -44,7 +44,7 @@
     )
     (if (and (eq schedule.ownership.type "shared"))
       (hash
-        text="Shared"
+        text=(concat "Shared from " schedule.ownership.customer.name)
         icon="share_minor"
         onAction=(action "toggleSharedFrom")
       )
@@ -294,7 +294,7 @@
     (hash
       destructive=true
       text="Disable"
-      onAction=(action "toggleSharedFrom")
+      onAction=(action "deactivate")
     )
   )
     as |modal|
@@ -302,7 +302,7 @@
 
   {{#modal.section subdued=true}}
     {{#malartu-text-container}}
-      This integration is shared from....
+      This integration is shared from {{schedule.ownership.customer.name}}
     {{/malartu-text-container}}
   {{/modal.section}}
 {{/malartu-modal}}

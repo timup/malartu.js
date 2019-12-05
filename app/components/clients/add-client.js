@@ -31,9 +31,6 @@ export default Component.extend({
     }
   }),
   actions: {
-    addClient: function() {
-      this.addClient();
-    },
     createClient: function() {
       var data = {
         name: document.getElementById("newClientName").value,
@@ -59,7 +56,7 @@ export default Component.extend({
           this.set("allowed", true);
           this.clients.pushObject(response.client);
           this.user.accounts.pushObject(response.client);
-          this.send("addClient");
+          this.addClient(response.client);
         }, ()=> {
         });
       }

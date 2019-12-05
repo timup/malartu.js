@@ -83,12 +83,16 @@ export default Controller.extend({
           console.log(r);
           this.waitingScheduleShares.value.removeObject(this.assigningShare);
           this.toast.toast({message: "Success"});
+          this.set("addingClient", false);
           this.set("assigningShare", null);
           this.set("assigningShareTo", null);
         }, (e)=> {
           this.get("toast").toast({response: e});
         });
       }
+    },
+    addClientAndAttach(client) {
+      this.send("assignShareTo", true, client.id);
     },
     goTo() {
       if(this.user.customer.plan.client){
@@ -104,6 +108,10 @@ export default Controller.extend({
     },
     setParam: function(value) {
       this.url.setParam("pop", value);
+    },
+    toggleAddClient(share) {
+      this.send("assignShare", share);
+      this.set("addingClient", !this.addingClient);
     },
     filterDashboards(query) {
       if (query.length > 2) {

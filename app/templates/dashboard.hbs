@@ -68,7 +68,7 @@
                   )
                   secondaryAction=(hash
                     text="Create a new Client"
-                    onAction=(action "assignShare" share)
+                    onAction=(action "toggleAddClient" share)
                   )
                 }}
                   {{share.schedule.customer.name}} wants to share their {{humanize-helper text=share.schedule.integration}} data
@@ -97,10 +97,12 @@
                 {{#layout.section
                   fullWidth=true
                 }}
-                  {{command-center
-                    clients=clients.value
-                    plans=plans.value
-                    openClientID=clientID}}
+                  {{#if clients.isFinished}}
+                    {{command-center
+                      clients=clients.value
+                      plans=plans.value
+                      openClientID=clientID}}
+                  {{/if}}
                 {{/layout.section}}
               {{/if}}
             {{/if}}
@@ -191,7 +193,7 @@
   size="small"
   primaryAction=(hash
     text="Let's do this"
-    onAction=(action "setParam" "advisorAccount")
+    onAction=(action "setParam" (if user.account.plan.client "advisorAccount" "goToIntegrations"))
   )
   as |modal|
 }}
@@ -211,7 +213,7 @@
 {{#malartu-modal
   sectioned=false
   title=(concat "Assign " (humanize-helper text=assigningShare.schedule.integration) " from " assigningShare.schedule.customer.name)
-  open=(and assigningShare (gt assigningShare.id 0))
+  open=(and assigningShare (gt assigningShare.id 0) (not addingClient))
   onClose=(action "assignShare" null)
   size="small"
   primaryAction=(hash
@@ -232,3 +234,7 @@
     }}
   {{/modal.section}}
 {{/malartu-modal}}
+
+{{#if addingClient}}
+  {{clients/add-client addClient=(action "addClientAndAttach") clients=clients.value}}
+{{/if}}

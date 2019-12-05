@@ -31,7 +31,7 @@ export default Controller.extend({
 
       if (self.searchValue) {
         let query = self.searchValue.toLowerCase();
-        return templates.filter(function(template) {
+        return (templates || []).filter(function(template) {
           return (
             template.name.toLowerCase().includes(query) ||
             template.kind.toLowerCase().includes(query)
