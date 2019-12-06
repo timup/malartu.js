@@ -35,7 +35,7 @@ export default Controller.extend({
     }
   ),
   waitingScheduleShares: computed("user.account.id", function() {
-    if(this.user.account.plan.client){
+    if(this.user.account && this.user.account.plan && this.user.account.plan.client){
       return this.scheduleSharesTask.perform();
     }else{
       return {value: []};

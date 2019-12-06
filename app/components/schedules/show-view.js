@@ -48,6 +48,10 @@ export default Component.extend({
   excelSchedule: computed("schedule.integration", function() {
     return this.schedule && ["club_ready"].includes(this.schedule.integration);
   }),
+
+  accountsSchedule: computed("schedule.integration", function() {
+    return this.schedule && ["freshbooks"].includes(this.schedule.integration);
+  }),
   fetchSchedule: function() {
     this.get("ajax")
       .request("/i2/schedules/" + this.get("integration") + this.filterParam())

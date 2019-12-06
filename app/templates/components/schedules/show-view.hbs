@@ -81,6 +81,15 @@
             <img src="{{asset-helper integration=schedule.integration}}" alt="">
 
             <div class="stackedBars elementMargin">
+              {{#if accountsSchedule}}
+                <div class="stackedBar {{if (eq bar "accounts") "open"}}">
+                  <div class="top" {{action "openBar" "accounts"}}> Account </div>
+                  <div class="body">
+                    {{schedules/schedule-accounts schedule=schedule updateSchedule=(action "updateField")}}
+                  </div>
+                </div>
+              {{/if}}
+
               <div class="stackedBar {{if (eq bar "schedule") "open"}}">
                 <div class="top" {{action "openBar" "schedule"}}> Data Schedule </div>
                 <div class="body">

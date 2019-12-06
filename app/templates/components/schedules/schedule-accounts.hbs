@@ -1,0 +1,6 @@
+<select class="malartu-input bottom full" onchange={{action "setAccount" value="target.value"}}>
+  <option value='none' selected=><span></span></option>
+  {{#each accounts.value as |account|}}
+    <option value='{{account.id}}' selected={{eq schedule.extras.account.id account.id}}><span>{{account.name}}</span></option>
+  {{/each}}
+</select>
