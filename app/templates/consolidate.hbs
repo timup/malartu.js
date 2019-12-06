@@ -11,12 +11,8 @@
       --><a href="#" {{action "setMode" "grouping"}} class="mode last" style={{{if (eq mode "grouping") (concat "color: white; background-color: " user.theme.html.primary)}}}>Group</a>
     </div>
 
-
     {{#if user.account.plan.consolidate}}
       <div id="addObjectSpacer"></div>
-      {{!-- <div class="consolidate"> --}}
-
-
         {{#each 
           (array 
             (hash value="ProfitAndLoss" name="Profit and Loss") 
@@ -29,18 +25,15 @@
               sectioned=true
               title=consolidation.name
             }}
-              
               {{consolidate-view 
                 filter=consolidation.value 
                 clients=clients.value 
                 mode=mode
               }}
-
-                
             {{/malartu-card}}
           {{/layout.section}}
         {{/each}}
-      {{!-- </div> --}}
+
     {{/if}}
   {{/malartu-layout}}
 {{/malartu-page}}

@@ -58,11 +58,8 @@
       display: block;
       height: 30px;
       white-space: nowrap;
-      font-size: 12px;
-      border: 1px solid $lightgray;
-      padding: 7px 0px;
       text-align: center;
-      position: relative;;
+
       .editingIndicator {
         position: absolute;
         right: 102%;
@@ -70,18 +67,28 @@
       }
     }
     .metrics {
+      position: relative;
       vertical-align: top;
+
       .metric{
+        border-bottom: border();
+        border-right: border();
         display: block;
         overflow: visible;
+
+        &:first-child {
+          border-top: border();
+        }
+
         .name{
-          border: 1px solid $lightgray;
           height: 30px;
           line-height: 30px;
           white-space: nowrap;
           overflow-x: auto;
           overflow-y: hidden;
           font-size: 12px;
+          position: relative;
+
           input {
             height: 29px;
             vertical-align: top;
@@ -89,8 +96,13 @@
             width: 100%;
             border: 0px;
           }
-          &.grayedout { background-color: $lightergray; cursor: not-allowed;}
-          position: relative;
+
+          &.grayedout { 
+            background-color: $lightergray; 
+            cursor: not-allowed;
+          
+          }
+         
           .close {
             position: absolute;
             top: 0px; right: 0px;
@@ -98,9 +110,12 @@
             font-size: 10px;
             display: none;
           }
-          &:hover .close { display: inline-block; }
+
+          &:hover .close { 
+            display: inline-block; 
+          }
         }
-        position: relative;
+
         .groupCheckbox {
           position: absolute;
           left: 0px;
@@ -139,7 +154,17 @@
   }
 
   .chartOfAccounts {
+    border-right: border();
+    margin-top: spacing(loose);
+    position: absolute;
+    top: -(spacing(loose));
     vertical-align: top;
+
+    .metrics {
+      .metric {
+        border-right: none;
+      }
+    }
 
     .schedule {
       justify-content: left;
@@ -195,9 +220,11 @@
 
   .clientView {
     flex: 1;
-    
-    .schedule {
+    margin-bottom: 36px;
+    margin-left: 215px;
+  }
 
-    }
+  .clientView ~ .clientView {
+    margin-left: 0;
   }
 }
