@@ -1,5 +1,7 @@
 <div class="chartOfAccounts mode-{{mode}}">
-  <div class="schedule" style="background-color: {{{user.theme.html.primary}}}"><h4>{{filter}}</h4></div>
+
+  <div class="schedule">Custom Metric</div>
+
   <div class="moveTo">
     {{#if (eq mode "grouping")}}
       <button type="button" {{action "toggleGroupTitles"}}>Move to Group</button>
@@ -43,7 +45,12 @@
       }}
     {{/each}}
   </div>
-  <a href="#" {{action "createCustomMetric"}} class="addMetric center">+ Add Metric</a>
+
+  {{malartu-button
+    text="Add custom metric"
+    onClick=(action "createCustomMetric")
+  }}
+  {{!-- <a href="#" {{action "createCustomMetric"}} class="addMetric center">+ Add Metric</a> --}}
 </div>
 
 {{#each clients as |client index|}}
@@ -67,7 +74,13 @@
 
 {{#if (not user.account.client)}}
   <div class="clientView">
-    <div class="schedule"><a href="#" {{action "addClient"}} class="addClient" style="color:black"><h4>+ Add Client</h4></a></div>
+    <div class="schedule">
+      {{!-- <a href="#" {{action "addClient"}} class="addClient" style="color:black"><h4>+ Add Client</h4></a> --}}
+      {{malartu-button
+        text="Add client"
+        onClick=(action "addClient")
+      }}
+    </div>
   </div>
 {{/if}}
 

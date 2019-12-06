@@ -3,19 +3,32 @@ import { inject as service } from '@ember/service';
 import { computed, observer, set } from '@ember/object';
 
 export default Component.extend({
+
+  classNames: ["consolidate"],
+
   ajax: service(),
+
   grouping: service(),
+
   random: service(),
+
   spacer: service(),
+
   user: service(),
+
   editing: [],
+
   steps: [],
+
   filter: "",
+
   showGroupTitles: false,
+
   sortedCustomMetrics: computed("reloadSort", "customMetrics.length", function() {
     var cms = this.get("customMetrics") || [];
     return cms.filter(function(cm) { return cm.top_level; }).sortBy("order");
   }),
+
   didInsertElement() { this.fetchCustomMetrics(); },
   userFilterObs: observer("user.filter", function() { this.fetchCustomMetrics(); }),
   fetchCustomMetrics() {

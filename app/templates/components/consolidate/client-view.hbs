@@ -25,17 +25,34 @@
 {{/if}}
 
 <div class="clientView">
-  <div class="schedule mode-{{mode}}" style="background-color: {{{user.theme.html.primary}}}">
-    {{#if schedule}}
-      <a href="#" {{action "switchAndGoto" client (concat "/schedules/" schedule.integration)}}>
-        <img src="{{asset-helper integration=schedule.integration}}" alt="">
-        <div class="">{{client.name}}</div>
-      </a>
-    {{else}}
-      <a href="#" class="addSchedule" {{action "switchAndGoto" client "schedules"}}>Add Schedule</a>
-      <div class="">{{client.name}}</div>
-    {{/if}}
+
+  <div class="schedule mode-{{mode}}">
+    {{#malartu-stack
+      vertical=true
+      alignment="center"
+      spacing="tight"
+      as |stack|
+    }}
+      {{#stack.item}}
+        {{#if schedule}}
+          {{malartu-thumbnail
+            name=(concat schedule.integration.name " thumbnail")
+            size="small"
+            source=(asset-helper integration=schedule.integration)
+          }}
+        {{else}}
+          {{malartu-button
+            text="Add schedule"
+            onClick=(action "switchAndGoto" client "schedules")
+          }}
+        {{/if}}
+      {{/stack.item}}
+      {{#malartu-text-container}}
+        {{client.name}}
+      {{/malartu-text-container}}
+    {{/malartu-stack}}
   </div>
+
   <a class="unmapped" href="#" {{action "toggleUnmappedMetrics"}}>
     {{#if (gt unmapped.length 0)}}
       {{fa-icon "stop-circle" class="in-orange"}} {{unmapped.length}} unmapped metrics
