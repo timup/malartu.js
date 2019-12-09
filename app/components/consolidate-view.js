@@ -2,9 +2,17 @@ import Component from '@ember/component';
 import { inject as service } from '@ember/service';
 import { computed, observer, set } from '@ember/object';
 
+function elementLookup(selector) {
+  return computed(function() {
+    return this.element.querySelector(selector);
+  });
+}
+
 export default Component.extend({
 
-  classNames: ["consolidate"],
+  classNames: ["Malartu-Consolidate"],
+
+  classNameBindings: ["collapsed:Malartu-Consolidate--collapsed"],
 
   ajax: service(),
 
@@ -16,6 +24,8 @@ export default Component.extend({
 
   user: service(),
 
+  collapsed: false,
+
   editing: [],
 
   steps: [],
@@ -23,6 +33,20 @@ export default Component.extend({
   filter: "",
 
   showGroupTitles: false,
+
+  /**
+   * @property dataTable
+   * @type {HTMLElement}
+   * @private
+   */
+  dataTable: elementLookup('.Malartu-Consolidate').readOnly(),
+  
+  /**
+   * @property table
+   * @type {HTMLElement}
+   * @private
+   */
+  table: elementLookup('.Malartu-Consolidate__Table').readOnly(),
 
   sortedCustomMetrics: computed("reloadSort", "customMetrics.length", function() {
     var cms = this.get("customMetrics") || [];
