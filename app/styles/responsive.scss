@@ -72,8 +72,16 @@ $medium-only: "only screen and (min-width : #{$small-screen-up}) and (max-width 
 .smallScrollX {
   overflow-x: auto !important;
 
+  &.alwaysShowScroll {
+    overflow-x: scroll !important;
+  }
+
   &:hover {
     overflow-x: auto !important;
+
+    &.alwaysShowScroll {
+      overflow-x: scroll !important;
+    }
 
     &::-webkit-scrollbar {
       opacity: 1 !important;
@@ -86,7 +94,7 @@ $medium-only: "only screen and (min-width : #{$small-screen-up}) and (max-width 
 
   &::-webkit-scrollbar {
     height: 4px !important;
-    opacity: 0 !important;
+    opacity: 1 !important;
   }
   /* Track */
   &::-webkit-scrollbar-track {

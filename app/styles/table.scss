@@ -16,6 +16,10 @@ $subColumnWidth: 85px;
         overflow-x: auto;
         overflow-y: hidden;
       }
+
+      &:last-child {
+        border-bottom: 4px $lightergray solid;
+      }
     }
   }
   .tableContent {
