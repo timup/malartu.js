@@ -2,6 +2,7 @@ import Component from "@ember/component";
 import { inject as service } from "@ember/service";
 import { computed, observer, set } from "@ember/object";
 import { scheduleOnce } from '@ember/runloop';
+import { isEqual } from '@ember/utils';
 import { assign } from '@ember/polyfills';
 
 import ContextBoundEventListenersMixin from "ember-lifeline/mixins/dom";
@@ -37,8 +38,6 @@ export default Component.extend(
 
     user: service(),
 
-    collapsed: false,
-
     editing: [],
 
     steps: [],
@@ -48,11 +47,61 @@ export default Component.extend(
     showGroupTitles: false,
 
     /**
+     * @property collapsed
+     * @type {boolean}
+     * @default false
+     * @private
+     */
+    collapsed: false,
+
+    /**
+     * @property columnVisibilityData
+     * @type {Object[]}
+     * @private
+     */
+    columnVisibilityData: null,
+
+    /**
+     * @property currentColumn
+     * @type {Object}
+     * @private
+     */
+    currentColumn: null,
+
+    /**
      * @property dataTable
      * @type {HTMLElement}
      * @private
      */
     dataTable: elementLookup(".Malartu-Consolidate").readOnly(),
+
+    /**
+     * @property isScrolledFarthestLeft
+     * @type {Boolean}
+     * @private
+     */
+    isScrolledFarthestLeft: true,
+
+    /**
+     * @property isScrolledFarthestRight
+     * @type {Boolean}
+     * @private
+     */
+    isScrolledFarthestRight: false,
+
+    /**
+     * @property preservedScrollPosition
+     * @type {Object}
+     * @private
+     */
+    preservedScrollPosition: null,
+
+    /**
+     * @property previousColumn
+     * @type {Object}
+     * @private
+     */
+    previousColumn: null,
 
     /**
      * @property scrollContainer
@@ -141,13 +190,9 @@ export default Component.extend(
 
     debouncedHandleResize() {
       let {
-        footerContent,
-        truncate,
         table,
         scrollContainer
       } = this.getProperties(
-        "footerContent",
-        "truncate",
         "table",
         "scrollContainer"
       );
@@ -168,16 +213,34 @@ export default Component.extend(
         )
       );
 
-      // scheduleOnce("afterRender", () => {
-      //   if (footerContent || !truncate) {
-      //     this.setHeightsAndScrollPosition();
-      //   }
-      // });
+      scheduleOnce('afterRender', () => {
+        this.setScrollPosition();
+      });
     },
 
     handleResize() {
       // This is needed to replicate the React implementation's `@debounce` decorator.
       this.debounceTask("debouncedHandleResize", 0);
+    },
+
+    resetScrollPosition() {
+      let scrollContainer = this.get('scrollContainer');
+
+      if (scrollContainer) {
+        let { left, top } = this.get('preservedScrollPosition');
+
+        if (left) {
+          scrollContainer.scrollLeft = left;
+        }
+
+        if (top) {
+          window.scrollTo(0, top);
+        }
+      }
+    },
+
+    setScrollPosition() {
+      scheduleOnce('afterRender', this, this.resetScrollPosition);
     },
 
     scrollListener() {
@@ -190,14 +253,23 @@ export default Component.extend(
       );
     },
 
-    didInsertElement() {
+    init() {
       this._super(...arguments);
 
-      this.fetchCustomMetrics();
+      this.setProperties({
+        columnVisibilityData: [],
+        preservedScrollPosition: {},
+      });
+    },
+
+    didInsertElement() {
+      this._super(...arguments);
 
       this.handleResize();
 
       this.addEventHandlers();
+
+      this.fetchCustomMetrics();
     },
 
     didUpdateAttributes() {
@@ -314,6 +386,47 @@ export default Component.extend(
         );
         this.set("reloadSort", this.get("random").hex(10));
       },
+
+
+
+      navigateTable(direction) {
+        let {
+          currentColumn,
+          previousColumn,
+          fixedColumnWidth,
+          scrollContainer,
+        } = this.getProperties(
+          'currentColumn',
+          'previousColumn',
+          'fixedColumnWidth',
+          'scrollContainer'
+        );
+
+        if (!currentColumn || !previousColumn || !fixedColumnWidth) {
+          return;
+        }
+
+        if (scrollContainer) {
+          scrollContainer.scrollLeft =
+            direction === 'right'
+              ? currentColumn.rightEdge - fixedColumnWidth
+              : previousColumn.leftEdge - fixedColumnWidth;
+
+          // TODO: use run loop instead of `requestAnimationFrame` here?
+          requestAnimationFrame(() => {
+            if (this.get('isDestroying') || this.get('isDestroyed')) {
+              return;
+            }
+
+            this.setProperties(
+              this.calculateColumnVisibilityData(this.get('collapsed'))
+            );
+          });
+        }
+      },
+
+
+
       removeCustomMetric: function(customMetric) {
         this.get("grouping").delete(customMetric);
         this.get("customMetrics").removeObject(customMetric);

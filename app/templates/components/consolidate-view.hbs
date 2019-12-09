@@ -1,9 +1,22 @@
+{{malartu-data-table/navigation
+  columnVisibilityData=columnVisibilityData
+  isScrolledFarthestLeft=isScrolledFarthestLeft
+  isScrolledFarthestRight=isScrolledFarthestRight
+  navigateTableLeft=(action "navigateTable" "left")
+  navigateTableRight=(action "navigateTable" "right")
+}}
+
 <div class="Malartu-Consolidate__ScrollContainer">
   <div class="Malartu-Consolidate__Table">
 
     <div class="Malartu-Consolidate__Column Malartu-Consolidate__Column--fixed">
       <div class="chartOfAccounts mode-{{mode}}">
-        <div class="schedule">Custom Metric</div>
+        <div 
+          class="schedule"
+          data-malartu-header-cell="true"
+        >
+          Custom Metric
+        </div>
         <div class="moveTo">
           {{#if (eq mode "grouping")}}
             <button type="button" {{action "toggleGroupTitles"}}>Move to Group</button>
