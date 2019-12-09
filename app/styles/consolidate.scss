@@ -23,12 +23,8 @@
 
 .Malartu-Consolidate {
   $indent: 15px;
-  // display: inline-flex;
-  // min-width: 100%;
-  // overflow-x: auto;
   max-width: 100vw;
   position: relative;
-  // white-space: nowrap;
 
   .clientView, .chartOfAccounts {
 
@@ -37,7 +33,7 @@
       border-bottom: border();
       display: flex;
       margin-bottom: spacing(loose);
-      min-height: 100px;
+      min-height: 96px;
       padding: spacing(tight) spacing();
       
       a { 
@@ -201,19 +197,11 @@
     }
   }
 
-  // .clientView {
-  //   flex: 1;
-  //   margin-bottom: 36px;
-  //   margin-left: 215px;
-  // }
-
-  // .clientView ~ .clientView {
-  //   margin-left: 0;
-  // }
 }
 
 
 $fixed-column-width: rem(235px);
+$footer-height: rem(64px);
 
 .Malartu-Consolidate {
   max-width: 100vw;
@@ -248,9 +236,9 @@ $fixed-column-width: rem(235px);
     content: '';
     position: absolute;
     top: 0;
-    bottom: 0;
+    bottom: $footer-height;
     left: $fixed-column-width;
-    display: block;
+    display: none;
     width: rem(6px);
     background: linear-gradient(
       to right,
@@ -261,10 +249,13 @@ $fixed-column-width: rem(235px);
 }
 
 .Malartu-Consolidate__Column {
-  white-space: nowrap;
+  flex: 1;
+  margin-bottom: $footer-height;
+  min-width: $fixed-column-width;
   text-align: left;
   transition: background-color 0.2s ease-in-out;
   vertical-align: top;
+  white-space: nowrap;
 }
 
 .Malartu-Consolidate__Column--fixed {

@@ -1,6 +1,13 @@
-import Component from '@ember/component';
-import { inject as service } from '@ember/service';
-import { computed, observer, set } from '@ember/object';
+import Component from "@ember/component";
+import { inject as service } from "@ember/service";
+import { computed, observer, set } from "@ember/object";
+import { scheduleOnce } from '@ember/runloop';
+import { assign } from '@ember/polyfills';
+
+import ContextBoundEventListenersMixin from "ember-lifeline/mixins/dom";
+import ContextBoundTasksMixin from "ember-lifeline/mixins/run";
+
+import { measureColumn, getPrevAndCurrentColumns } from '../utils/data-table';
 
 function elementLookup(selector) {
   return computed(function() {
@@ -8,207 +15,410 @@ function elementLookup(selector) {
   });
 }
 
-export default Component.extend({
+/**
+ * Malartu consolidate table component.
+ */
+export default Component.extend(
+  ContextBoundEventListenersMixin,
+  ContextBoundTasksMixin,
 
-  classNames: ["Malartu-Consolidate"],
+  {
+    classNames: ["Malartu-Consolidate"],
 
-  classNameBindings: ["collapsed:Malartu-Consolidate--collapsed"],
+    classNameBindings: ["collapsed:Malartu-Consolidate--collapsed"],
 
-  ajax: service(),
+    ajax: service(),
 
-  grouping: service(),
+    grouping: service(),
 
-  random: service(),
+    random: service(),
 
-  spacer: service(),
+    spacer: service(),
 
-  user: service(),
+    user: service(),
 
-  collapsed: false,
+    collapsed: false,
 
-  editing: [],
+    editing: [],
 
-  steps: [],
+    steps: [],
 
-  filter: "",
+    filter: "",
 
-  showGroupTitles: false,
+    showGroupTitles: false,
 
-  /**
-   * @property dataTable
-   * @type {HTMLElement}
-   * @private
-   */
-  dataTable: elementLookup('.Malartu-Consolidate').readOnly(),
-  
-  /**
-   * @property table
-   * @type {HTMLElement}
-   * @private
-   */
-  table: elementLookup('.Malartu-Consolidate__Table').readOnly(),
+    /**
+     * @property dataTable
+     * @type {HTMLElement}
+     * @private
+     */
+    dataTable: elementLookup(".Malartu-Consolidate").readOnly(),
 
-  sortedCustomMetrics: computed("reloadSort", "customMetrics.length", function() {
-    var cms = this.get("customMetrics") || [];
-    return cms.filter(function(cm) { return cm.top_level; }).sortBy("order");
-  }),
+    /**
+     * @property scrollContainer
+     * @type {HTMLElement}
+     * @private
+     */
+    scrollContainer: elementLookup(
+      ".Malartu-Consolidate__ScrollContainer"
+    ).readOnly(),
 
-  didInsertElement() { this.fetchCustomMetrics(); },
-  userFilterObs: observer("user.filter", function() { this.fetchCustomMetrics(); }),
-  fetchCustomMetrics() {
-    this.get("ajax").request("/i2/custom_metrics?consolidate="+this.get("filter")).then((response) => {
-      this.set("customMetrics", response.custom_metrics);
-    }, ()=> {
-    });
-  },
-  actions: {
-    addAsCustomMetric: function(metric, index) {
-      var last = this.get("sortedCustomMetrics").sortBy("order")[this.get("sortedCustomMetrics").length - 1] || {order: 0};
-      var formula = [];
-      for (var i = 0; i < this.get("clients").length; i++) {
-        if(index == i) {
-          var client = this.get("clients")[i];
-          formula.pushObject({
-            id: metric.id,
-            name: client.name + " " +metric.name,
-            type: "metric"
-          });
-        }else{
-          formula.pushObject({
-            name: "0",
-            type: "number"
-          });
-        }
+    /**
+     * @property table
+     * @type {HTMLElement}
+     * @private
+     */
+    table: elementLookup(".Malartu-Consolidate__Table").readOnly(),
+
+    sortedCustomMetrics: computed(
+      "reloadSort",
+      "customMetrics.length",
+      function() {
+        var cms = this.get("customMetrics") || [];
+        return cms
+          .filter(function(cm) {
+            return cm.top_level;
+          })
+          .sortBy("order");
       }
-      var customMetric = {
-        name: metric.name,
-        function: "sum",
-        formula: formula,
-        order: last.order + 1
-      };
-      this.create(customMetric);
+    ),
+
+    addEventHandlers() {
+      this.addEventListener(window, "resize", this.handleResize);
+      this.addEventListener(window, "scroll", this.scrollListener, {
+        capture: true
+      });
     },
-    addClient: function() {
-      this.set("addingClient", !this.get("addingClient"));
-    },
-    createCustomMetric: function() {
-      var last = this.get("sortedCustomMetrics").sortBy("order")[this.get("sortedCustomMetrics").length - 1] || {order: 0};
-      var customMetric = {
-        name: "",
-        function: "sum",
-        formula: [],
-        order: last.order + 1
-      };
-      this.create(customMetric);
-    },
-    forClient: function(client) {
-      this.set("editingClient", client);
-      this.get("spacer").setHeight();
-    },
-    // Move Editing metrics into metric
-    // metric - can be null for top level
-    moveTo: function(metric) {
-      // Remove any mappings to it.
-      if(metric){
-        set(metric, "formula", metric.formula.filter(function(m) {
-          return m.type == "custom";
-        }));
-      }
-      // Move To
-      this.get("grouping").moveTo(
-        metric,
-        this.get("editing"),
-        this.get("customMetrics"),
-        "consolidate="+this.get("filter")
+
+    calculateColumnVisibilityData(collapsed) {
+      let { table, scrollContainer, dataTable } = this.getProperties(
+        'table',
+        'scrollContainer',
+        'dataTable'
       );
-      this.set("reloadSort", this.get("random").hex(10));
-      this.set("editing", []);
-    },
-    moveDown: function(metric) {
-      this.get("grouping").moveDown(metric, this.get("sortedCustomMetrics"), "consolidate="+this.get("filter"));
-      this.set("reloadSort", this.get("random").hex(10));
-    },
-    moveUp: function(metric) {
-      this.get("grouping").moveUp(metric, this.get("sortedCustomMetrics"), "consolidate="+this.get("filter"));
-      this.set("reloadSort", this.get("random").hex(10));
-    },
-    removeCustomMetric: function(customMetric) {
-      this.get("grouping").delete(customMetric);
-      this.get("customMetrics").removeObject(customMetric);
-    },
-    setEditingCM: function(customMetric) {
-      this.set("editingCustomMetric", customMetric);
-    },
-    toggleGroupTitles: function() {
-      this.set("showGroupTitles", !this.get("showGroupTitles"));
-    },
-    toggleMetricEditing: function(metric) {
-      var included = this.get("editing").filter(function(m) {
-        return m.id == metric.id && m.type == metric.type;
-      })[0];
-      if(included) {
-        this.get("editing").removeObject(included);
-      }else{
-        this.get("editing").pushObject(metric);
+
+      if (collapsed && table && scrollContainer && dataTable) {
+        let headerCells = table.querySelectorAll('[data-malartu-header-cell]');
+        let collapsedHeaderCells = Array.from(headerCells).slice(1);
+        let fixedColumnWidth = headerCells[0].offsetWidth;
+        let firstVisibleColumnIndex = collapsedHeaderCells.length - 1;
+        let tableLeftVisibleEdge =
+          scrollContainer.scrollLeft + fixedColumnWidth;
+        let tableRightVisibleEdge =
+          scrollContainer.scrollLeft + dataTable.offsetWidth;
+
+        let tableData = {
+          fixedColumnWidth,
+          firstVisibleColumnIndex,
+          tableLeftVisibleEdge,
+          tableRightVisibleEdge,
+        };
+
+        let columnVisibilityData = collapsedHeaderCells.map(
+          measureColumn(tableData)
+        );
+
+        let lastColumn = columnVisibilityData[columnVisibilityData.length - 1];
+
+        return assign(
+          {
+            fixedColumnWidth,
+            columnVisibilityData,
+            isScrolledFarthestLeft: tableLeftVisibleEdge === fixedColumnWidth,
+            isScrolledFarthestRight:
+              lastColumn.rightEdge <= tableRightVisibleEdge,
+          },
+          getPrevAndCurrentColumns(tableData, columnVisibilityData)
+        );
       }
+
+      return {
+        columnVisibilityData: [],
+        previousColumn: undefined,
+        currentColumn: undefined,
+      };
     },
-    updateCustomMetric: function(customMetric, forClient, metric) {
-      var formula = [];
-      for (var i = 0; i < this.get("clients").length; i++) {
-        var client = this.get("clients")[i];
-        if(client.id == forClient.id){
-          formula.pushObject({
-            id: Number(metric.id),
-            name: metric.name,
-            type: "metric"
-          });
-        }else{
-          var element = document.getElementById("formula"+client.id+"m"+customMetric.id);
-          if(element && Number(element.getAttribute("data-id")) > 0) {
+
+    debouncedHandleResize() {
+      let {
+        footerContent,
+        truncate,
+        table,
+        scrollContainer
+      } = this.getProperties(
+        "footerContent",
+        "truncate",
+        "table",
+        "scrollContainer"
+      );
+
+      let collapsed = false;
+
+      if (table && scrollContainer) {
+        collapsed = table.scrollWidth > scrollContainer.clientWidth;
+        scrollContainer.scrollLeft = 0;
+      }
+
+      this.setProperties(
+        assign(
+          {
+            collapsed
+          },
+          this.calculateColumnVisibilityData(collapsed)
+        )
+      );
+
+      // scheduleOnce("afterRender", () => {
+      //   if (footerContent || !truncate) {
+      //     this.setHeightsAndScrollPosition();
+      //   }
+      // });
+    },
+
+    handleResize() {
+      // This is needed to replicate the React implementation's `@debounce` decorator.
+      this.debounceTask("debouncedHandleResize", 0);
+    },
+
+    scrollListener() {
+      if (this.get("isDestroying") || this.get("isDestroyed")) {
+        return;
+      }
+
+      this.setProperties(
+        this.calculateColumnVisibilityData(this.get("collapsed"))
+      );
+    },
+
+    didInsertElement() {
+      this._super(...arguments);
+
+      this.fetchCustomMetrics();
+
+      this.handleResize();
+
+      this.addEventHandlers();
+    },
+
+    didUpdateAttributes() {
+      this._super(...arguments);
+
+      if (isEqual(this.get("oldAttrs"), this.get("attrs"))) {
+        return;
+      }
+
+      this.handleResize();
+
+      this.set("oldAttrs", this.get("attrs"));
+    },
+
+    userFilterObs: observer("user.filter", function() {
+      this.fetchCustomMetrics();
+    }),
+
+    fetchCustomMetrics() {
+      this.get("ajax")
+        .request("/i2/custom_metrics?consolidate=" + this.get("filter"))
+        .then(
+          response => {
+            this.set("customMetrics", response.custom_metrics);
+          },
+          () => {}
+        );
+    },
+
+    actions: {
+      addAsCustomMetric: function(metric, index) {
+        var last = this.get("sortedCustomMetrics").sortBy("order")[
+          this.get("sortedCustomMetrics").length - 1
+        ] || { order: 0 };
+        var formula = [];
+        for (var i = 0; i < this.get("clients").length; i++) {
+          if (index == i) {
+            var client = this.get("clients")[i];
             formula.pushObject({
-              id: Number(element.getAttribute("data-id")),
-              name: element.getAttribute("data-name"),
+              id: metric.id,
+              name: client.name + " " + metric.name,
               type: "metric"
             });
-          }else{
+          } else {
             formula.pushObject({
               name: "0",
               type: "number"
             });
           }
         }
+        var customMetric = {
+          name: metric.name,
+          function: "sum",
+          formula: formula,
+          order: last.order + 1
+        };
+        this.create(customMetric);
+      },
+      addClient: function() {
+        this.set("addingClient", !this.get("addingClient"));
+      },
+      createCustomMetric: function() {
+        var last = this.get("sortedCustomMetrics").sortBy("order")[
+          this.get("sortedCustomMetrics").length - 1
+        ] || { order: 0 };
+        var customMetric = {
+          name: "",
+          function: "sum",
+          formula: [],
+          order: last.order + 1
+        };
+        this.create(customMetric);
+      },
+      forClient: function(client) {
+        this.set("editingClient", client);
+        this.get("spacer").setHeight();
+      },
+      // Move Editing metrics into metric
+      // metric - can be null for top level
+      moveTo: function(metric) {
+        // Remove any mappings to it.
+        if (metric) {
+          set(
+            metric,
+            "formula",
+            metric.formula.filter(function(m) {
+              return m.type == "custom";
+            })
+          );
+        }
+        // Move To
+        this.get("grouping").moveTo(
+          metric,
+          this.get("editing"),
+          this.get("customMetrics"),
+          "consolidate=" + this.get("filter")
+        );
+        this.set("reloadSort", this.get("random").hex(10));
+        this.set("editing", []);
+      },
+      moveDown: function(metric) {
+        this.get("grouping").moveDown(
+          metric,
+          this.get("sortedCustomMetrics"),
+          "consolidate=" + this.get("filter")
+        );
+        this.set("reloadSort", this.get("random").hex(10));
+      },
+      moveUp: function(metric) {
+        this.get("grouping").moveUp(
+          metric,
+          this.get("sortedCustomMetrics"),
+          "consolidate=" + this.get("filter")
+        );
+        this.set("reloadSort", this.get("random").hex(10));
+      },
+      removeCustomMetric: function(customMetric) {
+        this.get("grouping").delete(customMetric);
+        this.get("customMetrics").removeObject(customMetric);
+      },
+      setEditingCM: function(customMetric) {
+        this.set("editingCustomMetric", customMetric);
+      },
+      toggleGroupTitles: function() {
+        this.set("showGroupTitles", !this.get("showGroupTitles"));
+      },
+      toggleMetricEditing: function(metric) {
+        var included = this.get("editing").filter(function(m) {
+          return m.id == metric.id && m.type == metric.type;
+        })[0];
+        if (included) {
+          this.get("editing").removeObject(included);
+        } else {
+          this.get("editing").pushObject(metric);
+        }
+      },
+      updateCustomMetric: function(customMetric, forClient, metric) {
+        var formula = [];
+        for (var i = 0; i < this.get("clients").length; i++) {
+          var client = this.get("clients")[i];
+          if (client.id == forClient.id) {
+            formula.pushObject({
+              id: Number(metric.id),
+              name: metric.name,
+              type: "metric"
+            });
+          } else {
+            var element = document.getElementById(
+              "formula" + client.id + "m" + customMetric.id
+            );
+            if (element && Number(element.getAttribute("data-id")) > 0) {
+              formula.pushObject({
+                id: Number(element.getAttribute("data-id")),
+                name: element.getAttribute("data-name"),
+                type: "metric"
+              });
+            } else {
+              formula.pushObject({
+                name: "0",
+                type: "number"
+              });
+            }
+          }
+        }
+        set(customMetric, "formula", formula);
+        this.save(customMetric);
+      },
+      updateName: function(customMetric) {
+        var data = {
+          name: customMetric.name,
+          function: customMetric.function,
+          formula: customMetric.formula
+        };
+        this.get("ajax")
+          .put(
+            "/i2/custom_metrics/" +
+              customMetric.id +
+              "?consolidate=" +
+              this.get("filter"),
+            data
+          )
+          .then(
+            response => {
+              set(customMetric, "name", response.custom_metric.name);
+            },
+            () => {}
+          );
+      },
+      saveMetric: function(metric) {
+        this.save(metric);
       }
-      set(customMetric, "formula", formula);
-      this.save(customMetric);
     },
-    updateName: function(customMetric) {
-      var data = {name: customMetric.name, function: customMetric.function, formula: customMetric.formula}
-      this.get("ajax").put("/i2/custom_metrics/"+customMetric.id+"?consolidate="+this.get("filter"), data).then((response) => {
-        set(customMetric, "name", response.custom_metric.name);
-      }, ()=> {
-      });
-    },
-    saveMetric: function(metric) {
-      this.save(metric);
-    },
-  },
 
-  create: function(customMetric) {
-    this.get("ajax").post("/i2/custom_metrics?consolidate="+this.get("filter"), customMetric).then((response) => {
-      var cm = response.custom_metric;
-      cm.top_level = true;
-      this.get("customMetrics").pushObject(cm);
-    }, ()=> {
-    });
-  },
-  save: function(customMetric) {
-    this.get("grouping").save(customMetric, "consolidate="+this.get("filter"));
-    this.set("reloadUnmapped", this.get("random").hex(10));
-    // this.get("ajax").put("/i2/custom_metrics/"+customMetric.id+"?, customMetric).then((response) => {
-    //   set(customMetric, "formula", response.custom_metric.formula);
-    //   set(customMetric, "formulaString", response.custom_metric.formulaString);
-    //   this.set("reloadUnmapped", this.get("random").hex(10));
-    // }, ()=> {
-    // });
-  },
-});
+    create: function(customMetric) {
+      this.get("ajax")
+        .post(
+          "/i2/custom_metrics?consolidate=" + this.get("filter"),
+          customMetric
+        )
+        .then(
+          response => {
+            var cm = response.custom_metric;
+            cm.top_level = true;
+            this.get("customMetrics").pushObject(cm);
+          },
+          () => {}
+        );
+    },
+
+    save: function(customMetric) {
+      this.get("grouping").save(
+        customMetric,
+        "consolidate=" + this.get("filter")
+      );
+      this.set("reloadUnmapped", this.get("random").hex(10));
+      // this.get("ajax").put("/i2/custom_metrics/"+customMetric.id+"?, customMetric).then((response) => {
+      //   set(customMetric, "formula", response.custom_metric.formula);
+      //   set(customMetric, "formulaString", response.custom_metric.formulaString);
+      //   this.set("reloadUnmapped", this.get("random").hex(10));
+      // }, ()=> {
+      // });
+    }
+  }
+);
