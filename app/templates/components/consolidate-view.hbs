@@ -1,89 +1,80 @@
-<div class="chartOfAccounts mode-{{mode}}">
+<div class="Malartu-Consolidate__ScrollContainer">
+  <div class="Malartu-Consolidate__Table">
 
-  <div class="schedule">Custom Metric</div>
+    <div class="Malartu-Consolidate__Column Malartu-Consolidate__Column--fixed">
+      <div class="chartOfAccounts mode-{{mode}}">
+        <div class="schedule">Custom Metric</div>
+        <div class="moveTo">
+          {{#if (eq mode "grouping")}}
+            <button type="button" {{action "toggleGroupTitles"}}>Move to Group</button>
+            {{#if showGroupTitles}}
+              <div class="modalBackground" {{action "toggleGroupTitles"}}></div>
+              <div class="groupTitles smallScrollX">
+                <a href="#" {{action "moveTo" null}} class="in-gray">Top Level</a>
+                {{#each sortedCustomMetrics as |custom|}}
+                  {{consolidate/nested-title-view
+                    customMetrics=customMetrics
+                    metric=custom
+                    mode=mode
+                    indent=1
+                    editing=editing
+                    moveTo=(action "moveTo")
+                  }}
+                {{/each}}
+              </div>
+            {{/if}}
+          {{/if}}
+        </div>
 
-  <div class="moveTo">
-    {{#if (eq mode "grouping")}}
-      <button type="button" {{action "toggleGroupTitles"}}>Move to Group</button>
-      {{#if showGroupTitles}}
-        <div class="modalBackground" {{action "toggleGroupTitles"}}></div>
-        <div class="groupTitles smallScrollX">
-          <a href="#" {{action "moveTo" null}} class="in-gray">Top Level</a>
-          {{#each sortedCustomMetrics as |custom|}}
-            {{consolidate/nested-title-view
+        <div class="metrics">
+          {{#each sortedCustomMetrics as |custom formulaIndex|}}
+            {{consolidate/nested-view
               customMetrics=customMetrics
+              editingCustomMetric=editingCustomMetric
               metric=custom
               mode=mode
-              indent=1
               editing=editing
-              moveTo=(action "moveTo")
+              indent=1
+              currentIndex=formulaIndex
+              filter=filter
+
+              removeCustomMetric=(action "removeCustomMetric")
+              saveMetric=(action "saveMetric")
+              sendMoveDown=(action "moveDown")
+              sendMoveUp=(action "moveUp")
+              toggleMetricEditing=(action "toggleMetricEditing")
+              updateName=(action "updateName")
             }}
           {{/each}}
         </div>
-      {{/if}}
-    {{/if}}
-  </div>
+        {{malartu-button
+          text="Add custom metric"
+          onClick=(action "createCustomMetric")
+        }}
+      </div>
+    </div>
+    
 
-  <div class="metrics">
-    {{#each sortedCustomMetrics as |custom formulaIndex|}}
-      {{consolidate/nested-view
-        customMetrics=customMetrics
-        editingCustomMetric=editingCustomMetric
-        metric=custom
-        mode=mode
-        editing=editing
-        indent=1
-        currentIndex=formulaIndex
-        filter=filter
-
-        removeCustomMetric=(action "removeCustomMetric")
-        saveMetric=(action "saveMetric")
-        sendMoveDown=(action "moveDown")
-        sendMoveUp=(action "moveUp")
-        toggleMetricEditing=(action "toggleMetricEditing")
-        updateName=(action "updateName")
-      }}
+    {{#each clients as |client index|}}
+      <div class="Malartu-Consolidate__Column">
+        {{consolidate/client-view
+          client=client
+          editingClient=editingClient
+          editingCustomMetric=editingCustomMetric
+          customMetrics=customMetrics
+          filter=filter
+          index=index
+          mode=mode
+          reloadSort=reloadSort
+          reloadUnmapped=grouping.reloadUnmapped
+          addAsCustomMetric=(action "addAsCustomMetric")
+          updateCustomMetric=(action "updateCustomMetric")
+          forClient=(action "forClient")
+          saveMetric=(action "saveMetric")
+          setEditingCM=(action "setEditingCM")
+        }}
+      </div>
     {{/each}}
   </div>
 
-  {{malartu-button
-    text="Add custom metric"
-    onClick=(action "createCustomMetric")
-  }}
-  {{!-- <a href="#" {{action "createCustomMetric"}} class="addMetric center">+ Add Metric</a> --}}
 </div>
-
-{{#each clients as |client index|}}
-  {{consolidate/client-view
-    client=client
-    editingClient=editingClient
-    editingCustomMetric=editingCustomMetric
-    customMetrics=customMetrics
-    filter=filter
-    index=index
-    mode=mode
-    reloadSort=reloadSort
-    reloadUnmapped=grouping.reloadUnmapped
-    addAsCustomMetric=(action "addAsCustomMetric")
-    updateCustomMetric=(action "updateCustomMetric")
-    forClient=(action "forClient")
-    saveMetric=(action "saveMetric")
-    setEditingCM=(action "setEditingCM")
-  }}
-{{/each}}
-
-{{#if (not user.account.client)}}
-  <div class="clientView">
-    <div class="schedule">
-      {{!-- <a href="#" {{action "addClient"}} class="addClient" style="color:black"><h4>+ Add Client</h4></a> --}}
-      {{malartu-button
-        text="Add client"
-        onClick=(action "addClient")
-      }}
-    </div>
-  </div>
-{{/if}}
-
-{{#if addingClient}}
-  {{clients/add-client addClient=(action "addClient") clients=clients}}
-{{/if}}

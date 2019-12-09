@@ -22,6 +22,14 @@
         }}
           {{#layout.section}}
             {{#malartu-card
+              headerActions=(if (not user.account.client)
+                (array
+                  (hash
+                    text="Add a client"
+                    onAction=(action "addClient")
+                  )
+                )
+              )
               sectioned=true
               title=consolidation.name
             }}
@@ -37,3 +45,7 @@
     {{/if}}
   {{/malartu-layout}}
 {{/malartu-page}}
+
+{{#if addingClient}}
+  {{clients/add-client addClient=(action "addClient") clients=clients.value}}
+{{/if}}
