@@ -199,7 +199,7 @@
 
 }
 
-
+$breakpoint: 768px;
 $fixed-column-width: rem(235px);
 $footer-height: rem(64px);
 
@@ -213,6 +213,18 @@ $footer-height: rem(64px);
   .Malartu-Consolidate__Table {
     &::after {
       display: block;
+    }
+  }
+
+  .Malartu-DataTable__Navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: spacing() spacing(tight);
+
+    @include breakpoint-after($breakpoint, inclusive) {
+      justify-content: flex-end;
     }
   }
 
