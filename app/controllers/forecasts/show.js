@@ -8,9 +8,11 @@ export default Controller.extend({
   ajax: service(),
   dashboards: service(),
   random: service(),
+  router: service(),
   spacer: service(),
   toast: service(),
   user: service(),
+  viewService: service(),
   windowView: service(),
   mode: "edit",
   steps: [{name: "Data", url: "/i2/dashboard/elements/data?filter=By Datasource,Custom Metric,User Defined Metric"}],
@@ -87,6 +89,34 @@ export default Controller.extend({
           }
         );
     },
+
+    confirmDeletion() {
+      this.set("showDeleteConfirmation", !this.showDeleteConfirmation);
+    },
+
+    delete() {
+      if (this.deleteName == this.dashboard.value.dashboard.name) {
+        var sid = this.dashboard.value.dashboard.sid;
+        this.get("ajax")
+          .delete("/i2/dashboards/" + sid)
+          .then(
+            () => {
+              this.get("toast").toast({
+                message: "Deleted " + this.deleteName
+              });
+              this.dashboards.remove(this.dashboard.value.dashboard);
+              this.set("showDeleteConfirmation", false);
+              this.router.transitionTo("dashboard");
+            },
+            error => {
+              console.warn(error);
+            }
+          );
+      } else {
+        this.get("toast").toast({ message: "Please type the correct name" });
+      }
+    },
+
     editObject(id) {
       var object = this.objects.value.objects.filter(function(o) {
         return id == o.id;
