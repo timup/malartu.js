@@ -116,13 +116,38 @@ export default Component.extend({
         }else{
           this.get('toast').toast({message: "Please enter your Shopify shop name"});
         }
+      }else if(this.schedule.integration == "mindbody") {
+        var username = document.getElementById('username');
+        var password = document.getElementById('password');
+        var siteid = document.getElementById('siteid');
+        if(username && username.value && username.value.length > 0 &&
+          password && password.value && password.value.length > 0 &&
+          siteid && siteid.value && siteid.value.length > 0
+        ) {
+          var extras = "username::"+username.value+",password::"+btoa(password.value)+",siteid::"+siteid.value;
+
+          this.get("ajax")
+            .request("/i2/schedules/" + this.get("integration") + this.filterParam(extras))
+            .then(
+              resp => {
+                window.location = resp.schedule.authentication_url;
+              },
+              () => {}
+            );
+        }else{
+          this.get('toast').toast({message: "Please enter your MINDBODY username and password"});
+        }
       }
     },
+
     // Display a modal (if applicable) for information needed before Authentication
     //   or reloads the schedule when authentication_url is not present ie on disconnect
     getAuthInfoOrReload() {
+      console.log(this.schedule);
       if(this.schedule.integration == "shopify") {
         this.set("getInfo", true);
+      }else if(this.schedule.integration == "mindbody") {
+        this.set("getMindbodyCredentials", true);
       }else{
         // reload when authentication_url is missing
         this.get("ajax")
@@ -134,7 +159,9 @@ export default Component.extend({
             () => {}
           );
       }
-    }
+    },
+
+    toggle(field) { this.set(field, !this.get(field)); }
   },
   filterParam: function(extras = "") {
     var filter = "?";
