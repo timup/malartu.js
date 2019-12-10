@@ -1,6 +1,6 @@
 import Component from '@ember/component';
 import { inject as service } from '@ember/service';
-import { observer, set } from '@ember/object';
+import { set } from '@ember/object';
 
 export default Component.extend({
   ajax: service(),

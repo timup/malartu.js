@@ -77,6 +77,22 @@
             {{/each}}
           {{/if}}
 
+          {{!Schedule Invite Pending}}
+          {{#if (gt pendingScheduleInvites.value.length 0)}}
+            {{#each pendingScheduleInvites.value as |invite|}}
+              {{#layout.section fullWidth=true }}
+                {{#malartu-banner
+                  action=(hash
+                    text="Go to Integration"
+                    onAction=(action "goToIntegration" invite)
+                  )
+                }}
+                  You have an Invite from {{invite.user.email}} waiting for you to share data
+                {{/malartu-banner}}
+              {{/layout.section}}
+            {{/each}}
+          {{/if}}
+
           {{#if user.customer.id}}
             <!-- Belongs to a Customer -->
             {{#layout.section
@@ -236,5 +252,11 @@
 {{/malartu-modal}}
 
 {{#if addingClient}}
-  {{clients/add-client addClient=(action "addClientAndAttach") clients=clients.value}}
+  {{clients/add-client
+     clients=clients.value
+     allowFree=true
+     allowInviteToggle=false
+     showPaidWarning=false
+     inviting=false
+     onClose=(action "toggleAddClient") addClient=(action "addClientAndAttach")}}
 {{/if}}

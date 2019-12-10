@@ -50,7 +50,10 @@
   </button>
 
   {{#if addingClient}}
-    {{clients/add-client addClient=(action "addClient") clients=clients}}
+    {{clients/add-client
+      addClient=(action "addClient")
+      onClose=(action "addClient")
+      clients=clients}}
   {{/if}}
 {{/if}}
 

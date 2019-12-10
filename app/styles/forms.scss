@@ -5,7 +5,7 @@ input.malartu-input, select.malartu-input, textarea.malartu-input, div.malartu-i
   padding: 8px 10px;
   background-color: white;
   &.full { width: 100%; }
-  &.half { width: 50%; }
+  &.half { width: calc(50% - 2px); }
   &.square {
     border-radius: 0px;
     option { border-radius: 0px; }
@@ -16,6 +16,8 @@ input.malartu-input, select.malartu-input, textarea.malartu-input, div.malartu-i
   &.no-border { border: 0px; }
   &.integer { width: 45px; &.wide { width: 65px; }}
   &.in-line { display: inline-block; }
+  &.marginTop { margin-top: spacing('tight'); }
+  &.marginBottom { margin-bottom: spacing('tight'); }
 }
 input.malartu-input.full, textarea.malartu-input.full { width: calc(100%); }
 textarea.malartu-input.full { max-width: calc(100%); }

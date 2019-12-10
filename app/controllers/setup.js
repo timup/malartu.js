@@ -2,6 +2,7 @@ import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
 import { computed, observer } from '@ember/object';
 import { later } from '@ember/runloop';
+import { task } from 'ember-concurrency';
 
 export default Controller.extend({
   ajax: service(),
@@ -25,7 +26,35 @@ export default Controller.extend({
       this.router.transitionTo('dashboard');
     }
   }),
+  waitForUserTask: task(function *(response) {
+    this.set("override", true);
+    yield this.user.setUser();
+    console.log("HERE");
+    if(response.customer.trial_end_at) {
+      this.router.transitionTo("/dashboard?pop=welcome");
+    }else{
+      this.router.transitionTo("/plan?nextRoute="+ encodeURIComponent("dashboard?pop=welcome"));
+    }
+    return true;
+  }),
   actions: {
+    createCustomer() {
+      var data = {
+        plan: "Essential",
+        customer: document.getElementById('orgName').value
+      };
+
+      this.get("ajax").post("/i2/customers", data).then((response) => {
+        this.waitForUserTask.perform(response);
+      }, (e)=> {
+        this.set("override", false);
+        this.get("toast").toast({response: e});
+      });
+    },
+
+
+
+
     addMore: function() {
       this.set("clientCount", this.clientCount + 5);
     },

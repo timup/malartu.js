@@ -34,6 +34,18 @@ export default Controller.extend({
       return dashboards;
     }
   ),
+  pendingScheduleInvites: computed("user.account.id", function() {
+    return this.pendingScheduleInvitesTask.perform();
+  }),
+  pendingScheduleInvitesTask: task(function *() {
+    return yield this.get("ajax").request("/i2/invite/pending?filter=Schedule").then((r) => {
+      console.log(r);
+      return r.invites;
+    }, (e)=> {
+      this.get("toast").toast({response: e});
+      return [];
+    });
+  }),
   waitingScheduleShares: computed("user.account.id", function() {
     if(this.user.account && this.user.account.plan && this.user.account.plan.client){
       return this.scheduleSharesTask.perform();
@@ -101,6 +113,13 @@ export default Controller.extend({
         this.router.transitionTo("/dashboard?clientID="+this.user.account.id);
       }else{
         this.router.transitionTo("settings");
+      }
+    },
+    goToIntegration(invite) {
+      console.log(invite);
+      var permission = invite.permission_objects.filter(function(p) { return p.type == "Schedule"; })[0];
+      if(permission) {
+        this.router.transitionTo("/schedules/"+permission.view);
       }
     },
     removePop: function() {
