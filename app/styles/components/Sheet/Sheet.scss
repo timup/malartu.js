@@ -7,7 +7,7 @@ $sheet-desktop-width: rem(380px);
   height: 100%;
   background-color: color("white");
   box-shadow: shadow(layer);
-  z-index: z-index("content", $global-elements);
+  z-index: z-index("modal", $fixed-element-stacking-order);
 
   will-change: transform;
   transition: transform duration(slow) easing(base);
@@ -30,7 +30,7 @@ $sheet-desktop-width: rem(380px);
 .Malartu-Sheet__Content {
   position: fixed;
   z-index: z-index('modal', $fixed-element-stacking-order);
-  top: $topNavHeight;
+  top: 0;
   right: 0;
   bottom: 0;
   left: 0;
@@ -39,6 +39,11 @@ $sheet-desktop-width: rem(380px);
     left: auto;
     width: $sheet-desktop-width;
   }
+}
+
+.Malartu-Sheet__Heading {
+  padding: spacing();
+  border-bottom: border();
 }
 
 .Malartu-Sheet-enter {
