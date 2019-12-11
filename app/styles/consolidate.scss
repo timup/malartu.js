@@ -70,7 +70,7 @@
 
         .name{
           height: 52px;
-          line-height: 52px;
+          line-height: 0px;
           white-space: nowrap;
           overflow-x: auto;
           overflow-y: hidden;
@@ -272,7 +272,8 @@ $footer-height: rem(48px);
 
 .Malartu-Consolidate__NameAction {
   display: none;
-  line-height: 46px;
+  height: 44px;
+  line-height: 44px;
 }
 
 .Malartu-Consolidate__EditingIndicator {
@@ -287,7 +288,8 @@ $footer-height: rem(48px);
 }
 
 .Malartu-Consolidate__SelectedIndicator {
-  
+  height: 44px;
+  line-height: 44px;
 }
 
 .Malartu-Consolidate__Metric {
@@ -311,4 +313,9 @@ $footer-height: rem(48px);
 .Malartu-Consolidate__AddMetric {
   height: $footer-height;
   padding: spacing(tight) spacing();
+}
+
+.Malartu-Consolidate__MetricName {
+  height: 52px;
+  line-height: 40px;
 }
