@@ -181,7 +181,6 @@
       }
     }
   }
-
 }
 
 $breakpoint: 768px;
@@ -318,4 +317,5 @@ $footer-height: rem(48px);
 .Malartu-Consolidate__MetricName {
   height: 52px;
   line-height: 40px;
+  margin-left: -4px;
 }
