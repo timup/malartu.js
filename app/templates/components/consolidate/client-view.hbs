@@ -108,22 +108,10 @@
         {{/malartu-stack}}
       </div>
 
-      {{!-- <div class="Malartu-UnmappedMetrics__Content"> --}}
-        {{!-- {{#each allMetrics as |metric|}}
-          {{#if (array-contains unmapped metric)}}
-            {{#malartu-card}}
-              <a href="#" class="element metric" {{action "addMetric" metric}}>
-                {{metric.name}}
-              </a>
-            {{/malartu-card}}
-          {{/if}}
-        {{/each}} --}}
-
         {{malartu-option-list
           options=unmappedMetricsList
           onChange=(action "addMetric")
         }}
-      {{!-- </div> --}}
 
     {{/malartu-sheet}}
   {{/if}}

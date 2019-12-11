@@ -450,7 +450,7 @@ export default Component.extend(
       updateCustomMetric: function(customMetric, forClient, metric) {
         var formula = [];
         for (var i = 0; i < this.get("clients").length; i++) {
-          var client = this.get("clients")[i];
+          var client = this.get("clients").objectAt(i);
           if (client.id == forClient.id) {
             formula.pushObject({
               id: Number(metric.id),

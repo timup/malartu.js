@@ -1,16 +1,34 @@
 <div class="metric indent{{indent}}" data-id={{customMetric.id}}>
-  {{#if (eq editingCustomMetric.id customMetric.id)}}
-   <div class="editingIndicator" style="color: {{{user.theme.html.primary}}}">
-     {{fa-icon "caret-right"}}
-   </div>
-  {{/if}}
-
-  <a href="#" class="remove in-orange" {{action "removeCustomMetric" customMetric parentID}}>{{fa-icon "times"}}</a>
+  <div class="Malartu-Consolidate__EditingIndicator {{if (eq editingCustomMetric.id customMetric.id) 'Malartu-Consolidate__EditingIndicator--visible'}}">
+    {{malartu-icon
+      source="solid-caret-right"
+      color="indigo"
+    }}
+  </div>
 
   {{#if (eq mode "grouping")}}
     {{input type="checkbox" class="groupCheckbox" checked=seletedInEditing change=(action "toggleMetricEditing" customMetric parentID)}}
   {{/if}}
-  <div class="name smallScrollX">{{input type="text" value=metric.name change=(action "updateName" metric) }}</div>
+
+  <div class="name smallScrollX">
+    {{#malartu-stack
+      spacing="tight"
+      wrap=false
+    }}
+      {{malartu-text-field
+        value=metric.name
+        onChange=(action "updateName" metric)
+      }}
+      <div class="Malartu-Consolidate__NameAction">
+        {{malartu-button
+          onClick=(action "removeCustomMetric" customMetric parentID)
+          icon="delete_major_monotone"
+          plain=true
+          size="slim"
+        }}
+      </div>
+    {{/malartu-stack}}
+  </div>
 
   {{#if (eq mode "grouping")}}
     <div class="ordering">

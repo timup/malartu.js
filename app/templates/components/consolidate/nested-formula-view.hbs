@@ -3,18 +3,61 @@
     <div class="name grayedout smallScrollX" data-metric={{metric.name}}></div>
   </div>
 {{else}}
-  <a href="#" {{action "editMetricFor" customMetric}} class="metric hover" style="{{if (and (eq editingCustomMetric.id customMetric.id) editingClient) (concat "border: 1px solid " user.theme.html.primary)}}">
-    {{#if (and (eq editingCustomMetric.id customMetric.id) editingClient)}}
-      <a class="editingIndicator" {{action "stopEditing" null bubbles=false}} style="color: {{{user.theme.html.primary}}}">
-        {{fa-icon "check-circle"}}
-      </a>
-    {{/if}}
+
+  <div
+    onclick={{action "editMetricFor" customMetric}} 
+    class="metric Malartu-Consolidate__Metric {{if (and (eq editingCustomMetric.id customMetric.id) editingClient) 'Malartu-Consolidate__Metric--selected'}}" 
+  >
     <div class="name smallScrollX" id="formula{{client.id}}m{{metric.id}}" data-name={{consolidate-helper formula=customMetric.formula index=index}} data-id={{consolidate-helper formula=customMetric.formula index=index return="id"}}>
-      <a href="#" class="close in-orange" {{action "clearMetric" customMetric index bubbles=false}}>{{fa-icon "times"}}</a>
-      {{consolidate-helper formula=customMetric.formula index=index}}
+      {{#malartu-stack
+        alignment="center"
+        spacing="tight"
+        wrap=false
+      }}
+        {{!-- {{#if (and (eq editingCustomMetric.id customMetric.id) editingClient)}} --}}
+          {{!-- {{malartu-button
+            onClick=(action "stopEditing")
+            plain=true
+            text="..."
+            size="slim"
+          }}
+        {{else}} --}}
+          {{malartu-button
+            plain=true
+            text=(consolidate-helper formula=customMetric.formula index=index)
+            size="slim"
+          }}
+        {{!-- {{/if}} --}}
+
+        {{#if (and (eq editingCustomMetric.id customMetric.id) editingClient)}}
+          <div class="Malartu-Consolidate__SelectedIndicator" {{action "stopEditing" null bubbles=false}}>
+            {{malartu-button
+              icon=(component
+                "malartu-icon"
+                source="solid-check"
+                color="green"
+              )
+              plain=true
+              size="slim"
+            }}
+          </div>
+        {{/if}}
+
+        <div class="Malartu-Consolidate__NameAction">
+          {{malartu-button
+            onClick=(action "clearMetric" customMetric index bubbles=false)
+            icon="delete_major_monotone"
+            plain=true
+            size="slim"
+          }}
+        </div>
+
+      {{/malartu-stack}}
     </div>
-  </a>
+  </div>
+
 {{/if}}
+
 {{#each customMetric.formula as |formula|}}
   {{#if (eq formula.type "custom")}}
     {{consolidate/nested-formula-view
