@@ -4,11 +4,15 @@
 }}
   {{#malartu-layout as |layout|}}
     {{#layout.section fullWidth=true}}
-      {{malartu-resource-list
-        items=model.notifications
-        itemComponent="malartu-resource-list/notification-item"
-        onItemClick=(action "viewNotification")
-      }}
+      {{#malartu-card as |card|}}
+        {{#card.section fullWidth=true}}
+          {{malartu-resource-list
+            items=model.notifications
+            itemComponent="malartu-resource-list/notification-item"
+            onItemClick=(action "viewNotification")
+          }}
+        {{/card.section}}
+      {{/malartu-card}}
     {{/layout.section}}
   {{/malartu-layout}}
 {{/malartu-page}}

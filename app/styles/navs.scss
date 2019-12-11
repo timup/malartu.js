@@ -261,6 +261,12 @@ body.dragging-element nav.navBar {
         opacity: 1;
       }
       .tip { top: 5px;}
+
+      .Malartu-Icon {
+        padding: 10px 0;
+        svg { fill: white; }
+        font-size: 20px;
+      }
     }
     &.cartoon {
       background-color: $green;

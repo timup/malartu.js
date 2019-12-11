@@ -63,6 +63,7 @@ export default Service.extend({
     }
     this.set("user", resp.user);
     this.set("email", resp.account);
+    console.log(resp.customer);
     this.set("customer", resp.customer);
     this.set("customer_id", resp.user.customer_id);
     this.set("notifications", resp.notifications);

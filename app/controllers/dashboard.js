@@ -35,7 +35,6 @@ export default Controller.extend({
     }
   ),
   connectedSchedules: computed("user.account.id", function() {
-    console.log(this.connectedSchedulesTask.perform());
     return this.connectedSchedulesTask.perform();
   }),
   connectedSchedulesTask: task(function *() {
@@ -53,7 +52,6 @@ export default Controller.extend({
   // }),
   pendingScheduleInvitesTask: task(function *(extra) {
     return yield this.get("ajax").request("/i2/invite/pending?filter=Schedule&"+extra).then((r) => {
-      console.log(r);
       return r.invites;
     }, (e)=> {
       this.get("toast").toast({response: e});
@@ -103,10 +101,8 @@ export default Controller.extend({
     assignShareTo(confirmed, clientId) {
       this.set("assigningShareTo", clientId);
       if(confirmed) {
-        console.log(this.assigningShare, this.assigningShareTo, clientId, confirmed);
         var url = "/i2/schedules/"+this.assigningShare.schedule.integration+"/shares/"+this.assigningShare.id;
         this.get("ajax").put(url, {share: {client_id: this.assigningShareTo}}).then((r) => {
-          console.log(r);
           this.waitingScheduleShares.value.removeObject(this.assigningShare);
           this.toast.toast({message: "Success"});
           this.set("addingClient", false);
@@ -133,7 +129,6 @@ export default Controller.extend({
       }
     },
     goToIntegration(invite) {
-      console.log(invite);
       var permission = invite.permission_objects.filter(function(p) { return p.type == "Schedule"; })[0];
       if(permission) {
         this.router.transitionTo("/schedules/"+permission.view);
