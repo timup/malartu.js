@@ -32,7 +32,6 @@
       align-items: flex-end;
       border-bottom: border();
       display: flex;
-      margin-bottom: spacing(loose);
       min-height: 96px;
       padding: spacing(tight) spacing();
       
@@ -49,16 +48,11 @@
       }
     }
 
-    .unmapped {
+    .Malartu-Consolidate__UnmappedMetric {
       display: block;
-      height: 30px;
+      height: 54px;
+      padding: spacing();
       white-space: nowrap;
-
-      .editingIndicator {
-        position: absolute;
-        right: 102%;
-        top: 5px;
-      }
     }
 
     .metrics {
@@ -150,7 +144,7 @@
   .chartOfAccounts {
     
     .moveTo {
-      height: 30px;
+      height: 54px;
       overflow: visible;
       position: relative;
 
@@ -277,4 +271,10 @@ $footer-height: rem(64px);
   width: $fixed-column-width;
   white-space: unset;
   backface-visibility: hidden;
+}
+
+.Malartu-UnmappedMetrics__Content {
+  max-height: 100%;
+  padding: spacing();
+  overflow-y: auto;
 }

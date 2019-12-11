@@ -307,7 +307,7 @@ export default Component.extend(
         var formula = [];
         for (var i = 0; i < this.get("clients").length; i++) {
           if (index == i) {
-            var client = this.get("clients")[i];
+            var client = this.get("clients").objectAt(i);
             formula.pushObject({
               id: metric.id,
               name: client.name + " " + metric.name,

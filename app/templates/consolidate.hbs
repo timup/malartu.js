@@ -13,13 +13,11 @@
 
     {{#if user.account.plan.consolidate}}
       <div id="addObjectSpacer"></div>
-        {{#each 
-          (array 
-            (hash value="ProfitAndLoss" name="Profit and Loss") 
-            (hash value="BalanceSheet" name="Balance Sheet") 
-          )
-          as |consolidation|
-        }}
+
+      {{#if isLoading}}
+        {{malartu-spinner}}
+      {{else}}
+        {{#each model.consolidations.value as |consolidation|}}
           {{#layout.section}}
             {{#malartu-card
               headerActions=(if (not user.account.client)
@@ -35,12 +33,13 @@
             }}
               {{consolidate-view 
                 filter=consolidation.value 
-                clients=clients.value 
+                clients=model.clients.value
                 mode=mode
               }}
             {{/malartu-card}}
           {{/layout.section}}
         {{/each}}
+      {{/if}}
 
     {{/if}}
   {{/malartu-layout}}

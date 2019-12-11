@@ -1,18 +1,5 @@
 {{#if (and (eq editingClient.id client.id) (gt steps.length 0))}}
-  {{#if showUnmapped}}
-    <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
-      <div class="addObjects" id="addObjects">
-        <h4 style="margin: 0">Unmapped Metrics</h4>
-        {{#each allMetrics as |metric|}}
-          {{#if (array-contains unmapped metric)}}
-            <a href="#" class="element metric" {{action "addMetric" metric}}>
-              {{metric.name}}
-            </a>
-          {{/if}}
-        {{/each}}
-      </div>
-    </div>
-  {{else}}
+  {{#if (not showUnmapped)}}
     <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
       {{dashboard/add-object
         canClose=true
@@ -56,18 +43,27 @@
     {{/malartu-stack}}
   </div>
 
-  <a class="unmapped" href="#" {{action "toggleUnmappedMetrics"}}>
-    {{#if (gt unmapped.length 0)}}
-      {{fa-icon "stop-circle" class="in-orange"}} {{unmapped.length}} unmapped metrics
-      {{#if (and (eq editingClient.id client.id) showUnmapped)}}
-        <a class="editingIndicator" {{action "stopUnmapped" null bubbles=false}} style="color: {{{user.theme.html.primary}}}">
-          {{fa-icon "check-circle"}}
-        </a>
+  <div class="Malartu-Consolidate__UnmappedMetric">
+    {{#malartu-stack
+      alignment="center"
+      spacing="tight"
+      as |stack|
+    }}
+      {{#if (gt unmapped.length 0)}}
+        {{#if (and (eq editingClient.id client.id) showUnmapped)}}
+          {{malartu-icon source="solid-long-arrow-alt-right" color="indigo"}}
+        {{/if}}
+
+        {{malartu-button
+          onClick=(action "toggleUnmappedMetrics")
+          plain=true
+          text=(concat unmapped.length " unmapped metrics")
+        }}
+      {{else}}
+        {{malartu-icon source="tick_minor" color="indigo"}}
       {{/if}}
-    {{else}}
-      {{fa-icon "check" style=(concat "color: " user.theme.html.primary)}}
-    {{/if}}
-  </a>
+    {{/malartu-stack}}
+  </div>
 
   <div class="metrics">
     {{#each sortedCustomMetrics as |custom|}}
@@ -88,3 +84,48 @@
     {{/each}}
   </div>
 </div>
+
+{{#if (and (eq editingClient.id client.id) (gt steps.length 0))}}
+  {{#if showUnmapped}}
+    {{#malartu-sheet
+      open=true
+      onClose=(action "hideUnmappedMetrics")
+      transparentBackdrop=true
+    }}
+      <div class="Malartu-Sheet__Heading">
+        {{#malartu-stack 
+          alignment="center" 
+          distribution="equalSpacing"
+        }}
+          {{malartu-heading 
+            text="Unmapped Metrics"
+          }}
+          {{malartu-button
+            onClick=(action "hideUnmappedMetrics")
+            icon="mobile-cancel_major_twotone"
+            plain=true
+          }}
+        {{/malartu-stack}}
+      </div>
+
+      {{!-- <div class="Malartu-UnmappedMetrics__Content"> --}}
+        {{!-- {{#each allMetrics as |metric|}}
+          {{#if (array-contains unmapped metric)}}
+            {{#malartu-card}}
+              <a href="#" class="element metric" {{action "addMetric" metric}}>
+                {{metric.name}}
+              </a>
+            {{/malartu-card}}
+          {{/if}}
+        {{/each}} --}}
+
+        {{malartu-option-list
+          options=unmappedMetricsList
+          onChange=(action "addMetric")
+        }}
+      {{!-- </div> --}}
+
+    {{/malartu-sheet}}
+  {{/if}}
+{{/if}}
+
