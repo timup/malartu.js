@@ -34,11 +34,25 @@ export default Controller.extend({
       return dashboards;
     }
   ),
-  pendingScheduleInvites: computed("user.account.id", function() {
-    return this.pendingScheduleInvitesTask.perform();
+  connectedSchedules: computed("user.account.id", function() {
+    console.log(this.connectedSchedulesTask.perform());
+    return this.connectedSchedulesTask.perform();
   }),
-  pendingScheduleInvitesTask: task(function *() {
-    return yield this.get("ajax").request("/i2/invite/pending?filter=Schedule").then((r) => {
+  connectedSchedulesTask: task(function *() {
+    return yield this.get("ajax").request("/i2/schedules").then((response) => {
+      return response.schedules
+    }, ()=> {
+      return [];
+    });
+  }),
+  pendingScheduleInvites: computed("user.account.id", function() {
+    return this.pendingScheduleInvitesTask.perform("");
+  }),
+  // waitingOnScheduleInvites: computed("user.account.id", function() {
+  //   return this.pendingScheduleInvitesTask.perform("invited_by=me");
+  // }),
+  pendingScheduleInvitesTask: task(function *(extra) {
+    return yield this.get("ajax").request("/i2/invite/pending?filter=Schedule&"+extra).then((r) => {
       console.log(r);
       return r.invites;
     }, (e)=> {
@@ -106,7 +120,10 @@ export default Controller.extend({
     addClientAndAttach(client) {
       this.send("assignShareTo", true, client.id);
     },
-    goTo() {
+    goTo(path) {
+      this.router.transitionTo(path);
+    },
+    goToUpgrade() {
       if(this.user.customer.plan.client){
         this.set("clientID", this.user.account.id);
         this.user.setAccountFilter(null);

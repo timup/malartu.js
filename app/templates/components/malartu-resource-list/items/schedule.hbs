@@ -1,0 +1,31 @@
+{{#malartu-card}}
+  {{#malartu-resource-list/item
+    itemId=item.uid
+    onClick=(action "moveToSchedule" item.integration)
+    media=(component
+      "malartu-thumbnail"
+      source=(asset-helper integration=item.integration)
+      size="small"
+      name=(concat item.name " thumbnail")
+    )
+  }}
+    {{#malartu-stack
+      alignment="center"
+      distribution="equalSpacing"
+      as |stack|
+    }}
+      {{#stack.item}}
+        {{#malartu-stack alignment="center"}}
+          {{malartu-heading
+            text=item.name
+            tagName="h4"
+          }}
+        {{/malartu-stack}}
+      {{/stack.item}}
+
+      {{#if (eq item.ownership.type "shared") }}
+        {{malartu-badge text="Shared" status="success"}}
+      {{/if}}
+    {{/malartu-stack}}
+  {{/malartu-resource-list/item}}
+{{/malartu-card}}

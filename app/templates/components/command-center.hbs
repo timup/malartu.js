@@ -1,7 +1,13 @@
 {{#if (view-helper 'read' user.account.view)}}
-  <div class="containerElement">
-    <div class="top" style="background-color: {{{user.theme.html.primary}}}">Client Details</div>
-    <div class="body">
+  {{#malartu-card title="Workspaces"
+    primaryFooterAction=(if (view-helper 'admin' user.account.view)
+      (hash
+        onAction=(action "addClient")
+        text="Add Workspace"
+      )
+    )
+    as |card|}}
+    {{#card.section fullWidth=true}}
       <table class="malartuTable commandCenterTable full striped">
         <thead>
           <tr>
@@ -40,15 +46,11 @@
           {{/if}}
         </tbody>
       </table>
-    </div>
-  </div>
+    {{/card.section}}
+  {{/malartu-card}}
 {{/if}}
 
 {{#if (view-helper 'admin' user.account.view)}}
-  <button class="addClient mbtn full" style="background-color: {{{user.theme.html.primary}}}" {{action "addClient"}}>
-    Add Client
-  </button>
-
   {{#if addingClient}}
     {{clients/add-client
       addClient=(action "addClient")
