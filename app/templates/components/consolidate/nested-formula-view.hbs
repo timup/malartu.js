@@ -14,20 +14,14 @@
         spacing="tight"
         wrap=false
       }}
-        {{!-- {{#if (and (eq editingCustomMetric.id customMetric.id) editingClient)}} --}}
-          {{!-- {{malartu-button
-            onClick=(action "stopEditing")
-            plain=true
-            text="..."
-            size="slim"
-          }}
-        {{else}} --}}
+
+        <div class="Malartu-Consolidate__MetricName">
           {{malartu-button
             plain=true
             text=(consolidate-helper formula=customMetric.formula index=index)
             size="slim"
           }}
-        {{!-- {{/if}} --}}
+        </div>
 
         {{#if (and (eq editingCustomMetric.id customMetric.id) editingClient)}}
           <div class="Malartu-Consolidate__SelectedIndicator" {{action "stopEditing" null bubbles=false}}>
@@ -46,7 +40,7 @@
         <div class="Malartu-Consolidate__NameAction">
           {{malartu-button
             onClick=(action "clearMetric" customMetric index bubbles=false)
-            icon="delete_major_monotone"
+            icon="circle-cancel_minor"
             plain=true
             size="slim"
           }}
