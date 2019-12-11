@@ -11,6 +11,7 @@ export default Component.extend({
   user: service(),
   bar: "schedule",
   loading: true,
+  shareSearchLoading: false,
   autocompleteValue: null,
   clientChange: observer("user.filter", "filter", function() {
     this.set('filter', null);
@@ -248,6 +249,7 @@ export default Component.extend({
     return filter;
   },
   searchTask: task(function *(v) {
+    this.set("shareSearchLoading", true);
     yield timeout(1200);
     this.searchHTTPTask.perform(v);
   }).restartable(),
@@ -257,7 +259,10 @@ export default Component.extend({
         value: r.user.customer_id,
         label: r.user.email
       }]);
+      this.set("shareSearchLoading", false);
     }, ()=> {
+      this.set("shareWith", []);
+      this.set("shareSearchLoading", false);
     });
   }).keepLatest(),
 });

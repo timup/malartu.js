@@ -9,3 +9,10 @@
 .Malartu-Popover.Malartu-Autocomplete__ComboBox-Content {
   margin-left: spacing() + 2rem;
 }
+
+.Malartu-OptionList__SpinnerContainer {
+  padding: spacing('base');
+  z-index: resource-list(spinner-stacking-order);
+  display: flex;
+  justify-content: center;
+}
