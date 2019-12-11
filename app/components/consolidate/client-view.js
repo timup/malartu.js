@@ -18,46 +18,6 @@ export default Component.extend({
 
   tagName: "",
 
-  didInsertElement: function() {
-    this.get("ajax")
-      .request("/i2/schedules?client_id=" + this.get("client.id"))
-      .then(
-        response => {
-          var schedule = response.schedules.filter(function(s) {
-            return (
-              s.active &&
-              ["xero", "quickbooks", "quickbooks_enterprise"].includes(
-                s.integration
-              )
-            );
-          })[0];
-          if (schedule) {
-            var params =
-              "client_id=" +
-              this.get("client.id") +
-              "&report=" +
-              this.get("filter");
-            this.set("steps", [
-              {
-                name: this.get("filter"),
-                url: "/i2/" + schedule.integration + "/metrics?" + params
-              }
-            ]);
-            this.set("schedule", schedule);
-            this.get("ajax")
-              .request("/i2/" + schedule.integration + "/all?" + params)
-              .then(
-                resp => {
-                  this.set("allMetrics", resp.metrics.sortBy("name"));
-                },
-                () => {}
-              );
-          }
-        },
-        () => {}
-      );
-  },
-
   sortedCustomMetrics: computed(
     "reloadSort",
     "customMetrics.length",
@@ -111,6 +71,56 @@ export default Component.extend({
     return formattedMetrics;
   }),
 
+  didInsertElement: function() {
+    this.get("ajax")
+      .request("/i2/schedules?client_id=" + this.get("client.id"))
+      .then(
+        response => {
+          var schedule = response.schedules.filter(function(s) {
+            return (
+              s.active &&
+              ["xero", "quickbooks", "quickbooks_enterprise"].includes(
+                s.integration
+              )
+            );
+          })[0];
+          if (schedule) {
+            var params =
+              "client_id=" +
+              this.get("client.id") +
+              "&report=" +
+              this.get("filter");
+            this.set("steps", [
+              {
+                name: this.get("filter"),
+                url: "/i2/" + schedule.integration + "/metrics?" + params
+              }
+            ]);
+            this.set("schedule", schedule);
+            this.get("ajax")
+              .request("/i2/" + schedule.integration + "/all?" + params)
+              .then(
+                resp => {
+                  this.set("allMetrics", resp.metrics.sortBy("name"));
+                },
+                () => {}
+              );
+          }
+        },
+        () => {}
+      );
+  },
+
+  editNextMetric() {
+    let customMetric = this.get("editingCustomMetric")
+    let currentIndex = this.get("sortedCustomMetrics").indexOf(customMetric)
+    let nextMetric = this.get("sortedCustomMetrics").objectAt(currentIndex + 1)
+
+    if (nextMetric) {
+      this.setEditingCM(nextMetric);
+    }
+  },
+
   actions: {
     addMetric: function(metric) {
       let addedMetric = Array.isArray(metric) ? metric[0] : metric;
@@ -121,6 +131,7 @@ export default Component.extend({
           this.get("client"),
           addedMetric
         );
+        this.editNextMetric()
       } else {
         this.addAsCustomMetric(addedMetric, this.get("index"));
       }

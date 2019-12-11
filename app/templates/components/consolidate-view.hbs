@@ -50,7 +50,6 @@
               indent=1
               currentIndex=formulaIndex
               filter=filter
-
               removeCustomMetric=(action "removeCustomMetric")
               saveMetric=(action "saveMetric")
               sendMoveDown=(action "moveDown")
@@ -60,10 +59,15 @@
             }}
           {{/each}}
         </div>
-        {{malartu-button
-          text="Add custom metric"
-          onClick=(action "createCustomMetric")
-        }}
+
+        <div class="Malartu-Consolidate__AddMetric">
+          {{malartu-button
+            onClick=(action "createCustomMetric")
+            plain=true
+            text="Add custom metric"
+          }}
+        </div>
+        
       </div>
     </div>
     
