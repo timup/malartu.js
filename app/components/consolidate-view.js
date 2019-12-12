@@ -285,6 +285,7 @@ export default Component.extend(
     },
 
     userFilterObs: observer("user.filter", function() {
+      console.log("changing filter")
       this.fetchCustomMetrics();
     }),
 
@@ -387,8 +388,6 @@ export default Component.extend(
         this.set("reloadSort", this.get("random").hex(10));
       },
 
-
-
       navigateTable(direction) {
         let {
           currentColumn,
@@ -425,18 +424,19 @@ export default Component.extend(
         }
       },
 
-
-
       removeCustomMetric: function(customMetric) {
         this.get("grouping").delete(customMetric);
         this.get("customMetrics").removeObject(customMetric);
       },
+
       setEditingCM: function(customMetric) {
         this.set("editingCustomMetric", customMetric);
       },
+
       toggleGroupTitles: function() {
         this.set("showGroupTitles", !this.get("showGroupTitles"));
       },
+
       toggleMetricEditing: function(metric) {
         var included = this.get("editing").filter(function(m) {
           return m.id == metric.id && m.type == metric.type;
@@ -447,6 +447,7 @@ export default Component.extend(
           this.get("editing").pushObject(metric);
         }
       },
+
       updateCustomMetric: function(customMetric, forClient, metric) {
         var formula = [];
         for (var i = 0; i < this.get("clients").length; i++) {
@@ -478,6 +479,7 @@ export default Component.extend(
         set(customMetric, "formula", formula);
         this.save(customMetric);
       },
+
       updateName: function(customMetric) {
         var data = {
           name: customMetric.name,
@@ -499,6 +501,7 @@ export default Component.extend(
             () => {}
           );
       },
+
       saveMetric: function(metric) {
         this.save(metric);
       }

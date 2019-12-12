@@ -2,6 +2,8 @@ import Route from "@ember/routing/route";
 import { inject as service } from "@ember/service";
 import { task } from "ember-concurrency";
 
+import { observer } from "@ember/object";
+
 export default Route.extend({
   ajax: service(),
 
@@ -14,8 +16,16 @@ export default Route.extend({
     };
   },
 
+  userFilterObs: observer("user.filter", function() {
+    console.log("filter: ", this.get("user.filter"))
+    this.store.unloadAll('client');
+    this.refresh()
+  }),
+
   clientsTask: task(function*() {
-    let clients = yield this.store.findAll("client");
+    let clients = yield this.store.findAll("client", {
+      adapterOptions: { filter: this.get("user.clientId") }
+    });
 
     return clients;
   }).cancelOn("deactivate"),
@@ -39,6 +49,5 @@ export default Route.extend({
         adapterOptions: { consolidation: consolidation.value }
       });
     }
-
   }).cancelOn("deactivate")
 });
