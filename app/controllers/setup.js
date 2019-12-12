@@ -29,7 +29,6 @@ export default Controller.extend({
   waitForUserTask: task(function *(response) {
     this.set("override", true);
     yield this.user.setUser();
-    console.log("HERE");
     if(response.customer.trial_end_at) {
       this.router.transitionTo("/dashboard?pop=welcome");
     }else{

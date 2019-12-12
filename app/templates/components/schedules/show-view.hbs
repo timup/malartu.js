@@ -82,9 +82,13 @@
 
             <div class="stackedBars elementMargin">
               {{#if accountsSchedule}}
-                <div class="stackedBar {{if (eq bar "accounts") "open"}}">
+                <div class="stackedBar {{if (or (eq connected "true") (eq bar "accounts")) "open"}}">
                   <div class="top" {{action "openBar" "accounts"}}> Account </div>
                   <div class="body">
+                    {{#if (and (eq connected "true") (not schedule.extras.account.id))}}
+                      {{malartu-banner status="info" text=(concat "You must select which " schedule.name " account before we can pull your data")}}
+                      <br>
+                    {{/if}}
                     {{schedules/schedule-accounts schedule=schedule updateSchedule=(action "updateField")}}
                   </div>
                 </div>
@@ -170,9 +174,14 @@
   {{/modal.section}}
 {{/malartu-modal}}
 
+
+{{accountsSchedule}} {{schedule.extras.account.id}}
 {{#malartu-modal
   title="Success! Now pick a template"
-  open=(eq url.pop "templates")
+  open=(and
+    (eq url.pop "templates")
+    (or (not accountsSchedule) schedule.extras.account.id)
+  )
   onClose=(action "removeParam" "pop")
   primaryAction=(hash
     text="Go to template library"

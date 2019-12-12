@@ -88,7 +88,7 @@ export default Component.extend({
       }
     },
     goToTemplates: function() {
-      this.router.transitionTo("templates", {queryParams: {query: this.schedule.integration}});
+      this.router.transitionTo("templates", {queryParams: {query: this.schedule.name}});
     },
     filterCustomers(value) {
       this.set("selectedShare", null);
@@ -157,7 +157,9 @@ export default Component.extend({
           "/i2/schedules/" + this.get("integration") + this.filterParam(),
           data
         )
-        .then(response => {}, () => {});
+        .then(response => {
+          set(this.schedule, field, response.schedule[field]);
+        }, () => {});
     },
     upgradeModal: function() {
       this.set("showUpgrade", !this.showUpgrade);
@@ -216,7 +218,6 @@ export default Component.extend({
     // Display a modal (if applicable) for information needed before Authentication
     //   or reloads the schedule when authentication_url is not present ie on disconnect
     getAuthInfoOrReload() {
-      console.log(this.schedule);
       if(this.schedule.integration == "shopify") {
         this.set("getInfo", true);
       }else if(this.schedule.integration == "mindbody") {

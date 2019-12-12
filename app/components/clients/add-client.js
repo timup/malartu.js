@@ -50,11 +50,9 @@ export default Component.extend({
   }),
   inviteAndCreate(client, invite, data, i) {
     this.get("ajax").post("/i2/invites", {invite: invite}).then((r) => {
-      console.log(data);
       this.get("ajax").post("/i2/clients", data).then((response) => {
         this.set("allowed", true);
         this.clients.pushObject(response.client);
-        console.log(this.user.accounts);
         this.user.accounts.pushObject(response.client);
         set(client, "sent", true);
         // Close only after all are done
@@ -76,7 +74,6 @@ export default Component.extend({
       var data;
       var trial = document.getElementById("trialDays");
       if(this.inviting) {
-        console.log(this.newClients);
         for (var i = 0; i < this.newClients.length; i++) {
           var client = this.newClients[i];
           var inviteData = {

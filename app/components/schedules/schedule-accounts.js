@@ -17,7 +17,6 @@ export default Component.extend({
   }),
   actions: {
     setAccount(v) {
-      console.log(v);
       var account = this.accounts.value.filter(function(a) {
         return a.id == v;
       })[0];

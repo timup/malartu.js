@@ -340,7 +340,6 @@ export default Component.extend({
 
 
     if (this.phantom) {
-      console.log(this.get("editingMetric"));
       this.get("ajax")
         .post("/i2/custom_metrics/validate", this.get("editingMetric"))
         .then(
