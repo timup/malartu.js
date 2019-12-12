@@ -307,6 +307,10 @@ $footer-height: rem(48px);
   &:hover {
     @include state(selected, focused, hover);
   }
+
+  .Malartu-Consolidate__NameAction {
+    display: block;
+  }
 }
 
 .Malartu-Consolidate__AddMetric {

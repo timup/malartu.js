@@ -16,6 +16,8 @@ export default Component.extend({
 
   windowView: service(),
 
+  schedule: null,
+
   tagName: "",
 
   metricsLoading: computed("customMetrics", "sortedCustomMetrics", function() {
