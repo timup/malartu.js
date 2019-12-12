@@ -59,6 +59,7 @@
           {{malartu-button
             text="Add schedule"
             onClick=(action "switchAndGoto" client "schedules")
+            size="slim"
           }}
         {{/if}}
       {{/stack.item}}
@@ -74,18 +75,20 @@
       spacing="tight"
       as |stack|
     }}
-      {{#if (gt unmapped.length 0)}}
-        {{#if (and (eq editingClient.id client.id) showUnmapped)}}
-          {{malartu-icon source="solid-long-arrow-alt-right" color="indigo"}}
-        {{/if}}
+      {{#if schedule}}
+        {{#if (gt unmapped.length 0)}}
+          {{#if (and (eq editingClient.id client.id) showUnmapped)}}
+            {{malartu-icon source="solid-long-arrow-alt-right" color="indigo"}}
+          {{/if}}
 
-        {{malartu-button
-          onClick=(action "toggleUnmappedMetrics")
-          plain=true
-          text=(concat unmapped.length " unmapped metrics")
-        }}
-      {{else}}
-        {{malartu-icon source="tick_minor" color="indigo"}}
+          {{malartu-button
+            onClick=(action "toggleUnmappedMetrics")
+            plain=true
+            text=(concat unmapped.length " unmapped metrics")
+          }}
+        {{else}}
+          {{malartu-icon source="tick_minor" color="indigo"}}
+        {{/if}}
       {{/if}}
     {{/malartu-stack}}
   </div>
