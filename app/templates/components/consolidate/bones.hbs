@@ -1,0 +1,116 @@
+{{!-- {{#malartu-card
+  headerActions=(array
+    (hash
+      text="Add a client"
+      onAction=(action (mut dummy))
+      disabled=true
+    )
+  )
+  title=(component
+    "malartu-skeleton-display-text"
+    size="small"
+  )
+  sectioned=true
+}}
+  {{#malartu-text-container}}
+    {{malartu-skeleton-body-text}}
+    {{malartu-skeleton-body-text}}
+  {{/malartu-text-container}}
+{{/malartu-card}} --}}
+
+{{#each (array 1 2) as |card|}}
+
+  {{#malartu-card
+    headerActions=(array
+      (hash
+        text="Add a client"
+        onAction=(action (mut dummy))
+        disabled=true
+      )
+    )
+    title=(component
+      "malartu-skeleton-display-text"
+      size="small"
+    )
+    sectioned=true
+  }}
+    <div class="Malartu-Consolidate">
+      <div class="Malartu-Consolidate__ScrollContainer">
+        <div class="Malartu-Consolidate__Table">
+
+          <div class="Malartu-Consolidate__Column Malartu-Consolidate__Column--fixed">
+            <div class="chartOfAccounts mode-consolidate">
+              <div 
+                class="schedule"
+                data-malartu-header-cell="true"
+                style="min-height:56px;"
+              >
+                Custom Metric
+              </div>
+              
+              <div class="metrics">
+                {{#each (array 1 2 3) as |custom formulaIndex|}}
+                  <div class="metric">
+                    <div class="name">
+                      {{malartu-skeleton-display-text
+                        size="small"
+                      }}
+                    </div>
+                  </div>
+                {{/each}}
+              </div>
+
+              <div class="Malartu-Consolidate__AddMetric">
+                {{malartu-button
+                  onClick=(action (mut dummy))
+                  plain=true
+                  text="Add custom metric"
+                  disabled=true
+                }}
+              </div>
+              
+            </div>
+          </div>
+          
+
+          {{#each (array 1 2 3) as |client|}}
+            <div class="Malartu-Consolidate__Column">
+              <div class="clientView">
+
+                <div 
+                  class="schedule mode-consolidate"
+                  data-malartu-header-cell="true"
+                  style="display:block;min-height:56px;"
+                >
+                  {{malartu-skeleton-display-text
+                    size="small"
+                  }}
+                </div>
+
+                <div class="Malartu-Consolidate__UnmappedMetric">
+                  {{malartu-skeleton-display-text}}
+                </div>
+
+                <div class="metrics">
+                  {{#each (array 1 2 3) as |metric|}}
+                    <div class="metric Malartu-Consolidate__Metric">
+                      <div class="name">
+                        {{malartu-skeleton-display-text
+                          size="small"
+                        }}
+                      </div>
+                    </div>
+                  {{/each}}
+                </div>
+              </div>
+            </div>
+          {{/each}}
+        </div>
+
+      </div>
+
+    </div>
+    
+  {{/malartu-card}}
+{{/each}}
+

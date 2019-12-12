@@ -15,7 +15,9 @@
       <div id="addObjectSpacer"></div>
 
       {{#if isLoading}}
-        {{malartu-spinner}}
+        {{#layout.section}}
+          {{consolidate/bones}}
+        {{/layout.section}}
       {{else}}
         {{#each model.consolidations.value as |consolidation|}}
           {{#layout.section}}
