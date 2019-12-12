@@ -131,13 +131,13 @@ $containerPadding: 5%;
     }
   }
 }
-.signUp, .setup {
+.signUp, .setUp {
   position: absolute;
   left: calc(50% - 100px);
   display: inline-block;
   top: $topNavHeight; left: 0px;
   width: 100%;
-  z-index: 1000;
+  z-index: 800;
   h2 {
     margin: 25px;
     font-size: 18px;

@@ -1,11 +1,20 @@
-<div class="setup">
-  <h2>Setup your Malartu Organization</h2>
-  <div class="logIn">
+{{#malartu-modal
+  open=true
+  title="Setup your Malartu Organization"
+  primaryAction=(hash
+    onAction=(action "createCustomer")
+    text="Create"
+    disabled=(lte name.length 1)
+  )
+  as |modal|
+}}
+  {{#modal.section}}
     <form>
-      <img src="/assets/images/malartu.png" alt="">
       <label for="orgName">Name your Organization:</label>
       {{input type="text"  class="malartu-input full" value=name placeholder="Name" id="orgName"}}
-      <button type="button" id="button" class="mbtn green full" disabled={{lte name.length 1}} {{action "createCustomer"}}>Create</button>
     </form>
-  </div>
-</div>
+  {{/modal.section}}
+  {{#modal.section subdued=true}}
+    Your organization is where you manage your team, workspaces, and dashboards.
+  {{/modal.section}}
+{{/malartu-modal}}

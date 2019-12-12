@@ -9,6 +9,7 @@ export default Controller.extend({
   router: service(),
   toast: service(),
   user: service(),
+  name: "",
   step: 0,
   steps: ["name", "info", "clients", "goal"],
   clientCount: 5,
