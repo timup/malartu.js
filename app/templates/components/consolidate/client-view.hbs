@@ -8,6 +8,31 @@
         filter=(concat "client_id=" client.id)
       }}
     </div>
+    <div class="Malartu-Consolidate__AddObjectsBanner">
+      {{#malartu-stack
+        alignment="center"
+        distribution="equalSpacing"
+        spacing="extraTight"
+        wrap=false
+      }}
+        {{malartu-icon
+          backdrop=true
+          color="inkLighter"
+          source="circle-alert_major_twotone"
+        }}
+        {{#malartu-text-container}}
+          <div class="Malartu-Consolidate__AddObjectsBannerText">
+            Mapping {{editingCustomMetric.name}} for {{editingClient.name}} 
+          </div>
+        {{/malartu-text-container}}
+
+        {{malartu-button
+          plain=true
+          text="Close"
+          onClick=(action "stopEditing")
+        }}
+      {{/malartu-stack}}
+    </div>
   {{/if}}
 {{/if}}
 
