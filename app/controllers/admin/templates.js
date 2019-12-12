@@ -22,6 +22,7 @@ export default Controller.extend({
       data[name] = value;
       if(name == "json") { data[name] = JSON.parse(value); }
       this.get("ajax").put("/i2/admin/templates/"+id, {template: data}).then(() => {
+        if(name == "json") { value = JSON.parse(value); }
         set(this.viewingTemplate, name, value);
       }, (e)=> {
         this.get("toast").toast({response: e});

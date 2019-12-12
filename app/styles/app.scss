@@ -5,7 +5,6 @@ $ember-basic-dropdown-content-background-color: none;
 @import "variables";
 @import "buttons";
 @import "responsive";
-@import "elements";
 @import "pikaday";
 
 @import "foundation";
@@ -13,6 +12,8 @@ $ember-basic-dropdown-content-background-color: none;
 @import "global";
 @import "components";
 @import "pages";
+
+@import "elements";
 
 @import "add-user";
 @import "admin";

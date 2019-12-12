@@ -89,67 +89,43 @@ $containerPadding: 5%;
   padding: 25px 0px;
 }
 
-.logIn {
-  width: 200px;
-  border-radius: $borderRadius;
-  position: absolute;
-  top: 100px;
-  left: calc(50% - 100px);
-  box-shadow: $mdepth-4;
-  padding: 5px 15px 25px 15px;
-  background-color: white;
-  z-index: 1000;
+.signUp, .setUp, .logIn {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 800;
   img {
-    width: 50%;
+    z-index: 1000;
+    top: calc(#{$topNavHeight} + 50px);
+    position: absolute;
+    left: calc(50% - 250px + #{spacing('loose')});
+    width: 125px;
     display: block;
     margin: 0px auto 15px auto;
   }
-  input { margin-bottom: 5px; }
-  button {
-    margin-top: 25px;
-  }
-  input[type="checkbox"] {
-    display:inline-block;
-  }
-  label {
-    text-align: center;
-    font-size: 10px;
-    box-sizing: inherit;
-    line-height: 1.5;
-  }
-  .actions {
+  .rendering {
     position: absolute;
-    top: 105%;
-    left: 0;
-    text-align: center;
-    width: 100%;
-    a {
-      text-align: center;
-      display: block;
-      font-size: 12px;
-      margin-bottom: 5px;
-    }
-  }
-}
-.signUp, .setUp {
-  position: absolute;
-  left: calc(50% - 100px);
-  display: inline-block;
-  top: $topNavHeight; left: 0px;
-  width: 100%;
-  z-index: 800;
-  h2 {
-    margin: 25px;
-    font-size: 18px;
-    text-align: center;
-  }
-  .logIn {
-    width: 300px;
-    left: calc(50% - 150px);
+    max-width: 500px;
+    left: calc(50% - 250px);
+    top: calc(#{$topNavHeight} + 100px);
     input.half {
       width: 50%;
     }
-
+  }
+  .footer {
+    padding-left: spacing('loose');
+    padding-right: spacing('loose');
+  }
+}
+.signUp {
+  background: color('ink');
+}
+.logIn {
+  background: color('sky', 'light');
+  .rendering {
+    width: 300px;
+    left: calc(50% - 150px);
+  }
+  img {
+    left: calc(50% - 150px + #{spacing('loose')});
   }
 }
 

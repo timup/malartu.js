@@ -18,23 +18,30 @@
         checked=inviting
         onChange=(action (mut inviting))
       }}
+      <br>
+      <a href="https://help.malartu.co/knowledge/what-is-a-shared-data-connection" target="_blank">What is data sharing?</a>
     {{/modal.section}}
   {{/if}}
   {{#if inviting}}
-    {{#modal.section}}
-      <h4>Client Details</h4>
-      {{#each newClients as |client|}}
-        {{input type="text" value=client.name class="malartu-input half marginTop marginBottom" placeholder="Client Name"}}
+    {{#modal.section subdued=true}}
+      <b>Client Details</b>
+    {{/modal.section}}
+
+    {{#each newClients as |client i|}}
+      {{#modal.section}}
+        <div>Client {{math-helper i 1}}</div>
+        {{input type="text" value=client.name class="malartu-input half marginTop marginBottom" placeholder="Client Business Name"}}
         {{input type="text" value=client.email class="malartu-input half marginTop marginBottom" placeholder="Client Email"}}
 
-        <select onchange={{action (mut client.integration) value="target.value"}} class="malartu-input full">
+        <label for="integration{{i}}">Requested Data Source</label>
+        <select onchange={{action (mut client.integration) value="target.value"}} class="malartu-input full" id="integration{{i}}">
           <option value=""></option>
           {{#each integrations as |integration|}}
             <option value={{integration.uid}}>{{integration.name}}</option>
           {{/each}}
         </select>
-      {{/each}}
-    {{/modal.section}}
+      {{/modal.section}}
+    {{/each}}
     {{#modal.section}}
       {{malartu-button text="Add more Clients" onClick=(action "addMoreClients")}}
     {{/modal.section}}

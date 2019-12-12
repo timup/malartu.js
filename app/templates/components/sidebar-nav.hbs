@@ -95,7 +95,7 @@
     {{/if}}
   {{else}}
     {{#malartu-modal
-      title="Create a new Workspace"
+      title="Create a new workspace"
       onClose=(action "toggleAddClient")
       primaryAction=(hash
         text=(if updateLoading "Loading..." "Create Workspace & Upgrade")
@@ -127,8 +127,8 @@
         <br><br>
 
         {{#malartu-list as |list|}}
-          {{#list.item}}<b>Advising Clients</b>: User base plan workspaces to organize data shared with you from a client or customer{{/list.item}}
-          {{#list.item}}<b>Consolidating Data from Multiple Businesses</b>: Use Essential and Team plan workspaces to connect data sources from multiple businesses and consolidate them into your organization{{/list.item}}
+          {{#list.item}}<b>Advising Clients</b>: Use base plan workspaces to organize data shared with you from a client or customer.{{/list.item}}
+          {{#list.item}}<b>Consolidating Data from Multiple Businesses</b>: Use Essential and Team plan workspaces to connect data sources from multiple businesses and consolidate them into your organization.{{/list.item}}
           {{#list.item}}<b>Analyzing Data from a Portfolio of Businesses</b>: Use workspaces to aggregate data sources from a portfolio of businesses you own.{{/list.item}}
           {{#list.item}}<b>Organizing Departments of Enterprise Businesses</b>: Use workspaces to keep departments and data sources separate across a large company, but aggregate data for executives in your organization.{{/list.item}}
         {{/malartu-list}}

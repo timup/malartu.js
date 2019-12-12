@@ -47,7 +47,7 @@ export default Service.extend({
         console.warn(e);
       }
       this.set("loaded", true);
-
+      return { user: this.user, account: this.account };
     });
   },
   addNotification: function(value) {
