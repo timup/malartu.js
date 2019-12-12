@@ -322,6 +322,8 @@ $footer-height: rem(48px);
   height: 52px;
   line-height: 40px;
   margin-left: -4px;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .Malartu-Consolidate__AddObjectsBanner {
