@@ -59,6 +59,7 @@
           {{malartu-button
             text="Add schedule"
             onClick=(action "switchAndGoto" client "schedules")
+            outline=true
             size="slim"
           }}
         {{/if}}
@@ -94,22 +95,34 @@
   </div>
 
   <div class="metrics">
-    {{#each sortedCustomMetrics as |custom|}}
-      {{#if custom.top_level}}
-        {{consolidate/nested-formula-view
-          client=client
-          customMetrics=customMetrics
-          index=index
-          metric=custom
-          mode=mode
-          editingClient=(eq editingClient.id client.id)
-          editingCustomMetric=editingCustomMetric
-          clearMetric=(action "clearMetric")
-          editMetricFor=(action "editMetricFor")
-          stopEditing=(action "stopEditing")
-        }}
+    {{#if (not metricsLoading)}}
+      {{#each sortedCustomMetrics as |custom|}}
+        {{#if custom.top_level}}
+          {{consolidate/nested-formula-view
+            client=client
+            customMetrics=customMetrics
+            index=index
+            metric=custom
+            mode=mode
+            editingClient=(eq editingClient.id client.id)
+            editingCustomMetric=editingCustomMetric
+            clearMetric=(action "clearMetric")
+            editMetricFor=(action "editMetricFor")
+            stopEditing=(action "stopEditing")
+          }}
+        {{/if}}
+      {{/each}}
+    {{else}}
+      {{#if schedule}}
+        <div class="Malartu-Consolidate__MetricsSpinner">
+          {{malartu-spinner
+            accessibilityLabel="loading client schedule"
+            color="inkLightest"
+            size="small"
+          }}
+        </div>
       {{/if}}
-    {{/each}}
+    {{/if}}
   </div>
 </div>
 

@@ -18,6 +18,14 @@ export default Component.extend({
 
   tagName: "",
 
+  metricsLoading: computed("customMetrics", "sortedCustomMetrics", function() {
+    if (!Array.isArray(this.get("customMetrics"))) {
+      return true;
+    }
+
+    return false;
+  }),
+
   sortedCustomMetrics: computed(
     "reloadSort",
     "customMetrics.length",
@@ -112,9 +120,9 @@ export default Component.extend({
   },
 
   editNextMetric() {
-    let customMetric = this.get("editingCustomMetric")
-    let currentIndex = this.get("sortedCustomMetrics").indexOf(customMetric)
-    let nextMetric = this.get("sortedCustomMetrics").objectAt(currentIndex + 1)
+    let customMetric = this.get("editingCustomMetric");
+    let currentIndex = this.get("sortedCustomMetrics").indexOf(customMetric);
+    let nextMetric = this.get("sortedCustomMetrics").objectAt(currentIndex + 1);
 
     if (nextMetric) {
       this.setEditingCM(nextMetric);
@@ -131,7 +139,7 @@ export default Component.extend({
           this.get("client"),
           addedMetric
         );
-        this.editNextMetric()
+        this.editNextMetric();
       } else {
         this.addAsCustomMetric(addedMetric, this.get("index"));
       }
