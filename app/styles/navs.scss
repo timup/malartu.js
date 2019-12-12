@@ -271,6 +271,9 @@ body.dragging-element nav.navBar {
     &.cartoon {
       background-color: $green;
     }
+    #addWorkspace {
+      svg { height: 20px; max-height: 40px; }
+    }
   }
   .sidebarSubNav {
     position: absolute;

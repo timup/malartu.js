@@ -42,8 +42,9 @@
         </a>
       {{/each}}
       {{#if (view-helper "admin" user.customer.view)}}
-        <a href="#" class="accountIcon" id="addWorkspace" {{action "toggleAddClient"}}>
-          {{fa-icon "plus"}}
+        <a href="#" class="accountIcon tooltip hover right" id="addWorkspace" {{action "toggleAddClient"}}>
+          {{malartu-icon source="plus_minor"}}
+          <div class="tip">Add a new workspace</div>
         </a>
       {{/if}}
     </div>
