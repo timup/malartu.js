@@ -480,9 +480,9 @@ export default Component.extend(
         this.save(customMetric);
       },
 
-      updateName: function(customMetric) {
+      updateName: function(customMetric, value) {
         var data = {
-          name: customMetric.name,
+          name: value ? value : customMetric.name,
           function: customMetric.function,
           formula: customMetric.formula
         };

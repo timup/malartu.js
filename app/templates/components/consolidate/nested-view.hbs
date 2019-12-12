@@ -17,7 +17,7 @@
     }}
       {{malartu-text-field
         value=metric.name
-        onChange=(action "updateName" metric)
+        onBlur=(action "updateName" metric)
       }}
       <div class="Malartu-Consolidate__NameAction">
         {{malartu-button
