@@ -22,10 +22,43 @@
         >
           Custom Metric
         </div>
+
         <div class="moveTo">
           {{#if (eq mode "grouping")}}
-            <button type="button" {{action "toggleGroupTitles"}}>Move to Group</button>
-            {{#if showGroupTitles}}
+
+            {{#malartu-popover as |popover|}}
+              {{#popover.activator}}
+                {{malartu-button
+                  disclosure=true
+                  outline=true
+                  text="Move to group"
+                }}
+              {{/popover.activator}}
+
+              {{#popover.content}}
+
+                <div class="groupTitles smallScrollX">
+                  <a href="#" {{action "moveTo" null}} class="in-gray">Top Level</a>
+                  {{#each sortedCustomMetrics as |custom|}}
+                    {{consolidate/nested-title-view
+                      customMetrics=customMetrics
+                      metric=custom
+                      mode=mode
+                      indent=1
+                      editing=editing
+                      moveTo=(action "moveTo")
+                    }}
+                  {{/each}}
+                </div>
+
+              {{/popover.content}}
+            {{/malartu-popover}}
+
+            
+
+            {{!-- <button type="button" {{action "toggleGroupTitles"}}>Move to Group</button> --}}
+            
+            {{!-- {{#if showGroupTitles}}
               <div class="modalBackground" {{action "toggleGroupTitles"}}></div>
               <div class="groupTitles smallScrollX">
                 <a href="#" {{action "moveTo" null}} class="in-gray">Top Level</a>
@@ -40,7 +73,8 @@
                   }}
                 {{/each}}
               </div>
-            {{/if}}
+            {{/if}} --}}
+
           {{/if}}
         </div>
 

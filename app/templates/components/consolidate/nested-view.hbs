@@ -7,7 +7,12 @@
   </div>
 
   {{#if (eq mode "grouping")}}
-    {{input type="checkbox" class="groupCheckbox" checked=seletedInEditing change=(action "toggleMetricEditing" customMetric parentID)}}
+    <div class="Malartu-Consolidate__GroupingCheckbox {{if grouping 'Malartu-Consolidate__GroupingCheckbox--visible'}}">
+      {{malartu-checkbox
+        checked=seletedInEditing
+        onChange=(action "toggleMetricEditing" customMetric parentID)
+      }}
+    </div>
   {{/if}}
 
   <div class="name smallScrollX">
@@ -32,8 +37,37 @@
 
   {{#if (eq mode "grouping")}}
     <div class="ordering">
-      {{#if (gt currentIndex 0)}}<a href="#" {{action "sendMoveUp" customMetric currentIndex}}>{{fa-icon "caret-up"}}</a>{{/if}}
-      <a href="#" {{action "sendMoveDown" customMetric currentIndex}}>{{fa-icon "caret-down"}}</a>
+      {{#if (gt currentIndex 0)}}
+        {{malartu-button
+          icon=(component
+            "malartu-icon"
+            source="solid-caret-up"
+            color="indigo"
+          )
+          plain=true
+          onClick=(action "sendMoveUp" customMetric currentIndex)
+          size="slim"
+        }}
+        {{!-- <a href="#" {{action "sendMoveUp" customMetric currentIndex}}>
+          {{fa-icon "caret-up"}}
+          {{malartu-icon source="solid-caret-up" color="indigo"}}
+        </a> --}}
+      {{/if}}
+
+      {{malartu-button
+        icon=(component
+          "malartu-icon"
+          source="solid-caret-down"
+          color="indigo"
+        )
+        plain=true
+        onClick=(action "sendMoveDown" customMetric currentIndex)
+        size="slim"
+      }}
+      {{!-- <a href="#" {{action "sendMoveDown" customMetric currentIndex}}>
+        {{fa-icon "caret-down"}}
+        {{malartu-icon source="solid-caret-down" color="indigo"}}
+      </a> --}}
     </div>
   {{/if}}
 </div>
