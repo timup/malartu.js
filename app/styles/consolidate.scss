@@ -95,15 +95,6 @@
           }
         }
 
-        .groupCheckbox {
-          position: absolute;
-          left: 0px;
-          top: 5px;
-          width: 15px;
-          height: 15px;
-          border-radius: 50px;
-          border: 1px solid $gray;
-        }
         @for $i from 2 through 18 {
           &.indent#{$i} .name input {
             padding-left: ($i - 1) * $indent;
@@ -117,6 +108,7 @@
           top: -5px;
           display: none;
         }
+
         &:hover .remove { display: inline-block; }
 
         &:hover .Malartu-Consolidate__NameAction {
@@ -136,8 +128,9 @@
     
     .moveTo {
       height: 54px;
-      overflow: visible;
+      // overflow: visible;
       position: relative;
+      padding: spacing(tight) spacing();
 
       .groupTitles {
         position: absolute;
@@ -166,11 +159,10 @@
     }
 
     .ordering {
-      a { display: inline-block; }
-      width: 50px;
+      padding: 0 spacing(tight);
       position: absolute;
-      top: 5px;
-      left: 105%;
+      top: spacing(loose);
+      right: 0;
     }
   }
 
@@ -214,6 +206,36 @@ $footer-height: rem(48px);
 
   .Malartu-Consolidate__ScrollContainer {
     margin-left: rem($fixed-column-width)
+  }
+}
+
+.Malartu-Consolidate--grouping {
+  $fixed-column-width: rem(300px);
+
+  .Malartu-Consolidate__ScrollContainer {
+    margin-left: rem($fixed-column-width)
+  }
+
+  .Malartu-Consolidate__Table {
+    &::after {
+      left: $fixed-column-width;
+    }
+  }
+
+  .Malartu-Consolidate__Column--fixed {
+    width: $fixed-column-width;
+  }
+
+  .Malartu-Consolidate__GroupingCheckbox {
+    position: absolute;
+    left: 16px;
+    top: 12px;
+    visibility: hidden;
+    z-index: z-index(nav, $fixed-element-stacking-order);
+  }
+
+  .Malartu-Consolidate__GroupingCheckbox--visible {
+    visibility: visible;
   }
 }
 

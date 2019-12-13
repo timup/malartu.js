@@ -26,7 +26,10 @@ export default Component.extend(
   {
     classNames: ["Malartu-Consolidate"],
 
-    classNameBindings: ["collapsed:Malartu-Consolidate--collapsed"],
+    classNameBindings: [
+      "collapsed:Malartu-Consolidate--collapsed",
+      "isGrouping:Malartu-Consolidate--grouping"
+    ],
 
     ajax: service(),
 
@@ -118,6 +121,10 @@ export default Component.extend(
      * @private
      */
     table: elementLookup(".Malartu-Consolidate__Table").readOnly(),
+
+    isGrouping: computed("mode", function() {
+      return this.get("mode") === "grouping";
+    }),
 
     sortedCustomMetrics: computed(
       "reloadSort",
