@@ -37,7 +37,6 @@
 {{/if}}
 
 <div class="clientView">
-
   <div 
     class="schedule mode-{{mode}}"
     data-malartu-header-cell="true"
@@ -105,6 +104,7 @@
             metric=custom
             mode=mode
             schedule=schedule
+            showUnmapped=showUnmapped
             editingClient=(eq editingClient.id client.id)
             editingCustomMetric=editingCustomMetric
             clearMetric=(action "clearMetric")

@@ -6,7 +6,7 @@
 
   {{#if schedule}}
     <div
-      onclick={{action "editMetricFor" customMetric}} 
+      onclick={{if (not showUnmapped) (action "editMetricFor" customMetric)}} 
       class="metric Malartu-Consolidate__Metric {{if (and (eq editingCustomMetric.id customMetric.id) editingClient) 'Malartu-Consolidate__Metric--selected'}}" 
     >
       <div class="name smallScrollX" id="formula{{client.id}}m{{metric.id}}" data-name={{consolidate-helper formula=customMetric.formula index=index}} data-id={{consolidate-helper formula=customMetric.formula index=index return="id"}}>
@@ -44,6 +44,7 @@
 
           <div class="Malartu-Consolidate__NameAction">
             {{malartu-button
+              disabled=showUnmapped
               onClick=(action "clearMetric" customMetric index bubbles=false)
               icon="circle-cancel_minor"
               plain=true
