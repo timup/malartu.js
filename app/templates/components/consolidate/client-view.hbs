@@ -150,10 +150,33 @@
         {{/malartu-stack}}
       </div>
 
-        {{malartu-option-list
-          options=unmappedMetricsList
-          onChange=(action "addMetric")
+      <div class="Malartu-Sheet__Body">
+        {{#malartu-text-container
+          spacing="tight"
         }}
+          These are the metrics from 
+          {{#malartu-text-style
+            variation="strong"
+          }}
+            {{client.name}}'s {{schedule.name}}
+          {{/malartu-text-style}}
+          that have not been mapped to a consolidation custom metric.
+          Selecting a metric to add it to the consolidation.
+    
+          {{malartu-link
+            external=true
+            text="Learn more"
+            url="https://help.malartu.co/knowledge/"
+          }}
+        {{/malartu-text-container}}
+        
+      </div>
+
+      {{malartu-option-list
+        options=unmappedMetricsList
+        onChange=(action "addMetric")
+        title=(concat client.name " " schedule.name)
+      }}
 
     {{/malartu-sheet}}
   {{/if}}

@@ -28,12 +28,14 @@ $sheet-desktop-width: rem(380px);
 }
 
 .Malartu-Sheet__Content {
-  position: fixed;
-  z-index: z-index('modal', $fixed-element-stacking-order);
-  top: 0;
-  right: 0;
   bottom: 0;
   left: 0;
+  right: 0;
+  top: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: fixed;
+  z-index: z-index('modal', $fixed-element-stacking-order);
 
   @include frame-when-nav-displayed {
     left: auto;
@@ -44,6 +46,13 @@ $sheet-desktop-width: rem(380px);
 .Malartu-Sheet__Heading {
   padding: spacing();
   border-bottom: border();
+}
+
+.Malartu-Sheet__Body {
+  border-bottom: border();
+  max-width: $sheet-desktop-width;
+  padding: spacing();
+  white-space: normal;
 }
 
 .Malartu-Sheet-enter {
