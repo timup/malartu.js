@@ -1,3 +1,5 @@
+$indent: 32px;
+
 .modes {
   position: absolute;
   top: 75px; right: 5%;
@@ -22,7 +24,6 @@
 }
 
 .Malartu-Consolidate {
-  $indent: 32px;
   max-width: 100vw;
   position: relative;
 
@@ -69,6 +70,10 @@
           border-top: border-width() solid color('sky', 'light');
         }
 
+        &.smallScrollX {
+          height: 50px;
+        }
+
         .name{
           height: 52px;
           line-height: 0px;
@@ -96,9 +101,9 @@
           }
         }
 
-        @for $i from 2 through 18 {
+        @for $i from 3 through 18 {
           &.indent#{$i} .name {
-            margin-left: ($i - 1) * $indent;
+            margin-left: ($i - 2) * $indent;
             width: 100%;
           }
         }
@@ -129,34 +134,8 @@
     
     .moveTo {
       height: 54px;
-      // overflow: visible;
       position: relative;
       padding: spacing(tight) spacing();
-
-      .groupTitles {
-        position: absolute;
-        top: 10px;
-        left: 65%;
-        width: 125px;
-        background-color: white;
-        box-shadow: $mdepth-4;
-        border: 1px solid $lightgray;
-        border-radius: $borderRadius;
-        z-index: $zindex4;
-        padding: 10px 15px;
-        overflow-x: auto;
-
-        .title {
-          display: block;
-          white-space: nowrap;
-
-          @for $i from 2 through 18 {
-            &.indent#{$i} {
-              padding-left: ($i - 1) * $indent;
-            }
-          }
-        }
-      }
     }
 
     .ordering {
@@ -376,5 +355,21 @@ $footer-height: rem(48px);
   
   span {
     transform: rotate(90deg);
+  }
+}
+
+.Malartu-Consolidate__GroupTitles {
+  padding: spacing();
+  overflow-x: auto;
+
+  .title {
+    display: block;
+    white-space: nowrap;
+
+    @for $i from 2 through 18 {
+      &.indent#{$i} {
+        padding-left: ($i - 1) * $indent;
+      }
+    }
   }
 }

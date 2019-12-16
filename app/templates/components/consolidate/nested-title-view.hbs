@@ -1,5 +1,5 @@
 {{#if (and (not seletedInEditing) (eq metric.type "custom"))}}
-  <a href="#" class="title indent{{indent}}" {{action "moveTo" customMetric}} style="color: {{{user.theme.html.primary}}}">
+  <a href="#" class="title indent{{indent}}" {{action "moveTo" customMetric}}>
     {{metric.name}}
   </a>
   {{#each customMetric.formula as |metric|}}
