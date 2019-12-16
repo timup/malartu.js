@@ -22,7 +22,7 @@
 }
 
 .Malartu-Consolidate {
-  $indent: 15px;
+  $indent: 32px;
   max-width: 100vw;
   position: relative;
 
@@ -63,6 +63,7 @@
         border-bottom: border-width() solid color('sky', 'light');
         display: block;
         position: relative;
+        overflow-x: scroll;
 
         &:first-child {
           border-top: border-width() solid color('sky', 'light');
@@ -78,7 +79,7 @@
           position: relative;
 
           &.grayedout { 
-            background-color: $lightergray; 
+            background-color: color(sky, lighter); 
             cursor: not-allowed;
           }
          
@@ -96,8 +97,8 @@
         }
 
         @for $i from 2 through 18 {
-          &.indent#{$i} .name input {
-            padding-left: ($i - 1) * $indent;
+          &.indent#{$i} .name {
+            margin-left: ($i - 1) * $indent;
             width: 100%;
           }
         }
@@ -112,7 +113,7 @@
         &:hover .remove { display: inline-block; }
 
         &:hover .Malartu-Consolidate__NameAction {
-          display: block;
+          visibility: visible;
         }
       }
     }
@@ -159,17 +160,16 @@
     }
 
     .ordering {
-      padding: 0 spacing(tight);
-      position: absolute;
-      top: spacing(loose);
-      right: 0;
+      margin-top: 12px;
     }
   }
 
   .chartOfAccounts.mode-grouping {
     .metrics {
       .metric {
-        padding-left: 25px;
+        .name {
+          padding: spacing(tight) spacing() spacing(tight) 1px;
+        }
       }
     }
   }
@@ -210,7 +210,7 @@ $footer-height: rem(48px);
 }
 
 .Malartu-Consolidate--grouping {
-  $fixed-column-width: rem(300px);
+  $fixed-column-width: rem(350px);
 
   .Malartu-Consolidate__ScrollContainer {
     margin-left: rem($fixed-column-width)
@@ -227,11 +227,8 @@ $footer-height: rem(48px);
   }
 
   .Malartu-Consolidate__GroupingCheckbox {
-    position: absolute;
-    left: 16px;
-    top: 12px;
+    line-height: 42px;
     visibility: hidden;
-    z-index: z-index(nav, $fixed-element-stacking-order);
   }
 
   .Malartu-Consolidate__GroupingCheckbox--visible {
@@ -292,9 +289,9 @@ $footer-height: rem(48px);
 }
 
 .Malartu-Consolidate__NameAction {
-  display: none;
   height: 44px;
   line-height: 44px;
+  visibility: hidden;
 }
 
 .Malartu-Consolidate__EditingIndicator {
@@ -331,7 +328,7 @@ $footer-height: rem(48px);
   }
 
   .Malartu-Consolidate__NameAction {
-    display: block;
+    visibility: visible;
   }
 }
 
@@ -372,4 +369,12 @@ $footer-height: rem(48px);
 
 .Malartu-Consolidate__MetricsSpinner {
   padding: spacing();
+}
+
+.Malartu-Consolidate__GroupedIcon {
+  margin-top: 8px;
+  
+  span {
+    transform: rotate(90deg);
+  }
 }
