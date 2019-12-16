@@ -1,4 +1,5 @@
 <div class="metric indent{{indent}}" data-id={{customMetric.id}}>
+
   <div class="Malartu-Consolidate__EditingIndicator {{if (eq editingCustomMetric.id customMetric.id) 'Malartu-Consolidate__EditingIndicator--visible'}}">
     {{malartu-icon
       source="solid-caret-right"
@@ -6,24 +7,41 @@
     }}
   </div>
 
-  {{#if (eq mode "grouping")}}
-    <div class="Malartu-Consolidate__GroupingCheckbox {{if grouping 'Malartu-Consolidate__GroupingCheckbox--visible'}}">
-      {{malartu-checkbox
-        checked=seletedInEditing
-        onChange=(action "toggleMetricEditing" customMetric parentID)
-      }}
-    </div>
-  {{/if}}
-
   <div class="name smallScrollX">
     {{#malartu-stack
+      distribution="equalSpacing"
       spacing="tight"
       wrap=false
+      as |stack|
     }}
-      {{malartu-text-field
-        value=metric.name
-        onBlur=(action "updateName" metric)
+
+      {{#unless customMetric.top_level}}
+        <div class="Malartu-Consolidate__GroupedIcon">
+          {{malartu-icon 
+            color="indigo"
+            source="solid-level-up-alt"
+          }}
+        </div>
+      {{/unless}}
+
+      {{#if (eq mode "grouping")}}
+        <div class="Malartu-Consolidate__GroupingCheckbox {{if grouping 'Malartu-Consolidate__GroupingCheckbox--visible'}}">
+          {{malartu-checkbox
+            checked=seletedInEditing
+            onChange=(action "toggleMetricEditing" customMetric parentID)
+          }}
+        </div>
+      {{/if}}
+
+      {{#stack.item
+        fill=true
       }}
+        {{malartu-text-field
+          value=metric.name
+          onBlur=(action "updateName" metric)
+        }}
+      {{/stack.item}}
+
       <div class="Malartu-Consolidate__NameAction">
         {{malartu-button
           onClick=(action "removeCustomMetric" customMetric parentID)
@@ -32,37 +50,41 @@
           size="slim"
         }}
       </div>
-    {{/malartu-stack}}
-  </div>
 
-  {{#if (eq mode "grouping")}}
-    <div class="ordering">
-      {{#if (gt currentIndex 0)}}
-        {{malartu-button
-          icon=(component
-            "malartu-icon"
-            source="solid-caret-up"
-            color="indigo"
-          )
-          plain=true
-          onClick=(action "sendMoveUp" customMetric currentIndex)
-          size="slim"
-        }}
+      {{#if (eq mode "grouping")}}
+        <div class="ordering">
+          {{#if (gt currentIndex 0)}}
+            {{malartu-button
+              icon=(component
+                "malartu-icon"
+                source="solid-caret-up"
+                color="indigo"
+              )
+              plain=true
+              onClick=(action "sendMoveUp" customMetric currentIndex)
+              size="slim"
+            }}
+          {{/if}}
+
+          {{malartu-button
+            icon=(component
+              "malartu-icon"
+              source="solid-caret-down"
+              color="indigo"
+            )
+            plain=true
+            onClick=(action "sendMoveDown" customMetric currentIndex)
+            size="slim"
+          }}
+        </div>
       {{/if}}
 
-      {{malartu-button
-        icon=(component
-          "malartu-icon"
-          source="solid-caret-down"
-          color="indigo"
-        )
-        plain=true
-        onClick=(action "sendMoveDown" customMetric currentIndex)
-        size="slim"
-      }}
-    </div>
-  {{/if}}
+    {{/malartu-stack}}
+
+  </div>
+
 </div>
+
 
 {{#each customMetric.formula as |formula formulaIndex|}}
   {{#if (eq formula.type "custom")}}
