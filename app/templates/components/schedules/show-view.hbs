@@ -247,7 +247,7 @@
 
 {{#malartu-modal
   open=showShares
-  title="Share your data with..."
+  title="Create a data connection"
   onClose=(action "toggleShares")
   secondaryActions=(array
     (hash
@@ -286,7 +286,7 @@
           disabled=(not selectedShare)
         }}
       {{/malartu-stack}}
-      <a href="https://help.malartu.co/knowledge/how-to-share-data-sources-with-other-organizations">Why do I need their whole email?</a>
+      <a href="https://help.malartu.co/knowledge/what-is-a-shared-data-connection" target="_blank">Why do I need their whole email?</a>
     {{/modal.section}}
 
     {{#modal.section subdued=true}}

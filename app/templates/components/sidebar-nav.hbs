@@ -95,10 +95,10 @@
     {{/if}}
   {{else}}
     {{#malartu-modal
-      title="Create a new workspace"
+      title="Upgrade to add a new workspace"
       onClose=(action "toggleAddClient")
       primaryAction=(hash
-        text=(if updateLoading "Loading..." "Create Workspace & Upgrade")
+        text=(if updateLoading "Loading..." "Upgrade & create workspace")
         onAction=(action "updateTo")
         disabled=(or updateLoading (not advisorPlan.id))
       )
@@ -117,7 +117,7 @@
 
       {{#if (not user.customer.stripe_connected)}}
         {{#modal.section subdued=true}}
-          {{malartu-banner text="Using workspaces requires a paid subscription. After creating a workspace you will be redirected to your billing settings" status="info"}}
+          {{malartu-banner text="Using workspaces requires a paid subscription. You will be directed to enter billing information before adding a workspace." status="info"}}
         {{/modal.section}}
       {{/if}}
 

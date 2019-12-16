@@ -21,7 +21,8 @@
       {{#malartu-stack
         alignment="center"
       }}
-        {{malartu-select
+        <!-- {{malartu-select
+          label="Connection limit"
           options=(array
             (hash
               label="Unlimited"
@@ -41,6 +42,7 @@
         }}
 
         {{malartu-select
+          label="Permissions"
           options=(array
             (hash
               label="Read"
@@ -53,7 +55,7 @@
           )
           onChange=(action "handleUpdateShare" "view")
           value=item.view
-        }}
+        }} -->
 
         {{malartu-button
           icon="delete_major_monotone"
