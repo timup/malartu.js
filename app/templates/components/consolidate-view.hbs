@@ -26,7 +26,11 @@
         <div class="moveTo">
           {{#if (eq mode "grouping")}}
 
-            {{#malartu-popover as |popover|}}
+            {{#malartu-popover
+              fullWidth=true
+              matchTriggerWidth=true 
+              as |popover|
+            }}
               {{#popover.activator}}
                 {{malartu-button
                   disclosure=true
@@ -37,7 +41,7 @@
 
               {{#popover.content}}
 
-                <div class="groupTitles smallScrollX">
+                <div class="Malartu-Consolidate__GroupTitles smallScrollX">
                   <a href="#" {{action "moveTo" null}} class="in-gray">Top Level</a>
                   {{#each sortedCustomMetrics as |custom|}}
                     {{consolidate/nested-title-view
@@ -53,27 +57,6 @@
 
               {{/popover.content}}
             {{/malartu-popover}}
-
-            
-
-            {{!-- <button type="button" {{action "toggleGroupTitles"}}>Move to Group</button> --}}
-            
-            {{!-- {{#if showGroupTitles}}
-              <div class="modalBackground" {{action "toggleGroupTitles"}}></div>
-              <div class="groupTitles smallScrollX">
-                <a href="#" {{action "moveTo" null}} class="in-gray">Top Level</a>
-                {{#each sortedCustomMetrics as |custom|}}
-                  {{consolidate/nested-title-view
-                    customMetrics=customMetrics
-                    metric=custom
-                    mode=mode
-                    indent=1
-                    editing=editing
-                    moveTo=(action "moveTo")
-                  }}
-                {{/each}}
-              </div>
-            {{/if}} --}}
 
           {{/if}}
         </div>
