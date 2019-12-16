@@ -166,51 +166,53 @@
   </div>
 {{/malartu-page}}
 
-{{#malartu-visually-hidden}}
-  <div class="dashboardView print" id="dashboardView">
-    <div class="Malartu-DashboardCoverPage" id="coverView">
-      <div class="Malartu-DashboardCoverPage__art" style={{coverPageArtStyle}}></div>
-      <div class="Malartu-DashboardCoverPage__body">
-        {{#malartu-stack vertical=true distribution="center"}}
-          <img class="Malartu-DashboardCoverPage__brand" src={{brandImage}} crossorigin="anonymous" />
-          <div class="Malartu-DashboardCoverPage__title">
-            {{#malartu-stack vertical=true distribution="center"}}
-              {{malartu-display-text text=user.account.name size="extraLarge"}}
-              {{#malartu-display-text size="large"}}
-                {{#malartu-text-style variation="subdued"}}
-                  {{dashboard.name}}
-                {{/malartu-text-style}}
-              {{/malartu-display-text}}
-            {{/malartu-stack}}
-          </div>
-          <hr />
-          <div class="Malartu-DashboardCoverPage__date">
-            {{#malartu-text-container}}
-              Prepared {{ dateNow }}
-            {{/malartu-text-container}}
-          </div>
-        {{/malartu-stack}}
+{{#if showPdfModal}}
+  {{#malartu-visually-hidden}}
+    <div class="dashboardView print" id="dashboardView">
+      <div class="Malartu-DashboardCoverPage" id="coverView">
+        <div class="Malartu-DashboardCoverPage__art" style={{coverPageArtStyle}}></div>
+        <div class="Malartu-DashboardCoverPage__body">
+          {{#malartu-stack vertical=true distribution="center"}}
+            <img class="Malartu-DashboardCoverPage__brand" src={{brandImage}} crossorigin="anonymous" />
+            <div class="Malartu-DashboardCoverPage__title">
+              {{#malartu-stack vertical=true distribution="center"}}
+                {{malartu-display-text text=user.account.name size="extraLarge"}}
+                {{#malartu-display-text size="large"}}
+                  {{#malartu-text-style variation="subdued"}}
+                    {{dashboard.name}}
+                  {{/malartu-text-style}}
+                {{/malartu-display-text}}
+              {{/malartu-stack}}
+            </div>
+            <hr />
+            <div class="Malartu-DashboardCoverPage__date">
+              {{#malartu-text-container}}
+                Prepared {{ dateNow }}
+              {{/malartu-text-container}}
+            </div>
+          {{/malartu-stack}}
+        </div>
       </div>
+      {{#if loaded}}
+        <div class="objectGrid clearfix" id="objectGrid-print">
+          {{#each dashboard.objects as |object index| ~}}<!--
+        -->{{dashboard/object-view
+              index=index
+              print=true
+              object=object
+              mode=mode
+              dashboard=dashboard
+              dashboardData=dashboardData
+              editingCell=editingCell
+              editingObject=editingObject
+              editCell=(action "editCell")
+              editObject=(action "editObject")}}<!--
+        -->{{~/each}}
+        </div>
+      {{/if}}
     </div>
-    {{#if loaded}}
-      <div class="objectGrid clearfix" id="objectGrid-print">
-        {{#each dashboard.objects as |object index| ~}}<!--
-      -->{{dashboard/object-view
-            index=index
-            print=true
-            object=object
-            mode=mode
-            dashboard=dashboard
-            dashboardData=dashboardData
-            editingCell=editingCell
-            editingObject=editingObject
-            editCell=(action "editCell")
-            editObject=(action "editObject")}}<!--
-      -->{{~/each}}
-      </div>
-    {{/if}}
-  </div>
-{{/malartu-visually-hidden}}
+  {{/malartu-visually-hidden}}
+{{/if}}
 
 {{#malartu-modal
   open=showPdfModal

@@ -468,7 +468,14 @@ export default Component.extend({
     },
 
     savePdf() {
-      this.createDashboardPdf();
+      var comp = this;
+      this.set("showPdfModal", true);
+
+      later((function() {
+        comp.createDashboardPdf();
+        // Default animation is 1000
+        // https://www.chartjs.org/docs/latest/configuration/animations.html#animation-configuration
+      }), 1200);
     },
 
     setName() {
@@ -579,7 +586,6 @@ export default Component.extend({
 
   createDashboardPdf() {
     let self = this;
-    this.set("showPdfModal", true);
     let dashboard = document.getElementById("dashboardView");
     let pages = Math.ceil(dashboard.clientHeight / this.pdfPageHeight);
     let pdfScaleRatio = 8 / pages;
