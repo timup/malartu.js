@@ -31,11 +31,19 @@ export default Controller.extend({
         password_confirmation: document.getElementById('password_confirmation').value,
         existing_password: document.getElementById('existing_password').value
       };
-      this.get("ajax").put("/leaf/users", { user: data }, true).then(() => {
-        this.get('toast').toast({message: "Updated"});
-      }, (e)=> {
-        this.get("toast").toast({response: e});
-      });
+      if(data.existing_password && data.existing_password.length > 2 &&
+        data.password && data.password.length > 0 &&
+        data.password_confirmation && data.password_confirmation.length > 0
+      ) {
+        this.get("ajax").put("/leaf/users", { user: data }, true).then(() => {
+          this.get('toast').toast({message: "Updated"});
+          this.set("changingPassword", false);
+        }, (e)=> {
+          this.get("toast").toast({response: e});
+        });
+      }else{
+
+      }
     },
     upload: function(target) {
       var formData = new FormData();
