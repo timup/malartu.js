@@ -83,7 +83,7 @@ export default Component.extend({
             timeframes: ["monthly", "daily"],
             uid: "freshbooks",
             active: false,
-            integrated: false
+            integrated: true
           },
           {
             category: "financial",

@@ -16,6 +16,9 @@ export default Component.extend({
   environment: computed(function() {
     return config.APP.environment;
   }),
+  onSetup: computed("router.currentURL", function() {
+    return this.router.currentURL == "/setup";
+  }),
 
   actions: {
     createDashboard: function(forecast = false) {

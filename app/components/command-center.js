@@ -1,6 +1,6 @@
 import Component from '@ember/component';
 import { inject as service } from '@ember/service';
-import { observer, set } from '@ember/object';
+import { set } from '@ember/object';
 
 export default Component.extend({
   ajax: service(),
@@ -10,29 +10,14 @@ export default Component.extend({
   toast: service(),
   tagName: "",
   allowed: false,
-  didInsertElement: function() {
-    this.fetchClients();
-  },
-  clientChange: observer("user.filter", function() {
-    this.fetchClients();
-  }),
-  fetchClients: function() {
-    this.get("ajax").request("/i2/clients").then((response) => {
-      this.set("allowed", true);
-      this.set("clients", response.clients);
-      if(this.openClientID) {
-        var id = this.openClientID;
-        var client = this.clients.filter(function(c) {
-          return c.id == id;
-        })[0];
-        if(client) { this.set("viewSettingFor", client); }
-      }
-      this.get("ajax").request("/i2/client/plans").then((response) => {
-        this.set("plans", response.plans);
-      }, ()=> {
-      });
-    }, ()=> {
-    });
+  didInsertElement() {
+    if(this.openClientID){
+      var id = this.openClientID;
+      var client = this.clients.filter(function(c) {
+        return c.id == id;
+      })[0];
+      if(client){ this.showSettings(client); }
+    }
   },
   actions: {
     addClient: function() {
@@ -76,7 +61,6 @@ export default Component.extend({
         set(this.viewSettingFor, "plan_id", r.client.plan_id);
         this.set("savingClient", false);
         this.showSettings(null);
-        this.fetchClients();
       }, (e)=> {
         this.get("toast").toast({response: e});
       });

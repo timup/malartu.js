@@ -105,5 +105,9 @@ export default Component.extend({
     } else {
       return this.get("options");
     }
-  })
+  }),
+
+  spinnerSize: computed("items.length", function() {
+    return "large";
+  }).readOnly(),
 });

@@ -170,7 +170,7 @@ export default Component.extend({
   fetchDashboard: function() {
     let { dashboard } = this.getProperties("dashboard");
 
-    this.get("user").set("theme", dashboard.theme);
+    if(dashboard) { this.get("user").set("theme", dashboard.theme); }
 
     this.get("ajax")
       .request("/i2/dashboards/" + dashboard.sid + "/objects")

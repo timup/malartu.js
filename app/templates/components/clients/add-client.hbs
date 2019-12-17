@@ -1,20 +1,75 @@
-<div class="modalBackground" {{action "addClient"}}></div>
-<div class="modal center" id="newClientModal">
-  <div class="plans">
-    <h3>Add a client</h3>
-    <input class="malartu-input" id="newClientName" placeholder="Client Name">
-    {{#if (gt plans.length 1)}}
-      <select class="malartu-input" id="newClientPlan" onchange={{action "updateSelected" value="target.value"}}>
+{{#malartu-modal
+  open=true
+  title="Add a workspace"
+  primaryAction=(hash text="Create" onAction=(action "createClient"))
+  secondaryActions=(array
+    (hash text="Close" onAction=(action "close"))
+  )
+  onClose=(action "close")
+  as |modal|
+}}
+  {{#modal.section subdued=true}}
+    Workspaces are how teams organize data sources and boards
+  {{/modal.section}}
+  {{#if allowInviteToggle}}
+    {{#modal.section}}
+      {{malartu-checkbox
+        label="Invite client to signup and authorize data sharing with this workspace"
+        checked=inviting
+        onChange=(action (mut inviting))
+      }}
+      <br>
+      <a href="https://help.malartu.co/knowledge/what-is-a-shared-data-connection" target="_blank">What is data sharing?</a>
+    {{/modal.section}}
+  {{/if}}
+  {{#if inviting}}
+    {{#modal.section subdued=true}}
+      <b>Client Details</b>
+    {{/modal.section}}
+
+    {{#each newClients as |client i|}}
+      {{#modal.section}}
+        <div>Client {{math-helper i 1}}</div>
+        {{input type="text" value=client.name class="malartu-input half marginTop marginBottom" placeholder="Client Business Name"}}
+        {{input type="text" value=client.email class="malartu-input half marginTop marginBottom" placeholder="Client Email"}}
+
+        <label for="integration{{i}}">Requested Data Source</label>
+        <select onchange={{action (mut client.integration) value="target.value"}} class="malartu-input full" id="integration{{i}}">
+          <option value=""></option>
+          {{#each integrations as |integration|}}
+            <option value={{integration.uid}}>{{integration.name}}</option>
+          {{/each}}
+        </select>
+      {{/modal.section}}
+    {{/each}}
+    {{#modal.section}}
+      {{malartu-button text="Add more Clients" onClick=(action "addMoreClients")}}
+    {{/modal.section}}
+  {{else}}
+    {{#modal.section}}
+      <h4>Workspace Details</h4>
+      <input class="malartu-input" id="newClientName" placeholder="Client Name">
+      <select class="malartu-input" id="newClientPlan" onchange={{action "updateSelected" value="target.value"}} disabled={{lte plans.length 1}}>
         {{#each plans as |plan|}}
           <option value="{{plan.id}}">{{plan.name}} - $ {{math-helper plan.price 100 operator="/"}}</option>
         {{/each}}
       </select>
+      {{#if (gt trialDays 0)}}
+        Trial for <input type="number" class="malartu-input" id="trialDays" value="{{trialDays}}"> days
+      {{/if}}
+    {{/modal.section}}
+    {{#if showPaidWarning}}
+      {{#modal.section subdued=true}}
+        {{#malartu-banner
+          status="info"
+        }}
+          This will add a paid workspace to your organization. To grant user
+           access to this workspace will also require access to your admin
+           organization. If you intend to work with data from a business
+           you do not own, we highly recommend creating a new organization.
+           Learn more about workspaces <a href="https://help.malartu.co/knowledge/what-are-organizations-and-workspaces" target="_blank">here</a>.
+        {{/malartu-banner}}
+      {{/modal.section}}
     {{/if}}
-    {{#if (gt trialDays 0)}}
-      Trial for <input type="number" class="malartu-input" id="trialDays" value="{{trialDays}}"> days
-    {{/if}}
-    <button class="mbtn" style="background-color: {{{user.theme.html.primary}}}" type="submit" {{action "createClient"}}>
-      Create
-    </button>
-  </div>
-</div>
+  {{/if}}
+{{/malartu-modal}}

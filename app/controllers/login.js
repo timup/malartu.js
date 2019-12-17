@@ -11,17 +11,18 @@ export default Controller.extend({
       var email = document.getElementById("email");
       var password = document.getElementById("password");
       if(email && password) {
-        document.getElementById("button").innerHTML = "loading.."
+        this.set("loading", true);
         this.get('ajax').post('/leaf/users/sign_in', {user: { email: email.value, password: password.value }}, true).then((response) => {
           this.get("user").logIn(response.user);
+          this.set("loading", false);
           if(this.get("to")){
             this.transitionToRoute(this.get("to"));
           }else{
             this.transitionToRoute("dashboard");
           }
         }, (e)=> {
-          this.get('toast').toast({message: e.body.error});
-          document.getElementById("button").innerHTML = "Login"
+          this.toast.toast({message: e.body.error});
+          this.set("loading", false);
         });
       }
     },

@@ -6,11 +6,11 @@
     {{#malartu-layout as |layout|}}
       {{#if user.account.client}}
         {{malartu-empty-state
-          heading="Invite new users from your advisor account"
+          heading="Invite new users to this workspace from your admin organization"
           image="/assets/images/empty-state/invite.svg"
-          text="You can adjust user permissions from any account, so don't worry, new users only see what you allow them to see."
+          text="You can adjust user permissions from any workspace once they have been added, so don’t worry, new users only see what you allow them to see."
           action=(hash
-            text="Take me to advisor account"
+            text="Take me to organization"
             onAction=(action "clearAccountFilter")
           )
         }}

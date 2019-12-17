@@ -1,5 +1,5 @@
 {{#if (and data.isSuccessful data.value)}}
-  <img src="{{data.value}}" alt="">
+  <img src="{{data.value}}" class="{{imageClass}}" alt="">
 {{else if errorImage}}
-  <img src="{{errorImage}}" alt="">
+  <img src="{{errorImage}}" class="{{imageClass}}" alt="">
 {{/if}}

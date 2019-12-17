@@ -21,9 +21,9 @@ export default Service.extend({
       return "closed";
     }
 
-    if(this.router.currentRoute.name == "setup"){
-      return "closed";
-    }
+    // if(this.router.currentRoute.name == "setup"){
+    //   return "closed";
+    // }
 
     return "open";
   }),

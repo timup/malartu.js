@@ -1,6 +1,7 @@
 import Component from "@ember/component";
 import { inject as service } from "@ember/service";
-import { observer, computed } from "@ember/object";
+import { observer, computed, set } from "@ember/object";
+import { task, timeout } from 'ember-concurrency';
 
 export default Component.extend({
   ajax: service(),
@@ -10,6 +11,8 @@ export default Component.extend({
   user: service(),
   bar: "schedule",
   loading: true,
+  shareSearchLoading: false,
+  autocompleteValue: null,
   clientChange: observer("user.filter", "filter", function() {
     this.set('filter', null);
     this.fetchSchedule();
@@ -25,11 +28,30 @@ export default Component.extend({
       return "";
     }
   }),
+  shares: computed("schedule.integration", function() {
+    if(this.schedule && this.schedule.integration) {
+      return this.sharesTask.perform();
+    }else{
+      return {};
+    }
+  }),
+  sharesTask: task(function *() {
+    let ajax = yield this.get("ajax").request("/i2/schedules/"+this.schedule.integration+"/shares").then((r) => {
+      return r.shares;
+    }, (e)=> {
+      this.get("toast").toast({response: e});
+    });
+    return ajax;
+  }),
   didInsertElement: function() {
     this.fetchSchedule();
   },
   excelSchedule: computed("schedule.integration", function() {
     return this.schedule && ["club_ready"].includes(this.schedule.integration);
+  }),
+
+  accountsSchedule: computed("schedule.integration", function() {
+    return this.schedule && ["freshbooks"].includes(this.schedule.integration);
   }),
   fetchSchedule: function() {
     this.get("ajax")
@@ -58,13 +80,19 @@ export default Component.extend({
           .then(
             resp => {
               this.set("schedule", resp.schedule);
+              this.fetchSchedule();
+              this.set("showSharedFrom", false);
             },
             () => {}
           );
       }
     },
     goToTemplates: function() {
-      this.router.transitionTo("templates", {queryParams: {query: this.schedule.integration}});
+      this.router.transitionTo("templates", {queryParams: {query: this.schedule.name}});
+    },
+    filterCustomers(value) {
+      this.set("selectedShare", null);
+      this.searchTask.perform(value);
     },
     removeParam: function(key) {
       this.url.removeParam(key);
@@ -76,6 +104,51 @@ export default Component.extend({
         this.set("bar", bar);
       }
     },
+    selectShare(ids) {
+      let customerId = ids[0];
+      if(customerId){
+        this.set("selectedShare", customerId);
+      }
+    },
+    shareTo() {
+      if(this.selectedShare){
+        this.get("ajax").post("/i2/schedules/"+this.schedule.integration+"/shares", {customer_id: this.selectedShare}).then((r) => {
+          this.shares.value.pushObject(r.share);
+        }, (e)=> {
+          this.toast.toast({response: e});
+        });
+      }
+    },
+    toggleShares() {
+      this.set("showShares", !this.showShares);
+    },
+    toggleSharedFrom() {
+      this.set("showSharedFrom", !this.showSharedFrom);
+    },
+    deleteShare(id) {
+      if(!confirm('Are you sure?')) { return true; } else{
+        var share = this.shares.value.filter(function(s) { return s.id == id; })[0];
+        this.get("ajax").delete("/i2/schedules/"+this.schedule.integration+"/shares/"+id).then(() => {
+          this.shares.value.removeObject(share);
+        }, (e)=> {
+          this.toast.toast({response: e});
+        });
+      }
+    },
+    updateShare(id, field, value) {
+      var share = this.shares.value.filter(function(s) {
+        return s.id == id;
+      })[0];
+      if(share) {
+        var data = {};
+        data[field] = value;
+        this.get("ajax").put("/i2/schedules/"+this.schedule.integration+"/shares/"+id, {share: data}).then(() => {
+          set(share, field, value);
+        }, (e)=> {
+          this.toast.toast({response: e});
+        });
+      }
+    },
     updateField: function(field) {
       var data = {};
       data[field] = this.get("schedule")[field];
@@ -84,7 +157,9 @@ export default Component.extend({
           "/i2/schedules/" + this.get("integration") + this.filterParam(),
           data
         )
-        .then(response => {}, () => {});
+        .then(response => {
+          set(this.schedule, field, response.schedule[field]);
+        }, () => {});
     },
     upgradeModal: function() {
       this.set("showUpgrade", !this.showUpgrade);
@@ -143,7 +218,6 @@ export default Component.extend({
     // Display a modal (if applicable) for information needed before Authentication
     //   or reloads the schedule when authentication_url is not present ie on disconnect
     getAuthInfoOrReload() {
-      console.log(this.schedule);
       if(this.schedule.integration == "shopify") {
         this.set("getInfo", true);
       }else if(this.schedule.integration == "mindbody") {
@@ -174,5 +248,22 @@ export default Component.extend({
     if(extras) { filter += "&extras="+extras; }
 
     return filter;
-  }
+  },
+  searchTask: task(function *(v) {
+    this.set("shareSearchLoading", true);
+    yield timeout(1200);
+    this.searchHTTPTask.perform(v);
+  }).restartable(),
+  searchHTTPTask: task(function *(value) {
+    yield this.get("ajax").request("/i2/schedules/"+this.schedule.integration+"/sharewith?email="+value).then((r) => {
+      this.set("shareWith", [{
+        value: r.user.customer_id,
+        label: r.user.email
+      }]);
+      this.set("shareSearchLoading", false);
+    }, ()=> {
+      this.set("shareWith", []);
+      this.set("shareSearchLoading", false);
+    });
+  }).keepLatest(),
 });

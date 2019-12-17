@@ -13,6 +13,7 @@ export default Service.extend({
   filter: null,
   clientId: null,
   notifications: 0,
+  accounts: [],
   initializeFromCookie: function() {
     this.setKeys(this.fetchCookie('malartuToken'), this.fetchCookie('malartuSecret'));
     this.isLoggedIn();
@@ -32,7 +33,9 @@ export default Service.extend({
     }, (e)=> {
       if(e.status == 402) {
         this.userAttrs(e.body);
-        if(!window.location.href.includes("/admin/")) { this.get("router").transitionTo("plan"); }
+        if(!window.location.href.includes("/admin/") && !window.location.href.includes("/setup")) {
+          this.get("router").transitionTo("plan");
+        }
       }else if(e.status == 401) {
         this.deleteCookie("malartuToken");
         this.deleteCookie("malartuSecret");
@@ -44,7 +47,7 @@ export default Service.extend({
         console.warn(e);
       }
       this.set("loaded", true);
-
+      return { user: this.user, account: this.account };
     });
   },
   addNotification: function(value) {
@@ -54,7 +57,7 @@ export default Service.extend({
     if(config.APP.environment == "development") { console.log(resp); }
     this.set("account", resp.account);
     // Don't reset accounts unless needed
-    if(JSON.stringify(this.accounts || []) != JSON.stringify(resp.accounts)) {
+    if((this.accounts && this.accounts.length == 0) || JSON.stringify(this.accounts || []) != JSON.stringify(resp.accounts)) {
       this.set("accounts", resp.accounts);
     }
     this.set("user", resp.user);

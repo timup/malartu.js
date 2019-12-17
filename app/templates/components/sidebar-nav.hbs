@@ -41,6 +41,12 @@
           {{/if}}
         </a>
       {{/each}}
+      {{#if (view-helper "admin" user.customer.view)}}
+        <a href="#" class="accountIcon tooltip hover right" id="addWorkspace" {{action "toggleAddClient"}}>
+          {{malartu-icon source="plus_minor"}}
+          <div class="tip">Add a new workspace</div>
+        </a>
+      {{/if}}
     </div>
   </div>
 
@@ -76,5 +82,59 @@
       <div class="bar"> </div>
       <div class="bar long"> </div>
     </div>
+  {{/if}}
+{{/if}}
+
+{{#if (and user.user.id user.customer.id)}}
+  {{#if user.customer.plan.client}}
+    {{#if addingClient}}
+      {{clients/add-client
+        addClient=(action "toggleAddClient")
+        onClose=(action "toggleAddClient")
+        clients=(array)}}
+    {{/if}}
+  {{else}}
+    {{#malartu-modal
+      title="Upgrade to add a new workspace"
+      onClose=(action "toggleAddClient")
+      primaryAction=(hash
+        text=(if updateLoading "Loading..." "Upgrade & create workspace")
+        onAction=(action "updateTo")
+        disabled=(or updateLoading (not advisorPlan.id))
+      )
+      secondaryActions=(array
+        (hash
+          text="Cancel"
+          onAction=(action "toggleAddClient")
+        )
+      )
+      open=addingClient
+      as |modal|
+    }}
+      {{#modal.section}}
+        Workspaces are how teams and advisors organize data sources and boards from different businesses.
+      {{/modal.section}}
+
+      {{#if (not user.customer.stripe_connected)}}
+        {{#modal.section subdued=true}}
+          {{malartu-banner text="Using workspaces requires a paid subscription. You will be directed to enter billing information before adding a workspace." status="info"}}
+        {{/modal.section}}
+      {{/if}}
+
+      {{#modal.section}}
+        Workspaces are used to share and aggregate data from different business entities.
+        They have many use cases, but here are a few of the most popular:
+        <br><br>
+
+        {{#malartu-list as |list|}}
+          {{#list.item}}<b>Advising Clients</b>: Use base plan workspaces to organize data shared with you from a client or customer.{{/list.item}}
+          {{#list.item}}<b>Consolidating Data from Multiple Businesses</b>: Use Essential and Team plan workspaces to connect data sources from multiple businesses and consolidate them into your organization.{{/list.item}}
+          {{#list.item}}<b>Analyzing Data from a Portfolio of Businesses</b>: Use workspaces to aggregate data sources from a portfolio of businesses you own.{{/list.item}}
+          {{#list.item}}<b>Organizing Departments of Enterprise Businesses</b>: Use workspaces to keep departments and data sources separate across a large company, but aggregate data for executives in your organization.{{/list.item}}
+        {{/malartu-list}}
+
+        <a href="https://help.malartu.co/knowledge/what-are-organizations-and-workspaces" target="_blank">Learn more about using workspaces here</a>
+      {{/modal.section}}
+    {{/malartu-modal}}
   {{/if}}
 {{/if}}

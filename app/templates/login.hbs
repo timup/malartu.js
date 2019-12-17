@@ -1,12 +1,34 @@
 <div class="logIn">
-  <form>
-    <img src="/assets/images/malartu.png" alt="">
-    <input type="text" class="malartu-input full" placeholder="email" id="email">
-    <input type="password" class="malartu-input full" placeholder="password" id="password">
-    <button type="submit" id="button" class="mbtn green full" {{action "login"}}>Login</button>
-  </form>
-  <div class="actions">
-    <a href="/signup">Not a member yet? Sign up now.</a>
-    <a href="/password/forgot">Forgot your password?</a>
+  <img src="/assets/images/malartu.png" alt="">
+  <div class="rendering">
+    <form>
+      {{#malartu-layout as |layout|}}
+        {{#layout.section}}
+          {{#malartu-card title="Sign in" as |card|}}
+            {{#card.section}}
+              {{#malartu-form-layout as |form|}}
+                <input type="text" class="malartu-input full" placeholder="email" id="email">
+                <input type="password" class="malartu-input full" placeholder="password" id="password">
+
+                {{malartu-button text=(if loading "Loading..." "Login") onClick=(action "login") submit=true disabled=loading fullWidth=true primary=true}}
+              {{/malartu-form-layout}}
+            {{/card.section}}
+          {{/malartu-card}}
+        {{/layout.section}}
+
+        {{#layout.section}}
+          <div class="footer">
+            {{#malartu-text-container spacing="tight"}}
+              <div>
+                {{#malartu-text-style variation="subdued"}}
+                  Don't have an account?
+                  {{malartu-link url="signup" text="Sign up for free" onClick=(transition-to "signup")}}
+                {{/malartu-text-style}}
+              </div>
+            {{/malartu-text-container}}
+          </div>
+        {{/layout.section}}
+      {{/malartu-layout}}
+    </form>
   </div>
 </div>

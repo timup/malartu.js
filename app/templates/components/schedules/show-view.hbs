@@ -8,25 +8,45 @@
   primaryAction=(if schedule.active
     (hash
       text="Deactivate"
+      disabled=(not-eq schedule.ownership.type "owned")
       onAction=(action "deactivate")
     )
     (if limited
       (hash
         text=(concat "Activate " schedule.name)
+        disabled=(not-eq schedule.ownership.type "owned")
         external=true
         onAction=(action "upgradeModal")
       )
       (if schedule.authentication_url
         (hash
           text=(concat "Activate " schedule.name)
+          disabled=(not-eq schedule.ownership.type "owned")
           external=true
           onAction=(action "activate")
         )
         (hash
           text=(concat "Activate " schedule.name)
+          disabled=(not-eq schedule.ownership.type "owned")
           external=true
           onAction=(action "getAuthInfoOrReload")
         )
+      )
+    )
+  )
+  secondaryActions=(array
+    (if (and (not-eq schedule.ownership.type "shared") (or schedule.active (gt shares.value.length 0)))
+      (hash
+        text=(concat "Share Data" (if (gt shares.value.length 0) (concat " (" shares.value.length ")") ""))
+        icon="share_minor"
+        onAction=(action "toggleShares")
+      )
+    )
+    (if (and (eq schedule.ownership.type "shared"))
+      (hash
+        text=(concat "Shared from " schedule.ownership.customer.name)
+        icon="share_minor"
+        onAction=(action "toggleSharedFrom")
       )
     )
   )
@@ -61,6 +81,19 @@
             <img src="{{asset-helper integration=schedule.integration}}" alt="">
 
             <div class="stackedBars elementMargin">
+              {{#if accountsSchedule}}
+                <div class="stackedBar {{if (or (eq connected "true") (eq bar "accounts")) "open"}}">
+                  <div class="top" {{action "openBar" "accounts"}}> Account </div>
+                  <div class="body">
+                    {{#if (and (eq connected "true") (not schedule.extras.account.id))}}
+                      {{malartu-banner status="info" text=(concat "You must select which " schedule.name " account before we can pull your data")}}
+                      <br>
+                    {{/if}}
+                    {{schedules/schedule-accounts schedule=schedule updateSchedule=(action "updateField")}}
+                  </div>
+                </div>
+              {{/if}}
+
               <div class="stackedBar {{if (eq bar "schedule") "open"}}">
                 <div class="top" {{action "openBar" "schedule"}}> Data Schedule </div>
                 <div class="body">
@@ -141,9 +174,13 @@
   {{/modal.section}}
 {{/malartu-modal}}
 
+
 {{#malartu-modal
   title="Success! Now pick a template"
-  open=(eq url.pop "templates")
+  open=(and
+    (eq url.pop "templates")
+    (or (not accountsSchedule) schedule.extras.account.id)
+  )
   onClose=(action "removeParam" "pop")
   primaryAction=(hash
     text="Go to template library"
@@ -184,7 +221,6 @@
     {{/modal.section}}
 {{/malartu-modal}}
 
-
 {{#malartu-modal
   sectioned=false
   open=getMindbodyCredentials
@@ -206,4 +242,87 @@
       {{malartu-label text="MINDBODY Password" id="password"}}
       <input type="password" class="malartu-input" id="password">
     {{/modal.section}}
+{{/malartu-modal}}
+
+
+{{#malartu-modal
+  open=showShares
+  title="Create a data connection"
+  onClose=(action "toggleShares")
+  secondaryActions=(array
+    (hash
+      text="Done"
+      onAction=(action "toggleShares")
+    )
+  )
+    as |modal|
+  }}
+    {{#modal.section}}
+      {{#malartu-stack
+        alignment="trailing"
+        distribution="equalSpacing"
+        as |stack|
+      }}
+        {{#stack.item
+          fill=true
+        }}
+          {{malartu-autocomplete
+            label="Search for a collaborator by typing their complete email."
+            listTitle="Share with"
+            options=shareWith
+            loading=shareSearchLoading
+            onSelect=(action "selectShare")
+            textField=(component
+              "malartu-autocomplete/text-field"
+              onChange=(action "filterCustomers")
+              value=autocompleteValue
+            )
+          }}
+        {{/stack.item}}
+
+        {{malartu-button
+          text="Share"
+          onClick=(action "shareTo")
+          disabled=(not selectedShare)
+        }}
+      {{/malartu-stack}}
+      <a href="https://help.malartu.co/knowledge/what-is-a-shared-data-connection" target="_blank">Why do I need their whole email?</a>
+    {{/modal.section}}
+
+    {{#modal.section subdued=true}}
+      {{malartu-resource-list
+        updateShare=(action "updateShare")
+        items=shares.value
+        itemComponent=(component
+          "malartu-resource-list/items/share"
+          deleteShare=(action "deleteShare")
+          updateShare=(action "updateShare")
+        )
+      }}
+  {{/modal.section}}
+{{/malartu-modal}}
+
+{{#malartu-modal
+  open=showSharedFrom
+  title="Shared Data"
+  onClose=(action "toggleSharedFrom")
+  primaryAction=(hash
+    text="Done"
+    onAction=(action "toggleSharedFrom")
+  )
+  secondaryActions=(array
+    (hash
+      destructive=true
+      text="Disable"
+      onAction=(action "deactivate")
+    )
+  )
+    as |modal|
+  }}
+
+  {{#modal.section subdued=true}}
+    {{#malartu-text-container}}
+      This integration is shared from {{schedule.ownership.customer.name}}
+    {{/malartu-text-container}}
+  {{/modal.section}}
 {{/malartu-modal}}

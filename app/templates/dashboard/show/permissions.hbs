@@ -32,14 +32,14 @@
       }}
         {{malartu-autocomplete
           label="Add team member"
-          listTitle="Existing team members"
+          listTitle="Malartu Users"
           options=filteredUsers
           onSelect=(action "selectUser")
           textField=(component
             "malartu-autocomplete/text-field"
             onChange=(action "filterUsers")
             value=autocompleteValue
-          )   
+          )
         }}
       {{/stack.item}}
 
@@ -57,7 +57,7 @@
       plural="users"
     )
     items=model.permissions.value
-    itemComponent=(component 
+    itemComponent=(component
       "malartu-resource-list/items/dashboard/permission"
       updatePermission=(action "updatePermission")
       dashboardSid=model.dashboardSid

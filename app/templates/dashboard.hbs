@@ -1,64 +1,183 @@
 {{#if dashboards.loaded}}
   {{#if (or user.account.id (gt dashboards.dashboards.length 0))}}
     {{#malartu-page
-      title=(if user.account.client (concat "Welcome back to " user.account.name ", " user.user.first_name) (concat "Welcome back, " user.user.first_name))
+      title=(if user.account.client (concat "Welcome back to " user.account.name " Workspace, " user.user.first_name) (concat "Welcome back, " user.user.first_name))
       fullWidth=true
     }}
       {{#if user.user.id}}
         {{#malartu-layout as |layout|}}
-          {{! Customer Trial Ending}}
-          {{#if (and user.account.trial.on_trial (not user.account.client))}}
-            {{#layout.section fullWidth=true}}
-              {{#malartu-banner
-                status="warning"
-                action=(hash
-                  text="Go to billing"
-                  onAction=(transition-to "plan")
-                )
-              }}
-                Your trial ends in {{user.account.trial.in_words}}! To keep your boards and data sources active, setup your payment information in the billing section.
-              {{/malartu-banner}}
-            {{/layout.section}}
-          {{/if}}
+          {{#if user.account.id}}
+            {{! Customer Trial Ending}}
+            {{#if (and user.account.trial.on_trial (not user.account.client))}}
+              {{#layout.section fullWidth=true}}
+                {{#malartu-banner
+                  status="warning"
+                  action=(hash
+                    text="Go to billing"
+                    onAction=(transition-to "plan")
+                  )
+                }}
+                  Your trial ends in {{user.account.trial.in_words}}! To keep your boards and data sources active, setup your payment information in the billing section.
+                {{/malartu-banner}}
+              {{/layout.section}}
+            {{/if}}
 
-          {{! Client Trial Ending}}
-          {{#if (and user.account.trial.on_trial user.account.client)}}
-            {{#layout.section fullWidth=true}}
-              {{#malartu-banner
-                action=(hash
-                  text="Update Details"
-                  onAction=(action "goTo")
-                )
-              }}
-                {{user.account.name}} trial ends in {{user.account.trial.in_words}}!
-              {{/malartu-banner}}
-            {{/layout.section}}
-          {{/if}}
+            {{! Client Trial Ending}}
+            {{#if (and user.account.trial.on_trial user.account.client)}}
+              {{#layout.section fullWidth=true}}
+                {{#malartu-banner
+                  action=(hash
+                    text="Update Details"
+                    onAction=(action "goToUpgrade")
+                  )
+                }}
+                  {{user.account.name}} trial ends in {{user.account.trial.in_words}}!
+                {{/malartu-banner}}
+              {{/layout.section}}
+            {{/if}}
 
-          {{! Upgrade banner}}
-          {{#if limited}}
-            {{#layout.section fullWidth=true}}
-              {{#malartu-banner
-                action=(hash
-                  text="Upgrade now"
-                  onAction=(action "goTo")
-                )
-              }}
-                {{#if (eq user.account.plan.name "Essential")}}
-                  {{#if user.account.client}}
-                    You're advising {{user.account.name}} with boards created from one data source. Wouldn’t it be great to know what’s driving those outcomes? Upgrade your plan to connect more data sources.
-                    {{else}}
-                    Your boards were created from one data source. Wouldn’t it be great to know what’s driving those outcomes? Upgrade your plan to connect more data sources.
+            {{! Upgrade banner}}
+            {{#if (and limited (not-eq user.account.plan.name "Base"))}}
+              {{#layout.section fullWidth=true}}
+                {{#malartu-banner
+                  action=(hash
+                    text="Upgrade now"
+                    onAction=(action "goToUpgrade")
+                  )
+                }}
+                  {{#if (eq user.account.plan.name "Essential")}}
+                    {{#if user.account.client}}
+                      Your workspace {{user.account.name}} has boards created from one data source. Wouldn’t it be great to know what’s driving those outcomes? Upgrade your plan to connect more data sources.
+                      {{else}}
+                      Your boards were created from one data source. Wouldn’t it be great to know what’s driving those outcomes? Upgrade your plan to connect more data sources.
+                    {{/if}}
+                  {{else}}
+                    {{user.account.name}} has reached the integration limit. Upgrade your plan to connect more data sources.
                   {{/if}}
-                {{else}}
-                  {{user.account.name}} has reached the integration limit. Upgrade your plan to connect more data sources.
-                {{/if}}
-              {{/malartu-banner}}
-            {{/layout.section}}
+                {{/malartu-banner}}
+              {{/layout.section}}
+            {{/if}}
+
+            {{!Schedule Shares}}
+            {{#if (gt waitingScheduleShares.value.length 0)}}
+              {{#each waitingScheduleShares.value as |share|}}
+                {{#layout.section fullWidth=true }}
+                  {{#malartu-banner
+                    action=(hash
+                      text="Add to existing workspace"
+                      onAction=(action "assignShare" share)
+                    )
+                    secondaryAction=(hash
+                      text="Create a new workspace"
+                      onAction=(action "toggleAddClient" share)
+                    )
+                  }}
+                    {{share.schedule.customer.name}} wants to share their {{humanize-helper text=share.schedule.integration}} data
+                  {{/malartu-banner}}
+                {{/layout.section}}
+              {{/each}}
+            {{/if}}
+
+            {{!Schedule Invite Pending}}
+            {{#if (gt pendingScheduleInvites.value.length 0)}}
+              {{#each pendingScheduleInvites.value as |invite|}}
+                {{#layout.section fullWidth=true }}
+                  {{#malartu-banner
+                    action=(hash
+                      text="Go to Integration"
+                      onAction=(action "goToIntegration" invite)
+                    )
+                  }}
+                    You have an Invite from {{invite.user.email}} waiting for you to share data
+                  {{/malartu-banner}}
+                {{/layout.section}}
+              {{/each}}
+            {{/if}}
           {{/if}}
 
           {{#if user.customer.id}}
-            <!-- Belongs to a Customer -->
+          {{! Belongs to a Customer }}
+            {{#if user.customer.plan.client}}
+              {{! Has Client }}
+              {{#if (not user.account.client)}}
+                {{#layout.section
+                  fullWidth=true
+                }}
+                  {{#if clients.isFinished}}
+                    {{command-center
+                      clients=clients.value
+                      plans=plans.value
+                      openClientID=clientID}}
+                  {{/if}}
+                {{/layout.section}}
+              {{/if}}
+            {{/if}}
+
+            {{#if user.account.client}}
+              {{#layout.section
+                oneThird=true
+              }}
+                {{#malartu-card title="Workspace Plan" as |card|}}
+                  {{#card.section}}
+                    {{malartu-display-text text=user.account.plan.name}}
+                  {{/card.section}}
+                {{/malartu-card}}
+              {{/layout.section}}
+
+              {{#layout.section
+                oneThird=true
+              }}
+                {{#malartu-card title="Boards" as |card|}}
+                  {{#card.section}}
+                    {{malartu-display-text text=(if (gt dashboards.owned.length 0) dashboards.owned.length "None Yet")}}
+                  {{/card.section}}
+                {{/malartu-card}}
+              {{/layout.section}}
+
+
+              {{#layout.section
+                fullWidth=true
+              }}
+                {{#malartu-card title="Data Sources Connected with Workspace" as |card|}}
+                  {{#if connectedSchedules.isFinished}}
+                    {{#if (gt connectedSchedules.value.length 0)}}
+                      {{malartu-resource-list
+                        resourceName=(hash
+                          singular="data source"
+                          plural="data sources"
+                        )
+                        pop=url.pop
+                        items=connectedSchedules.value
+                        itemComponent=(component
+                          "malartu-resource-list/items/schedule"
+                          moveToSchedule=(action "goTo")
+                        )
+                      }}
+                    {{else}}
+                      {{#card.section}}
+                        <div class="Malartu-ResourceList__ResourceListWrapper">
+                          <div class="Malartu-ResourceList__EmptySearchResultWrapper">
+                            {{malartu-empty-search-result
+                              withIllustration=false
+                              description=(if (eq user.account.plan.name "Base")
+                                (concat "With the " user.account.plan.name " plan, data sources must be shared from other organizations")
+                                "Try connecting a data source"
+                              )
+                              title=(if (eq user.account.plan.name "Base")
+                                "You don't have any data sources shared with you yet"
+                                "You don't have any active data sources"
+                              )
+                            }}
+                          </div>
+                        </div>
+                      {{/card.section}}
+                    {{/if}}
+                  {{/if}}
+                {{/malartu-card}}
+              {{/layout.section}}
+            {{/if}}
+
+
             {{#layout.section
               oneThird=true
             }}
@@ -70,17 +189,6 @@
             }}
               {{log-view}}
             {{/layout.section}}
-
-            {{#if user.customer.plan.client}}
-            <!-- Has Client -->
-              {{#if (not user.account.client)}}
-                {{#layout.section
-                  fullWidth=true
-                }}
-                  {{command-center openClientID=clientID}}
-                {{/layout.section}}
-              {{/if}}
-            {{/if}}
           {{else}}
             {{#layout.section fullWidth=true}}
               {{#malartu-card}}
@@ -106,41 +214,34 @@
             {{#layout.section
               oneHalf=true
             }}
-              <div class="containerElement">
-                <div class="top" style="background-color: {{{user.theme.html.primary}}}">Boards</div>
-                <div class="body center upsell">
-                  {{fa-icon "th"}}
-                  <h4>Build custom analytics with your own boards</h4>
+              {{#malartu-card title="Boards"
+                primaryFooterAction=(hash
+                  text="Build more boards"
+                  onAction=(transition-to "/preview/data-sources")
+                )
+                as |card|}}
+                {{#card.section}}
+                  <p>Build custom analytics with your own boards</p>
                   <p>Leverage the flexibility and power of Malartu boards. Create custom metrics and visualizations from your data.</p>
-                  <a href="/preview/data-sources" class="mbtn green">Build more boards</a>
-                </div>
-              </div>
+                {{/card.section}}
+              {{/malartu-card}}
             {{/layout.section}}
 
             {{#layout.section
               oneHalf=true
             }}
-              <div class="containerElement">
-                <div class="top" style="background-color: {{{user.theme.html.primary}}}">Data Sources</div>
-                <div class="body center upsell">
-                  {{fa-icon "database"}}
-                  <h4>Unlock deeper insights with more data</h4>
+              {{#malartu-card title="Data Sources"
+                primaryFooterAction=(hash
+                  text="Connect more data sources"
+                  onAction=(transition-to "/preview/data-sources")
+                )
+                as |card|}}
+                {{#card.section }}
+                  <p>Unlock deeper insights with more data</p>
                   <p>Connect the tools you use every day to answer the most important questions in your business.</p>
-                  <a href="/preview/data-sources" class="mbtn green">Connect more data sources</a>
-                </div>
-              </div>
+                {{/card.section}}
+              {{/malartu-card}}
             {{/layout.section}}
-
-            <!-- {{#layout.section
-              fullWidth=true
-            }}
-              <div class="containerElement">
-                <div class="top" style="background-color: {{{user.theme.html.primary}}}">What's New?</div>
-                <div class="body center upsell">
-                </div>
-              </div>
-            {{/layout.section}} -->
-
           {{/if}}
         {{/malartu-layout}}
       {{/if}} {{! user.user.id}}
@@ -168,7 +269,7 @@
   size="small"
   primaryAction=(hash
     text="Let's do this"
-    onAction=(action "setParam" "advisorAccount")
+    onAction=(action "setParam" (if user.account.plan.client "advisorAccount" "goToIntegrations"))
   )
   as |modal|
 }}
@@ -184,3 +285,38 @@
     {{/malartu-text-container}}
   {{/modal.section}}
 {{/malartu-modal}}
+
+{{#malartu-modal
+  sectioned=false
+  title=(concat "Assign " (humanize-helper text=assigningShare.schedule.integration) " from " assigningShare.schedule.customer.name)
+  open=(and assigningShare (gt assigningShare.id 0) (not addingClient))
+  onClose=(action "assignShare" null)
+  size="small"
+  primaryAction=(hash
+    text="Assign"
+    disabled=(not assigningShareTo)
+    onAction=(action "assignShareTo" true assigningShareTo)
+  )
+  as |modal|
+}}
+  {{#modal.section}}
+    {{malartu-resource-list
+      items=clients.value
+      itemComponent=(component
+        "malartu-resource-list/items/client"
+        handleClick=(action "assignShareTo" false)
+        selected=assignShareTo
+      )
+    }}
+  {{/modal.section}}
+{{/malartu-modal}}
+
+{{#if addingClient}}
+  {{clients/add-client
+     clients=clients.value
+     allowFree=true
+     allowInviteToggle=false
+     showPaidWarning=false
+     inviting=false
+     onClose=(action "toggleAddClient") addClient=(action "addClientAndAttach")}}
+{{/if}}

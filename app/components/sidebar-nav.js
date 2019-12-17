@@ -2,9 +2,12 @@ import Component from "@ember/component";
 import { inject as service } from "@ember/service";
 import { later } from "@ember/runloop";
 import { computed } from "@ember/object";
+import { task } from "ember-concurrency";
 
 export default Component.extend({
+  ajax: service(),
   router: service(),
+  toast: service(),
   url: service(),
   user: service(),
 
@@ -24,6 +27,24 @@ export default Component.extend({
   }),
   sideSubNavOpen: computed("windowView.sidebarSubNav", function() {
     return this.windowView.sidebarSubNav === "open" ? true : false;
+  }),
+
+  advisorPlan: computed("plans.isSuccessful", function() {
+    if (this.plans.isSuccessful) {
+      return this.plans.value.filter(function(p) {
+        return p.name == "Advisor";
+      })[0];
+    }
+  }),
+  plans: computed(function() {
+    return this.plansTask.perform();
+  }),
+  plansTask: task(function *() {
+    return yield this.get("ajax").request("/i2/plans").then((r) => {
+      return r.plans;
+    }, ()=> {
+      return {};
+    });
   }),
 
   didInsertElement: function() {
@@ -75,6 +96,28 @@ export default Component.extend({
       } else {
         this.windowView.open("sidebarNav");
       }
+    },
+    toggleAddClient() {
+      this.set("addingClient", !this.addingClient);
+    },
+    updateTo() {
+      let planId = this.advisorPlan.id;
+      this.set("updateLoading", true);
+      this.get("ajax").put("/i2/customer", {plan_id: planId}).then((r) => {
+        this.set("updateLoading", false);
+        if(r.customer.active){
+          this.toast.toast({message: "Updated to workspaces!"});
+          this.user.setUser();
+          this.set("addingClient", false);
+          this.router.transitionTo("dashboard")
+        }else{
+          this.set("addingClient", false);
+          this.router.transitionTo('plan');
+        }
+      }, (e)=> {
+        this.set("updateLoading", false);
+        this.get("toast").toast({response: e});
+      });
     }
   },
 });
