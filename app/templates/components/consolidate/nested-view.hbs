@@ -55,7 +55,10 @@
         <div class="ordering">
           {{#if (gt currentIndex 0)}}
             {{malartu-button
-              text="up"
+              icon=(component
+                "fa-icon"
+                "caret-up"
+              )
               plain=true
               onClick=(action "sendMoveUp" customMetric currentIndex)
               size="slim"
@@ -63,7 +66,10 @@
           {{/if}}
 
           {{malartu-button
-            text="down"
+            icon=(component
+              "fa-icon"
+              "caret-down"
+            )
             plain=true
             onClick=(action "sendMoveDown" customMetric currentIndex)
             size="slim"
