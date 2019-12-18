@@ -1,6 +1,6 @@
 {{#if (consolidate-helper formula=customMetric.formula return="parent?")}}
   <div class="metric">
-    <div class="name grayedout smallScrollX" data-metric={{metric.name}}></div>
+    <div class="name grayedout" data-metric={{metric.name}}></div>
   </div>
 {{else}}
 
@@ -9,7 +9,7 @@
       onclick={{if (not showUnmapped) (action "editMetricFor" customMetric)}} 
       class="metric Malartu-Consolidate__Metric {{if (and (eq editingCustomMetric.id customMetric.id) editingClient) 'Malartu-Consolidate__Metric--selected'}}" 
     >
-      <div class="name smallScrollX" id="formula{{client.id}}m{{metric.id}}" data-name={{consolidate-helper formula=customMetric.formula index=index}} data-id={{consolidate-helper formula=customMetric.formula index=index return="id"}}>
+      <div class="name" id="formula{{client.id}}m{{metric.id}}" data-name={{consolidate-helper formula=customMetric.formula index=index}} data-id={{consolidate-helper formula=customMetric.formula index=index return="id"}}>
         {{#malartu-stack
           alignment="center"
           spacing="tight"
@@ -57,7 +57,7 @@
     </div>
   {{else}}
     <div class="metric Malartu-Consolidate__Metric">
-      <div class="name smallScrollX"></div>
+      <div class="name"></div>
     </div>
   {{/if}}
 {{/if}}
