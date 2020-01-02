@@ -1,0 +1,40 @@
+import Route from '@ember/routing/route';
+import { inject as service } from "@ember/service";
+import { task } from "ember-concurrency";
+
+export default Route.extend({
+
+  user: service(),
+
+  model(params) {
+    return {
+      clients: this.get("clientsTask").perform(),
+      consolidation: this.get("consolidationTask").perform(params.consolidation_id)
+    }
+  },
+
+  clientsTask: task(function*() {
+    let clients = yield this.store.findAll("client", {
+      adapterOptions: { filter: this.get("user.clientId") }
+    });
+
+    return clients;
+  }).cancelOn("deactivate"),
+
+  consolidationTask: task(function*(consolidation_id) {
+    let consolidation = yield this.store.peekRecord('consolidation', consolidation_id);
+
+    let customMetrics = yield this.get("customMetricsTask").perform(consolidation);
+    consolidation.set("customMetrics", customMetrics);
+
+    return consolidation;
+  }).cancelOn("deactivate"),
+
+  customMetricsTask: task(function*(consolidation) {
+    let customMetrics = yield this.store.findAll("customMetric", {
+      adapterOptions: { consolidation: consolidation.value }
+    });
+    
+    return customMetrics;
+  }).cancelOn("deactivate")
+});
