@@ -1,0 +1,21 @@
+{{#malartu-page
+  title="Consolidations"
+}}
+  {{#malartu-layout
+    as |layout|
+  }}
+    {{#layout.section}}
+      {{#malartu-card}}
+        {{malartu-resource-list
+          items=model.consolidations.value
+          itemComponent="malartu-resource-list/items/consolidation"
+          loading=model.consolidations.isRunning
+          resourceName=(hash
+            singular="consolidation"
+            plural="consolidations"
+          )
+        }}
+      {{/malartu-card}}
+    {{/layout.section}}
+  {{/malartu-layout}}
+{{/malartu-page}}
