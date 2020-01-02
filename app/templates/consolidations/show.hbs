@@ -1,6 +1,9 @@
 {{#malartu-page
   fullWidth=true
-  title=model.consolidation.value.name
+  title=(if model.consolidation.isRunning 
+    (component "malartu-skeleton-display-text") 
+    model.consolidation.value.name
+  )
   breadcrumbs=(array 
     (hash
       content="Consolidations"
@@ -11,6 +14,34 @@
   {{#malartu-layout
     as |layout|
   }}
-    
+    {{#layout.section}}
+      {{#malartu-card
+        headerActions=(if (not user.account.client)
+          (array
+            (hash
+              text="Add a client"
+              onAction=(action "addClient")
+            )
+          )
+        )
+        sectioned=true
+      }}
+        {{consolidate-view 
+          filter=model.consolidation.value.value
+          clients=model.clients.value
+          mode=mode
+        }}
+      {{/malartu-card}}
+    {{/layout.section}}
   {{/malartu-layout}}
+
+  {{#malartu-footer-help}}
+    Learn more about
+    {{malartu-button
+      text="Consolidations"
+      url='https://help.malartu.co/'
+      external=true
+      plain=true
+    }}
+  {{/malartu-footer-help}}
 {{/malartu-page}}
