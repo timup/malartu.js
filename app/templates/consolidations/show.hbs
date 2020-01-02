@@ -10,28 +10,34 @@
       onAction=(transition-to "consolidations")
     )
   )
+  secondaryActions=(if (not user.account.client)
+    (array
+      (hash
+        text="Add workspace"
+        icon="circle-plus-outline_minor"
+        onAction=(action "addClient")
+      )
+    )
+  )
 }}
   {{#malartu-layout
     as |layout|
   }}
     {{#layout.section}}
-      {{#malartu-card
-        headerActions=(if (not user.account.client)
-          (array
-            (hash
-              text="Add a client"
-              onAction=(action "addClient")
-            )
-          )
-        )
-        sectioned=true
-      }}
-        {{consolidate-view 
-          filter=model.consolidation.value.value
-          clients=model.clients.value
-          mode=mode
+      {{#if isLoading}}
+        {{consolidate/bones}}
+
+      {{else}}
+        {{#malartu-card
+          sectioned=true
         }}
-      {{/malartu-card}}
+          {{consolidate-view 
+            filter=model.consolidation.value.value
+            clients=model.clients.value
+            mode=mode
+          }}
+        {{/malartu-card}}
+      {{/if}}
     {{/layout.section}}
   {{/malartu-layout}}
 
