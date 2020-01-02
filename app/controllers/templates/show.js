@@ -140,15 +140,16 @@ export default Controller.extend({
 
     if (missingMetrics) {
       let missingMetricMessage =
-        "The following metrics are missing: " + missingMetrics.join(", ");
+        "Just so you know, the following metrics were not found: " + missingMetrics.join(", ");
       messages.push(missingMetricMessage);
       this.set("showWarningAction", true);
+      this.set("errorState", "success");
     } else {
       messages.push("An unknown error has occured.");
       this.set("showWarningAction", false);
+      this.set("errorState", "warning");
     }
 
-    this.set("errorState", "warning");
     this.set("errorMessages", messages);
     this.set("showErrors", true);
   },

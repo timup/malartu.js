@@ -22,15 +22,12 @@
         {{#if showErrors }}
           {{#layout.section}}
             {{#malartu-banner
-              title="There was an issue building this template"
+              title=(if showWarningAction
+                "Success! Your dashboard has been built"
+                "There was an issue building this template"
+              )
               status=errorState
               action=(if showWarningAction
-                (hash
-                  text="Check integrations"
-                  onAction=(transition-to "schedules")
-                )
-              )
-              secondaryAction=(if showWarningAction
                 (hash
                   text="Go to dashboard"
                   onAction=(transition-to "dashboard/show" dashboard)
@@ -42,6 +39,12 @@
                   {{#list.item}}
                     {{message}}
                   {{/list.item}}
+
+                  {{#if showWarningAction}}
+                    {{#list.item}}
+                      {{malartu-link text="Why are some metrics missing?" external=true url="https://help.malartu.co/knowledge/what-does-it-mean-if-metrics-were-not-found"}}
+                    {{/list.item}}
+                  {{/if}}
                 {{/each}}
               {{/malartu-list}}
             {{/malartu-banner}}
