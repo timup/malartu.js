@@ -40,19 +40,34 @@
               {{/popover.activator}}
 
               {{#popover.content}}
-
-                <div class="Malartu-Consolidate__GroupTitles smallScrollX">
-                  <a href="#" {{action "moveTo" null}} class="in-gray">Top Level</a>
-                  {{#each sortedCustomMetrics as |custom|}}
-                    {{consolidate/nested-title-view
-                      customMetrics=customMetrics
-                      metric=custom
-                      mode=mode
-                      indent=1
-                      editing=editing
-                      moveTo=(action "moveTo")
-                    }}
-                  {{/each}}
+                <div class="Malartu-Consolidate__GroupTitles">
+                  <ul class="Malartu-OptionList">
+                    <li>
+                      <p class="Malartu-OptionList__Title">Move to group</p>
+                      <ul class="Malartu-OptionList__Options">
+                        <li class="Malartu-OptionList-Option">
+                          <button
+                            type="button"
+                            class="Malartu-OptionList-Option__SingleSelectOption"
+                            onclick={{action "moveTo" null popover}}
+                          >
+                            Top Level
+                          </button>
+                        </li>
+                        {{#each sortedCustomMetrics as |custom|}}
+                          {{consolidate/nested-title-view
+                            customMetrics=customMetrics
+                            metric=custom
+                            mode=mode
+                            indent=1
+                            editing=editing
+                            moveTo=(action "moveTo")
+                            popover=popover
+                          }}
+                        {{/each}}
+                      </ul>
+                    </li>
+                  </ul>
                 </div>
 
               {{/popover.content}}

@@ -368,8 +368,7 @@ $footer-height: rem(48px);
 }
 
 .Malartu-Consolidate__GroupTitles {
-  padding: spacing();
-  overflow-x: auto;
+  $indent: 16px;
 
   .title {
     display: block;
