@@ -1,45 +1,42 @@
-{{#malartu-page
-  fullWidth=true
-  title=(if model.consolidation.isRunning 
-    (component "malartu-skeleton-display-text") 
-    model.consolidation.value.name
-  )
-  breadcrumbs=(array 
-    (hash
-      content="Consolidations"
-      onAction=(transition-to "consolidations")
-    )
-  )
-  secondaryActions=(if (not user.account.client)
-    (array
+{{#if isLoading}}
+  {{consolidate/bones}}
+{{else}}
+  {{#malartu-page
+    fullWidth=true
+    title=model.consolidation.value.name
+    breadcrumbs=(array 
       (hash
-        text="Add workspace"
-        icon="circle-plus-outline_minor"
-        onAction=(action "addClient")
-      )
-      (hash
-        text=(if (eq mode "consolidate") "Group metrics" "Consolidate metrics")
-        icon=(if (eq mode "consolidate") "transfer_major_monotone" "column-with-text_major_monotone")
-        onAction=(if (eq mode "consolidate") (action "setMode" "grouping") (action "setMode" "consolidate"))
+        content="Consolidations"
+        onAction=(transition-to "consolidations")
       )
     )
-    (array
-      (hash
-        text=(if (eq mode "consolidate") "Group metrics" "Consolidate metrics")
-        icon=(if (eq mode "consolidate") "transfer_major_monotone" "column-with-text_major_monotone")
-        onAction=(if (eq mode "consolidate") (action "setMode" "grouping") (action "setMode" "consolidate"))
+    secondaryActions=(if (not user.account.client)
+      (array
+        (hash
+          disabled=true
+          icon="circle-plus-outline_minor"
+          onAction=(action "addClient")
+          text="Add workspace"
+        )
+        (hash
+          icon=(if (eq mode "consolidate") "transfer_major_monotone" "column-with-text_major_monotone")
+          onAction=(if (eq mode "consolidate") (action "setMode" "grouping") (action "setMode" "consolidate"))
+          text=(if (eq mode "consolidate") "Group metrics" "Consolidate metrics")
+        )
+      )
+      (array
+        (hash
+          icon=(if (eq mode "consolidate") "transfer_major_monotone" "column-with-text_major_monotone")
+          onAction=(if (eq mode "consolidate") (action "setMode" "grouping") (action "setMode" "consolidate"))
+          text=(if (eq mode "consolidate") "Group metrics" "Consolidate metrics")
+        )
       )
     )
-  )
-}}
-  {{#malartu-layout
-    as |layout|
   }}
-    {{#layout.section}}
-      {{#if isLoading}}
-        {{consolidate/bones}}
-
-      {{else}}
+    {{#malartu-layout
+      as |layout|
+    }}
+      {{#layout.section}}
         {{#malartu-card
           sectioned=true
         }}
@@ -49,17 +46,18 @@
             mode=mode
           }}
         {{/malartu-card}}
-      {{/if}}
-    {{/layout.section}}
-  {{/malartu-layout}}
+      {{/layout.section}}
+    {{/malartu-layout}}
 
-  {{#malartu-footer-help}}
-    Learn more about
-    {{malartu-button
-      text="Consolidations"
-      url='https://help.malartu.co/'
-      external=true
-      plain=true
-    }}
-  {{/malartu-footer-help}}
-{{/malartu-page}}
+    {{#malartu-footer-help}}
+      Learn more about
+      {{malartu-button
+        text="Consolidations"
+        url='https://help.malartu.co/'
+        external=true
+        plain=true
+      }}
+    {{/malartu-footer-help}}
+
+  {{/malartu-page}}
+{{/if}}
