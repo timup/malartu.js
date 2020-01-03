@@ -35,26 +35,24 @@
 
 
           <div class="Malartu-Consolidate__SelectedIndicator" {{action "stopEditing" null bubbles=false}}>
-            {{malartu-button
-              icon=(component
-                "malartu-icon"
-                source="solid-check"
-                color="green"
-              )
+            {{#malartu-button
               plain=true
               size="slim"
             }}
+              A
+            {{/malartu-button}}
           </div>
 
 
           <div class="Malartu-Consolidate__NameAction">
-            {{malartu-button
+            {{#malartu-button
               disabled=showUnmapped
               onClick=(action "clearMetric" customMetric index bubbles=false)
-              icon="circle-cancel_minor"
               plain=true
               size="slim"
             }}
+              X
+            {{/malartu-button}}
           </div>
 
         {{/malartu-stack}}
