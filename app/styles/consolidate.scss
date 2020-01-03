@@ -155,7 +155,10 @@ $indent: 32px;
 }
 
 $breakpoint: 768px;
-$fixed-column-width: rem(235px);
+$fixed-column-width: rem(300px);
+// screens larger than 1408px
+$fixed-column-width-wide: rem(400px);
+$column-width: rem(235px);
 $footer-height: rem(48px);
 
 .Malartu-Consolidate {
@@ -190,19 +193,32 @@ $footer-height: rem(48px);
 
 .Malartu-Consolidate--grouping {
   $fixed-column-width: rem(350px);
+  $fixed-column-width-wide: rem(450px);
 
   .Malartu-Consolidate__ScrollContainer {
-    margin-left: rem($fixed-column-width)
+    margin-left: rem($fixed-column-width);
+
+    @media only screen and (min-width : 1408px) {
+      margin-left: $fixed-column-width-wide;
+    }
   }
 
   .Malartu-Consolidate__Table {
     &::after {
       left: $fixed-column-width;
+
+      @media only screen and (min-width : 1408px) {
+        left: $fixed-column-width-wide;
+      }
     }
   }
 
   .Malartu-Consolidate__Column--fixed {
     width: $fixed-column-width;
+
+    @media only screen and (min-width : 1408px) {
+      width: $fixed-column-width-wide;
+    }
   }
 
   .Malartu-Consolidate__GroupingCheckbox {
@@ -217,8 +233,12 @@ $footer-height: rem(48px);
 
 .Malartu-Consolidate__ScrollContainer {
   overflow-x: auto;
-  margin-left: rem(235px);
+  margin-left: $fixed-column-width;
   -webkit-overflow-scrolling: touch;
+
+  @media only screen and (min-width : 1408px) {
+    margin-left: $fixed-column-width-wide;
+  }
 }
 
 .Malartu-Consolidate__Table {
@@ -239,13 +259,17 @@ $footer-height: rem(48px);
       rgba(color('black'), 0.12),
       rgba(color('black'), 0)
     );
+
+    @media only screen and (min-width : 1408px) {
+      left: $fixed-column-width-wide;
+    }
   }
 }
 
 .Malartu-Consolidate__Column {
   flex: 1;
   margin-bottom: $footer-height;
-  min-width: $fixed-column-width;
+  min-width: $column-width;
   text-align: left;
   transition: background-color 0.2s ease-in-out;
   vertical-align: top;
@@ -259,6 +283,10 @@ $footer-height: rem(48px);
   width: $fixed-column-width;
   white-space: unset;
   backface-visibility: hidden;
+
+  @media only screen and (min-width : 1408px) {
+    width: $fixed-column-width-wide;
+  }
 }
 
 .Malartu-UnmappedMetrics__Content {

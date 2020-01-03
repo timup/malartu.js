@@ -17,6 +17,18 @@
         icon="circle-plus-outline_minor"
         onAction=(action "addClient")
       )
+      (hash
+        text=(if (eq mode "consolidate") "Group metrics" "Consolidate metrics")
+        icon=(if (eq mode "consolidate") "transfer_major_monotone" "column-with-text_major_monotone")
+        onAction=(if (eq mode "consolidate") (action "setMode" "grouping") (action "setMode" "consolidate"))
+      )
+    )
+    (array
+      (hash
+        text=(if (eq mode "consolidate") "Group metrics" "Consolidate metrics")
+        icon=(if (eq mode "consolidate") "transfer_major_monotone" "column-with-text_major_monotone")
+        onAction=(if (eq mode "consolidate") (action "setMode" "grouping") (action "setMode" "consolidate"))
+      )
     )
   )
 }}
