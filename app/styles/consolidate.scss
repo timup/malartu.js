@@ -287,6 +287,7 @@ $footer-height: rem(48px);
 .Malartu-Consolidate__SelectedIndicator {
   height: 44px;
   line-height: 44px;
+  visibility: hidden;
 }
 
 .Malartu-Consolidate__Metric {
@@ -307,6 +308,10 @@ $footer-height: rem(48px);
   }
 
   .Malartu-Consolidate__NameAction {
+    visibility: visible;
+  }
+
+  .Malartu-Consolidate__SelectedIndicator {
     visibility: visible;
   }
 }

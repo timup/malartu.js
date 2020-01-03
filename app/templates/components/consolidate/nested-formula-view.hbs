@@ -9,7 +9,12 @@
       onclick={{if (not showUnmapped) (action "editMetricFor" customMetric)}} 
       class="metric Malartu-Consolidate__Metric {{if (and (eq editingCustomMetric.id customMetric.id) editingClient) 'Malartu-Consolidate__Metric--selected'}}" 
     >
-      <div class="name" id="formula{{client.id}}m{{metric.id}}" data-name={{consolidate-helper formula=customMetric.formula index=index}} data-id={{consolidate-helper formula=customMetric.formula index=index return="id"}}>
+      <div 
+        class="name" 
+        id="formula{{client.id}}m{{metric.id}}" 
+        data-name={{consolidate-helper formula=customMetric.formula index=index}} 
+        data-id={{consolidate-helper formula=customMetric.formula index=index return="id"}}
+      >
         {{#malartu-stack
           alignment="center"
           spacing="tight"
@@ -28,19 +33,19 @@
             </div>
           {{/stack.item}}
 
-          {{#if (and (eq editingCustomMetric.id customMetric.id) editingClient)}}
-            <div class="Malartu-Consolidate__SelectedIndicator" {{action "stopEditing" null bubbles=false}}>
-              {{malartu-button
-                icon=(component
-                  "malartu-icon"
-                  source="solid-check"
-                  color="green"
-                )
-                plain=true
-                size="slim"
-              }}
-            </div>
-          {{/if}}
+
+          <div class="Malartu-Consolidate__SelectedIndicator" {{action "stopEditing" null bubbles=false}}>
+            {{malartu-button
+              icon=(component
+                "malartu-icon"
+                source="solid-check"
+                color="green"
+              )
+              plain=true
+              size="slim"
+            }}
+          </div>
+
 
           <div class="Malartu-Consolidate__NameAction">
             {{malartu-button

@@ -1,9 +1,8 @@
-import Component from '@ember/component';
-import { computed } from '@ember/object';
-import { inject as service } from '@ember/service';
+import Component from "@ember/component";
+import { computed } from "@ember/object";
+import { inject as service } from "@ember/service";
 
 export default Component.extend({
-
   user: service(),
 
   tagName: "",
@@ -24,8 +23,8 @@ export default Component.extend({
       this.editMetricFor(metric);
     },
 
-    stopEditing: function() { 
-      this.stopEditing(); 
-    },
+    stopEditing: function() {
+      this.stopEditing();
+    }
   }
 });
