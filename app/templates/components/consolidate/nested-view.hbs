@@ -55,17 +55,20 @@
 
       {{#if (eq mode "grouping")}}
         <div class="ordering">
-          {{#if (gt currentIndex 0)}}
-            {{malartu-button
-              icon=(component
-                "fa-icon"
-                "caret-up"
-              )
-              plain=true
-              onClick=(action "sendMoveUp" customMetric currentIndex)
-              size="slim"
-            }}
-          {{/if}}
+          {{!-- {{#if (gt currentIndex 0)}} --}}
+          
+          {{malartu-button
+            disabled=(not (gt currentIndex 0))
+            icon=(component
+              "fa-icon"
+              "caret-up"
+            )
+            plain=true
+            onClick=(action "sendMoveUp" customMetric currentIndex)
+            size="slim"
+          }}
+        
+          {{!-- {{/if}} --}}
 
           {{malartu-button
             icon=(component
