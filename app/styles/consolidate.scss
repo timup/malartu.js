@@ -134,6 +134,8 @@ $breakpoint: 768px;
 $fixed-column-width: rem(300px);
 // screens larger than 1408px
 $fixed-column-width-wide: rem(400px);
+// screens larger than 1800px
+$fixed-column-width-extraWide: rem(500px);
 $column-width: rem(235px);
 $footer-height: rem(48px);
 
@@ -170,12 +172,17 @@ $footer-height: rem(48px);
 .Malartu-Consolidate--grouping {
   $fixed-column-width: rem(350px);
   $fixed-column-width-wide: rem(450px);
+  $fixed-column-width-extraWide: rem(550px);
 
   .Malartu-Consolidate__ScrollContainer {
     margin-left: rem($fixed-column-width);
 
     @media only screen and (min-width : 1408px) {
       margin-left: $fixed-column-width-wide;
+    }
+
+    @media only screen and (min-width : 1800px) {
+      margin-left: $fixed-column-width-extraWide;
     }
   }
 
@@ -186,6 +193,10 @@ $footer-height: rem(48px);
       @media only screen and (min-width : 1408px) {
         left: $fixed-column-width-wide;
       }
+
+      @media only screen and (min-width : 1800px) {
+        left: $fixed-column-width-extraWide;
+      }
     }
   }
 
@@ -194,6 +205,10 @@ $footer-height: rem(48px);
 
     @media only screen and (min-width : 1408px) {
       width: $fixed-column-width-wide;
+    }
+
+    @media only screen and (min-width : 1800px) {
+      width: $fixed-column-width-extraWide;
     }
   }
 
@@ -214,6 +229,10 @@ $footer-height: rem(48px);
 
   @media only screen and (min-width : 1408px) {
     margin-left: $fixed-column-width-wide;
+  }
+
+  @media only screen and (min-width : 1800px) {
+    margin-left: $fixed-column-width-extraWide;
   }
 }
 
@@ -239,6 +258,10 @@ $footer-height: rem(48px);
     @media only screen and (min-width : 1408px) {
       left: $fixed-column-width-wide;
     }
+
+    @media only screen and (min-width : 1800px) {
+      left: $fixed-column-width-extraWide;
+    }
   }
 }
 
@@ -262,6 +285,10 @@ $footer-height: rem(48px);
 
   @media only screen and (min-width : 1408px) {
     width: $fixed-column-width-wide;
+  }
+
+  @media only screen and (min-width : 1800px) {
+    width: $fixed-column-width-extraWide;
   }
 }
 
