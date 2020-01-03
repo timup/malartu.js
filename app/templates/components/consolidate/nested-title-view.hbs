@@ -1,15 +1,23 @@
 {{#if (and (not seletedInEditing) (eq metric.type "custom"))}}
-  <a href="#" class="title indent{{indent}}" {{action "moveTo" customMetric}}>
-    {{metric.name}}
-  </a>
-  {{#each customMetric.formula as |metric|}}
-    {{consolidate/nested-title-view
-      customMetrics=customMetrics
-      metric=metric
-      mode=mode
-      indent=(math-helper indent 1)
-      editing=editing
-      moveTo=(action "moveTo")
-    }}
-  {{/each}}
+  <li class="Malartu-OptionList-Option">
+    <button
+      type="button"
+      class="Malartu-OptionList-Option__SingleSelectOption title indent{{indent}}"
+      onclick={{action "moveTo" customMetric popover}}
+    >
+      {{metric.name}}
+    </button>
+  </li>
+   
+    {{#each customMetric.formula as |metric|}}
+      {{consolidate/nested-title-view
+        customMetrics=customMetrics
+        metric=metric
+        mode=mode
+        indent=(math-helper indent 1)
+        editing=editing
+        moveTo=(action "moveTo")
+        popover=popover
+      }}
+    {{/each}}
 {{/if}}

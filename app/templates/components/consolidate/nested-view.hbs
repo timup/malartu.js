@@ -55,8 +55,6 @@
 
       {{#if (eq mode "grouping")}}
         <div class="ordering">
-          {{!-- {{#if (gt currentIndex 0)}} --}}
-          
           {{malartu-button
             disabled=(not (gt currentIndex 0))
             icon=(component
@@ -67,8 +65,6 @@
             onClick=(action "sendMoveUp" customMetric currentIndex)
             size="slim"
           }}
-        
-          {{!-- {{/if}} --}}
 
           {{malartu-button
             icon=(component

@@ -351,13 +351,15 @@ export default Component.extend(
         };
         this.create(customMetric);
       },
+
       forClient: function(client) {
         this.set("editingClient", client);
         this.get("spacer").setHeight();
       },
+
       // Move Editing metrics into metric
       // metric - can be null for top level
-      moveTo: function(metric) {
+      moveTo: function(metric, popover) {
         // Remove any mappings to it.
         if (metric) {
           set(
@@ -377,7 +379,10 @@ export default Component.extend(
         );
         this.set("reloadSort", this.get("random").hex(10));
         this.set("editing", []);
+
+        popover.close();
       },
+
       moveDown: function(metric) {
         this.get("grouping").moveDown(
           metric,
