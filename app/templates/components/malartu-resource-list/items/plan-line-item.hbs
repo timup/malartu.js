@@ -6,25 +6,25 @@
   <div class="Malartu-ResourceList-Item__Content">
     {{#malartu-stack distribution="equalSpacing"}}
       {{#malartu-text-container}}
-        {{#malartu-stack 
+        {{#malartu-stack
           alignment="baseline"
           wrap=false
           as |stack|
         }}
           {{malartu-text-style variation="strong" text=(concat item.count " x")}}
           {{#stack.item}}
-            {{malartu-text-style variation="strong" text=(concat costKey " Plan")}}
+            {{malartu-text-style variation="strong" text=costKey}}
             {{#malartu-caption}}
-              Your Price: ${{priceInDollars}}/mo billed monthly
+              Your Price:${{math-helper item.units item.count operator="/"}}/mo billed monthly
             {{/malartu-caption}}
           {{/stack.item}}
         {{/malartu-stack}}
 
-        
+
       {{/malartu-text-container}}
       {{#malartu-text-container}}
         {{#malartu-text-style variation="strong"}}
-          ${{math-helper priceInDollars item.count operator="*"}}
+          ${{item.units}}
         {{/malartu-text-style}}
       {{/malartu-text-container}}
     {{/malartu-stack}}

@@ -54,12 +54,13 @@ export default Component.extend({
     return this.schedule && ["freshbooks"].includes(this.schedule.integration);
   }),
   fetchSchedule: function() {
+    var params = "";
+    if(this.connected) { params = "&connected=true"}
     this.get("ajax")
-      .request("/i2/schedules/" + this.get("integration") + this.filterParam())
+      .request("/i2/schedules/" + this.get("integration") + this.filterParam() + params)
       .then(
         resp => {
           this.set("schedule", resp.schedule);
-          this.set("limited", resp.limited);
           this.set("loading", false);
         },
         () => {}
@@ -70,22 +71,19 @@ export default Component.extend({
       window.location = this.schedule.authentication_url;
     },
     deactivate: function() {
-      if (!confirm("Are you sure?")) {
-        return true;
-      } else {
-        this.get("ajax")
-          .delete(
-            "/i2/schedules/" + this.get("integration") + this.filterParam()
-          )
-          .then(
-            resp => {
-              this.set("schedule", resp.schedule);
-              this.fetchSchedule();
-              this.set("showSharedFrom", false);
-            },
-            () => {}
-          );
-      }
+      this.get("ajax")
+        .delete(
+          "/i2/schedules/" + this.get("integration") + this.filterParam()
+        )
+        .then(
+          resp => {
+            this.set("schedule", resp.schedule);
+            this.fetchSchedule();
+            this.set("showSharedFrom", false);
+            this.set("deactivating", false);
+          },
+          () => {}
+        );
     },
     goToTemplates: function() {
       this.router.transitionTo("templates", {queryParams: {query: this.schedule.name}});
@@ -118,6 +116,22 @@ export default Component.extend({
           this.toast.toast({response: e});
         });
       }
+    },
+    toggleActivate() {
+      if(!this.activating){
+        if(this.schedule.integration == "shopify") {
+          this.set("getInfo", true);
+        }else if(this.schedule.integration == "mindbody") {
+          this.set("getMindbodyCredentials", true);
+        }else{
+          this.set("activating", !this.activating);
+        }
+      }else{
+        this.set("activating", !this.activating);
+      }
+    },
+    toggleDeActivate() {
+      this.set("deactivating", !this.deactivating);
     },
     toggleShares() {
       this.set("showShares", !this.showShares);
@@ -180,14 +194,8 @@ export default Component.extend({
       if(this.schedule.integration == "shopify") {
         var shop = document.getElementById('shopifyShopName');
         if(shop && shop.value && shop.value.length > 0) {
-          this.get("ajax")
-            .request("/i2/schedules/" + this.get("integration") + this.filterParam("shop::"+shop.value))
-            .then(
-              resp => {
-                window.location = resp.schedule.authentication_url;
-              },
-              () => {}
-            );
+          this.set("activating", "shop::"+shop.value);
+          this.set("getInfo", false);
         }else{
           this.get('toast').toast({message: "Please enter your Shopify shop name"});
         }
@@ -200,15 +208,8 @@ export default Component.extend({
           siteid && siteid.value && siteid.value.length > 0
         ) {
           var extras = "username::"+username.value+",password::"+btoa(password.value)+",siteid::"+siteid.value;
-
-          this.get("ajax")
-            .request("/i2/schedules/" + this.get("integration") + this.filterParam(extras))
-            .then(
-              resp => {
-                window.location = resp.schedule.authentication_url;
-              },
-              () => {}
-            );
+          this.set("activating", extras);
+          this.set("getMindbodyCredentials", false);
         }else{
           this.get('toast').toast({message: "Please enter your MINDBODY username and password"});
         }
@@ -218,20 +219,23 @@ export default Component.extend({
     // Display a modal (if applicable) for information needed before Authentication
     //   or reloads the schedule when authentication_url is not present ie on disconnect
     getAuthInfoOrReload() {
-      if(this.schedule.integration == "shopify") {
-        this.set("getInfo", true);
-      }else if(this.schedule.integration == "mindbody") {
-        this.set("getMindbodyCredentials", true);
-      }else{
+      if(this.activating){
+        var extras = this.activating;
+        if(extras == true) { extras = ""; }
         // reload when authentication_url is missing
+        this.set("loadingActivation", true);
         this.get("ajax")
-          .request("/i2/schedules/" + this.get("integration") + this.filterParam())
+          .request("/i2/schedules/" + this.integration + this.filterParam(extras) +"&authenticate=true")
           .then(
             resp => {
               window.location = resp.schedule.authentication_url;
             },
-            () => {}
+            () => {
+              this.set("loadingActivation", false);
+            }
           );
+      }else{
+        this.send("toggleActivate");
       }
     },
 

@@ -13,7 +13,6 @@
           <tr>
             <th>Icon </th>
             <th>Name </th>
-            <th>Plan </th>
             <th>Status </th>
             <th>Integrations</th>
             <th>Trial</th>
@@ -32,9 +31,8 @@
                   <input type="file" style="display:none" id="logo{{client.id}}" onchange={{action (action "uploadLogo" client) value="target"}}>
                 </td>
                 <td>{{client.name}}</td>
-                <td>{{client.plan.name}}</td>
                 <td>{{if client.active "Active" "Deactivated"}}</td>
-                <td class="{{if (gte client.integrations client.limits.integrations) "in-orange"}}">{{client.integrations}} / {{client.limits.integrations}}</td>
+                <td class="{{if (gte client.integrations client.limits.integrations) "in-orange"}}">{{client.integrations}}</td>
                 <td>{{if client.trial_end_at (concat "Ends: " (time-helper client.trial_end_at)) "N/A"}}</td>
                 <td><a href="#" {{action "showSettings" client}}>{{fa-icon "ellipsis-h" class="in-gray"}}</a></td>
               </tr>
@@ -109,15 +107,6 @@
           <option value=0 selected={{eq viewSettingFor.week 0}}>Monday to Sunday</option>
           <option value=1 selected={{eq viewSettingFor.week 1}}>Sunday to Saturday</option>
           <option value=2 selected={{eq viewSettingFor.week 2}}>Saturday to Friday</option>
-        </select>
-      </div>
-
-      <div>
-        Plan:
-        <select class="malartu-input thin w150" name="timezone" onchange={{action (action "updateClient" viewSettingFor.id "plan_id") value="target.value"}}>
-          {{#each plans as |plan|}}
-            <option value="{{plan.id}}" selected={{eq viewSettingFor.plan_id plan.id}}>{{plan.name}} - ${{math-helper plan.price 100 operator="/"}}</option>
-          {{/each}}
         </select>
       </div>
 

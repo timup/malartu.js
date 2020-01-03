@@ -33,39 +33,9 @@
       {{#if model.customer.sales}}
         Malartu Rep: {{model.customer.sales.email}}
         {{#if (eq model.customer.sales.email user.user.email)}}
-          <!-- Customer Clients -->
-          {{#if (or model.customer.plan.client model.customer.plan.consolidate)}}
-            <div class="mtop">
-              <button class="mbtn green" {{action "showPlans"}}>Show Client Plans</button>
-
-              {{#if showingPlans}}
-                <div class="modalBackground" {{action "showPlans"}}></div>
-                <div class="modal">
-                  <h4>Client Plans</h4>
-                  {{#each malartuPlans as |plan i|}}
-                    <div class="plan {{if plan.plan "active"}}">
-                      <h5>{{plan.name}}</h5>
-                      <div>
-                        {{#if plan.plan}}
-                          Price (in cents)
-                          <input type="number" class="malarut-input" name="" value="{{plan.plan.price}}" id="updatePrice{{i}}" {{action "updatePlan" i on="change"}}>
-                          Trial Length
-                          <input type="number" class="malarut-input" name="" value="{{plan.plan.trial}}" id="updateTrial{{i}}" {{action "updatePlan" i on="change"}}>
-                          <button {{action "removePlan" plan.plan.id i}}>Remove</button>
-                        {{else}}
-                          Price (in cents)
-                          <input type="number" class="malarut-input" name="" value="{{plan.price}}" id="createPrice{{i}}">
-                          Trial Length
-                          <input type="number" class="malarut-input" name="" value="{{plan.trial}}" id="createTrial{{i}}">
-                          <button type="submit" {{action "createPlan" i}}>Activate</button>
-                        {{/if}}
-                      </div>
-                    </div>
-                  {{/each}}
-                </div>
-              {{/if}}
-            </div>
-          {{/if}} <!-- Customer Clients -->
+          <div>
+            Support Fee: ${{input type="number" value=model.customer.support_fee class="malartu-input" change=(action "updateFee")}} (no decimals)
+          </div>
         {{/if}}
       {{else}}
         <button class="mbtn green" {{action "claimCustomer"}}>Claim as Account Support Owner</button>

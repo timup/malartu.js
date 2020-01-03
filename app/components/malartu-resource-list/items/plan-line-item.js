@@ -8,10 +8,6 @@ export default Component.extend({
   item: null,
   itemId: null,
 
-  priceInDollars: computed("item.price", function() {
-    return this.item.price / 100;
-  }),
-
   costKey: computed("item.description", function() {
     return this.item.description
       .replace("Monthly cost for ", "")

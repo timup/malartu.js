@@ -12,22 +12,7 @@ export default Component.extend({
   allowInviteToggle: true,
   showPaidWarning: true,
   didInsertElement: function() {
-    this.get("ajax").request("/i2/client/plans").then((response) => {
-      var plans = response.plans;
-      if(!this.allowFree) {
-        plans = response.plans.filter(function(p) {
-          return p.price > 0;
-        });
-      }
-      this.set("planID", plans[0].id);
-      this.set("plans", plans);
-      this.set("freePlan", response.plans.filter(function(p) {
-        return p.price == 0;
-      })[0]);
-      this.set("clientReady", false);
-      this.set("newClients", [{}]);
-    }, ()=> {
-    });
+    this.set("newClients", [{}]);
   },
   trialDays: computed("plans", "planID", function() {
     if(this.get("plans") && this.get("plans").length > 0){
@@ -84,7 +69,6 @@ export default Component.extend({
           };
           data = {
             name: client.name,
-            plan_id: this.freePlan.id,
           };
           if(client.email && client.name && client.integration){
             this.set("latest", i);
@@ -95,7 +79,6 @@ export default Component.extend({
       }else if(trial && this.get("trialDays")) {
         data = {
           name: document.getElementById("newClientName").value,
-          plan_id: this.get("planID"),
         };
         data.trial = Number(trial.value);
         if(data.trial > this.get("trialDays")){
@@ -113,7 +96,6 @@ export default Component.extend({
       }else{
         data = {
           name: document.getElementById("newClientName").value,
-          plan_id: this.get("planID"),
         };
         this.get("ajax").post("/i2/clients", data).then((response) => {
           this.set("allowed", true);
@@ -127,8 +109,5 @@ export default Component.extend({
     close() {
       this.onClose();
     },
-    updateSelected: function (planID) {
-      this.set("planID", Number(planID));
-    }
   },
 });

@@ -9,29 +9,13 @@
     (hash
       text="Deactivate"
       disabled=(not-eq schedule.ownership.type "owned")
-      onAction=(action "deactivate")
+      onAction=(action "toggleDeActivate")
     )
-    (if limited
-      (hash
-        text=(concat "Activate " schedule.name)
-        disabled=(not-eq schedule.ownership.type "owned")
-        external=true
-        onAction=(action "upgradeModal")
-      )
-      (if schedule.authentication_url
-        (hash
-          text=(concat "Activate " schedule.name)
-          disabled=(not-eq schedule.ownership.type "owned")
-          external=true
-          onAction=(action "activate")
-        )
-        (hash
-          text=(concat "Activate " schedule.name)
-          disabled=(not-eq schedule.ownership.type "owned")
-          external=true
-          onAction=(action "getAuthInfoOrReload")
-        )
-      )
+    (hash
+      text=(concat "Activate " schedule.name)
+      disabled=(not-eq schedule.ownership.type "owned")
+      external=true
+      onAction=(action "toggleActivate")
     )
   )
   secondaryActions=(array
@@ -324,5 +308,52 @@
     {{#malartu-text-container}}
       This integration is shared from {{schedule.ownership.customer.name}}
     {{/malartu-text-container}}
+  {{/modal.section}}
+{{/malartu-modal}}
+
+{{#malartu-modal
+  open=activating
+  title=(concat "Activate " schedule.name)
+  onClose=(action "toggleActivate")
+  primaryAction=(hash
+    text=(if loadingActivation "Loading" "Confirm")
+    disabled=loadingActivation
+    onAction=(action "getAuthInfoOrReload")
+  )
+  secondaryActions=(array
+    (hash
+      destructive=true
+      text="Close"
+      onAction=(action "toggleActivate")
+    )
+  )
+    as |modal|
+  }}
+  {{#modal.section subdued=true}}
+    Activating {{schedule.name}} will add <b>${{schedule.units}}</b> to your monthly cost
+  {{/modal.section}}
+{{/malartu-modal}}
+
+
+{{#malartu-modal
+  open=deactivating
+  title=(concat "Deactivate " schedule.name)
+  onClose=(action "toggleDeActivate")
+  primaryAction=(hash
+    text="Deactivate"
+    destructive=true
+    onAction=(action "deactivate")
+  )
+  secondaryActions=(array
+    (hash
+      destructive=true
+      text="Close"
+      onAction=(action "toggleDeActivate")
+    )
+  )
+    as |modal|
+  }}
+  {{#modal.section subdued=true}}
+    Deactivating {{schedule.name}} will remove a monthly cost of <b>${{schedule.units}}</b>
   {{/modal.section}}
 {{/malartu-modal}}

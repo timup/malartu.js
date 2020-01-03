@@ -49,21 +49,16 @@
     {{#modal.section}}
       <h4>Workspace Details</h4>
       <input class="malartu-input" id="newClientName" placeholder="Client Name">
-      <select class="malartu-input" id="newClientPlan" onchange={{action "updateSelected" value="target.value"}} disabled={{lte plans.length 1}}>
-        {{#each plans as |plan|}}
-          <option value="{{plan.id}}">{{plan.name}} - $ {{math-helper plan.price 100 operator="/"}}</option>
-        {{/each}}
-      </select>
-      {{#if (gt trialDays 0)}}
+      <!-- {{#if (gt trialDays 0)}}
         Trial for <input type="number" class="malartu-input" id="trialDays" value="{{trialDays}}"> days
-      {{/if}}
+      {{/if}} -->
     {{/modal.section}}
     {{#if showPaidWarning}}
       {{#modal.section subdued=true}}
         {{#malartu-banner
           status="info"
         }}
-          This will add a paid workspace to your organization. To grant user
+          This will add a workspace to your organization. To grant user
            access to this workspace will also require access to your admin
            organization. If you intend to work with data from a business
            you do not own, we highly recommend creating a new organization.

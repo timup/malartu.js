@@ -40,7 +40,7 @@ export default Controller.extend({
   actions: {
     createCustomer() {
       var data = {
-        plan: "Essential",
+        plan: "Base",
         customer: document.getElementById('orgName').value
       };
 
