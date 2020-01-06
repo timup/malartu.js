@@ -79,7 +79,7 @@
             {{/if}}
 
             {{!Schedule Invite Pending}}
-            {{#if (gt pendingScheduleInvites.value.length 0)}}
+            {{#if (and (view-helper 'admin' user.account.view) (gt pendingScheduleInvites.value.length 0))}}
               {{#each pendingScheduleInvites.value as |invite|}}
                 {{#layout.section fullWidth=true }}
                   {{#malartu-banner

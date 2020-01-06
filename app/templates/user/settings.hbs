@@ -4,43 +4,64 @@
 }}
   {{#malartu-layout as |layout|}}
     {{#layout.section fullWidth=true}}
-    <div class="containerElement userSettings">
-      <div class="top" style="background-color: {{{user.theme.html.primary}}}">Settings</div>
-      <div class="body padded">
-        <div class="">
-          <div class="logo">
-            <img src="{{user.user.logo}}" onerror="this.src='https://s3.amazonaws.com/public.malartu.co/Malartu-U.png'">
-            <button type="button" class="mbtn white" {{action "chooseFile"}}>Upload</button>
-            <input type="file" style="display:none" id="logo" onchange={{action "upload" value="target"}}>
-          </div>
-          <div class="fields">
-            <input type="text" name="first_name" value="{{user.user.first_name}}" onchange={{action (action "updateField" "first_name") value="target.value"}} class="malartu-input" placeholder="First Name">
-            <input type="text" name="last_name" value="{{user.user.last_name}}" onchange={{action (action "updateField" "last_name") value="target.value"}} class="malartu-input" placeholder="Last Name">
+      {{#malartu-card
+        title="Settings"
+        headerActions=(array
+          (hash
+            text="Change Password"
+            onAction=(action "toggleChangingPassword")
+          )
+        )
+        as |card|}}
+        {{#card.section}}
+          <div class="userSettings">
+            <div class="logo">
+              <img src="{{user.user.logo}}" onerror="this.src='https://s3.amazonaws.com/public.malartu.co/Malartu-U.png'">
+              <button type="button" class="mbtn white" {{action "chooseFile"}}>Upload</button>
+              <input type="file" style="display:none" id="logo" onchange={{action "upload" value="target"}}>
+            </div>
+            <div class="fields">
+              <input type="text" name="first_name" value="{{user.user.first_name}}" onchange={{action (action "updateField" "first_name") value="target.value"}} class="malartu-input" placeholder="First Name">
+              <input type="text" name="last_name" value="{{user.user.last_name}}" onchange={{action (action "updateField" "last_name") value="target.value"}} class="malartu-input" placeholder="Last Name">
 
-            <div class="options">
-              {{#if user.user}}
-                <div class="checkbox">
-                  <input type="checkbox" name="email_on_notification" checked={{user.user.email_on_notification}} {{action "updateField" "email_on_notification" (not user.user.email_on_notification)}}>
-                  <label for="email_on_notification" {{action "updateField" "email_on_notification" (not user.user.email_on_notification)}}>Email on Notfications</label>
-                </div>
-              {{/if}}
+              <div class="options">
+                {{#if user.user}}
+                  {{malartu-checkbox
+                    checked=user.user.email_on_notification
+                    label="Email on Notfications"
+                    onChange=(action "updateField" "email_on_notification" (not user.user.email_on_notification))}}
+                {{/if}}
+              </div>
             </div>
           </div>
-        </div>
-
-        {{#if changingPassword}}
-          {{malartu-heading text="Update your password" tagName="h5"}}
-          <input type="password" value="" placeholder="New Password" id="password" class="malartu-input">
-          <input type="password" value="" placeholder="New Password Confirmation" id="password_confirmation" class="malartu-input"><br><br>
-          <div>
-            <input type="password" value="" placeholder="Current Password" id="existing_password" class="malartu-input">
-            <button type="button" {{action "updatePassword"}} class="mbtn lg" style="background-color: {{{user.theme.html.primary}}}">Change</button>
-          </div>
-        {{else}}
-          <a href="#" {{action "toggleChangingPassword"}}>Change Password</a>
-        {{/if}}
-      </div>
-    </div>
+        {{/card.section}}
+      {{/malartu-card}}
     {{/layout.section}}
   {{/malartu-layout}}
 {{/malartu-page}}
+
+{{#malartu-modal
+  sectioned=true
+  title="Update Malartu Account Password"
+  onClose=(action "toggleChangingPassword")
+  primaryAction=(hash
+    text="Update"
+    onAction=(action "updatePassword")
+  )
+  secondaryActions=(array
+    text="Close"
+    onAction=(action "toggleChangingPassword")
+  )
+  open=changingPassword
+  as |modal|
+}}
+  {{#modal.section}}
+    <label for="password">Enter your new password</label><br>
+    <input type="password" value="" placeholder="New Password" id="password" class="malartu-input">
+    <input type="password" value="" placeholder="New Password Confirmation" id="password_confirmation" class="malartu-input"><br><br>
+  {{/modal.section}}
+  {{#modal.section}}
+      <label for="existing_password">Enter your current password</label><br>
+      <input type="password" value="" placeholder="Current Password" id="existing_password" class="malartu-input">
+  {{/modal.section}}
+{{/malartu-modal}}

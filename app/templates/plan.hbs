@@ -7,27 +7,29 @@
     {{#layout.section}}
       {{#malartu-card
         sectioned=false
-        title="Plan summary"
+        title="Organization summary"
+
         as |card|
       }}
-        {{#card.section 
+        {{#card.section
+          title=(if user.customer.plan.client "Workspace Plans")
           fullWidth=true
         }}
           {{malartu-resource-list
-            items=model.costs
+            items=presentCosts
             itemComponent="malartu-resource-list/items/plan-line-item"
           }}
         {{/card.section}}
 
         {{#card.section}}
           {{#malartu-text-container}}
-            {{#malartu-stack 
-              alignment="center" 
+            {{#malartu-stack
+              alignment="center"
               distribution="trailing"
               as |stack|
             }}
               {{#stack.item}}
-                Amount due today: 
+                Amount due today:
               {{/stack.item}}
               {{#malartu-text-style variation="strong"}}
                 ${{math-helper model.today 100 operator="/"}}
@@ -46,4 +48,14 @@
       }}
     {{/layout.section}}
   {{/malartu-layout}}
+
+  {{#malartu-footer-help}}
+    Learn about organizations and workspaces in the
+    {{malartu-button
+      text="help center"
+      url='https://help.malartu.co/knowledge/what-are-organizations-and-workspaces'
+      external=true
+      plain=true
+    }}
+  {{/malartu-footer-help}}
 {{/malartu-page}}
