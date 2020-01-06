@@ -42,18 +42,21 @@
     data-malartu-header-cell="true"
   >
     {{#malartu-stack
-      vertical=true
       alignment="center"
       spacing="tight"
       as |stack|
     }}
       {{#stack.item}}
         {{#if schedule}}
-          {{malartu-thumbnail
-            name=(concat schedule.integration.name " thumbnail")
-            size="small"
-            source=(asset-helper integration=schedule.integration)
+          {{#malartu-link
+            onClick=(action "transitionToClientSchedule" client schedule.integration)
           }}
+            {{malartu-thumbnail
+              name=(concat schedule.integration.name " thumbnail")
+              size="small"
+              source=(asset-helper integration=schedule.integration)
+            }}
+          {{/malartu-link}}
         {{else}}
           {{malartu-button
             text="Add schedule"
@@ -64,7 +67,12 @@
         {{/if}}
       {{/stack.item}}
       {{#malartu-text-container}}
-        {{client.name}}
+        {{#malartu-link
+          monochrome=true
+          onClick=(action "switchAndGoto" client "schedules")
+        }}
+          {{client.name}}
+        {{/malartu-link}}
       {{/malartu-text-container}}
     {{/malartu-stack}}
   </div>
