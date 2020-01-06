@@ -115,7 +115,7 @@ $indent: 32px;
     }
 
     .ordering {
-      margin-top: 12px;
+      margin-top: 6px;
     }
   }
 
@@ -124,6 +124,10 @@ $indent: 32px;
       .metric {
         .name {
           padding: spacing(tight) spacing() spacing(tight) 1px;
+        }
+
+        .Malartu-Consolidate__EditingIndicator {
+          display: none;
         }
       }
     }
@@ -306,7 +310,7 @@ $footer-height: rem(48px);
 
 .Malartu-Consolidate__EditingIndicator {
   position: absolute;
-  left: 16px;
+  left: -6px;
   top: 16px;
   visibility: hidden;
 }
