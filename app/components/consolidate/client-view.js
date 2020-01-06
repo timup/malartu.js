@@ -165,7 +165,7 @@ export default Component.extend({
       var clientView = this;
       clientView
         .get("toast")
-        .toast({ message: "Switching to client " + client.name });
+        .toast({ message: "Switching to " + client.name });
       later(function() {
         clientView.user.setAccountFilter("client_id=" + client.id);
         clientView.router.transitionTo(path);
@@ -180,6 +180,14 @@ export default Component.extend({
 
     stopUnmapped: function() {
       this.set("showUnmapped", false);
+    },
+
+    transitionToClientSchedule(client, integration) {
+      this.get("toast").toast({
+        message: "Switching to " + client.name
+      });
+      this.get("user").setAccountFilter("client_id=" + client.id);
+      this.get("router").transitionTo("schedules/show", integration);
     },
 
     toggleUnmappedMetrics: function() {
