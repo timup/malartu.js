@@ -31,40 +31,13 @@ export default Controller.extend({
       }, ()=> {
       });
     },
-    createPlan: function (index) {
-      var plan = this.get("malartuPlans")[index];
-      var price = document.getElementById("createPrice"+index).value;
-      var trial = document.getElementById("createTrial"+index).value;
-      var data = {
-        plan: {
-          price: price,
-          trial: trial,
-          name: plan.name
-        }
-      };
-      this.get("ajax").post("/i2/admin/customers/"+this.get("model.customer.id")+"/plans", data).then((response) => {
-        set(plan, "plan", response.plan);
+    updateFee() {
+      var data = { customer: { support_fee: Number(this.model.customer.support_fee) } };
+      this.get("ajax").put("/i2/admin/customers/"+this.model.customer.id, data).then(() => {
+        this.toast.toast({message: "Saved"});
+        window.location.reload();
       }, ()=> {
       });
-    },
-    updatePlan: function (index) {
-      var plan = this.get("malartuPlans")[index];
-      var price = document.getElementById("updatePrice"+index).value;
-      var trial = document.getElementById("updateTrial"+index).value;
-      var data = { plan: { price: price, trial: trial } };
-      this.get("ajax").put("/i2/admin/customers/"+this.get("model.customer.id")+"/plans/"+plan.plan.id, data).then((response) => {
-        set(plan, "plan", response.plan);
-      }, ()=> {
-      });
-    },
-    removePlan: function(id, index) {
-      if(!confirm('Are you sure?')) { return true; } else{
-        var plan = this.get("malartuPlans")[index];
-        this.get("ajax").delete("/i2/admin/customers/"+this.get("model.customer.id")+"/plans/"+id).then(() => {
-          set(plan, "plan", null);
-        }, ()=> {
-        });
-      }
     },
     claimCustomer: function() {
       this.get("ajax").post("/i2/admin/customers/"+this.get("model.customer.id")+"/claim").then((r) => {

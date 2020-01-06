@@ -37,23 +37,15 @@
             {{/if}}
 
             {{! Upgrade banner}}
-            {{#if (and limited (not-eq user.account.plan.name "Base"))}}
+            {{#if (and connectedSchedules.isFinished (eq connectedSchedules.value.length 1))}}
               {{#layout.section fullWidth=true}}
                 {{#malartu-banner
                   action=(hash
-                    text="Upgrade now"
-                    onAction=(action "goToUpgrade")
+                    text="Connect a data source"
+                    onAction=(action "goTo" "schedules")
                   )
                 }}
-                  {{#if (eq user.account.plan.name "Essential")}}
-                    {{#if user.account.client}}
-                      Your workspace {{user.account.name}} has boards created from one data source. Wouldn’t it be great to know what’s driving those outcomes? Upgrade your plan to connect more data sources.
-                      {{else}}
-                      Your boards were created from one data source. Wouldn’t it be great to know what’s driving those outcomes? Upgrade your plan to connect more data sources.
-                    {{/if}}
-                  {{else}}
-                    {{user.account.name}} has reached the integration limit. Upgrade your plan to connect more data sources.
-                  {{/if}}
+                  Your workspace {{user.account.name}} has boards created from one data source. Wouldn’t it be great to know what’s driving those outcomes? Connect more data sources today.
                 {{/malartu-banner}}
               {{/layout.section}}
             {{/if}}

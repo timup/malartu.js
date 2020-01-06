@@ -11,11 +11,17 @@
       )
       title=model.template.value.name
       separator=true
-      primaryAction=(hash
-        disabled=(not hasRequiredSchedules)
-        loading=buildButtonLoading
-        text="Use template"
-        onAction=(action "useTemplate")
+      primaryAction=(if user.user.id
+        (hash
+          disabled=(not hasRequiredSchedules)
+          loading=buildButtonLoading
+          text="Use template"
+          onAction=(action "useTemplate")
+        )
+        (hash
+          text=(concat "Sign Up to use " model.template.value.name)
+          onAction=(transition-to "signup")
+        )
       )
     }}
       {{#malartu-layout as |layout|}}

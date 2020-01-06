@@ -7,17 +7,17 @@
   }}
 
     {{#malartu-layout as |layout|}}
-      {{#if limited}}
-        {{#layout.section}}
-          {{malartu-banner
+      {{!#if limited}}
+        {{!#layout.section}}
+          {{!malartu-banner
             title=(concat user.account.name " has reached the integration limit. Upgrade your plan to connect more data sources.")
             action=(hash
               text="Upgrade now"
               onAction=(action "goTo")
             )
           }}
-        {{/layout.section}}
-      {{/if}}
+        {{!/layout.section}}
+      {{!/if}}
 
       {{#layout.section}}
         {{#each-in integrationGroups as |group integrations|}}
