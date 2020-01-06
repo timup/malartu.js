@@ -1,13 +1,16 @@
 .addObjects {
   position: relative;
   background-color: white;
+
   &.addObjects--Standalone {
     background: transparent;
   }
+
   .metricNav {
     padding: 0px 10px 0px 0px;
     margin-bottom: 10px;
   }
+
   .search {
     float: right;
   }
@@ -15,6 +18,7 @@
   a.element {
     display: inline-block;
     min-height: 32px;
+
     &.block {
       color: black;;
       display: inline-block;
@@ -28,6 +32,7 @@
       padding: 15px 25px;
       font-size: 15px;
       vertical-align: middle;
+
       .icon {
         vertical-align: middle;
         font-size: 25px;
@@ -36,6 +41,7 @@
         display: inline-block;
       }
     }
+
     &.integration {
       box-shadow: $mdepth-4;
       border-radius: $borderRadius;
@@ -43,6 +49,7 @@
         width: 105px;
       }
     }
+    
     &.dropdown, &.section, &.metric,
     &.summary, &.custom, &.user_defined  {
       display: block;
