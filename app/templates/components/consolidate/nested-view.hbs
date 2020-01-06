@@ -55,22 +55,31 @@
 
       {{#if (eq mode "grouping")}}
         <div class="ordering">
-          {{#malartu-button
-            disabled=(not (gt currentIndex 0))
-            plain=true
-            onClick=(action "sendMoveUp" customMetric currentIndex)
-            size="slim"
+          {{#malartu-button-group 
+            segmented=true 
+            as |group|
           }}
-            {{malartu-icon source="solid-caret-up"}}
-          {{/malartu-button}}
+            {{#group.item}}
+              {{#malartu-button
+                disabled=(not (gt currentIndex 0))
+                plain=true
+                onClick=(action "sendMoveUp" customMetric currentIndex)
+                size="slim"
+              }}
+                {{malartu-icon source="solid-caret-up"}}
+              {{/malartu-button}}
+            {{/group.item}}
 
-          {{#malartu-button
-            plain=true
-            onClick=(action "sendMoveDown" customMetric currentIndex)
-            size="slim"
-          }}
-            {{malartu-icon source="solid-caret-down"}}
-          {{/malartu-button}}
+            {{#group.item}}
+              {{#malartu-button
+                plain=true
+                onClick=(action "sendMoveDown" customMetric currentIndex)
+                size="slim"
+              }}
+                {{malartu-icon source="solid-caret-down"}}
+              {{/malartu-button}}
+            {{/group.item}}
+          {{/malartu-button-group}}
         </div>
       {{/if}}
 
