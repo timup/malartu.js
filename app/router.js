@@ -58,6 +58,7 @@ Router.map(function() {
     });
     this.route("alerts/schedule");
   });
+  this.route("alerts/confirm", { path: "/goals/:goal_id/alerts/:id" });
   this.route("grouping");
   this.route("login");
   this.route("notifications");
