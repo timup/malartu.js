@@ -1,106 +1,151 @@
 import Controller from "@ember/controller";
 import { inject as service } from "@ember/service";
-import { computed } from "@ember/object";
+import { computed, set } from "@ember/object";
 import { A } from "@ember/array";
 import ordinalIndicator from "../../../utils/ordinal-indicator";
+import { task } from "ember-concurrency";
 
 export default Controller.extend({
+  ajax: service(),
   toast: service(),
   modalOpen: true,
   saveButtonLoading: false,
 
-  dailyAlertTime: "12:00am",
-  weeklyAlertTime: "12:00am",
-  monthlyAlertTime: "12:00am",
-  quarterlyAlertTime: "12:00am",
-  yearlyAlertTime: "12:00am",
+  alertSchedule: computed("user.filter", function() {
+    return this.alertScheduleTask.perform();
+  }),
+  alertScheduleTask: task(function*() {
+    return yield this.get("ajax").request("/i2/alert_schedule").then((r) => {
+      return r.alert_schedule;
+    }, ()=> {
+      return {};
+    });
+  }),
 
-  weeklyAlertDay: "Monday",
+  weeklyAlertDay: 1,
   monthlyAlertDay: 1,
   quarterlyAlertDay: 1,
   yearlyAlertDay: 1,
 
+
   dailyTimesArray: computed("model", function() {
     return A([
-      { label: "12:00am", value: "12:00am" },
-      { label: "1:00am", value: "1:00am" },
-      { label: "2:00am", value: "2:00am" },
-      { label: "3:00am", value: "3:00am" },
-      { label: "4:00am", value: "4:00am" },
-      { label: "5:00am", value: "5:00am" },
-      { label: "6:00am", value: "6:00am" },
-      { label: "7:00am", value: "7:00am" },
-      { label: "8:00am", value: "8:00am" },
-      { label: "9:00am", value: "9:00am" },
-      { label: "10:00am", value: "10:00am" },
-      { label: "11:00am", value: "11:00am" },
-      { label: "12:00pm", value: "12:00pm" },
-      { label: "1:00pm", value: "1:00pm" },
-      { label: "2:00pm", value: "2:00pm" },
-      { label: "3:00pm", value: "3:00pm" },
-      { label: "4:00pm", value: "4:00pm" },
-      { label: "5:00pm", value: "5:00pm" },
-      { label: "6:00pm", value: "6:00pm" },
-      { label: "7:00pm", value: "7:00pm" },
-      { label: "8:00pm", value: "8:00pm" },
-      { label: "9:00pm", value: "9:00pm" },
-      { label: "10:00pm", value: "10:00pm" },
-      { label: "11:00pm", value: "11:00pm" }
+      { label: "12:00am", value: 0 },
+      { label: "1:00am", value: 1 },
+      { label: "2:00am", value: 2 },
+      { label: "3:00am", value: 3 },
+      { label: "4:00am", value: 4 },
+      { label: "5:00am", value: 5 },
+      { label: "6:00am", value: 6 },
+      { label: "7:00am", value: 7 },
+      { label: "8:00am", value: 8 },
+      { label: "9:00am", value: 9 },
+      { label: "10:00am", value: 10 },
+      { label: "11:00am", value: 11 },
+      { label: "12:00pm", value: 12 },
+      { label: "1:00pm", value: 13 },
+      { label: "2:00pm", value: 14 },
+      { label: "3:00pm", value: 15 },
+      { label: "4:00pm", value: 16 },
+      { label: "5:00pm", value: 17 },
+      { label: "6:00pm", value: 18 },
+      { label: "7:00pm", value: 19 },
+      { label: "8:00pm", value: 20 },
+      { label: "9:00pm", value: 21 },
+      { label: "10:00pm", value: 22 },
+      { label: "11:00pm", value: 23 }
     ]);
   }),
   weeklyDaysArray: computed("model", function() {
     return A([
-      { label: "Monday", value: "Monday" },
-      { label: "Tuesday", value: "Tuesday" },
-      { label: "Wednesday", value: "Wednesday" },
-      { label: "Thursday", value: "Thursday" },
-      { label: "Friday", value: "Friday" },
-      { label: "Saturday", value: "Saturday" },
-      { label: "Sunday", value: "Sunday" }
+      { label: "Monday", value: 1 },
+      { label: "Tuesday", value: 2 },
+      { label: "Wednesday", value: 3 },
+      { label: "Thursday", value: 4 },
+      { label: "Friday", value: 5 },
+      { label: "Saturday", value: 6 },
+      { label: "Sunday", value: 7 }
     ]);
   }),
   monthlyDaysArray: computed("model", function() {
     let range = Array.from(Array(31).keys()).map(i => {
-      return { label: (i + 1).toString(), value: (i + 1).toString() };
+      return { label: (i + 1).toString(), value: (i + 1) };
     });
     return range;
   }),
 
-  dailyAlertTimeHelpText: computed("dailyAlertTime", function() {
-    return `Daily alerts will be sent at ${
-      this.dailyAlertTime
-    } the following day`;
+  dailyAlertTimeHelpText: computed("alertSchedule.value.dayhour", function() {
+    if(this.alertSchedule.isSuccessful){
+      let chosen = this.alertSchedule.value.dayhour;
+      let value = this.dailyTimesArray.filter(function(t) { return t.value == chosen; })[0];
+      return `Daily alerts will be sent at ${value.label} the following day`;
+    }else{
+      return "";
+    }
   }),
-  weeklyAlertTimeHelpText: computed("weeklyAlertTime", function() {
-    return `at ${this.weeklyAlertTime} the following week`;
+  weeklyAlertTimeHelpText: computed("alertSchedule.value.weekhour", function() {
+    if(this.alertSchedule.isSuccessful){
+      let chosen = this.alertSchedule.value.weekhour;
+      let value = this.dailyTimesArray.filter(function(t) { return t.value == chosen; })[0];
+      return `at ${value.label} the following week`;
+    }else{
+      return "";
+    }
   }),
-  monthlyAlertTimeHelpText: computed("monthlyAlertTime", function() {
-    return `at ${this.monthlyAlertTime} the following month`;
+  monthlyAlertTimeHelpText: computed("alertSchedule.value.monthhour", function() {
+    if(this.alertSchedule.isSuccessful){
+      let chosen = this.alertSchedule.value.monthhour;
+      let value = this.dailyTimesArray.filter(function(t) { return t.value == chosen; })[0];
+      return `at ${value.label} the following month`;
+    }else{
+      return "";
+    }
   }),
-  quarterlyAlertTimeHelpText: computed("quarterlyAlertTime", function() {
-    return `at ${this.quarterlyAlertTime} the following quarter`;
+  quarterlyAlertTimeHelpText: computed("alertSchedule.value.quarterhour", function() {
+    if(this.alertSchedule.isSuccessful){
+      let chosen = this.alertSchedule.value.quarterhhour;
+      let value = this.dailyTimesArray.filter(function(t) { return t.value == chosen; })[0];
+      return `at ${value.label} the following quarter`;
+    }else{
+      return "";
+    }
   }),
-  yearlyAlertTimeHelpText: computed("yearlyAlertTime", function() {
-    return `at ${this.yearlyAlertTime} the following year`;
+  yearlyAlertTimeHelpText: computed("alertSchedule.value.yearhour", function() {
+    if(this.alertSchedule.isSuccessful){
+      let chosen = this.alertSchedule.value.yearhour;
+      let value = this.dailyTimesArray.filter(function(t) { return t.value == chosen; })[0];
+      return `at ${value.label} the following year`;
+    }else{
+      return "";
+    }
   }),
 
-  weeklyAlertDayHelpText: computed("weeklyAlertDay", function() {
-    return `Weekly alerts will be sent on ${this.weeklyAlertDay}`;
+  weeklyAlertDayHelpText: computed("alertSchedule.value.weekday", function() {
+    let chosen = this.alertSchedule.value.weekday;
+    let value = this.weeklyDaysArray.filter(function(t) { return t.value == chosen; })[0];
+    return `Weekly alerts will be sent on ${value.label}`;
   }),
-  monthlyAlertDayHelpText: computed("monthlyAlertDay", function() {
+  monthlyAlertDayHelpText: computed("alertSchedule.value.monthday", function() {
+    let chosen = this.alertSchedule.value.monthday;
+    let value = this.monthlyDaysArray.filter(function(t) { return t.value == chosen; })[0];
     return `Monthly alerts will be sent on the ${
-      this.monthlyAlertDay
-    }${ordinalIndicator(this.monthlyAlertDay)}`;
+      value.label
+    }${ordinalIndicator(value.label)}`;
   }),
-  quarterlyAlertDayHelpText: computed("quarterlyAlertDay", function() {
+  quarterlyAlertDayHelpText: computed("alertSchedule.value.quarterday", function() {
+    let chosen = this.alertSchedule.value.quarterday;
+    let value = this.monthlyDaysArray.filter(function(t) { return t.value == chosen; })[0];
     return `Quarterly alerts will be sent on the ${
-      this.quarterlyAlertDay
-    }${ordinalIndicator(this.quarterlyAlertDay)} day`;
+      value.label
+    }${ordinalIndicator(value.label)} day`;
   }),
-  yearlyAlertDayHelpText: computed("yearlyAlertDay", function() {
+  yearlyAlertDayHelpText: computed("this.alertSchedule.value.yearday", function() {
+    let chosen = this.alertSchedule.value.yearday;
+    let value = this.monthlyDaysArray.filter(function(t) { return t.value == chosen; })[0];
+    console.log(chosen, value);
     return `Yearly alerts will be sent on the ${
-      this.yearlyAlertDay
-    }${ordinalIndicator(this.yearlyAlertDay)} day`;
+      value.label
+    }${ordinalIndicator(value.label)} day`;
   }),
 
 
@@ -113,10 +158,18 @@ export default Controller.extend({
     },
     save() {
       this.saveAlertSchedule();
+    },
+    setValue(field, value) {
+      set(this.alertSchedule.value, field, Number(value));
     }
   },
   saveAlertSchedule() {
     this.set("saveButtonLoading", true);
-    console.log("saving alert schedule");
+    this.get("ajax").put("/i2/alert_schedule", {alert_schedule: this.alertSchedule.value}).then(() => {
+      this.set("saveButtonLoading", false);
+    }, (e)=> {
+      this.set("saveButtonLoading", false);
+      this.toast.toast({response: e});
+    });
   }
 });

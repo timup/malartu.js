@@ -1,10 +1,11 @@
 <div class="Malartu-AlertSchedule">
-  {{#malartu-modal 
+  {{#malartu-modal
     title="Edit alert schedule"
     onClose=(action "closeModal")
     open=modalOpen
-    primaryAction=(hash 
-      text="Save" 
+    loading=(not alertSchedule.isSuccessful)
+    primaryAction=(hash
+      text="Save"
       onAction=(action "save")
       loading=saveButtonLoading
     )
@@ -17,15 +18,15 @@
             label="Time"
             options=dailyTimesArray
             helpText=dailyAlertTimeHelpText
-            value=dailyAlertTime
-            onChange=(action (mut dailyAlertTime))
+            value=alertSchedule.value.dayhour
+            onChange=(action "setValue" "dayhour")
           }}
         {{/card.section}}
 
         {{#card.section title="Weekly Alerts"}}
-          {{#malartu-stack 
-            alignment="center" 
-            distribution="equalSpacing" 
+          {{#malartu-stack
+            alignment="center"
+            distribution="equalSpacing"
             as |stack|
           }}
             <div class="Malartu-AlertSchedule--Select__fixedWidth">
@@ -33,8 +34,8 @@
                 label="Day"
                 options=weeklyDaysArray
                 helpText=weeklyAlertDayHelpText
-                value=weeklyAlertDay
-                onChange=(action (mut weeklyAlertDay))
+                value=alertSchedule.value.weekday
+                onChange=(action "setValue" "weekday")
               }}
             </div>
             {{#malartu-display-text size="small"}}
@@ -45,17 +46,17 @@
                 label="Time"
                 options=dailyTimesArray
                 helpText=weeklyAlertTimeHelpText
-                value=weeklyAlertTime
-                onChange=(action (mut weeklyAlertTime))
+                value=alertSchedule.value.weekhour
+                onChange=(action "setValue" "weekhour")
               }}
             {{/stack.item}}
           {{/malartu-stack}}
         {{/card.section}}
 
         {{#card.section title="Monthly Alerts"}}
-          {{#malartu-stack 
-            alignment="center" 
-            distribution="equalSpacing" 
+          {{#malartu-stack
+            alignment="center"
+            distribution="equalSpacing"
             as |stack|
           }}
             <div class="Malartu-AlertSchedule--Select__fixedWidth">
@@ -63,8 +64,8 @@
                 label="Day"
                 options=monthlyDaysArray
                 helpText=monthlyAlertDayHelpText
-                value=monthlyAlertDay
-                onChange=(action (mut monthlyAlertDay))
+                value=alertSchedule.value.monthday
+                onChange=(action "setValue" "monthday")
               }}
             </div>
             {{#malartu-display-text size="small"}}
@@ -75,17 +76,17 @@
                 label="Time"
                 options=dailyTimesArray
                 helpText=monthlyAlertTimeHelpText
-                value=monthlyAlertTime
-              onChange=(action (mut monthlyAlertTime))
+                value=alertSchedule.value.monthhour
+                onChange=(action "setValue" "monthhour")
               }}
             {{/stack.item}}
           {{/malartu-stack}}
         {{/card.section}}
 
         {{#card.section title="Quarterly Alerts"}}
-          {{#malartu-stack 
-            alignment="center" 
-            distribution="equalSpacing" 
+          {{#malartu-stack
+            alignment="center"
+            distribution="equalSpacing"
             as |stack|
           }}
             <div class="Malartu-AlertSchedule--Select__fixedWidth">
@@ -93,8 +94,8 @@
                 label="Day"
                 options=monthlyDaysArray
                 helpText=quarterlyAlertDayHelpText
-                value=quarterlyAlertDay
-                onChange=(action (mut quarterlyAlertDay))
+                value=alertSchedule.value.quarterday
+                onChange=(action "setValue" "quarterday")
               }}
             </div>
             {{#malartu-display-text size="small"}}
@@ -105,29 +106,31 @@
                 label="Time"
                 options=dailyTimesArray
                 helpText="at 12:00am the following quarter"
+                value=alertSchedule.value.quarterhour
+                onChange=(action "setValue" "quarterhour")
               }}
             {{/stack.item}}
           {{/malartu-stack}}
         {{/card.section}}
 
         {{#card.section title="Yearly Alerts"}}
-          {{#malartu-stack 
-            alignment="center" 
-            distribution="equalSpacing" 
+          {{#malartu-stack
+            alignment="center"
+            distribution="equalSpacing"
             as |stack|
           }}
             <div class="Malartu-AlertSchedule--Select__fixedWidth">
               {{malartu-select
                 label="Day"
                 options=monthlyDaysArray
-                helpText=(concat 
-                  "Yearly alerts will be sent on the " 
-                  yearlyAlertDay 
-                  (ordinal-for yearlyAlertDay)
-                  " Day"
+                helpText=(concat
+                  "Yearly alerts will be sent on the "
+                  alertSchedule.value.yearday
+                  (ordinal-for alertSchedule.value.yearday)
+                  " day"
                 )
-                value=yearlyAlertDay
-                onChange=(action (mut yearlyAlertDay))
+                value=alertSchedule.value.yearday
+                onChange=(action "setValue" "yearday")
               }}
             </div>
             {{#malartu-display-text size="small"}}
@@ -138,8 +141,8 @@
                 label="Time"
                 options=dailyTimesArray
                 helpText=yearlyAlertTimeHelpText
-                value=yearlyAlertTime
-                onChange=(action (mut yearlyAlertTime))
+                value=alertSchedule.value.yearhour
+                onChange=(action "setValue" "yearhour")
               }}
             {{/stack.item}}
           {{/malartu-stack}}
