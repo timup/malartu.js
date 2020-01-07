@@ -1,0 +1,40 @@
+{{#malartu-page
+  title="Stats"
+  fullWidth=true
+}}
+  {{#malartu-layout as |layout|}}
+    {{#layout.section oneThird=true}}
+      {{#malartu-card title="Organizations" as |card|}}
+        {{#card.section}}
+          <b>Active</b>: {{model.customers.active}}<br>
+          <b>Inactive</b>: {{model.customers.inactive}}
+        {{/card.section}}
+      {{/malartu-card}}
+    {{/layout.section}}
+
+    {{#layout.section oneThird=true}}
+      {{#malartu-card title="Workspaces" as |card|}}
+        {{#card.section}}
+          <b>Active</b>: {{model.clients.active}}<br>
+          <b>Inactive</b>: {{model.clients.inactive}}
+        {{/card.section}}
+      {{/malartu-card}}
+    {{/layout.section}}
+
+    {{#layout.section oneThird=true}}
+      {{#malartu-card title="Schedules" as |card|}}
+        {{#card.section}}
+          <b>Active</b>: {{model.schedules.active}}<br>
+        {{/card.section}}
+      {{/malartu-card}}
+    {{/layout.section}}
+
+    {{#layout.section oneThird=true}}
+      {{#malartu-card title="Users" as |card|}}
+        {{#card.section}}
+          {{model.users.active}}<br>
+        {{/card.section}}
+      {{/malartu-card}}
+    {{/layout.section}}
+  {{/malartu-layout}}
+{{/malartu-page}}
