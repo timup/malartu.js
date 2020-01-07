@@ -1,0 +1,66 @@
+{{#malartu-page
+  title="Coupons"
+  fullWidth=true
+  secondaryActions=(array
+    (hash
+      text="Create a Coupon"
+      onAction=(action "viewCoupon" -100)
+    )
+  )
+}}
+  {{#malartu-layout as |layout|}}
+    {{#layout.section fullWidth=true}}
+      {{#malartu-card}}
+        {{malartu-resource-list
+          loading=(not coupons.isFinished)
+          resourceName=(hash
+            singular="coupon"
+            plural="coupons"
+          )
+          onItemClick=(action "viewCoupon")
+          items=couponList
+          itemComponent="malartu-resource-list/notification-item"
+        }}
+      {{/malartu-card}}
+    {{/layout.section}}
+  {{/malartu-layout}}
+{{/malartu-page}}
+
+
+{{#malartu-modal
+  sectioned=false
+  open=viewingId
+  title=(if coupon.id "Update a coupon" "Create a coupon")
+  onClose=(action "viewCoupon")
+  primaryAction=(hash
+    text=(if coupon.id "Update" "Create")
+    onAction=(action "save")
+  )
+  as |modal|
+}}
+  {{#modal.section}}
+    {{#malartu-text-container spacing="Loose"}}
+      <div>Name <input type="text" class="malartu-input thin" value="{{coupon.name}}" id="couponName"></div>
+      <div>
+        Details
+        <input type="text" class="malartu-input thin full" value="{{coupon.details}}" id="couponDetails">
+      </div>
+      <div>Code <input type="text" class="malartu-input thin" value="{{coupon.code}}" id="couponCode"></div>
+    {{/malartu-text-container}}
+  {{/modal.section}}
+
+
+  {{#if (gt coupon.redeemed_by.length 0)}}
+    {{#modal.section subdued=true flush=true}}
+      {{malartu-resource-list
+        title="Redeemed By"
+        resourceName=(hash
+          singular="customer"
+          plural="customers"
+        )
+        items=coupon.redeemed_by
+        itemComponent=(component "malartu-resource-list/items/customer" )
+      }}
+    {{/modal.section}}
+  {{/if}}
+{{/malartu-modal}}
