@@ -95,7 +95,10 @@
               plain=true
               text=(concat unmapped.length " unmapped metrics")
             }}
-            {{malartu-tooltip text="Schedule metrics that have not been mapped." position="bottom"}}
+            {{malartu-tooltip 
+              text=(concat schedule.name " metrics not in the consolidation.") 
+              position="bottom"
+            }}
           </div>
           
 
