@@ -143,6 +143,7 @@ export default Component.extend({
         );
         this.editNextMetric();
       } else {
+        this.get("toast").toast({message: "Adding " + addedMetric.name + " to the consolidation."})
         this.addAsCustomMetric(addedMetric, this.get("index"));
       }
     },
