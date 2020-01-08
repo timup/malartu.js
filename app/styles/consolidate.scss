@@ -41,7 +41,6 @@ $indent: 32px;
         border-bottom: border-width() solid color('sky', 'light');
         display: block;
         position: relative;
-        overflow-x: scroll;
 
         &:first-child {
           border-top: border-width() solid color('sky', 'light');
