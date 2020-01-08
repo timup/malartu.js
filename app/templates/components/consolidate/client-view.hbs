@@ -69,7 +69,7 @@
       {{#malartu-text-container}}
         {{#malartu-link
           monochrome=true
-          onClick=(action "switchAndGoto" client "schedules")
+          onClick=(if schedule (action "transitionToClientSchedule" client schedule.integration) (action "switchAndGoto" client "schedules"))
         }}
           {{client.name}}
         {{/malartu-link}}
@@ -89,11 +89,16 @@
             {{malartu-icon source="solid-long-arrow-alt-right" color="indigo"}}
           {{/if}}
 
-          {{malartu-button
-            onClick=(action "toggleUnmappedMetrics")
-            plain=true
-            text=(concat unmapped.length " unmapped metrics")
-          }}
+          <div class="Malartu-Consolidate__UnmappedMetricButton">
+            {{malartu-button
+              onClick=(action "toggleUnmappedMetrics")
+              plain=true
+              text=(concat unmapped.length " unmapped metrics")
+            }}
+            {{malartu-tooltip text="Schedule metrics that have not been mapped." position="bottom"}}
+          </div>
+          
+
         {{else}}
           {{malartu-icon source="tick_minor" color="indigo"}}
         {{/if}}
