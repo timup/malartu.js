@@ -3,7 +3,6 @@ import { task } from "ember-concurrency";
 
 export default Route.extend({
   model() {
-
     return {
       consolidations: this.get("consolidationsTask").perform()
     };
@@ -11,8 +10,6 @@ export default Route.extend({
 
   consolidationsTask: task(function*() {
     let consolidations = yield this.store.peekAll("consolidation");
-
-    console.log(consolidations)
 
     return consolidations;
   }).cancelOn("deactivate")

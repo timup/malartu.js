@@ -1,0 +1,33 @@
+{{#malartu-page
+  title="Groupings"
+}}
+  {{#malartu-layout
+    as |layout|
+  }}
+    
+    {{#layout.section}}
+      {{#malartu-card}}
+        {{malartu-resource-list
+          items=model.groupings.value
+          itemComponent="malartu-resource-list/items/grouping"
+          loading=model.groupings.isRunning
+          resourceName=(hash
+            singular="grouping"
+            plural="groupings"
+          )
+        }}
+      {{/malartu-card}}
+    {{/layout.section}}
+
+  {{/malartu-layout}}
+
+  {{#malartu-footer-help}}
+    Learn more about metric
+    {{malartu-button
+      text="Grouping"
+      url='https://help.malartu.co/'
+      external=true
+      plain=true
+    }}
+  {{/malartu-footer-help}}
+{{/malartu-page}}
