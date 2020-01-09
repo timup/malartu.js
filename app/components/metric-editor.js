@@ -188,6 +188,13 @@ export default Component.extend({
       this.send("stopAdding");
     },
 
+    addVariable(variable) {
+      this.get("editingMetric.formula").pushObject({
+        type: "variable",
+        name: variable
+      });
+    },
+
     editFormulaMetric(index, value) {
       set(this.get(`editingMetric.formula.${index}`), "option", value);
     },
