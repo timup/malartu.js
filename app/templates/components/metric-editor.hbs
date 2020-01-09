@@ -125,6 +125,20 @@
       </div>
     {{/if}}
 
+    {{#if (not-eq editingMetric.function "if")}}
+      <div class="option">
+        <a href="#" class="type" {{action "add" "variable"}}>Variables</a>
+        {{#if (eq adding "variable")}}
+          <div class="optionWindowBackground" {{action "stopAdding"}}></div>
+          <div class="optionWindow">
+            <div class="inputGrouped">
+              <button type="submit" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "addVariable" "$month"}}>Month of Year</button>
+            </div>
+          </div>
+        {{/if}}
+      </div>
+    {{/if}}
+
     {{#if (and (eq editingMetric.function "if") (eq stepField "metric"))}}
       <div class="option">
         <a href="#" class="type" {{action "addDate"}}>Date</a>
