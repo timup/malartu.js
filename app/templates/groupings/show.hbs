@@ -1,3 +1,15 @@
+
+
+  {{!-- <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
+    {{dashboard/add-object
+      steps=steps
+      metricsAdded=metricsInGroup
+      addMetric=(action "addMetricToGroup")
+    }}
+  </div> --}}
+
+
+
 {{#malartu-page
   fullWidth=true
   title=model.grouping.value.name
@@ -28,48 +40,72 @@
         sectioned=true
       }}
         
+        <div class="Malartu-Grouping">
 
-      {{#malartu-popover
-        fullWidth=true
-        matchTriggerWidth=true 
-        as |popover|
-      }}
-        {{#popover.activator}}
-          {{malartu-button
-            disclosure=true
-            outline=true
-            text="Move to group"
+          {{#malartu-popover
+            fullWidth=true
+            matchTriggerWidth=true 
+            as |popover|
           }}
-        {{/popover.activator}}
+            {{#popover.activator}}
+              {{malartu-button
+                disclosure=true
+                outline=true
+                text="Move to group"
+              }}
+            {{/popover.activator}}
 
-        {{#popover.content}}
-          <div class="Malartu-Consolidate__GroupTitles">
-            <ul class="Malartu-OptionList">
-              <li>
-                <p class="Malartu-OptionList__Title">Move to group</p>
-                <ul class="Malartu-OptionList__Options">
-                  <li class="Malartu-OptionList-Option">
-                    <button
-                      type="button"
-                      class="Malartu-OptionList-Option__SingleSelectOption"
-                      onclick={{action (mut dummy)}}
-                    >
-                      Top Level
-                    </button>
+            {{#popover.content}}
+              <div class="Malartu-Consolidate__GroupTitles">
+                <ul class="Malartu-OptionList">
+                  <li>
+                    <p class="Malartu-OptionList__Title">Move to group</p>
+                    <ul class="Malartu-OptionList__Options">
+                      <li class="Malartu-OptionList-Option">
+                        <button
+                          type="button"
+                          class="Malartu-OptionList-Option__SingleSelectOption"
+                          onclick={{action (mut dummy)}}
+                        >
+                          Top Level
+                        </button>
+                      </li>
+                    </ul>
                   </li>
                 </ul>
-              </li>
-            </ul>
-          </div>
+              </div>
 
-        {{/popover.content}}
-      {{/malartu-popover}}
+            {{/popover.content}}
+          {{/malartu-popover}}
 
-      {{malartu-button
-        text="Add group"
-        onAction=(action (mut dummy))
-      }}
 
+
+          {{#each topCustomMetrics as |customMetric i|}}
+
+
+            {{grouping/nested-view
+              customMetrics=model.grouping.value.customMetrics
+              metric=customMetric
+              editing=editing
+              indent=1
+              currentIndex=i
+              section=model.grouping.value
+
+              delete=(action (mut dummy))
+              moveDown=(action (mut dummy))
+              moveUp=(action (mut dummy))
+              saveMetric=(action (mut dummy))
+              toggleMetricEditing=(action (mut dummy))
+            }}
+          {{/each}}
+
+
+
+          {{malartu-button
+            text="Add group"
+            onAction=(action (mut dummy))
+          }}
+        </div>
       {{/malartu-card}}
     {{/layout.section}}
   {{/malartu-layout}}

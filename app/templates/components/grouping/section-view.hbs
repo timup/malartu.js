@@ -19,6 +19,7 @@
     {{else}}
       {{fa-icon "caret-right"}}
     {{/if}}
+
     {{#if (eq editingLabel section.name)}}
       <input type="text" class="malartu-input thin" value="{{section.name}}" onchange={{action "updateName" value="target.value"}} {{action "noop" bubbles=false}}>
     {{else}}
@@ -63,7 +64,6 @@
             indent=1
             currentIndex=i
             section=section
-
             delete=(action "delete")
             moveDown=(action "moveDown")
             moveUp=(action "moveUp")

@@ -4,5 +4,6 @@ const { Model, attr } = DS;
 export default Model.extend({
   name: attr("string"),
   type: attr("string"),
-  url: attr("string")
+  url: attr("string"),
+  customMetrics: attr()
 });
