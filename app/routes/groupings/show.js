@@ -15,6 +15,10 @@ export default Route.extend({
   groupingTask: task(function*(grouping_id) {
     let grouping = yield this.store.peekRecord('grouping', grouping_id);
 
+    if (!grouping) {
+      this.transitionTo("groupings");
+    }
+
     return grouping;
   }).cancelOn("deactivate"),
 

@@ -1,42 +1,88 @@
-{{#if isLoading}}
-  {{consolidate/bones}}
-{{else}}
-  {{#malartu-page
-    fullWidth=true
-    title=model.grouping.value.name
-    breadcrumbs=(array 
-      (hash
-        content="Groupings"
-        onAction=(transition-to "groupings")
-      )
+{{#malartu-page
+  fullWidth=true
+  title=model.grouping.value.name
+  breadcrumbs=(array 
+    (hash
+      content="Groupings"
+      onAction=(transition-to "groupings")
     )
+  )
+  secondaryActions=(array
+    (hash
+      text="Grouping details"
+      icon="solid-plus"
+      onAction=(action (mut dummy))
+    )
+    (hash
+      text="Delete grouping"
+      icon="solid-trash"
+      onAction=(action (mut dummy))
+    )
+  )
+}}
+  {{#malartu-layout
+    as |layout|
   }}
-    {{#malartu-layout
-      as |layout|
-    }}
-      {{#layout.section}}
-        {{#malartu-card
-          sectioned=true
-        }}
-          
-
-
-
-
-
-        {{/malartu-card}}
-      {{/layout.section}}
-    {{/malartu-layout}}
-
-    {{#malartu-footer-help}}
-      Learn more about metric
-      {{malartu-button
-        text="Grouping"
-        url='https://help.malartu.co/'
-        external=true
-        plain=true
+    {{#layout.section}}
+      {{#malartu-card
+        sectioned=true
       }}
-    {{/malartu-footer-help}}
+        
 
-  {{/malartu-page}}
-{{/if}}
+      {{#malartu-popover
+        fullWidth=true
+        matchTriggerWidth=true 
+        as |popover|
+      }}
+        {{#popover.activator}}
+          {{malartu-button
+            disclosure=true
+            outline=true
+            text="Move to group"
+          }}
+        {{/popover.activator}}
+
+        {{#popover.content}}
+          <div class="Malartu-Consolidate__GroupTitles">
+            <ul class="Malartu-OptionList">
+              <li>
+                <p class="Malartu-OptionList__Title">Move to group</p>
+                <ul class="Malartu-OptionList__Options">
+                  <li class="Malartu-OptionList-Option">
+                    <button
+                      type="button"
+                      class="Malartu-OptionList-Option__SingleSelectOption"
+                      onclick={{action (mut dummy)}}
+                    >
+                      Top Level
+                    </button>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+        {{/popover.content}}
+      {{/malartu-popover}}
+
+      {{malartu-button
+        text="Add group"
+        onAction=(action (mut dummy))
+      }}
+
+      {{/malartu-card}}
+    {{/layout.section}}
+  {{/malartu-layout}}
+
+  {{#malartu-footer-help}}
+    Learn more about metric
+    {{malartu-button
+      text="Grouping"
+      url='https://help.malartu.co/'
+      external=true
+      plain=true
+    }}
+  {{/malartu-footer-help}}
+
+{{/malartu-page}}
+

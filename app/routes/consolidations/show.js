@@ -24,6 +24,10 @@ export default Route.extend({
   consolidationTask: task(function*(consolidation_id) {
     let consolidation = yield this.store.peekRecord('consolidation', consolidation_id);
 
+    if (!consolidation) {
+      this.transitionTo("consolidations");
+    }
+
     let customMetrics = yield this.get("customMetricsTask").perform(consolidation);
     consolidation.set("customMetrics", customMetrics);
 
