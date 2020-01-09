@@ -79,25 +79,25 @@
           {{/malartu-popover}}
 
 
+          <div class="Malartu-Grouping__Groups">
+            {{#each topCustomMetrics as |customMetric i|}}
+              {{grouping/nested-view
+                customMetrics=model.grouping.value.customMetrics
+                metric=customMetric
+                editing=editing
+                indent=1
+                currentIndex=i
+                section=model.grouping.value
 
-          {{#each topCustomMetrics as |customMetric i|}}
-
-
-            {{grouping/nested-view
-              customMetrics=model.grouping.value.customMetrics
-              metric=customMetric
-              editing=editing
-              indent=1
-              currentIndex=i
-              section=model.grouping.value
-
-              delete=(action (mut dummy))
-              moveDown=(action (mut dummy))
-              moveUp=(action (mut dummy))
-              saveMetric=(action (mut dummy))
-              toggleMetricEditing=(action (mut dummy))
-            }}
-          {{/each}}
+                delete=(action (mut dummy))
+                moveDown=(action (mut dummy))
+                moveUp=(action (mut dummy))
+                saveMetric=(action (mut dummy))
+                toggleMetricEditing=(action (mut dummy))
+              }}
+            {{/each}}
+          </div>
+          
 
 
 
