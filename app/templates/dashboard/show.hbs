@@ -1,4 +1,4 @@
-{{#if (and dashboards.loaded (not model.dashboard.isRunning))}}
+{{#if (and dashboards.loaded model.dashboard.isSuccessful)}}
   {{dashboard-view
     sid=model.sid
     dashboard=model.dashboard.value

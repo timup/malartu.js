@@ -3,12 +3,12 @@ import { task } from "ember-concurrency";
 import NotLoggedIn from 'malartu-frontend/mixins/notloggedin';
 
 export default Route.extend(NotLoggedIn, {
-  model: function(params) { 
-    return { 
+  model: function(params) {
+    return {
       dashboard: this.get("dashboardTask").perform(params.sid),
       // objects: this.get("objectsTask").perform(params.sid)
       sid: params.sid
-    }; 
+    };
   },
 
   dashboardTask: task(function*(dashboardSid){
