@@ -38,12 +38,46 @@
       </div>
     {{/stack.item}}
 
-    <div class="Malartu-Grouping__GroupActions actions">
-      {{#if (gt currentIndex 0)}}<a href="#" {{action "sendMoveUp" customMetric currentIndex}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "caret-up"}}</a>{{/if}}
-      <a href="#" {{action "sendMoveDown" customMetric currentIndex}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "caret-down"}}</a>
-      <a href="#" {{action "sendDelete" customMetric}} class="delete in-orange">{{fa-icon "trash"}}</a>
+    <div class="Malartu-Grouping__GroupActionDelete actions">
+      {{!-- {{#if (gt currentIndex 0)}}<a href="#" {{action "sendMoveUp" customMetric currentIndex}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "caret-up"}}</a>{{/if}} --}}
+      {{!-- <a href="#" {{action "sendMoveDown" customMetric currentIndex}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "caret-down"}}</a> --}}
+      {{!-- <a href="#" {{action "sendDelete" customMetric}} class="delete in-orange">{{fa-icon "trash"}}</a> --}}
+      {{malartu-button
+        icon="delete_major_monotone"
+        onClick=(action "sendDelete" customMetric)
+        plain=true
+        size="slim"
+      }}
     </div>
 
+    <div class="Malartu-Grouping__GroupActionOrder actions">
+      {{#malartu-button-group 
+        segmented=true 
+        as |group|
+      }}
+        {{#group.item}}
+          {{#malartu-button
+            disabled=(not (gt currentIndex 0))
+            plain=true
+            onClick=(action "sendMoveUp" customMetric currentIndex)
+            size="slim"
+          }}
+            {{malartu-icon source="solid-caret-up"}}
+          {{/malartu-button}}
+        {{/group.item}}
+
+        {{#group.item}}
+          {{#malartu-button
+            plain=true
+            onClick=(action "sendMoveDown" customMetric currentIndex)
+            size="slim"
+          }}
+            {{malartu-icon source="solid-caret-down"}}
+          {{/malartu-button}}
+        {{/group.item}}
+      {{/malartu-button-group}}
+    </div>
+  
   {{/malartu-stack}}
 
 </div>
@@ -90,17 +124,56 @@
           </div>
 
 
-          {{#stack.item}}
+          {{#stack.item
+            fill=true
+          }}
             <div class="Malartu-Grouping__MetricName">
               {{formula.name}}
             </div>
           {{/stack.item}}
           
-          <div class="Malartu-Grouping__MetricActions actions">
-            {{#if (gt formulaIndex 0)}}<a href="#" {{action "moveUp" formula formulaIndex}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "caret-up"}}</a>{{/if}}
-            <a href="#" {{action "moveDown" formula formulaIndex}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "caret-down"}}</a>
-            <a href="#" {{action "delete" formula}} class="delete in-orange">{{fa-icon "trash"}}</a>
+          <div class="Malartu-Grouping__MetricActionDelete actions">
+            {{!-- {{#if (gt formulaIndex 0)}}<a href="#" {{action "moveUp" formula formulaIndex}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "caret-up"}}</a>{{/if}} --}}
+            {{!-- <a href="#" {{action "moveDown" formula formulaIndex}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "caret-down"}}</a> --}}
+            {{!-- <a href="#" {{action "delete" formula}} class="delete in-orange">{{fa-icon "trash"}}</a> --}}
+
+            {{malartu-button
+              icon="delete_major_monotone"
+              onClick=(action "delete" formula)
+              plain=true
+              size="slim"
+            }}
           </div>
+
+          <div class="Malartu-Grouping__MetricActionOrder actions">
+            {{#malartu-button-group 
+              segmented=true 
+              as |group|
+            }}
+              {{#group.item}}
+                {{#malartu-button
+                  disabled=(not (gt currentIndex 0))
+                  plain=true
+                  onClick=(action "sendMoveUp" customMetric currentIndex)
+                  size="slim"
+                }}
+                  {{malartu-icon source="solid-caret-up"}}
+                {{/malartu-button}}
+              {{/group.item}}
+
+              {{#group.item}}
+                {{#malartu-button
+                  plain=true
+                  onClick=(action "sendMoveDown" customMetric currentIndex)
+                  size="slim"
+                }}
+                  {{malartu-icon source="solid-caret-down"}}
+                {{/malartu-button}}
+              {{/group.item}}
+            {{/malartu-button-group}}
+          </div>
+
+          
 
         {{/malartu-stack}}
       </div>

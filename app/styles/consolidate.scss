@@ -79,7 +79,6 @@ $indent: 32px;
         @for $i from 3 through 18 {
           &.indent#{$i} .name {
             margin-left: ($i - 2) * $indent;
-            // width: calc(100% / $indent);
           }
         }
 
