@@ -118,7 +118,16 @@
                 }}
               {{else}}
                 {{#if row.metric}}
-                  <div class="subColumn smallScrollX">{{data-helper row=row date=date data=data type=row.numberType decimalPlaces=row.decimalPlaces}}</div>
+                  <div class="subColumn smallScrollX">
+                    {{dashboard/object/table-metric
+                      row=row
+                      goal=row.goal
+                      date=date
+                      data=data
+                      type=row.numberType
+                      decimalPlaces=row.decimalPlaces
+                    }}
+                  </div>
                 {{/if}}
               {{/if}}
 

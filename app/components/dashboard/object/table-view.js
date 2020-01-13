@@ -32,24 +32,6 @@ export default Component.extend(EditableTable, {
       return [{display_increment: def}];
     }
   }),
-  objectRows: computed("object.rows.length", "objectData", function() {
-    if(!this.object.topX || this.object.topX <= 0){
-      return this.object.rows;
-    }else if(this.data){
-      var topX = this.object.topX;
-      var objectRows = this.object.rows;
-      var rows = this.data.rows.sort(function(r, z) {
-        return r.values[0].value - z.values[0].value;
-      }).reverse().slice(0, topX).map(function(r) {
-        return objectRows.filter(function(oR) {
-          return r.id == oR.id;
-        })[0];
-      });
-      return rows;
-    }else{
-      return [];
-    }
-  }),
 
   objectRows: computed(
     "object",

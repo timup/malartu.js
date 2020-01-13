@@ -26,7 +26,7 @@ export default Component.extend({
     }
   }),
 
-  goals: computed("goals.[]", "object.display_increment", "object.data.rows.length", function() {
+  goals: computed("goals.[]", "data", "object.display_increment", "object.data.rows.length", function() {
     if (this.dashboardGoals && this.data && this.data.rows.length > 0) {
       let self = this;
       return this.dashboardGoals.filter(function(goal) {
