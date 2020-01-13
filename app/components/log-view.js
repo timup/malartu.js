@@ -6,6 +6,7 @@ export default Component.extend({
   ajax: service(),
   user: service(),
   logs: [],
+  url: "/i2/logs",
   didInsertElement: function() {
     this.fetchLogs();
   },
@@ -23,7 +24,7 @@ export default Component.extend({
     });
   }),
   fetchLogs: function() {
-    this.get("ajax").request("/i2/logs").then((response) => {
+    this.get("ajax").request(this.url).then((response) => {
       this.set("logs", response.logs);
       var viewing = 5;
       if(response.logs.length < viewing) { viewing = response.logs.length; }

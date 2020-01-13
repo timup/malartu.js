@@ -66,7 +66,9 @@
         {{add-user admin=true addUser=(action "addSupport")}}
       {{/if}}
     {{/layout.section}}
+
     {{#layout.section oneHalf=true}}
+      {{log-view url=(concat "/i2/admin/customers/" model.customer.id "/logs")}}
     {{/layout.section}}
   {{/malartu-layout}}
 {{/malartu-page}}
