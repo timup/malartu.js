@@ -34,19 +34,19 @@
 
 
       {{#layout.section}}
-        {{#if (or model.goals.isRunning model.goals.value)}}
+        {{#if (or goals.isRunning goals.value)}}
           {{#malartu-card}}
             {{malartu-resource-list
               resourceName=(hash
                 singular="goal"
                 plural="goals"
               )
-              items=model.goals.value
+              items=goals.value
               itemComponent=(component
                 "malartu-resource-list/items/goal"
-                alerts=alerts
+                alerts=alerts.value
               )
-              loading=model.goals.isRunning
+              loading=(or goals.isRunning alerts.isRunning)
               promotedBulkActions=(array
                 (hash
                   content=(if (eq selectedItems.length 1) "Delete goal" "Delete goals")
@@ -84,5 +84,7 @@
       {{/layout.section}}
     {{/malartu-layout}}
   {{/malartu-page}}
+  <input type="hidden" name="" value="{{user.filter}}">
+
   {{outlet}}
 </div>

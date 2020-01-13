@@ -2,6 +2,8 @@ import Controller from "@ember/controller";
 import { inject as service } from "@ember/service";
 import layout from "../../templates/goals/index";
 import { A } from "@ember/array";
+import { task } from "ember-concurrency";
+import { computed } from '@ember/object';
 
 const emptyGoalsImage = "/assets/images/empty-state/goals.svg";
 
@@ -27,6 +29,24 @@ export default Controller.extend({
   selectedItems: "",
 
   showWarningBanner: false,
+
+  alerts: computed("user.filter", function() {
+    this.store.unloadAll("alert");
+    return this.get("alertsTask").perform();
+  }),
+  goals: computed("user.filter", function() {
+    this.store.unloadAll("goal");
+    return this.get("goalsTask").perform();
+  }),
+  alertsTask: task(function*() {
+    let alerts = yield this.store.findAll("alert");
+    return alerts;
+  }).cancelOn("deactivate"),
+
+  goalsTask: task(function*() {
+    let goals = yield this.store.findAll("goal");
+    return goals;
+  }).cancelOn("deactivate"),
 
   actions: {
     backToDashboard(dashboardId) {
@@ -135,12 +155,12 @@ export default Controller.extend({
 
   validateMetric(metric, displayIncrement) {
 
-    const goals = this.get("model.goals.value");
+    const goals = this.get("goals.value");
 
     let goalMetricIds = goals.map(
       goal => goal.metricId
     );
-    
+
     if (goalMetricIds.includes(metric.metric_id)) {
       // there is already a goal with the same metric id
 
@@ -150,17 +170,17 @@ export default Controller.extend({
       });
 
       // get all periods for goals
-      let goalPeriods = goalsOnMetric.map(goal => 
+      let goalPeriods = goalsOnMetric.map(goal =>
         goal.displayIncrement
       )
-      
+
       // is there an exisiting goal with this period
       if (goalPeriods.includes(displayIncrement)) {
         return false;
       } else {
         return true;
       }
-      
+
     } else {
       return true;
     }

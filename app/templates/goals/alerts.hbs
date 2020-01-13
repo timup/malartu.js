@@ -8,6 +8,7 @@
       singular="alert"
       plural="alerts"
     )
+    loading=(not model.alerts.isSuccessful)
     items=model.alerts.value
     itemComponent="malartu-resource-list/items/alert"
     selectedItems=selectedItems
