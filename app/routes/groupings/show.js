@@ -12,8 +12,14 @@ export default Route.extend({
   },
 
   deactivate() {
-    this.controller.model.grouping.value.rollbackAttributes();
+    if (this.controller.model.grouping) {
+      this.controller.model.grouping.value.rollbackAttributes();
+    }
     this.store.unloadAll("customMetric");
+    this.controller.setProperties({
+      openDetailsModal: false,
+      showDetailsModal: true
+    });
   },
 
   groupingTask: task(function*(grouping_id) {
@@ -21,12 +27,12 @@ export default Route.extend({
 
     if (!grouping) {
       this.transitionTo("groupings");
+    } else {
+      let customMetrics = yield this.get("customMetricsTask").perform(grouping);
+      grouping.set("customMetrics", customMetrics);
+
+      return grouping;
     }
-
-    let customMetrics = yield this.get("customMetricsTask").perform(grouping);
-    grouping.set("customMetrics", customMetrics);
-
-    return grouping;
   }).cancelOn("deactivate"),
 
   customMetricsTask: task(function*(grouping) {

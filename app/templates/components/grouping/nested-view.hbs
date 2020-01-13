@@ -152,9 +152,9 @@
             }}
               {{#group.item}}
                 {{#malartu-button
-                  disabled=(not (gt currentIndex 0))
+                  disabled=(not (gt formulaIndex 0))
                   plain=true
-                  onClick=(action "sendMoveUp" customMetric currentIndex)
+                  onClick=(action "sendMoveUp" formula formulaIndex)
                   size="slim"
                 }}
                   {{malartu-icon source="solid-caret-up"}}
@@ -164,7 +164,7 @@
               {{#group.item}}
                 {{#malartu-button
                   plain=true
-                  onClick=(action "sendMoveDown" customMetric currentIndex)
+                  onClick=(action "sendMoveDown" formula formulaIndex)
                   size="slim"
                 }}
                   {{malartu-icon source="solid-caret-down"}}
@@ -173,12 +173,7 @@
             {{/malartu-button-group}}
           </div>
 
-          
-
         {{/malartu-stack}}
       </div>
     {{/if}}
   {{/each}}
-
-  
-

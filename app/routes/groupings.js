@@ -9,6 +9,10 @@ export default Route.extend(NotLoggedIn, {
     };
   },
 
+  beforeModel() {
+    this.store.unloadAll("grouping");
+  },
+
   groupingsTask: task(function*() {
     let groupings = yield this.store.findAll("grouping");
 

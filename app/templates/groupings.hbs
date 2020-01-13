@@ -1,5 +1,13 @@
 {{#malartu-page
   title="Groupings"
+  secondaryActions=(array
+    (hash
+      icon="circle-plus-outline_minor"
+      onAction=(action "createGrouping")
+      text="Create grouping"
+    )
+  )
+  separator=true
 }}
   {{#malartu-layout
     as |layout|

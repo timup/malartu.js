@@ -16,18 +16,27 @@
       onAction=(transition-to "groupings")
     )
   )
-  secondaryActions=(array
+  actionGroups=(array
     (hash
-      text="Grouping details"
-      icon="solid-plus"
-      onAction=(action (mut dummy))
-    )
-    (hash
-      text="Delete grouping"
-      icon="solid-trash"
-      onAction=(action (mut dummy))
+      title="Settings"
+      icon="settings_major_monotone"
+      actions=(array
+        (hash
+          text="Grouping details"
+          icon="solid-clipboard-list"
+          onAction=(action (mut showDetailsModal openDetailsModal) true)
+        )
+      )
     )
   )
+  secondaryActions=(array
+    (hash
+      text="Delete grouping"
+      icon="trash-alt"
+      onAction=(action "deleteGrouping")
+    )
+  )
+  separator=true
 }}
   {{#malartu-layout
     as |layout|
@@ -86,7 +95,7 @@
                 currentIndex=i
                 section=model.grouping.value
 
-                delete=(action (mut dummy))
+                delete=(action "delete")
                 moveDown=(action (mut dummy))
                 moveUp=(action (mut dummy))
                 saveMetric=(action (mut dummy))
@@ -117,3 +126,27 @@
 
 {{/malartu-page}}
 
+{{#malartu-modal
+  onClose=(action "cancelDetailsModal")
+  open=detailsModalOpen
+  primaryAction=(hash
+    disabled=(not model.grouping.value.name)
+    text="Save"
+    onAction=(action "saveDetails")
+  )
+  secondaryActions=(array
+    (hash
+      text="Cancel"
+      onAction=(action "cancelDetailsModal")
+    )
+  )
+  sectioned=true
+  title="Grouping details"
+}}
+  {{malartu-text-field
+    label="Name"
+    helpText=(if model.grouping.value.isNew "A short way to identify this grouping.")
+    value=model.grouping.value.name
+    onChange=(action (mut model.grouping.value.name))
+  }}
+{{/malartu-modal}}
