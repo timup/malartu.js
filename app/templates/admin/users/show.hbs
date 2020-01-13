@@ -1,0 +1,33 @@
+{{#malartu-page
+  title=model.user.email
+  subtitle=model.user.name
+  fullWidth=true
+}}
+  {{#malartu-layout as |layout|}}
+    {{#if model.user.customer.id}}
+      {{#layout.section oneThird=true}}
+        {{#malartu-card title="Organization" as |card|}}
+          {{#card.section}}
+            {{#link-to "admin.customers/show" model.user.customer.id}}{{model.user.customer.name}} ({{model.user.customer.id}}){{/link-to}}
+          {{/card.section}}
+        {{/malartu-card}}
+      {{/layout.section}}
+    {{/if}}
+
+    {{#layout.section oneThird=true}}
+      {{#malartu-card title="User Info" as |card|}}
+        {{#card.section}}
+          Created At: {{model.user.created_at}}
+        {{/card.section}}
+
+        {{#card.section}}
+          Email: {{model.user.email}}
+        {{/card.section}}
+
+        {{#card.section}}
+          Name: {{model.user.name}}
+        {{/card.section}}
+      {{/malartu-card}}
+    {{/layout.section}}
+  {{/malartu-layout}}
+{{/malartu-page}}
