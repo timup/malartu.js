@@ -36,6 +36,8 @@ Router.map(function() {
     this.route('data_pulls/show', {path: "/data_pulls/:id"});
     this.route('coupons');
     this.route('stats');
+    this.route('users');
+    this.route("users/show", { path: "users/:id" });
   });
   this.route("consolidate");
   this.route("dashboard");

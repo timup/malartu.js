@@ -1,0 +1,24 @@
+{{#malartu-page
+  title="Users"
+  fullWidth=true
+}}
+  {{#malartu-layout as |layout|}}
+    {{#layout.section fullWidth=true}}
+      {{#malartu-card}}
+        {{malartu-resource-list
+          loading=(lt model.users.length 1)
+          resourceName=(hash
+            singular="user"
+            plural="users"
+          )
+          items=filteredUsers
+          itemComponent=(component "malartu-resource-list/items/user" )
+          filterControl=(component "malartu-resource-list/filter-control"
+            searchValue=searchValue
+            onSearchChange=(action "filterUsers")
+          )
+        }}
+      {{/malartu-card}}
+    {{/layout.section}}
+  {{/malartu-layout}}
+{{/malartu-page}}
