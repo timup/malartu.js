@@ -4,7 +4,7 @@
   {{#malartu-page
     fullWidth=true
     title=model.consolidation.value.name
-    breadcrumbs=(array 
+    breadcrumbs=(array
       (hash
         content="Consolidations"
         onAction=(transition-to "consolidations")
@@ -32,6 +32,19 @@
         )
       )
     )
+    actionGroups=(array
+      (hash
+        title="Add To Dashboard"
+        icon="settings_major_monotone"
+        actions=(array
+          (hash
+            text="...as a table"
+            icon="solid-table"
+            onAction=(action (mut addingToAs) "table")
+          )
+        )
+      )
+    )
   }}
     {{#malartu-layout
       as |layout|
@@ -40,9 +53,10 @@
         {{#malartu-card
           sectioned=true
         }}
-          {{consolidate-view 
+          {{consolidate-view
             filter=model.consolidation.value.value
             clients=model.clients.value
+            customMetrics=customMetrics.value
             mode=mode
           }}
         {{/malartu-card}}
@@ -61,3 +75,8 @@
 
   {{/malartu-page}}
 {{/if}}
+
+{{pick-dashboard
+  open=addingToAs
+  onSelect=(action "addToDashboard")
+  onClose=(action (mut addingToAs) false)}}

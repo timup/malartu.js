@@ -1,6 +1,6 @@
-{{!-- 
+{{!--
   Not currently working as the "pip" calculation is broken.
-  This will become important when we have an account consolidation with 
+  This will become important when we have an account consolidation with
   many clients.
  --}}
 {{!-- {{malartu-data-table/navigation
@@ -16,7 +16,7 @@
 
     <div class="Malartu-Consolidate__Column Malartu-Consolidate__Column--fixed">
       <div class="chartOfAccounts mode-{{mode}}">
-        <div 
+        <div
           class="schedule"
           data-malartu-header-cell="true"
         >
@@ -28,7 +28,7 @@
 
             {{#malartu-popover
               fullWidth=true
-              matchTriggerWidth=true 
+              matchTriggerWidth=true
               as |popover|
             }}
               {{#popover.activator}}
@@ -103,10 +103,10 @@
             text="Add custom metric"
           }}
         </div>
-        
+
       </div>
     </div>
-    
+
 
     {{#each clients as |client index|}}
       <div class="Malartu-Consolidate__Column">
