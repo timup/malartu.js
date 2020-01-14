@@ -1,11 +1,15 @@
-
-  {{!-- <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
-    {{dashboard/add-object
-      steps=steps
-      metricsAdded=metricsInGroup
-      addMetric=(action "addMetricToGroup")
-    }}
-  </div> --}}
+{{#if (eq editing.length 1)}}
+  {{#if (eq (get (get editing 0) "type") "custom")}}
+    <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
+      {{dashboard/add-object
+        steps=steps
+        metricsAdded=metricsInGroup
+        addMetric=(action "addMetricToGroup")
+      }}
+    </div>
+  {{/if}}
+{{/if}}
+<div class="" id="addObjectSpacer"></div>
 
 {{#malartu-page
   fullWidth=true
@@ -98,8 +102,7 @@
                 delete=(action "delete")
                 moveDown=(action (mut dummy))
                 moveUp=(action (mut dummy))
-                saveMetric=(action (mut dummy))
-                toggleMetricEditing=(action (mut dummy))
+                toggleMetricEditing=(action "toggleMetricEditing")
               }}
             {{/each}}
           </div>

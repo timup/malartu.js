@@ -3,11 +3,13 @@ import { inject as service } from "@ember/service";
 import { computed, set } from "@ember/object";
 
 export default Controller.extend({
-  queryParams: ['isNew'],
+  queryParams: ["isNew"],
 
   ajax: service(),
 
   grouping: service(),
+
+  spacer: service(),
 
   toast: service(),
 
@@ -20,6 +22,14 @@ export default Controller.extend({
   showEditDetailsModal: false,
 
   showNewDetailsModal: false,
+
+  steps: [
+    {
+      name: "Data",
+      url:
+        "/i2/dashboard/elements/data?filter=By Datasource,User Defined Metric"
+    }
+  ],
 
   groupingName: computed("model.grouping.value.name", function() {
     return this.get("model.grouping.value.name");
@@ -70,9 +80,12 @@ export default Controller.extend({
             customMetric.top_level = true;
             // There has to a better way to do this,
             // I just couldn't figure it out. TODO - clean up
-            let payload = {customMetric: customMetric};
+            let payload = { customMetric: customMetric };
             this.store.pushPayload("custom-metric", payload);
-            let storeCM = this.store.peekRecord('custom-metric', customMetric.id)
+            let storeCM = this.store.peekRecord(
+              "custom-metric",
+              customMetric.id
+            );
             this.model.grouping.value.customMetrics.pushObject(storeCM);
           },
           error => {
@@ -81,8 +94,32 @@ export default Controller.extend({
         );
     },
 
-    addMetricToGroup() {
-      console.log("add metric to group");
+    addMetricToGroup(metric) {
+      let editing = this.get("editing")[0];
+      if (editing && editing.type == "custom") {
+
+        let customMetric = this.get("model.grouping.value.customMetrics").filter(metric => {
+          return metric.id === editing.id;
+        })[0];
+
+        let type = "metric";
+        if (metric.custom) {
+          type = "custom";
+        }
+        if (metric.user_defined) {
+          type = "user_defined";
+        }
+        if (customMetric) {
+          customMetric.formula.pushObject({
+            id: metric.id,
+            name: metric.name,
+            type: type
+          });
+          this.save(customMetric);
+        }
+      } else {
+        this.get("toast").toast({ message: "Please pick a group." });
+      }
     },
 
     cancelDetailsModal() {
@@ -102,7 +139,10 @@ export default Controller.extend({
         metric,
         "grouping=" + this.get("groupingName")
       );
+      let storeMetric = this.store.peekRecord('custom-metric', metric.id);
+      storeMetric.unloadRecord();
       this.get("model.grouping.value.customMetrics").removeObject(metric);
+      this.set("editing", []);
     },
 
     deleteGrouping: function() {
@@ -127,7 +167,7 @@ export default Controller.extend({
     },
 
     saveDetails() {
-      if (this.get("isNew") ) {
+      if (this.get("isNew")) {
         this.send("addGroup");
         this.set("isNew", null);
       } else {
@@ -137,7 +177,45 @@ export default Controller.extend({
           this.updateGroupingName(changes[0]);
         }
       }
+    },
+
+    toggleMetricEditing: function(metric) {
+      let included = this.get("editing").filter(editingMetric => {
+        return (
+          editingMetric.id === metric.id && editingMetric.type === metric.type
+        );
+      })[0];
+
+      if (included) {
+        this.get("editing").removeObject(included);
+      } else {
+        this.get("editing").pushObject(metric);
+      }
+
+      this.get("spacer").setHeight();
     }
+  },
+
+  save: function(customMetric) {
+    this.get("ajax")
+      .put(
+        "/i2/custom_metrics/" +
+          customMetric.id +
+          "?grouping=" +
+          this.get("groupingName"),
+        customMetric
+      )
+      .then(
+        response => {
+          set(customMetric, "formula", response.custom_metric.formula);
+          set(
+            customMetric,
+            "formulaString",
+            response.custom_metric.formulaString
+          );
+        },
+        () => {}
+      );
   },
 
   updateGroupingName(name) {

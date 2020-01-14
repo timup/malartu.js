@@ -16,6 +16,7 @@ export default Component.extend({
   sectionEditing: null,
 
   steps: [{name: "Data", url: "/i2/dashboard/elements/data?filter=By Datasource,User Defined Metric"}],
+  
   didInsertElement: function() {
     this.fetchSections();
   },

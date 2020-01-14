@@ -6,5 +6,4 @@ export default Model.extend({
   type: attr("string"),
   url: attr("string"),
   customMetrics: hasMany("custom-metric")
-  // customMetrics: attr("string")
 });

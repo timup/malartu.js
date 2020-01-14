@@ -1,5 +1,5 @@
 import DS from 'ember-data';
-const { Model, attr, belongsTo } = DS;
+const { Model, attr} = DS;
 
 export default Model.extend({
   custom: attr("boolean"),
@@ -10,5 +10,4 @@ export default Model.extend({
   order: attr("number"),
   topLevel: attr("boolean"),
   type: attr("string"),
-  // grouping: belongsTo("grouping")
 });
