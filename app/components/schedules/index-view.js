@@ -61,7 +61,7 @@ export default Component.extend({
             timeframes: ["daily"],
             uid: "google_analytics",
             active: false,
-            integrated: false
+            integrated: true
           },
           {
             category: "user_customer",
@@ -135,15 +135,15 @@ export default Component.extend({
           }
         ],
         Sales: [
-          {
-            category: "sales",
-            description: "Connect sales data from Salesforce.",
-            name: "Salesforce",
-            timeframes: ["monthly", "daily", "quarterly"],
-            uid: "salesforce",
-            active: false,
-            integrated: false
-          },
+          // {
+          //   category: "sales",
+          //   description: "Connect sales data from Salesforce.",
+          //   name: "Salesforce",
+          //   timeframes: ["monthly", "daily", "quarterly"],
+          //   uid: "salesforce",
+          //   active: false,
+          //   integrated: false
+          // },
           {
             category: "sales",
             description: "Connect sales data from Salesloft.",
@@ -153,45 +153,45 @@ export default Component.extend({
             active: false,
             integrated: true
           },
-          {
-            category: "sales",
-            description:
-              "Connect foundation and non-profit CRM data from Neon.",
-            name: "Neon",
-            timeframes: ["monthly", "daily", "quarterly"],
-            uid: "neon",
-            active: false,
-            integrated: false
-          }
+          // {
+          //   category: "sales",
+          //   description:
+          //     "Connect foundation and non-profit CRM data from Neon.",
+          //   name: "Neon",
+          //   timeframes: ["monthly", "daily", "quarterly"],
+          //   uid: "neon",
+          //   active: false,
+          //   integrated: false
+          // }
         ],
         Marketing: [
-          {
-            category: "marketing",
-            description: "Connect company page data from Facebook.",
-            name: "Facebook",
-            timeframes: ["monthly", "daily", "quarterly"],
-            uid: "facebook",
-            active: false,
-            integrated: false
-          },
-          {
-            category: "marketing",
-            description: "Connect social data from Twitter.",
-            name: "Twitter",
-            timeframes: ["monthly", "daily", "quarterly"],
-            uid: "twitter",
-            active: false,
-            integrated: false
-          },
-          {
-            category: "marketing",
-            description: "Connect email marketing data from iContact.",
-            name: "iContact",
-            timeframes: ["monthly", "daily", "quarterly"],
-            uid: "icontact",
-            active: false,
-            integrated: false
-          },
+          // {
+          //   category: "marketing",
+          //   description: "Connect company page data from Facebook.",
+          //   name: "Facebook",
+          //   timeframes: ["monthly", "daily", "quarterly"],
+          //   uid: "facebook",
+          //   active: false,
+          //   integrated: false
+          // },
+          // {
+          //   category: "marketing",
+          //   description: "Connect social data from Twitter.",
+          //   name: "Twitter",
+          //   timeframes: ["monthly", "daily", "quarterly"],
+          //   uid: "twitter",
+          //   active: false,
+          //   integrated: false
+          // },
+          // {
+          //   category: "marketing",
+          //   description: "Connect email marketing data from iContact.",
+          //   name: "iContact",
+          //   timeframes: ["monthly", "daily", "quarterly"],
+          //   uid: "icontact",
+          //   active: false,
+          //   integrated: false
+          // },
           {
             category: "marketing",
             description: "Connect email marketing data from Mailchimp.",
@@ -201,15 +201,15 @@ export default Component.extend({
             active: false,
             integrated: true
           },
-          {
-            category: "marketing",
-            description: "Connect SEM data from SEMrush.",
-            name: "SEMrush",
-            timeframes: ["monthly", "daily", "quarterly"],
-            uid: "sem_rush",
-            active: false,
-            integrated: false
-          }
+          // {
+          //   category: "marketing",
+          //   description: "Connect SEM data from SEMrush.",
+          //   name: "SEMrush",
+          //   timeframes: ["monthly", "daily", "quarterly"],
+          //   uid: "sem_rush",
+          //   active: false,
+          //   integrated: false
+          // }
         ],
         Operational: [
           {

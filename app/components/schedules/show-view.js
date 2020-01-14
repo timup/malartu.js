@@ -51,7 +51,7 @@ export default Component.extend({
   }),
 
   accountsSchedule: computed("schedule.integration", function() {
-    return this.schedule && ["freshbooks"].includes(this.schedule.integration);
+    return this.schedule && ["freshbooks", "google_analytics"].includes(this.schedule.integration);
   }),
   fetchSchedule: function() {
     var params = "";
