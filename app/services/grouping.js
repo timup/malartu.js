@@ -1,6 +1,7 @@
 import Service from "@ember/service";
 import { set } from "@ember/object";
 import { inject as service } from "@ember/service";
+import DS from 'ember-data';
 
 export default Service.extend({
   ajax: service(),
@@ -20,6 +21,7 @@ export default Service.extend({
       // Which metrics you are adding
       var toAdd = editing[i];
       set(toAdd, "top_level", false);
+      set(toAdd, "topLevel", false);
       // Remove from Parent
       if (toAdd.parentID) {
         var parent = customMetrics.filter(function(m) {
@@ -51,12 +53,19 @@ export default Service.extend({
         });
         // Add to formula
         if (exiting.length == 0) {
+          // Have to do this because ember data does not include the 
+          // ID when the object is "serialized"
+          if (toAdd instanceof DS.Model) {
+            toAdd = {id: parseInt(toAdd.id), ...toAdd.toJSON()}
+          }
           metric.formula.pushObject(toAdd);
         }
       } else {
         set(toAdd, "top_level", true);
+        set(toAdd, "topLevel", true);
       }
     }
+
     for (var j = 0; j < toSave.length; j++) {
       this.save(toSave[j], filter); // save updated parent
     }
@@ -112,7 +121,7 @@ export default Service.extend({
     }
     this.formulaSort(formulas, customMetric, filter);
   },
-  
+
   moveUpWithinFormula: function(metric, customMetric, currentIndex, filter) {
     var id = metric.type + ":" + metric.id;
     var formulas = customMetric.formula.map(function(m) {

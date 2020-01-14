@@ -4,7 +4,6 @@
     spacing="tight"
     as |stack|
   }}
-    {{!-- {{input type="checkbox" class="groupCheckbox" checked=seletedInEditing change=(action "toggleMetricEditing" customMetric parentID)}} --}}
 
     {{#unless customMetric.topLevel}}
       <div class="Malartu-Grouping__GroupedIcon">
@@ -36,9 +35,6 @@
     {{/stack.item}}
 
     <div class="Malartu-Grouping__GroupActionDelete actions">
-      {{!-- {{#if (gt currentIndex 0)}}<a href="#" {{action "sendMoveUp" customMetric currentIndex}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "caret-up"}}</a>{{/if}} --}}
-      {{!-- <a href="#" {{action "sendMoveDown" customMetric currentIndex}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "caret-down"}}</a> --}}
-      {{!-- <a href="#" {{action "sendDelete" customMetric}} class="delete in-orange">{{fa-icon "trash"}}</a> --}}
       {{malartu-button
         icon="delete_major_monotone"
         onClick=(action "sendDelete" customMetric)
@@ -103,8 +99,6 @@
           as |stack|
         }}
 
-          {{!-- {{input type="checkbox" class="groupCheckbox" change=(action "toggleMetricEditing" formula customMetric.id)}} --}}
-
           {{#unless formula.topLevel}}
             <div class="Malartu-Grouping__GroupedIcon">
               {{malartu-icon 
@@ -130,10 +124,6 @@
           {{/stack.item}}
           
           <div class="Malartu-Grouping__MetricActionDelete actions">
-            {{!-- {{#if (gt formulaIndex 0)}}<a href="#" {{action "moveUp" formula formulaIndex}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "caret-up"}}</a>{{/if}} --}}
-            {{!-- <a href="#" {{action "moveDown" formula formulaIndex}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "caret-down"}}</a> --}}
-            {{!-- <a href="#" {{action "delete" formula}} class="delete in-orange">{{fa-icon "trash"}}</a> --}}
-
             {{malartu-button
               icon="delete_major_monotone"
               onClick=(action "delete" formula)
@@ -151,7 +141,7 @@
                 {{#malartu-button
                   disabled=(not (gt formulaIndex 0))
                   plain=true
-                  onClick=(action "sendMoveUp" formula formulaIndex)
+                  onClick=(action "moveUp" formula formulaIndex)
                   size="slim"
                 }}
                   {{malartu-icon source="solid-caret-up"}}
@@ -161,7 +151,7 @@
               {{#group.item}}
                 {{#malartu-button
                   plain=true
-                  onClick=(action "sendMoveDown" formula formulaIndex)
+                  onClick=(action "moveDown" formula formulaIndex)
                   size="slim"
                 }}
                   {{malartu-icon source="solid-caret-down"}}

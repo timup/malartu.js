@@ -9,6 +9,8 @@ export default Controller.extend({
 
   grouping: service(),
 
+  random: service(),
+
   spacer: service(),
 
   toast: service(),
@@ -49,14 +51,18 @@ export default Controller.extend({
     return this.get("isNew") && this.get("showNewDetailsModal");
   }),
 
-  topCustomMetrics: computed("model.grouping.value.customMetrics", function() {
-    var cms = this.get("model.grouping.value.customMetrics") || [];
-    return cms
-      .filter(function(cm) {
-        return cm.topLevel;
-      })
-      .sortBy("order");
-  }),
+  topCustomMetrics: computed(
+    "reloadSort",
+    "model.grouping.value.customMetrics",
+    function() {
+      var cms = this.get("model.grouping.value.customMetrics") || [];
+      return cms
+        .filter(function(cm) {
+          return cm.topLevel;
+        })
+        .sortBy("order");
+    }
+  ),
 
   actions: {
     addGroup() {
@@ -97,8 +103,9 @@ export default Controller.extend({
     addMetricToGroup(metric) {
       let editing = this.get("editing")[0];
       if (editing && editing.type == "custom") {
-
-        let customMetric = this.get("model.grouping.value.customMetrics").filter(metric => {
+        let customMetric = this.get(
+          "model.grouping.value.customMetrics"
+        ).filter(metric => {
           return metric.id === editing.id;
         })[0];
 
@@ -139,7 +146,7 @@ export default Controller.extend({
         metric,
         "grouping=" + this.get("groupingName")
       );
-      let storeMetric = this.store.peekRecord('custom-metric', metric.id);
+      let storeMetric = this.store.peekRecord("custom-metric", metric.id);
       storeMetric.unloadRecord();
       this.get("model.grouping.value.customMetrics").removeObject(metric);
       this.set("editing", []);
@@ -163,6 +170,51 @@ export default Controller.extend({
               this.get("toast").toast({ response: e });
             }
           );
+      }
+    },
+
+    moveDown: function(metric) {
+      var currentOrder = metric.order;
+      var next = this.get("topCustomMetrics")[currentOrder];
+      if (next) {
+        set(metric, "order", currentOrder + 1);
+        this.save(metric);
+        set(next, "order", currentOrder);
+        this.save(next);
+        this.set("reloadSort", this.get("random").hex(10));
+      }
+    },
+
+    moveTo: function(metric, popover) {
+      this.get("grouping").moveTo(
+        metric,
+        this.get("editing"),
+        this.get("model.grouping.value.customMetrics"),
+        "grouping="+this.get("groupingName")
+      );
+
+      // this.model.grouping.value.customMetrics.removeObjects(this.editing);
+
+      this.set("editing", []);
+      this.get("spacer").setHeight();
+
+      this.set("reloadSort", this.get("random").hex(10));
+      
+      popover.close();
+    },
+
+    moveUp: function(metric) {
+      let currentOrder = metric.order;
+
+      if (metric.order > 1) {
+        let before = this.get("topCustomMetrics")[currentOrder - 2];
+        if (before) {
+          set(metric, "order", currentOrder - 1);
+          this.save(metric);
+          set(before, "order", currentOrder);
+          this.save(before);
+        }
+        this.set("reloadSort", this.get("random").hex(10));
       }
     },
 

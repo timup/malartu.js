@@ -80,6 +80,17 @@
                           Top Level
                         </button>
                       </li>
+                      {{#each topCustomMetrics as |custom|}}
+                        {{consolidate/nested-title-view
+                          customMetrics=model.grouping.value.customMetrics
+                          metric=custom
+                          mode=mode
+                          indent=1
+                          editing=editing
+                          moveTo=(action "moveTo")
+                          popover=popover
+                        }}
+                      {{/each}}
                     </ul>
                   </li>
                 </ul>
@@ -98,10 +109,9 @@
                 indent=1
                 currentIndex=i
                 section=model.grouping.value
-
                 delete=(action "delete")
-                moveDown=(action (mut dummy))
-                moveUp=(action (mut dummy))
+                moveDown=(action "moveDown")
+                moveUp=(action "moveUp")
                 toggleMetricEditing=(action "toggleMetricEditing")
               }}
             {{/each}}
