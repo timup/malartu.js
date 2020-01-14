@@ -1,6 +1,9 @@
 <div class="numberView">
+
   <div class="number">
-    {{number-helper number type=object.numberType decimals=object.decimalPlaces}}
+    {{#malartu-text-style variation=goalVariation}}
+      {{number-helper number type=object.numberType decimals=object.decimalPlaces}}
+    {{/malartu-text-style}}
     {{#if object.variancePercent}}
       <div class="variance {{if (lte variance 0) "in-gray"}}" style="{{{if (gt variance 0) (concat "color: " user.theme.html.primary)}}}">
         {{#if (lt variance 0)}}
@@ -12,10 +15,18 @@
       </div>
     {{/if}}
   </div>
+
   {{#if nextToLabel}}
     <div class="nextTo">
       <div class="label"> {{nextToLabel}} </div>
       {{number-helper nextTo type=object.numberType decimals=object.decimalPlaces}}
+    </div>
+  {{/if}}
+
+  {{#if goal}}
+    <div class="goal">
+      <div class="label">Goal</div>
+      {{dashboard/object/number-goal goal=goal}}
     </div>
   {{/if}}
 </div>

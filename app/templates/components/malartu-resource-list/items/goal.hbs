@@ -14,10 +14,10 @@
     {{!-- .Malartu-Stack-Item__withMinWidth sets a min width for consistent alignment --}}
     {{#stack.item class="Malartu-Stack-Item__withMinWidth"}}
       {{malartu-heading text=item.name tagName="h3"}}
-      {{!-- {{malartu-text-style
+      {{malartu-text-style
         variation="subdued"
-        text=(concat "Metric ID " item.metricId)
-      }} --}}
+        text=(capitalize item.displayIncrement)
+      }}
     {{/stack.item}}
 
     {{#stack.item}}

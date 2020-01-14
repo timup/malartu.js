@@ -178,6 +178,34 @@
         {{/if}}
       {{/if}}
 
+      {{#if (and (not (gt object.rows.length 1)) (not-eq object.kind "sheet") (not-eq object.kind "table"))}}
+        {{#malartu-form-layout}}
+          {{malartu-checkbox
+            label="Show goal"
+            checked=object.showGoal
+            onChange=(action (mut object.showGoal))
+          }}
+        {{/malartu-form-layout}}
+      {{/if}}
+
+      {{#if (eq object.kind "table")}}
+        {{#malartu-form-layout}}
+          {{malartu-checkbox
+            label="Show goals"
+            checked=object.showGoal
+            onChange=(action (mut object.showGoal))
+          }}
+        {{/malartu-form-layout}}
+      {{/if}}
+
+
+      {{#malartu-form-layout}}
+        {{malartu-checkbox
+          label="Show dates"
+          checked=object.showDates
+          onChange=(action (mut object.showDates))
+        }}
+      {{/malartu-form-layout}}
 
       <a href="#" class="hover dropdown" onclick={{action "toggle" "showBlockOptions"}}>
         {{#malartu-label}}

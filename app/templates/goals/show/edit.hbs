@@ -1,10 +1,10 @@
-{{#malartu-modal 
+{{#malartu-modal
   title="Edit goal"
   sectioned=false
   onClose=(action "closeModal")
   open=modalOpen
-  primaryAction=(hash 
-    text="Save" 
+  primaryAction=(hash
+    text="Save"
     onAction=(action "save")
     loading=saveButtonLoading
   )
@@ -22,11 +22,11 @@
   )
   as |modal|
 }}
-  
+
   {{#if showErrorBanner}}
     {{#modal.section}}
-      {{#malartu-banner 
-        title="Goal could not be saved:" 
+      {{#malartu-banner
+        title="Goal could not be saved:"
         status="critical"
         onDismiss=(action "hideErrorBanner")
       }}
@@ -39,9 +39,9 @@
     {{#malartu-form}}
       {{#malartu-form-layout as |formLayout|}}
         {{#formLayout.group}}
-          {{malartu-text-field 
-            label="Name" 
-            value=model.goal.value.name 
+          {{malartu-text-field
+            label="Name"
+            value=model.goal.value.name
             helpText=(concat "Metric ID: " model.goal.value.metricId)
             onChange=(action "handleNameChange")
             error=nameError
@@ -62,7 +62,7 @@
               )
               (hash
                 label="TTM"
-                value="TTM"
+                value="ttm"
               )
               (hash
                 label="Monthly"
@@ -86,8 +86,8 @@
         {{#formLayout.group}}
           {{malartu-text-field
             label="Good"
-            align="right" 
-            connectedLeft=(component 'malartu-select'  
+            align="right"
+            connectedLeft=(component 'malartu-select'
               options=(array
                 (hash
                   label="Above"
@@ -103,17 +103,17 @@
             )
             value=model.goal.value.green
             onChange=(action "handleGreenChange")
-            suffix=(component 
-              "malartu-icon" 
+            suffix=(component
+              "malartu-icon"
               source=(if (eq model.goal.value.operator "greater") "caret-up_minor" "caret-down_minor")
               color="green"
             )
             error=greenError
           }}
-          {{malartu-text-field 
+          {{malartu-text-field
             label="Bad"
-            align="right" 
-            connectedLeft=(component 'malartu-select'  
+            align="right"
+            connectedLeft=(component 'malartu-select'
               options=(array
                 (hash
                   label="Below"
@@ -129,8 +129,8 @@
             )
             value=model.goal.value.red
             onChange=(action "handleRedChange")
-            suffix=(component 
-              "malartu-icon" 
+            suffix=(component
+              "malartu-icon"
               source=(if (eq model.goal.value.operator "greater") "caret-down_minor" "caret-up_minor")
               color="red"
             )
@@ -142,7 +142,7 @@
   {{/modal.section}}
 
     {{!-- {{#modal.section}}
-      {{#malartu-card 
+      {{#malartu-card
         title="Alerts"
         sectioned=true
         headerActions=(array
@@ -156,10 +156,10 @@
           {{#if model.alerts.value}}
             {{#each model.alerts.value as |alert|}}
               {{#stack.item}}
-                {{malartu-avatar 
+                {{malartu-avatar
                   customer=false
-                  name=alert.name 
-                  initials=(trim-string alert.name 0 1) 
+                  name=alert.name
+                  initials=(trim-string alert.name 0 1)
                   size="small"
                 }}
               {{/stack.item}}
@@ -170,5 +170,5 @@
         {{/malartu-stack}}
       {{/malartu-card}}
     {{/modal.section}} --}}
-  
+
 {{/malartu-modal}}

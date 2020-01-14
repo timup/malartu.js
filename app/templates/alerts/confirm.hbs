@@ -1,0 +1,19 @@
+{{#malartu-modal
+  title="Confirm Alert"
+  open=true
+  onClose=(transition-to "dashboard")
+  primaryAction=(hash
+    text="Done"
+    onAction=(transition-to "goals")
+  )
+  as |modal|
+}}
+  {{#modal.section}}
+    Your alert endpoint is
+    {{#if confirmed.isSuccessful}}
+      confirmed
+    {{else}}
+      being confirmed...
+    {{/if}}
+  {{/modal.section}}
+{{/malartu-modal}}

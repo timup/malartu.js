@@ -85,6 +85,7 @@
     "@babel/plugin-transform-block-scoping": "^7.6.2",
     "@shopify/polaris-icons": "^3.4.0",
     "chart.js": "^2.8.0",
+    "chartjs-plugin-annotation": "^0.5.7",
     "chartjs-plugin-datalabels": "^0.7.0",
     "html2pdf.js": "timup/html2pdf.js#patch/page-break",
     "moment": "^2.24.0",

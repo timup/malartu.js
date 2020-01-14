@@ -34,17 +34,33 @@
           }}
         {{else if (eq object.kind "sheet")}}
           {{!Sheets can load to be able to add cells}}
-          {{dashboard/object/sheet-view dashboard=dashboard object=object objectData=data mode=mode editingCell=editingCell editCell=(action "editCell")}}
+          {{dashboard/object/sheet-view 
+            dashboard=dashboard 
+            object=object 
+            objectData=data 
+            mode=mode 
+            editingCell=editingCell 
+            editCell=(action "editCell")
+          }}
         {{else if (eq object.kind "table")}}
-          {{dashboard/object/table-view object=object objectData=data}}
+          {{dashboard/object/table-view 
+            object=object 
+            objectData=data
+            objectGoals=goals
+          }}
         {{else if (or (eq object.kind "bar") (eq object.kind "line") (eq object.kind "stacked") (eq object.kind "pie") (eq object.kind "scatter"))}}
           {{dashboard/object/chart-view
             object=object
             objectData=data
+            objectGoals=goals
             print=print
           }}
         {{else if (eq object.kind "number")}}
-          {{dashboard/object/number-view object=object objectData=data}}
+          {{dashboard/object/number-view 
+            object=object 
+            objectData=data
+            objectGoals=goals
+          }}
         {{else}}
           {{animations/malartu-u}}
         {{/if}}
@@ -105,6 +121,14 @@
                   (hash
                     text="Export to CSV"
                     onAction=(action "export")
+                  )
+                  (hash	
+                    text="View goals"	
+                    onAction=(transition-to "goals.index")	
+                  )	
+                  (hash	
+                    text="Create goals from metrics"	
+                    onAction=(transition-to "goals.index" (query-params chartId=object.id dashboardSid=dashboard.sid))	
                   )
                 )
                 (array

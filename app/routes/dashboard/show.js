@@ -6,7 +6,8 @@ export default Route.extend(NotLoggedIn, {
   model: function(params) {
     return {
       dashboard: this.get("dashboardTask").perform(params.sid),
-      // objects: this.get("objectsTask").perform(params.sid)
+      goals: this.get("goalsTask").perform(),
+      // objects: this.get("objectsTask").perform(params.sid),
       sid: params.sid
     };
   },
@@ -14,6 +15,11 @@ export default Route.extend(NotLoggedIn, {
   dashboardTask: task(function*(dashboardSid){
     let dashboard = yield this.store.queryRecord('dashboard', { dashboardSid: dashboardSid });
     return dashboard;
+  }),
+
+  goalsTask: task(function*(){
+    let goals = yield this.store.findAll('goal');
+    return goals;
   }),
 
   // objectsTask: task(function*(dashboardSid){

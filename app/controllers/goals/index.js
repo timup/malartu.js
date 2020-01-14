@@ -2,6 +2,8 @@ import Controller from "@ember/controller";
 import { inject as service } from "@ember/service";
 import layout from "../../templates/goals/index";
 import { A } from "@ember/array";
+import { task } from "ember-concurrency";
+import { computed } from '@ember/object';
 
 const emptyGoalsImage = "/assets/images/empty-state/goals.svg";
 
@@ -22,9 +24,29 @@ export default Controller.extend({
 
   dashboardSid: null,
 
+  displayIncrement: null,
+
   selectedItems: "",
 
   showWarningBanner: false,
+
+  alerts: computed("user.filter", function() {
+    this.store.unloadAll("alert");
+    return this.get("alertsTask").perform();
+  }),
+  goals: computed("user.filter", function() {
+    this.store.unloadAll("goal");
+    return this.get("goalsTask").perform();
+  }),
+  alertsTask: task(function*() {
+    let alerts = yield this.store.findAll("alert");
+    return alerts;
+  }).cancelOn("deactivate"),
+
+  goalsTask: task(function*() {
+    let goals = yield this.store.findAll("goal");
+    return goals;
+  }).cancelOn("deactivate"),
 
   actions: {
     backToDashboard(dashboardId) {
@@ -86,7 +108,7 @@ export default Controller.extend({
         let displayIncrement = object.display_increment;
 
         object.rows.forEach(row => {
-          if (this.validateMetric(row.metric)) {
+          if (this.validateMetric(row.metric, displayIncrement)) {
             this.addGoal(row.metric, displayIncrement);
           } else {
             this.addMetricWarning(row.metric);
@@ -131,13 +153,34 @@ export default Controller.extend({
     );
   },
 
-  validateMetric(metric) {
-    let goalMetricIds = this.get("model.goals.value").map(
+  validateMetric(metric, displayIncrement) {
+
+    const goals = this.get("goals.value");
+
+    let goalMetricIds = goals.map(
       goal => goal.metricId
     );
 
     if (goalMetricIds.includes(metric.metric_id)) {
-      return false;
+      // there is already a goal with the same metric id
+
+      // get all goals for metric
+      let goalsOnMetric = goals.filter(goal => {
+        return goal.metricId === metric.metric_id;
+      });
+
+      // get all periods for goals
+      let goalPeriods = goalsOnMetric.map(goal =>
+        goal.displayIncrement
+      )
+
+      // is there an exisiting goal with this period
+      if (goalPeriods.includes(displayIncrement)) {
+        return false;
+      } else {
+        return true;
+      }
+
     } else {
       return true;
     }

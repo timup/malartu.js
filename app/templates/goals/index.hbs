@@ -2,7 +2,7 @@
   {{#malartu-page
     title="Alerts & Goals"
     separator=true
-    breadcrumbs=(if from (array 
+    breadcrumbs=(if from (array
       (hash
         content="Back to dashboard"
         onAction=(action "backToDashboard" from)
@@ -13,15 +13,14 @@
         icon="clock_minor"
         text="Alert schedule"
         onAction=(transition-to "goals.alerts/schedule")
-        disabled=true
       )
     )
   }}
     {{#malartu-layout as |layout|}}
       {{#if (and addedMetricWarnings showWarningBanner)}}
         {{#layout.section}}
-          {{#malartu-banner 
-            title="There was an issue adding goals:" 
+          {{#malartu-banner
+            title="There was an issue adding goals:"
             status="warning"
           }}
             {{#malartu-list type="bullet" as |list|}}
@@ -32,22 +31,22 @@
           {{/malartu-banner}}
         {{/layout.section}}
       {{/if}}
-      
+
 
       {{#layout.section}}
-        {{#if (or model.goals.isRunning model.goals.value)}}
+        {{#if (or goals.isRunning goals.value)}}
           {{#malartu-card}}
             {{malartu-resource-list
               resourceName=(hash
                 singular="goal"
                 plural="goals"
               )
-              items=model.goals.value
-              itemComponent=(component 
+              items=goals.value
+              itemComponent=(component
                 "malartu-resource-list/items/goal"
-                alerts=alerts
+                alerts=alerts.value
               )
-              loading=model.goals.isRunning
+              loading=(or goals.isRunning alerts.isRunning)
               promotedBulkActions=(array
                 (hash
                   content=(if (eq selectedItems.length 1) "Delete goal" "Delete goals")
@@ -74,9 +73,9 @@
         {{/if}}
 
         {{#malartu-footer-help}}
-          Learn how to create new goals in the 
-          {{malartu-button 
-            text="Malartu University" 
+          Learn how to create new goals in the
+          {{malartu-button
+            text="Malartu University"
             url="https://www.malartu.co/university"
             external=true
             plain=true
@@ -85,6 +84,7 @@
       {{/layout.section}}
     {{/malartu-layout}}
   {{/malartu-page}}
+  <input type="hidden" name="" value="{{user.filter}}">
+
   {{outlet}}
 </div>
-

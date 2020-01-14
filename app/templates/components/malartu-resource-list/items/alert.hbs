@@ -1,14 +1,17 @@
-{{#malartu-resource-list/item
-  itemId=item.id
-  url=item.url
-  accessibilityLabel=accessibilityLabel
-  media=(component
-    "malartu-avatar"
-    size="small"
-    name=item.name
-    initials=(trim-string item.name 0 1)
-  )
-}}
-  {{malartu-heading text=item.name tagName="h3"}}
-  {{malartu-caption text=(concat (capitalize item.delivery) " - " item.identifier)}}
-{{/malartu-resource-list/item}}
+{{#malartu-card subdued=(not item.confirmedAt)}}
+  {{#malartu-resource-list/item
+    itemId=item.id
+    url=item.url
+    accessibilityLabel=accessibilityLabel
+    subdued=true
+    media=(component
+      "malartu-avatar"
+      size="small"
+      name=item.name
+      initials=(trim-string item.name 0 1)
+    )
+  }}
+    {{malartu-heading text=item.name tagName="h3"}}
+    {{malartu-caption text=(concat (capitalize item.delivery) " - " item.identifier (if (not item.confirmedAt) " - Unconfirmed"))}}
+  {{/malartu-resource-list/item}}
+{{/malartu-card}}
