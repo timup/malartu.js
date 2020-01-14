@@ -3,6 +3,8 @@ import { inject as service } from "@ember/service";
 import { computed, set } from "@ember/object";
 
 export default Controller.extend({
+  queryParams: ['isNew'],
+
   ajax: service(),
 
   grouping: service(),
@@ -13,26 +15,11 @@ export default Controller.extend({
 
   editing: [],
 
-  openDetailsModal: false,
+  isNew: null,
 
-  showDetailsModal: true,
+  showEditDetailsModal: false,
 
-  detailsModalOpen: computed(
-    "groupingIsNew",
-    "openDetailsModal",
-    "showDetailsModal",
-    function() {
-      if (this.get("groupingIsNew")) {
-        return (this.get("groupingIsNew") && this.get("showDetailsModal")) || !(this.get("groupingName"));
-      } else {
-        return this.get("showDetailsModal") && this.get("openDetailsModal");
-      }
-    }
-  ),
-
-  groupingIsNew: computed("model.grouping.value.isNew", function() {
-    return this.get("model.grouping.value.isNew");
-  }),
+  showNewDetailsModal: false,
 
   groupingName: computed("model.grouping.value.name", function() {
     return this.get("model.grouping.value.name");
@@ -46,6 +33,10 @@ export default Controller.extend({
     } else {
       return null;
     }
+  }),
+
+  newDetailsModalOpen: computed("isNew", "showNewDetailsModal", function() {
+    return this.get("isNew") && this.get("showNewDetailsModal");
   }),
 
   topCustomMetrics: computed("model.grouping.value.customMetrics", function() {
@@ -82,15 +73,12 @@ export default Controller.extend({
             let payload = {customMetric: customMetric};
             this.store.pushPayload("custom-metric", payload);
             let storeCM = this.store.peekRecord('custom-metric', customMetric.id)
-            this.model.grouping.value.customMetrics.pushObject(storeCM)
+            this.model.grouping.value.customMetrics.pushObject(storeCM);
           },
           error => {
             this.get("toast").toast({ response: error });
           }
         );
-      if (this.showDetailsModal) {
-        this.set("showDetailsModal", false);
-      }
     },
 
     addMetricToGroup() {
@@ -98,14 +86,14 @@ export default Controller.extend({
     },
 
     cancelDetailsModal() {
-      if (this.get("groupingIsNew")) {
+      if (this.get("isNew")) {
         this.transitionToRoute("groupings");
       } else {
         let changes = this.get("model.grouping.value").changedAttributes().name;
         if (changes) {
           this.set("model.grouping.value.name", changes[0]);
         }
-        this.set("showDetailsModal", false);
+        this.set("showEditDetailsModal", false);
       }
     },
 
@@ -139,13 +127,11 @@ export default Controller.extend({
     },
 
     saveDetails() {
-      if (this.get("groupingIsNew") ) {
-        debugger;
+      if (this.get("isNew") ) {
         this.send("addGroup");
-        // this.set("showDetailsModal", false);
-        // this.set("openDetailsModal", false);
+        this.set("isNew", null);
       } else {
-        this.set("openDetailsModal", false);
+        this.set("showEditDetailsModal", false);
         let changes = this.get("model.grouping.value").changedAttributes().name;
         if (changes) {
           this.updateGroupingName(changes[0]);

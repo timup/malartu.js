@@ -16,10 +16,13 @@ export default Route.extend({
       this.controller.model.grouping.value.rollbackAttributes();
     }
     this.store.unloadAll("customMetric");
-    this.controller.setProperties({
-      openDetailsModal: false,
-      showDetailsModal: true
-    });
+  },
+
+  setupController(controller, model) {
+    this._super(controller, model)
+    if (controller.isNew) {
+      controller.set("showNewDetailsModal", true)
+    }
   },
 
   groupingTask: task(function*(grouping_id) {

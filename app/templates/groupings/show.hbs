@@ -24,7 +24,7 @@
         (hash
           text="Grouping details"
           icon="solid-clipboard-list"
-          onAction=(action (mut showDetailsModal openDetailsModal) true)
+          onAction=(action (mut showEditDetailsModal) true)
         )
       )
     )
@@ -107,7 +107,7 @@
 
           {{malartu-button
             text="Add group"
-            onAction=(action (mut dummy))
+            onClick=(action "addGroup")
           }}
         </div>
       {{/malartu-card}}
@@ -128,7 +128,7 @@
 
 {{#malartu-modal
   onClose=(action "cancelDetailsModal")
-  open=detailsModalOpen
+  open=showEditDetailsModal
   primaryAction=(hash
     disabled=(not model.grouping.value.name)
     text="Save"
@@ -145,7 +145,32 @@
 }}
   {{malartu-text-field
     label="Name"
-    helpText=(if model.grouping.value.isNew "A short way to identify this grouping.")
+    helpText="A short way to identify this grouping."
+    value=model.grouping.value.name
+    onChange=(action (mut model.grouping.value.name))
+  }}
+{{/malartu-modal}}
+
+{{#malartu-modal
+  onClose=(action "cancelDetailsModal")
+  open=newDetailsModalOpen
+  primaryAction=(hash
+    disabled=(not model.grouping.value.name)
+    text="Save"
+    onAction=(action "saveDetails")
+  )
+  secondaryActions=(array
+    (hash
+      text="Cancel"
+      onAction=(action "cancelDetailsModal")
+    )
+  )
+  sectioned=true
+  title="Grouping details"
+}}
+  {{malartu-text-field
+    label="Name"
+    helpText="A short way to identify this grouping."
     value=model.grouping.value.name
     onChange=(action (mut model.grouping.value.name))
   }}
