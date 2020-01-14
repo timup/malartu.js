@@ -193,8 +193,6 @@ export default Controller.extend({
         "grouping="+this.get("groupingName")
       );
 
-      // this.model.grouping.value.customMetrics.removeObjects(this.editing);
-
       this.set("editing", []);
       this.get("spacer").setHeight();
 

@@ -75,7 +75,7 @@
                         <button
                           type="button"
                           class="Malartu-OptionList-Option__SingleSelectOption"
-                          onclick={{action (action "moveTo" null)}}
+                          onclick={{action (action "moveTo" null popover)}}
                         >
                           Top Level
                         </button>
@@ -99,7 +99,6 @@
             {{/popover.content}}
           {{/malartu-popover}}
 
-
           <div class="Malartu-Grouping__Groups">
             {{#each topCustomMetrics as |customMetric i|}}
               {{grouping/nested-view
@@ -116,7 +115,6 @@
               }}
             {{/each}}
           </div>
-          
 
           {{malartu-button
             text="Add group"
