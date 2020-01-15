@@ -259,7 +259,7 @@
   sectioned=false
   title="👋 Welcome to the Malartu platform"
   open=(eq url.pop "welcome")
-  onClose=(action "removePop")
+  onClose=(action "setParam" (if user.account.plan.client "advisorAccount" "goToIntegrations"))
   size="small"
   primaryAction=(hash
     text="Let's do this"

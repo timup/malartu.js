@@ -77,9 +77,9 @@
             {{#if (or hasSecondaryActions hasActionGroups)}}
               <div class="Malartu-Page-Header__SecondaryActions">
                 <div class="Malartu-Page-Header__IndividualActions">
-                  {{#each secondaryActions as |secondaryAction|}}
+                  {{#each secondaryActions as |secondaryAction i|}}
                     {{#if secondaryAction}}
-                      <div class="Malartu-Page-Header__IndividualAction">
+                      <div class="Malartu-Page-Header__IndividualAction" id="MalartuPage__SecondaryAction{{i}}">
                         {{malartu-page/action
                           text=secondaryAction.text
                           disclosure=secondaryAction.disclosure
@@ -120,7 +120,9 @@
       {{#if primaryAction}}
         {{!-- Primary action gets rendered twice, with one getting hidden based on media queries. --}}
         <div class="Malartu-Page-Header__PrimaryAction">
-          {{component primaryActionButton onClick=(action primaryAction.onAction)}}
+          {{component primaryActionButton
+            id="MalartuPage__PrimaryAction"
+            onClick=(action primaryAction.onAction)}}
         </div>
       {{/if}}
     {{/with}}

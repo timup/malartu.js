@@ -1,6 +1,6 @@
 {{#if (eq windowView.rightSideNav "open")}}
   <div class="rightSideNavBackground" {{action "done"}}></div>
-  <div class="rightSideNav topNav-{{windowView.topNav}}">
+  <div class="rightSideNav topNav-{{windowView.topNav}}" id="rightSideNav">
     {{#if (eq view "JSON")}}
       {{dashboard/object/code-editor dashboard=dashboard object=object}}
     {{else}}

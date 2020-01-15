@@ -11,14 +11,17 @@ const Router = EmberRouter.extend(RouterScroll, {
   init() {
     this._super(...arguments);
     var router = this;
-    this.on('routeDidChange', () => {
+    this.on('routeDidChange', (transition) => {
       router.url.reloaded();
       var hsq = window._hsq;
       if (hsq) {
         hsq.push(["setPath", window.location.pathname + window.location.search]);
         hsq.push(["trackPageView"]);
       }
-      router.windowView.close("rightSideNav");
+      console.log(transition);
+      if(transition.from && transition.to && transition.from.name !== transition.to.name){
+        router.windowView.close("rightSideNav");
+      }
     });
   }
 });

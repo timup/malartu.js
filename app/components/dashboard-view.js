@@ -24,6 +24,8 @@ export default Component.extend({
 
   toast: service(),
 
+  url: service(),
+
   user: service(),
 
   viewService: service(),
@@ -454,8 +456,9 @@ export default Component.extend({
       var object = this.get("dashboard.objects").filter(function(o) {
         return id == o.id;
       })[0];
-      this.set("editingObject", object);
+      console.log(object);
       this.get("windowView").open("rightSideNav");
+      this.set("editingObject", object);
       this.set("showAddObjectsSheet", false);
     },
 
@@ -512,7 +515,7 @@ export default Component.extend({
         goals: goals,
         objects: this.get("dashboard.objects")
       };
-      
+
       this.get("ajax")
         .post("/i2/dashboards/" + this.get("dashboard.sid") + "/snapshot", data)
         .then(
@@ -594,6 +597,29 @@ export default Component.extend({
     },
     togglePickObjectsPeriod() {
       this.set("pickObjectsPeriod", !this.pickObjectsPeriod);
+    },
+
+    /*
+    /  Dashboard Intro Shepherd actions
+    */
+    dashboardIntro() {
+      if(this.mode == "edit") {
+        this.send('toggleMode');
+      }
+      this.set("pop", "dashboardintro")
+    },
+    afterDashboardIntro() {
+      if(this.mode == "view") {
+        this.send('toggleMode');
+      }
+      this.set('pop', 'addblocks');
+    },
+    afterToEdit() {
+      let self = this
+      self.send('editObject', self.dashboard.objects[0].id);
+      later((function() {
+        self.set('pop', 'toggleblockoptions');
+      }), 200);
     }
   },
 

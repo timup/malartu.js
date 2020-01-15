@@ -50,6 +50,13 @@
           icon="save_minor"
           onAction=(action "savePdf")
         )
+        (if (view-helper "write" view)
+          (hash
+            text="Guide"
+            icon="solid-magic"
+            onAction=(action "dashboardIntro")
+          )
+        )
       )
 
       (array
@@ -57,6 +64,13 @@
           text="Download"
           icon="save_minor"
           onAction=(action "savePdf")
+        )
+        (if (view-helper "write" view)
+          (hash
+            text="Guide"
+            icon="solid-magic"
+            onAction=(action "dashboardIntro")
+          )
         )
       )
     )
@@ -374,4 +388,90 @@
     }}
   {{/malartu-stack}}
 </div>
+{{/if}}
+
+
+{{#if loaded}}
+  {{#if (eq url.pop "dashboardintro")}}
+    {{shepherd-js step=(hash
+        text='Click here or press shift+E to edit'
+        attachTo=(hash
+          element='#MalartuPage__PrimaryAction'
+          on='left'
+        )
+        next=true
+      )
+      onNext=(action "afterDashboardIntro")
+    }}
+  {{/if}}
+
+  {{#if (eq mode "edit")}}
+    {{#if (eq url.pop "addblocks")}}
+      {{shepherd-js step=(hash
+          text='Click here to add new blocks'
+          attachTo=(hash
+            element='#MalartuPage__SecondaryAction0'
+            on='bottom'
+          )
+          next=true
+        )
+        onNext=(action (mut pop) "toedit")
+      }}
+    {{/if}}
+
+    {{#if (eq url.pop "toedit")}}
+      {{shepherd-js step=(hash
+          text='Click the pencil on any block to edit'
+          attachTo=(hash
+            element='#objectGrid'
+            on='top'
+          )
+          next=true
+        )
+        onNext=(action "afterToEdit")
+      }}
+    {{/if}}
+  {{/if}}
+
+  {{#if editingObject}}
+    {{#if (eq url.pop "toggleblockoptions")}}
+      {{shepherd-js step=(hash
+          text='Toggle different block options to customize the chart type or view period'
+          attachTo=(hash
+            element='#rightSideNav'
+            on='left'
+          )
+          next=true
+        )
+        onNext=(action (mut pop) "metricbrowser")
+      }}
+    {{/if}}
+
+    {{#if (eq url.pop "metricbrowser")}}
+      {{shepherd-js step=(hash
+          text='Use the metric browser to add new metrics to this block'
+          attachTo=(hash
+            element='#dashboardAddObjects'
+            on='bottom'
+          )
+          next=true
+        )
+        onNext=(action (mut pop) "helpcenter")
+      }}
+    {{/if}}
+  {{/if}}
+
+  {{#if (eq url.pop "helpcenter")}}
+    {{shepherd-js step=(hash
+        text='Visit the help center to learn more about building boards'
+        attachTo=(hash
+          element='#helpcenternav'
+          on='bottom'
+        )
+        next=true
+        nextText="Done"
+      )
+      onNext=(action (mut pop) "")
+    }}
+  {{/if}}
 {{/if}}
