@@ -58,26 +58,31 @@ export default Component.extend(EditableTable, {
         var objectRows = this.object.rows;
         var objectGoals = this.objectGoals;
 
-        var rows = this.data.rows
-          .sort(function(r, z) {
-            return r.values[0].value - z.values[0].value;
-          })
-          .reverse()
-          .slice(0, topX)
-          .map(row => {
-            let filteredRow = objectRows.filter(function(objectRow) {
-              return row.id == objectRow.id;
-            })[0];
+        var rows;
+        if(this.data){
+          rows = this.data.rows
+            .sort(function(r, z) {
+              return r.values[0].value - z.values[0].value;
+            })
+            .reverse()
+            .slice(0, topX)
+            .map(row => {
+              let filteredRow = objectRows.filter(function(objectRow) {
+                return row.id == objectRow.id;
+              })[0];
 
-            return {
-              ...filteredRow,
-              goal: objectGoals
-                ? objectGoals.find(goal => {
-                    return goal.metricId === filteredRow.metric.metric_id;
-                  })
-                : null
-            };
-          }, this);
+              return {
+                ...filteredRow,
+                goal: objectGoals
+                  ? objectGoals.find(goal => {
+                      return goal.metricId === filteredRow.metric.metric_id;
+                    })
+                  : null
+              };
+            }, this);
+        }else{
+          rows = objectRows.slice(0, topX);
+        }
 
         return rows;
       }
