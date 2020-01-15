@@ -326,7 +326,7 @@
             <div class="objectColumn" data-column-id="{{column.id}}">
               <div class="column">
                 <a href="#" class="remove" {{action "removeColumn" column.id}}>{{fa-icon "times"}}</a>
-                {{input type="text" name="column"  class="malartu-input full" value=column.name change=(action "setColumnField" column.id "name" column.name)}}
+                {{input type="text" name="column"  class="malartu-input full" value=column.name change=(action "setColumnField" column.id "name" column.name) autocomplete="off"}}
 
                 {{#if (eq object.kind "sheet")}}
                   <a href="#" class="options" {{action "showOptions" column.id}}>{{fa-icon "ellipsis-v"}}</a>

@@ -38,9 +38,14 @@
         icon="settings_major_monotone"
         actions=(array
           (hash
-            text="...as a table"
+            text="As Table (Drilldown)"
             icon="solid-table"
             onAction=(action (mut addingToAs) "table")
+          )
+          (hash
+            text="As Sheet + Table (Static)"
+            icon="solid-th-large"
+            onAction=(action (mut addingToAs) "nextTos")
           )
         )
       )
@@ -78,5 +83,6 @@
 
 {{pick-dashboard
   open=addingToAs
+  loading=building
   onSelect=(action "addToDashboard")
   onClose=(action (mut addingToAs) false)}}

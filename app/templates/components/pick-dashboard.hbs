@@ -3,9 +3,9 @@
   title="Dashboards"
   onClose=onClose
   primaryAction=(hash
-    text="Select"
+    text=(if loading "Loading..." "Select")
     onAction=(action "chooseDashboard")
-    disabled=(or (not choosenDashboard) (lt choosenDashboard.length 1))
+    disabled=(or (not choosenDashboard) (lt choosenDashboard.length 1) loading)
   )
   as |modal|
 }}

@@ -26,10 +26,9 @@
     </div> -->
   </div>
 
-  {{#if pickDashboard}}
-    <div class="modalBackground" {{action "copyObject"}}></div>
-    <div class="modal small">
-      {{pick-dashboard selected=(action "copyObjectTo")}}
-    </div>
-  {{/if}}
+  {{pick-dashboard
+    open=pickDashboard
+    onSelect=(action "copyObjectTo")
+    onClose=(action "copyObject")
+  }}
 {{/if}}
