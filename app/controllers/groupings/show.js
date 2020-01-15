@@ -142,14 +142,17 @@ export default Controller.extend({
     },
 
     delete: function(metric) {
-      this.get("grouping").delete(
+      let didCancel = this.get("grouping").delete(
         metric,
         "grouping=" + this.get("groupingName")
       );
-      let storeMetric = this.store.peekRecord("custom-metric", metric.id);
-      storeMetric.unloadRecord();
-      this.get("model.grouping.value.customMetrics").removeObject(metric);
-      this.set("editing", []);
+
+      if (!didCancel) {
+        let storeMetric = this.store.peekRecord("custom-metric", metric.id);
+        storeMetric.unloadRecord();
+        this.get("model.grouping.value.customMetrics").removeObject(metric);
+        this.set("editing", []);
+      }
     },
 
     deleteGrouping: function() {

@@ -437,8 +437,10 @@ export default Component.extend(
       },
 
       removeCustomMetric: function(customMetric) {
-        this.get("grouping").delete(customMetric);
-        this.get("customMetrics").removeObject(customMetric);
+        let didCancel = this.get("grouping").delete(customMetric);
+        if (!didCancel) {
+          this.get("customMetrics").removeObject(customMetric);
+        }
       },
 
       setEditingCM: function(customMetric) {
