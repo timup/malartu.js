@@ -239,6 +239,14 @@
 
           {{#if (or (eq object.kind "table") (eq object.kind "sheet"))}}
             {{malartu-checkbox
+              label="Hide labels"
+              checked=object.hideLabels
+              onChange=(action (mut object.hideLabels))
+            }}
+          {{/if}}
+
+          {{#if (or (eq object.kind "table") (eq object.kind "sheet"))}}
+            {{malartu-checkbox
               label="Show column totals"
               checked=object.columnTotals
               onChange=(action (mut object.columnTotals))

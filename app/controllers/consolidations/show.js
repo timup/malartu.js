@@ -45,11 +45,11 @@ export default Controller.extend({
     },
 
     addToDashboard(dashboard) {
+      var customMetrics = this.inOrder();
       let objects, rows = [];
       let addingAs = this.addingToAs;
       if(addingAs == "table"){
-        rows = this.customMetrics.value
-                   .filter(function(m) { return m.top_level; })
+        rows = customMetrics.filter(function(m) { return m.top_level; })
                    .map(function(m) {
                      let metric = {};
                      if(m.id){
@@ -83,8 +83,7 @@ export default Controller.extend({
                           id: random.hex(20)
                         };
                       });
-        rows = this.customMetrics.value
-                   .map(function(m) {
+        rows = customMetrics.map(function(m) {
                      let align = "left";
                      if(!m.top_level) { align = "left-indent"; }
                      return {
@@ -94,8 +93,7 @@ export default Controller.extend({
                      };
                    });
 
-        let cells = this.customMetrics.value
-                        .map(function(m, rowI) {
+        let cells = customMetrics.map(function(m, rowI) {
                           let row = rows[rowI]
                           let clientMetrics = m.formula.filter(function(f) { return f.type !== "custom"; })
                           if(clientMetrics.length > 0){
@@ -121,8 +119,7 @@ export default Controller.extend({
                           }
                         });
 
-        let rows2 = this.customMetrics.value
-                        .map(function(m) {
+        let rows2 = customMetrics.map(function(m) {
                           let align = "left";
                           if(!m.top_level) { align = "left-indent"; }
 
@@ -179,11 +176,38 @@ export default Controller.extend({
       }, (e)=> {
         this.toast.toast({response: e});
       });
-
     },
 
     setMode: function(mode) {
       this.set("mode", mode);
+    }
+  },
+
+  inOrder() {
+    let customMetrics = this.customMetrics.value;
+    let topLevel = customMetrics.filter(function(m) { return m.top_level; })
+                                .sort(function(a, b) { return a.order - b.order; });
+    let self = this;
+    let ordered = []
+    topLevel.map(function(m) {
+      self.metricsFor(m, ordered);
+      return m;
+    });
+    return ordered;
+  },
+
+  metricsFor(metric, ordered) {
+    let self = this;
+    let customMetrics = this.customMetrics.value.sort();
+    var allCustom = metric.formula.map(function(f) { return f.type == "custom"; }).uniq()[0];
+    ordered.pushObject(metric);
+    if(allCustom) {
+      return metric.formula.map(function(f) {
+        let from = customMetrics.filter(function(m) { return m.id == f.id; })[0];
+        return self.metricsFor(from, ordered);
+      });
+    }else{
+      return metric;
     }
   }
 });
