@@ -12,21 +12,35 @@
   {{#malartu-layout
     as |layout|
   }}
-    
     {{#layout.section}}
-      {{#malartu-card}}
-        {{malartu-resource-list
-          items=model.groupings.value
-          itemComponent="malartu-resource-list/items/grouping"
-          loading=model.groupings.isRunning
-          resourceName=(hash
-            singular="grouping"
-            plural="groupings"
+      
+
+      {{#if (and (not model.groupings.value) (not model.groupings.isRunning)) }}
+        {{malartu-empty-state
+          heading="Create a grouping to combine metrics."
+          image=emptyGroupingsImage
+          text="Groupings allow you to aggregate metrics within a workspace."
+          action=(hash
+            text="Learn more"
+            url="https://www.malartu.co/university"
+            external=true
           )
         }}
-      {{/malartu-card}}
-    {{/layout.section}}
+      {{else}}
+        {{#malartu-card}}
+          {{malartu-resource-list
+            items=model.groupings.value
+            itemComponent="malartu-resource-list/items/grouping"
+            loading=model.groupings.isRunning
+            resourceName=(hash
+              singular="grouping"
+              plural="groupings"
+            )
+          }}
+        {{/malartu-card}}
 
+      {{/if}}
+    {{/layout.section}}
   {{/malartu-layout}}
 
   {{#malartu-footer-help}}
