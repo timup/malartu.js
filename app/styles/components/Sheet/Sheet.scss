@@ -9,6 +9,8 @@ $sheet-desktop-width: rem(380px);
   box-shadow: shadow(layer);
   z-index: z-index("modal", $fixed-element-stacking-order);
 
+  transition: transform duration(slow) easing(base);
+
   @media screen and (-ms-high-contrast: active) {
     border-left: border();
   }
@@ -63,7 +65,7 @@ $sheet-desktop-width: rem(380px);
 }
 
 .Malartu-Sheet-leave {
-  transform: translateX(-100%);
+  transform: translateX(0%);
 }
 
 .Malartu-Sheet-leave.Malartu-Sheet-leave-active {
