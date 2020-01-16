@@ -72,15 +72,44 @@ export default Component.extend({
 
   willDestroyElement: function() {
     Mousetrap.unbind("shift+e");
+    Mousetrap.unbind("shift+b");
+    Mousetrap.unbind("t a b l e");
+    Mousetrap.unbind("s h e e t");
+    Mousetrap.unbind("t e x t");
   },
 
   shortCuts: computed("view", function() {
     var editor = this;
     if (this.viewService.canView("write", this.view)) {
-      return Mousetrap.bind("shift+e", function() {
+      Mousetrap.bind("shift+e", function() {
         editor.send("toggleMode");
       });
+
+      Mousetrap.bind("shift+b", function() {
+        if(editor.mode == "edit") {
+          editor.set("showAddObjectsSheet", !editor.showAddObjectsSheet);
+        }
+      });
+
+      Mousetrap.bind("t a b l e", function() {
+        if(editor.mode == "edit" && editor.showAddObjectsSheet) {
+          editor.send("addTable");
+        }
+      });
+
+      Mousetrap.bind("s h e e t", function() {
+        if(editor.mode == "edit" && editor.showAddObjectsSheet) {
+          editor.send("addSheet");
+        }
+      });
+
+      Mousetrap.bind("t e x t", function() {
+        if(editor.mode == "edit" && editor.showAddObjectsSheet) {
+          editor.send("addText");
+        }
+      });
     }
+    return "";
   }),
 
   dashboardChange: observer("sid", function() {
@@ -512,7 +541,7 @@ export default Component.extend({
         goals: goals,
         objects: this.get("dashboard.objects")
       };
-      
+
       this.get("ajax")
         .post("/i2/dashboards/" + this.get("dashboard.sid") + "/snapshot", data)
         .then(
