@@ -167,6 +167,7 @@ export default Controller.extend({
     this.set("saveButtonLoading", true);
     this.get("ajax").put("/i2/alert_schedule", {alert_schedule: this.alertSchedule.value}).then(() => {
       this.set("saveButtonLoading", false);
+      this.send("closeModal");
     }, (e)=> {
       this.set("saveButtonLoading", false);
       this.toast.toast({response: e});
