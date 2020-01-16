@@ -1,16 +1,6 @@
 .invite {
-  .inviteAccess {
-    display: block;
-    padding: 5px 20px 15px 20px;;
-    margin: 0px 0px 5px 0px;
-    border: 1px solid $lightgray;
-    border-radius: $borderRadius;
-    color: $gray;
-    .name { display: inline-block; padding-top: 5px;}
-    select { float: right; }
-  }
-  .clientDashboards {
-    margin-left: 5%;
+  li  .Malartu-OptionList-Select {
+    margin-left: auto;
   }
   .actions {
     text-align: right;
