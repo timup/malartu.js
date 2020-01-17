@@ -35,7 +35,7 @@ export default Component.extend(EditableTable, {
 
   objectRows: computed(
     "object",
-    "object.{rows.length,showGoal}",
+    "object.{showGoal,rows.@each.bold,rows.@each.italic,rows.@each.underlined,rows.@each.nameAlignment,rows.@each.metric,rows.@each.numberType,rows.@each.chartType}",
     "objectData",
     function() {
       if (!this.object.topX || this.object.topX <= 0) {
