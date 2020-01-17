@@ -9,9 +9,46 @@
 
   {{#if user.loggedIn}}
     <div class="rightSide loggedIn">
-      <a class="helpCenter hover hide-on-small-only" href={{helpCenterUrl}} target="_blank" style="{{{concat "color: " user.theme.html.primary}}}" id="helpcenternav">
-        {{fa-icon "question-circle" prefix="far"}} &nbsp;Help
-      </a>
+      {{#if (not (media "isSmall"))}}
+        {{#malartu-popover
+          fullWidth=true
+          as |popover|
+        }}
+          {{#popover.activator}}
+            <a href="#" style="{{{concat "color: " user.theme.html.primary}}}" id="helpcenternav">
+              {{fa-icon "question-circle" prefix="far"}}&nbsp;Help
+            </a>
+          {{/popover.activator}}
+
+          {{#popover.content}}
+            {{malartu-action-list
+              sections=(array
+                (hash
+                  items=(array
+                    (hash
+                      text="Help center"
+                      icon="question-mark_major_monotone"
+                      onAction=(action "launch" helpCenterUrl)
+                    )
+                    (hash
+                      text="Contact support"
+                      icon="user-circle"
+                      onAction=(action "launch" "https://help.malartu.co/knowledge/kb-tickets/new")
+                    )
+                    (hash
+                      text="Keyboard shortcuts"
+                      icon="keyboard"
+                      onAction=(action (mut showShortcuts) true)
+                    )
+                  )
+                )
+              )
+              onActionAnyItem=(action "closePopover" popover)
+            }}
+          {{/popover.content}}
+        {{/malartu-popover}}
+      {{/if}}
+
       {{#link-to "notifications" class="notifications hover hide-on-small-only" style=(if (gt user.notifications 0) (concat "color: " user.theme.html.primary))}}
         {{#if (gt user.notifications 0)}}
           <div class="count"> {{user.notifications}} </div>
@@ -112,3 +149,80 @@
     </div>
   {{/if}}
 </nav>
+
+
+{{#malartu-modal
+  open=showShortcuts
+  title="Keyboard shortcuts"
+  onClose=(action (mut showShortcuts) false)
+  secondaryActions=(array
+    (hash
+      text="Close"
+      onAction=(action (mut showShortcuts) false)
+    )
+  )
+  as |modal|}}
+
+  {{#modal.section flush=true}}
+    {{#malartu-card title="Dashboards" as |card|}}
+      {{#card.section}}
+        &nbsp;
+        {{malartu-keyboard-key text="shift"}} + {{malartu-keyboard-key text="e"}}
+        Toggle editing mode on a dashboard
+      {{/card.section}}
+
+      {{#card.section}}
+        &nbsp;
+        {{malartu-keyboard-key text="shift"}} + {{malartu-keyboard-key text="b"}}
+        Toggle "Add blocks" picker on a dashboard while editing
+      {{/card.section}}
+
+      {{#card.section}}
+        &nbsp;
+        {{malartu-keyboard-key text="t"}} {{malartu-keyboard-key text="a"}} {{malartu-keyboard-key text="b"}} {{malartu-keyboard-key text="l"}} {{malartu-keyboard-key text="e"}}
+        Add a table block while the "Add blocks" picker is open
+      {{/card.section}}
+
+      {{#card.section}}
+        &nbsp;
+        {{malartu-keyboard-key text="s"}} {{malartu-keyboard-key text="h"}} {{malartu-keyboard-key text="e"}} {{malartu-keyboard-key text="e"}} {{malartu-keyboard-key text="t"}}
+        Add a sheet block while the "Add blocks" picker is open
+      {{/card.section}}
+
+      {{#card.section}}
+        &nbsp;
+        {{malartu-keyboard-key text="t"}} {{malartu-keyboard-key text="e"}} {{malartu-keyboard-key text="x"}} {{malartu-keyboard-key text="t"}}
+        Add a text block while the "Add blocks" picker is open
+      {{/card.section}}
+    {{/malartu-card}}
+  {{/modal.section}}
+
+  {{#modal.section flush=true}}
+    {{#malartu-card title="Workspaces" as |card|}}
+      {{#card.section}}
+        &nbsp;
+        {{malartu-keyboard-key text="shift"}} + {{malartu-keyboard-key text="0"}}
+        Move to your {{user.account.name}} organization
+      {{/card.section}}
+
+      {{#each user.accounts as |account i|}}
+        {{#card.section}}
+          &nbsp;
+          {{malartu-keyboard-key text="shift"}} + {{malartu-keyboard-key text=(math-helper i 1)}}
+          Move to your {{account.name}} workspace
+        {{/card.section}}
+      {{/each}}
+    {{/malartu-card}}
+  {{/modal.section}}
+
+  {{#modal.section flush=true}}
+    {{#malartu-card title="Shortcuts" as |card|}}
+      {{#card.section}}
+        &nbsp;
+        {{malartu-keyboard-key text="shift"}} + {{malartu-keyboard-key text="s"}}
+        Show the keyboard shortcuts
+      {{/card.section}}
+    {{/malartu-card}}
+  {{/modal.section}}
+
+{{/malartu-modal}}

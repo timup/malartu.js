@@ -17,6 +17,11 @@ export default Component.extend({
 
   userObserver: observer("user.user.id", function() {
     this.connect();
+    let self = this;
+    Mousetrap.bind("shift+s", function() {
+      self.set("showShortcuts", !self.showShortcuts);
+    });
+
   }),
 
   userDisplayName: computed("user.user.{firstName,lastName,email}", function() {
@@ -31,8 +36,8 @@ export default Component.extend({
   }),
 
   actions: {
-    launchHelpCenter() {
-      window.open(this.helpCenterUrl);
+    launch(url) {
+      window.open(url);
     },
 
     logOut: function() {
