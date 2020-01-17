@@ -443,6 +443,8 @@ export default Component.extend(
         let didCancel = this.get("grouping").delete(customMetric);
         if (!didCancel) {
           this.get("customMetrics").removeObject(customMetric);
+          this.set("reloadUnmapped", this.get("random").hex(10));
+          this.set("reloadSort", this.get("random").hex(10));
         }
       },
 
