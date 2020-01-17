@@ -54,7 +54,6 @@ export default Controller.extend({
     return yield this.get("ajax").request("/i2/invite/pending?filter=Schedule&"+extra).then((r) => {
       return r.invites;
     }, (e)=> {
-      this.get("toast").toast({response: e});
       return [];
     });
   }),

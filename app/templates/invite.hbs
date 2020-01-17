@@ -16,78 +16,181 @@
         }}
       {{else}}
         {{#layout.section fullWidth=true}}
-          {{malartu-heading tagName="h5" text="Add User Information"}}
-          <input type="text" class="malartu-input" value="" placeholder="Email" id="email">
-        {{/layout.section}}
-        {{#layout.section fullWidth=true}}
-          {{malartu-heading tagName="h5" text="Select Access"}}
-          <a class="inviteAccess hover" {{action "add" (if user.account.client "Client" "Customer") user.account.id}} style="{{{if (array-contains permissionString (concat (if user.account.client "Client" "Customer") user.account.id)) (concat "background-color: " user.theme.rgb.primarySoft)}}}" href="#" >
-            <div class="name">{{user.account.name}}</div>
-
-            <select class="malartu-input" id="customerLevel" {{action "prevent" bubbles=false}}>
-              <option value="read">Read</option>
-              <option value="write">Write</option>
-              <option value="admin">Admin</option>
-            </select>
-          </a>
+          {{#malartu-card title="Add User Information" as |card|}}
+            {{#card.section}}
+              <input type="text" class="malartu-input" value="" placeholder="Email" id="email">
+            {{/card.section}}
+          {{/malartu-card}}
         {{/layout.section}}
 
-        {{#layout.section fullWidth=true}}
-          {{#if (and (not user.account.client) (gt user.accounts.length 0) (array-contains permissionString (concat "Customer" user.account.id)))}}
-            {{malartu-heading tagName="h5" text="Clients you Manage:"}}
-            <!-- Only show the other account when given access to the top account -->
-            {{#each user.accounts as |account|}}
-              <a class="inviteAccess hover" href="#" {{action "add" "Client" account.id}} style="{{{if (array-contains permissionString (concat "Client" account.id)) (concat "background-color: " user.theme.rgb.primarySoft)}}}">
-                <div class="name">{{account.name}}</div>
+        {{! Organization Level Access }}
+        {{#layout.section oneHalf=true}}
+          {{#malartu-card title="Select organization access" as |card|}}
+            {{#card.section}}
+              <ul class="Malartu-OptionList__Options"  aria-multiselectable="">
+                <li aria-selected="" class="Malartu-OptionList-Option ember-view" {{action "add" (if user.account.client "Client" "Customer") user.account.id}}>
+                  <label for="16" class="Malartu-OptionList-Option__Label">
+                    <div class="Malartu-OptionList-Option__Checkbox">
+                      <div  class="Malartu-OptionList-Checkbox Malartu-OptionList-Checkbox--active ember-view">
+                        <input class="Malartu-OptionList-Checkbox__Input" type="checkbox" checked={{array-contains permissionString (concat (if user.account.client "Client" "Customer") user.account.id)}}>
+                        <div class="Malartu-OptionList-Checkbox__Backdrop"></div>
+                        <div class="Malartu-OptionList-Checkbox__Icon">
+                          <span  class="Malartu-Icon ember-view">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" class="Malartu-Icon__Svg" focusable="false" aria-hidden="true"><path d="M8.315 13.859l-3.182-3.417a.506.506 0 010-.684l.643-.683a.437.437 0 01.642 0l2.22 2.393 4.942-5.327a.437.437 0 01.643 0l.643.684a.504.504 0 010 .683l-5.91 6.35a.437.437 0 01-.642 0" fill=""></path></svg>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
 
-                <select class="malartu-input" id="clientLevel{{account.id}}" {{action "prevent" bubbles=false}}>
-                  <option value="read">Read</option>
-                  <option value="write">Write</option>
-                  <option value="admin">Admin</option>
-                </select>
-              </a>
-              {{#if (and (array-contains permissionString (concat "Client" account.id)) (filter-helper dashboards.dashboards field="filter" value=(concat "client_id=" account.id)))}}
-                <div class="clientDashboards">
-                  {{malartu-heading tagName="h6" text="Dashboards"}}
-                  {{#each (filter-helper dashboards.dashboards field="filter" value=(concat "client_id=" account.id)) as |dashboard|}}
-                    <a class="inviteAccess hover" href="#" {{action "add" "Dashboard" dashboard.id}} style="{{{if (array-contains permissionString (concat "Dashboard" dashboard.id)) (concat "background-color: " user.theme.rgb.primarySoft)}}}">
-                      <div class="name">{{dashboard.name}}</div>
+                    {{user.account.name}}
 
-                      <select class="malartu-input" id="dashboardLevel{{dashboard.id}}" {{action "prevent" bubbles=false}}>
+                    {{#if (array-contains permissionString (concat (if user.account.client "Client" "Customer") user.account.id))}}
+                      <select class="malartu-input Malartu-OptionList-Select" id="customerLevel" {{action "prevent" bubbles=false}}>
                         <option value="read">Read</option>
                         <option value="write">Write</option>
                         <option value="admin">Admin</option>
                       </select>
-                    </a>
+                    {{/if}}
+                  </label>
+                </li>
+              </ul>
+            {{/card.section}}
+          {{/malartu-card}}
+        {{/layout.section}}
+
+
+        {{! Organization Dashboards }}
+        {{#layout.section oneHalf=true}}
+          {{#malartu-card title=(concat "Select " user.account.name " dashboard access") as |card|}}
+            {{#card.section}}
+              {{#each dashboards.owned as |dashboard|}}
+                <ul class="Malartu-OptionList__Options"  aria-multiselectable="">
+                  <li aria-selected="" class="Malartu-OptionList-Option ember-view" {{action "add" "Dashboard" dashboard.id}}>
+                    <label for="16" class="Malartu-OptionList-Option__Label">
+                      <div class="Malartu-OptionList-Option__Checkbox">
+                        <div  class="Malartu-OptionList-Checkbox Malartu-OptionList-Checkbox--active ember-view">
+                          <input class="Malartu-OptionList-Checkbox__Input" type="checkbox" checked={{array-contains permissionString (concat "Dashboard" dashboard.id)}}>
+                          <div class="Malartu-OptionList-Checkbox__Backdrop"></div>
+                          <div class="Malartu-OptionList-Checkbox__Icon">
+                            <span  class="Malartu-Icon ember-view">
+                              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" class="Malartu-Icon__Svg" focusable="false" aria-hidden="true"><path d="M8.315 13.859l-3.182-3.417a.506.506 0 010-.684l.643-.683a.437.437 0 01.642 0l2.22 2.393 4.942-5.327a.437.437 0 01.643 0l.643.684a.504.504 0 010 .683l-5.91 6.35a.437.437 0 01-.642 0" fill=""></path></svg>
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {{dashboard.name}}
+
+                      {{#if (array-contains permissionString (concat "Dashboard" dashboard.id))}}
+                        <select class="malartu-input Malartu-OptionList-Select" id="dashboardLevel{{dashboard.id}}" {{action "prevent" bubbles=false}}>
+                          <option value="read">Read</option>
+                          <option value="write">Write</option>
+                          <option value="admin">Admin</option>
+                        </select>
+                      {{/if}}
+                    </label>
+                  </li>
+                </ul>
+              {{/each}}
+            {{/card.section}}
+          {{/malartu-card}}
+        {{/layout.section}}
+
+        {{! Only show the other account when given access to the top account }}
+        {{#if (and (not user.account.client) (gt user.accounts.length 0) (array-contains permissionString (concat "Customer" user.account.id)))}}
+          {{#layout.section fullWidth=true}}
+            {{#malartu-card title="Select workspace access" as |card|}}
+              {{#card.section}}
+                {{#each user.accounts as |account|}}
+                  <ul class="Malartu-OptionList__Options"  aria-multiselectable="">
+                    <li aria-selected="" class="Malartu-OptionList-Option ember-view" {{action "add" "Client" account.id}}>
+                      <label for="16" class="Malartu-OptionList-Option__Label">
+                        <div class="Malartu-OptionList-Option__Checkbox">
+                          <div  class="Malartu-OptionList-Checkbox Malartu-OptionList-Checkbox--active ember-view">
+                            <input class="Malartu-OptionList-Checkbox__Input" type="checkbox" checked={{array-contains permissionString (concat "Client" account.id)}}>
+                            <div class="Malartu-OptionList-Checkbox__Backdrop"></div>
+                            <div class="Malartu-OptionList-Checkbox__Icon">
+                              <span  class="Malartu-Icon ember-view">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" class="Malartu-Icon__Svg" focusable="false" aria-hidden="true"><path d="M8.315 13.859l-3.182-3.417a.506.506 0 010-.684l.643-.683a.437.437 0 01.642 0l2.22 2.393 4.942-5.327a.437.437 0 01.643 0l.643.684a.504.504 0 010 .683l-5.91 6.35a.437.437 0 01-.642 0" fill=""></path></svg>
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+
+                        {{account.name}}
+
+                        {{#if (array-contains permissionString (concat "Client" account.id))}}
+                          <select class="malartu-input Malartu-OptionList-Select" id="clientLevel{{account.id}}" {{action "prevent" bubbles=false}}>
+                            <option value="read">Read</option>
+                            <option value="write">Write</option>
+                            <option value="admin">Admin</option>
+                          </select>
+                        {{/if}}
+                      </label>
+                    </li>
+                  </ul>
+                {{/each}}
+              {{/card.section}}
+            {{/malartu-card}}
+          {{/layout.section}}
+        {{/if}}
+
+        {{#each user.accounts as |account|}}
+          {{#if (and (array-contains permissionString (concat "Client" account.id)) (filter-helper dashboards.dashboards field="filter" value=(concat "client_id=" account.id)))}}
+            {{#layout.section oneThird=true}}
+              {{#malartu-card title=(concat "Select dashboard access for workspace " account.name) as |card|}}
+                {{#card.section}}
+                  {{#each (filter-helper dashboards.dashboards field="filter" value=(concat "client_id=" account.id)) as |dashboard|}}
+                    <ul class="Malartu-OptionList__Options"  aria-multiselectable="">
+                      <li aria-selected="" class="Malartu-OptionList-Option ember-view" {{action "add" "Dashboard" dashboard.id}}>
+                        <label for="16" class="Malartu-OptionList-Option__Label">
+                          <div class="Malartu-OptionList-Option__Checkbox">
+                            <div  class="Malartu-OptionList-Checkbox Malartu-OptionList-Checkbox--active ember-view">
+                              <input class="Malartu-OptionList-Checkbox__Input" type="checkbox" checked={{array-contains permissionString (concat "Dashboard" dashboard.id)}}>
+                              <div class="Malartu-OptionList-Checkbox__Backdrop"></div>
+                              <div class="Malartu-OptionList-Checkbox__Icon">
+                                <span  class="Malartu-Icon ember-view">
+                                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" class="Malartu-Icon__Svg" focusable="false" aria-hidden="true"><path d="M8.315 13.859l-3.182-3.417a.506.506 0 010-.684l.643-.683a.437.437 0 01.642 0l2.22 2.393 4.942-5.327a.437.437 0 01.643 0l.643.684a.504.504 0 010 .683l-5.91 6.35a.437.437 0 01-.642 0" fill=""></path></svg>
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+
+                          {{dashboard.name}}
+
+                          {{#if (array-contains permissionString (concat "Dashboard" dashboard.id))}}
+                            <select class="malartu-input Malartu-OptionList-Select" id="dashboardLevel{{dashboard.id}}" {{action "prevent" bubbles=false}}>
+                              <option value="read">Read</option>
+                              <option value="write">Write</option>
+                              <option value="admin">Admin</option>
+                            </select>
+                          {{/if}}
+                        </label>
+                      </li>
+                    </ul>
                   {{/each}}
-                </div>
-              {{/if}}
-            {{/each}}
+                {{/card.section}}
+              {{/malartu-card}}
+            {{/layout.section}}
           {{/if}}
-        {{/layout.section}}
-
-
-        {{#layout.section fullWidth=true}}
-          {{malartu-heading tagName="h5" text="Your Dashboards:"}}
-          {{#each dashboards.owned as |dashboard|}}
-            <a class="inviteAccess hover" href="#" {{action "add" "Dashboard" dashboard.id}} style="{{{if (array-contains permissionString (concat "Dashboard" dashboard.id)) (concat "background-color: " user.theme.rgb.primarySoft)}}}">
-              <div class="name">{{dashboard.name}}</div>
-
-              <select class="malartu-input" id="dashboardLevel{{dashboard.id}}" {{action "prevent" bubbles=false}}>
-                <option value="read">Read</option>
-                <option value="write">Write</option>
-                <option value="admin">Admin</option>
-              </select>
-            </a>
-          {{/each}}
-        {{/layout.section}}
+        {{/each}}
 
         {{#layout.section fullWidth=true}}
           <div class="actions">
-            <button type="submit" class="mbtn" disabled={{eq permissions.length 0}} style="background-color: {{{user.theme.html.primary}}}" {{action "invite"}}>Invite</button>
+            {{malartu-button onClick=(action "invite") disabled=(eq permissions.length 0) text="Send Invite" primary=true}}
           </div>
         {{/layout.section}}
       {{/if}}
     {{/malartu-layout}}
+
+    {{#malartu-footer-help}}
+      Learn more about
+      {{malartu-button
+        text="inviting users"
+        url='https://help.malartu.co/knowledge/how-to-add-a-user-to-an-account'
+        external=true
+        plain=true
+      }}
+    {{/malartu-footer-help}}
   {{/malartu-page}}
 </div>
