@@ -18,7 +18,6 @@ const Router = EmberRouter.extend(RouterScroll, {
         hsq.push(["setPath", window.location.pathname + window.location.search]);
         hsq.push(["trackPageView"]);
       }
-      console.log(transition);
       if(transition.from && transition.to && transition.from.name !== transition.to.name){
         router.windowView.close("rightSideNav");
       }

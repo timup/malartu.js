@@ -456,7 +456,6 @@ export default Component.extend({
       var object = this.get("dashboard.objects").filter(function(o) {
         return id == o.id;
       })[0];
-      console.log(object);
       this.get("windowView").open("rightSideNav");
       this.set("editingObject", object);
       this.set("showAddObjectsSheet", false);
@@ -616,7 +615,11 @@ export default Component.extend({
     },
     afterToEdit() {
       let self = this
-      self.send('editObject', self.dashboard.objects[0].id);
+      let objects = self.dashboard.objects || [];
+      let object = objects.filter(function(o) {
+        return o.kind != "text";
+      })[0];
+      self.send('editObject', object.id);
       later((function() {
         self.set('pop', 'toggleblockoptions');
       }), 200);
