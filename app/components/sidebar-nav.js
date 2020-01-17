@@ -60,7 +60,7 @@ export default Component.extend({
     });
 
     document.addEventListener('keyup', function(e) {
-      if(e.target.tagName != "INPUT" && !e.target.isContentEditable) {
+      if(e.target.tagName != "INPUT" && !e.target.isContentEditable && e.target.tagName != "TEXTAREA") {
         var numbers = [48, 49, 50, 51, 52, 53, 54, 55, 56, 57];
         if (e.key == "Shift") { component.set("shifting", false); }
         else if(component.shifting && numbers.includes(e.keyCode)) {
