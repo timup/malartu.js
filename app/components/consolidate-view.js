@@ -393,6 +393,7 @@ export default Component.extend(
         );
         this.set("reloadSort", this.get("random").hex(10));
       },
+      
       moveUp: function(metric) {
         this.get("grouping").moveUp(
           metric,
@@ -497,14 +498,23 @@ export default Component.extend(
       },
 
       updateName: function(customMetric, value) {
-
         let storeMetric = this.store.peekRecord('custom-metric', customMetric.id)
+        let data = {};
 
-        var data = {
-          name: value ? value : storeMetric.name,
-          function: storeMetric.function,
-          formula: storeMetric.formula
-        };
+        if (storeMetric) {
+          data = {
+            name: value ? value : storeMetric.name,
+            function: storeMetric.function,
+            formula: storeMetric.formula
+          };
+        } else {
+          data = {
+            name: value ? value : customMetric.name,
+            function: customMetric.function,
+            formula: customMetric.formula
+          }
+        }
+
         this.get("ajax")
           .put(
             "/i2/custom_metrics/" +
@@ -515,7 +525,11 @@ export default Component.extend(
           )
           .then(
             response => {
-              set(storeMetric, "name", response.custom_metric.name);
+              if (storeMetric) {
+                set(storeMetric, "name", response.custom_metric.name);
+              } else {
+                set(customMetric, "name", response.custom_metric.name);
+              }
             },
             () => {}
           );
