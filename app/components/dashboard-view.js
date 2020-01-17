@@ -24,6 +24,8 @@ export default Component.extend({
 
   toast: service(),
 
+  url: service(),
+
   user: service(),
 
   viewService: service(),
@@ -483,8 +485,8 @@ export default Component.extend({
       var object = this.get("dashboard.objects").filter(function(o) {
         return id == o.id;
       })[0];
-      this.set("editingObject", object);
       this.get("windowView").open("rightSideNav");
+      this.set("editingObject", object);
       this.set("showAddObjectsSheet", false);
     },
 
@@ -623,6 +625,33 @@ export default Component.extend({
     },
     togglePickObjectsPeriod() {
       this.set("pickObjectsPeriod", !this.pickObjectsPeriod);
+    },
+
+    /*
+    /  Dashboard Intro Shepherd actions
+    */
+    dashboardIntro() {
+      if(this.mode == "edit") {
+        this.send('toggleMode');
+      }
+      this.set("pop", "dashboardintro")
+    },
+    afterDashboardIntro() {
+      if(this.mode == "view") {
+        this.send('toggleMode');
+      }
+      this.set('pop', 'addblocks');
+    },
+    afterToEdit() {
+      let self = this
+      let objects = self.dashboard.objects || [];
+      let object = objects.filter(function(o) {
+        return o.kind != "text";
+      })[0];
+      self.send('editObject', object.id);
+      later((function() {
+        self.set('pop', 'toggleblockoptions');
+      }), 200);
     }
   },
 

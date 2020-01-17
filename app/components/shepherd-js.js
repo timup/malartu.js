@@ -17,7 +17,7 @@ export default Component.extend({
     if(this.step.next) {
       set(this.step, "buttons", [
         {
-          text: 'Next',
+          text: this.step.nextText || 'Next',
           action() {
             this.next();
             shepherd.onNext();
