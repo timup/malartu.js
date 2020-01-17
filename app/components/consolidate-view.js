@@ -39,6 +39,8 @@ export default Component.extend(
 
     spacer: service(),
 
+    store: service(),
+
     user: service(),
 
     editing: [],
@@ -495,10 +497,13 @@ export default Component.extend(
       },
 
       updateName: function(customMetric, value) {
+
+        let storeMetric = this.store.peekRecord('custom-metric', customMetric.id)
+
         var data = {
-          name: value ? value : customMetric.name,
-          function: customMetric.function,
-          formula: customMetric.formula
+          name: value ? value : storeMetric.name,
+          function: storeMetric.function,
+          formula: storeMetric.formula
         };
         this.get("ajax")
           .put(
@@ -510,7 +515,7 @@ export default Component.extend(
           )
           .then(
             response => {
-              set(customMetric, "name", response.custom_metric.name);
+              set(storeMetric, "name", response.custom_metric.name);
             },
             () => {}
           );
