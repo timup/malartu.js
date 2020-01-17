@@ -47,7 +47,7 @@ export default Service.extend({
       .then(
         resp => {
           this.userAttrs(resp);
-          heap.identify(resp.account);
+          heap.identify(resp.user.email);
           return { user: this.user, account: this.account };
         },
         e => {
