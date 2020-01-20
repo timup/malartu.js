@@ -408,9 +408,7 @@ export default Component.extend(
       removeCustomMetric: function(customMetric) {
         let didCancel = this.get("grouping").delete(customMetric);
         if (!didCancel) {
-          this.get("customMetrics").removeObject(customMetric);
-          this.set("reloadUnmapped", this.get("random").hex(10));
-          this.set("reloadSort", this.get("random").hex(10));
+          customMetric.unloadRecord();
         }
       },
 
@@ -520,7 +518,7 @@ export default Component.extend(
         .then(
           response => {
             var cm = response.custom_metric;
-            cm.top_level = true;
+            cm.topLevel = true;
             this.get("customMetrics").pushObject(cm);
           },
           () => {}
