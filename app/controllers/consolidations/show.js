@@ -16,6 +16,8 @@ export default Controller.extend({
 
   building: false,
 
+  // customMetrics: null,
+
   mode: "consolidate", // consolidate groupint
 
   isLoading: computed(
@@ -29,22 +31,28 @@ export default Controller.extend({
     }
   ),
 
-  customMetrics: computed("user.filter", function() {
-    return this.customMetricsTask.perform();
-  }),
+  // init() {
+  //   this.get("customMetricsTask").perform();
+  //   this._super(...arguments);
+  // },
 
-  customMetricsTask: task(function*() {
-    return yield this.get("ajax")
-      .request(
-        "/i2/custom_metrics?consolidate=" + this.model.consolidation.value.value
-      )
-      .then(
-        response => {
-          return response.custom_metrics;
-        },
-        () => {}
-      );
-  }),
+  // customMetrics: computed("user.filter", function() {
+  //   return this.customMetricsTask.perform();
+  // }),
+
+  // customMetricsTask: task(function*() {
+  //   return yield this.get("ajax")
+  //     .request(
+  //       "/i2/custom_metrics?consolidate=" + this.model.consolidation.value.value
+  //     )
+  //     .then(
+  //       response => {
+  //         // this.set("customMetrics", response.custom_metrics);
+  //         return response.custom_metrics;
+  //       },
+  //       () => {}
+  //     );
+  // }),
 
   actions: {
     addClient: function() {

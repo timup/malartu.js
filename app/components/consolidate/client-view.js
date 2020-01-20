@@ -21,11 +21,7 @@ export default Component.extend({
   tagName: "",
 
   metricsLoading: computed("customMetrics", "sortedCustomMetrics", function() {
-    if (!Array.isArray(this.get("customMetrics"))) {
-      return true;
-    }
-
-    return false;
+    return !this.get("customMetrics").isLoaded;
   }),
 
   sortedCustomMetrics: computed(
@@ -35,7 +31,7 @@ export default Component.extend({
       var cms = this.get("customMetrics") || [];
       return cms
         .filter(function(cm) {
-          return cm.top_level;
+          return cm.topLevel;
         })
         .sortBy("order");
     }
@@ -47,7 +43,8 @@ export default Component.extend({
     "reloadUnmapped",
     function() {
       if (this.get("customMetrics")) {
-        var inFormula = this.get("customMetrics").flatMap(function(cm) {
+
+        var inFormula = this.get("customMetrics").map(function(cm) {
           return cm.formula
             .filter(function(m) {
               return m.type == "metric";
@@ -55,10 +52,12 @@ export default Component.extend({
             .map(function(m) {
               return m.type + ":" + m.id;
             });
-        });
+        }).flatten();
+
         var unmapped = (this.get("allMetrics") || []).filter(function(m) {
           return !inFormula.includes("metric:" + m.id);
         });
+
         return unmapped;
       } else {
         return [];

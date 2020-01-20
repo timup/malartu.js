@@ -13,6 +13,11 @@ export default Route.extend({
     }
   },
 
+  deactivate() {
+    this.store.unloadAll("customMetric");
+    this.controller.set("customMetrics", null);
+  },
+
   clientsTask: task(function*() {
     let clients = yield this.store.findAll("client", {
       adapterOptions: { filter: this.get("user.clientId") }
@@ -28,7 +33,10 @@ export default Route.extend({
       this.transitionTo("consolidations");
     } else {
       let customMetrics = yield this.get("customMetricsTask").perform(consolidation);
+
+
       consolidation.set("customMetrics", customMetrics);
+      this.controller.set("customMetrics", customMetrics);
 
       return consolidation;
     }

@@ -113,7 +113,7 @@
   <div class="metrics">
     {{#if (not metricsLoading)}}
       {{#each sortedCustomMetrics as |custom|}}
-        {{#if custom.top_level}}
+        {{#if custom.topLevel}}
           {{consolidate/nested-formula-view
             client=client
             customMetrics=customMetrics

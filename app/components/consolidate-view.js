@@ -135,7 +135,7 @@ export default Component.extend(
         var cms = this.get("customMetrics") || [];
         return cms
           .filter(function(cm) {
-            return cm.top_level;
+            return cm.topLevel;
           })
           .sortBy("order");
       }
