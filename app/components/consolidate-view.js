@@ -1,14 +1,14 @@
 import Component from "@ember/component";
 import { inject as service } from "@ember/service";
 import { computed, set } from "@ember/object";
-import { scheduleOnce } from '@ember/runloop';
-import { isEqual } from '@ember/utils';
-import { assign } from '@ember/polyfills';
+import { scheduleOnce } from "@ember/runloop";
+import { isEqual } from "@ember/utils";
+import { assign } from "@ember/polyfills";
 
 import ContextBoundEventListenersMixin from "ember-lifeline/mixins/dom";
 import ContextBoundTasksMixin from "ember-lifeline/mixins/run";
 
-import { measureColumn, getPrevAndCurrentColumns } from '../utils/data-table';
+import { measureColumn, getPrevAndCurrentColumns } from "../utils/data-table";
 
 function elementLookup(selector) {
   return computed(function() {
@@ -150,13 +150,12 @@ export default Component.extend(
 
     calculateColumnVisibilityData(collapsed) {
       let { table, scrollContainer, dataTable } = this.getProperties(
-        'table',
-        'scrollContainer',
-        'dataTable'
+        "table",
+        "scrollContainer",
+        "dataTable"
       );
-
       if (collapsed && table && scrollContainer && dataTable) {
-        let headerCells = table.querySelectorAll('[data-malartu-header-cell]');
+        let headerCells = table.querySelectorAll("[data-malartu-header-cell]");
         let collapsedHeaderCells = Array.from(headerCells).slice(1);
         let fixedColumnWidth = headerCells[0].offsetWidth;
         let firstVisibleColumnIndex = collapsedHeaderCells.length - 1;
@@ -164,44 +163,36 @@ export default Component.extend(
           scrollContainer.scrollLeft + fixedColumnWidth;
         let tableRightVisibleEdge =
           scrollContainer.scrollLeft + dataTable.offsetWidth;
-
         let tableData = {
           fixedColumnWidth,
           firstVisibleColumnIndex,
           tableLeftVisibleEdge,
-          tableRightVisibleEdge,
+          tableRightVisibleEdge
         };
-
         let columnVisibilityData = collapsedHeaderCells.map(
           measureColumn(tableData)
         );
-
         let lastColumn = columnVisibilityData[columnVisibilityData.length - 1];
-
         return assign(
           {
             fixedColumnWidth,
             columnVisibilityData,
             isScrolledFarthestLeft: tableLeftVisibleEdge === fixedColumnWidth,
             isScrolledFarthestRight:
-              lastColumn.rightEdge <= tableRightVisibleEdge,
+              lastColumn.rightEdge <= tableRightVisibleEdge
           },
           getPrevAndCurrentColumns(tableData, columnVisibilityData)
         );
       }
-
       return {
         columnVisibilityData: [],
         previousColumn: undefined,
-        currentColumn: undefined,
+        currentColumn: undefined
       };
     },
 
     debouncedHandleResize() {
-      let {
-        table,
-        scrollContainer
-      } = this.getProperties(
+      let { table, scrollContainer } = this.getProperties(
         "table",
         "scrollContainer"
       );
@@ -222,7 +213,7 @@ export default Component.extend(
         )
       );
 
-      scheduleOnce('afterRender', () => {
+      scheduleOnce("afterRender", () => {
         this.setScrollPosition();
       });
     },
@@ -233,15 +224,12 @@ export default Component.extend(
     },
 
     resetScrollPosition() {
-      let scrollContainer = this.get('scrollContainer');
-
+      let scrollContainer = this.get("scrollContainer");
       if (scrollContainer) {
-        let { left, top } = this.get('preservedScrollPosition');
-
+        let { left, top } = this.get("preservedScrollPosition");
         if (left) {
           scrollContainer.scrollLeft = left;
         }
-
         if (top) {
           window.scrollTo(0, top);
         }
@@ -249,14 +237,13 @@ export default Component.extend(
     },
 
     setScrollPosition() {
-      scheduleOnce('afterRender', this, this.resetScrollPosition);
+      scheduleOnce("afterRender", this, this.resetScrollPosition);
     },
 
     scrollListener() {
       if (this.get("isDestroying") || this.get("isDestroyed")) {
         return;
       }
-
       this.setProperties(
         this.calculateColumnVisibilityData(this.get("collapsed"))
       );
@@ -267,27 +254,22 @@ export default Component.extend(
 
       this.setProperties({
         columnVisibilityData: [],
-        preservedScrollPosition: {},
+        preservedScrollPosition: {}
       });
     },
 
     didInsertElement() {
       this._super(...arguments);
-
       this.handleResize();
-
       this.addEventHandlers();
     },
 
     didUpdateAttributes() {
       this._super(...arguments);
-
       if (isEqual(this.get("oldAttrs"), this.get("attrs"))) {
         return;
       }
-
       this.handleResize();
-
       this.set("oldAttrs", this.get("attrs"));
     },
 
@@ -320,9 +302,11 @@ export default Component.extend(
         };
         this.create(customMetric);
       },
+
       addClient: function() {
         this.set("addingClient", !this.get("addingClient"));
       },
+      
       createCustomMetric: function() {
         var last = this.get("sortedCustomMetrics").sortBy("order")[
           this.get("sortedCustomMetrics").length - 1
@@ -375,7 +359,7 @@ export default Component.extend(
         );
         this.set("reloadSort", this.get("random").hex(10));
       },
-      
+
       moveUp: function(metric) {
         this.get("grouping").moveUp(
           metric,
@@ -390,12 +374,12 @@ export default Component.extend(
           currentColumn,
           previousColumn,
           fixedColumnWidth,
-          scrollContainer,
+          scrollContainer
         } = this.getProperties(
-          'currentColumn',
-          'previousColumn',
-          'fixedColumnWidth',
-          'scrollContainer'
+          "currentColumn",
+          "previousColumn",
+          "fixedColumnWidth",
+          "scrollContainer"
         );
 
         if (!currentColumn || !previousColumn || !fixedColumnWidth) {
@@ -404,18 +388,18 @@ export default Component.extend(
 
         if (scrollContainer) {
           scrollContainer.scrollLeft =
-            direction === 'right'
+            direction === "right"
               ? currentColumn.rightEdge - fixedColumnWidth
               : previousColumn.leftEdge - fixedColumnWidth;
 
           // TODO: use run loop instead of `requestAnimationFrame` here?
           requestAnimationFrame(() => {
-            if (this.get('isDestroying') || this.get('isDestroyed')) {
+            if (this.get("isDestroying") || this.get("isDestroyed")) {
               return;
             }
 
             this.setProperties(
-              this.calculateColumnVisibilityData(this.get('collapsed'))
+              this.calculateColumnVisibilityData(this.get("collapsed"))
             );
           });
         }
@@ -482,7 +466,10 @@ export default Component.extend(
       },
 
       updateName: function(customMetric, value) {
-        let storeMetric = this.store.peekRecord('custom-metric', customMetric.id)
+        let storeMetric = this.store.peekRecord(
+          "custom-metric",
+          customMetric.id
+        );
         let data = {};
 
         if (storeMetric) {
@@ -496,7 +483,7 @@ export default Component.extend(
             name: value ? value : customMetric.name,
             function: customMetric.function,
             formula: customMetric.formula
-          }
+          };
         }
 
         this.get("ajax")
