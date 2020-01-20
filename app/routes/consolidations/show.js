@@ -26,12 +26,12 @@ export default Route.extend({
 
     if (!consolidation) {
       this.transitionTo("consolidations");
+    } else {
+      let customMetrics = yield this.get("customMetricsTask").perform(consolidation);
+      consolidation.set("customMetrics", customMetrics);
+
+      return consolidation;
     }
-
-    let customMetrics = yield this.get("customMetricsTask").perform(consolidation);
-    consolidation.set("customMetrics", customMetrics);
-
-    return consolidation;
   }).cancelOn("deactivate"),
 
   customMetricsTask: task(function*(consolidation) {
