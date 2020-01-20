@@ -1,5 +1,5 @@
 {{#each children as |child rowIndex|}}
-  <div class="malartuRow  columns{{max}} bold-{{row.bold}} italic-{{row.italic}} underlined-{{row.underlined}} align-{{row.alignment}}">
+  <div class="malartuRow  columns{{max}} align-{{row.alignment}}">
     {{#each child.values as |value i|}}
     <div class="malartuColumn {{if (gt row.nextTo.length 0) "subGrid"}} {{if (gt max 1) "bordered-left"}}">
         {{#if forecast}}
