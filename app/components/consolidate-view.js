@@ -1,6 +1,6 @@
 import Component from "@ember/component";
 import { inject as service } from "@ember/service";
-import { computed, observer, set } from "@ember/object";
+import { computed, set } from "@ember/object";
 import { scheduleOnce } from '@ember/runloop';
 import { isEqual } from '@ember/utils';
 import { assign } from '@ember/polyfills';
@@ -277,8 +277,6 @@ export default Component.extend(
       this.handleResize();
 
       this.addEventHandlers();
-
-      this.fetchCustomMetrics();
     },
 
     didUpdateAttributes() {
@@ -291,22 +289,6 @@ export default Component.extend(
       this.handleResize();
 
       this.set("oldAttrs", this.get("attrs"));
-    },
-
-    userFilterObs: observer("user.filter", function() {
-      console.log("changing filter")
-      this.fetchCustomMetrics();
-    }),
-
-    fetchCustomMetrics() {
-      this.get("ajax")
-        .request("/i2/custom_metrics?consolidate=" + this.get("filter"))
-        .then(
-          response => {
-            this.set("customMetrics", response.custom_metrics);
-          },
-          () => {}
-        );
     },
 
     actions: {

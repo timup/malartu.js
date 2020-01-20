@@ -33,6 +33,24 @@
       )
     )
     separator=true
+    actionGroups=(array
+      (hash
+        title="Add To Dashboard"
+        icon="settings_major_monotone"
+        actions=(array
+          (hash
+            text="As Table (Drilldown)"
+            icon="solid-table"
+            onAction=(action (mut addingToAs) "table")
+          )
+          (hash
+            text="As Sheet + Table (Static)"
+            icon="solid-th-large"
+            onAction=(action (mut addingToAs) "nextTos")
+          )
+        )
+      )
+    )
   }}
     {{#malartu-layout
       as |layout|
@@ -41,9 +59,10 @@
         {{#malartu-card
           sectioned=true
         }}
-          {{consolidate-view 
+          {{consolidate-view
             filter=model.consolidation.value.value
             clients=model.clients.value
+            customMetrics=customMetrics.value
             mode=mode
           }}
         {{/malartu-card}}
@@ -62,3 +81,10 @@
 
   {{/malartu-page}}
 {{/if}}
+
+{{pick-dashboard
+  open=addingToAs
+  loading=building
+  onSelect=(action "addToDashboard")
+  onClose=(action (mut addingToAs) false)
+}}
