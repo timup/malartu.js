@@ -517,9 +517,11 @@ export default Component.extend(
         )
         .then(
           response => {
-            var cm = response.custom_metric;
-            cm.topLevel = true;
-            this.get("customMetrics").pushObject(cm);
+            var customMetric = response.custom_metric;
+            customMetric.topLevel = true;
+            this.store.pushPayload("customMetric", {customMetric: customMetric});
+            let storeMetric = this.store.peekRecord("customMetric", customMetric.id);
+            this.get("customMetrics").pushObject(storeMetric);
           },
           () => {}
         );
