@@ -21,7 +21,9 @@ export default Component.extend({
   tagName: "",
 
   metricsLoading: computed("customMetrics", "sortedCustomMetrics", function() {
-    return !this.get("customMetrics").isLoaded;
+    // return !this.get("customMetrics").isLoaded;
+
+    return false;
   }),
 
   sortedCustomMetrics: computed(

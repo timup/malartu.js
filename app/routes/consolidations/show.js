@@ -34,9 +34,8 @@ export default Route.extend({
     } else {
       let customMetrics = yield this.get("customMetricsTask").perform(consolidation);
 
-
       consolidation.set("customMetrics", customMetrics);
-      this.controller.set("customMetrics", customMetrics);
+      this.controller.set("customMetrics", customMetrics.toArray());
 
       return consolidation;
     }

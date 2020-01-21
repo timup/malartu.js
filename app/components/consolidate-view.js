@@ -306,7 +306,7 @@ export default Component.extend(
       addClient: function() {
         this.set("addingClient", !this.get("addingClient"));
       },
-      
+
       createCustomMetric: function() {
         var last = this.get("sortedCustomMetrics").sortBy("order")[
           this.get("sortedCustomMetrics").length - 1
@@ -409,6 +409,7 @@ export default Component.extend(
         let didCancel = this.get("grouping").delete(customMetric);
         if (!didCancel) {
           customMetric.unloadRecord();
+          this.get("customMetrics").removeObject(customMetric);
         }
       },
 
@@ -519,9 +520,10 @@ export default Component.extend(
           response => {
             var customMetric = response.custom_metric;
             customMetric.topLevel = true;
-            this.store.pushPayload("customMetric", {customMetric: customMetric});
-            let storeMetric = this.store.peekRecord("customMetric", customMetric.id);
-            this.get("customMetrics").pushObject(storeMetric);
+            this.store.pushPayload("customMetric", {
+              customMetric: customMetric
+            });
+            this.get("customMetrics").pushObject(customMetric);
           },
           () => {}
         );
