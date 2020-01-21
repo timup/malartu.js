@@ -1,7 +1,6 @@
 import Controller from "@ember/controller";
 import { inject as service } from "@ember/service";
 import { computed } from "@ember/object";
-import { task } from "ember-concurrency";
 
 export default Controller.extend({
   ajax: service(),
@@ -16,9 +15,7 @@ export default Controller.extend({
 
   building: false,
 
-  // customMetrics: null,
-
-  mode: "consolidate", // consolidate groupint
+  mode: "consolidate", 
 
   isLoading: computed(
     "model.{clients.isRunning,consolidation.isRunning}",
@@ -30,29 +27,6 @@ export default Controller.extend({
       return isLoading;
     }
   ),
-
-  // init() {
-  //   this.get("customMetricsTask").perform();
-  //   this._super(...arguments);
-  // },
-
-  // customMetrics: computed("user.filter", function() {
-  //   return this.customMetricsTask.perform();
-  // }),
-
-  // customMetricsTask: task(function*() {
-  //   return yield this.get("ajax")
-  //     .request(
-  //       "/i2/custom_metrics?consolidate=" + this.model.consolidation.value.value
-  //     )
-  //     .then(
-  //       response => {
-  //         // this.set("customMetrics", response.custom_metrics);
-  //         return response.custom_metrics;
-  //       },
-  //       () => {}
-  //     );
-  // }),
 
   actions: {
     addClient: function() {

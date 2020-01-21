@@ -169,12 +169,14 @@ export default Service.extend({
       .put("/i2/custom_metrics/" + customMetric.id + "?" + filter, customMetric)
       .then(
         response => {
-          set(customMetric, "formula", response.custom_metric.formula);
-          set(
-            customMetric,
-            "formulaString",
-            response.custom_metric.formulaString
-          );
+          if (!customMetric.isDestroyed) {
+            set(customMetric, "formula", response.custom_metric.formula);
+            set(
+              customMetric,
+              "formulaString",
+              response.custom_metric.formulaString
+            );
+          }
           this.set("reloadUnmapped", this.get("random").hex(10));
         },
         () => {}

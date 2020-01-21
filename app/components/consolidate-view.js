@@ -408,7 +408,6 @@ export default Component.extend(
       removeCustomMetric: function(customMetric) {
         let didCancel = this.get("grouping").delete(customMetric);
         if (!didCancel) {
-          customMetric.unloadRecord();
           this.get("customMetrics").removeObject(customMetric);
         }
       },
