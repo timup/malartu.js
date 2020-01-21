@@ -107,7 +107,7 @@
               {{/if}}
             {{/if}}
 
-            {{#if user.account.client}}
+            {{#if (or user.account.client (not user.account.plan.client))}}
               {{#layout.section
                 oneThird=true
               }}
@@ -153,14 +153,8 @@
                           <div class="Malartu-ResourceList__EmptySearchResultWrapper">
                             {{malartu-empty-search-result
                               withIllustration=false
-                              description=(if (eq user.account.plan.name "Base")
-                                (concat "With the " user.account.plan.name " plan, data sources must be shared from other organizations")
-                                "Try connecting a data source"
-                              )
-                              title=(if (eq user.account.plan.name "Base")
-                                "You don't have any data sources shared with you yet"
-                                "You don't have any active data sources"
-                              )
+                              description="Try connecting a data source"
+                              title="You don't have any active data sources"
                             }}
                           </div>
                         </div>
