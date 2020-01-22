@@ -409,12 +409,6 @@ export default Component.extend(
         let didCancel = this.get("grouping").delete(customMetric);
         if (!didCancel) {
           customMetric.formula.forEach(formulaMetric => {
-            // let storeMetric = this.store.peekRecord(
-            //   "customMetric",
-            //   formulaMetric.id
-            // );
-            // storeMetric.set("topLevel", true);
-            // this.get("customMetrics").pushObject(storeMetric);
             let metric = this.get("customMetrics").find(metric => {
               return metric.id === formulaMetric.id;
             });
@@ -508,11 +502,7 @@ export default Component.extend(
           )
           .then(
             response => {
-              if (storeMetric) {
-                set(storeMetric, "name", response.custom_metric.name);
-              } else {
-                set(customMetric, "name", response.custom_metric.name);
-              }
+              set(customMetric, "name", response.custom_metric.name);
             },
             () => {}
           );
