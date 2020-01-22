@@ -8,6 +8,8 @@ export default Service.extend({
 
   random: service(),
 
+  store: service(),
+
   toast: service(),
 
   // Move Editing metrics into metric
@@ -102,10 +104,13 @@ export default Service.extend({
     var formula = customMetric.formula.reject(function(m) {
       return m.id == metric.id && m.type == metric.type;
     });
-    set(customMetric, "formula", formula);
-    this.save(customMetric, filter);
+  
     if (metric.type == "custom") {
-      this.delete(metric, filter);
+      let didCancel = this.delete(metric, filter);
+      if (!didCancel) {
+        set(customMetric, "formula", formula);
+        this.save(customMetric, filter);
+      }
     }
   },
 

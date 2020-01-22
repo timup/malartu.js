@@ -408,6 +408,20 @@ export default Component.extend(
       removeCustomMetric: function(customMetric) {
         let didCancel = this.get("grouping").delete(customMetric);
         if (!didCancel) {
+          customMetric.formula.forEach(formulaMetric => {
+            // let storeMetric = this.store.peekRecord(
+            //   "customMetric",
+            //   formulaMetric.id
+            // );
+            // storeMetric.set("topLevel", true);
+            // this.get("customMetrics").pushObject(storeMetric);
+            let metric = this.get("customMetrics").find(metric => {
+              return metric.id === formulaMetric.id;
+            });
+            set(metric, "topLevel", true);
+            set(metric, "name", formulaMetric.name);
+          });
+
           this.get("customMetrics").removeObject(customMetric);
         }
       },
