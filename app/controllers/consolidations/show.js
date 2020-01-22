@@ -41,7 +41,7 @@ export default Controller.extend({
       if (addingAs == "table") {
         rows = customMetrics
           .filter(function(m) {
-            return m.top_level;
+            return m.topLevel;
           })
           .map(function(m) {
             let metric = {};
@@ -80,7 +80,7 @@ export default Controller.extend({
         });
         rows = customMetrics.map(function(m) {
           let align = "left";
-          if (!m.top_level) {
+          if (!m.topLevel) {
             align = "left-indent";
           }
           return {
@@ -120,7 +120,7 @@ export default Controller.extend({
 
         let rows2 = customMetrics.map(function(m) {
           let align = "left";
-          if (!m.top_level) {
+          if (!m.topLevel) {
             align = "left-indent";
           }
 
@@ -203,26 +203,31 @@ export default Controller.extend({
   },
 
   inOrder() {
-    let customMetrics = this.customMetrics.value;
+    let customMetrics = this.get("customMetrics");
+
     let topLevel = customMetrics
       .filter(function(m) {
-        return m.top_level;
+        return m.topLevel;
       })
       .sort(function(a, b) {
         return a.order - b.order;
       });
+
     let self = this;
+
     let ordered = [];
+
     topLevel.map(function(m) {
       self.metricsFor(m, ordered);
       return m;
     });
+
     return ordered;
   },
 
   metricsFor(metric, ordered) {
     let self = this;
-    let customMetrics = this.customMetrics.value.sort();
+    let customMetrics = this.get("customMetrics").sort();
     var allCustom = metric.formula
       .map(function(f) {
         return f.type == "custom";
