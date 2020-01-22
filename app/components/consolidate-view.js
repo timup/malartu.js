@@ -412,8 +412,11 @@ export default Component.extend(
             let metric = this.get("customMetrics").find(metric => {
               return metric.id === formulaMetric.id;
             });
-            set(metric, "topLevel", true);
-            set(metric, "name", formulaMetric.name);
+
+            if (metric) {
+              set(metric, "topLevel", true);
+              set(metric, "name", formulaMetric.name);
+            }
           });
 
           this.get("customMetrics").removeObject(customMetric);
