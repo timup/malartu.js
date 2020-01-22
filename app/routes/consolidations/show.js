@@ -26,6 +26,7 @@ export default Route.extend({
   deactivate() {
     this.store.unloadAll("customMetric");
     this.controller.set("customMetrics", null);
+    this.controller.set("mode", "consolidate");
   },
 
   clientsTask: task(function*() {

@@ -262,6 +262,7 @@ export default Component.extend(
       this._super(...arguments);
       this.handleResize();
       this.addEventHandlers();
+      this.set("editing", []);
     },
 
     didUpdateAttributes() {
@@ -361,9 +362,6 @@ export default Component.extend(
       },
 
       moveUp: function(metric) {
-
-        console.log(metric)
-
         this.get("grouping").moveUp(
           metric,
           this.get("sortedCustomMetrics"),
