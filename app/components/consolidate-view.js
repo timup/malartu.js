@@ -361,6 +361,9 @@ export default Component.extend(
       },
 
       moveUp: function(metric) {
+
+        console.log(metric)
+
         this.get("grouping").moveUp(
           metric,
           this.get("sortedCustomMetrics"),
@@ -407,6 +410,7 @@ export default Component.extend(
 
       removeCustomMetric: function(customMetric) {
         let didCancel = this.get("grouping").delete(customMetric);
+
         if (!didCancel) {
           customMetric.formula.forEach(formulaMetric => {
             let metric = this.get("customMetrics").find(metric => {
