@@ -1,23 +1,23 @@
-{{#malartu-card 
+{{#malartu-card
   subdued=(not hasRequiredSchedules)
-}}  
+}}
   {{#malartu-resource-list/item
     itemId=item.id
     accessibilityLabel=accessibilityLabel
-    onClick=(transition-to "templates/show") 
+    onClick=(action "transitionToTemplate") 
   }}
     {{#malartu-layout as |layout| }}
       {{#layout.section}}
-        {{#malartu-stack 
-          alignment="center" 
+        {{#malartu-stack
+          alignment="center"
           as |stack|
         }}
-          {{malartu-icon 
+          {{malartu-icon
             color=(if hasRequiredSchedules "indigo" "inkLightest")
-            source="domain-new_major_monotone" 
+            source="domain-new_major_monotone"
           }}
           {{#stack.item}}
-            {{#malartu-text-style 
+            {{#malartu-text-style
               variation=(if hasRequiredSchedules "" "subdued")
             }}
               {{malartu-heading text=item.name}}
@@ -26,7 +26,7 @@
           {{/stack.item}}
 
           {{#if item.integrations}}
-            {{#malartu-stack 
+            {{#malartu-stack
               alignment="center"
               spacing="tight"
               as |stack|

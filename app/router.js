@@ -79,7 +79,7 @@ Router.map(function() {
   this.route("snapshot", { path: "dashboards/:sid/s/:id" });
   this.route("team");
   this.route("templates");
-  this.route("templates/show", { path: "templates/:template_id" });
+  this.route("templates/show", { path: "templates/:template_id/:name" });
   this.route("user", function() {
     this.route("settings");
   });
