@@ -410,7 +410,10 @@ export default Component.extend(
         let didCancel = this.get("grouping").delete(customMetric);
 
         if (!didCancel) {
-          customMetric.formula.forEach(formulaMetric => {
+          let index = this.get("customMetrics").indexOf(customMetric);
+          let shift = 0;
+
+          customMetric.formula.forEach((formulaMetric, index) => {
             let metric = this.get("customMetrics").find(metric => {
               return metric.id === formulaMetric.id;
             });
@@ -418,10 +421,20 @@ export default Component.extend(
             if (metric) {
               set(metric, "topLevel", true);
               set(metric, "name", formulaMetric.name);
+              set(metric, "order", customMetric.order + index);
+              shift++
             }
           });
 
           this.get("customMetrics").removeObject(customMetric);
+
+          if (!this.orderIsUnique()) {
+            let shiftedMetrics = this.get("customMetrics").slice(index + shift);
+
+            shiftedMetrics.forEach(metric => {
+              set(metric, "order", metric.order + shift);
+            });
+          }
         }
       },
 
@@ -535,6 +548,19 @@ export default Component.extend(
           },
           () => {}
         );
+    },
+
+    orderIsUnique() {
+      let topLevelOrders = this.customMetrics
+        .filter(metric => {
+          return metric.topLevel;
+        })
+        .map(metric => {
+          return metric.order;
+        });
+      let uniqueOrders = new Set(topLevelOrders);
+
+      return topLevelOrders.length === uniqueOrders.size;
     },
 
     save: function(customMetric) {
