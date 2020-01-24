@@ -27,7 +27,7 @@ export default Component.extend({
 
   actions: {
     updateName: function(metric, event) {
-      metric.set("name", event.target.value);
+      set(metric, "name", event.target.value);
       this.get("grouping").save(metric, "grouping=" + this.get("section.name"));
     },
 

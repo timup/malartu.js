@@ -130,7 +130,7 @@ export default Component.extend(
 
     sortedCustomMetrics: computed(
       "reloadSort",
-      "customMetrics.length",
+      "customMetrics.{[],@each}",
       function() {
         var cms = this.get("customMetrics") || [];
         return cms

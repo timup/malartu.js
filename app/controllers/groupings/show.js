@@ -55,7 +55,8 @@ export default Controller.extend({
 
   topCustomMetrics: computed(
     "reloadSort",
-    "customMetrics.[]",
+    "customMetrics.{[],@each}",
+    "customMetrics.@each.{topLevel,order}",
     function() {
       var customMetrics = this.get("customMetrics") || [];
 
@@ -90,7 +91,7 @@ export default Controller.extend({
 
             let payload = { customMetric: customMetric };
             this.store.pushPayload("custom-metric", payload);
-            
+
             this.get("customMetrics").pushObject(customMetric);
           },
           error => {
@@ -103,9 +104,7 @@ export default Controller.extend({
       let editing = this.get("editing")[0];
 
       if (editing && editing.type == "custom") {
-        let customMetric = this.get(
-          "customMetrics"
-        ).filter(metric => {
+        let customMetric = this.get("customMetrics").filter(metric => {
           return metric.id === editing.id;
         })[0];
 
@@ -148,10 +147,32 @@ export default Controller.extend({
       );
 
       if (!didCancel) {
-        let storeMetric = this.store.peekRecord("custom-metric", metric.id);
-        storeMetric.unloadRecord();
+        let index = this.get("customMetrics").indexOf(metric);
+        let shift = 0;
+
+        metric.formula.forEach((formulaMetric, index) => {
+          let subMetric = this.get("customMetrics").find(metric => {
+            return metric.id === formulaMetric.id;
+          });
+
+          if (subMetric) {
+            set(subMetric, "topLevel", true);
+            set(subMetric, "name", formulaMetric.name);
+            set(subMetric, "order", metric.order + index);
+            shift++;
+          }
+        });
+
         this.get("customMetrics").removeObject(metric);
         this.set("editing", []);
+
+        if (!this.orderIsUnique()) {
+          let shiftedMetrics = this.get("customMetrics").slice(index + shift);
+
+          shiftedMetrics.forEach(metric => {
+            set(metric, "order", metric.order + shift);
+          });
+        }
       }
     },
 
@@ -193,14 +214,14 @@ export default Controller.extend({
         metric,
         this.get("editing"),
         this.get("customMetrics"),
-        "grouping="+this.get("groupingName")
+        "grouping=" + this.get("groupingName")
       );
 
       this.set("editing", []);
       this.get("spacer").setHeight();
 
       this.set("reloadSort", this.get("random").hex(10));
-      
+
       popover.close();
     },
 
@@ -247,6 +268,19 @@ export default Controller.extend({
 
       this.get("spacer").setHeight();
     }
+  },
+
+  orderIsUnique() {
+    let topLevelOrders = this.get("customMetrics")
+      .filter(metric => {
+        return metric.topLevel;
+      })
+      .map(metric => {
+        return metric.order;
+      });
+    let uniqueOrders = new Set(topLevelOrders);
+
+    return topLevelOrders.length === uniqueOrders.size;
   },
 
   save: function(customMetric) {
