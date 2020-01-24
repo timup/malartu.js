@@ -57,6 +57,13 @@
             onAction=(action "dashboardIntro")
           )
         )
+        (if fromTemplate
+          (hash
+            text="Template instructions"
+            icon="window-restore"
+            onAction=(action (mut showTemplateInstructions) true)
+          )
+        )
       )
 
       (array
@@ -70,6 +77,13 @@
             text="Guide"
             icon="behavior_major_monotone"
             onAction=(action "dashboardIntro")
+          )
+        )
+        (if fromTemplate
+          (hash
+            text="Template instructions"
+            icon="window-restore"
+            onAction=(action (mut showTemplateInstructions) true)
           )
         )
       )
@@ -477,3 +491,13 @@
     }}
   {{/if}}
 {{/if}}
+
+{{#malartu-sheet
+  open=showTemplateInstructions
+  onClose=(action (mut showTemplateInstructions) false)
+}}
+  {{template-instructions
+    dashboardIntro=(action "dashboardIntro")
+    onClose=(action (mut showTemplateInstructions) false)
+  }}
+{{/malartu-sheet}}

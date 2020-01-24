@@ -60,6 +60,8 @@ export default Component.extend({
 
   showPdfModal: false,
 
+  showTemplateInstructions: false,
+
   pickObjectsPeriod: false,
 
   mode: "view", // view or edit
@@ -132,6 +134,11 @@ export default Component.extend({
     return Ember.String.htmlSafe(`
       background-image: url("${this.coverPageArt}");
     `);
+  }),
+
+  // TODO update this with real dashboard data
+  fromTemplate: computed("dashboard", function() {
+    return true;
   }),
 
   reportFooterDisclaimer: computed("user", function() {

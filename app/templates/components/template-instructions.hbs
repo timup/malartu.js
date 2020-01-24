@@ -1,0 +1,114 @@
+<div class="Malartu-TemplateInstructions__Heading">
+  {{#malartu-stack 
+    alignment="center" 
+    distribution="equalSpacing"
+  }}
+    {{malartu-heading text="Template instructions"}}
+    {{malartu-button
+      onClick=onClose 
+      icon="mobile-cancel_major_twotone"
+      plain=true
+    }}
+  {{/malartu-stack}}
+</div>
+
+<div class="Malartu-TemplateInstructions__Content">
+  {{#malartu-text-container}}
+    {{#malartu-subheading}}
+      Overview
+    {{/malartu-subheading}}
+
+    <div class="Malartu-TemplateInstructions__Video">
+      {{malartu-video matcher="1zz93odwy6"}}
+    </div>
+
+    <br />
+
+    {{#malartu-subheading}}
+      What can you do with this board
+    {{/malartu-subheading}}
+
+    {{#malartu-list as |list|}}
+      {{#list.item}}
+        {{malartu-link text="Customize" onClick=(action "launchGuide")}}
+        any block
+      {{/list.item}}
+
+      {{#list.item}}
+        Set 
+        {{malartu-link 
+          external=true
+          text="alerts and goals" 
+          url="https://help.malartu.co/knowledge/how-to-create-goals-and-alerts"
+        }} 
+        for each metric
+      {{/list.item}}
+
+      {{#list.item}}
+        Calculate new 
+        {{malartu-link 
+          external=true
+          text="custom metrics" 
+          url="https://help.malartu.co/knowledge/how-to-build-a-custom-metric"
+        }}
+      {{/list.item}}
+
+      {{#list.item}}
+        {{malartu-link 
+          external=true
+          text="Share" 
+          url="https://help.malartu.co/knowledge/how-to-share-a-dashboard-with-any-user"
+        }} 
+        with your team
+      {{/list.item}}
+
+      {{#list.item}}
+        Save a 
+        {{malartu-link 
+          external=true
+          text="snapshot" 
+          url="https://help.malartu.co/knowledge/how-to-create-and-share-a-snapshot"
+        }}
+        in time
+      {{/list.item}}
+    {{/malartu-list}}
+
+    <br />
+
+    {{#malartu-subheading}}
+      Contact the author
+    {{/malartu-subheading}}
+
+    <div class="Malartu-TemplateInstructions__Author">
+      {{#malartu-stack
+        alignment="center"
+        spacing="tight"
+      }}
+        {{malartu-avatar
+          size="small"
+        }}
+        {{#malartu-text-style
+          variation="strong"
+        }}
+          Template Creator
+        {{/malartu-text-style}}
+      {{/malartu-stack}}
+    </div>
+
+    <br>
+
+    {{#malartu-subheading}}
+      Description
+    {{/malartu-subheading}}
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipisicing elit. Similique ad facere quos dolorum nemo aut qui alias maxime rerum. Alias dignissimos fugiat architecto dicta nostrum sapiente distinctio laudantium eveniet debitis.
+    </p>
+  {{/malartu-text-container}}
+</div>
+
+<div class="Malartu-TemplateInstructions__Footer">
+  {{malartu-button
+    text="Done"
+    onClick=onClose
+  }}
+</div>
