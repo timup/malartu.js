@@ -17,6 +17,8 @@ export default Controller.extend({
 
   windowView: service(),
 
+  customMetrics: null,
+
   editing: [],
 
   isNew: null,
@@ -53,12 +55,13 @@ export default Controller.extend({
 
   topCustomMetrics: computed(
     "reloadSort",
-    "model.grouping.value.customMetrics",
+    "customMetrics.[]",
     function() {
-      var cms = this.get("model.grouping.value.customMetrics") || [];
-      return cms
-        .filter(function(cm) {
-          return cm.topLevel;
+      var customMetrics = this.get("customMetrics") || [];
+
+      return customMetrics
+        .filter(function(customMetric) {
+          return customMetric.topLevel;
         })
         .sortBy("order");
     }
@@ -83,16 +86,12 @@ export default Controller.extend({
         .then(
           response => {
             let customMetric = response.custom_metric;
-            customMetric.top_level = true;
-            // There has to a better way to do this,
-            // I just couldn't figure it out. TODO - clean up
+            customMetric.topLevel = true;
+
             let payload = { customMetric: customMetric };
             this.store.pushPayload("custom-metric", payload);
-            let storeCM = this.store.peekRecord(
-              "custom-metric",
-              customMetric.id
-            );
-            this.model.grouping.value.customMetrics.pushObject(storeCM);
+            
+            this.get("customMetrics").pushObject(customMetric);
           },
           error => {
             this.get("toast").toast({ response: error });
@@ -102,9 +101,10 @@ export default Controller.extend({
 
     addMetricToGroup(metric) {
       let editing = this.get("editing")[0];
+
       if (editing && editing.type == "custom") {
         let customMetric = this.get(
-          "model.grouping.value.customMetrics"
+          "customMetrics"
         ).filter(metric => {
           return metric.id === editing.id;
         })[0];
@@ -150,7 +150,7 @@ export default Controller.extend({
       if (!didCancel) {
         let storeMetric = this.store.peekRecord("custom-metric", metric.id);
         storeMetric.unloadRecord();
-        this.get("model.grouping.value.customMetrics").removeObject(metric);
+        this.get("customMetrics").removeObject(metric);
         this.set("editing", []);
       }
     },
@@ -192,7 +192,7 @@ export default Controller.extend({
       this.get("grouping").moveTo(
         metric,
         this.get("editing"),
-        this.get("model.grouping.value.customMetrics"),
+        this.get("customMetrics"),
         "grouping="+this.get("groupingName")
       );
 

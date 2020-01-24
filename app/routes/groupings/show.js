@@ -1,9 +1,18 @@
 import Route from "@ember/routing/route";
 import { inject as service } from "@ember/service";
+import { observer } from "@ember/object";
 import { task } from "ember-concurrency";
 
 export default Route.extend({
   user: service(),
+
+  // eslint-disable-next-line ember/no-observers
+  workspaceObserver: observer("user.filter", function() {
+    this.store.unloadAll("grouping");
+    this.store.unloadAll("customMetric");
+    this.controller.set("customMetrics", null);
+    this.refresh();
+  }),
 
   model(params) {
     return {
@@ -16,12 +25,13 @@ export default Route.extend({
       this.controller.model.grouping.value.rollbackAttributes();
     }
     this.store.unloadAll("customMetric");
+    this.controller.set("customMetrics", null);
   },
 
   setupController(controller, model) {
-    this._super(controller, model)
+    this._super(controller, model);
     if (controller.isNew) {
-      controller.set("showNewDetailsModal", true)
+      controller.set("showNewDetailsModal", true);
     }
   },
 
@@ -33,6 +43,7 @@ export default Route.extend({
     } else {
       let customMetrics = yield this.get("customMetricsTask").perform(grouping);
       grouping.set("customMetrics", customMetrics);
+      this.controller.set("customMetrics", customMetrics.toArray());
 
       return grouping;
     }
@@ -40,7 +51,10 @@ export default Route.extend({
 
   customMetricsTask: task(function*(grouping) {
     let customMetrics = yield this.store.findAll("customMetric", {
-      adapterOptions: { grouping: grouping.name }
+      adapterOptions: {
+        grouping: grouping.name,
+        clientId: this.get("user.clientId")
+      }
     });
 
     return customMetrics;

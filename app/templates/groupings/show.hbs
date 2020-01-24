@@ -82,7 +82,7 @@
                       </li>
                       {{#each topCustomMetrics as |custom|}}
                         {{consolidate/nested-title-view
-                          customMetrics=model.grouping.value.customMetrics
+                          customMetrics=customMetrics
                           metric=custom
                           mode=mode
                           indent=1
@@ -102,7 +102,7 @@
           <div class="Malartu-Grouping__Groups">
             {{#each topCustomMetrics as |customMetric i|}}
               {{grouping/nested-view
-                customMetrics=model.grouping.value.customMetrics
+                customMetrics=customMetrics
                 metric=customMetric
                 editing=editing
                 indent=1
