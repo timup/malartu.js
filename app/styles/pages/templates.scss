@@ -3,3 +3,40 @@
     margin-bottom: spacing(tight);
   }
 }
+
+.Malartu-TemplateInstructions {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: none;
+}
+
+.Malartu-TemplateInstructions__Content,
+.Malartu-TemplateInstructions__Heading {
+  padding: spacing();
+}
+
+.Malartu-TemplateInstructions__Heading {
+  border-bottom: border();
+}
+
+.Malartu-TemplateInstructions__Content {
+  height: 100%;
+  -webkit-overflow-scrolling: touch;
+  overflow-y: auto;
+}
+
+.Malartu-TemplateInstructions__Video {
+  .Malartu-Video {
+    height: 250px;
+  }
+}
+
+.Malartu-TemplateInstructions__Footer {
+  align-items: center;
+  border-top: border();
+  display: flex;
+  justify-content: space-between;
+  padding: spacing();
+  width: 100%;
+}
