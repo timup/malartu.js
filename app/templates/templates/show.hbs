@@ -25,81 +25,16 @@
       )
     }}
 
-      {{template-view}}
-
-      {{#malartu-layout as |layout|}}
-        {{#if showErrors }}
-          {{#layout.section}}
-            {{#malartu-banner
-              title=(if showWarningAction
-                "Success! Your dashboard has been built"
-                "There was an issue building this template"
-              )
-              status=errorState
-              action=(if showWarningAction
-                (hash
-                  text="Go to dashboard"
-                  onAction=(transition-to "dashboard/show" dashboard.sid)
-                )
-              )
-            }}
-              {{#malartu-list as |list|}}
-                {{#each errorMessages as |message|}}
-                  {{#list.item}}
-                    {{message}}
-                  {{/list.item}}
-
-                  {{#if showWarningAction}}
-                    {{#list.item}}
-                      {{malartu-link text="Why are some metrics missing?" external=true url="https://help.malartu.co/knowledge/what-does-it-mean-if-metrics-were-not-found"}}
-                    {{/list.item}}
-                  {{/if}}
-                {{/each}}
-              {{/malartu-list}}
-            {{/malartu-banner}}
-          {{/layout.section}}
-        {{/if}}
-
-        {{#if (and user.user.id (not hasRequiredSchedules))}}
-          {{#layout.section}}
-            {{#malartu-banner
-              title="You need more data to build this template."
-              status="info"
-              action=(hash
-                text="Activate integrations"
-                onAction=(transition-to "schedules")
-              )
-            }}
-              This template requires metrics from integrations that you do not have.  Activate additional integrations to use this template.
-            {{/malartu-banner}}
-          {{/layout.section}}
-        {{/if}}
-
-        {{#layout.section}}
-          {{#malartu-card
-            as |card|
-          }}
-            {{#card.section title="Integrations"}}
-              {{#each model.template.value.integrations as |integration|}}
-                {{#malartu-thumbnail
-                  source=(asset-helper integration=integration)
-                  size="large"
-                  name=(concat integration " thumbnail")
-                }}
-                  {{malartu-tooltip
-                    text=(integration-display-name integration)
-                  }}
-                {{/malartu-thumbnail}}
-              {{/each}}
-            {{/card.section}}
-            {{#card.section title="Description"}}
-              {{#malartu-text-container}}
-                {{model.template.value.description}}
-              {{/malartu-text-container}}
-            {{/card.section}}
-          {{/malartu-card}}
-        {{/layout.section}}
-      {{/malartu-layout}}
+      {{template-view
+        dashboard=dashboard
+        errorMessages=errorMessages
+        errorState=errorState
+        hasRequiredSchedules=hasRequiredSchedules
+        showErrors=showErrors
+        showWarningAction=showWarningAction
+        template=model.template.value
+        user=user
+      }}
 
       {{#malartu-footer-help}}
         Learn more about working with
