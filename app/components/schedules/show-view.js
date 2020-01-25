@@ -47,7 +47,7 @@ export default Component.extend({
     this.fetchSchedule();
   },
   excelSchedule: computed("schedule.integration", function() {
-    return this.schedule && ["club_ready"].includes(this.schedule.integration);
+    return this.schedule && ["club_ready_excel"].includes(this.schedule.integration);
   }),
 
   accountsSchedule: computed("schedule.integration", function() {
