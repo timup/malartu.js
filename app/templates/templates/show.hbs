@@ -57,7 +57,7 @@
           {{/layout.section}}
         {{/if}}
 
-        {{#unless hasRequiredSchedules}}
+        {{#if (and user.user.id (not hasRequiredSchedules))}}
           {{#layout.section}}
             {{#malartu-banner
               title="You need more data to build this template."
@@ -70,7 +70,7 @@
               This template requires metrics from integrations that you do not have.  Activate additional integrations to use this template.
             {{/malartu-banner}}
           {{/layout.section}}
-        {{/unless}}
+        {{/if}}
 
         {{#layout.section}}
           {{#malartu-card

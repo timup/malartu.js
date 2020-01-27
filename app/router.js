@@ -121,8 +121,8 @@ Router.map(function() {
   this.route("team");
 
   this.route("templates");
-  this.route("templates/show", { path: "templates/:template_id" });
-
+  this.route("templates/show", { path: "templates/:template_id/:name" });
+  
   this.route("user", function() {
     this.route("settings");
   });

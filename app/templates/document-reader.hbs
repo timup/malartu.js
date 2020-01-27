@@ -1,8 +1,8 @@
 {{#if this.isMappingMetric}}
   <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
-    {{dashboard/add-object 
-      addMetric=(action "addMetric") 
-      steps=(array 
+    {{dashboard/add-object
+      addMetric=(action "addMetric")
+      steps=(array
         (hash
           name="Data"
           url="/i2/dashboard/elements/data"
@@ -32,8 +32,8 @@
       {{#malartu-layout sectioned=true as |layout|}}
 
         {{#if showErrors}}
-          {{#malartu-banner 
-            title="The following file couldn’t be uploaded:" 
+          {{#malartu-banner
+            title="The following file couldn’t be uploaded:"
             status="critical"
             onDismiss=(action "hideErrors")
           }}
@@ -44,8 +44,8 @@
         {{/if}}
 
         {{#if showWarnings}}
-          {{#malartu-banner 
-            title="Your file couldn’t be uploaded:" 
+          {{#malartu-banner
+            title="Your file couldn’t be uploaded:"
             status="warning"
             onDismiss=(action "hideWarnings")
           }}
@@ -57,7 +57,7 @@
           title="Upload a document"
           description="Upload types: CSV and Excel formats (XLSX, XLSM)"
         }}
-          {{#malartu-drop-zone 
+          {{#malartu-drop-zone
             accept=acceptedFileTypes
             allowMultiple=false
             dropOnPage=true
@@ -70,7 +70,7 @@
             {{/if}}
 
             {{#if (or (eq this.status "uploading") (eq this.status "reading"))}}
-              {{#malartu-stack 
+              {{#malartu-stack
                 alignment="center"
                 distribution="center"
               }}
@@ -82,7 +82,7 @@
               {{/malartu-stack}}
             {{/if}}
           {{/malartu-drop-zone}}
-          
+
         {{/layout.annotatedSection}}
       {{/malartu-layout}}
     {{/if}}
@@ -92,10 +92,10 @@
     {{/if}}
 
     {{#malartu-footer-help}}
-      Learn how to use the document reader in the 
-      {{malartu-button 
-        text="Malartu University" 
-        url="https://help.malartu.co/knowledge/using-the-document-reader-to-upload-from-excel-pdf-png-jpg-and-more"
+      Learn how to use the document reader in the
+      {{malartu-button
+        text="Malartu University"
+        url="https://help.malartu.co/knowledge/how-to-use-the-document-reader"
         external=true
         plain=true
       }}

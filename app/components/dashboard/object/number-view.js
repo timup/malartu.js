@@ -24,12 +24,23 @@ export default Component.extend({
     if (!goal) {
       return null;
     }
-    if (number >= goal.green) {
-      return "positive";
-    } else if (number <= goal.red) {
-      return "negative";
+
+    if (goal.operator === "greater") {
+      if (number >= goal.green) {
+        return "positive";
+      } else if (number <= goal.red) {
+        return "negative";
+      } else {
+        return "neutral";
+      }
     } else {
-      return "neutral";
+      if (number <= goal.green) {
+        return "positive";
+      } else if (number >= goal.red) {
+        return "negative";
+      } else {
+        return "neutral";
+      }
     }
   }),
 

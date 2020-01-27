@@ -2,6 +2,7 @@ import Service from "@ember/service";
 import { get, set } from "@ember/object";
 import { assert } from "@ember/debug";
 import { run } from "@ember/runloop";
+import config from 'malartu-frontend/config/environment';
 
 export default Service.extend({
   _heap: null,
@@ -63,10 +64,12 @@ export default Service.extend({
   },
 
   identify(id) {
-    try {
-      get(this, "_heap").identify(id);
-    } catch (e) {
-      assert("Heap identify event failed!");
+    if (config.APP.environment == "production") {
+      try {
+        get(this, "_heap").identify(id);
+      } catch (e) {
+        assert("Heap identify event failed!");
+      }
     }
   }
 });
