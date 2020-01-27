@@ -11,8 +11,8 @@ export default Component.extend({
     });
   }),
   actions: {
-    chooseDashboard: function() {
-      this.onSelect(this.choosenDashboard[0]);
+    chooseDashboard: function(selected) {
+      this.selected(selected);
     },
   }
 });

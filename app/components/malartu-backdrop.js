@@ -31,8 +31,4 @@ export default Component.extend({
    */
   onClick() {},
 
-  click() {
-    this.onClick();
-  }
-
 });

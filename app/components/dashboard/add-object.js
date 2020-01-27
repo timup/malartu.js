@@ -12,8 +12,6 @@ export default Component.extend({
 
   standalone: false,
 
-  onClose: null,
-
   didInsertElement: function() {
     var latestStep = this.steps[this.steps.length - 1];
     this.set("elements", latestStep.elements);
