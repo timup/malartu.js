@@ -7,11 +7,9 @@ $sheet-desktop-width: rem(380px);
   height: 100%;
   background-color: color("white");
   box-shadow: shadow(layer);
-  z-index: z-index("content", $global-elements);
+  z-index: z-index("modal", $fixed-element-stacking-order);
 
-  will-change: transform;
   transition: transform duration(slow) easing(base);
-  transform-origin: right;
 
   @media screen and (-ms-high-contrast: active) {
     border-left: border();
@@ -28,12 +26,14 @@ $sheet-desktop-width: rem(380px);
 }
 
 .Malartu-Sheet__Content {
-  position: fixed;
-  z-index: z-index('modal', $fixed-element-stacking-order);
-  top: $topNavHeight;
-  right: 0;
   bottom: 0;
   left: 0;
+  right: 0;
+  top: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: fixed;
+  z-index: z-index('modal', $fixed-element-stacking-order);
 
   @include frame-when-nav-displayed {
     left: auto;
@@ -41,15 +41,34 @@ $sheet-desktop-width: rem(380px);
   }
 }
 
+.Malartu-Sheet__Heading {
+  padding: spacing();
+  border-bottom: border();
+}
+
+.Malartu-Sheet__Body {
+  border-bottom: border();
+  max-width: $sheet-desktop-width;
+  padding: spacing();
+  white-space: normal;
+}
+
 .Malartu-Sheet-enter {
   transform: translateX(100%);
+  transform-origin: right;
+  will-change: transform;
 }
+
 .Malartu-Sheet-enter.Malartu-Sheet-enter-active {
   transform: translateX(0%);
+  transition: transform duration(slow) easing(base);
 }
+
 .Malartu-Sheet-leave {
   transform: translateX(0%);
 }
+
 .Malartu-Sheet-leave.Malartu-Sheet-leave-active {
-  transform: translateX(100%);
+  transform: translateX(1000%);
+  transition: transform duration(slow) easing(base);
 }

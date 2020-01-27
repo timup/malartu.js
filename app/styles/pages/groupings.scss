@@ -1,0 +1,59 @@
+$indent: 32px;
+
+.Malartu-Grouping {
+
+}
+
+.Malartu-Grouping__Groups {
+  margin: spacing() 0;
+}
+
+.Malartu-Grouping__Group {
+  border-bottom: border-width() solid color('sky', 'light');
+  padding: spacing(tight) 0;
+  position: relative;
+  width: 100%;
+
+  &:first-child {
+    border-top: border-width() solid color('sky', 'light');
+  }
+
+  @for $i from 2 through 18 {
+    &.indent#{$i} {
+      padding-left: (($i - 2) * $indent) + ($indent * ($i - 1));
+    }
+  }
+}
+
+.Malartu-Grouping__GroupedIcon {
+  span {
+    transform: rotate(90deg);
+  }
+}
+
+.Malartu-Grouping__GroupName {
+  max-width: 350px;
+}
+
+.Malartu-Grouping__Metric {
+  border-bottom: border-width() solid color('sky', 'light');
+  padding: spacing(tight) 0;
+  position: relative;
+  width: 100%;
+
+  @for $i from 2 through 18 {
+    &.indent#{$i} {
+      padding-left: (($i - 2) * $indent) + ($indent * ($i - 1));
+    }
+  }
+}
+
+.Malartu-Grouping__GroupActionDelete,
+.Malartu-Grouping__MetricActionDelete {
+  margin-top: spacing(tight);
+}
+
+.Malartu-Grouping__GroupActionOrder,
+.Malartu-Grouping__MetricActionOrder {
+  margin-top: spacing(extra-tight);
+}

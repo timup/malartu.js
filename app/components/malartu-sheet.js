@@ -29,6 +29,16 @@ export default Component.extend({
   open: false,
 
   /**
+   * Whether the backdrop is visible/clickable
+   *
+   * @property open
+   * @type {Boolean}
+   * @default false
+   * @public
+   */
+  transparentBackdrop: true,
+
+  /**
    * Callback when sheet is closed
    *
    * @property onClose

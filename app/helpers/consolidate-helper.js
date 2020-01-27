@@ -11,7 +11,7 @@ export function consolidateHelper(params, hash) {
     return isParent;
   }else if(formula[index]) {
     if(formula[index].name == "0"){
-      return null;
+      return "...";
     }else{
       if(r == "id"){
         return formula[index].id;
@@ -20,7 +20,7 @@ export function consolidateHelper(params, hash) {
       }
     }
   }else{
-    return null;
+    return "...";
   }
 }
 

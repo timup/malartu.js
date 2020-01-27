@@ -1,0 +1,73 @@
+{{#malartu-skeleton-page
+  breadcrumbs=true
+  secondaryActions=2
+  fullWidth=true
+  separator=true
+}}
+  {{#malartu-layout
+    as |layout|
+  }}
+    {{#layout.section}}
+      {{#malartu-card
+        sectioned=true
+      }}
+        <div class="Malartu-Consolidate">
+          <div class="Malartu-Consolidate__ScrollContainer">
+            <div class="Malartu-Consolidate__Table">
+              <div class="Malartu-Consolidate__Column Malartu-Consolidate__Column--fixed">
+                <div class="chartOfAccounts mode-consolidate">
+                  <div 
+                    class="schedule"
+                    data-malartu-header-cell="true"
+                    style="min-height:56px;"
+                  >
+                    Custom Metric
+                  </div>
+                  
+                  <div class="Malartu-Consolidate__AddMetric">
+                    {{malartu-button
+                      disabled=true
+                      onClick=(action (mut dummy))
+                      text="Add custom metric"
+                    }}
+                  </div>
+                </div>
+              </div>
+              
+              {{#each (array 1 2 3) as |client|}}
+                <div class="Malartu-Consolidate__Column">
+                  <div class="clientView">
+                    <div 
+                      class="schedule mode-consolidate"
+                      data-malartu-header-cell="true"
+                      style="display:block;min-height:56px;"
+                    >
+                      {{malartu-skeleton-display-text
+                        size="small"
+                      }}
+                    </div>
+
+                    <div class="Malartu-Consolidate__UnmappedMetric">
+                      {{!-- {{malartu-skeleton-display-text}} --}}
+                    </div>
+                  </div>
+                </div>
+              {{/each}}
+            </div>
+          </div>
+        </div>
+      {{/malartu-card}}
+
+    {{/layout.section}}
+  {{/malartu-layout}}
+
+  {{#malartu-footer-help}}
+    Learn more about
+    {{malartu-button
+      text="Consolidations"
+      url='https://help.malartu.co/'
+      external=true
+      plain=true
+    }}
+  {{/malartu-footer-help}}
+{{/malartu-skeleton-page}}

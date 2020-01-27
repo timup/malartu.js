@@ -1,12 +1,12 @@
 {{#if open}}
-  {{#transition-group transitionClass="Malartu-Sheet" class="Malartu-Sheet__Container"}}
+  <div class="Malartu-Sheet__Container" {{css-transition "Malartu-Sheet"}}>
     <div role="dialog" tabIndex="-1" class="Malartu-Sheet__Content">
       {{yield}}
     </div>
-  {{/transition-group}}
+  </div>
+    
   {{malartu-backdrop 
-    transparent=true 
+    transparent=transparentBackdrop
     onClick=onClose
   }}
 {{/if}}
-

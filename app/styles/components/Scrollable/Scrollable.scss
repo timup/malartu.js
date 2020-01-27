@@ -1,0 +1,30 @@
+$shadow-color: rgba(color('black'), 0.1);
+$shadow-size: rem(20px);
+$shadow-bottom: inset 0 (-1 * $shadow-size) $shadow-size (-1 * $shadow-size)
+  $shadow-color;
+$shadow-top: inset 0 $shadow-size $shadow-size (-1 * $shadow-size) $shadow-color;
+
+.Malartu-Scrollable {
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+}
+
+.Malartu-Scrollable--horizontal {
+  overflow-x: auto;
+}
+
+.Malartu-Scrollable--vertical {
+  overflow-y: auto;
+}
+
+.Malartu-Scrollable--hasTopShadow {
+  box-shadow: $shadow-top;
+}
+
+.Malartu-Scrollable--hasBottomShadow {
+  box-shadow: $shadow-bottom;
+}
+
+.Malartu-Scrollable--hasTopShadow.Malartu-Scrollable--hasBottomShadow {
+  box-shadow: $shadow-top, $shadow-bottom;
+}
