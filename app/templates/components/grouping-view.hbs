@@ -1,0 +1,29 @@
+{{#malartu-page
+  title="Metric Groups"
+  fullWidth=true
+}}
+  <div class="" id="addObjectSpacer"></div>
+  <div class="groupings">
+    {{#each sections as |section|}}
+      {{#malartu-card}}
+        {{grouping/section-view
+          addSection=(action "addSection")
+          editSection=(action "editSection")
+          removeSection=(action "removeSection")
+          sectionEditing=sectionEditing
+          section=section
+          sections=sections
+          steps=steps
+        }}
+      {{/malartu-card}}
+    {{/each}}
+    <div style="margin-top: 25px;">
+      <button href="#" class="mbtn" style="background-color: {{{user.theme.html.primary}}}" {{action "nameSection"}}>+ Add Section</button>
+      {{#if naming}}
+        <input type="text" class="malartu-input" placeholder="Section Name" onchange={{action "addSection" value="target.value"}}>
+      {{/if}}
+    </div>
+  </div>
+
+  <input type="hidden" name="filter" value="{{user.filter}}">
+{{/malartu-page}}

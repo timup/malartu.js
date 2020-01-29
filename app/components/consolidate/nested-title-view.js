@@ -25,6 +25,6 @@ export default Component.extend({
     return kinds.uniq() != ["custom"];
   }),
   actions: {
-    moveTo: function(metric, popover) { this.moveTo(metric, popover); },
+    moveTo: function(metric) { this.moveTo(metric); },
   }
 });

@@ -1,57 +1,16 @@
 {{#malartu-page
-  fullWidth=true
   title="Consolidate"
-  primaryAction=(if (eq mode "consolidate") 
-    (hash
-      onAction=(action "setMode" "grouping")
-      text="Group metrics"
-    )
-    (hash
-      onAction=(action "setMode" "consolidate")
-      text="Toggle consolidate"
-    )
-  )
+  fullWidth=true
 }}
-  {{#malartu-layout
-    as |layout|
-  }}
-
-    {{#if user.account.plan.consolidate}}
-      <div id="addObjectSpacer"></div>
-
-      {{#if isLoading}}
-        {{#layout.section}}
-          {{consolidate/bones}}
-        {{/layout.section}}
-      {{else}}
-        {{#each model.consolidations.value as |consolidation|}}
-          {{#layout.section}}
-            {{#malartu-card
-              headerActions=(if (not user.account.client)
-                (array
-                  (hash
-                    text="Add a client"
-                    onAction=(action "addClient")
-                  )
-                )
-              )
-              sectioned=true
-              title=consolidation.name
-            }}
-              {{consolidate-view 
-                filter=consolidation.value 
-                clients=model.clients.value
-                mode=mode
-              }}
-            {{/malartu-card}}
-          {{/layout.section}}
-        {{/each}}
-      {{/if}}
-
-    {{/if}}
-  {{/malartu-layout}}
+  <div class="modes">
+    <a href="#" {{action "setMode" "consolidate"}} class="mode first" style={{{if (eq mode "consolidate") (concat "color: white; background-color: " user.theme.html.primary)}}}>Consolidate</a><!--
+    --><a href="#" {{action "setMode" "grouping"}} class="mode last" style={{{if (eq mode "grouping") (concat "color: white; background-color: " user.theme.html.primary)}}}>Group</a>
+  </div>
+  {{#if user.account.plan.consolidate}}
+    <div id="addObjectSpacer"></div>
+    <div class="consolidate">
+      {{consolidate-view filter="ProfitAndLoss" clients=clients.value mode=mode}}
+      {{consolidate-view filter="BalanceSheet" clients=clients.value mode=mode}}
+    </div>
+  {{/if}}
 {{/malartu-page}}
-
-{{#if addingClient}}
-  {{clients/add-client addClient=(action "addClient") clients=clients.value}}
-{{/if}}

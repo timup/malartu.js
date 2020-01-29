@@ -55,7 +55,7 @@ export default Component.extend({
       this.set("pickDashboard", !this.get("pickDashboard"));
     },
     copyObjectTo: function(selected) {
-      var dashboard = selected;
+      var dashboard = selected[0];
       var object = {};
       object.id = null;
       object = Object.assign(object, this.get("object"));

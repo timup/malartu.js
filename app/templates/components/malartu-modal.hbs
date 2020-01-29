@@ -1,5 +1,5 @@
 {{#if open}}
-  <div class="Malartu-Modal-Dialog" {{css-transition "Malartu-Modal-Dialog"}}>
+  {{#transition-group transitionClass="Malartu-Modal-Dialog"}}
     {{#malartu-modal/dialog 
       onClose=onClose 
       large=large 
@@ -36,7 +36,7 @@
 
       {{/if}}
     {{/malartu-modal/dialog}}
-  </div>
-
+    
+  {{/transition-group}}
   {{malartu-backdrop onClick=onClose}}
 {{/if}}

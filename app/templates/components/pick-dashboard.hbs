@@ -1,19 +1,6 @@
-{{#malartu-modal
-  open=open
+{{malartu-option-list
   title="Dashboards"
-  onClose=onClose
-  primaryAction=(hash
-    text=(if loading "Loading..." "Select")
-    onAction=(action "chooseDashboard")
-    disabled=(or (not choosenDashboard) (lt choosenDashboard.length 1) loading)
-  )
-  as |modal|
+  allowMultiple=false
+  options=allowed
+  onChange=(action "chooseDashboard")
 }}
-  {{#modal.section flush=true}}
-    {{malartu-option-list
-      allowMultiple=false
-      options=allowed
-      onChange=(action (mut choosenDashboard))
-    }}
-  {{/modal.section}}
-{{/malartu-modal}}

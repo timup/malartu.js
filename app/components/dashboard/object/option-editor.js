@@ -47,9 +47,6 @@ export default Component.extend({
   columnTotals: observer("object.columnTotals", function() {
     this.send("setField", "columnTotals", this.get("object.columnTotals"));
   }),
-  hideLabels: observer("object.hideLabels", function() {
-    this.send("setField", "hideLabels", this.get("object.hideLabels"));
-  }),
   showDates: observer("object.showDates", function() {
     this.send("setField", "showDates", this.get("object.showDates"));
   }),
@@ -125,8 +122,8 @@ export default Component.extend({
         this.saveField('period', from.value+","+to.value);
       }
     },
-    setIncrement: function(value) {
-      this.saveField('display_increment', value);
+    setIncrement: function(value) { 
+      this.saveField('display_increment', value); 
     },
     setAxisType: function(value) { this.saveField('axisLabelType', value); },
     showOptions: function(id) {
@@ -286,7 +283,7 @@ export default Component.extend({
       // Set the object value
       set(this.get("object"), field, response.object[field]);
 
-      // TODO - need to diff old object with new object...
+      // TODO - need to diff old object with new object... 
       // multiple fields could change, as in the case
       // of updating period... which affects display_increment
 

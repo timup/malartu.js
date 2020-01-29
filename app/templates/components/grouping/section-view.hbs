@@ -1,0 +1,101 @@
+{{#if (eq sectionEditing section.name)}}
+  {{#if (eq editing.length 1)}}
+    {{#if (eq (get (get editing 0) "type") "custom")}}
+      <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
+        {{dashboard/add-object
+          steps=steps
+          metricsAdded=metricsInGroup
+          addMetric=(action "addMetric")
+        }}
+      </div>
+    {{/if}}
+  {{/if}}
+{{/if}}
+
+<div class="section">
+  <a href="#" {{action "editSection" (if (eq sectionEditing section.name) null section.name)}} class="top" style="background-color: {{{user.theme.html.primary}}}">
+    {{#if (eq sectionEditing section.name)}}
+      {{fa-icon "caret-down"}}
+    {{else}}
+      {{fa-icon "caret-right"}}
+    {{/if}}
+    {{#if (eq editingLabel section.name)}}
+      <input type="text" class="malartu-input thin" value="{{section.name}}" onchange={{action "updateName" value="target.value"}} {{action "noop" bubbles=false}}>
+    {{else}}
+      {{section.name}}
+    {{/if}}
+
+    <div class="actions">
+      <a href="#" {{action "editLabel" (if (eq editingLabel section.name) null section.name) bubbles=false}}>{{fa-icon "pencil-alt"}}</a>
+      <a href="#" {{action "copyNaming" bubbles=false}}>{{fa-icon "copy"}}</a>
+      <a href="#" {{action "deleteSection" bubbles=false}}>{{fa-icon "trash"}}</a>
+    </div>
+  </a>
+
+  {{#if (eq sectionEditing section.name)}}
+    <div class="moveTo">
+      <button href="#" class="mbtn sm" style="background-color: {{{user.theme.html.primary}}}" {{action "addGrouping"}}>+ Add Grouping</button>
+      <button type="button" class="mbtn sm white"{{action "toggleGroupTitles"}} disabled={{eq editing.length 0}}>Move to Group</button>
+      {{#if showGroupTitles}}
+        <div class="modalBackground" {{action "toggleGroupTitles"}}></div>
+        <div class="groupTitles smallScrollX">
+          <a href="#" {{action "moveTo" null}} class="in-gray">Top Level</a>
+          {{#each topCustomMetrics as |custom|}}
+            {{consolidate/nested-title-view
+              customMetrics=customMetrics
+              metric=custom
+              mode=mode
+              indent=1
+              editing=editing
+              moveTo=(action "moveTo")
+            }}
+          {{/each}}
+        </div>
+      {{/if}}
+    </div>
+
+    <div class="groupings">
+      {{#each topCustomMetrics as |customMetric i|}}
+          {{grouping/nested-view
+            customMetrics=customMetrics
+            metric=customMetric
+            editing=editing
+            indent=1
+            currentIndex=i
+            section=section
+
+            delete=(action "delete")
+            moveDown=(action "moveDown")
+            moveUp=(action "moveUp")
+            saveMetric=(action "saveMetric")
+            toggleMetricEditing=(action "toggleMetricEditing")
+          }}
+      {{/each}}
+    </div>
+    {{/if}}
+</div>
+
+
+{{#malartu-modal
+  sectioned=false
+  title="Name your new Section"
+  open=namingCopy
+  onClose=(action "copyNaming")
+  primaryAction=(hash
+    text="Copy"
+    onAction=(action "copy")
+  )
+  secondaryActions=(array
+    (hash
+      text="Cancel"
+      onAction=(action "copyNaming")
+    )
+  )
+  as |modal|
+}}
+  {{#modal.section}}
+    {{#malartu-text-container}}
+      {{input type="text" value=copySectionName class="malartu-input full"}}
+    {{/malartu-text-container}}
+  {{/modal.section}}
+{{/malartu-modal}}

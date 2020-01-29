@@ -1,31 +1,25 @@
 .dashboardTop{
   position: relative;
-
   .dashboardName {
     input { font-size: 20px; margin-top: 3.2rem; }
   }
-
   .actions {
     position: absolute;
     top: 3.8rem;
     right: $containerPadding;
-
     .action {
       display: inline-block;
       border: 1px solid $lightgray;
       color: $gray;
       padding: 5px 10px;
-
       &:last-of-type {
         border-top-right-radius: 5px;
         border-bottom-right-radius: 5px;
       }
-
       &.first {
         border-top-left-radius: 5px;
         border-bottom-left-radius: 5px;
       }
-
       &.circle {
         padding: 5px;
         border-radius: 50px;
@@ -187,9 +181,8 @@
   top: $topNavHeight;
   left: $sidebarWidth;
   width: calc(100% - #{$sidebarWidth});
-  border-bottom: border();
-  box-shadow: shadow(layer);
-  padding: spacing() spacing(extra-loose);
+  border-bottom: 1px solid $lightergray;
+  padding: 5px 20px 15px 20px;
   max-height: 300px;
   overflow-x: auto;
   overflow-y: scroll;
@@ -203,13 +196,11 @@
   // Widths
   &.rightSideNav-open {
     width: calc(100% - #{$rightSideNavWidth} - #{$sidebarWidth});
-    
     &.sidebarSubNav-open {
       width: calc(100% - #{$rightSideNavWidth} - #{$sidebarWidth} - #{$subNavWidth});
     }
   }
 }
-
 .addObjectSpacer {
   width: 100%;
   // height: 50px;

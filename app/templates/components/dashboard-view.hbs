@@ -362,32 +362,32 @@
 {{/malartu-visually-hidden}}
 
 {{#if (eq mode "edit")}}
-  <div class="Malartu-Dashboard__EditBanner">
-    {{#malartu-stack
-      alignment="center"
-      distribution="center"
-      spacing="extraTight"
+<div class="Malartu-Dashboard__EditBanner">
+  {{#malartu-stack
+    alignment="center"
+    distribution="center"
+    spacing="extraTight"
+  }}
+    {{malartu-icon
+      backdrop=true
+      color="inkLighter"
+      source="circle-alert_major_twotone"
     }}
-      {{malartu-icon
-        backdrop=true
-        color="inkLighter"
-        source="circle-alert_major_twotone"
-      }}
-      {{#malartu-text-container}}
-        <div class="Malartu-Dashboard__EditBannerText">
-          Editing {{dashboard.name}}
-        </div>
-      {{/malartu-text-container}}
-      {{#malartu-text-container}}
-        -
-      {{/malartu-text-container}}
-      {{malartu-button
-        plain=true
-        text="View"
-        onClick=(action "toggleMode")
-      }}
-    {{/malartu-stack}}
-  </div>
+    {{#malartu-text-container}}
+      <div class="Malartu-Dashboard__EditBannerText">
+        Editing {{dashboard.name}}
+      </div>
+    {{/malartu-text-container}}
+    {{#malartu-text-container}}
+      -
+    {{/malartu-text-container}}
+    {{malartu-button
+      plain=true
+      text="View"
+      onClick=(action "toggleMode")
+    }}
+  {{/malartu-stack}}
+</div>
 {{/if}}
 
 
