@@ -68,6 +68,50 @@ export default Controller.extend({
     }
   ),
 
+  order: computed(
+    "uniqueOrdering",
+    "customMetrics.{[],@each}",
+    "customMetrics.@each.{topLevel,order}",
+    function() {
+      let topLevelOrders = this.get("customMetrics")
+        ? this.get("customMetrics")
+            .filter(metric => {
+              return metric.topLevel;
+            })
+            .map(metric => {
+              return metric.order;
+            })
+        : null;
+
+      console.log("order: ", topLevelOrders);
+
+      return topLevelOrders;
+    }
+  ),
+
+  uniqueOrdering: computed(
+    "topCustomMetrics",
+    "customMetrics.{[],@each}",
+    "customMetrics.@each.{topLevel,order}",
+    function() {
+      let topLevelOrders = this.get("customMetrics")
+        .filter(metric => {
+          return metric.topLevel;
+        })
+        .map(metric => {
+          return metric.order;
+        });
+      let uniqueOrders = new Set(topLevelOrders);
+
+      console.log(
+        "unique order: ",
+        topLevelOrders.length === uniqueOrders.size
+      );
+
+      return topLevelOrders.length === uniqueOrders.size;
+    }
+  ),
+
   actions: {
     addGroup() {
       let last = this.get("topCustomMetrics").sortBy("order")[
@@ -166,7 +210,9 @@ export default Controller.extend({
         this.get("customMetrics").removeObject(metric);
         this.set("editing", []);
 
-        if (!this.orderIsUnique()) {
+        if (!this.get("uniqueOrdering")) {
+          console.log("ordering conflict!!");
+          
           let shiftedMetrics = this.get("customMetrics").slice(index + shift);
 
           shiftedMetrics.forEach(metric => {
@@ -207,6 +253,10 @@ export default Controller.extend({
         this.save(next);
         this.set("reloadSort", this.get("random").hex(10));
       }
+
+      if (!this.get("uniqueOrdering")) {
+        console.log("ordering conflict!!")
+      }
     },
 
     moveTo: function(metric, popover) {
@@ -237,6 +287,10 @@ export default Controller.extend({
           this.save(before);
         }
         this.set("reloadSort", this.get("random").hex(10));
+      }
+
+      if (!this.get("uniqueOrdering")) {
+        console.log("ordering conflict!!")
       }
     },
 
@@ -270,18 +324,18 @@ export default Controller.extend({
     }
   },
 
-  orderIsUnique() {
-    let topLevelOrders = this.get("customMetrics")
-      .filter(metric => {
-        return metric.topLevel;
-      })
-      .map(metric => {
-        return metric.order;
-      });
-    let uniqueOrders = new Set(topLevelOrders);
+  // orderIsUnique() {
+  //   let topLevelOrders = this.get("customMetrics")
+  //     .filter(metric => {
+  //       return metric.topLevel;
+  //     })
+  //     .map(metric => {
+  //       return metric.order;
+  //     });
+  //   let uniqueOrders = new Set(topLevelOrders);
 
-    return topLevelOrders.length === uniqueOrders.size;
-  },
+  //   return topLevelOrders.length === uniqueOrders.size;
+  // },
 
   save: function(customMetric) {
     this.get("ajax")

@@ -131,6 +131,7 @@ export default Component.extend(
     sortedCustomMetrics: computed(
       "reloadSort",
       "customMetrics.{[],@each}",
+      "customMetrics.@each.{topLevel,order}",
       function() {
         var cms = this.get("customMetrics") || [];
         return cms
@@ -138,6 +139,50 @@ export default Component.extend(
             return cm.topLevel;
           })
           .sortBy("order");
+      }
+    ),
+
+    order: computed(
+      "uniqueOrdering",
+      "customMetrics.{[],@each}",
+      "customMetrics.@each.{topLevel,order}",
+      function() {
+        let topLevelOrders = this.get("customMetrics")
+          ? this.get("customMetrics")
+              .filter(metric => {
+                return metric.topLevel;
+              })
+              .map(metric => {
+                return metric.order;
+              })
+          : null;
+  
+        console.log("order: ", topLevelOrders);
+  
+        return topLevelOrders;
+      }
+    ),
+
+    uniqueOrdering: computed(
+      "sortedCustomMetrics",
+      "customMetrics.{[],@each}",
+      "customMetrics.@each.{topLevel,order}",
+      function() {
+        let topLevelOrders = this.get("customMetrics")
+          .filter(metric => {
+            return metric.topLevel;
+          })
+          .map(metric => {
+            return metric.order;
+          });
+        let uniqueOrders = new Set(topLevelOrders);
+
+        console.log(
+          "unique order: ",
+          topLevelOrders.length === uniqueOrders.size
+        );
+
+        return topLevelOrders.length === uniqueOrders.size;
       }
     ),
 
@@ -422,7 +467,7 @@ export default Component.extend(
               set(metric, "topLevel", true);
               set(metric, "name", formulaMetric.name);
               set(metric, "order", customMetric.order + index);
-              shift++
+              shift++;
             }
           });
 
@@ -550,18 +595,18 @@ export default Component.extend(
         );
     },
 
-    orderIsUnique() {
-      let topLevelOrders = this.customMetrics
-        .filter(metric => {
-          return metric.topLevel;
-        })
-        .map(metric => {
-          return metric.order;
-        });
-      let uniqueOrders = new Set(topLevelOrders);
+    // orderIsUnique() {
+    //   let topLevelOrders = this.customMetrics
+    //     .filter(metric => {
+    //       return metric.topLevel;
+    //     })
+    //     .map(metric => {
+    //       return metric.order;
+    //     });
+    //   let uniqueOrders = new Set(topLevelOrders);
 
-      return topLevelOrders.length === uniqueOrders.size;
-    },
+    //   return topLevelOrders.length === uniqueOrders.size;
+    // },
 
     save: function(customMetric) {
       this.get("grouping").save(
