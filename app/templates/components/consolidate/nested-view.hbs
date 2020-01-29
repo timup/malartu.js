@@ -1,24 +1,94 @@
 <div class="metric indent{{indent}}" data-id={{customMetric.id}}>
-  {{#if (eq editingCustomMetric.id customMetric.id)}}
-   <div class="editingIndicator" style="color: {{{user.theme.html.primary}}}">
-     {{fa-icon "caret-right"}}
-   </div>
-  {{/if}}
 
-  <a href="#" class="remove in-orange" {{action "removeCustomMetric" customMetric parentID}}>{{fa-icon "times"}}</a>
+  <div class="Malartu-Consolidate__EditingIndicator {{if (eq editingCustomMetric.id customMetric.id) 'Malartu-Consolidate__EditingIndicator--visible'}}">
+    {{malartu-icon
+      source="solid-caret-right"
+      color="indigo"
+    }}
+  </div>
 
-  {{#if (eq mode "grouping")}}
-    {{input type="checkbox" class="groupCheckbox" checked=seletedInEditing change=(action "toggleMetricEditing" customMetric parentID)}}
-  {{/if}}
-  <div class="name smallScrollX">{{input type="text" value=metric.name change=(action "updateName" metric) }}</div>
+  <div class="name">
+    {{#malartu-stack
+      distribution="equalSpacing"
+      spacing="tight"
+      wrap=false
+      as |stack|
+    }}
 
-  {{#if (eq mode "grouping")}}
-    <div class="ordering">
-      {{#if (gt currentIndex 0)}}<a href="#" {{action "sendMoveUp" customMetric currentIndex}}>{{fa-icon "caret-up"}}</a>{{/if}}
-      <a href="#" {{action "sendMoveDown" customMetric currentIndex}}>{{fa-icon "caret-down"}}</a>
-    </div>
-  {{/if}}
+      {{#unless customMetric.topLevel}}
+        <div class="Malartu-Consolidate__GroupedIcon">
+          {{malartu-icon 
+            color="indigo"
+            source="solid-level-up-alt"
+          }}
+        </div>
+      {{/unless}}
+
+      {{#if (eq mode "grouping")}}
+        <div class="Malartu-Consolidate__GroupingCheckbox {{if grouping 'Malartu-Consolidate__GroupingCheckbox--visible'}}">
+          {{malartu-checkbox
+            checked=seletedInEditing
+            onChange=(action "toggleMetricEditing" customMetric parentID)
+          }}
+        </div>
+      {{/if}}
+
+      {{#stack.item
+        fill=true
+      }}
+        {{malartu-text-field
+          label=metric.name
+          labelHidden=true
+          value=metric.name
+          onBlur=(action "updateName" metric)
+        }}
+      {{/stack.item}}
+
+      <div class="Malartu-Consolidate__NameAction">
+        {{malartu-button
+          onClick=(action "removeCustomMetric" customMetric parentID)
+          icon="delete_major_monotone"
+          plain=true
+          size="slim"
+        }}
+      </div>
+
+      {{#if (eq mode "grouping")}}
+        <div class="ordering">
+          {{#malartu-button-group 
+            segmented=true 
+            as |group|
+          }}
+            {{#group.item}}
+              {{#malartu-button
+                disabled=(not (gt currentIndex 0))
+                plain=true
+                onClick=(action "sendMoveUp" customMetric currentIndex)
+                size="slim"
+              }}
+                {{malartu-icon source="solid-caret-up"}}
+              {{/malartu-button}}
+            {{/group.item}}
+
+            {{#group.item}}
+              {{#malartu-button
+                plain=true
+                onClick=(action "sendMoveDown" customMetric currentIndex)
+                size="slim"
+              }}
+                {{malartu-icon source="solid-caret-down"}}
+              {{/malartu-button}}
+            {{/group.item}}
+          {{/malartu-button-group}}
+        </div>
+      {{/if}}
+
+    {{/malartu-stack}}
+
+  </div>
+
 </div>
+
 
 {{#each customMetric.formula as |formula formulaIndex|}}
   {{#if (eq formula.type "custom")}}
@@ -38,7 +108,7 @@
       sendMoveUp=(action "moveUp")
 
       toggleMetricEditing=(action "toggleMetricEditing")
-      updateName=(action "updateName")
+      updateName=updateName
     }}
   {{/if}}
 {{/each}}

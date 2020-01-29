@@ -51,7 +51,7 @@
     "ember-collapsible-panel": "^3.2.1",
     "ember-concurrency": "^1.0.0",
     "ember-context": "^0.1.0",
-    "ember-css-transitions": "^0.1.16",
+    "ember-css-transitions": "^1.0.0",
     "ember-data": "~3.12.0",
     "ember-data-url-templates": "^0.4.3",
     "ember-export-application-global": "^2.0.0",
@@ -91,6 +91,7 @@
     "moment": "^2.24.0",
     "shepherd.js": "^5.0.1",
     "sortablejs": "^1.10.0-rc3",
-    "trianglify": "^2.0.0"
+    "trianglify": "^2.0.0",
+    "uuid": "^3.3.3"
   }
 }

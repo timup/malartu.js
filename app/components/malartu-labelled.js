@@ -25,8 +25,22 @@ export default Component.extend({
    * @type {String}
    * @public
    */
-  id: computed(function() {
-    return guidFor(this);
+  // id: computed(function() {
+  //   return guidFor(this);
+  // }),
+
+  id: computed({
+    get() {
+      if (this._id) {
+        return this._id;
+      }
+
+      return guidFor(this);
+    },
+
+    set(key, value) {
+      return this._id = value;
+    }
   }),
 
   /**

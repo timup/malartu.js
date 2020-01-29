@@ -1,0 +1,34 @@
+{{#malartu-page
+  separator=true
+  title="Consolidations"
+}}
+  {{#malartu-layout
+    as |layout|
+  }}
+    {{#if user.account.plan.consolidate}}
+      {{#layout.section}}
+        {{#malartu-card}}
+          {{malartu-resource-list
+            items=model.consolidations.value
+            itemComponent="malartu-resource-list/items/consolidation"
+            loading=model.consolidations.isRunning
+            resourceName=(hash
+              singular="consolidation"
+              plural="consolidations"
+            )
+          }}
+        {{/malartu-card}}
+      {{/layout.section}}
+    {{/if}}
+  {{/malartu-layout}}
+
+  {{#malartu-footer-help}}
+    Learn more about
+    {{malartu-button
+      text="Consolidations"
+      url='https://help.malartu.co/'
+      external=true
+      plain=true
+    }}
+  {{/malartu-footer-help}}
+{{/malartu-page}}

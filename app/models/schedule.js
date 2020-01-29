@@ -1,6 +1,6 @@
 import DS from 'ember-data';
 
-const { Model, attr } = DS;
+const { Model, attr, belongsTo } = DS;
 
 export default Model.extend({
   active: attr("boolean"),
@@ -8,5 +8,7 @@ export default Model.extend({
   name: attr("string"),
   client_id: attr(),
   customer_id: attr(),
-  pull_schedule: attr()
+  pull_schedule: attr(),
+
+  client: belongsTo("client")
 });

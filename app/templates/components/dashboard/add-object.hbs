@@ -1,16 +1,33 @@
-<div class="addObjects {{if standalone "addObjects--Standalone"}}" id="addObjects">
-  <div class="search">
-    {{input value=search type="text" class="malartu-input extraThin" placeholder="search" autofocus=true id=(concat "addObjectSearch" within)}}
-  </div>
-  <div class="metricNav">
-    {{#each steps as |step i|}}
-      {{#if (gt i 0)}} > {{/if}}
-      <a href="#" {{action "stepBackTo" i}}>{{step.name}}</a>
-    {{/each}}
-  </div>
+<div class="addObjects {{if standalone "addObjects--Standalone"}} {{if onClose "addObjects--withClose"}}" id="addObjects">
+  {{#malartu-stack
+    as |stack|
+  }}
+    {{#stack.item}}
+      <div class="metricNav">
+        {{#each steps as |step i|}}
+          {{#if (gt i 0)}} > {{/if}}
+          <a href="#" {{action "stepBackTo" i}}>{{step.name}}</a>
+        {{/each}}
+      </div>
+
+      <div class="search">
+        {{input value=search type="text" class="malartu-input extraThin" placeholder="search" autofocus=true id=(concat "addObjectSearch" within)}}
+      </div>
+    {{/stack.item}}
+
+    {{#if onClose}}
+      <div class="addObjects__closeButton">
+        {{malartu-modal/close-button onClick=onClose title=false}}
+      </div>
+    {{/if}}
+  {{/malartu-stack}}
 
   {{#if editor}}
-    {{metric-editor editingMetric=editingMetric stopEditing=(action "stopEditor") standalone=standalone}}
+    {{metric-editor 
+      editingMetric=editingMetric 
+      stopEditing=(action "stopEditor") 
+      standalone=standalone
+    }}
   {{else}}
     {{#if (not stepFilter)}}
       {{#if (eq step.name "Custom Metric")}}
@@ -113,4 +130,5 @@
       {{/if}}
     {{/each}}
   {{/if}}
+
 </div>

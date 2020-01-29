@@ -1,0 +1,188 @@
+{{#if (eq editing.length 1)}}
+  {{#if (eq (get (get editing 0) "type") "custom")}}
+    <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
+      {{dashboard/add-object
+        steps=steps
+        metricsAdded=metricsInGroup
+        addMetric=(action "addMetricToGroup")
+      }}
+    </div>
+  {{/if}}
+{{/if}}
+<div class="" id="addObjectSpacer"></div>
+
+{{#malartu-page
+  fullWidth=true
+  title=model.grouping.value.name
+  breadcrumbs=(array 
+    (hash
+      content="Groupings"
+      onAction=(transition-to "groupings")
+    )
+  )
+  actionGroups=(array
+    (hash
+      title="Settings"
+      icon="settings_major_monotone"
+      actions=(array
+        (hash
+          text="Grouping details"
+          icon="solid-clipboard-list"
+          onAction=(action (mut showEditDetailsModal) true)
+        )
+      )
+    )
+  )
+  secondaryActions=(array
+    (hash
+      text="Delete grouping"
+      icon="trash-alt"
+      onAction=(action "deleteGrouping")
+    )
+  )
+  separator=true
+}}
+  {{#malartu-layout
+    as |layout|
+  }}
+    {{#layout.section}}
+      {{#malartu-card
+        sectioned=true
+      }}
+        
+        <div class="Malartu-Grouping">
+
+          {{#malartu-popover
+            fullWidth=true
+            matchTriggerWidth=true 
+            as |popover|
+          }}
+            {{#popover.activator}}
+              {{malartu-button
+                disclosure=true
+                outline=true
+                text="Move to group"
+              }}
+            {{/popover.activator}}
+
+            {{#popover.content}}
+              <div class="Malartu-Consolidate__GroupTitles">
+                <ul class="Malartu-OptionList">
+                  <li>
+                    <p class="Malartu-OptionList__Title">Move to group</p>
+                    <ul class="Malartu-OptionList__Options">
+                      <li class="Malartu-OptionList-Option">
+                        <button
+                          type="button"
+                          class="Malartu-OptionList-Option__SingleSelectOption"
+                          onclick={{action (action "moveTo" null popover)}}
+                        >
+                          Top Level
+                        </button>
+                      </li>
+                      {{#each topCustomMetrics as |custom|}}
+                        {{consolidate/nested-title-view
+                          customMetrics=customMetrics
+                          metric=custom
+                          mode=mode
+                          indent=1
+                          editing=editing
+                          moveTo=(action "moveTo")
+                          popover=popover
+                        }}
+                      {{/each}}
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+
+            {{/popover.content}}
+          {{/malartu-popover}}
+
+          <div class="Malartu-Grouping__Groups">
+            {{#each topCustomMetrics as |customMetric i|}}
+              {{grouping/nested-view
+                customMetrics=customMetrics
+                metric=customMetric
+                editing=editing
+                indent=1
+                currentIndex=i
+                section=model.grouping.value
+                delete=(action "delete")
+                moveDown=(action "moveDown")
+                moveUp=(action "moveUp")
+                toggleMetricEditing=(action "toggleMetricEditing")
+              }}
+            {{/each}}
+          </div>
+
+          {{malartu-button
+            text="Add group"
+            onClick=(action "addGroup")
+          }}
+        </div>
+      {{/malartu-card}}
+    {{/layout.section}}
+  {{/malartu-layout}}
+
+  {{#malartu-footer-help}}
+    Learn more about metric
+    {{malartu-button
+      text="Grouping"
+      url='https://help.malartu.co/knowledge/how-to-create-a-metric-group'
+      external=true
+      plain=true
+    }}
+  {{/malartu-footer-help}}
+
+{{/malartu-page}}
+
+{{#malartu-modal
+  onClose=(action "cancelDetailsModal")
+  open=showEditDetailsModal
+  primaryAction=(hash
+    disabled=(not model.grouping.value.name)
+    text="Save"
+    onAction=(action "saveDetails")
+  )
+  secondaryActions=(array
+    (hash
+      text="Cancel"
+      onAction=(action "cancelDetailsModal")
+    )
+  )
+  sectioned=true
+  title="Grouping details"
+}}
+  {{malartu-text-field
+    label="Name"
+    helpText="A short way to identify this grouping."
+    value=model.grouping.value.name
+    onChange=(action (mut model.grouping.value.name))
+  }}
+{{/malartu-modal}}
+
+{{#malartu-modal
+  onClose=(action "cancelDetailsModal")
+  open=newDetailsModalOpen
+  primaryAction=(hash
+    disabled=(not model.grouping.value.name)
+    text="Save"
+    onAction=(action "saveDetails")
+  )
+  secondaryActions=(array
+    (hash
+      text="Cancel"
+      onAction=(action "cancelDetailsModal")
+    )
+  )
+  sectioned=true
+  title="Grouping details"
+}}
+  {{malartu-text-field
+    label="Name"
+    helpText="A short way to identify this grouping."
+    value=model.grouping.value.name
+    onChange=(action (mut model.grouping.value.name))
+  }}
+{{/malartu-modal}}

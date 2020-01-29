@@ -373,6 +373,10 @@ body.dragging-element nav.navBar {
       &.dropdown {
         padding: 8px 0px;
 
+        &.tooltip {
+          z-index: 9;
+        }
+
         .Malartu-Stack {
           margin-left: auto;
           padding-right: 15px;

@@ -1,113 +1,68 @@
-.modes {
-  position: absolute;
-  top: 75px; right: 5%;
-  .mode {
-    position: relative;
-    border: 1px solid $lightergray;
-    font-size: 12px;
-    padding: 5px 5px;
-    color: $lightgray;
-    height: 25px;
-    &.first { border-top-left-radius: $borderRadius; border-bottom-left-radius: $borderRadius; }
-    &.last { border-top-right-radius: $borderRadius; border-bottom-right-radius: $borderRadius; }
-  }
-}
-.consolidate {
-  $indent: 15px;
+$indent: 32px;
+
+.Malartu-Consolidate {
+  max-width: 100vw;
   position: relative;
-  white-space: nowrap;
-  overflow-x: auto;
-  .chartOfAccounts {
-    margin: 0px 50px 50px 0px; vertical-align: top;
-    .moveTo {
-      height: 30px;
-      overflow: visible;
-      position: relative;
-      .groupTitles {
-        position: absolute;
-        top: 10px;
-        left: 65%;
-        width: 125px;
-        background-color: white;
-        box-shadow: $mdepth-4;
-        border: 1px solid $lightgray;
-        border-radius: $borderRadius;
-        z-index: $zindex4;
-        padding: 10px 15px;
-        overflow-x: auto;
-        .title {
-          display: block;
-          white-space: nowrap;
-          @for $i from 2 through 18 {
-            &.indent#{$i} {
-              padding-left: ($i - 1) * $indent;
-            }
-          }
-        }
+
+  .clientView, .chartOfAccounts {
+
+    .schedule {
+      align-items: flex-end;
+      border-bottom: border(dark);
+      display: flex;
+      min-height: 96px;
+      padding: spacing(tight) spacing();
+      
+      a { 
+        color: white; 
+        height: 44px; 
+        display: block; 
       }
-    }
-    .ordering {
-      a { display: inline-block; }
-      width: 50px;
-      position: absolute;
-      top: 5px;
-      left: 105%;
+
+      a.addSchedule, 
+      a.addClient { 
+        padding: 15px 0px; 
+        font-size: 16px;
+      }
     }
 
-  }
-  .clientView, .chartOfAccounts {
-    display: inline-block;
-    width: 215px;
-    vertical-align: top;
-    .schedule {
-      img { width: 70px; margin: 0 auto; position: relative;}
-      height: 70px;
-      border: 1px solid $lightgray;
-      text-align: center;
-      color: white;
-      a { color: white; height: 44px; display: block; }
-      a.addSchedule, a.addClient { padding: 15px 0px; font-size: 16px;}
-      &.mode-grouping{
-        // margin-bottom: 41px;
-      }
-    }
-    .unmapped {
+    .Malartu-Consolidate__UnmappedMetric {
       display: block;
-      height: 30px;
+      height: 54px;
+      padding: spacing();
       white-space: nowrap;
-      font-size: 12px;
-      border: 1px solid $lightgray;
-      padding: 7px 0px;
-      text-align: center;
-      position: relative;;
-      .editingIndicator {
-        position: absolute;
-        right: 102%;
-        top: 5px;
-      }
     }
+
     .metrics {
+      position: relative;
       vertical-align: top;
+
       .metric{
+        border-bottom: border-width() solid color('sky', 'light');
         display: block;
-        overflow: visible;
+        position: relative;
+
+        &:first-child {
+          border-top: border-width() solid color('sky', 'light');
+        }
+
+        &.smallScrollX {
+          height: 50px;
+        }
+
         .name{
-          border: 1px solid $lightgray;
-          height: 30px;
-          line-height: 30px;
+          height: 52px;
+          line-height: 0px;
           white-space: nowrap;
           overflow-x: auto;
           overflow-y: hidden;
-          font-size: 12px;
-          input {
-            height: 29px;
-            vertical-align: top;
-            font-size: 12px;
-            width: 100%;
-            border: 0px;
-          }
-          &.grayedout { background-color: $lightergray; cursor: not-allowed;}
+          padding: spacing(tight) spacing();
           position: relative;
+
+          &.grayedout { 
+            background-color: color('indigo', lighter); 
+          }
+         
           .close {
             position: absolute;
             top: 0px; right: 0px;
@@ -115,36 +70,30 @@
             font-size: 10px;
             display: none;
           }
-          &:hover .close { display: inline-block; }
-        }
-        position: relative;
-        .groupCheckbox {
-          position: absolute;
-          left: 0px;
-          top: 5px;
-          width: 15px;
-          height: 15px;
-          border-radius: 50px;
-          border: 1px solid $gray;
-        }
-        @for $i from 2 through 18 {
-          &.indent#{$i} .name input {
-            padding-left: ($i - 1) * $indent;
-            width: 100%;
+
+          &:hover .close { 
+            display: inline-block; 
           }
         }
-        .editingIndicator {
-          position: absolute;
-          right: 102%;
-          top: 5px;
+
+        @for $i from 3 through 18 {
+          &.indent#{$i} .name {
+            margin-left: ($i - 2) * $indent;
+          }
         }
+
         .remove {
           position: absolute;
           left: 100%;
           top: -5px;
           display: none;
         }
+
         &:hover .remove { display: inline-block; }
+
+        &:hover .Malartu-Consolidate__NameAction {
+          visibility: visible;
+        }
       }
     }
     .addMetric {
@@ -154,10 +103,309 @@
       display: block;
     }
   }
+
+  .chartOfAccounts {
+    
+    .moveTo {
+      height: 54px;
+      position: relative;
+      padding: spacing(tight) spacing();
+    }
+
+    .ordering {
+      margin-top: 6px;
+    }
+  }
+
   .chartOfAccounts.mode-grouping {
     .metrics {
       .metric {
-        padding-left: 25px;
+        .name {
+          padding: spacing(tight) spacing() spacing(tight) 1px;
+        }
+
+        .Malartu-Consolidate__EditingIndicator {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+$breakpoint: 768px;
+$fixed-column-width: rem(300px);
+// screens larger than 1408px
+$fixed-column-width-wide: rem(400px);
+// screens larger than 1800px
+$fixed-column-width-extraWide: rem(500px);
+$column-width: rem(235px);
+$footer-height: rem(48px);
+
+.Malartu-Consolidate {
+  max-width: 100vw;
+  position: relative;
+}
+
+.Malartu-Consolidate--collapsed {
+
+  .Malartu-Consolidate__Table {
+    &::after {
+      display: block;
+    }
+  }
+
+  .Malartu-DataTable__Navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: spacing() spacing(tight);
+
+    @include breakpoint-after($breakpoint, inclusive) {
+      justify-content: flex-end;
+    }
+  }
+
+  .Malartu-Consolidate__ScrollContainer {
+    margin-left: rem($fixed-column-width)
+  }
+}
+
+.Malartu-Consolidate--grouping {
+  $fixed-column-width: rem(350px);
+  $fixed-column-width-wide: rem(450px);
+  $fixed-column-width-extraWide: rem(550px);
+
+  .Malartu-Consolidate__ScrollContainer {
+    margin-left: rem($fixed-column-width);
+
+    @media only screen and (min-width : 1408px) {
+      margin-left: $fixed-column-width-wide;
+    }
+
+    @media only screen and (min-width : 1800px) {
+      margin-left: $fixed-column-width-extraWide;
+    }
+  }
+
+  .Malartu-Consolidate__Table {
+    &::after {
+      left: $fixed-column-width;
+
+      @media only screen and (min-width : 1408px) {
+        left: $fixed-column-width-wide;
+      }
+
+      @media only screen and (min-width : 1800px) {
+        left: $fixed-column-width-extraWide;
+      }
+    }
+  }
+
+  .Malartu-Consolidate__Column--fixed {
+    width: $fixed-column-width;
+
+    @media only screen and (min-width : 1408px) {
+      width: $fixed-column-width-wide;
+    }
+
+    @media only screen and (min-width : 1800px) {
+      width: $fixed-column-width-extraWide;
+    }
+  }
+
+  .Malartu-Consolidate__GroupingCheckbox {
+    line-height: 42px;
+    visibility: hidden;
+  }
+
+  .Malartu-Consolidate__GroupingCheckbox--visible {
+    visibility: visible;
+  }
+}
+
+.Malartu-Consolidate__ScrollContainer {
+  overflow-x: auto;
+  margin-left: $fixed-column-width;
+  -webkit-overflow-scrolling: touch;
+
+  @media only screen and (min-width : 1408px) {
+    margin-left: $fixed-column-width-wide;
+  }
+
+  @media only screen and (min-width : 1800px) {
+    margin-left: $fixed-column-width-extraWide;
+  }
+}
+
+.Malartu-Consolidate__Table {
+  border-spacing: 0;
+  display: flex;
+  width: 100%;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: $footer-height;
+    left: $fixed-column-width;
+    display: none;
+    width: rem(6px);
+    background: linear-gradient(
+      to right,
+      rgba(color('black'), 0.12),
+      rgba(color('black'), 0)
+    );
+
+    @media only screen and (min-width : 1408px) {
+      left: $fixed-column-width-wide;
+    }
+
+    @media only screen and (min-width : 1800px) {
+      left: $fixed-column-width-extraWide;
+    }
+  }
+}
+
+.Malartu-Consolidate__Column {
+  flex: 1;
+  margin-bottom: $footer-height;
+  min-width: $column-width;
+  text-align: left;
+  transition: background-color 0.2s ease-in-out;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.Malartu-Consolidate__Column--fixed {
+  position: absolute;
+  top: auto;
+  left: 0;
+  width: $fixed-column-width;
+  white-space: unset;
+  backface-visibility: hidden;
+
+  @media only screen and (min-width : 1408px) {
+    width: $fixed-column-width-wide;
+  }
+
+  @media only screen and (min-width : 1800px) {
+    width: $fixed-column-width-extraWide;
+  }
+}
+
+.Malartu-UnmappedMetrics__Content {
+  max-height: 100%;
+  padding: spacing();
+  overflow-y: auto;
+}
+
+.Malartu-Consolidate__NameAction {
+  height: 44px;
+  line-height: 44px;
+  visibility: hidden;
+}
+
+.Malartu-Consolidate__EditingIndicator {
+  position: absolute;
+  left: -6px;
+  top: 16px;
+  visibility: hidden;
+}
+
+.Malartu-Consolidate__EditingIndicator--visible {
+  visibility: visible;
+}
+
+.Malartu-Consolidate__SelectedIndicator {
+  height: 44px;
+  line-height: 44px;
+  visibility: hidden;
+}
+
+.Malartu-Consolidate__Metric {
+  transition: background-color 0.2s ease-in-out;
+  
+  &:hover {
+    @include breakpoint-after($breakpoint) {
+      background: color('sky', 'lighter');
+    }
+  }
+}
+
+.Malartu-Consolidate__Metric--selected {
+  @include state(selected, focused);
+
+  &:hover {
+    @include state(selected, focused, hover);
+  }
+
+  .Malartu-Consolidate__NameAction {
+    visibility: visible;
+  }
+
+  .Malartu-Consolidate__SelectedIndicator {
+    visibility: visible;
+  }
+}
+
+.Malartu-Consolidate__AddMetric {
+  height: $footer-height;
+  padding: spacing(tight) spacing();
+}
+
+.Malartu-Consolidate__MetricName {
+  height: 52px;
+  line-height: 40px;
+  margin-left: -4px;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.Malartu-Consolidate__AddObjectsBanner {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  border: border();
+  border-radius: border-radius();
+  background-color: color(sky);
+  height: 32px;
+  line-height: 32px;
+  width: 400px;
+  margin-left: -82px;
+  padding: 0 spacing(); 
+  text-align: center;
+  z-index: z-index(nav, $fixed-element-stacking-order);
+
+  .Malartu-Consolidate__AddObjectsBannerText {
+    @include truncate;
+    max-width: 296px;
+    font-style: italic;
+  }
+}
+
+.Malartu-Consolidate__MetricsSpinner {
+  padding: spacing();
+}
+
+.Malartu-Consolidate__GroupedIcon {
+  margin-top: 8px;
+  
+  span {
+    transform: rotate(90deg);
+  }
+}
+
+.Malartu-Consolidate__GroupTitles {
+  $indent: 16px;
+
+  .title {
+    display: block;
+    white-space: nowrap;
+
+    @for $i from 2 through 18 {
+      &.indent#{$i} {
+        padding-left: ($i - 1) * $indent;
       }
     }
   }

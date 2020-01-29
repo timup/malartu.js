@@ -1,14 +1,79 @@
-<div class="grouping indent{{indent}}">
-  {{input type="checkbox" class="groupCheckbox" checked=seletedInEditing change=(action "toggleMetricEditing" customMetric parentID)}}
-  <div class="name">
-    {{input type="text" value=customMetric.name change=(action "updateName" customMetric)}}
-    <div class="count">{{customMetric.formula.length}} {{if (eq customMetric.formula.length 1) "metric" "metrics"}}</div>
-  </div>
-  <div class="actions">
-    {{#if (gt currentIndex 0)}}<a href="#" {{action "sendMoveUp" customMetric currentIndex}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "caret-up"}}</a>{{/if}}
-    <a href="#" {{action "sendMoveDown" customMetric currentIndex}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "caret-down"}}</a>
-    <a href="#" {{action "sendDelete" customMetric}} class="delete in-orange">{{fa-icon "trash"}}</a>
-  </div>
+<div class="Malartu-Grouping__Group grouping indent{{indent}}">
+  {{#malartu-stack
+    alignment="center"
+    spacing="tight"
+    as |stack|
+  }}
+
+    {{#unless customMetric.topLevel}}
+      <div class="Malartu-Grouping__GroupedIcon">
+        {{malartu-icon 
+          color="indigo"
+          source="solid-level-up-alt"
+        }}
+      </div>
+    {{/unless}}
+
+    <div class="Malartu-Grouping__GroupCheckbox">
+      {{malartu-checkbox
+        checked=seletedInEditing
+        onChange=(action "toggleMetricEditing" customMetric parentID)
+      }}
+    </div>
+
+    {{#stack.item
+      fill=true
+    }}
+      <div class="Malartu-Grouping__GroupName name">
+        {{malartu-text-field
+          label=customMetric.name
+          labelHidden=true
+          value=customMetric.name
+          onBlur=(action "updateName" customMetric)
+        }}
+      </div>
+    {{/stack.item}}
+
+    <div class="Malartu-Grouping__GroupActionDelete actions">
+      {{malartu-button
+        icon="delete_major_monotone"
+        onClick=(action "sendDelete" customMetric)
+        plain=true
+        size="slim"
+      }}
+    </div>
+
+    <div class="Malartu-Grouping__GroupActionOrder actions">
+      {{#malartu-button-group 
+        segmented=true 
+        as |group|
+      }}
+        {{#group.item}}
+          {{#malartu-button
+            disabled=(not (gt currentIndex 0))
+            plain=true
+            onClick=(action "sendMoveUp" customMetric currentIndex)
+            size="slim"
+          }}
+            {{malartu-icon source="solid-caret-up"}}
+          {{/malartu-button}}
+        {{/group.item}}
+
+        {{#group.item}}
+          {{#malartu-button
+            plain=true
+            onClick=(action "sendMoveDown" customMetric currentIndex)
+            size="slim"
+          }}
+            {{malartu-icon source="solid-caret-down"}}
+          {{/malartu-button}}
+        {{/group.item}}
+      {{/malartu-button-group}}
+    </div>
+  
+  {{/malartu-stack}}
+
+</div>
 
   {{#each customMetric.formula as |formula formulaIndex|}}
     {{#if (eq formula.type "custom")}}
@@ -27,15 +92,75 @@
         toggleMetricEditing=(action "toggleMetricEditing")
       }}
     {{else}}
-      <div class="metric indent{{math-helper indent 1}}" style="border: 1px solid {{{user.theme.html.primary}}}">
-        {{input type="checkbox" class="groupCheckbox" change=(action "toggleMetricEditing" formula customMetric.id)}}
-        {{formula.name}}
-        <div class="actions">
-          {{#if (gt formulaIndex 0)}}<a href="#" {{action "moveUp" formula formulaIndex}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "caret-up"}}</a>{{/if}}
-          <a href="#" {{action "moveDown" formula formulaIndex}} style="color: {{{user.theme.html.primary}}}">{{fa-icon "caret-down"}}</a>
-          <a href="#" {{action "delete" formula}} class="delete in-orange">{{fa-icon "trash"}}</a>
-        </div>
+      <div class="Malartu-Grouping__Metric metric indent{{math-helper indent 1}}">
+        {{#malartu-stack
+          alignment="center"
+          spacing="tight"
+          as |stack|
+        }}
+
+          {{#unless formula.topLevel}}
+            <div class="Malartu-Grouping__GroupedIcon">
+              {{malartu-icon 
+                color="indigo"
+                source="solid-level-up-alt"
+              }}
+            </div>
+          {{/unless}}
+
+          <div class="Malartu-Grouping__MetricCheckbox">
+            {{malartu-checkbox
+              onChange=(action "toggleMetricEditing" formula customMetric.id)
+            }}
+          </div>
+
+
+          {{#stack.item
+            fill=true
+          }}
+            <div class="Malartu-Grouping__MetricName">
+              {{formula.name}}
+            </div>
+          {{/stack.item}}
+          
+          <div class="Malartu-Grouping__MetricActionDelete actions">
+            {{malartu-button
+              icon="delete_major_monotone"
+              onClick=(action "delete" formula)
+              plain=true
+              size="slim"
+            }}
+          </div>
+
+          <div class="Malartu-Grouping__MetricActionOrder actions">
+            {{#malartu-button-group 
+              segmented=true 
+              as |group|
+            }}
+              {{#group.item}}
+                {{#malartu-button
+                  disabled=(not (gt formulaIndex 0))
+                  plain=true
+                  onClick=(action "moveUp" formula formulaIndex)
+                  size="slim"
+                }}
+                  {{malartu-icon source="solid-caret-up"}}
+                {{/malartu-button}}
+              {{/group.item}}
+
+              {{#group.item}}
+                {{#malartu-button
+                  plain=true
+                  onClick=(action "moveDown" formula formulaIndex)
+                  size="slim"
+                }}
+                  {{malartu-icon source="solid-caret-down"}}
+                {{/malartu-button}}
+              {{/group.item}}
+            {{/malartu-button-group}}
+          </div>
+
+        {{/malartu-stack}}
       </div>
     {{/if}}
   {{/each}}
-</div>

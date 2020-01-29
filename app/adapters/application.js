@@ -2,8 +2,9 @@ import DS from "ember-data";
 import { get } from "@ember/object";
 import config from "malartu-frontend/config/environment";
 import { inject as service } from "@ember/service";
+import UrlTemplates from 'ember-data-url-templates';
 
-export default DS.RESTAdapter.extend({
+export default DS.RESTAdapter.extend(UrlTemplates, {
   user: service(),
 
   host: `${config.APP.backend}/i2`,
