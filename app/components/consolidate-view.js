@@ -473,7 +473,7 @@ export default Component.extend(
 
           this.get("customMetrics").removeObject(customMetric);
 
-          if (!this.orderIsUnique()) {
+          if (!this.get("uniqueOrdering")) {
             let shiftedMetrics = this.get("customMetrics").slice(index + shift);
 
             shiftedMetrics.forEach(metric => {
