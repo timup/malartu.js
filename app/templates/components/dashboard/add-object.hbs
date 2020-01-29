@@ -10,9 +10,11 @@
         {{/each}}
       </div>
 
-      <div class="search">
-        {{input value=search type="text" class="malartu-input extraThin" placeholder="search" autofocus=true id=(concat "addObjectSearch" within)}}
-      </div>
+      {{#unless editor}}
+        <div class="search">
+          {{input value=search type="text" class="malartu-input extraThin" placeholder="search" autofocus=true id=(concat "addObjectSearch" within)}}
+        </div>
+      {{/unless}}
     {{/stack.item}}
 
     {{#if onClose}}

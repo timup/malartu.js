@@ -1,6 +1,7 @@
 .addObjects {
-  position: relative;
   background-color: white;
+  display: flow-root;
+  position: relative;
 
   &.addObjects--Standalone {
     background: transparent;
@@ -263,9 +264,6 @@
   overflow-y: scroll; 
 }
 
-.addObjects--withClose {
-  margin-top: -(spacing());
-}
 
 .addObjects__closeButton {
   height: 42px;
