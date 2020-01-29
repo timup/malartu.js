@@ -78,16 +78,18 @@ export default Service.extend({
   put: function(path, params = {}, leaf = false) {
     var ajax = this;
     var url = this.get("url");
+
     if(leaf) { url = this.get("leaf"); }
+
+    params = JSON.stringify(params);
+    params = JSON.parse(params);
+
     if(this.get("filter")){
       var filter = this.get("filter").split("=");
       if(filter.length == 2){
         params[filter[0]] = filter[1];
       }
     }
-
-    params = JSON.stringify(params);
-    params = JSON.parse(params);
 
     return new Promise((resolve, reject) => {
       var http = new XMLHttpRequest();   // new HttpRequest instance
@@ -110,15 +112,16 @@ export default Service.extend({
     var ajax = this;
     var url = this.get("url");
     if(leaf) { url = this.get("leaf"); }
+
+    params = JSON.stringify(params);
+    params = JSON.parse(params);
+
     if(this.get("filter")){
       var filter = this.get("filter").split("=");
       if(filter.length == 2){
         params[filter[0]] = filter[1];
       }
     }
-
-    params = JSON.stringify(params);
-    params = JSON.parse(params);
 
     return new Promise((resolve, reject) => {
       var http = new XMLHttpRequest();   // new HttpRequest instance
@@ -141,7 +144,7 @@ export default Service.extend({
     var match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
     if (match) return atob(match[2]);
   },
-  
+
   file: function(path, form, leaf = false) {
     var ajax = this;
     var url = this.get("url");
