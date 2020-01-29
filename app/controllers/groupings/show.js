@@ -83,8 +83,6 @@ export default Controller.extend({
             })
         : null;
 
-      console.log("order: ", topLevelOrders);
-
       return topLevelOrders;
     }
   ),
@@ -107,6 +105,8 @@ export default Controller.extend({
         "unique order: ",
         topLevelOrders.length === uniqueOrders.size
       );
+
+      console.log("order: ", this.get("order"));
 
       return topLevelOrders.length === uniqueOrders.size;
     }
@@ -212,7 +212,7 @@ export default Controller.extend({
 
         if (!this.get("uniqueOrdering")) {
           console.log("ordering conflict!!");
-          
+
           let shiftedMetrics = this.get("customMetrics").slice(index + shift);
 
           shiftedMetrics.forEach(metric => {
@@ -323,19 +323,6 @@ export default Controller.extend({
       this.get("spacer").setHeight();
     }
   },
-
-  // orderIsUnique() {
-  //   let topLevelOrders = this.get("customMetrics")
-  //     .filter(metric => {
-  //       return metric.topLevel;
-  //     })
-  //     .map(metric => {
-  //       return metric.order;
-  //     });
-  //   let uniqueOrders = new Set(topLevelOrders);
-
-  //   return topLevelOrders.length === uniqueOrders.size;
-  // },
 
   save: function(customMetric) {
     this.get("ajax")

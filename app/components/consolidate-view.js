@@ -156,9 +156,7 @@ export default Component.extend(
                 return metric.order;
               })
           : null;
-  
-        console.log("order: ", topLevelOrders);
-  
+
         return topLevelOrders;
       }
     ),
@@ -181,6 +179,8 @@ export default Component.extend(
           "unique order: ",
           topLevelOrders.length === uniqueOrders.size
         );
+
+        console.log("order: ", this.get("order"))
 
         return topLevelOrders.length === uniqueOrders.size;
       }
@@ -594,19 +594,6 @@ export default Component.extend(
           () => {}
         );
     },
-
-    // orderIsUnique() {
-    //   let topLevelOrders = this.customMetrics
-    //     .filter(metric => {
-    //       return metric.topLevel;
-    //     })
-    //     .map(metric => {
-    //       return metric.order;
-    //     });
-    //   let uniqueOrders = new Set(topLevelOrders);
-
-    //   return topLevelOrders.length === uniqueOrders.size;
-    // },
 
     save: function(customMetric) {
       this.get("grouping").save(
