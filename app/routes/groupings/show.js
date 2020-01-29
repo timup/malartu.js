@@ -2,8 +2,9 @@ import Route from "@ember/routing/route";
 import { inject as service } from "@ember/service";
 import { observer } from "@ember/object";
 import { task } from "ember-concurrency";
+import NotLoggedIn from 'malartu-frontend/mixins/notloggedin';
 
-export default Route.extend({
+export default Route.extend(NotLoggedIn, {
   user: service(),
 
   // eslint-disable-next-line ember/no-observers
