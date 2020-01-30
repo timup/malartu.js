@@ -4,7 +4,9 @@ import { inject as service } from '@ember/service';
 
 export default Controller.extend({
   ajax: service(),
+
   toast: service(),
+
   actions: {
     viewTemplate: function(id) {
       var template = this.model.templates.filter(function(t) {
@@ -16,10 +18,13 @@ export default Controller.extend({
     },
     hideModal: function() {
       this.set("viewingTemplate", null);
+      this.set("creating", false);
     },
-    updateTemplate: function(id, name, value) {
-      var data = {};
+    updateTemplate: function(id, name, event) {
+      let data = {};
+      let value = typeof event === "boolean" ? event : event.target.value;
       data[name] = value;
+
       if(name == "json") { data[name] = JSON.parse(value); }
       this.get("ajax").put("/i2/admin/templates/"+id, {template: data}).then(() => {
         if(name == "json") { value = JSON.parse(value); }
@@ -33,9 +38,9 @@ export default Controller.extend({
     },
     create: function() {
       var data = {
-        name: document.getElementById('templateName').value,
-        description: document.getElementById('templateDescription').value,
-        kind: document.getElementById('templateKind').value,
+        name: this.get("newTemplateName"),
+        description: this.get("newTemplateDescription"),
+        kind: this.get("newTemplateKind"),
         live: false,
       };
       this.get("ajax").post("/i2/admin/templates", {template: data}).then((resp) => {

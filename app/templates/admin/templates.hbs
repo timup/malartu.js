@@ -31,31 +31,49 @@
   )
   as |modal|
 }}
+
+  {{#malartu-setting-toggle
+    enabled=(not viewingTemplate.live)
+    action=(hash
+      text=(if viewingTemplate.live "Disable" "Go live")
+      onAction=(action "updateTemplate" viewingTemplate.id "live" (not viewingTemplate.live))
+    )
+  }}
+    This template is currently
+    {{#malartu-text-style variation="strong"}}
+      {{if viewingTemplate.live "live" "disabled"}}.
+    {{/malartu-text-style}}
+  {{/malartu-setting-toggle}}
+
   {{#modal.section}}
     {{#malartu-text-container spacing="Loose"}}
-      <div>Name <input type="text" class="malartu-input thin" value="{{viewingTemplate.name}}" onchange={{action (action "updateTemplate" viewingTemplate.id "name") value="target.value"}}></div>
-      <div>
-        Description
-        <textarea name="name" rows="5" cols="80" class="malartu-input full" onchange={{action (action "updateTemplate" viewingTemplate.id "description") value="target.value"}}>{{viewingTemplate.description}}</textarea>
-      </div>
-      <div>
-        Live:
-        <select class="malartu-input thin" name="timezone" onchange={{action (action "updateTemplate" viewingTemplate.id "live") value="target.value"}}>
-          <option value=false selected={{not viewingTemplate.live}}>False</option>
-          <option value=true selected={{viewingTemplate.live}}>True</option>
-        </select>
-      </div>
+
+      {{malartu-text-field
+        label="Name"
+        value=viewingTemplate.name
+        onBlur=(action "updateTemplate" viewingTemplate.id "name")
+      }}
+
+      {{malartu-text-field
+        label="Description"
+        multiline=5
+        value=viewingTemplate.description
+        onBlur=(action "updateTemplate" viewingTemplate.id "description")
+      }}
+
       <div>
         {{viewTemplate.kind}}
       </div>
-      <div>
-        JSON
-        <textarea name="name" rows="5" cols="80" class="malartu-input full" id="templateJSON" onchange={{action (action "updateTemplate" viewingTemplate.id "json") value="target.value"}}>{{jsonView}}</textarea>
-      </div>
+
+      {{malartu-text-field
+        label="JSON"
+        multiline=5
+        value=jsonView
+        onBlur=(action "updateTemplate" viewingTemplate.id "templateJSON")
+      }}
     {{/malartu-text-container}}
   {{/modal.section}}
 {{/malartu-modal}}
-
 
 {{#malartu-modal
   sectioned=false
@@ -70,18 +88,35 @@
 }}
   {{#modal.section}}
     {{#malartu-text-container spacing="Loose"}}
-      <div>Name <input type="text" class="malartu-input thin" value="{{viewingTemplate.name}}" id="templateName"></div>
-      <div>
-        Description
-        <textarea name="name" rows="5" cols="80" class="malartu-input full" id="templateDescription">{{viewingTemplate.description}}</textarea>
-      </div>
-      <div>
-        Kind:
-        <select class="malartu-input thin" name="kind" id="templateKind">
-          <option value="block">Block</option>
-          <option value="board">Board</option>
-        </select>
-      </div>
+      
+      {{malartu-text-field
+        label="Name"
+        value=newTemplateName
+        onChange=(action (mut newTemplateName))
+      }}
+
+      {{malartu-text-field
+        label="Description"
+        multiline=5
+        value=newTemplateDescription
+        onChange=(action (mut newTemplateDescription))
+      }}
+
+      {{malartu-select
+        label="Kind"
+        options=(array
+          (hash
+            label="Board"
+            value="board"
+          )
+          (hash
+            label="Block"
+            value="block"
+          )
+        )
+        value=newTemplateKind
+        onChange=(action (mut newTemplateKind))
+      }}
     {{/malartu-text-container}}
   {{/modal.section}}
 {{/malartu-modal}}
