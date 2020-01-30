@@ -61,6 +61,24 @@
         onBlur=(action "updateTemplate" viewingTemplate.id "description")
       }}
 
+      {{malartu-text-field
+        label="Video Link"
+        value=viewingTemplate.videoLink
+        onBlur=(action "updateTemplate" viewingTemplate.id "videoLink")
+      }}
+
+      {{malartu-text-field
+        label="Author Name"
+        value=viewingTemplate.authorName
+        onBlur=(action "updateTemplate" viewingTemplate.id "authorName")
+      }}
+
+      {{malartu-text-field
+        label="Author Link"
+        value=viewingTemplate.authorLink
+        onBlur=(action "updateTemplate" viewingTemplate.id "authorLink")
+      }}
+
       <div>
         {{viewTemplate.kind}}
       </div>
@@ -116,6 +134,24 @@
         )
         value=newTemplateKind
         onChange=(action (mut newTemplateKind))
+      }}
+
+      {{malartu-text-field
+        label="Video Link"
+        value=newTemplateVideoLink
+        onChange=(action (mut newTemplateVideoLink))
+      }}
+
+      {{malartu-text-field
+        label="Author Name"
+        value=newTemplateAuthorName
+        onChange=(action (mut newTemplateAuthorName))
+      }}
+
+      {{malartu-text-field
+        label="Author Link"
+        value=newTemplateAuthorLink
+        onChange=(action (mut newTemplateAuthorLink))
       }}
     {{/malartu-text-container}}
   {{/modal.section}}
