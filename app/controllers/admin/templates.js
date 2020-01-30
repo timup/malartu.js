@@ -7,6 +7,8 @@ export default Controller.extend({
 
   toast: service(),
 
+  newTemplateKind: "board",
+
   actions: {
     viewTemplate: function(id) {
       var template = this.model.templates.filter(function(t) {
@@ -38,10 +40,13 @@ export default Controller.extend({
     },
     create: function() {
       var data = {
+        author_link: this.get("newTemplateAuthorLink"),
+        author_name: this.get("newTemplateAuthorName"),
         name: this.get("newTemplateName"),
         description: this.get("newTemplateDescription"),
         kind: this.get("newTemplateKind"),
         live: false,
+        video_link: this.get("newTemplateVideoLink")
       };
       this.get("ajax").post("/i2/admin/templates", {template: data}).then((resp) => {
         this.model.templates.pushObject(resp.template);
