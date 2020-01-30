@@ -36,7 +36,7 @@
           white-space: nowrap;
           @for $i from 2 through 18 {
             &.indent#{$i} {
-              padding-left: ($i - 1) * $indent;
+              padding-left: $i * $indent;
             }
           }
         }

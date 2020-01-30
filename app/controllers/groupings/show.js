@@ -194,9 +194,9 @@ export default Controller.extend({
         let index = this.get("customMetrics").indexOf(metric);
         let shift = 0;
 
-        metric.formula.forEach((formulaMetric, index) => {
+        metric.formula.map((formulaMetric, index) => {
           let subMetric = this.get("customMetrics").find(metric => {
-            return metric.id === formulaMetric.id;
+            return Number(metric.id) === Number(formulaMetric.id);
           });
 
           if (subMetric) {
@@ -205,7 +205,7 @@ export default Controller.extend({
             set(subMetric, "order", metric.order + index);
             shift++;
           }
-        });
+        })
 
         this.get("customMetrics").removeObject(metric);
         this.set("editing", []);
