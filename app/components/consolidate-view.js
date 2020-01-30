@@ -460,7 +460,7 @@ export default Component.extend(
 
           customMetric.formula.forEach((formulaMetric, index) => {
             let metric = this.get("customMetrics").find(metric => {
-              return metric.id === formulaMetric.id;
+              return Number(metric.id) === Number(formulaMetric.id);
             });
 
             if (metric) {

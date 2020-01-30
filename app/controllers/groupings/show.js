@@ -194,22 +194,9 @@ export default Controller.extend({
         let index = this.get("customMetrics").indexOf(metric);
         let shift = 0;
 
-        // metric.formula.forEach((formulaMetric, index) => {
-        //   let subMetric = this.get("customMetrics").find(metric => {
-        //     return metric.id === formulaMetric.id;
-        //   });
-
-        //   if (subMetric) {
-        //     set(subMetric, "topLevel", true);
-        //     set(subMetric, "name", formulaMetric.name);
-        //     set(subMetric, "order", metric.order + index);
-        //     shift++;
-        //   }
-        // });
-
-        const formulaPromises = metric.formula.map((formulaMetric, index) => {
+        metric.formula.map((formulaMetric, index) => {
           let subMetric = this.get("customMetrics").find(metric => {
-            return metric.id === formulaMetric.id;
+            return Number(metric.id) === Number(formulaMetric.id);
           });
 
           if (subMetric) {
@@ -220,20 +207,18 @@ export default Controller.extend({
           }
         })
 
-        Promise.all(formulaPromises).then(() =>{
-          this.get("customMetrics").removeObject(metric);
-          this.set("editing", []);
+        this.get("customMetrics").removeObject(metric);
+        this.set("editing", []);
 
-          if (!this.get("uniqueOrdering")) {
-            console.log("ordering conflict!!");
+        if (!this.get("uniqueOrdering")) {
+          console.log("ordering conflict!!");
 
-            let shiftedMetrics = this.get("customMetrics").slice(index + shift);
+          let shiftedMetrics = this.get("customMetrics").slice(index + shift);
 
-            shiftedMetrics.forEach(metric => {
-              set(metric, "order", metric.order + shift);
-            });
-          }
-        })
+          shiftedMetrics.forEach(metric => {
+            set(metric, "order", metric.order + shift);
+          });
+        }
       }
     },
 
