@@ -36,7 +36,7 @@ export default Controller.extend({
         return schedule.integration;
       }
     });
-    var compared = this.model.template.value.integrations.map(function(i) {
+    var compared = this.get("model.template.value.integrations").map(function(i) {
       return activeIntegrations.includes(i);
     }).uniq();
     return this.model.template.value.integrations.length == 0 || compared.length == 1 && compared[0];

@@ -63,20 +63,20 @@
 
       {{malartu-text-field
         label="Video Link"
-        value=viewingTemplate.videoLink
-        onBlur=(action "updateTemplate" viewingTemplate.id "videoLink")
+        value=viewingTemplate.video_link
+        onBlur=(action "updateTemplate" viewingTemplate.id "video_link")
       }}
 
       {{malartu-text-field
         label="Author Name"
-        value=viewingTemplate.authorName
-        onBlur=(action "updateTemplate" viewingTemplate.id "authorName")
+        value=viewingTemplate.author_name
+        onBlur=(action "updateTemplate" viewingTemplate.id "author_name")
       }}
 
       {{malartu-text-field
         label="Author Link"
-        value=viewingTemplate.authorLink
-        onBlur=(action "updateTemplate" viewingTemplate.id "authorLink")
+        value=viewingTemplate.author_link
+        onBlur=(action "updateTemplate" viewingTemplate.id "author_link")
       }}
 
       <div>
@@ -87,7 +87,7 @@
         label="JSON"
         multiline=5
         value=jsonView
-        onBlur=(action "updateTemplate" viewingTemplate.id "templateJSON")
+        onBlur=(action "updateTemplate" viewingTemplate.id "json")
       }}
     {{/malartu-text-container}}
   {{/modal.section}}

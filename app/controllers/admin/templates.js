@@ -18,10 +18,12 @@ export default Controller.extend({
         this.set("viewingTemplate", template);
       }
     },
+
     hideModal: function() {
       this.set("viewingTemplate", null);
       this.set("creating", false);
     },
+
     updateTemplate: function(id, name, event) {
       let data = {};
       let value = typeof event === "boolean" ? event : event.target.value;
@@ -35,9 +37,11 @@ export default Controller.extend({
         this.get("toast").toast({response: e});
       });
     },
+
     new: function() {
       this.set("creating", true);
     },
+
     create: function() {
       var data = {
         author_link: this.get("newTemplateAuthorLink"),
@@ -56,12 +60,14 @@ export default Controller.extend({
       });
     },
   },
+
   templateList: computed("model.templates.length", function() {
     return (this.model.templates || []).map(function(s) {
       set(s, "message", s.name + " - " + s.id + " (" + s.kind + ")");
       return s;
     });
   }),
+  
   jsonView: computed("viewingTemplate.{id,json}", function() {
     return JSON.stringify(this.viewingTemplate.json, null, 2);
   }),
