@@ -5,7 +5,9 @@ import { task } from "ember-concurrency";
 
 export default Controller.extend({
   ajax: service(),
+
   user: service(),
+
   queryParams: {
     searchValue: "query",
     type: null
@@ -50,6 +52,7 @@ export default Controller.extend({
   schedules: computed("user.filter", function() {
     return this.get("schedulesTask").perform();
   }),
+  
   schedulesTask: task(function*() {
     let schedules = yield this.get("ajax").request("/i2/schedules").then((resp) => {
       return resp.schedules;
