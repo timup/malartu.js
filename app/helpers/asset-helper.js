@@ -8,6 +8,8 @@ export function assetHelper(params, hash) {
       return '/assets/images/api.png';
     case 'club_ready':
       return '/assets/images/club_ready.png';
+    case 'club_ready_excel':
+      return '/assets/images/club_ready.png';
     case 'excel':
       return '/assets/images/palm-reader.png';
     case 'facebook_ads':

@@ -218,7 +218,7 @@ export default Component.extend({
               "Connect business management data from ClubReady.",
             name: "ClubReady",
             timeframes: ["monthly"],
-            uid: "club_ready",
+            uid: "club_ready_excel",
             active: false,
             integrated: true
           },
