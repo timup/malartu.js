@@ -57,7 +57,7 @@
             onAction=(action "dashboardIntro")
           )
         )
-        (if fromTemplate
+        (if template
           (hash
             text="Template instructions"
             icon="tools_major_monotone"
@@ -492,13 +492,15 @@
   {{/if}}
 {{/if}}
 
-{{#malartu-sheet
-  open=showTemplateInstructions
-  onClose=(action (mut showTemplateInstructions) false)
-}}
-  {{template-instructions
-    dashboardIntro=(action "dashboardIntro")
+{{#if template}}
+  {{#malartu-sheet
+    open=showTemplateInstructions
     onClose=(action (mut showTemplateInstructions) false)
-    template=template
   }}
-{{/malartu-sheet}}
+    {{template-instructions
+      dashboardIntro=(action "dashboardIntro")
+      onClose=(action (mut showTemplateInstructions) false)
+      template=template
+    }}
+  {{/malartu-sheet}}
+{{/if}}
