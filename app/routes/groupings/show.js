@@ -51,6 +51,9 @@ export default Route.extend(NotLoggedIn, {
   }).cancelOn("deactivate"),
 
   customMetricsTask: task(function*(grouping) {
+
+    if (grouping.name === null) {return yield []}
+
     let customMetrics = yield this.store.findAll("customMetric", {
       adapterOptions: {
         grouping: grouping.name,
