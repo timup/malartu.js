@@ -1,5 +1,5 @@
-import DS from 'ember-data';
-const { Model, attr } = DS;
+import DS from "ember-data";
+const { Model, attr, belongsTo } = DS;
 
 export default Model.extend({
   createdAt: attr("date"),
@@ -10,5 +10,6 @@ export default Model.extend({
   sid: attr("string"),
   updatedAt: attr("date"),
   theme: attr(),
-  view: attr()
+  view: attr(),
+  template: belongsTo("template")
 });

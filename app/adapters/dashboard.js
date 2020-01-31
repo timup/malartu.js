@@ -1,8 +1,7 @@
 import ApplicationAdapter from './application';
-import UrlTemplates from "ember-data-url-templates";
 import { inject as service } from "@ember/service";
 
-export default ApplicationAdapter.extend(UrlTemplates, {
+export default ApplicationAdapter.extend({
   user: service(),
 
   urlTemplate: "{+host}/dashboards/{dashboardSid}{?client_id}",

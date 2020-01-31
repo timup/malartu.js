@@ -1,9 +1,10 @@
 import DS from "ember-data";
 import { memberAction } from "ember-api-actions";
 
-const { Model, attr } = DS;
+const { Model, attr, hasMany } = DS;
 
 export default Model.extend({
+  authorDescription: attr("string"),
   authorLink: attr("string"),
   authorName: attr("string"),
   name: attr("string"),
@@ -13,6 +14,8 @@ export default Model.extend({
   live: attr("boolean"),
   integrations: attr(),
   videoLink: attr("string"),
+
+  dashbards: hasMany("dashboard"),
 
   build: memberAction({ path: "build", type: "post" })
 });

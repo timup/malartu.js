@@ -19,7 +19,11 @@
     {{/malartu-subheading}}
 
     <div class="Malartu-TemplateInstructions__Video">
-      {{malartu-video matcher="1zz93odwy6"}}
+      {{malartu-video 
+        url=template.videoLink
+        width=348
+        height=196
+      }}
     </div>
 
     <br />
@@ -81,17 +85,34 @@
 
     <div class="Malartu-TemplateInstructions__Author">
       {{#malartu-stack
-        alignment="center"
-        spacing="tight"
+        vertical=true
       }}
-        {{malartu-avatar
-          size="small"
+        {{#malartu-link
+          external=true
+          monochrome=true
+          url=template.authorLink
         }}
-        {{#malartu-text-style
-          variation="strong"
-        }}
-          Template Creator
-        {{/malartu-text-style}}
+          {{#malartu-stack
+            alignment="center"
+            spacing="tight"
+          }}
+            {{malartu-avatar
+              size="small"
+              initials=(first-letter-helper template.authorName)
+            }}
+            {{#malartu-text-style
+              variation="strong"
+            }}
+              {{template.authorName}}
+            {{/malartu-text-style}}
+          {{/malartu-stack}}
+        {{/malartu-link}}
+
+        {{#malartu-text-container}}
+          <p>
+            {{template.authorDescription}}
+          </p>
+        {{/malartu-text-container}}
       {{/malartu-stack}}
     </div>
 
@@ -101,7 +122,7 @@
       Description
     {{/malartu-subheading}}
     <p>
-      Lorem ipsum dolor sit amet, consectetur adipisicing elit. Similique ad facere quos dolorum nemo aut qui alias maxime rerum. Alias dignissimos fugiat architecto dicta nostrum sapiente distinctio laudantium eveniet debitis.
+      {{template.description}}
     </p>
   {{/malartu-text-container}}
 </div>

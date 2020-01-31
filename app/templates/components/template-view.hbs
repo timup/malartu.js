@@ -62,7 +62,9 @@
       sectioned=true
       title="Template walk through"
     }}
-      {{malartu-video matcher="1zz93odwy6"}}
+      {{malartu-video 
+        url=template.videoLink
+      }}
     {{/malartu-card}}
   {{/layout.section}}
 
@@ -89,50 +91,32 @@
 
       {{#card.section}}
         {{#malartu-stack vertical=true}}
-          {{#malartu-stack
-            alignment="center"
-            spacing="tight"
+          {{#malartu-link
+            external=true
+            monochrome=true
+            url=template.authorLink
           }}
-            {{malartu-avatar
-              size="small"
+            {{#malartu-stack
+              alignment="center"
+              spacing="tight"
             }}
-            {{#malartu-text-style
-              variation="strong"
-            }}
-              Template Creator
-            {{/malartu-text-style}}
-          {{/malartu-stack}}
+              {{malartu-avatar
+                size="small"
+                initials=(first-letter-helper template.authorName)
+              }}
+              {{#malartu-text-style
+                variation="strong"
+              }}
+                {{template.authorName}}
+              {{/malartu-text-style}}
+            {{/malartu-stack}}
+          {{/malartu-link}}
 
-          {{#malartu-text-container}}
-            I work on franchise accounting at OnePoint Franchise.
-          {{/malartu-text-container}}
+          <p>
+            {{template.authorDescription}}
+          </p>
         {{/malartu-stack}}
       {{/card.section}}
     {{/malartu-card}}
   {{/layout.section}}
-
-  {{!-- {{#layout.section}}
-    {{#malartu-card
-      as |card|
-    }}
-      {{#card.section title="Integrations"}}
-        {{#each template.integrations as |integration|}}
-          {{#malartu-thumbnail
-            source=(asset-helper integration=integration)
-            size="large"
-            name=(concat integration " thumbnail")
-          }}
-            {{malartu-tooltip
-              text=(integration-display-name integration)
-            }}
-          {{/malartu-thumbnail}}
-        {{/each}}
-      {{/card.section}}
-      {{#card.section title="Description"}}
-        {{#malartu-text-container}}
-          {{template.description}}
-        {{/malartu-text-container}}
-      {{/card.section}}
-    {{/malartu-card}}
-  {{/layout.section}} --}}
 {{/malartu-layout}}
