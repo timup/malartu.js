@@ -136,11 +136,6 @@ export default Component.extend({
     `);
   }),
 
-  // TODO update this with real dashboard data
-  fromTemplate: computed("dashboard", function() {
-    return true;
-  }),
-
   reportFooterDisclaimer: computed("user", function() {
     let accountName = this.get("user.account.name");
     let dateNow = this.get("dateNow");
