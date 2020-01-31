@@ -7,13 +7,21 @@ export default Route.extend(NotLoggedIn, {
     return {
       dashboard: this.get("dashboardTask").perform(params.sid),
       goals: this.get("goalsTask").perform(),
-      // objects: this.get("objectsTask").perform(params.sid),
       sid: params.sid
     };
   },
 
   dashboardTask: task(function*(dashboardSid){
     let dashboard = yield this.store.queryRecord('dashboard', { dashboardSid: dashboardSid });
+
+    if (dashboard) {
+      let template = yield this.get("templateTask").perform(dashboard)
+
+      if (template) {
+        this.controller.set("template", template);
+      }
+    }
+
     return dashboard;
   }),
 
@@ -22,8 +30,10 @@ export default Route.extend(NotLoggedIn, {
     return goals;
   }),
 
-  // objectsTask: task(function*(dashboardSid){
-  //   let objects = yield this.store.query('object', { dashboardSid: dashboardSid });
-  //   return objects;
-  // }),
+  templateTask: task(function*(dashboard) {
+    let template = yield dashboard.template;
+
+    return template
+  }),
+
 });
