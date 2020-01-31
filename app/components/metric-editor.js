@@ -118,6 +118,10 @@ export default Component.extend({
       if (extras.client && extras.client.length > 1) {
         set(metric, "name", extras.client + " - " + metric.name);
       }
+
+      if (metric.filter && metric.filter.length > 1) {
+        set(metric, "name", metric.name + " - " + metric.filter);
+      }
       if (this.editingMetric.function && this.editingMetric.function == "if") {
         if (this.stepField == "metric") {
           this.set("ifMetric", metric);
