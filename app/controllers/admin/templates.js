@@ -7,7 +7,19 @@ export default Controller.extend({
 
   toast: service(),
 
+  newTemplateAuthorDescription: null,
+
+  newTemplateAuthorLink: null,
+
+  newTemplateAuthorName: null,
+
+  newTemplateDescription: null,
+
   newTemplateKind: "board",
+
+  newTemplateName: null,
+
+  newTemplateVideoLink: null,
 
   actions: {
     viewTemplate: function(id) {
@@ -44,6 +56,7 @@ export default Controller.extend({
 
     create: function() {
       var data = {
+        author_description: this.get("newTemplateAuthorDescription"),
         author_link: this.get("newTemplateAuthorLink"),
         author_name: this.get("newTemplateAuthorName"),
         name: this.get("newTemplateName"),
