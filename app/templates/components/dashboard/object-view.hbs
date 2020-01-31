@@ -10,11 +10,9 @@
     <h4>{{object.name}}</h4>
     <div class="displayPeriod">
       {{#if object.showDates}}
-        {{date-helper (get (get data "dates") 0) object}}
-        {{#if (not-eq object.kind "sheet")}}
+        {{date-helper (get (get data "timeframe") "start_date") object}}
           -
-          {{date-helper (get (get data "dates") (math-helper (get (get data "dates") "length") 1 operator="-")) object}}
-        {{/if}}
+        {{date-helper (get (get data "timeframe") "end_date") object}}
       {{else}}
         {{period-helper period=object.period}}
       {{/if}}
@@ -34,17 +32,17 @@
           }}
         {{else if (eq object.kind "sheet")}}
           {{!Sheets can load to be able to add cells}}
-          {{dashboard/object/sheet-view 
-            dashboard=dashboard 
-            object=object 
-            objectData=data 
-            mode=mode 
-            editingCell=editingCell 
+          {{dashboard/object/sheet-view
+            dashboard=dashboard
+            object=object
+            objectData=data
+            mode=mode
+            editingCell=editingCell
             editCell=(action "editCell")
           }}
         {{else if (eq object.kind "table")}}
-          {{dashboard/object/table-view 
-            object=object 
+          {{dashboard/object/table-view
+            object=object
             objectData=data
             objectGoals=goals
           }}
@@ -56,8 +54,8 @@
             print=print
           }}
         {{else if (eq object.kind "number")}}
-          {{dashboard/object/number-view 
-            object=object 
+          {{dashboard/object/number-view
+            object=object
             objectData=data
             objectGoals=goals
           }}
@@ -122,13 +120,13 @@
                     text="Export to CSV"
                     onAction=(action "export")
                   )
-                  (hash	
-                    text="View goals"	
-                    onAction=(transition-to "goals.index")	
-                  )	
-                  (hash	
-                    text="Create goals from metrics"	
-                    onAction=(transition-to "goals.index" (query-params chartId=object.id dashboardSid=dashboard.sid))	
+                  (hash
+                    text="View goals"
+                    onAction=(transition-to "goals.index")
+                  )
+                  (hash
+                    text="Create goals from metrics"
+                    onAction=(transition-to "goals.index" (query-params chartId=object.id dashboardSid=dashboard.sid))
                   )
                 )
                 (array
