@@ -79,6 +79,12 @@
         onBlur=(action "updateTemplate" viewingTemplate.id "author_link")
       }}
 
+      {{malartu-text-field
+        label="Author Description"
+        value=viewingTemplate.author_description
+        onBlur=(action "updateTemplate" viewingTemplate.id "author_description")
+      }}
+
       <div>
         {{viewTemplate.kind}}
       </div>
@@ -152,6 +158,12 @@
         label="Author Link"
         value=newTemplateAuthorLink
         onChange=(action (mut newTemplateAuthorLink))
+      }}
+
+      {{malartu-text-field
+        label="Author Description"
+        value=newTemplateAuthorDescription
+        onChange=(action (mut newTemplateAuthorDescription))
       }}
     {{/malartu-text-container}}
   {{/modal.section}}
