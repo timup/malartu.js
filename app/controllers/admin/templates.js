@@ -50,6 +50,18 @@ export default Controller.extend({
       });
     },
 
+    updateTemplateDescription(id, type, value) {
+      let data = {};
+      data.description = value;
+
+      this.get("ajax").put("/i2/admin/templates/"+id, {template: data}).then(() => {
+        if(name == "json") { value = JSON.parse(value); }
+        set(this.viewingTemplate, name, value);
+      }, (e)=> {
+        this.get("toast").toast({response: e});
+      });
+    },
+
     new: function() {
       this.set("creating", true);
     },
