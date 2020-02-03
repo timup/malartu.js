@@ -8,10 +8,6 @@ export default Route.extend({
     };
   },
 
-  deactivate() {
-    this.controller.set("hasRequiredSchedules", true);
-  },
-
   templateTask: task(function*(params) {
     let template = yield this.store.findRecord("template", params.template_id);
     return template;

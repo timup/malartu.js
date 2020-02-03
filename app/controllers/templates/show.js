@@ -29,20 +29,28 @@ export default Controller.extend({
 
   templateStatusCode: null,
 
-  hasRequiredSchedules: computed("user.filter", "schedules.value", function() {
-    let self = this;
-    let activeIntegrations = (self.schedules.value || []).map(schedule => {
-      if (schedule.active) {
-        return schedule.integration;
+  hasRequiredSchedules: computed(
+    "user.filter",
+    "schedules.{value,isRunning}",
+    function() {
+      if (this.get("schedules.isRunning")) {
+        return true;
       }
-    });
-    var compared = this.get("model.template.value.integrations")
-      .map(function(i) {
-        return activeIntegrations.includes(i);
-      })
-      .uniq();
-    return this.model.template.value.integrations.length == 0 || compared.length == 1 && compared[0];
-  }),
+      let activeIntegrations = (this.get("schedules.value") || []).map(
+        schedule => {
+          if (schedule.active) {
+            return schedule.integration;
+          }
+        }
+      );
+      var compared = this.get("model.template.value.integrations")
+        .map(function(i) {
+          return activeIntegrations.includes(i);
+        })
+        .uniq();
+      return this.model.template.value.integrations.length == 0 || (compared.length == 1 && compared[0]);
+    }
+  ),
 
   userFilter: computed("user.filter", function() {
     let filter = {};
