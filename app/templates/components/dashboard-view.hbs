@@ -61,7 +61,7 @@
           (hash
             text="Template instructions"
             icon="tools_major_monotone"
-            onAction=(action (mut showTemplateInstructions) true)
+            onAction=(action (mut showTemplateInstructionsSheet) true)
           )
         )
       )
@@ -83,7 +83,7 @@
           (hash
             text="Template instructions"
             icon="tools_major_monotone"
-            onAction=(action (mut showTemplateInstructions) true)
+            onAction=(action (mut showTemplateInstructionsSheet) true)
           )
         )
       )
@@ -493,12 +493,12 @@
 
 {{#if template}}
   {{#malartu-sheet
-    open=showTemplateInstructions
-    onClose=(action (mut showTemplateInstructions) false)
+    open=showTemplateInstructionsSheet
+    onClose=(action "closeTemplateInstructions")
   }}
     {{template-instructions
       dashboardIntro=(action "dashboardIntro")
-      onClose=(action (mut showTemplateInstructions) false)
+      onClose=(action "closeTemplateInstructions")
       template=template
     }}
   {{/malartu-sheet}}

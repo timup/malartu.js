@@ -60,7 +60,7 @@ export default Component.extend({
 
   showPdfModal: false,
 
-  showTemplateInstructions: false,
+  showTemplateInstructionsSheet: false,
 
   pickObjectsPeriod: false,
 
@@ -72,6 +72,11 @@ export default Component.extend({
     this.fetchDashboard();
     this.set("steps", [{ name: "Browse", url: "/i2/dashboard/elements" }]);
     this.set("dashboardName", this.get("dashboard.name"));
+
+    if (this.get("showTemplateInstructions", true)) {
+      this.set("showTemplateInstructionsSheet", true);
+      this.set("showTemplateInstructions", null);
+    }
   },
 
   willDestroyElement: function() {
@@ -413,6 +418,10 @@ export default Component.extend({
 
     closeModal(field) {
       this.set(field, false);
+    },
+
+    closeTemplateInstructions() {
+      this.set("showTemplateInstructionsSheet", false);
     },
 
     confirmDeletion: function() {
