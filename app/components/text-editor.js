@@ -5,6 +5,8 @@ import { computed } from '@ember/object';
 export default Component.extend({
   random: service(),
 
+  pageBreakable: false,
+
   contentID: computed(function() {
     return this.random.hex(10);
   }),

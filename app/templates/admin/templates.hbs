@@ -31,72 +31,79 @@
   )
   as |modal|
 }}
+  <div class="MalartuAdmin__TemplateForm">
+    {{#malartu-setting-toggle
+      enabled=(not viewingTemplate.live)
+      action=(hash
+        text=(if viewingTemplate.live "Disable" "Go live")
+        onAction=(action "updateTemplate" viewingTemplate.id "live" (not viewingTemplate.live))
+      )
+    }}
+      This template is currently
+      {{#malartu-text-style variation="strong"}}
+        {{if viewingTemplate.live "live" "disabled"}}.
+      {{/malartu-text-style}}
+    {{/malartu-setting-toggle}}
 
-  {{#malartu-setting-toggle
-    enabled=(not viewingTemplate.live)
-    action=(hash
-      text=(if viewingTemplate.live "Disable" "Go live")
-      onAction=(action "updateTemplate" viewingTemplate.id "live" (not viewingTemplate.live))
-    )
-  }}
-    This template is currently
-    {{#malartu-text-style variation="strong"}}
-      {{if viewingTemplate.live "live" "disabled"}}.
-    {{/malartu-text-style}}
-  {{/malartu-setting-toggle}}
+    {{#modal.section}}
+      {{#malartu-text-container spacing="Loose"}}
 
-  {{#modal.section}}
-    {{#malartu-text-container spacing="Loose"}}
+        {{malartu-text-field
+          label="Name"
+          value=viewingTemplate.name
+          onBlur=(action "updateTemplate" viewingTemplate.id "name")
+        }}
 
-      {{malartu-text-field
-        label="Name"
-        value=viewingTemplate.name
-        onBlur=(action "updateTemplate" viewingTemplate.id "name")
-      }}
+        {{!-- {{malartu-text-field
+          label="Description"
+          multiline=5
+          value=viewingTemplate.description
+          onBlur=(action "updateTemplate" viewingTemplate.id "description")
+        }} --}}
 
-      {{malartu-text-field
-        label="Description"
-        multiline=5
-        value=viewingTemplate.description
-        onBlur=(action "updateTemplate" viewingTemplate.id "description")
-      }}
+        {{text-editor
+          text=viewingTemplate.description
+          handleChange=(action "updateTemplateDescription" viewingTemplate.id)
+        }}
 
-      {{malartu-text-field
-        label="Video Link"
-        value=viewingTemplate.video_link
-        onBlur=(action "updateTemplate" viewingTemplate.id "video_link")
-      }}
+        {{malartu-text-field
+          label="Video Link"
+          value=viewingTemplate.video_link
+          onBlur=(action "updateTemplate" viewingTemplate.id "video_link")
+        }}
 
-      {{malartu-text-field
-        label="Author Name"
-        value=viewingTemplate.author_name
-        onBlur=(action "updateTemplate" viewingTemplate.id "author_name")
-      }}
+        {{malartu-text-field
+          label="Author Name"
+          value=viewingTemplate.author_name
+          onBlur=(action "updateTemplate" viewingTemplate.id "author_name")
+        }}
 
-      {{malartu-text-field
-        label="Author Link"
-        value=viewingTemplate.author_link
-        onBlur=(action "updateTemplate" viewingTemplate.id "author_link")
-      }}
+        {{malartu-text-field
+          label="Author Link"
+          value=viewingTemplate.author_link
+          onBlur=(action "updateTemplate" viewingTemplate.id "author_link")
+        }}
 
-      {{malartu-text-field
-        label="Author Description"
-        value=viewingTemplate.author_description
-        onBlur=(action "updateTemplate" viewingTemplate.id "author_description")
-      }}
+        {{malartu-text-field
+          label="Author Description"
+          value=viewingTemplate.author_description
+          onBlur=(action "updateTemplate" viewingTemplate.id "author_description")
+        }}
 
-      <div>
-        {{viewTemplate.kind}}
-      </div>
+        <div>
+          {{viewTemplate.kind}}
+        </div>
 
-      {{malartu-text-field
-        label="JSON"
-        multiline=5
-        value=jsonView
-        onBlur=(action "updateTemplate" viewingTemplate.id "json")
-      }}
-    {{/malartu-text-container}}
-  {{/modal.section}}
+        {{malartu-text-field
+          label="JSON"
+          multiline=5
+          value=jsonView
+          onBlur=(action "updateTemplate" viewingTemplate.id "json")
+        }}
+      {{/malartu-text-container}}
+    {{/modal.section}}
+  </div>
+  
 {{/malartu-modal}}
 
 {{#malartu-modal
