@@ -54,13 +54,6 @@
           onBlur=(action "updateTemplate" viewingTemplate.id "name")
         }}
 
-        {{!-- {{malartu-text-field
-          label="Description"
-          multiline=5
-          value=viewingTemplate.description
-          onBlur=(action "updateTemplate" viewingTemplate.id "description")
-        }} --}}
-
         {{text-editor
           text=viewingTemplate.description
           handleChange=(action "updateTemplateDescription" viewingTemplate.id)
@@ -117,61 +110,61 @@
   )
   as |modal|
 }}
-  {{#modal.section}}
-    {{#malartu-text-container spacing="Loose"}}
-      
-      {{malartu-text-field
-        label="Name"
-        value=newTemplateName
-        onChange=(action (mut newTemplateName))
-      }}
+  <div class="MalartuAdmin__TemplateForm">
+    {{#modal.section}}
+      {{#malartu-text-container spacing="Loose"}}
+        
+        {{malartu-text-field
+          label="Name"
+          value=newTemplateName
+          onChange=(action (mut newTemplateName))
+        }}
 
-      {{malartu-text-field
-        label="Description"
-        multiline=5
-        value=newTemplateDescription
-        onChange=(action (mut newTemplateDescription))
-      }}
+        {{text-editor
+          text=newTemplateDescription
+          handleChange=(action "setNewTemplateDescription")
+        }}
 
-      {{malartu-select
-        label="Kind"
-        options=(array
-          (hash
-            label="Board"
-            value="board"
+        {{malartu-select
+          label="Kind"
+          options=(array
+            (hash
+              label="Board"
+              value="board"
+            )
+            (hash
+              label="Block"
+              value="block"
+            )
           )
-          (hash
-            label="Block"
-            value="block"
-          )
-        )
-        value=newTemplateKind
-        onChange=(action (mut newTemplateKind))
-      }}
+          value=newTemplateKind
+          onChange=(action (mut newTemplateKind))
+        }}
 
-      {{malartu-text-field
-        label="Video Link"
-        value=newTemplateVideoLink
-        onChange=(action (mut newTemplateVideoLink))
-      }}
+        {{malartu-text-field
+          label="Video Link"
+          value=newTemplateVideoLink
+          onChange=(action (mut newTemplateVideoLink))
+        }}
 
-      {{malartu-text-field
-        label="Author Name"
-        value=newTemplateAuthorName
-        onChange=(action (mut newTemplateAuthorName))
-      }}
+        {{malartu-text-field
+          label="Author Name"
+          value=newTemplateAuthorName
+          onChange=(action (mut newTemplateAuthorName))
+        }}
 
-      {{malartu-text-field
-        label="Author Link"
-        value=newTemplateAuthorLink
-        onChange=(action (mut newTemplateAuthorLink))
-      }}
+        {{malartu-text-field
+          label="Author Link"
+          value=newTemplateAuthorLink
+          onChange=(action (mut newTemplateAuthorLink))
+        }}
 
-      {{malartu-text-field
-        label="Author Description"
-        value=newTemplateAuthorDescription
-        onChange=(action (mut newTemplateAuthorDescription))
-      }}
-    {{/malartu-text-container}}
-  {{/modal.section}}
+        {{malartu-text-field
+          label="Author Description"
+          value=newTemplateAuthorDescription
+          onChange=(action (mut newTemplateAuthorDescription))
+        }}
+      {{/malartu-text-container}}
+    {{/modal.section}}
+  </div>
 {{/malartu-modal}}
