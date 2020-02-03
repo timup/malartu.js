@@ -62,6 +62,10 @@ export default Controller.extend({
       });
     },
 
+    setNewTemplateDescription(type, value) {
+      this.set("newTemplateDescription", value);
+    },
+
     new: function() {
       this.set("creating", true);
     },
