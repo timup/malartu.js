@@ -133,9 +133,6 @@ export default Controller.extend({
             let customMetric = response.custom_metric;
             customMetric.topLevel = true;
 
-            let payload = { customMetric: customMetric };
-            this.store.pushPayload("custom-metric", payload);
-
             this.get("customMetrics").pushObject(customMetric);
           },
           error => {

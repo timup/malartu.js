@@ -2,7 +2,7 @@ import Route from "@ember/routing/route";
 import { inject as service } from "@ember/service";
 import { observer } from "@ember/object";
 import { task } from "ember-concurrency";
-import NotLoggedIn from 'malartu-frontend/mixins/notloggedin';
+import NotLoggedIn from "malartu-frontend/mixins/notloggedin";
 
 export default Route.extend(NotLoggedIn, {
   user: service(),
@@ -43,23 +43,30 @@ export default Route.extend(NotLoggedIn, {
       this.transitionTo("groupings");
     } else {
       let customMetrics = yield this.get("customMetricsTask").perform(grouping);
+
       grouping.set("customMetrics", customMetrics);
-      this.controller.set("customMetrics", customMetrics.toArray());
+      this.controllerFor("groupings/show").set(
+        "customMetrics",
+        customMetrics.toArray()
+      );
 
       return grouping;
     }
   }).cancelOn("deactivate"),
 
   customMetricsTask: task(function*(grouping) {
+    let customMetrics;
 
-    if (grouping.name === null) {return yield []}
-
-    let customMetrics = yield this.store.findAll("customMetric", {
-      adapterOptions: {
-        grouping: grouping.name,
-        clientId: this.get("user.clientId")
-      }
-    });
+    if (!grouping.name) {
+      customMetrics = yield [];
+    } else {
+      customMetrics = yield this.store.findAll("customMetric", {
+        adapterOptions: {
+          grouping: grouping.name,
+          clientId: this.get("user.clientId")
+        }
+      });
+    }
 
     return customMetrics;
   }).cancelOn("deactivate")
