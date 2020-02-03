@@ -10,7 +10,7 @@
         action=(if showWarningAction
           (hash
             text="Go to dashboard"
-            onAction=(transition-to "dashboard/show" dashboard.sid)
+            onAction=(transition-to "dashboard/show" dashboard.sid (query-params showTemplateInstructions=true))
           )
         )
       }}

@@ -36,9 +36,11 @@ export default Controller.extend({
         return schedule.integration;
       }
     });
-    var compared = this.get("model.template.value.integrations").map(function(i) {
-      return activeIntegrations.includes(i);
-    }).uniq();
+    var compared = this.get("model.template.value.integrations")
+      .map(function(i) {
+        return activeIntegrations.includes(i);
+      })
+      .uniq();
     return this.model.template.value.integrations.length == 0 || compared.length == 1 && compared[0];
   }),
 
@@ -54,13 +56,18 @@ export default Controller.extend({
   schedules: computed("user.filter", function() {
     return this.get("schedulesTask").perform();
   }),
-  
+
   schedulesTask: task(function*() {
-    let schedules = yield this.get("ajax").request("/i2/schedules").then((resp) => {
-      return resp.schedules;
-    }, (e)=> {
-      return [];
-    });
+    let schedules = yield this.get("ajax")
+      .request("/i2/schedules")
+      .then(
+        resp => {
+          return resp.schedules;
+        },
+        e => {
+          return [];
+        }
+      );
     return schedules;
   }).cancelOn("deactivate"),
 
@@ -94,7 +101,9 @@ export default Controller.extend({
           self.handleWarnings(warnings);
         } else {
           if (dashboard) {
-            self.transitionToRoute("dashboard/show", dashboard.sid);
+            self.transitionToRoute("dashboard/show", dashboard.sid, {
+              queryParams: { showTemplateInstructions: "true" }
+            });
           }
         }
       },
@@ -141,7 +150,8 @@ export default Controller.extend({
 
     if (missingMetrics) {
       let missingMetricMessage =
-        "Just so you know, the following metrics were not found: " + missingMetrics.join(", ");
+        "Just so you know, the following metrics were not found: " +
+        missingMetrics.join(", ");
       messages.push(missingMetricMessage);
       this.set("showWarningAction", true);
       this.set("errorState", "success");
