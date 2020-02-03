@@ -261,7 +261,7 @@ export default Component.extend({
     let csvContent = "data:text/csv;charset=utf-8,";
 
     rows.forEach(function(rowArray) {
-      let row = rowArray.join(",");
+      let row = rowArray.join(",").replace(/#/, "");
       csvContent += row + "\r\n";
     });
 
