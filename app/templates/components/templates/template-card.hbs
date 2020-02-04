@@ -1,13 +1,14 @@
-<div class="Malartu-TemplateCard">
-  {{#if templateMedia}}
-    <div class="Malartu-TemplateCard__Media">
-      <img src={{templateMedia}} alt={{templateMediaAltText}}>
-    </div>
-  {{/if}}
-  {{#malartu-card
-    title=template.name
-  }}
 
-  {{/malartu-card}}
-</div>
+{{!-- {{#if templateMedia}} --}}
+  <div class="Malartu-TemplateCard__Media">
+    {{!-- <img src={{templateMedia}} alt={{templateMediaAltText}}> --}}
+    <img src="https://placehold.it/300x240" alt={{templateMediaAltText}}>
+  </div>
+{{!-- {{/if}} --}}
+{{#malartu-card
+  title=template.name
+}}
+
+{{/malartu-card}}
+
 

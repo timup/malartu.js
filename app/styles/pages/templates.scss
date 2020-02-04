@@ -1,6 +1,7 @@
 .Malartu-Templates {
-  background-color: color("purple", "darker");
-  height: 100vh;
+  // background-color: color("purple", "darker");
+  background: color('ink');
+  height: 100%;
 
   .Malartu-Page-Header__Title {
     color: color("white");
@@ -60,12 +61,29 @@
 .Malartu-TemplateCards {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  max-width: 960px;
 }
 
 .Malartu-TemplateCard {
-  flex: 1 1 rem(240px);
-  max-width: calc(100% - #{spacing(loose)});
-  margin-top: spacing(loose);
-  margin-left: spacing(loose);
+  flex: 1 1 auto;
+  max-width: calc(100% / 3);
+  padding-bottom: spacing(loose);
+  padding-left: spacing(loose);
+  width: calc(100% / 3);
+
+  .Malartu-Card {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+}
+
+.Malartu-TemplateCard__Media {
+  margin-bottom: -5px;
+
+  img {
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+    width: 100%;
+  }
+  
 }
