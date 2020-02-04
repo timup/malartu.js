@@ -74,6 +74,7 @@ export default Component.extend({
     this.set("dashboardName", this.get("dashboard.name"));
 
     if (this.get("showTemplateInstructions", true)) {
+      this.get("windowView").open("rightSideSheet");
       this.set("showTemplateInstructionsSheet", true);
       this.set("showTemplateInstructions", null);
     }
@@ -422,9 +423,8 @@ export default Component.extend({
       this.set(field, false);
     },
 
-    closeTemplateInstructions() {
-      this.set("showTemplateInstructionsSheet", false);
-      this.get("windowView").close("rightSideSheet");
+    handleCloseTemplateInstructions() {
+      this.closeTemplateInstructions();
     },
 
     confirmDeletion: function() {
@@ -488,6 +488,7 @@ export default Component.extend({
       this.get("windowView").open("rightSideNav");
       this.set("editingObject", object);
       this.set("showAddObjectsSheet", false);
+      this.closeTemplateInstructions();
     },
 
     getMetrics: function(filter) {
@@ -762,6 +763,11 @@ export default Component.extend({
           self.set("showPdfModal", false);
         }, 1000);
       });
+  },
+
+  closeTemplateInstructions() {
+    this.set("showTemplateInstructionsSheet", false);
+    this.get("windowView").close("rightSideSheet");
   },
 
   scrollToObject: function(id, delay = 200) {
