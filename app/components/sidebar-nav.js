@@ -1,7 +1,7 @@
 import Component from "@ember/component";
 import { inject as service } from "@ember/service";
 import { later } from "@ember/runloop";
-import { computed } from "@ember/object";
+import { computed, set } from "@ember/object";
 import { task } from "ember-concurrency";
 
 export default Component.extend({
@@ -77,8 +77,28 @@ export default Component.extend({
       }
     });
   },
+  filteredAccounts: computed("user.accounts.length", "searchValue", function() {
+    let self = this;
+    let all = [Object.assign({at: 0}, this.user.customer)];
+    self.user.accounts.map(function(a, i) {
+      let b = Object.assign({at: i, filter: "client_id="+a.id}, a);
+      all.pushObject(b);
+    });
+
+    if (self.searchValue) {
+      let query = self.searchValue.toLowerCase();
+      return all.filter(function(account) {
+        return account.name.toLowerCase().includes(query);
+      })
+    }
+    return all;
+  }),
   actions: {
+    filterWorkspaces(query) {
+      this.set("searchValue", query)
+    },
     setAccountFilter: function(filter) {
+      this.set("searchWorkspaces", false);
       this.get("user").setAccountFilter(filter);
       if(window.location.pathname.includes('/dashboards/')){
         this.router.transitionTo('dashboard');

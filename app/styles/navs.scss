@@ -434,3 +434,28 @@ body.dragging-element nav.navBar {
   }
 
 }
+
+.media.accountIcon {
+  margin: auto;
+  width: 40px;
+  height: 40px;
+  font-size: 25px;
+  line-height: 40px;
+  text-align: center;
+  color: white;
+  border: 1px solid $lightergray;
+  // background-color: $background;
+  border-radius: $borderRadius;
+  box-shadow: $mdepth-4;
+  position: relative;
+  overflow: hidden;
+  opacity: 0.8;
+
+  img {
+    // border-radius: $borderRadius;
+    position: absolute;
+    top: 0px; left: 0px;
+    width: 100%;
+    height: 100%;
+  }
+}

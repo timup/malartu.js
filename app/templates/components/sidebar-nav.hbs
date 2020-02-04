@@ -23,24 +23,35 @@
 
     <div id="clientAccounts">
       {{#each user.accounts as |account i|}}
-        <a href="#" class="accountIcon tooltip hover right {{if (eq user.filter (concat "client_id=" account.id)) "active" "nonActive"}}" {{action "setAccountFilter" (concat "client_id=" account.id)}} style="background-color: {{{get user.theme.rgb.charts (math-helper (math-helper i 1 operator='+') user.theme.rgb.charts.length operator='%')}}}">
-          {{first-letter-helper account.name}}
-          {{malartu-url-image url=account.logo}}
-          <div class="tip">{{account.name}}</div>
+        {{#if (lt i 8)}}
+          <a href="#" class="accountIcon tooltip hover right {{if (eq user.filter (concat "client_id=" account.id)) "active" "nonActive"}}" {{action "setAccountFilter" (concat "client_id=" account.id)}} style="background-color: {{{get user.theme.rgb.charts (math-helper (math-helper i 1 operator='+') user.theme.rgb.charts.length operator='%')}}}">
+            {{first-letter-helper account.name}}
+            {{malartu-url-image url=account.logo}}
+            <div class="tip">{{account.name}}</div>
 
-          {{#if (and (eq i 0) (eq url.pop "goToClient"))}}
-            {{shepherd-js step=(hash
-                id='example-step'
-                text='<div>👷‍♀️ <b>These are your workspaces. </b></div> <div>Select a workspace icon to navigate to each account. </div> <div><b>Go ahead, select a workspace</b></div>'
-                attachTo=(hash
-                  element='#clientAccounts'
-                  on='right'
+            {{#if (and (eq i 0) (eq url.pop "goToClient"))}}
+              {{shepherd-js step=(hash
+                  id='example-step'
+                  text='<div>👷‍♀️ <b>These are your workspaces. </b></div> <div>Select a workspace icon to navigate to each account. </div> <div><b>Go ahead, select a workspace</b></div>'
+                  attachTo=(hash
+                    element='#clientAccounts'
+                    on='right'
+                  )
                 )
-              )
-            }}
-          {{/if}}
-        </a>
+              }}
+            {{/if}}
+          </a>
+        {{/if}}
       {{/each}}
+
+      {{#if (gt user.accounts.length 8)}}
+        <a href="#" class="accountIcon tooltip hover right" id="addWorkspace" {{action (mut searchWorkspaces) (not searchWorkspaces)}}>
+          {{malartu-icon source="search_minor"}}
+          <div class="tip">Switch to a workspace</div>
+        </a>
+        <div href="#" class="accountIcon"></div>
+      {{/if}}
+
       {{#if (view-helper "admin" user.customer.view)}}
         <a href="#" class="accountIcon tooltip hover right" id="addWorkspace" {{action "toggleAddClient"}}>
           {{malartu-icon source="plus_minor"}}
@@ -138,3 +149,28 @@
     {{/malartu-modal}}
   {{/if}}
 {{/if}}
+
+{{#malartu-modal
+  title="Search Workspaces"
+  onClose=(action (mut searchWorkspaces) false)
+  open=searchWorkspaces
+  as |modal|
+}}
+  {{#modal.section flush=true}}
+    {{#malartu-card}}
+      {{malartu-resource-list
+        resourceName=(hash
+          singular="workspace"
+          plural="workspaces"
+        )
+        items=filteredAccounts
+        onItemClick=(action "setAccountFilter")
+        itemComponent=(component "malartu-resource-list/items/workspace" )
+        filterControl=(component "malartu-resource-list/filter-control"
+          searchValue=searchValue
+          onSearchChange=(action "filterWorkspaces")
+        )
+      }}
+    {{/malartu-card}}
+  {{/modal.section}}
+{{/malartu-modal}}
