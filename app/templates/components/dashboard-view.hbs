@@ -13,7 +13,7 @@
   {{/if}}
 
   {{#if editingObject}}
-    <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
+    <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} rightSideSheet-{{windowView.rightSideSheet}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
       {{dashboard/add-object
         addMetric=(action "addMetric")
         addSheet=(action "addSheet")
@@ -61,7 +61,7 @@
           (hash
             text="Template instructions"
             icon="tools_major_monotone"
-            onAction=(action (mut showTemplateInstructionsSheet) true)
+            onAction=(action "openTemplateInstructionsSheet")
           )
         )
       )
@@ -83,7 +83,7 @@
           (hash
             text="Template instructions"
             icon="tools_major_monotone"
-            onAction=(action (mut showTemplateInstructionsSheet) true)
+            onAction=(action "openTemplateInstructionsSheet")
           )
         )
       )

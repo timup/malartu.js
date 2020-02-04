@@ -10,6 +10,8 @@ export default Service.extend({
 
   rightSideNav: "closed",
 
+  rightSideSheet: "closed",
+
   topNav: "open",
 
   sidebarSubNav: computed("router.currentRoute.currentURL", "user.user", "sideNav", function() {
