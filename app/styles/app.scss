@@ -65,6 +65,17 @@ $ember-basic-dropdown-content-background-color: none;
 
     }
 
+    &.rightSideSheet-open {
+      width: calc(100% - #{$rightSideSheetWidth} - #{$sidebarWidth});
+      will-change: width;
+      transition: width duration(slow) easing(base);
+
+      &.sidebarSubNav-open {
+
+        width: calc(100% - #{$rightSideSheetWidth} - #{$sidebarWidth} - #{$subNavWidth});
+      }
+    }
+
     @media #{$small-and-down} {
       margin-left: 0;
       width: 100%;
