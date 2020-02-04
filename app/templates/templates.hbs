@@ -1,39 +1,67 @@
-{{#malartu-page
-  title=(if type (concat (capitalize type) " Templates") "Templates")
-  separator=true
-}}
-  {{#malartu-layout as |layout|}}
-    {{#layout.section}}
-      {{#malartu-card}}
-        {{malartu-resource-list
-          loading=model.templates.isRunning
-          resourceName=(hash
-            singular="template"
-            plural="templates"
-          )
-          items=filteredTemplates
-          itemComponent=(component
-            "malartu-resource-list/items/template"
-            schedules=(if schedules.isRunning (array ) schedules.value)
-          )
-          filterControl=(component "malartu-resource-list/filter-control"
-            searchValue=searchValue
-            onSearchChange=(action "filterTemplates")
-          )
+<div class="Malartu-Templates">
+  {{#malartu-page
+    fullWidth=true
+    separator=true
+    title="Templates"
+  }}
+    {{#malartu-layout as |layout|}}
+      {{#layout.section navigation=true}}
+        {{malartu-card
+          title="Nav"
         }}
-      {{/malartu-card}}
-    {{/layout.section}}
+        {{!-- {{#malartu-card}}
+          {{malartu-resource-list
+            loading=model.templates.isRunning
+            resourceName=(hash
+              singular="template"
+              plural="templates"
+            )
+            items=filteredTemplates
+            itemComponent=(component
+              "malartu-resource-list/items/template"
+              schedules=(if schedules.isRunning (array ) schedules.value)
+            )
+            filterControl=(component "malartu-resource-list/filter-control"
+              searchValue=searchValue
+              onSearchChange=(action "filterTemplates")
+            )
+          }}
+        {{/malartu-card}} --}}
+      {{/layout.section}}
 
-    <input type="hidden" name="" value="{{user.filter}}">
-  {{/malartu-layout}}
+      {{#layout.section}}
+        {{#malartu-stack
+        }}
+          {{malartu-card
+            title='1'
+          }}
+          {{malartu-card
+            title='2'
+          }}
+          {{malartu-card
+            title='3'
+          }}
+          {{malartu-card
+            title='4'
+          }}
+          {{malartu-card
+            title='5'
+          }}
+          {{malartu-card
+            title='6'
+          }}
+        {{/malartu-stack}}
+      {{/layout.section}}
+    {{/malartu-layout}}
 
-  {{#malartu-footer-help}}
-    Learn more about using
-    {{malartu-button
-      text="Templates"
-      url='https://help.malartu.co/'
-      external=true
-      plain=true
-    }}
-  {{/malartu-footer-help}}
-{{/malartu-page}}
+    {{!-- {{#malartu-footer-help}}
+      Learn more about using
+      {{malartu-button
+        text="Templates"
+        url='https://help.malartu.co/'
+        external=true
+        plain=true
+      }}
+    {{/malartu-footer-help}} --}}
+  {{/malartu-page}}
+</div>
