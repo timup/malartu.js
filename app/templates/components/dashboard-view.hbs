@@ -494,11 +494,11 @@
 {{#if template}}
   {{#malartu-sheet
     open=showTemplateInstructionsSheet
-    onClose=(action "closeTemplateInstructions")
+    onClose=(action "handleCloseTemplateInstructions")
   }}
     {{template-instructions
       dashboardIntro=(action "dashboardIntro")
-      onClose=(action "closeTemplateInstructions")
+      onClose=(action "handleCloseTemplateInstructions")
       template=template
     }}
   {{/malartu-sheet}}
