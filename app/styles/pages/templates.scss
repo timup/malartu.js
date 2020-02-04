@@ -5,6 +5,10 @@
   .Malartu-Page-Header__Title {
     color: color("white");
   }
+
+  .Malartu-Subheading {
+    color: color("ink", "lightest");
+  }
 }
 
 .Malartu-TemplateItem__details {
@@ -51,4 +55,17 @@
   justify-content: space-between;
   padding: spacing();
   width: 100%;
+}
+
+.Malartu-TemplateCards {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.Malartu-TemplateCard {
+  flex: 1 1 rem(240px);
+  max-width: calc(100% - #{spacing(loose)});
+  margin-top: spacing(loose);
+  margin-left: spacing(loose);
 }
