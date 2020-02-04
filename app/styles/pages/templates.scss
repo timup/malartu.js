@@ -1,3 +1,12 @@
+.Malartu-Templates {
+  background-color: color("purple", "darker");
+  height: 100vh;
+
+  .Malartu-Page-Header__Title {
+    color: color("white");
+  }
+}
+
 .Malartu-TemplateItem__details {
   h3 {
     margin-bottom: spacing(tight);

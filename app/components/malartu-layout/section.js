@@ -8,6 +8,7 @@ export default Component.extend({
     'fullWidth:Malartu-Layout__Section--fullWidth',
     'oneHalf:Malartu-Layout__Section--oneHalf',
     'oneThird:Malartu-Layout__Section--oneThird',
+    'navigation:Malartu-Layout__Section--navigation',
   ],
 
   layout,
@@ -17,4 +18,5 @@ export default Component.extend({
   fullWidth: false,
   oneHalf: false,
   oneThird: false,
+  navigation: false
 });
