@@ -39,8 +39,13 @@ $relative-size: $primary-basis / $secondary-basis;
 }
 
 .Malartu-Layout__Section--navigation {
-  flex: 0 $navigation-basis;
-  min-width: rem(240px);
+  flex: 0 rem(180px);
+  min-width: rem(180px);
+
+  @include breakpoint-after(1200px) {
+    flex: 0 rem(240px);
+    min-width: rem(240px);
+  }
 }
 
 .Malartu-Layout__AnnotatedSection {

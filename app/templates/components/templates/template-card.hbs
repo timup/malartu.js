@@ -2,13 +2,46 @@
 {{!-- {{#if templateMedia}} --}}
   <div class="Malartu-TemplateCard__Media">
     {{!-- <img src={{templateMedia}} alt={{templateMediaAltText}}> --}}
-    <img src="https://placehold.it/300x240" alt={{templateMediaAltText}}>
+    <img src="https://placehold.it/300x220" alt={{templateMediaAltText}}>
   </div>
 {{!-- {{/if}} --}}
 {{#malartu-card
+  sectioned=false
   title=template.name
+  as |card|
 }}
+  {{#card.section}}
+    {{#malartu-text-container}}
+      <div class="Malartu-TemplateCard__Description">
+        <p>{{template.description}}</p>
+      </div>
+    {{/malartu-text-container}}
+  {{/card.section}}
 
+  {{#card.section}}
+    <div class="Malartu-TemplateCard__Author">
+      {{#malartu-link
+        external=(if template.authorLink true false)
+        monochrome=true
+        url=(if template.authorLink template.authorLink "#")
+      }}
+        {{#malartu-stack
+          alignment="center"
+          spacing="tight"
+        }}
+          {{malartu-avatar
+            size="small"
+            initials=(first-letter-helper template.authorName)
+          }}
+          {{#malartu-text-style
+            variation="strong"
+          }}
+            {{template.authorName}}
+          {{/malartu-text-style}}
+        {{/malartu-stack}}
+      {{/malartu-link}}
+    </div>
+  {{/card.section}}
 {{/malartu-card}}
 
 
