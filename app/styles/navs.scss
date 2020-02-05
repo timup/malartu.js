@@ -1,4 +1,4 @@
-nav.navBar {
+.Malartu-NavBar {
   background-color: color("white");
   border-bottom: 1px solid $lightergray;
   box-shadow: $mdepth-1;
@@ -121,7 +121,44 @@ nav.navBar {
   }
 }
 
-body.dragging-element nav.navBar {
+.Malartu-NavBar--public {
+  background-color: transparent;
+  border-bottom: none;
+  left: 0;
+  position: absolute;
+  width: 100%;
+
+  &.sidebarSubNav-open {
+    left: 0;
+    width: 100%;
+  }
+
+  .Malartu-NavBar__Content {
+    margin: 0 auto;
+    max-width: 1440px;
+    padding: 0 spacing(extra-loose); 
+    width: 100%;
+
+    a.brand {
+      margin-left: 0;
+    }
+
+    .Malartu-NavBar__Actions {
+      float: none;
+      padding: 0;
+
+      .Malartu-Button__Text::after {
+        content: none;
+      }
+    }
+
+    .Malartu-NavBar__Actions--darkMode {
+      color: color("white");
+    }
+  }
+}
+
+body.dragging-element .Malartu-NavBar {
   display: none;
 }
 

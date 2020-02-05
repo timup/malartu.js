@@ -1,55 +1,57 @@
 <div class="Malartu-Templates {{if (not loggedIn) "Malartu-Templates--public"}}">
-  {{#malartu-page
-    fullWidth=true
-    separator=true
-    title="Templates"
-  }}
-    {{#malartu-layout as |layout|}}
-      {{#layout.section navigation=true}}
-        {{#malartu-subheading}}
-          Integrations
-        {{/malartu-subheading}}
+  <div class="Malartu-Templates__PageContainer">
+    {{#malartu-page
+      fullWidth=true
+      separator=true
+      title="Templates"
+    }}
+      {{#malartu-layout as |layout|}}
+        {{#layout.section navigation=true}}
+          {{#malartu-subheading}}
+            Integrations
+          {{/malartu-subheading}}
 
-        {{#malartu-link
-          onClick=(transition-to "templates" (query-params integration="quickbooks"))
+          {{#malartu-link
+            onClick=(transition-to "templates" (query-params integration="quickbooks"))
+          }}
+            Quickbooks
+          {{/malartu-link}}
+
+          {{#malartu-link
+            onClick=(transition-to "templates" (query-params integration="club_ready"))
+          }}
+            Club Ready
+          {{/malartu-link}}
+
+          {{#malartu-link
+            onClick=(transition-to "templates" (query-params integration="harvest"))
+          }}
+            Harvest
+          {{/malartu-link}}
+
+          {{#malartu-subheading}}
+            Categories
+          {{/malartu-subheading}}
+        {{/layout.section}}
+
+        {{#layout.section}}
+          <div class="Malartu-TemplateCards">
+            {{#each filteredTemplates as |template|}}
+              {{templates/template-card template=template}}
+            {{/each}}
+          </div>
+        {{/layout.section}}
+      {{/malartu-layout}}
+
+      {{!-- {{#malartu-footer-help}}
+        Learn more about using
+        {{malartu-button
+          text="Templates"
+          url='https://help.malartu.co/'
+          external=true
+          plain=true
         }}
-          Quickbooks
-        {{/malartu-link}}
-
-        {{#malartu-link
-          onClick=(transition-to "templates" (query-params integration="club_ready"))
-        }}
-          Club Ready
-        {{/malartu-link}}
-
-        {{#malartu-link
-          onClick=(transition-to "templates" (query-params integration="harvest"))
-        }}
-          Harvest
-        {{/malartu-link}}
-
-        {{#malartu-subheading}}
-          Categories
-        {{/malartu-subheading}}
-      {{/layout.section}}
-
-      {{#layout.section}}
-        <div class="Malartu-TemplateCards">
-          {{#each filteredTemplates as |template|}}
-            {{templates/template-card template=template}}
-          {{/each}}
-        </div>
-      {{/layout.section}}
-    {{/malartu-layout}}
-
-    {{!-- {{#malartu-footer-help}}
-      Learn more about using
-      {{malartu-button
-        text="Templates"
-        url='https://help.malartu.co/'
-        external=true
-        plain=true
-      }}
-    {{/malartu-footer-help}} --}}
-  {{/malartu-page}}
+      {{/malartu-footer-help}} --}}
+    {{/malartu-page}}
+  </div>
 </div>
