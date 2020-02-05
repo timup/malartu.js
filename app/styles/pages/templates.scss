@@ -1,6 +1,5 @@
 .Malartu-Templates {
-  // background-color: color("purple", "darker");
-  background: color('ink');
+  background-color: color("purple", "darker");
   height: 100%;
 
   .Malartu-Page-Header__Title {
@@ -66,14 +65,27 @@
 
 .Malartu-TemplateCard {
   flex: 1 1 auto;
-  max-width: calc(100% / 3);
+  max-width: calc(100% / 2);
   padding-bottom: spacing(loose);
   padding-left: spacing(loose);
-  width: calc(100% / 3);
+  width: calc(100% / 2);
+
+  @include breakpoint-after(1200px) {
+    max-width: calc(100% / 3);
+    width: calc(100% / 3);
+  }
 
   .Malartu-Card {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
+
+    .Malartu-Card__Header {
+      .Malartu-Heading {
+        @include truncate;
+        max-width: 100%;
+      }
+      
+    }
   }
 }
 
@@ -87,3 +99,41 @@
   }
   
 }
+
+@mixin multiLineEllipsis($lineHeight: rem(20px), $lineCount: 4, $bgColor: color("white")){
+  overflow: hidden;
+  position: relative;
+  line-height: $lineHeight;
+  max-height: $lineHeight * $lineCount; 
+  text-align: justify;
+  margin-right: -1.2em;
+  padding-right: 1.2em;
+  word-break: break-word;
+
+  &:before {
+    content: '...';
+    position: absolute;
+    right: 8px;
+    bottom: 0;
+  }
+
+  &:after {
+    content: '';
+    position: absolute;
+    right: 8px;
+    width: 1em;
+    height: 1em;
+    margin-top: 0.2em;
+    background: $bgColor;
+  }
+}
+
+.Malartu-TemplateCard__Description {
+  height: 80px;
+  max-width: 100%;
+  
+  p {
+    @include multiLineEllipsis($lineHeight: rem(20px), $lineCount: 4, $bgColor: color("white"));
+  }
+}
+
