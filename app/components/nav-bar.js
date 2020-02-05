@@ -13,6 +13,8 @@ export default Component.extend({
 
   helpCenterUrl: "https://help.malartu.co/knowledge/",
 
+  public: false,
+
   tagName: "",
 
   userObserver: observer("user.user.id", function() {

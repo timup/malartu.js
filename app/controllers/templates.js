@@ -1,6 +1,6 @@
 import Controller from "@ember/controller";
 import { computed } from "@ember/object";
-import { inject as service } from '@ember/service';
+import { inject as service } from "@ember/service";
 import { task } from "ember-concurrency";
 
 export default Controller.extend({
@@ -59,21 +59,7 @@ export default Controller.extend({
     }
   ),
 
-  schedules: computed("user.filter", function() {
-    return this.get("schedulesTask").perform();
-  }),
-  
-  schedulesTask: task(function*() {
-    let schedules = yield this.get("ajax").request("/i2/schedules").then((resp) => {
-      return resp.schedules;
-    }, (e)=> {
-      return [];
-    });
-    return schedules;
-  }).cancelOn("deactivate"),
-
   actions: {
-
     filterTemplates(query) {
       if (query.length > 2) {
         this.set("searchValue", query);
@@ -84,5 +70,23 @@ export default Controller.extend({
         return;
       }
     }
-  }
+  },
+
+  schedules: computed("user.filter", function() {
+    return this.get("schedulesTask").perform();
+  }),
+
+  schedulesTask: task(function*() {
+    let schedules = yield this.get("ajax")
+      .request("/i2/schedules")
+      .then(
+        resp => {
+          return resp.schedules;
+        },
+        e => {
+          return [];
+        }
+      );
+    return schedules;
+  }).cancelOn("deactivate")
 });
