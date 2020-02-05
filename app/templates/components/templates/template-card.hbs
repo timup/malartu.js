@@ -2,7 +2,11 @@
 {{!-- {{#if templateMedia}} --}}
   <div class="Malartu-TemplateCard__Media">
     {{!-- <img src={{templateMedia}} alt={{templateMediaAltText}}> --}}
-    <img src="https://placehold.it/300x220" alt={{templateMediaAltText}}>
+    {{#if templateVideoId}}
+      <img src="https://img.youtube.com/vi/{{templateVideoId}}/mqdefault.jpg" alt={{templateMediaAltText}}>
+    {{else}}
+      <img src="https://placehold.it/1600x900" alt={{templateMediaAltText}}/>
+    {{/if}}
   </div>
 {{!-- {{/if}} --}}
 {{#malartu-card

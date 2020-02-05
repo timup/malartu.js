@@ -10,13 +10,17 @@ export default Controller.extend({
 
   queryParams: {
     searchValue: "query",
-    type: null
+    type: null,
+    integration: null
   },
+
+  integration: null,
 
   searchValue: null,
 
   filteredTemplates: computed(
     "model.templates.value.@each",
+    "integration",
     "searchValue",
     "type",
     function() {
@@ -42,6 +46,17 @@ export default Controller.extend({
             //   return integration.toLowerCase().includes(query);
             // })
           );
+        });
+      }
+
+      if (self.integration) {
+        return (templates || []).filter(function(template) {
+          if (template.integrations) {
+            return template.integrations.some(function(integration) {
+              debugger;
+              return integration.toLowerCase().includes(self.integration);
+            });
+          }
         });
       }
 

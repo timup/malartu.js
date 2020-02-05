@@ -10,6 +10,24 @@
           Integrations
         {{/malartu-subheading}}
 
+        {{#malartu-link
+          onClick=(transition-to "templates" (query-params integration="quickbooks"))
+        }}
+          Quickbooks
+        {{/malartu-link}}
+
+        {{#malartu-link
+          onClick=(transition-to "templates" (query-params integration="club_ready"))
+        }}
+          Club Ready
+        {{/malartu-link}}
+
+        {{#malartu-link
+          onClick=(transition-to "templates" (query-params integration="harvest"))
+        }}
+          Harvest
+        {{/malartu-link}}
+
         {{#malartu-subheading}}
           Categories
         {{/malartu-subheading}}
@@ -17,7 +35,7 @@
 
       {{#layout.section}}
         <div class="Malartu-TemplateCards">
-          {{#each model.templates.value as |template|}}
+          {{#each filteredTemplates as |template|}}
             {{templates/template-card template=template}}
           {{/each}}
         </div>
