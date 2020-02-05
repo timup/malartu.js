@@ -37,5 +37,7 @@ export default Route.extend({
     this.controller.set("buildButtonLoading", false);
     this.controller.set("searchValue", null);
     this.controller.set("integration", null);
+    this.controller.set("selectedIntegrationFilter", null);
+    this.controller.set("selectedCategoryFilter", null);
   }
 });

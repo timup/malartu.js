@@ -16,7 +16,7 @@
               options=(array
                 (hash
                   label="All"
-                  value="all"
+                  value=null
                 )
                 (hash
                   label="QuickBooks"
@@ -39,7 +39,8 @@
                   value="club_ready"
                 )
               )
-              onChange=(action (mut dummy))
+              onChange=(action (mut selectedIntegrationFilter))
+              selected=selectedIntegrationFilter
             }}
             <br />
             {{#malartu-subheading}}
@@ -50,7 +51,7 @@
               options=(array
                 (hash
                   label="All"
-                  value="all"
+                  value=null
                 )
                 (hash
                   label="Featured"
@@ -65,30 +66,11 @@
                   value="marketing"
                 )
               )
-              onChange=(action (mut dummy))
+              onChange=(action (mut selectedCategoryFilter))
+              selected=selectedCategoryFilter
             }}
           
           {{/malartu-text-container}}
-
-          {{!-- {{#malartu-link
-            onClick=(transition-to "templates" (query-params integration="quickbooks"))
-          }}
-            Quickbooks
-          {{/malartu-link}}
-
-          {{#malartu-link
-            onClick=(transition-to "templates" (query-params integration="club_ready"))
-          }}
-            Club Ready
-          {{/malartu-link}}
-
-          {{#malartu-link
-            onClick=(transition-to "templates" (query-params integration="harvest"))
-          }}
-            Harvest
-          {{/malartu-link}} --}}
-
-          
         {{/layout.section}}
 
         {{#layout.section}}
