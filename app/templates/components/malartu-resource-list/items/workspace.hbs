@@ -1,0 +1,13 @@
+{{#malartu-resource-list/item
+  itemId=item.id
+  onClick=(action "onClick")
+}}
+  {{#malartu-stack}}
+    <div class="media accountIcon" style="background-color: {{{get user.theme.rgb.charts (math-helper (math-helper item.at 1 operator='+') user.theme.rgb.charts.length operator='%')}}}">
+      {{first-letter-helper item.name}}
+      {{malartu-url-image url=item.logo}}
+    </div>
+
+    {{malartu-heading text=item.name tagName="h3"}}
+  {{/malartu-stack}}
+{{/malartu-resource-list/item}}
