@@ -5,12 +5,12 @@ import { later } from '@ember/runloop';
 
 export default Controller.extend({
   ajax: service(),
+
   toast: service(),
+
   windowView: service(),
 
   childController: controller("document-reader.confirm"),
-
-  // windowView: service(),
 
   acceptedFiles: "",
 
@@ -46,6 +46,7 @@ export default Controller.extend({
     addMetric(metric) {
       this.childController.send("addMetric", metric);
     },
+
     handleFileDrop(files, acceptedFiles, rejectedFiles) {
       this.set("files", [...this.files, ...acceptedFiles]);
       this.set("rejectedFiles", rejectedFiles);
@@ -67,15 +68,19 @@ export default Controller.extend({
         }
       }
     },
+
     hideErrors() {
       this.set("showErrors", false);
     },
+
     hideWarnings() {
       this.set("showWarnings", false);
     },
+
     selectMetric() {
       this.set("isMappingMetric", true);
     },
+    
     showPreviousUploads() {
       alert("previous uploads");
     }

@@ -12,9 +12,7 @@ export default Route.extend({
   pollRetryCount: 0,
 
   model(params) {
-    return this.store.findRecord("document", params.document_id, {
-      adapterOptions: { query: this.get('user.filter') }
-    });
+    return this.store.findRecord("document", params.document_id);
   },
 
   setupController(controller, model) {
