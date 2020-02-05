@@ -20,6 +20,10 @@
   .Malartu-Subheading {
     color: color("ink", "lightest");
   }
+
+  .Malartu-OptionList {
+    color: color("white");
+  }
 }
 
 .Malartu-TemplateItem__details {
@@ -71,6 +75,7 @@
 .Malartu-TemplateCards {
   display: flex;
   flex-wrap: wrap;
+  margin-left: -(spacing(loose));
   max-width: 1200px;
 }
 
