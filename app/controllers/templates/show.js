@@ -39,7 +39,7 @@ export default Controller.extend({
     var compared = this.model.template.value.integrations.map(function(i) {
       return activeIntegrations.includes(i);
     }).uniq();
-    return compared.length == 1 && compared[0];
+    return this.model.template.value.integrations.length == 0 || compared.length == 1 && compared[0];
   }),
 
   userFilter: computed("user.filter", function() {
@@ -98,6 +98,7 @@ export default Controller.extend({
         }
       },
       function(error) {
+        self.set("buildModalOpen", true);
         self.handleErrors(error);
         self.clearTemplateBuild();
       }
@@ -115,7 +116,6 @@ export default Controller.extend({
 
     if (error instanceof TemplateBuildError) {
       this.set("templateStatusCode", 424);
-      this.set("buildModalOpen", true);
       this.templateBuildTask.perform(template);
       return;
     }
@@ -156,7 +156,7 @@ export default Controller.extend({
 
   templateBuildTask: task(function*(template, delay = 300) {
     let self = this;
-    while (!self.templateBuildSuccess && self.templateStatusCode === 424) {
+    while (!self.templateBuildSuccess && self.templateStatusCode === 424 && self.buildModalOpen) {
       yield template.build(self.userFilter).then(
         function(response) {
           self.set("templateBuildSuccess", true);
@@ -168,7 +168,7 @@ export default Controller.extend({
         },
         function(error) {
           if (error instanceof TemplateBuildError) {
-            return self.set("buildModalOpen", true);
+            return "";
           } else {
             self.set("templateStatusCode", 500);
           }
