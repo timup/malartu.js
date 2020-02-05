@@ -1,7 +1,10 @@
 .Malartu-Templates {
-  background-color: color("purple", "darker");
   height: 100%;
   min-height: 100vh;
+}
+
+.Malartu-Templates--public {
+  background-color: color("purple", "darker");
 
   .Malartu-Page-Header__Title {
     color: color("white");

@@ -1,12 +1,20 @@
 import Route from "@ember/routing/route";
 import { task } from "ember-concurrency";
+import { inject as service } from '@ember/service';
 
 export default Route.extend({
+
+  user: service(),
 
   model: function() {
     return {
       templates: this.get("templatesTask").perform()
     };
+  },
+
+  setupController(controller, model) {
+    this._super(controller, model);
+    controller.set("loggedIn", this.get("user.loggedIn"));
   },
 
   templatesTask: task(function*() {
@@ -18,5 +26,6 @@ export default Route.extend({
     this.controller.set("showErrors", false);
     this.controller.set("buildButtonLoading", false);
     this.controller.set("searchValue", null);
+    this.controller.set("integration", null);
   }
 });

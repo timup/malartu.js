@@ -19,7 +19,7 @@ export default Controller.extend({
   searchValue: null,
 
   filteredTemplates: computed(
-    "model.templates.value.@each",
+    "model.templates.{isRunning,value,value.@each}",
     "integration",
     "searchValue",
     "type",
@@ -41,10 +41,6 @@ export default Controller.extend({
           return (
             template.name.toLowerCase().includes(query) ||
             template.kind.toLowerCase().includes(query)
-            // ||
-            // template.integrations.some(function(integration) {
-            //   return integration.toLowerCase().includes(query);
-            // })
           );
         });
       }
@@ -53,7 +49,6 @@ export default Controller.extend({
         return (templates || []).filter(function(template) {
           if (template.integrations) {
             return template.integrations.some(function(integration) {
-              debugger;
               return integration.toLowerCase().includes(self.integration);
             });
           }
