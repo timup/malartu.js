@@ -18,15 +18,22 @@ export default Controller.extend({
 
   searchValue: null,
 
+  selectedCategoryFilter: null,
+
+  selectedIntegrationFilter: null,
+
   filteredTemplates: computed(
     "model.templates.{isRunning,value,value.@each}",
     "integration",
     "searchValue",
+    "selectedCategoryFilter",
+    "selectedIntegrationFilter",
     "type",
     function() {
       let self = this;
       let templates;
 
+      // TODO - abstract this to function
       if (self.type) {
         templates = self.store.peekAll("template").filter(function(template) {
           return template.kind === self.type;
@@ -35,6 +42,7 @@ export default Controller.extend({
         templates = self.get("model.templates.value");
       }
 
+      // TODO - abstract this to function
       if (self.searchValue) {
         let query = self.searchValue.toLowerCase();
         return (templates || []).filter(function(template) {
@@ -45,6 +53,7 @@ export default Controller.extend({
         });
       }
 
+      // TODO - abstract this to function
       if (self.integration) {
         return (templates || []).filter(function(template) {
           if (template.integrations) {
@@ -53,6 +62,21 @@ export default Controller.extend({
             });
           }
         });
+      }
+
+      // TODO - abstract this to function
+      if (self.selectedIntegrationFilter) {
+        let filter = self.selectedIntegrationFilter.firstObject;
+
+        if (filter) {
+          return (templates || []).filter(function(template) {
+            if (template.integrations) {
+              return template.integrations.some(function(integration) {
+                return integration.toLowerCase().includes(filter);
+              });
+            }
+          });
+        }
       }
 
       return templates;
