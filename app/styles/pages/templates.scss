@@ -80,10 +80,12 @@
 }
 
 .Malartu-TemplateCard {
+  cursor: pointer;
   flex: 1 1 auto;
   max-width: calc(100%);
   padding-bottom: spacing(loose);
   padding-left: spacing(loose);
+  position: relative;
   width: calc(100%);
 
   @include breakpoint-after(800px) {
@@ -107,6 +109,19 @@
       }
       
     }
+  }
+}
+
+.Malartu-TemplateCard__Overlay {
+  position: absolute;
+  left: spacing(loose);
+  bottom: spacing(loose);
+  height: calc(100% - 2rem);
+  width: calc(100% - 2rem);
+  z-index: z-index(overlay, $global-elements);
+
+  &:hover {
+    @include state(active);
   }
 }
 

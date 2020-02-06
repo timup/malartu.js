@@ -6,7 +6,6 @@ $marginY: 5px;
 $link-color: #039be5 !default;
 a {
   text-decoration: none !important;
-  color: $link-color;
   // Gets rid of tap active state
   -webkit-tap-highlight-color: transparent;
   &.hover:hover{

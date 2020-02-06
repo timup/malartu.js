@@ -1,76 +1,78 @@
+{{#malartu-unstyled-link
+  onClick=(transition-to "templates/show" template.id template.name)
+}}
+  <div class="Malartu-TemplateCard__Overlay"></div>
 
-{{!-- {{#if templateMedia}} --}}
   <div class="Malartu-TemplateCard__Media">
-    {{!-- <img src={{templateMedia}} alt={{templateMediaAltText}}> --}}
     {{#if templateVideoId}}
       <img src="https://img.youtube.com/vi/{{templateVideoId}}/mqdefault.jpg" alt={{templateMediaAltText}}>
     {{else}}
       <img src="https://placehold.it/1600x900" alt={{templateMediaAltText}}/>
     {{/if}}
   </div>
-{{!-- {{/if}} --}}
-{{#malartu-card
-  sectioned=false
-  title=template.name
-  as |card|
-}}
-  {{#card.section}}
-    {{#malartu-text-container}}
-      <div class="Malartu-TemplateCard__Description">
-        <p>{{template.description}}</p>
-      </div>
-    
-      {{#if template.integrations}}
-        {{#each template.integrations as |integration|}}
+
+  {{#malartu-card
+    sectioned=false
+    title=template.name
+    as |card|
+  }}
+    {{#card.section}}
+      {{#malartu-text-container}}
+        <div class="Malartu-TemplateCard__Description">
+          <p>{{template.description}}</p>
+        </div>
+      
+        {{#if template.integrations}}
+          {{#each template.integrations as |integration|}}
+            {{#malartu-thumbnail
+              source=(asset-helper integration=integration)
+              size="small"
+              name=(concat integration " thumbnail")
+            }}
+              {{malartu-tooltip
+                text=(integration-display-name integration)
+              }}
+            {{/malartu-thumbnail}}
+          {{/each}}
+        {{else}}
           {{#malartu-thumbnail
-            source=(asset-helper integration=integration)
+            source=(asset-helper integration="api")
             size="small"
-            name=(concat integration " thumbnail")
+            name="malartu api thumbnail"
           }}
             {{malartu-tooltip
-              text=(integration-display-name integration)
+              text=(integration-display-name "api")
             }}
           {{/malartu-thumbnail}}
-        {{/each}}
-      {{else}}
-        {{#malartu-thumbnail
-          source=(asset-helper integration="api")
-          size="small"
-          name="malartu api thumbnail"
+        {{/if}}
+
+      {{/malartu-text-container}}
+    {{/card.section}}
+
+    {{#card.section}}
+      <div class="Malartu-TemplateCard__Author">
+        {{#malartu-link
+          external=(if template.authorLink true false)
+          monochrome=true
+          url=(if template.authorLink template.authorLink "#")
         }}
-          {{malartu-tooltip
-            text=(integration-display-name "api")
+          {{#malartu-stack
+            alignment="center"
+            spacing="tight"
           }}
-        {{/malartu-thumbnail}}
-      {{/if}}
-
-    {{/malartu-text-container}}
-  {{/card.section}}
-
-  {{#card.section}}
-    <div class="Malartu-TemplateCard__Author">
-      {{#malartu-link
-        external=(if template.authorLink true false)
-        monochrome=true
-        url=(if template.authorLink template.authorLink "#")
-      }}
-        {{#malartu-stack
-          alignment="center"
-          spacing="tight"
-        }}
-          {{malartu-avatar
-            size="small"
-            initials=(first-letter-helper template.authorName)
-          }}
-          {{#malartu-text-style
-            variation="strong"
-          }}
-            {{template.authorName}}
-          {{/malartu-text-style}}
-        {{/malartu-stack}}
-      {{/malartu-link}}
-    </div>
-  {{/card.section}}
-{{/malartu-card}}
-
+            {{malartu-avatar
+              size="small"
+              initials=(first-letter-helper template.authorName)
+            }}
+            {{#malartu-text-style
+              variation="strong"
+            }}
+              {{template.authorName}}
+            {{/malartu-text-style}}
+          {{/malartu-stack}}
+        {{/malartu-link}}
+      </div>
+    {{/card.section}}
+  {{/malartu-card}}
+{{/malartu-unstyled-link}}
 
