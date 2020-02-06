@@ -19,6 +19,31 @@
       <div class="Malartu-TemplateCard__Description">
         <p>{{template.description}}</p>
       </div>
+    
+      {{#if template.integrations}}
+        {{#each template.integrations as |integration|}}
+          {{#malartu-thumbnail
+            source=(asset-helper integration=integration)
+            size="small"
+            name=(concat integration " thumbnail")
+          }}
+            {{malartu-tooltip
+              text=(integration-display-name integration)
+            }}
+          {{/malartu-thumbnail}}
+        {{/each}}
+      {{else}}
+        {{#malartu-thumbnail
+          source=(asset-helper integration="api")
+          size="small"
+          name="malartu api thumbnail"
+        }}
+          {{malartu-tooltip
+            text=(integration-display-name "api")
+          }}
+        {{/malartu-thumbnail}}
+      {{/if}}
+
     {{/malartu-text-container}}
   {{/card.section}}
 
