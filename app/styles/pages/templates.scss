@@ -26,6 +26,10 @@
   }
 }
 
+.Malartu-Template--public {
+  padding-top: $topNavHeight;
+}
+
 .Malartu-TemplateItem__details {
   h3 {
     margin-bottom: spacing(tight);
@@ -112,18 +116,18 @@
   }
 }
 
-.Malartu-TemplateCard__Overlay {
-  position: absolute;
-  left: spacing(loose);
-  bottom: spacing(loose);
-  height: calc(100% - 2rem);
-  width: calc(100% - 2rem);
-  z-index: z-index(overlay, $global-elements);
+// .Malartu-TemplateCard__Overlay {
+//   position: absolute;
+//   left: spacing(loose);
+//   bottom: spacing(loose);
+//   height: calc(100% - 2rem);
+//   width: calc(100% - 2rem);
+//   z-index: z-index(overlay, $global-elements);
 
-  &:hover {
-    @include state(active);
-  }
-}
+//   &:hover {
+//     @include state(active);
+//   }
+// }
 
 .Malartu-TemplateCard__Media {
   margin-bottom: -5px;
@@ -132,8 +136,7 @@
     border-top-left-radius: 3px;
     border-top-right-radius: 3px;
     width: 100%;
-  }
-  
+  }  
 }
 
 @mixin multiLineEllipsis($lineHeight: rem(20px), $lineCount: 4, $bgColor: color("white")){
@@ -172,4 +175,3 @@
     @include multiLineEllipsis($lineHeight: rem(20px), $lineCount: 4, $bgColor: color("white"));
   }
 }
-
