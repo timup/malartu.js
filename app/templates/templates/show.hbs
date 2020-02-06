@@ -1,4 +1,4 @@
-<div class="Malartu-Template">
+<div class="Malartu-Template {{if (not loggedIn) "Malartu-Template--public"}}">
   {{#if model.template.isRunning}}
     {{partial "templates/show/bones"}}
   {{else}}
