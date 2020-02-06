@@ -55,7 +55,7 @@ export default Service.extend({
         });
         // Add to formula
         if (exiting.length == 0) {
-          // Have to do this because ember data does not include the 
+          // Have to do this because ember data does not include the
           // ID when the object is "serialized"
           if (toAdd instanceof DS.Model) {
             toAdd = {id: parseInt(toAdd.id), ...toAdd.toJSON()}
@@ -104,13 +104,14 @@ export default Service.extend({
     var formula = customMetric.formula.reject(function(m) {
       return m.id == metric.id && m.type == metric.type;
     });
-  
+
+    let didCancel;
     if (metric.type == "custom") {
-      let didCancel = this.delete(metric, filter);
-      if (!didCancel) {
-        set(customMetric, "formula", formula);
-        this.save(customMetric, filter);
-      }
+      didCancel = this.delete(metric, filter);
+    }
+    if (!didCancel) {
+      set(customMetric, "formula", formula);
+      this.save(customMetric, filter);
     }
   },
 

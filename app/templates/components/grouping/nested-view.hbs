@@ -7,7 +7,7 @@
 
     {{#unless customMetric.topLevel}}
       <div class="Malartu-Grouping__GroupedIcon">
-        {{malartu-icon 
+        {{malartu-icon
           color="indigo"
           source="solid-level-up-alt"
         }}
@@ -44,8 +44,8 @@
     </div>
 
     <div class="Malartu-Grouping__GroupActionOrder actions">
-      {{#malartu-button-group 
-        segmented=true 
+      {{#malartu-button-group
+        segmented=true
         as |group|
       }}
         {{#group.item}}
@@ -70,7 +70,7 @@
         {{/group.item}}
       {{/malartu-button-group}}
     </div>
-  
+
   {{/malartu-stack}}
 
 </div>
@@ -101,7 +101,7 @@
 
           {{#unless formula.topLevel}}
             <div class="Malartu-Grouping__GroupedIcon">
-              {{malartu-icon 
+              {{malartu-icon
                 color="indigo"
                 source="solid-level-up-alt"
               }}
@@ -122,7 +122,7 @@
               {{formula.name}}
             </div>
           {{/stack.item}}
-          
+
           <div class="Malartu-Grouping__MetricActionDelete actions">
             {{malartu-button
               icon="delete_major_monotone"
@@ -133,8 +133,8 @@
           </div>
 
           <div class="Malartu-Grouping__MetricActionOrder actions">
-            {{#malartu-button-group 
-              segmented=true 
+            {{#malartu-button-group
+              segmented=true
               as |group|
             }}
               {{#group.item}}
