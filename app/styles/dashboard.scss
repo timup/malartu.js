@@ -411,3 +411,9 @@
     font-style: italic;
   }
 }
+
+.Malartu-Outlet--public {
+  .Malartu-Snapshot {
+    padding-top: $topNavHeight;
+  }
+}
