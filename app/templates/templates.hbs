@@ -1,3 +1,7 @@
+{{#if (not loggedIn)}}
+  <div class="Malartu-Templates-Background"></div>
+{{/if}}
+
 <div class="Malartu-Templates {{if (not loggedIn) "Malartu-Templates--public"}}">
   <div class="Malartu-Templates__PageContainer">
     {{#malartu-page

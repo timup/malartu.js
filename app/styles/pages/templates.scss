@@ -6,11 +6,13 @@
 
 .Malartu-Templates--public {
   background-color: color("purple", "darker");
-  padding-top: $topNavHeight + 32px;
+  padding-top: 72px;
 
   .Malartu-Templates__PageContainer {
-    margin: 0 auto;
-    max-width: rem(1440px);
+
+    .Malartu-Page {
+      padding: 0 81px;
+    }
   }
 
   .Malartu-Layout__Section--sticky {
@@ -38,8 +40,17 @@
   }
 }
 
+.Malartu-Templates-Background {
+  background-color: color("purple", "darker");
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+}
+
 .Malartu-Template--public {
-  padding-top: $topNavHeight;
+  padding-top: 72px;
 }
 
 .Malartu-TemplateItem__details {
@@ -127,19 +138,6 @@
     }
   }
 }
-
-// .Malartu-TemplateCard__Overlay {
-//   position: absolute;
-//   left: spacing(loose);
-//   bottom: spacing(loose);
-//   height: calc(100% - 2rem);
-//   width: calc(100% - 2rem);
-//   z-index: z-index(overlay, $global-elements);
-
-//   &:hover {
-//     @include state(active);
-//   }
-// }
 
 .Malartu-TemplateCard__Media {
   margin-bottom: -5px;
