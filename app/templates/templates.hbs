@@ -6,7 +6,9 @@
       title="Templates"
     }}
       {{#malartu-layout as |layout|}}
-        {{#layout.section navigation=true}}
+        {{#layout.section 
+          navigation=true sticky=true
+        }}
           {{#malartu-text-container}}
             {{#malartu-subheading}}
               Integrations
@@ -54,7 +56,7 @@
               onChange=(action (mut selectedIntegrationFilter))
               selected=selectedIntegrationFilter
             }}
-            <br />
+            {{!-- <br />
             {{#malartu-subheading}}
               Categories
             {{/malartu-subheading}}
@@ -80,7 +82,7 @@
               )
               onChange=(action (mut selectedCategoryFilter))
               selected=selectedCategoryFilter
-            }}
+            }} --}}
           
           {{/malartu-text-container}}
         {{/layout.section}}

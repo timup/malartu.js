@@ -1,8 +1,13 @@
 import Component from "@ember/component";
 import { computed } from "@ember/object";
+import { htmlSafe } from '@ember/string';
 
 export default Component.extend({
   classNames: ["Malartu-TemplateCard"],
+
+  templateDescription: computed("template.description", function() {
+    return htmlSafe(this.get("template.description"));
+  }),
 
   templateVideoId: computed("template.videoLink", function() {
     let videoId = this.getYouTubeId(this.get("template.videoLink"));

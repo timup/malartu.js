@@ -13,6 +13,18 @@
     max-width: rem(1440px);
   }
 
+  .Malartu-Layout__Section--sticky {
+    top: 81px + 20px;
+  }
+
+  .Malartu-Page-Header {
+    background-color: color("purple", "darker");
+    outline: rem(20px) solid color("purple", "darker");
+    position: sticky;
+    top: 0;
+    z-index: z-index(overlay, $global-elements);
+  }
+
   .Malartu-Page-Header__Title {
     color: color("white");
   }
@@ -144,7 +156,6 @@
   position: relative;
   line-height: $lineHeight;
   max-height: $lineHeight * $lineCount; 
-  text-align: justify;
   margin-right: -1.2em;
   padding-right: 1.2em;
   word-break: break-word;

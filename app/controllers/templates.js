@@ -83,6 +83,10 @@ export default Controller.extend({
     }
   ),
 
+  didInsertElement() {
+    this.setScrollFade();
+  },
+
   actions: {
     filterTemplates(query) {
       if (query.length > 2) {
@@ -113,4 +117,5 @@ export default Controller.extend({
       );
     return schedules;
   }).cancelOn("deactivate")
+  
 });
