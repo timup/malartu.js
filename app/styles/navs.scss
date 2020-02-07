@@ -43,9 +43,10 @@
     }
 
     @media #{$small-and-down} {
-      position: absolute;
       left: 50%;
       margin-left: -50px;
+      position: absolute;
+      top: 0;
     }
   }
 
