@@ -8,7 +8,7 @@
       as |stack|
     }}
       {{#stack.item fill=true}}
-        <a href="/dashboard" class="brand">
+        <a href={{if public "https://www.malartu.co" "/dashboard"}} class="brand">
           {{#if (and user.customer.subdomain (gt user.customer.subdomain.length 1) (not-eq user.customer.subdomain "app"))}}
             {{malartu-url-image url=user.customer.subdomain_url errorImage=(asset-helper integration="malartu")}}
           {{else}}
