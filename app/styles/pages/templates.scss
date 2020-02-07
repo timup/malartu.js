@@ -38,6 +38,10 @@
   .Malartu-OptionList {
     color: color("white");
   }
+
+  .Malartu-Templates__EmptyState {
+    color: color("white");
+  }
 }
 
 .Malartu-Templates-Background {
@@ -47,6 +51,16 @@
   top: 0;
   height: 100%;
   width: 100%;
+}
+
+.Malartu-Templates__EmptyState {
+  margin: 100px auto 0;
+  text-align: center;
+  z-index: z-index(overlay, $global-elements);
+
+  img {
+    width: 350px;
+  }
 }
 
 .Malartu-Template--public {

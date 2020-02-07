@@ -3,10 +3,14 @@ import { computed } from "@ember/object";
 import { inject as service } from "@ember/service";
 import { task } from "ember-concurrency";
 
+const emptyTemplatesImage = "/assets/images/empty-state/templates.svg";
+
 export default Controller.extend({
   ajax: service(),
 
   user: service(),
+
+  emptyTemplatesImage,
 
   queryParams: {
     searchValue: "query",
@@ -117,5 +121,5 @@ export default Controller.extend({
       );
     return schedules;
   }).cancelOn("deactivate")
-  
+
 });
