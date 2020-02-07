@@ -100,15 +100,17 @@
         {{/layout.section}}
       {{/malartu-layout}}
 
-      {{!-- {{#malartu-footer-help}}
-        Learn more about using
-        {{malartu-button
-          text="Templates"
-          url='https://help.malartu.co/'
-          external=true
-          plain=true
-        }}
-      {{/malartu-footer-help}} --}}
+      {{#if loggedIn}}
+        {{#malartu-footer-help}}
+          Learn more about using
+          {{malartu-button
+            text="Templates"
+            url='https://help.malartu.co/'
+            external=true
+            plain=true
+          }}
+        {{/malartu-footer-help}}
+      {{/if}}
     {{/malartu-page}}
   </div>
 </div>
