@@ -15,10 +15,6 @@
     }
   }
 
-  .Malartu-Layout__Section--sticky {
-    top: 81px + 20px;
-  }
-
   .Malartu-Page-Header {
     background-color: color("purple", "darker");
     outline: rem(20px) solid color("purple", "darker");
@@ -60,6 +56,21 @@
 
   img {
     width: 350px;
+  }
+}
+
+.Malartu-Templates__PageContainer {
+
+  .Malartu-Layout__Section--sticky {
+    top: 81px + 20px + 45px;
+  }
+
+  .Malartu-Page-Header {
+    background-color: color("sky", "lighter");
+    outline: rem(20px) solid color("sky", "lighter");
+    position: sticky;
+    top: 45px;
+    z-index: z-index(overlay, $global-elements);
   }
 }
 
