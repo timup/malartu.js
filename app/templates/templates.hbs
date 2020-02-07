@@ -93,24 +93,24 @@
 
         {{#layout.section}}
           <div class="Malartu-TemplateCards">
-            {{#each filteredTemplates as |template|}}
-              {{templates/template-card template=template}}
-            {{/each}}
+            {{#if filteredTemplates}}
+              {{#each filteredTemplates as |template|}}
+                {{templates/template-card template=template}}
+              {{/each}}
+            {{else}}
+              <div class="Malartu-Templates__EmptyState">
+                {{#malartu-stack
+                  alignment=center
+                  vertical=true
+                }}
+                  <img src={{emptyTemplatesImage}} />
+                  {{malartu-display-text size="small" text="No templates found"}}
+                {{/malartu-stack}}
+              </div>
+            {{/if}}
           </div>
         {{/layout.section}}
       {{/malartu-layout}}
-
-      {{#if loggedIn}}
-        {{#malartu-footer-help}}
-          Learn more about using
-          {{malartu-button
-            text="Templates"
-            url='https://help.malartu.co/'
-            external=true
-            plain=true
-          }}
-        {{/malartu-footer-help}}
-      {{/if}}
     {{/malartu-page}}
   </div>
 </div>
