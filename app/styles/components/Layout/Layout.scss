@@ -48,6 +48,10 @@ $relative-size: $primary-basis / $secondary-basis;
   }
 }
 
+.Malartu-Layout__Section--sticky {
+  position: sticky;
+}
+
 .Malartu-Layout__AnnotatedSection {
   min-width: 0;
   flex: 1 1 100%;
