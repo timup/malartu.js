@@ -13,82 +13,83 @@
         {{#layout.section 
           navigation=true sticky=true
         }}
-          {{#malartu-text-container}}
-            {{#malartu-subheading}}
-              Integrations
-            {{/malartu-subheading}}
+          <div class="Malartu-Templates__Filters">
+            {{#malartu-text-container}}
+              {{#malartu-subheading}}
+                Integrations
+              {{/malartu-subheading}}
 
-            {{malartu-option-list
-              options=(array
-                (hash
-                  label="All"
-                  value=null
+              {{malartu-option-list
+                options=(array
+                  (hash
+                    label="All"
+                    value=null
+                  )
+                  (hash
+                    label="QuickBooks"
+                    value="quickbooks"
+                  )
+                  (hash
+                    label="Xero"
+                    value="xero"
+                  )
+                  (hash
+                    label="Google Analytics"
+                    value="google_analytics"
+                  )
+                  (hash
+                    label="Salesloft"
+                    value="salesloft"
+                  )
+                  (hash
+                    label="Square"
+                    value="square"
+                  )
+                  (hash
+                    label="Shopify"
+                    value="shopify"
+                  )
+                  (hash
+                    label="Hubspot"
+                    value="hubspot"
+                  )
+                  (hash
+                    label="Club Ready"
+                    value="club_ready"
+                  )
                 )
-                (hash
-                  label="QuickBooks"
-                  value="quickbooks"
-                )
-                (hash
-                  label="Xero"
-                  value="xero"
-                )
-                (hash
-                  label="Google Analytics"
-                  value="google_analytics"
-                )
-                (hash
-                  label="Salesloft"
-                  value="salesloft"
-                )
-                (hash
-                  label="Square"
-                  value="square"
-                )
-                (hash
-                  label="Shopify"
-                  value="shopify"
-                )
-                (hash
-                  label="Hubspot"
-                  value="hubspot"
-                )
-                (hash
-                  label="Club Ready"
-                  value="club_ready"
-                )
-              )
-              onChange=(action (mut selectedIntegrationFilter))
-              selected=selectedIntegrationFilter
-            }}
-            {{!-- <br />
-            {{#malartu-subheading}}
-              Categories
-            {{/malartu-subheading}}
+                onChange=(action (mut selectedIntegrationFilter))
+                selected=selectedIntegrationFilter
+              }}
+              {{!-- <br />
+              {{#malartu-subheading}}
+                Categories
+              {{/malartu-subheading}}
 
-            {{malartu-option-list
-              options=(array
-                (hash
-                  label="All"
-                  value=null
+              {{malartu-option-list
+                options=(array
+                  (hash
+                    label="All"
+                    value=null
+                  )
+                  (hash
+                    label="Featured"
+                    value="featured"
+                  )
+                  (hash
+                    label="Finance"
+                    value="finance"
+                  )
+                  (hash
+                    label="Marketing"
+                    value="marketing"
+                  )
                 )
-                (hash
-                  label="Featured"
-                  value="featured"
-                )
-                (hash
-                  label="Finance"
-                  value="finance"
-                )
-                (hash
-                  label="Marketing"
-                  value="marketing"
-                )
-              )
-              onChange=(action (mut selectedCategoryFilter))
-              selected=selectedCategoryFilter
-            }} --}}
-          
-          {{/malartu-text-container}}
+                onChange=(action (mut selectedCategoryFilter))
+                selected=selectedCategoryFilter
+              }} --}}
+            {{/malartu-text-container}}
+          </div>
         {{/layout.section}}
 
         {{#layout.section}}

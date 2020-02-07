@@ -13,14 +13,18 @@
     .Malartu-Page {
       padding: 0 81px;
     }
-  }
 
-  .Malartu-Page-Header {
-    background-color: color("purple", "darker");
-    outline: rem(20px) solid color("purple", "darker");
-    position: sticky;
-    top: 0;
-    z-index: z-index(overlay, $global-elements);
+    .Malartu-Page-Header {
+      background-color: color("purple", "darker");
+      outline: rem(20px) solid color("purple", "darker");
+      position: sticky;
+      top: 0;
+      z-index: z-index(overlay, $global-elements);
+    }
+
+    .Malartu-Layout__Section--sticky {
+      top: 81px + 20px;
+    }
   }
 
   .Malartu-Page-Header__Title {
@@ -50,7 +54,7 @@
 }
 
 .Malartu-Templates__EmptyState {
-  margin: 100px auto 0;
+  margin: 64px auto 0;
   text-align: center;
   z-index: z-index(overlay, $global-elements);
 
@@ -71,6 +75,12 @@
     position: sticky;
     top: 45px;
     z-index: z-index(overlay, $global-elements);
+  }
+}
+
+.Malartu-Templates__Filters {
+  @media #{$medium-and-down} {
+    display: none;
   }
 }
 
