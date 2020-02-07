@@ -37,6 +37,10 @@ export default Component.extend({
   }),
 
   actions: {
+    closePopover(popover) {
+      popover.close();
+    },
+
     launch(url) {
       window.open(url);
     },
@@ -45,8 +49,8 @@ export default Component.extend({
       this.get("user").removeSession();
     },
 
-    closePopover(popover) {
-      popover.close();
+    navigateTo(url) {
+      window.location.href = url;
     },
 
     transitionToSettings() {
