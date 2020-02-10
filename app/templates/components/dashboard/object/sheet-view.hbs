@@ -75,7 +75,7 @@
                   {{/if}}
 
                   {{! Data}}
-                  {{number-helper (cell-helper row=row column=column cells=object.cells data=data return="data" offset=i) type=row.numberType decimals=object.decimalPlaces}}
+                  {{number-helper (cell-helper row=row column=column cells=object.cells data=data return="data" offset=i) type=(if (eq object.formatBy "Column") column.numberType row.numberType) decimals=object.decimalPlaces}}
 
                   {{#if (and (eq mode "edit"))}}
                     {{#if (and (eq editingCell.rowID row.id) (eq editingCell.columnID column.id) (eq i 0))}}
@@ -103,7 +103,7 @@
           {{#if object.rowTotals}}
             {{#if (gt increments.length 1)}}
               {{#each object.columns as |column colIndex|}}
-                <div class="malartuColumn {{if (and (eq colIndex 0) (gt increments.length 1)) "bordered-left"}}">{{number-helper (get (get columnRowTotal row.id) column.id) type=row.numberType decimals=object.decimalPlaces}}</div>
+                <div class="malartuColumn {{if (and (eq colIndex 0) (gt increments.length 1)) "bordered-left"}}">{{number-helper (get (get columnRowTotal row.id) column.id) type=(if (eq object.formatBy "Column") column.numberType row.numberType) decimals=object.decimalPlaces}}</div>
               {{/each}}
             {{else}}
               <div class="malartuColumn">
