@@ -3,6 +3,7 @@
     {{#if user.customer.id}}
       <a href="#" class="accountIcon tooltip right {{if (eq user.filter null) "active"}}" {{action "setAccountFilter" null}} id="mainAccount">
         {{first-letter-helper user.customer.name}}
+        {{malartu-url-image url=user.customer.logo}}
         {{#if (eq url.pop "advisorAccount")}}
           {{shepherd-js step=(hash
               id='example-step'
