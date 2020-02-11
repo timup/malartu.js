@@ -1,0 +1,39 @@
+$item-min-height: rem(16px);
+$item-min-width: rem(50px);
+$item-vertical-padding: $item-min-height / 2;
+$focus-state-box-shadow-color: rgba(92, 106, 196, 0.8);
+
+.Malartu-Tabs {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  border-bottom: border();
+  list-style: none;
+}
+
+.Malartu-TabContainer {
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+.Malartu-Tab {
+  @include unstyled-link;
+  @include unstyled-button;
+  @include text-style-body;
+  @include text-emphasis-subdued;
+
+  position: relative;
+  justify-content: center;
+  width: 100%;
+  min-width: 100%; // IE11 fix for overflowing flex items from parent container
+  margin-top: 1px;
+  margin-bottom: -1px;
+  padding: 0 spacing();
+  outline: none;
+  text-align: center;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
