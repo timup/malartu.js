@@ -50,6 +50,9 @@ export default Component.extend({
   hideLabels: observer("object.hideLabels", function() {
     this.send("setField", "hideLabels", this.get("object.hideLabels"));
   }),
+  formatBy: observer("object.formatBy", function() {
+    this.send("setField", "formatBy", this.get("object.formatBy"));
+  }),
   showDates: observer("object.showDates", function() {
     this.send("setField", "showDates", this.get("object.showDates"));
   }),

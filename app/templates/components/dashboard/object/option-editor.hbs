@@ -329,6 +329,13 @@
         {{#malartu-collapsible
           open=showColumns
         }}
+
+          {{malartu-checkbox
+            label="Format by Columns"
+            checked=(eq object.formatBy "Column")
+            onChange=(action (mut object.formatBy) "Column")
+          }}
+
         <div id="objectColumns">
           {{#each object.columns as |column|}}
             <div class="objectColumn" data-column-id="{{column.id}}">
@@ -370,6 +377,15 @@
                   <a href="#" class="option small" {{action "setColumnField" column.id "numberType" "percent"}} style="{{{if (eq column.numberType "percent") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "percent"}}</a>
                 </div>
               {{/if}}
+
+
+              {{#if (and (eq object.formatBy "Column") (eq object.kind "sheet"))}}
+                <div class="optionGroup">
+                  <a href="#" class="option small" {{action "setColumnField" column.id "numberType" "number"}} style="{{{if (eq column.numberType "number") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "hashtag"}}</a>
+                  <a href="#" class="option small" {{action "setColumnField" column.id "numberType" "dollar"}} style="{{{if (eq column.numberType "dollar") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "dollar-sign"}}</a>
+                  <a href="#" class="option small" {{action "setColumnField" column.id "numberType" "percent"}} style="{{{if (eq column.numberType "percent") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "percent"}}</a>
+                </div>
+              {{/if}}
             </div>
           {{/each}}
         </div>
@@ -401,6 +417,15 @@
       {{#malartu-collapsible
         open=showRows
       }}
+
+      {{#if (eq object.kind "sheet")}}
+        {{malartu-checkbox
+          label="Format by Rows"
+          checked=(eq object.formatBy "Row")
+          onChange=(action (mut object.formatBy) "Row")
+        }}
+      {{/if}}
+
       <div id="objectRows">
         {{#each object.rows as |row|}}
           <div class="objectRow hidden-{{row.hidden}}" data-row-id="{{row.id}}">
@@ -442,7 +467,7 @@
                 <a href="#" class="option small" {{action "setRowField" row.id "nameAlignment" "right"}} style="{{{if (eq row.nameAlignment "right") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "align-right"}}</a>
               </div>
 
-              {{#if (or row.metric.metric_id (eq object.kind "sheet"))}}
+              {{#if (or row.metric.metric_id (and (eq object.formatBy "Row") (eq object.kind "sheet")))}}
                 <div class="optionGroup">
                   <a href="#" class="option small" {{action "setRowField" row.id "numberType" "number"}} style="{{{if (eq row.numberType "number") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "hashtag"}}</a>
                   <a href="#" class="option small" {{action "setRowField" row.id "numberType" "dollar"}} style="{{{if (eq row.numberType "dollar") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "dollar-sign"}}</a>
