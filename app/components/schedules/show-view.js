@@ -51,7 +51,7 @@ export default Component.extend({
   }),
 
   accountsSchedule: computed("schedule.integration", function() {
-    return this.schedule && ["freshbooks", "google_analytics"].includes(this.schedule.integration);
+    return this.schedule && ["facebook_ads", "freshbooks", "google_analytics", "instagram"].includes(this.schedule.integration);
   }),
   fetchSchedule: function() {
     var params = "";
@@ -123,6 +123,8 @@ export default Component.extend({
           this.set("getInfo", true);
         }else if(this.schedule.integration == "mindbody") {
           this.set("getMindbodyCredentials", true);
+        }else if(this.schedule.integration == "club_ready") {
+          this.set("getClubReadyCredentials", true);
         }else{
           this.set("activating", !this.activating);
         }
@@ -191,6 +193,7 @@ export default Component.extend({
     },
     // Used to verify the Information (if applicable) needed before Authentication
     checkInfo() {
+      var extras;
       if(this.schedule.integration == "shopify") {
         var shop = document.getElementById('shopifyShopName');
         if(shop && shop.value && shop.value.length > 0) {
@@ -207,11 +210,23 @@ export default Component.extend({
           password && password.value && password.value.length > 0 &&
           siteid && siteid.value && siteid.value.length > 0
         ) {
-          var extras = "username::"+username.value+",password::"+btoa(password.value)+",siteid::"+siteid.value;
+          extras = "username::"+username.value+",password::"+btoa(password.value)+",siteid::"+siteid.value;
           this.set("activating", extras);
           this.set("getMindbodyCredentials", false);
         }else{
           this.get('toast').toast({message: "Please enter your MINDBODY username and password"});
+        }
+      }else if(this.schedule.integration == "club_ready") {
+        var token = document.getElementById('token');
+        var storeid = document.getElementById('storeid');
+        if(token && token.value && token.value.length > 0 &&
+          storeid && storeid.value && storeid.value.length > 0
+        ) {
+          extras = "token::"+token.value+",store_id::"+storeid.value;
+          this.set("activating", extras);
+          this.set("getClubReadyCredentials", false);
+        }else{
+          this.get('toast').toast({message: "Please enter your ClubReady API Token and Store ID"});
         }
       }
     },

@@ -228,6 +228,26 @@
     {{/modal.section}}
 {{/malartu-modal}}
 
+{{#malartu-modal
+  sectioned=false
+  open=getClubReadyCredentials
+  title="Enter your ClubReady credentials"
+  onClose=(action "toggle" "getClubReadyCredentials")
+  primaryAction=(hash
+    text="Activate"
+    onAction=(action "checkInfo")
+  )
+    as |modal|
+  }}
+    {{#modal.section subdued=true}}
+      {{malartu-label text="ClubReady API Token" id="token"}}
+      <input type="text" class="malartu-input" id="token" placeholder="ClubReady API Token">
+
+      {{malartu-label text="ClubReady Store ID" id="storeid"}}
+      <input type="text" class="malartu-input" id="storeid" placeholder="ClubReady Store ID">
+    {{/modal.section}}
+{{/malartu-modal}}
+
 
 {{#malartu-modal
   open=showShares
