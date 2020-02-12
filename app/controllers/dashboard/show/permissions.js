@@ -10,8 +10,6 @@ export default Controller.extend({
 
   toast: service(),
 
-  selectedUser: null,
-
   autocompleteValue: null,
 
   searchFilterUsers: task(function *() {
@@ -19,7 +17,7 @@ export default Controller.extend({
     this.get('filteredUsersTask').perform();
   }).restartable(),
   filteredUsersTask: task(function*() {
-    return yield this.get("ajax").request("/i2/users?filter="+this.searchValue)
+    return yield this.get("ajax").request("/i2/users?filter="+(this.searchValue || "").toLowerCase())
       .then(
         response => {
           this.set("searchedUsers", response.users);
@@ -34,12 +32,6 @@ export default Controller.extend({
   filteredUsers: computed("model.users.value.@each", "searchValue", "searchedUsers.@each", function() {
     let self = this;
     let users = [];
-
-    if (self.get("model.users.value")) {
-      users = self.get("model.users.value").map(function(user) {
-        return { label: user.email, value: user.email };
-      });
-    }
 
     if (this.searchedUsers && this.searchedUsers.length > 0) {
       users = users.concat(
@@ -60,7 +52,7 @@ export default Controller.extend({
 
   actions: {
     addUser() {
-      const user = this.get("selectedUser");
+      let user = this.filteredUsers[0];
       this.get("ajax")
         .post(
           "/i2/dashboards/" + this.get("model.dashboardSid") + "/permissions",
@@ -80,23 +72,34 @@ export default Controller.extend({
         );
     },
 
+    inviteUser() {
+      let email = this.searchValue;
+      let data = {
+        email: email,
+        permissions: [
+          {
+            id: this.model.dashboard.dashboard.value.id,
+            object: "Dashboard",
+            view: "read"
+          }
+        ]
+      };
+
+      this.get("ajax").post("/i2/invites", {invite: data}).then(() => {
+        this.toast.toast({message: "We sent your invite to "+email});
+      }, (e)=> {
+        this.toast.toast({response: e});
+      });
+    },
+
     filterUsers(value) {
       this.setProperties({
         searchValue: value,
-        autocompleteValue: value,
-        selectedUser: {email: value}
+        autocompleteValue: value
       });
       this.searchFilterUsers.perform();
     },
 
-    selectUser(selected) {
-      const users = this.filteredUsers;
-      console.log(selected);
-      let user = users.find(user => {
-        return user.value === selected[0];
-      });
-      this.setProperties({ selectedUser: user, autocompleteValue: user.value });
-    },
 
     updatePermission: function(id, value) {
       let self = this;

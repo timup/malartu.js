@@ -49,10 +49,24 @@
                 as |stack|
               }}
                 {{#stack.item}}
-                  {{malartu-icon source="search_minor"}}
-                  {{#malartu-text-container}}
-                    Could not find any results
-                  {{/malartu-text-container}}
+                  {{#if emptyOption}}
+                    <button
+                      type="button"
+                      class="Malartu-OptionList-Option__SingleSelectOption"
+                      onclick={{emptyOption.onClick}}
+                    >
+                      {{#if emptyOption.icon}}
+                        <div class="Malartu-OptionList-Option__Media">{{malartu-icon source=emptyOption.icon}}</div>
+                      {{/if}}
+                      {{emptyOption.text}}
+                    </button>
+                  {{else}}
+                    {{malartu-icon source="search_minor"}}
+                    {{#malartu-text-container}}
+                      Could not find any results
+
+                    {{/malartu-text-container}}
+                  {{/if}}
                 {{/stack.item}}
               {{/malartu-stack}}
             </div>
