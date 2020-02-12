@@ -174,6 +174,15 @@ export default Component.extend({
             active: false,
             integrated: true
           },
+          {
+            category: "marketing",
+            description: "Connect data from Instagram Business Accounts.",
+            name: "Instagram",
+            timeframes: ["daily"],
+            uid: "instagram",
+            active: false,
+            integrated: true
+          },
           // {
           //   category: "marketing",
           //   description: "Connect social data from Twitter.",
