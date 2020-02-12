@@ -260,12 +260,13 @@ export default Component.extend({
     addMetric: function(element, extras) {
       var metric = Object.assign({}, element);
       metric.metric_id = metric.id;
-      if (metric.filter && metric.filter.length > 1 && !metric.user_defined) {
-        set(metric, "name", metric.name + " - " + metric.filter);
-      }
+
       if (metric.column && metric.column.length > 1) {
         set(metric, "name", metric.name + " - " + metric.column);
+      }else if (metric.filter && metric.filter.length > 1 && !metric.user_defined) {
+        set(metric, "name", metric.name + " - " + metric.filter);
       }
+
       if (extras.client && extras.client.length > 1) {
         set(metric, "name", extras.client + " - " + metric.name);
       }

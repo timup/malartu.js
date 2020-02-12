@@ -119,9 +119,12 @@ export default Component.extend({
         set(metric, "name", extras.client + " - " + metric.name);
       }
 
-      if (metric.filter && metric.filter.length > 1) {
+      if (metric.column && metric.column.length > 1) {
+        set(metric, "name", metric.name + " - " + metric.column);
+      }else if (metric.filter && metric.filter.length > 1 && !metric.user_defined) {
         set(metric, "name", metric.name + " - " + metric.filter);
       }
+
       if (this.editingMetric.function && this.editingMetric.function == "if") {
         if (this.stepField == "metric") {
           this.set("ifMetric", metric);
