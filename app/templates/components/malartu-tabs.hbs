@@ -1,12 +1,38 @@
 <div>
   <ul 
-    role="tablist"
-    class="Malartu-Tabs {{if fitted "Malartu-Tabs--fitted"}}"
+    role="tablist" 
+    class="Malartu-Tabs {{if fitted "Malartu-Tabs--fitted"}}" 
     onFocus={{action "handleFocus"}}
-    onBlur={{action "handleBlur"}}
-    onKeyDown={{action "handleKeyDown"}}
+    onBlur={{action "handleBlur"}} 
+    onKeyDown={{action "handleKeyDown"}} 
     onKeyUp={{action "handleKeyUp"}}
   >
-  
+
+    <li class="Malartu-Tabs__DisclosureTab {{if showDisclosure "Malartu-Tabs__DisclosureTab--visible"}}">
+      <MalartuPopover as |popover|>
+        <popover.activator>
+          <button
+            type="button"
+            class="Malartu-Tabs__DisclosureActivator"
+            aria-label="tabs disclosure"
+          >
+            <span class="Malartu-Tabs__DisclosureActivator-Title">
+              <MalartuIcon @source="horizontal-dots_minor" />
+            </span>
+          </button>
+        </popover.activator>
+
+        <popover.content>
+          <MalartuTabs::List 
+            @focusIndex={{hiddenTabs.indexOf(tabToFocus)}}
+            @disclosureTabs={{disclosureTabs}}
+            @onClick={{action "handleTabClick"}}
+            @onKeyPress={{action "handleKeyPress"}}
+          />
+        </popover.content>
+      </MalartuPopover>
+    </li>
   </ul>
+
+  <MalartuTabs::Panel />
 </div>

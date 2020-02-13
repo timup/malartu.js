@@ -42,8 +42,44 @@ export default Component.extend({
    */
   onSelect() {},
 
+  disclosureWidth: 0,
+
+  containerWidth: Infinity,
+
+  tabWidths: null,
+
+  visibleTabs: null,
+
+  hiddenTabs: null,
+
+  showDisclosure: true,
+
+  tabToFocus: -1,
+
   actions: {
-    
+    handleBlur(event) {
+
+    },
+
+    handleFocus(event) {
+
+    },
+
+    handleKeyDown(event) {
+
+    },
+
+    handleKeyPress(event) {
+
+    },
+
+    handleKeyUp(event) {
+
+    },
+
+    handleTabClick(event) {
+
+    }
   }
 
 });
