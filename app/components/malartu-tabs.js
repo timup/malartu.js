@@ -1,4 +1,5 @@
 import Component from '@ember/component';
+import { computed } from '@ember/object';
 
 export default Component.extend({
 
@@ -55,6 +56,11 @@ export default Component.extend({
   showDisclosure: true,
 
   tabToFocus: -1,
+
+  hiddenTabToFocus: computed("tabToFocus", function() {
+    let hiddenTabs = this.get("hiddenTabs") || [];
+    return hiddenTabs.indexOf(this.get("tabToFocus"));
+  }),
 
   actions: {
     handleBlur(event) {

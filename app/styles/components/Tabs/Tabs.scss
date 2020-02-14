@@ -38,7 +38,7 @@ $focus-state-box-shadow-color: rgba(92, 106, 196, 0.8);
   cursor: pointer;
 }
 
-.Malartu-Tabs-Panel{
+.Malartu-Tabs__Panel{
   display: block;
 
   &:focus {
@@ -46,7 +46,7 @@ $focus-state-box-shadow-color: rgba(92, 106, 196, 0.8);
   }
 }
 
-.Malartu-Tabs-Panel-hidden {
+.Malartu-Tabs__Panel-hidden {
   display: none;
 }
 
