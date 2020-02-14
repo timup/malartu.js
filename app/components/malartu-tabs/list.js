@@ -28,4 +28,10 @@ export default Component.extend({
    * @default no-op
    */
   onKeyPress() {},
+
+  actions: {
+    handleClick() {
+      
+    }
+  }
 });

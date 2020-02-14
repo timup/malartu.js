@@ -7,6 +7,18 @@
     onKeyDown={{action "handleKeyDown"}} 
     onKeyUp={{action "handleKeyUp"}}
   >
+    {{#each tabsToRender as |tab index|}}
+      <MalartuTabs::Tab 
+        @tab={{tab}}
+        @siblingTabHasFocus={{gt tabToFocus -1}}
+        @focused={{eq index tabToFocus}}
+        @selected={{eq index selected}}
+        @onClick={{action "handleTabClick"}}
+        @panelID={{or tab.panelID (concat tab.id "-panel")}}
+        @accessibilityLabel={{tab.accessibilityLabel}}
+        @url={{tab.url}}
+      />
+    {{/each}}
 
     <li class="Malartu-Tabs__DisclosureTab {{if showDisclosure "Malartu-Tabs__DisclosureTab--visible"}}">
       <MalartuPopover as |popover|>
@@ -34,5 +46,7 @@
     </li>
   </ul>
 
-  <MalartuTabs::Panel />
+  <MalartuTabs::Panel>
+    {{yield}}
+  </MalartuTabs::Panel>
 </div>

@@ -1,20 +1,20 @@
 {{#if url}}
-  {{#malartu-unstyled-link
-    url=url
-    class=linkClass
-    onClick=(action onClick)
-  }}
+  <MalartuUnstyledLink
+    @url={{url}}
+    @class={{linkClass}}
+    @onClick={{action "onClick"}}
+  >
     {{#if hasBlock}}
       {{yield}}
     {{else}}
       {{text}}
     {{/if}}
-  {{/malartu-unstyled-link}}
+  </MalartuUnstyledLink>
 {{else}}
   <button
     type="button"
     class={{linkClass}}
-    {{action (action onClick) bubbles=false}}
+    {{action (action "onClick") bubbles=false}}
   >
     {{#if hasBlock}}
       {{yield}}

@@ -1,26 +1,25 @@
-import Component from '@ember/component';
-import { computed } from '@ember/object';
+import Component from "@ember/component";
+import { computed } from "@ember/object";
 
 export default Component.extend({
-
   /**
-  * Index of selected tab
-  *
-  * @property selected
-  * @public
-  * @type {Number}
-  * @default: null
-  */
+   * Index of selected tab
+   *
+   * @property selected
+   * @public
+   * @type {Number}
+   * @default: null
+   */
   selected: null,
 
   /**
-  * List of tabs
-  *
-  * @property tabs
-  * @public
-  * @type {Array}
-  * @default: null
-  */
+   * List of tabs
+   *
+   * @property tabs
+   * @public
+   * @type {Array}
+   * @default: null
+   */
   tabs: null,
 
   /**
@@ -62,30 +61,91 @@ export default Component.extend({
     return hiddenTabs.indexOf(this.get("tabToFocus"));
   }),
 
+  tabsToRender: computed("visibleTabs", function(){
+    return this.get("visibleTabs").map(tabIndex => {
+      return this.get("tabs")[tabIndex];
+    })
+  }),
+
+  init() {
+    this._super(...arguments);
+    const { visibleTabs, hiddenTabs } = this.getVisibleAndHiddenTabIndices(
+      this.get("tabs") || [],
+      this.get("selected"),
+      this.get("disclosureWidth"),
+      this.get("tabWidths") || [],
+      this.get("containerWidth")
+    );
+    this.setProperties({ visibleTabs: visibleTabs, hiddenTabs: hiddenTabs });
+  },
+
   actions: {
-    handleBlur(event) {
+    handleBlur(event) {},
 
-    },
+    handleFocus(event) {},
 
-    handleFocus(event) {
+    handleKeyDown(event) {},
 
-    },
+    handleKeyPress(event) {},
 
-    handleKeyDown(event) {
+    handleKeyUp(event) {},
 
-    },
+    handleTabClick(id) {
+      const { tabs, onSelect } = this.getProperties("tabs", "onSelect");
+      const tab = tabs.find((aTab) => aTab.id === id);
 
-    handleKeyPress(event) {
+      if (tab == null) {
+        return;
+      }
 
-    },
-
-    handleKeyUp(event) {
-
-    },
-
-    handleTabClick(event) {
-
+      const selectedIndex = tabs.indexOf(tab);
+      onSelect(selectedIndex);
     }
-  }
+  },
 
+  getVisibleAndHiddenTabIndices(
+    tabs,
+    selected,
+    disclosureWidth,
+    tabWidths,
+    containerWidth
+  ) {
+    const sumTabWidths = tabWidths.reduce((sum, width) => sum + width, 0);
+    const arrayOfTabIndices = tabs.map((_, index) => {
+      return index;
+    });
+
+    const visibleTabs = [];
+    const hiddenTabs = [];
+
+    if (containerWidth > sumTabWidths) {
+      visibleTabs.push(...arrayOfTabIndices);
+    } else {
+      visibleTabs.push(selected);
+
+      let tabListWidth = tabWidths[selected];
+
+      arrayOfTabIndices.forEach(currentTabIndex => {
+        if (currentTabIndex !== selected) {
+          const currentTabWidth = tabWidths[currentTabIndex];
+
+          if (
+            tabListWidth + currentTabWidth >
+            containerWidth - disclosureWidth
+          ) {
+            hiddenTabs.push(currentTabIndex);
+            return;
+          }
+
+          visibleTabs.push(currentTabIndex);
+          tabListWidth += currentTabWidth;
+        }
+      });
+    }
+
+    return {
+      visibleTabs,
+      hiddenTabs
+    };
+  }
 });

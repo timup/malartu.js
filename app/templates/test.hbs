@@ -2,7 +2,24 @@
   <MalartuLayout as |layout|>
     <layout.section>
       <MalartuCard>
-        <MalartuTabs @tabs={{array (hash content="stuff") (hash content="things")}} />
+        <MalartuTabs 
+          @tabs={{array 
+            (hash 
+              id="stuff"
+              content="stuff"
+              panelID="stuff-content"
+            ) 
+            (hash 
+              id="things"
+              content="things"
+              panel="things-content"
+            )
+          }}
+          @selected={{selected}}
+          @onSelect={{action "handleTabSelect"}}
+        >
+          <h1>Stuff n Things</h1>
+        </MalartuTabs>
       </MalartuCard>
     </layout.section>
   </MalartuLayout>
