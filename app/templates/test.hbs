@@ -12,13 +12,31 @@
             (hash 
               id="things"
               content="things"
-              panel="things-content"
+              panelID="things-content"
+            )
+            (hash 
+              id="jabronis"
+              content="jabronis"
+              panelID="jabronis-content"
+            )
+            (hash 
+              id="doo-dads"
+              content="doo dads"
+              panelID="doo-dads-content"
             )
           }}
           @selected={{selected}}
           @onSelect={{action "handleTabSelect"}}
         >
-          <h1>Stuff n Things</h1>
+          {{#if (eq selected 0)}}
+            Stuff
+          {{else if (eq selected 1)}}
+            Things
+          {{else if (eq selected 2)}}
+            Jabronis
+          {{else if (eq selected 3)}}
+            Doo Dads
+          {{/if}}
         </MalartuTabs>
       </MalartuCard>
     </layout.section>
