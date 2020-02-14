@@ -46,6 +46,14 @@
     </li>
   </ul>
 
+  <MalartuTabs::TabMeasurer
+    @tabToFocus={{tabToFocus}}
+    @selected={{selected}}
+    @tabs={{tabs}}
+    @siblingTabHasFocus={{gt tabToFocus -1}}
+    @handleMeasurement={{action "handleMeasurement"}}
+  />
+
   <MalartuTabs::Panel>
     {{yield}}
   </MalartuTabs::Panel>

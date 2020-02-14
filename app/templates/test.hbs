@@ -1,7 +1,7 @@
 <MalartuPage>
   <MalartuLayout as |layout|>
     <layout.section>
-      <MalartuCard>
+      <MalartuCard as |card|>
         <MalartuTabs 
           @tabs={{array 
             (hash 
@@ -28,15 +28,18 @@
           @selected={{selected}}
           @onSelect={{action "handleTabSelect"}}
         >
-          {{#if (eq selected 0)}}
-            Stuff
-          {{else if (eq selected 1)}}
-            Things
-          {{else if (eq selected 2)}}
-            Jabronis
-          {{else if (eq selected 3)}}
-            Doo Dads
-          {{/if}}
+          <card.section>
+            {{#if (eq selected 0)}}
+              Stuff
+            {{else if (eq selected 1)}}
+              Things
+            {{else if (eq selected 2)}}
+              Jabronis
+            {{else if (eq selected 3)}}
+              Doo Dads
+            {{/if}}
+          </card.section>
+          
         </MalartuTabs>
       </MalartuCard>
     </layout.section>

@@ -90,6 +90,8 @@ export default Component.extend({
 
     handleKeyUp(event) {},
 
+    handleMeasurement(measurements) {},
+
     handleTabClick(id) {
       const { tabs, onSelect } = this.getProperties("tabs", "onSelect");
       const tab = tabs.find((aTab) => aTab.id === id);
