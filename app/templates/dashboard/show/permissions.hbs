@@ -52,6 +52,15 @@
     {{/malartu-stack}}
   {{/modal.section}}
 
+  {{#if (gt pendingInvites.value.length 0)}}
+    {{malartu-resource-list
+      items=pendingInvites.value
+      itemComponent=(component
+        "malartu-resource-list/items/invite"
+      )
+    }}
+  {{/if}}
+
   {{malartu-resource-list
     resourceName=(hash
       singular="user"

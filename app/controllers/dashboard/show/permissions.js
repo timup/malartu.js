@@ -50,6 +50,21 @@ export default Controller.extend({
     return users;
   }),
 
+  pendingInvites: computed("model.dashboard.dashboard.value.id", function() {
+    if(this.model.dashboard.dashboard && this.model.dashboard.dashboard.value && this.model.dashboard.dashboard.value.id) {
+      return this.pendingInvitesTask.perform(this.model.dashboard.dashboard.value.id);
+    }else{
+      return [];
+    }
+  }),
+  pendingInvitesTask: task(function*(id) {
+    return yield this.get("ajax").request("/i2/invites?only=dashboard&dashboard_id="+id).then((response) => {
+      return response.invites;
+    }, ()=> {
+      return [];
+    });
+  }),
+
   actions: {
     addUser() {
       let user = this.filteredUsers[0];
@@ -85,8 +100,9 @@ export default Controller.extend({
         ]
       };
 
-      this.get("ajax").post("/i2/invites", {invite: data}).then(() => {
+      this.get("ajax").post("/i2/invites", {invite: data}).then((r) => {
         this.toast.toast({message: "We sent your invite to "+email});
+        this.pendingInvites.value.unshiftObject(r.invite)
       }, (e)=> {
         this.toast.toast({response: e});
       });
