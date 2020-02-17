@@ -5,7 +5,7 @@ import { later } from "@ember/runloop";
 
 import html2pdf from "html2pdf.js";
 import moment from "moment";
-import Trianglify from "trianglify";
+// import Trianglify from "trianglify";
 
 const pdfDownload = "/assets/images/download.svg";
 const pdfPageHeight = 1632;
@@ -127,20 +127,21 @@ export default Component.extend({
   }),
 
   coverPageArt: computed("theme", function() {
-    return Trianglify({
-      width: 200,
-      height: 1545,
-      x_colors: [
-        this.theme.primary,
-        this.theme.secondary,
-        ...(this.theme.tertiary ? [this.theme.tertiary] : [])
-      ],
-      y_colors: [
-        this.theme.primary,
-        this.theme.secondary,
-        ...(this.theme.tertiary ? [this.theme.tertiary] : [])
-      ]
-    }).png();
+    // return Trianglify({
+    //   width: 200,
+    //   height: 1545,
+    //   x_colors: [
+    //     this.theme.primary,
+    //     this.theme.secondary,
+    //     ...(this.theme.tertiary ? [this.theme.tertiary] : [])
+    //   ],
+    //   y_colors: [
+    //     this.theme.primary,
+    //     this.theme.secondary,
+    //     ...(this.theme.tertiary ? [this.theme.tertiary] : [])
+    //   ]
+    // }).png();
+    return null;
   }),
 
   coverPageArtStyle: computed("coverPageArt", "theme", function() {
