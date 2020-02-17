@@ -5,8 +5,8 @@ import { later } from "@ember/runloop";
 
 import html2pdf from "html2pdf.js";
 import moment from "moment";
-import Trianglify from "trianglify";
 
+const coverPageArt = "/assets/images/trianglify.png";
 const pdfDownload = "/assets/images/download.svg";
 const pdfPageHeight = 1632;
 const pdfPageWidth = 2112;
@@ -126,22 +126,7 @@ export default Component.extend({
     return image;
   }),
 
-  coverPageArt: computed("theme", function() {
-    return Trianglify({
-      width: 200,
-      height: 1545,
-      x_colors: [
-        this.theme.primary,
-        this.theme.secondary,
-        ...(this.theme.tertiary ? [this.theme.tertiary] : [])
-      ],
-      y_colors: [
-        this.theme.primary,
-        this.theme.secondary,
-        ...(this.theme.tertiary ? [this.theme.tertiary] : [])
-      ]
-    }).png();
-  }),
+  coverPageArt,
 
   coverPageArtStyle: computed("coverPageArt", "theme", function() {
     return Ember.String.htmlSafe(`

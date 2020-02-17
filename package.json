@@ -91,7 +91,6 @@
     "moment": "^2.24.0",
     "shepherd.js": "^5.0.1",
     "sortablejs": "^1.10.0-rc3",
-    "trianglify": "^2.0.0",
     "uuid": "^3.3.3"
   }
 }
