@@ -140,3 +140,9 @@ $focus-state-box-shadow-color: rgba(92, 106, 196, 0.8);
     }
   }
 }
+
+.Malartu-Tabs__TabMeasurer {
+  display: flex;
+  visibility: hidden;
+  height: 0;
+}

@@ -90,7 +90,35 @@ export default Component.extend({
 
     handleKeyUp(event) {},
 
-    handleMeasurement(measurements) {},
+    handleMeasurement(measurements) {
+      const {tabs, tabToFocus, selected} = this.getProperties(
+        "tabs",
+        "tabToFocus",
+        "selected"
+      );
+      const {
+        hiddenTabWidths: tabWidths,
+        containerWidth,
+        disclosureWidth,
+      } = measurements;
+
+      const {visibleTabs, hiddenTabs} = this.getVisibleAndHiddenTabIndices(
+        tabs,
+        selected,
+        disclosureWidth,
+        tabWidths,
+        containerWidth,
+      );
+
+      this.setProperties({
+        tabToFocus: tabToFocus === -1 ? -1 : selected,
+        visibleTabs: visibleTabs,
+        hiddenTabs: hiddenTabs,
+        disclosureWidth: disclosureWidth,
+        containerWidth: containerWidth,
+        tabWidths: tabWidths
+      });
+    },
 
     handleTabClick(id) {
       const { tabs, onSelect } = this.getProperties("tabs", "onSelect");

@@ -1,23 +1,33 @@
-import Component from '@ember/component';
-import ResizeAware from 'ember-resize/mixins/resize-aware';
+import Component from "@ember/component";
+import ResizeAware from "ember-resize/mixins/resize-aware";
 
 export default Component.extend(ResizeAware, {
-  classNames: ["Malartu-Tabs", "Malartu-Tabs__Measurer"],
+  // uses ember-ref-modifier to ref template node
+  containerNode: null,
 
   debouncedDidResize(width, height, event) {
-    console.log(`Debounced Resize! ${width}x${height}`);
-    this.setMeasurements()
+    this.setMeasurements();
   },
 
   setMeasurements() {
-    let measurements = {
-      containerWidth: null,
-      disclosureWidth: null,
-      hiddenTabWidths: [],
+    let containerNode = this.get("containerNode");
+
+    if (!containerNode) {
+      return;
     }
 
-    
+    const containerWidth = containerNode.offsetWidth;
+    const hiddenTabNodes = containerNode.children;
+    const hiddenTabNodesArray = Array.from(hiddenTabNodes);
+    const hiddenTabWidths = hiddenTabNodesArray.map(node => {
+      return node.getBoundingClientRect().width;
+    });
+    const disclosureWidth = hiddenTabWidths.pop();
 
-    this.handleMeasurement(measurements);
+    this.handleMeasurement({
+      containerWidth,
+      disclosureWidth,
+      hiddenTabWidths
+    });
   }
 });
