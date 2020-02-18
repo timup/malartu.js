@@ -1,7 +1,13 @@
-{{#each disclosureTabs as |tab index|}}
-  <MalartuTabs::Item 
-    @tab={{tab}} 
-    @focused={{eq focusIndex index}} 
-    @onClick={{action "handleClick"}} 
-  />
-{{/each}}
+<ul
+  class="Malartu-Tabs__List"
+  onKeyDown={{handleKeyDown}}
+  onKeyUp={{action "handleKeyPress"}}
+>
+  {{#each disclosureTabs as |tab index|}}
+    <MalartuTabs::Item 
+      @tab={{tab}} 
+      @focused={{eq focusIndex index}} 
+      @onClick={{action "handleClick" tab.id}} 
+    />
+  {{/each}}
+</ul>

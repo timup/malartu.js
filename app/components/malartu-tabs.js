@@ -72,9 +72,11 @@ export default Component.extend({
   }),
 
   tabsToRender: computed("visibleTabs", function() {
-    return this.get("visibleTabs").map(tabIndex => {
-      return this.get("tabs")[tabIndex];
-    });
+    return this.get("visibleTabs")
+      .sort((tabA, tabB) => tabA - tabB)
+      .map(tabIndex => {
+        return this.get("tabs")[tabIndex];
+      });
   }),
 
   init() {
@@ -118,8 +120,6 @@ export default Component.extend({
 
       // If we are explicitly focusing a non-selected tab, this focuses it
       const target = event.target;
-
-      console.log("handling focus");
 
       if (
         target.classList.contains("Malartu-Tabs__Tab") ||
@@ -198,8 +198,6 @@ export default Component.extend({
         }
       }
 
-      console.log("tab to focus:", tabsArrayInOrder[newFocus]);
-
       this.set("tabToFocus", tabsArrayInOrder[newFocus]);
     },
 
@@ -242,6 +240,7 @@ export default Component.extend({
       }
 
       const selectedIndex = tabs.indexOf(tab);
+      this.set("tabToFocus", selectedIndex);
       onSelect(selectedIndex);
     }
   },

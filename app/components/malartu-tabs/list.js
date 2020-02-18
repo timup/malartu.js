@@ -30,8 +30,26 @@ export default Component.extend({
   onKeyPress() {},
 
   actions: {
-    handleClick() {
-      
+    handleClick(tabID) {
+      this.onClick(tabID);
+    },
+
+    handleKeyPress(event) {
+      this.onKeyPress(event)
+    }
+  },
+
+  handleKeyDown(event) {
+    const {key} = event;
+
+    if (
+      key === 'ArrowUp' ||
+      key === 'ArrowDown' ||
+      key === 'ArrowLeft' ||
+      key === 'ArrowRight'
+    ) {
+      event.preventDefault();
+      event.stopPropagation();
     }
   }
 });

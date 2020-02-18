@@ -11,9 +11,9 @@ export default Component.extend({
 
   url: null,
 
-  actions: {
-    onClick() {},
+  onClick() {},
 
+  actions: {
     setFocusedNode(node) {
       this.set("focusedNode", node);
       const { focusedNode, focused } = this.getProperties(

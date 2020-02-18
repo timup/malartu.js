@@ -2,7 +2,7 @@
   <MalartuUnstyledLink
     @url={{url}}
     @class={{linkClass}}
-    @onClick={{action "onClick"}}
+    @onClick={{onClick}}
     {{did-insert (action "setFocusedNode")}}
     {{did-update (action "setFocusedNode")}}
   >
@@ -16,7 +16,7 @@
   <button
     type="button"
     class={{linkClass}}
-    {{action (action "onClick") bubbles=false}}
+    {{action onClick bubbles=false}}
     {{did-insert (action "setFocusedNode")}}
     {{did-update (action "setFocusedNode")}}
   >
