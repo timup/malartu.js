@@ -3,9 +3,18 @@ import ResizeAware from "ember-resize/mixins/resize-aware";
 
 export default Component.extend(ResizeAware, {
   // uses ember-ref-modifier to ref template node
-  containerNode: null,
+  // containerNode: null,
 
-  debouncedDidResize(width, height, event) {
+  didInsertElement() {
+    this._super(...arguments);
+    this.set(
+      "containerNode",
+      this.element.querySelector("#containerNode-" + this.get("elementId"))
+    );
+    this.setMeasurements();
+  },
+
+  didResize(width, height, event) {
     this.setMeasurements();
   },
 

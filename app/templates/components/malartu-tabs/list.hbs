@@ -1,3 +1,7 @@
 {{#each disclosureTabs as |tab index|}}
-  <MalartuTabs::Item @tab={{tab}} @focused={{eq focusIndex index}} @onClick={{action "handleClick"}} />
+  <MalartuTabs::Item 
+    @tab={{tab}} 
+    @focused={{eq focusIndex index}} 
+    @onClick={{action "handleClick"}} 
+  />
 {{/each}}

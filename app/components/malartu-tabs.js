@@ -52,19 +52,29 @@ export default Component.extend({
 
   hiddenTabs: null,
 
-  showDisclosure: true,
+  showDisclosure: false,
 
   tabToFocus: -1,
+
+  disclosureActivatorVisible: computed("visibleTabs", "tabs", function() {
+    return this.get("visibleTabs").length < this.get("tabs").length;
+  }),
+
+  disclosureTabs: computed("hiddenTabs", function() {
+    return this.get("hiddenTabs").map(tabIndex => {
+      return this.get("tabs")[tabIndex];
+    });
+  }),
 
   hiddenTabToFocus: computed("tabToFocus", function() {
     let hiddenTabs = this.get("hiddenTabs") || [];
     return hiddenTabs.indexOf(this.get("tabToFocus"));
   }),
 
-  tabsToRender: computed("visibleTabs", function(){
+  tabsToRender: computed("visibleTabs", function() {
     return this.get("visibleTabs").map(tabIndex => {
       return this.get("tabs")[tabIndex];
-    })
+    });
   }),
 
   init() {
@@ -80,18 +90,121 @@ export default Component.extend({
   },
 
   actions: {
-    handleBlur(event) {},
+    handleBlur(event) {
+      console.log("handling blur");
+      // If we blur and the target is not another tab, forget the focus position
+      if (event.relatedTarget == null) {
+        this.set("tabToFocus", -1);
+        return;
+      }
 
-    handleFocus(event) {},
+      const target = event.relatedTarget;
 
-    handleKeyDown(event) {},
+      // If we are going to anywhere other than another tab, lose the last focused tab
+      if (
+        !target.classList.contains("Malartu-Tabs__Tab") &&
+        !target.classList.contains("Malartu-Tabs__Item")
+      ) {
+        this.set("tabToFocus", -1);
+      }
+    },
 
-    handleKeyPress(event) {},
+    handleClose() {
+      this.set("showDisclosure", false);
+    },
 
-    handleKeyUp(event) {},
+    handleFocus(event) {
+      const { selected, tabs } = this.getProperties("selected", "tabs");
+
+      // If we are explicitly focusing a non-selected tab, this focuses it
+      const target = event.target;
+
+      console.log("handling focus");
+
+      if (
+        target.classList.contains("Malartu-Tabs__Tab") ||
+        target.classList.contains("Malartu-Tabs__Item")
+      ) {
+        let tabToFocus = -1;
+
+        tabs.every((tab, index) => {
+          if (tab.id === target.id) {
+            tabToFocus = index;
+            return false;
+          }
+
+          return true;
+        });
+
+        this.set("tabToFocus", tabToFocus);
+        return;
+      }
+
+      if (target.classList.contains("Malartu-Tabs__DisclosureActivator")) {
+        return;
+      }
+
+      // If we are coming in from somewhere other than another tab, focus the
+      // selected tab, and the focus (click) is not on the disclosure activator,
+      // focus the selected tab
+      if (!event.relatedTarget) {
+        this.set("tabToFocus", selected);
+        return;
+      }
+
+      const relatedTarget = event.relatedTarget;
+
+      if (
+        !relatedTarget.classList.contains("Malartu-Tabs__Tab") &&
+        !relatedTarget.classList.contains("Malartu-Tabs__Item") &&
+        !relatedTarget.classList.contains("Malartu-Tabs__DisclosureActivator")
+      ) {
+        this.set("tabToFocus", selected);
+      }
+    },
+
+    handleKeyPress(event) {
+      const {
+        tabToFocus,
+        visibleTabs,
+        hiddenTabs,
+        showDisclosure
+      } = this.getProperties(
+        "tabToFocus",
+        "visibleTabs",
+        "hiddenTabs",
+        "showDisclosure"
+      );
+      const key = event.key;
+      const tabsArrayInOrder = showDisclosure
+        ? visibleTabs.concat(hiddenTabs)
+        : [...visibleTabs];
+
+      let newFocus = tabsArrayInOrder.indexOf(tabToFocus);
+
+      if (key === "ArrowRight" || key === "ArrowDown") {
+        newFocus += 1;
+
+        if (newFocus === tabsArrayInOrder.length) {
+          newFocus = 0;
+        }
+      }
+
+      if (key === "ArrowLeft" || key === "ArrowUp") {
+        if (newFocus === -1 || newFocus === 0) {
+          newFocus = tabsArrayInOrder.length - 1;
+        } else {
+          newFocus -= 1;
+        }
+      }
+
+      console.log("tab to focus:", tabsArrayInOrder[newFocus]);
+
+      this.set("tabToFocus", tabsArrayInOrder[newFocus]);
+    },
 
     handleMeasurement(measurements) {
-      const {tabs, tabToFocus, selected} = this.getProperties(
+      const { tabs, tabToFocus, selected } = this.getProperties(
         "tabs",
         "tabToFocus",
         "selected"
@@ -99,15 +212,15 @@ export default Component.extend({
       const {
         hiddenTabWidths: tabWidths,
         containerWidth,
-        disclosureWidth,
+        disclosureWidth
       } = measurements;
 
-      const {visibleTabs, hiddenTabs} = this.getVisibleAndHiddenTabIndices(
+      const { visibleTabs, hiddenTabs } = this.getVisibleAndHiddenTabIndices(
         tabs,
         selected,
         disclosureWidth,
         tabWidths,
-        containerWidth,
+        containerWidth
       );
 
       this.setProperties({
@@ -122,7 +235,7 @@ export default Component.extend({
 
     handleTabClick(id) {
       const { tabs, onSelect } = this.getProperties("tabs", "onSelect");
-      const tab = tabs.find((aTab) => aTab.id === id);
+      const tab = tabs.find(aTab => aTab.id === id);
 
       if (tab == null) {
         return;
@@ -177,5 +290,19 @@ export default Component.extend({
       visibleTabs,
       hiddenTabs
     };
+  },
+
+  handleKeyDown(event) {
+    const { key } = event;
+
+    if (
+      key === "ArrowUp" ||
+      key === "ArrowDown" ||
+      key === "ArrowLeft" ||
+      key === "ArrowRight"
+    ) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
   }
 });

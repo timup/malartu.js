@@ -12,6 +12,29 @@ $focus-state-box-shadow-color: rgba(92, 106, 196, 0.8);
   list-style: none;
 }
 
+.Malartu-Tabs--fitted {
+  flex-wrap: nowrap;
+
+  .Malartu-Tabs__TabContainer {
+    flex: 1 1 100%;
+  }
+
+  .Malartu-Tabs__Tab {
+    padding: 0;
+  }
+
+  .Malartu-Tabs__Title {
+    width: 100%;
+    padding: spacing(tight) spacing();
+  }
+}
+
+.Malartu-Tabs--fillSpace {
+  .Malartu-Tabs__TabContainer {
+    flex: 1 1 auto;
+  }
+}
+
 .Malartu-Tabs__TabContainer {
   display: flex;
   margin: 0;
@@ -41,10 +64,10 @@ $focus-state-box-shadow-color: rgba(92, 106, 196, 0.8);
     .Malartu-Tabs__Title {
       @include text-emphasis-normal;
       text-decoration: none;
-      border-bottom: border-width(thicker) solid color('sky');
+      border-bottom: border-width(thicker) solid color("sky");
 
       @media (-ms-high-contrast: active) {
-        border-bottom-color: ms-high-contrast-color('selected-text-background');
+        border-bottom-color: ms-high-contrast-color("selected-text-background");
       }
     }
   }
@@ -53,9 +76,9 @@ $focus-state-box-shadow-color: rgba(92, 106, 196, 0.8);
     box-shadow: inset 0 0 2px 0 $focus-state-box-shadow-color,
       0 0 2px 0 $focus-state-box-shadow-color;
 
-    .Malartu-Tabs__Title  {
+    .Malartu-Tabs__Title {
       @include text-emphasis-normal;
-      border-bottom: border-width(thicker) solid color('indigo', 'light');
+      border-bottom: border-width(thicker) solid color("indigo", "light");
     }
   }
 }
@@ -64,11 +87,11 @@ $focus-state-box-shadow-color: rgba(92, 106, 196, 0.8);
   @include text-emphasis-normal;
 
   .Malartu-Tabs__Title {
-    border-bottom: border-width(thicker) solid color('indigo');
+    border-bottom: border-width(thicker) solid color("indigo");
 
     @media (-ms-high-contrast: active) {
-      background: ms-high-contrast-color('selected-text-background');
-      border-bottom-color: ms-high-contrast-color('selected-text-background');
+      background: ms-high-contrast-color("selected-text-background");
+      border-bottom-color: ms-high-contrast-color("selected-text-background");
     }
   }
 }
@@ -80,7 +103,7 @@ $focus-state-box-shadow-color: rgba(92, 106, 196, 0.8);
   min-width: $item-min-width;
 }
 
-.Malartu-Tabs__Panel{
+.Malartu-Tabs__Panel {
   display: block;
 
   &:focus {
@@ -92,6 +115,77 @@ $focus-state-box-shadow-color: rgba(92, 106, 196, 0.8);
   display: none;
 }
 
+.Malartu-Tabs__List {
+  list-style: none;
+  margin: 0;
+  padding: spacing(tight) 0;
+}
+
+.Malartu-Tabs__Item {
+  @include unstyled-link;
+  @include unstyled-button;
+  display: block;
+  width: 100%;
+  min-height: $item-min-height;
+  padding: $item-vertical-padding spacing();
+  text-align: left;
+  cursor: pointer;
+
+  &:active {
+    background-image: linear-gradient(
+      rgba(179, 188, 245, 0.1),
+      rgba(179, 188, 245, 0.1)
+    );
+
+    &:hover {
+      background-image: linear-gradient(
+          rgba(179, 188, 245, 0.1),
+          rgba(179, 188, 245, 0.1)
+        ),
+        linear-gradient(rgba(223, 227, 232, 0.3), rgba(223, 227, 232, 0.3));
+
+      // stylelint-disable-next-line selector-max-specificity
+      &:focus {
+        box-shadow: inset 0.2rem 0 0 color("indigo");
+        background-image: linear-gradient(
+            rgba(179, 188, 245, 0.1),
+            rgba(179, 188, 245, 0.1)
+          ),
+          linear-gradient(rgba(223, 227, 232, 0.3), rgba(223, 227, 232, 0.3)),
+          linear-gradient(rgba(223, 227, 232, 0.3), rgba(223, 227, 232, 0.3));
+      }
+    }
+  }
+
+  &:hover {
+    background-image: linear-gradient(
+      rgba(223, 227, 232, 0.3),
+      rgba(223, 227, 232, 0.3)
+    );
+
+    &:focus {
+      box-shadow: inset 0.2rem 0 0 color("indigo");
+      background-image: linear-gradient(
+          rgba(223, 227, 232, 0.3),
+          rgba(223, 227, 232, 0.3)
+        ),
+        linear-gradient(rgba(223, 227, 232, 0.3), rgba(223, 227, 232, 0.3));
+    }
+  }
+
+  &:focus {
+    box-shadow: inset 0.2rem 0 0 color("indigo");
+    background-image: linear-gradient(
+      rgba(223, 227, 232, 0.3),
+      rgba(223, 227, 232, 0.3)
+    );
+  }
+
+  &::-moz-focus-inner {
+    border: none;
+  }
+}
+
 .Malartu-Tabs__DisclosureTab {
   display: none;
 }
@@ -101,7 +195,7 @@ $focus-state-box-shadow-color: rgba(92, 106, 196, 0.8);
 }
 
 .Malartu-Tabs__DisclosureActivator {
-  @include recolor-icon(color('ink', 'lighter'));
+  @include recolor-icon(color("ink", "lighter"));
   position: relative;
   display: block;
   justify-content: center;
@@ -116,17 +210,17 @@ $focus-state-box-shadow-color: rgba(92, 106, 196, 0.8);
 
   &:hover {
     .Malartu-Tabs__DisclosureActivator-Title {
-      @include recolor-icon(color('ink'));
-      border-bottom: border-width(thicker) solid color('sky');
+      @include recolor-icon(color("ink"));
+      border-bottom: border-width(thicker) solid color("sky");
 
       @media (-ms-high-contrast: active) {
-        @include recolor-icon(color('black'));
+        @include recolor-icon(color("black"));
         background-image: linear-gradient(
             rgba(179, 188, 245, 0.1),
             rgba(179, 188, 245, 0.1)
           ),
           linear-gradient(rgba(223, 227, 232, 0.3), rgba(223, 227, 232, 0.3));
-        border-bottom-color: ms-high-contrast-color('selected-text-background');
+        border-bottom-color: ms-high-contrast-color("selected-text-background");
       }
     }
   }
@@ -136,7 +230,7 @@ $focus-state-box-shadow-color: rgba(92, 106, 196, 0.8);
       0 0 2px 0 $focus-state-box-shadow-color;
 
     .Malartu-Tabs__DisclosureActivator-Title {
-      border-bottom: border-width(thicker) solid color('indigo', 'light');
+      border-bottom: border-width(thicker) solid color("indigo", "light");
     }
   }
 }

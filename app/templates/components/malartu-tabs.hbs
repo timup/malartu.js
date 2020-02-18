@@ -1,14 +1,16 @@
 <div>
   <ul 
     role="tablist" 
-    class="Malartu-Tabs {{if fitted "Malartu-Tabs--fitted"}}" 
+    class="Malartu-Tabs {{if fitted "Malartu-Tabs--fitted"}} {{if disclosureActivatorVisible "Malartu-Tabs--fillSpace"}}" 
     onFocus={{action "handleFocus"}}
     onBlur={{action "handleBlur"}} 
-    onKeyDown={{action "handleKeyDown"}} 
-    onKeyUp={{action "handleKeyUp"}}
+    onKeyDown={{handleKeyDown}} 
+    onKeyUp={{action "handleKeyPress"}}
   >
     {{#each tabsToRender as |tab index|}}
       <MalartuTabs::Tab 
+        @key={{concat index "-" tab.id}}
+        @id={{tab.id}}
         @tab={{tab}}
         @siblingTabHasFocus={{gt tabToFocus -1}}
         @focused={{eq index tabToFocus}}
@@ -17,11 +19,16 @@
         @panelID={{or tab.panelID (concat tab.id "-panel")}}
         @accessibilityLabel={{tab.accessibilityLabel}}
         @url={{tab.url}}
-      />
+      >
+        {{tab.content}}
+      </MalartuTabs::Tab>
     {{/each}}
 
-    <li class="Malartu-Tabs__DisclosureTab {{if showDisclosure "Malartu-Tabs__DisclosureTab--visible"}}">
-      <MalartuPopover as |popover|>
+    <li class="Malartu-Tabs__DisclosureTab {{if disclosureActivatorVisible "Malartu-Tabs__DisclosureTab--visible"}}">
+      <MalartuPopover
+        @onClose={{action "handleClose"}} 
+        as |popover|
+      >
         <popover.activator>
           <button
             type="button"
