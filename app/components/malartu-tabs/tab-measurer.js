@@ -2,11 +2,11 @@ import Component from "@ember/component";
 import ResizeAware from "ember-resize/mixins/resize-aware";
 
 export default Component.extend(ResizeAware, {
-  // uses ember-ref-modifier to ref template node
-  // containerNode: null,
 
   didInsertElement() {
     this._super(...arguments);
+
+    // this replicates react ref behavior... sort of
     this.set(
       "containerNode",
       this.element.querySelector("#containerNode-" + this.get("elementId"))

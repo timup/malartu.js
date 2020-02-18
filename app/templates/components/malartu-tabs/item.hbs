@@ -3,11 +3,13 @@
     @url={{url}}
     @class={{linkClass}}
     @onClick={{action "onClick"}}
+    {{did-insert (action "setFocusedNode")}}
+    {{did-update (action "setFocusedNode")}}
   >
     {{#if hasBlock}}
       {{yield}}
     {{else}}
-      {{text}}
+      {{tab.content}}
     {{/if}}
   </MalartuUnstyledLink>
 {{else}}
@@ -15,11 +17,13 @@
     type="button"
     class={{linkClass}}
     {{action (action "onClick") bubbles=false}}
+    {{did-insert (action "setFocusedNode")}}
+    {{did-update (action "setFocusedNode")}}
   >
     {{#if hasBlock}}
       {{yield}}
     {{else}}
-      {{text}}
+      {{tab.content}}
     {{/if}}
   </button>
 {{/if}}
