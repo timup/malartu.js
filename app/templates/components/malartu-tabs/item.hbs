@@ -1,0 +1,29 @@
+{{#if url}}
+  <MalartuUnstyledLink
+    @url={{url}}
+    @class={{linkClass}}
+    @onClick={{onClick}}
+    {{did-insert (action "setFocusedNode")}}
+    {{did-update (action "setFocusedNode")}}
+  >
+    {{#if hasBlock}}
+      {{yield}}
+    {{else}}
+      {{tab.content}}
+    {{/if}}
+  </MalartuUnstyledLink>
+{{else}}
+  <button
+    type="button"
+    class={{linkClass}}
+    {{action onClick bubbles=false}}
+    {{did-insert (action "setFocusedNode")}}
+    {{did-update (action "setFocusedNode")}}
+  >
+    {{#if hasBlock}}
+      {{yield}}
+    {{else}}
+      {{tab.content}}
+    {{/if}}
+  </button>
+{{/if}}

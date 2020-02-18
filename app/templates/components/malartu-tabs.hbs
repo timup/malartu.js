@@ -1,0 +1,67 @@
+<div>
+  <ul 
+    role="tablist" 
+    class="Malartu-Tabs {{if fitted "Malartu-Tabs--fitted"}} {{if disclosureActivatorVisible "Malartu-Tabs--fillSpace"}}" 
+    onFocus={{action "handleFocus"}}
+    onBlur={{action "handleBlur"}} 
+    onKeyDown={{handleKeyDown}} 
+    onKeyUp={{action "handleKeyPress"}}
+  >
+    {{#each tabsToRender as |tab index|}}
+      <MalartuTabs::Tab 
+        @key={{concat index "-" tab.id}}
+        @id={{tab.id}}
+        @tab={{tab}}
+        @siblingTabHasFocus={{gt tabToFocus -1}}
+        @focused={{eq index tabToFocus}}
+        @selected={{eq index selected}}
+        @onClick={{action "handleTabClick"}}
+        @panelID={{or tab.panelID (concat tab.id "-panel")}}
+        @accessibilityLabel={{tab.accessibilityLabel}}
+        @url={{tab.url}}
+      >
+        {{tab.content}}
+      </MalartuTabs::Tab>
+    {{/each}}
+
+    <li class="Malartu-Tabs__DisclosureTab {{if disclosureActivatorVisible "Malartu-Tabs__DisclosureTab--visible"}}">
+      <MalartuPopover
+        @onClose={{action "handleClose"}} 
+        as |popover|
+      >
+        <popover.activator>
+          <button
+            type="button"
+            class="Malartu-Tabs__DisclosureActivator"
+            aria-label="tabs disclosure"
+          >
+            <span class="Malartu-Tabs__DisclosureActivator-Title">
+              <MalartuIcon @source="horizontal-dots_minor" />
+            </span>
+          </button>
+        </popover.activator>
+
+        <popover.content>
+          <MalartuTabs::List 
+            @focusIndex={{hiddenTabToFocus}}
+            @disclosureTabs={{disclosureTabs}}
+            @onClick={{action "handleTabClick"}}
+            @onKeyPress={{action "handleKeyPress"}}
+          />
+        </popover.content>
+      </MalartuPopover>
+    </li>
+  </ul>
+
+  <MalartuTabs::TabMeasurer
+    @tabToFocus={{tabToFocus}}
+    @selected={{selected}}
+    @tabs={{tabs}}
+    @siblingTabHasFocus={{gt tabToFocus -1}}
+    @handleMeasurement={{action "handleMeasurement"}}
+  />
+
+  <MalartuTabs::Panel>
+    {{yield}}
+  </MalartuTabs::Panel>
+</div>

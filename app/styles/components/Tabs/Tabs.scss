@@ -1,0 +1,242 @@
+$item-min-height: rem(16px);
+$item-min-width: rem(50px);
+$item-vertical-padding: $item-min-height / 2;
+$focus-state-box-shadow-color: rgba(92, 106, 196, 0.8);
+
+.Malartu-Tabs {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  border-bottom: border();
+  list-style: none;
+}
+
+.Malartu-Tabs--fitted {
+  flex-wrap: nowrap;
+
+  .Malartu-Tabs__TabContainer {
+    flex: 1 1 100%;
+  }
+
+  .Malartu-Tabs__Tab {
+    padding: 0;
+  }
+
+  .Malartu-Tabs__Title {
+    width: 100%;
+    padding: spacing(tight) spacing();
+  }
+}
+
+.Malartu-Tabs--fillSpace {
+  .Malartu-Tabs__TabContainer {
+    flex: 1 1 auto;
+  }
+}
+
+.Malartu-Tabs__TabContainer {
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+.Malartu-Tabs__Tab {
+  @include unstyled-link;
+  @include unstyled-button;
+  @include text-style-body;
+  @include text-emphasis-subdued;
+
+  position: relative;
+  justify-content: center;
+  width: 100%;
+  min-width: 100%; // IE11 fix for overflowing flex items from parent container
+  margin-top: 1px;
+  margin-bottom: -1px;
+  padding: 0 spacing();
+  outline: none;
+  text-align: center;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    .Malartu-Tabs__Title {
+      @include text-emphasis-normal;
+      text-decoration: none;
+      border-bottom: border-width(thicker) solid color("sky");
+
+      @media (-ms-high-contrast: active) {
+        border-bottom-color: ms-high-contrast-color("selected-text-background");
+      }
+    }
+  }
+
+  &:focus {
+    box-shadow: inset 0 0 2px 0 $focus-state-box-shadow-color,
+      0 0 2px 0 $focus-state-box-shadow-color;
+
+    .Malartu-Tabs__Title {
+      @include text-emphasis-normal;
+      border-bottom: border-width(thicker) solid color("indigo", "light");
+    }
+  }
+}
+
+.Malartu-Tabs__Tab--selected {
+  @include text-emphasis-normal;
+
+  .Malartu-Tabs__Title {
+    border-bottom: border-width(thicker) solid color("indigo");
+
+    @media (-ms-high-contrast: active) {
+      background: ms-high-contrast-color("selected-text-background");
+      border-bottom-color: ms-high-contrast-color("selected-text-background");
+    }
+  }
+}
+
+.Malartu-Tabs__Title {
+  display: block;
+  padding: spacing() 0 (spacing() - border-width(thicker)) 0;
+  border-bottom: border-width(thicker) solid transparent;
+  min-width: $item-min-width;
+}
+
+.Malartu-Tabs__Panel {
+  display: block;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.Malartu-Tabs__Panel-hidden {
+  display: none;
+}
+
+.Malartu-Tabs__List {
+  list-style: none;
+  margin: 0;
+  padding: spacing(tight) 0;
+}
+
+.Malartu-Tabs__Item {
+  @include unstyled-link;
+  @include unstyled-button;
+  display: block;
+  width: 100%;
+  min-height: $item-min-height;
+  padding: $item-vertical-padding spacing();
+  text-align: left;
+  cursor: pointer;
+
+  &:active {
+    background-image: linear-gradient(
+      rgba(179, 188, 245, 0.1),
+      rgba(179, 188, 245, 0.1)
+    );
+
+    &:hover {
+      background-image: linear-gradient(
+          rgba(179, 188, 245, 0.1),
+          rgba(179, 188, 245, 0.1)
+        ),
+        linear-gradient(rgba(223, 227, 232, 0.3), rgba(223, 227, 232, 0.3));
+
+      // stylelint-disable-next-line selector-max-specificity
+      &:focus {
+        box-shadow: inset 0.2rem 0 0 color("indigo");
+        background-image: linear-gradient(
+            rgba(179, 188, 245, 0.1),
+            rgba(179, 188, 245, 0.1)
+          ),
+          linear-gradient(rgba(223, 227, 232, 0.3), rgba(223, 227, 232, 0.3)),
+          linear-gradient(rgba(223, 227, 232, 0.3), rgba(223, 227, 232, 0.3));
+      }
+    }
+  }
+
+  &:hover {
+    background-image: linear-gradient(
+      rgba(223, 227, 232, 0.3),
+      rgba(223, 227, 232, 0.3)
+    );
+
+    &:focus {
+      box-shadow: inset 0.2rem 0 0 color("indigo");
+      background-image: linear-gradient(
+          rgba(223, 227, 232, 0.3),
+          rgba(223, 227, 232, 0.3)
+        ),
+        linear-gradient(rgba(223, 227, 232, 0.3), rgba(223, 227, 232, 0.3));
+    }
+  }
+
+  &:focus {
+    box-shadow: inset 0.2rem 0 0 color("indigo");
+    background-image: linear-gradient(
+      rgba(223, 227, 232, 0.3),
+      rgba(223, 227, 232, 0.3)
+    );
+  }
+
+  &::-moz-focus-inner {
+    border: none;
+  }
+}
+
+.Malartu-Tabs__DisclosureTab {
+  display: none;
+}
+
+.Malartu-Tabs__DisclosureTab--visible {
+  display: flex;
+}
+
+.Malartu-Tabs__DisclosureActivator {
+  @include recolor-icon(color("ink", "lighter"));
+  position: relative;
+  display: block;
+  justify-content: center;
+  height: 100%;
+  margin: 1px 1px -1px 0;
+  padding: 0 spacing();
+  background-color: transparent;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  text-align: center;
+
+  &:hover {
+    .Malartu-Tabs__DisclosureActivator-Title {
+      @include recolor-icon(color("ink"));
+      border-bottom: border-width(thicker) solid color("sky");
+
+      @media (-ms-high-contrast: active) {
+        @include recolor-icon(color("black"));
+        background-image: linear-gradient(
+            rgba(179, 188, 245, 0.1),
+            rgba(179, 188, 245, 0.1)
+          ),
+          linear-gradient(rgba(223, 227, 232, 0.3), rgba(223, 227, 232, 0.3));
+        border-bottom-color: ms-high-contrast-color("selected-text-background");
+      }
+    }
+  }
+
+  &:focus {
+    box-shadow: inset 0 0 2px 0 $focus-state-box-shadow-color,
+      0 0 2px 0 $focus-state-box-shadow-color;
+
+    .Malartu-Tabs__DisclosureActivator-Title {
+      border-bottom: border-width(thicker) solid color("indigo", "light");
+    }
+  }
+}
+
+.Malartu-Tabs__TabMeasurer {
+  display: flex;
+  visibility: hidden;
+  height: 0;
+}

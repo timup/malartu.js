@@ -1,0 +1,32 @@
+{{#if url}}
+  <MalartuUnstyledLink
+    @role="tab"
+    @tabIndex={{tabIndex}}
+    @url={{url}}
+    @class={{tabClass}}
+    @onClick={{action "handleClick" tab.id}}
+  >
+    <span class="Malartu-Tabs__Title">
+      {{#if hasBlock}}
+        {{yield}}
+      {{else}}
+        {{tab.content}}
+      {{/if}}
+    </span>
+    
+  </MalartuUnstyledLink>
+{{else}}
+  <button
+    type="button"
+    class={{tabClass}}
+    {{action (action "handleClick" tab.id) bubbles=false}}
+  >
+    <span class="Malartu-Tabs__Title">
+      {{#if hasBlock}}
+        {{yield}}
+      {{else}}
+        {{tab.content}}
+      {{/if}}
+    </span>
+  </button>
+{{/if}}

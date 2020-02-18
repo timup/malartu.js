@@ -1,0 +1,23 @@
+<div id={{concat "containerNode-" elementId}} class="Malartu-Tabs Malartu-Tabs__TabMeasurer">
+  {{#each tabs as |tab index|}}
+    <MalartuTabs::Tab 
+      @measuring={{true}}
+      @tab={{tab}}
+      @key={{concat index "-" tab.id "-" "Hidden"}}
+      @id={{concat tab.id "-" "Measurer"}}
+      @siblingTabHasFocus={{gt tabToFocus -1}}
+      @focused={{eq index tabToFocus}}
+      @selected={{eq index selected}}
+      @url={{tab.url}}
+    />
+  {{/each}}
+  <button
+    type="button"
+    class="Malartu-Tabs__DisclosureActivator"
+    aria-label="tabs disclosure"
+  >
+    <span class="Malartu-Tabs__DisclosureActivator-Title">
+      <MalartuIcon @source="horizontal-dots_minor" />
+    </span>
+  </button>
+</div>

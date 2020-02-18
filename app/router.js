@@ -84,7 +84,7 @@ Router.map(function() {
     this.route("alerts/schedule");
   });
   this.route("alerts/confirm", { path: "/goals/:goal_id/alerts/:id" });
-  
+
   this.route("groupings");
   this.route("groupings/show", { path: "groupings/:grouping_id" });
 
@@ -122,7 +122,7 @@ Router.map(function() {
 
   this.route("templates");
   this.route("templates/show", { path: "templates/:template_id/:name" });
-  
+
   this.route("user", function() {
     this.route("settings");
   });
