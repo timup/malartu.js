@@ -1,6 +1,20 @@
 import Component from "@ember/component";
 import { computed } from "@ember/object";
 
+/**
+ * 
+ * 
+ * tabs = [
+ *  {
+ *    id,
+ *    content,
+ *    panelID
+ *  }
+ * ]
+ * 
+ * 
+ */
+
 export default Component.extend({
   /**
    * Index of selected tab

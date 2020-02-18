@@ -128,7 +128,6 @@ Router.map(function() {
   });
 
   this.route("setup");
-  this.route('test');
 });
 
 export default Router;
