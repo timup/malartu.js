@@ -9,6 +9,7 @@ export default Route.extend(NotLoggedIn, {
   model: function() {
     let dashboardSid = this.modelFor("dashboard/show").sid;
     return {
+      dashboard: this.modelFor("dashboard/show"),
       dashboardSid: dashboardSid,
       permissions: this.get("permissionsTask").perform(dashboardSid),
       users: this.get("usersTask").perform()

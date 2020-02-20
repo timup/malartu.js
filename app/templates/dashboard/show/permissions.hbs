@@ -1,6 +1,6 @@
 {{#malartu-modal
   sectioned=false
-  title="Team permissions"
+  title=(concat (or model.dashboard.dashboard.value.name "Dashboard") " permissions")
   open=true
   onClose=(transition-to "dashboard/show")
   primaryAction=(hash
@@ -30,26 +30,36 @@
       {{#stack.item
         fill=true
       }}
-        {{malartu-autocomplete
-          label="Add team member"
-          listTitle="Malartu Users"
-          options=filteredUsers
-          onSelect=(action "selectUser")
-          textField=(component
-            "malartu-autocomplete/text-field"
-            onChange=(action "filterUsers")
-            value=autocompleteValue
-          )
+        {{malartu-autocomplete/text-field
+          onChange=(action "filterUsers")
+          value=autocompleteValue
         }}
       {{/stack.item}}
 
-      {{malartu-button
-        text="Add member"
-        onClick=(action "addUser")
-        disabled=(not selectedUser)
-      }}
+      {{#if (gt filteredUsers.length 0)}}
+        {{malartu-button
+          text="Add member"
+          onClick=(action "addUser")
+          disabled=searchFilterUsers.isRunning
+        }}
+      {{else if (gt searchValue.length 3)}}
+        {{malartu-button
+          text="Send Invitation"
+          onClick=(action "inviteUser")
+          disabled=searchFilterUsers.isRunning
+        }}
+      {{/if}}
     {{/malartu-stack}}
   {{/modal.section}}
+
+  {{#if (gt pendingInvites.value.length 0)}}
+    {{malartu-resource-list
+      items=pendingInvites.value
+      itemComponent=(component
+        "malartu-resource-list/items/invite"
+      )
+    }}
+  {{/if}}
 
   {{malartu-resource-list
     resourceName=(hash
