@@ -13,6 +13,9 @@ export default Controller.extend({
         window.location.replace("/dashboard");
       }
     },
+    openOrgHelp() {
+      window.open('https://help.malartu.co/knowledge/what-are-organizations-and-workspaces', '_blank')
+    }
   },
   presentCosts: computed("modal.costs.@each", function() {
     if(this.model.costs) {

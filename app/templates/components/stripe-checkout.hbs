@@ -1,6 +1,6 @@
 {{#malartu-card
   sectioned=true
-  title="Payment method"
+  title="Billing information"
   as |card|
 }}
   {{#malartu-form onSubmit=(action "checkout") id="stripe-checkout"}}
@@ -19,7 +19,7 @@
         {{#formLayout.group}}
           {{malartu-text-field
             id="email"
-            label="Email receipt to:"
+            label="Email receipts to:"
             type="email"
             value=user.user.email
           }}
