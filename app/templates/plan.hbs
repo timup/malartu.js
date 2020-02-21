@@ -1,23 +1,62 @@
 {{#malartu-page
   separator=true
-  singleColumn=true
   title="Billing setup"
 }}
   {{#malartu-layout as |layout|}}
+    {{#layout.section oneHalf=true}}
+      {{#malartu-text-container}}
+        {{malartu-display-text text="Finish your organization setup"}}
+        {{malartu-display-text size="extrasmall" text="Your trial is ending, let’s put the final details on your account. To protect your data, once a trial ends we disconnect your data source integrations. Don’t worry, your boards are still in tact. If integrations have been disconnected, you can reconnect them after you setup billing."}}
+      {{/malartu-text-container}}
+    {{/layout.section}}
+
+    {{#layout.section oneHalf=true}}
+      <img
+        role="presentation"
+        alt=""
+        class="Malartu-Image"
+        src="/assets/images/undraw.png"
+        style="width: 100%;padding-left: 20%"
+      >
+    {{/layout.section}}
+
+    {{#layout.section}}
+      {{#malartu-text-container}}
+        {{malartu-display-text text="Billing Summary"}}
+        {{malartu-display-text size="extrasmall" text="Billing is dependent on the integrations connected within your organization (across all workspaces). You can find integration pricing on the integration page. Below is a breakdown of your current billing setup:"}}
+      {{/malartu-text-container}}
+    {{/layout.section}}
+
     {{#layout.section}}
       {{#malartu-card
         sectioned=false
         title="Organization summary"
+        headerActions=(array
+          (hash
+            text="Learn more about organizations"
+            onAction=(action "openOrgHelp")
+          )
+        )
 
         as |card|
       }}
+        {{#if (eq presentCosts.length 0)}}
+          {{#card.section}}
+            {{malartu-banner status="info" text="To protect your data, all integrations are disconnected once a trial expires. Don't worry, all your dashboards are still intact. Once billing is setup, simply reconnect your integrations and all boards will update with live data."}}
+          {{/card.section}}
+        {{/if}}
+
         {{#card.section
-          fullWidth=true
+          fullWidth=(gt presentCosts.length 0)
         }}
           {{malartu-resource-list
             items=presentCosts
             itemComponent="malartu-resource-list/items/plan-line-item"
           }}
+
+          {{#if (eq presentCosts.length 0)}}
+            {{malartu-text-container text="No integrations connected" spacing="loose"}}
+          {{/if}}
         {{/card.section}}
 
         {{#card.section}}
@@ -46,6 +85,74 @@
         completedCheckout=(action "complete")
       }}
     {{/layout.section}}
+
+    {{#layout.section}}
+      {{malartu-display-text text="Billing FAQ"}}
+    {{/layout.section}}
+
+    {{#layout.section oneHalf=true}}
+      {{#malartu-card
+        sectioned=false
+        title="How is monthly price determined?"
+        as |card|
+      }}
+        {{card.section text="Pricing on Malartu is determined by the integrations connected to all workspaces within your organization. Some integrations are priced higher/lower than others depending on the amount of data they require to run. You are notified of each integration’s price before connecting."}}
+      {{/malartu-card}}
+    {{/layout.section}}
+
+    {{#layout.section oneHalf=true}}
+      {{#malartu-card
+        sectioned=false
+        title="Where can I see my current pricing in my organization?"
+        as |card|
+      }}
+        {{card.section text="You can always view your pricing and billing details from the admin section of your top-most workspace. Here you can update payment information, view current billing, and contact support."}}
+      {{/malartu-card}}
+    {{/layout.section}}
+
+
+    {{#layout.section oneHalf=true}}
+      {{#malartu-card
+        sectioned=false
+        title="I’m only viewing boards shared with me by another Malartu user, why do I need to enter billing information?"
+        as |card|
+      }}
+        {{card.section text="We require all organizations to maintain updated billing information to make the process of connecting new integrations as smooth as possible. Since you only pay for what you use, if you have no integrations connected, you won’t be billed. However, as your team expands and you use more tools, organization admins can connect and disconnect new tools at anytime, with just a few clicks."}}
+      {{/malartu-card}}
+    {{/layout.section}}
+
+    {{#layout.section oneHalf=true}}
+      {{#malartu-card
+        sectioned=false
+        title="I had integrations connected but this page says “No integrations connected,” what happened?"
+        as |card|
+      }}
+        {{card.section text="Data privacy is important to us at Malartu. We also understand that you might not have the time to invest in building analytics right now. For these two reasons, rather than keeping your data sources connected indefinitely, we disconnect them until we hear from you."}}
+      {{/malartu-card}}
+    {{/layout.section}}
+
+
+    {{#layout.section oneHalf=true}}
+      {{#malartu-card
+        sectioned=false
+        title="Do you offer bulk discounts or special pricing for large organizations?"
+        as |card|
+      }}
+        {{card.section text="Yes! Malartu works for teams of all sizes, from startups to franchises with thousands of locations. To learn more about enterprise plans and bulk pricing, contact our sales team."}}
+      {{/malartu-card}}
+    {{/layout.section}}
+
+    {{#layout.section oneHalf=true}}
+      {{#malartu-card
+        sectioned=false
+        title="What happens to my dashboards when my integrations are disconnected?"
+        as |card|
+      }}
+        {{card.section text="Your dashboards all remain intact, with no work lost. Once you enter your billing information you can reconnect your integrations and all dashboards will function just as they did before the data disconnect."}}
+      {{/malartu-card}}
+    {{/layout.section}}
+
+
   {{/malartu-layout}}
 
   {{#malartu-footer-help}}
