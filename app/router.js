@@ -1,19 +1,18 @@
-import EmberRouter from "@ember/routing/router";
-import RouterScroll from "ember-router-scroll";
 import config from "./config/environment";
 import { inject as service } from "@ember/service";
+import EmberRouterScroll from "ember-router-scroll";
 
-const Router = EmberRouter.extend(RouterScroll, {
-  location: config.locationType,
+export default class Router extends EmberRouterScroll {
+  location = config.locationType;
 
-  rootURL: config.rootURL,
+  rootURL = config.rootURL;
 
-  url: service(),
+  @service url;
+  
+  @service windowView;
 
-  windowView: service(),
-
-  init() {
-    this._super(...arguments);
+  constructor() {
+    super(...arguments);
     var router = this;
     this.on('routeDidChange', (transition) => {
       router.url.reloaded();
@@ -30,7 +29,7 @@ const Router = EmberRouter.extend(RouterScroll, {
       }
     });
   }
-});
+}
 
 Router.map(function() {
   this.route("admin", function() {
@@ -129,5 +128,3 @@ Router.map(function() {
 
   this.route("setup");
 });
-
-export default Router;

@@ -21,7 +21,7 @@ module.exports = function(defaults) {
       ]
     },
     babel: {
-      plugins: ["transform-object-rest-spread"]
+      // plugins: ["transform-object-rest-spread"],
     }
   });
   app.import("vendor/ember/ember-template-compiler.js");
