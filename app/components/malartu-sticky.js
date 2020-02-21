@@ -2,7 +2,7 @@ import Component from '@ember/component';
 import { inject as service } from '@ember/service';
 import { computed } from '@ember/object';
 import { htmlSafe } from '@ember/string';
-import { getRectForNode } from '../utils/shopify/geometry';
+import { getRectForNode } from '@shopify/javascript-utilities/geometry';
 import layout from '../templates/components/malartu-sticky';
 import { computedIdVariation } from '../utils/id';
 

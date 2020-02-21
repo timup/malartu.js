@@ -3,7 +3,7 @@ import { A as EmberArray } from '@ember/array';
 import ContextBoundEventListenersMixin from 'ember-lifeline/mixins/dom';
 import { throttleTask, runDisposables } from 'ember-lifeline';
 import tokens from '../utils/malartu-tokens/index.common';
-import { getRectForNode } from '../utils/shopify/geometry';
+import { getRectForNode } from '@shopify/javascript-utilities/geometry';
 import stackedContent from '../utils/breakpoints';
 
 export default Service.extend(ContextBoundEventListenersMixin, {

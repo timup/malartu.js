@@ -3,7 +3,7 @@ import Component from '@ember/component';
 import { computed } from '@ember/object';
 import { htmlSafe } from '@ember/string';
 import { warn } from '@ember/debug';
-import { getRectForNode } from '../utils/shopify/geometry';
+import { getRectForNode } from '@shopify/javascript-utilities/geometry';
 import layout from '../templates/components/malartu-popover';
 
 const { ViewUtils } = Ember;
