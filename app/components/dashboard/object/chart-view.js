@@ -92,12 +92,11 @@ export default Component.extend({
 
   objectMaxValue: computed("objectData", function() {
     let values = this.objectData.rows
-      .map(function(row) {
+      .flatMap(function(row) {
         return row.values.map(function(value) {
           return value.value;
         });
-      })
-      .flatten();
+      });
     return Math.max(...values);
   }),
 

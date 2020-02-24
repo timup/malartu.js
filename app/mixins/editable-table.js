@@ -25,7 +25,7 @@ export default Mixin.create({
     copySelection() {
       var latest;
       var component = this;
-      var values = this.selectedCells.map(function(cell) {
+      var values = this.selectedCells.flatMap(function(cell) {
         cell = cell.split(",");
         var x = Number(cell[0]);
         var y = Number(cell[1]);
@@ -39,7 +39,7 @@ export default Mixin.create({
           latest = y;
         }
         return [sep, component.value(x, y)];
-      }).flatten();
+      });
       values.shift();
       navigator.clipboard.writeText(values.join("")).then(function() {
         /* clipboard successfully set */
@@ -130,7 +130,7 @@ export default Mixin.create({
               return c+","+r;
             });
           });
-          this.set("selectedCells", cells.flatten());
+          this.set("selectedCells", cells.flat());
         }else{
           this.set("selectedCells", [c+","+r]);
         }

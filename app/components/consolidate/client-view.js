@@ -46,7 +46,7 @@ export default Component.extend({
     function() {
       if (this.get("customMetrics")) {
 
-        var inFormula = this.get("customMetrics").map(function(cm) {
+        var inFormula = this.get("customMetrics").flatMap(function(cm) {
           return cm.formula
             .filter(function(m) {
               return m.type == "metric";
@@ -54,7 +54,7 @@ export default Component.extend({
             .map(function(m) {
               return m.type + ":" + m.id;
             });
-        }).flatten();
+        });
 
         var unmapped = (this.get("allMetrics") || []).filter(function(m) {
           return !inFormula.includes("metric:" + m.id);
