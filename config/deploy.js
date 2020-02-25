@@ -9,7 +9,7 @@ module.exports = function(deployTarget) {
   };
 
   if (VALID_DEPLOY_TARGETS.indexOf(deployTarget) === -1) {
-    throw new Error('Invalid deploy target ' + deployTarget);
+    throw new Error("Invalid deploy target " + deployTarget);
   }
 
   var bucket, region;
