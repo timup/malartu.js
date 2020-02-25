@@ -6,12 +6,11 @@ export default DS.JSONSerializer.extend({
 
     if (payload.data.length) {
       let dates = payload.data
-        .map(row => {
+        .flatMap(row => {
           return row.data.map(d => {
             return d.date;
           });
         })
-        .flatten()
         .uniq();
       let rows = payload.data.map(row => {
         return [
@@ -19,7 +18,7 @@ export default DS.JSONSerializer.extend({
           row.data.map(d => {
             return d.value;
           })
-        ].flatten();
+        ].flat();
       });
 
       let suggestedMetrics = payload.data.map(row => {

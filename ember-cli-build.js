@@ -19,11 +19,9 @@ module.exports = function(defaults) {
         "node_modules/@shopify/polaris-icons/images/",
         "public/assets/icons/"
       ]
-    },
-    babel: {
-      plugins: ["transform-object-rest-spread"]
     }
   });
+
   app.import("vendor/ember/ember-template-compiler.js");
   app.import("vendor/mousetrap.min.js");
   app.import("vendor/pikaday.min.js");

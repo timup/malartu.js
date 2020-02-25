@@ -1,6 +1,6 @@
 import Component from "@ember/component";
 import { inject as service } from "@ember/service";
-import { Socket } from "../phoenix.min";
+import { Socket } from "ember-phoenix";
 import { computed, observer } from "@ember/object";
 import config from "malartu-frontend/config/environment";
 
@@ -21,7 +21,6 @@ export default Component.extend({
     Mousetrap.bind("shift+s", function() {
       self.set("showShortcuts", !self.showShortcuts);
     });
-
   }),
 
   userDisplayName: computed("user.user.{firstName,lastName,email}", function() {

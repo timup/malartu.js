@@ -5,7 +5,7 @@ import { classify } from '@ember/string';
 import { throttle, scheduleOnce } from '@ember/runloop';
 import { isNone, isPresent } from '@ember/utils';
 import ContextBoundEventListenersMixin from 'ember-lifeline/mixins/dom';
-import { getRectForNode } from '../utils/shopify/geometry';
+import { getRectForNode } from '@shopify/javascript-utilities/geometry';
 import { guidFor } from '@ember/object/internals';
 import layout from '../templates/components/malartu-drop-zone';
 import State from './malartu-drop-zone/drop-zone-state';
