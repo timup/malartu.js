@@ -1,5 +1,7 @@
 # malartu-frontend
 
+![Build](https://github.com/malartu-platform/malartu.js/workflows/CI/badge.svg)
+
 This README outlines the details of collaborating on this Ember application.
 A short introduction of this app could easily go here.
 
