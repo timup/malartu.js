@@ -13,5 +13,8 @@ jobs:
       run: node -v && yarn -v
     - name: Install dependencies
       run: yarn install
+  
+  test:
+    steps:    
     - name: Run tests
       run: yarn test
