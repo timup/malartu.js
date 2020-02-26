@@ -1,64 +1,80 @@
 /* eslint-env node */
-'use strict';
+"use strict";
+
+const VALID_DEPLOY_TARGETS = ["development", "staging", "production"];
 
 module.exports = function(deployTarget) {
   let ENV = {
     build: {}
-    // include other plugin configuration that applies to all deploy targets here
   };
 
-  var bucket, region;
-  region = "us-east-1";
-  var west = deployTarget.includes('-west');
-  var appendToBucket = "";
-  if(west) { appendToBucket = "app.malartu.co.west"; }
-  if(west) { region = "us-west-1"; }
+  if (VALID_DEPLOY_TARGETS.indexOf(deployTarget) === -1) {
+    throw new Error("Invalid deploy target " + deployTarget);
+  }
 
-  if (deployTarget === 'development') {
-    ENV.build.environment = 'development';
+  var bucket, region;
+
+  region = "us-east-1";
+
+  var west = deployTarget.includes("-west");
+
+  var appendToBucket = "";
+
+  if (west) {
+    appendToBucket = "app.malartu.co.west";
+  }
+  if (west) {
+    region = "us-west-1";
+  }
+
+  if (deployTarget === "development") {
+    ENV.build.environment = "development";
     // configure other plugins for development deploy target here
   }
 
-  if (deployTarget === 'staging') {
-    ENV.build.environment = 'production';
+  if (deployTarget === "staging") {
+    ENV.build.environment = "production";
     // configure other plugins for staging deploy target here
     bucket = "staging.malartu.co";
   }
 
-  if (deployTarget === 'production') {
-    ENV.build.environment = 'production';
+  if (deployTarget === "production") {
+    ENV.build.environment = "production";
     bucket = "beta.malartu.co";
     // configure other plugins for production deploy target here
   }
 
-  bucket = bucket+appendToBucket;
-  ENV['s3-index'] = {
-    accessKeyId: process.env['S3_ACCESS_KEY_ID'],
-    secretAccessKey: process.env['S3_SECRET_ACCESS_KEY'],
+  bucket = bucket + appendToBucket;
+
+  (ENV["s3-index"] = {
+    accessKeyId: process.env["S3_ACCESS_KEY_ID"],
+    secretAccessKey: process.env["S3_SECRET_ACCESS_KEY"],
     bucket: bucket,
     region: region,
     allowOverwrite: true
-  },
-  ENV.s3 =  {
-    accessKeyId: process.env['S3_ACCESS_KEY_ID'],
-    secretAccessKey: process.env['S3_SECRET_ACCESS_KEY'],
-    bucket: bucket,
-    region: region
-  };
+  }),
+    (ENV.s3 = {
+      accessKeyId: process.env["S3_ACCESS_KEY_ID"],
+      secretAccessKey: process.env["S3_SECRET_ACCESS_KEY"],
+      bucket: bucket,
+      region: region
+    });
+
   // Revision tag of the git commit
-  ENV['revision-data'] = { type: 'git-commit' };
+  ENV["revision-data"] = { type: "git-commit" };
+
   // Slack plugin
   ENV.slack = {
-    webhookURL: process.env['SLACK_WEBHOOK_URL'],
-    channel: '#development',
-    username: 'ember-cli-deploy',
+    webhookURL: process.env["SLACK_WEBHOOK_URL"],
+    channel: "#development",
+    username: "ember-cli-deploy",
     didDeploy: function(context) {
       return function(slack) {
         var start = context.slackStartDeployDate;
         var end = new Date();
         var duration = (end - start) / 1000;
         return slack.notify({
-          text: 'Deployed V2 to '+deployTarget+' ('+duration+' seconds)'
+          text: "Deployed V2 to " + deployTarget + " (" + duration + " seconds)"
         });
       };
     }
