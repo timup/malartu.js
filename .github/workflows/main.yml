@@ -9,7 +9,9 @@ jobs:
 
     steps:
     - uses: actions/checkout@v2
-    - name: Run a one-line script
-      run: echo Running malartu.js CI
     - name: Verify node & yarn versions
       run: node -v && yarn -v
+    - name: Install dependencies
+      run: yarn install
+    # - name: Run tests
+    #   run: yarn test
