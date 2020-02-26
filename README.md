@@ -1,6 +1,8 @@
 # malartu-frontend
 
 ![Build](https://github.com/malartu-platform/malartu.js/workflows/CI/badge.svg)
+[![Test Coverage](https://api.codeclimate.com/v1/badges/86527c7f6eb35b426cd6/test_coverage)](https://codeclimate.com/repos/5e4c5d0b198cb3017b000c37/test_coverage)
+[![Maintainability](https://api.codeclimate.com/v1/badges/86527c7f6eb35b426cd6/maintainability)](https://codeclimate.com/repos/5e4c5d0b198cb3017b000c37/maintainability)
 
 This README outlines the details of collaborating on this Ember application.
 A short introduction of this app could easily go here.
