@@ -67,14 +67,14 @@ module.exports = function(deployTarget) {
   ENV.slack = {
     webhookURL: process.env["SLACK_WEBHOOK_URL"],
     channel: "#development",
-    username: "ember-cli-deploy",
+    username: "Ember Deploy Dude",
     didDeploy: function(context) {
       return function(slack) {
         var start = context.slackStartDeployDate;
         var end = new Date();
         var duration = (end - start) / 1000;
         return slack.notify({
-          text: "Deployed V2 to " + deployTarget + " (" + duration + " seconds)"
+          text: "Deployed Malartu.js to " + deployTarget + " (" + duration + " seconds)"
         });
       };
     }
