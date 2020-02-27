@@ -31,6 +31,9 @@
           {{#if (not item.integrated)}}
             {{malartu-text-style tagName="em" text="Coming soon!" variation="subdued"}}
           {{/if}}
+          {{#if isBeta }}
+            {{malartu-text-style tagName="strong" text="BETA" variation="positive"}}
+          {{/if}}
         {{/malartu-stack}}
         {{malartu-caption text=item.description}}
       {{/stack.item}}

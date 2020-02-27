@@ -26,6 +26,8 @@ export function assetHelper(params, hash) {
       return '/assets/images/hubspot.png';
     case 'icontact':
       return '/assets/images/icontact.png';
+    case 'instagram':
+      return '/assets/images/instagram.png';
     case 'mailchimp':
       return '/assets/images/mailchimp.png';
     case 'mindbody':

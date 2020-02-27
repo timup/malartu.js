@@ -165,15 +165,25 @@ export default Component.extend({
           // }
         ],
         Marketing: [
-          // {
-          //   category: "marketing",
-          //   description: "Connect company page data from Facebook.",
-          //   name: "Facebook",
-          //   timeframes: ["monthly", "daily", "quarterly"],
-          //   uid: "facebook",
-          //   active: false,
-          //   integrated: false
-          // },
+          {
+            category: "marketing",
+            description: "Connect advertising data from Facebook Ads.",
+            name: "Facebook Ads",
+            timeframes: ["daily"],
+            uid: "facebook_ads",
+            active: false,
+            integrated: true,
+            beta: true
+          },
+          {
+            category: "marketing",
+            description: "Connect data from Instagram Business Accounts.",
+            name: "Instagram",
+            timeframes: ["daily"],
+            uid: "instagram",
+            active: false,
+            integrated: true
+          },
           // {
           //   category: "marketing",
           //   description: "Connect social data from Twitter.",
