@@ -18,7 +18,15 @@ jobs:
       - name: Run tests & publish code coverage
         uses: paambaati/codeclimate-action@v2.5.3
         env:
-          CC_TEST_REPORTER_ID: fde6ca41b2d742df8d48ac6fef961495e1e58ecd5559ffa872a119fcca719803
+          CC_TEST_REPORTER_ID: ${{ secrets.CC_TEST_REPORTER_ID }}
         with:
           coverageCommand: yarn test
           debug: true
+
+      - name: Send Slack notification
+        uses: 8398a7/action-slack@v2
+        with:
+          status: ${{ job.status }}
+          author_name: Integration Test
+        env: 
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
