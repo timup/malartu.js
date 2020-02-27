@@ -8,6 +8,10 @@ export default Component.extend({
   item: null,
   itemId: null,
 
+  isBeta: computed("item.beta", function() {
+    return this.get("item.beta");
+  }),
+
   timeFrameString: computed("item.timeframe.[]", function() {
     return (
       this.item.timeframes.slice(0, -2).join(", ") +

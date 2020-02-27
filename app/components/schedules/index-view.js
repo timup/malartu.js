@@ -172,7 +172,8 @@ export default Component.extend({
             timeframes: ["daily"],
             uid: "facebook_ads",
             active: false,
-            integrated: true
+            integrated: true,
+            beta: true
           },
           {
             category: "marketing",
