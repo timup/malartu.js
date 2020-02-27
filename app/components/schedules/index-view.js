@@ -182,7 +182,8 @@ export default Component.extend({
             timeframes: ["daily"],
             uid: "instagram",
             active: false,
-            integrated: true
+            integrated: true,
+            beta: true
           },
           // {
           //   category: "marketing",
