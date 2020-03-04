@@ -58,17 +58,10 @@ module.exports = function(environment) {
     ENV.APP.autoboot = false;
   }
 
-<<<<<<< Updated upstream
-  if (deployTarget === 'staging') {
-    ENV.APP.backend = "https://app.staging.malartu.co";
-    ENV.APP.leaf = "https://app.staging.malartu.co";
-    ENV.APP.websockets = "ws://app.staging.malartu.co";
-=======
   if (deployTarget === "staging") {
     ENV.APP.backend = "https://staging.malartu.co";
     ENV.APP.leaf = "https://staging.malartu.co";
     ENV.APP.websockets = "ws://staging.malartu.co";
->>>>>>> Stashed changes
     ENV.APP.stripe_key = "pk_test_X2eRqKhxYMiPDxykfK14Fp9G";
   }
 
