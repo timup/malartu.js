@@ -41,9 +41,9 @@ module.exports = function(environment) {
     // ENV.APP.LOG_TRANSITIONS_INTERNAL = true;
     // ENV.APP.LOG_VIEW_LOOKUPS = true;
 
-    // ENV.APP.backend = "http://app.staging.malartu.co";
-    // ENV.APP.leaf = "http://app.staging.malartu.co";
-    // ENV.APP.websockets = "ws://app.staging.malartu.co";
+    // ENV.APP.backend = "https://app.staging.malartu.co";
+    // ENV.APP.leaf = "https://app.staging.malartu.co";
+    // ENV.APP.websockets = "wss://app.staging.malartu.co";
 
     ENV.APP.backend = "http://localhost:4000";
     ENV.APP.leaf = "http://localhost:3000";
@@ -65,9 +65,9 @@ module.exports = function(environment) {
   }
 
   if (deployTarget === 'staging') {
-    ENV.APP.backend = "https://app.staging.malartu.co";
-    ENV.APP.leaf = "https://app.staging.malartu.co";
-    ENV.APP.websockets = "wss://app.staging.malartu.co";
+    ENV.APP.backend = "http://app.staging.malartu.co";
+    ENV.APP.leaf = "http://app.staging.malartu.co";
+    ENV.APP.websockets = "ws://app.staging.malartu.co";
     ENV.APP.stripe_key = "pk_test_X2eRqKhxYMiPDxykfK14Fp9G";
   }
 
