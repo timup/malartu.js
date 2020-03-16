@@ -234,7 +234,7 @@ export default Component.extend({
           }
         },
         e => {
-          if (e.status == 504 && retry < 3) {
+          if (e.status == 504 && retry < 5) {
             this.getMetrics(filter, retry + 1);
           }
         }
