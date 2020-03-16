@@ -24,6 +24,7 @@ export default Service.extend({
     return new Promise((resolve, reject) => {
       var http = new XMLHttpRequest();   // new HttpRequest instance
       http.open("GET", url+path);
+      http.timeout = 120000;
       http.onload = function() {
         if(http.status >= 200 && http.status <= 205){
           resolve(JSON.parse(http.responseText));
