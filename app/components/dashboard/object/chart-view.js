@@ -91,12 +91,11 @@ export default Component.extend({
   ),
 
   objectMaxValue: computed("objectData", function() {
-    let values = this.objectData.rows
-      .flatMap(function(row) {
-        return row.values.map(function(value) {
-          return value.value;
-        });
+    let values = this.objectData.rows.flatMap(function(row) {
+      return row.values.map(function(value) {
+        return value.value;
       });
+    });
     return Math.max(...values);
   }),
 
@@ -133,14 +132,20 @@ export default Component.extend({
           var nextTo = row.nextTo[j];
 
           var name = nextTo.name;
-          if (nextTo.budget) { name += " Budget"; }
+          if (nextTo.budget) {
+            name += " Budget";
+          }
           var nextToChart = {
             label: name,
             type: chart.chartJSType(row, chart.get("object")) || type,
-            data: data.values.map(function(v) { return v.nextTo[j]; }),
+            data: data.values.map(function(v) {
+              return v.nextTo[j];
+            }),
             backgroundColor: colors[colorInt].replace(", 1)", ", 0.6)"),
             borderColor: colors[colorInt].replace(", 1)", ", 0.6)"),
-            dates: data.values.map(function(v) { return v.nextToDate[j]; }), // Used in the callback for correct date
+            dates: data.values.map(function(v) {
+              return v.nextToDate[j];
+            }), // Used in the callback for correct date
             showLine: true
           };
           this.changeFor(chart, row, nextToChart);
@@ -582,7 +587,7 @@ export default Component.extend({
       };
     }
 
-    if (chart.object.showAxisLabels) {
+    if (chart.object.showAxisLabels && type !== "pie") {
       options.plugins.datalabels = {
         ...options.plugins.datalabels,
         ...this.axisLabelOptions()
