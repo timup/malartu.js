@@ -650,13 +650,13 @@ export default Component.extend({
     }
     var abs = Math.abs(number);
     if (abs < 1000) {
-      return number.toLocaleString();
+      return number.toLocaleString("en");
     } else if (1000 <= abs && abs < 1000000) {
       return (Math.ceil(abs / 10) / 100) * negativeHelper + "k";
     } else if (1000000 <= abs) {
       return (Math.ceil(abs / 10000) / 100) * negativeHelper + "M";
     }
-    return number.toLocaleString();
+    return number.toLocaleString("en");
   },
 
   numberWithDecimalPlaces: function(number, decimals) {
@@ -664,7 +664,7 @@ export default Component.extend({
     var n = Number(number);
     var pow = Math.pow(10, Number(decimals));
     n = Math.round(n * pow) / pow;
-    var string = n.toLocaleString();
+    var string = n.toLocaleString("en");
     var decimalPlaces = string.split(".")[1];
     if (decimals > 0) {
       if (!decimalPlaces || decimalPlaces.length == 0) {
