@@ -156,6 +156,7 @@
                     {{/if}}
                     {{#if nextTo.variancePercent}}
                       <div class="subColumn smallScrollX">
+                        old:
                         {{number-helper
                           (math-helper
                             (math-helper
@@ -163,7 +164,17 @@
                               (get (get (get (get (get data.rows rowIndex) "values") dateIndex) "nextTo") nextToIndex)
                               operator="-")
                             (get (get (get (get (get data.rows rowIndex) "values") dateIndex) "nextTo") nextToIndex)
-                            operator="/")
+                            operator="/"
+                            formula="variancePercent")
+                          decimals=row.decimalPlaces
+                          type="percent"
+                        }}
+                        / new:
+                        {{number-helper
+                          (variance-percent 
+                            benchmark=(get (get (get (get (get data.rows rowIndex) "values") dateIndex) "nextTo") nextToIndex)
+                            newValue=(data-helper row=row date=date data=data type="number" decimalPlaces=row.decimalPlaces)
+                          )
                           decimals=row.decimalPlaces
                           type="percent"
                         }}
