@@ -8,7 +8,7 @@ export function variancePercent(params, hash) {
   newValue = Number(cleanString(newValue));
 
   if (benchmark === 0) {
-    return newValue;
+    return NaN;
   }
 
   return (newValue - benchmark) / Math.abs(benchmark);
