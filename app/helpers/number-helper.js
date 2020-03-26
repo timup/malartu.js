@@ -5,6 +5,7 @@ export default Helper.extend({
   numberStyle: service(),
   compute: function(params, hash) {
     var value = params[0];
+    if (value.isNaN) {return NaN}
     if(typeof value === "undefined"){
       return "";
     }else {
