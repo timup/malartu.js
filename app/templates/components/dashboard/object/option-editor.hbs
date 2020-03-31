@@ -61,7 +61,9 @@
         <option value="quarter" selected={{eq object.display_increment "quarter"}}>Quarter</option>
         <option value="year" selected={{eq object.display_increment "year"}}>Year</option>
         <option value="ttm" selected={{eq object.display_increment "ttm"}}>TTM</option>
-        {{#if (eq object.kind "sheet")}}<option value="full" selected={{eq object.display_increment "full"}}>Entire Period</option>{{/if}}
+        {{#if (eq object.kind "sheet")}}
+          <option value="full" selected={{eq object.display_increment "full"}}>Entire Period</option>
+        {{/if}}
       </select>
     {{/if}}
 
@@ -76,6 +78,7 @@
       <option value="year_to_last_month" selected={{eq object.period "year_to_last_month"}}>{{period-helper period="year_to_last_month"}}</option>
       <option value="last_week" selected={{eq object.period "last_week"}}>{{period-helper period="last_week"}}</option>
       <option value="last_month" selected={{eq object.period "last_month"}}>{{period-helper period="last_month"}}</option>
+      <option value="last_3_months" selected={{eq object.period "last_3_months"}}>{{period-helper period="last_3_months"}}</option>
       <option value="last_6_months" selected={{eq object.period "last_6_months"}}>{{period-helper period="last_6_months"}}</option>
       <option value="last_12_months" selected={{eq object.period "last_12_months"}}>{{period-helper period="last_12_months"}}</option>
       <option value="last_quarter" selected={{eq object.period "last_quarter"}}>{{period-helper period="last_quarter"}}</option>

@@ -1,4 +1,4 @@
-import { helper } from '@ember/component/helper';
+import { helper } from "@ember/component/helper";
 
 // Cell Helper
 export function periodHelper(params, hash) {
@@ -19,6 +19,8 @@ export function periodHelper(params, hash) {
     return "Prior Week";
   } else if (period == "last_month") {
     return "Prior Month";
+  } else if (period == "last_3_months") {
+    return "Last 3 Months";
   } else if (period == "last_6_months") {
     return "Last 6 Months";
   } else if (period == "last_12_months") {
@@ -42,8 +44,8 @@ export function periodHelper(params, hash) {
   } else if (period == "year_to_last_month") {
     return "Year to last Month";
   } else if (period.includes(",")) {
-    period = period.split(",")
-    return period[0] +" - "+ period[1];
+    period = period.split(",");
+    return period[0] + " - " + period[1];
   }
 }
 
