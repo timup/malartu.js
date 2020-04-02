@@ -47,24 +47,72 @@
       {{/if}}
     {{/if}}
   </div>
+
   <div class="tableContent {{if (not object.hideLabels) "frozen"}} smallScrollX alwaysShowScroll">
     {{#if objectData}}
       <!-- Header Row -->
+
       <div class="malartuRow header columns{{max}} align-{{object.alignment}}">
+
         {{#each datesFormatted as |date i|}}
+          
           {{#if (gt maxRow.nextTo.length 0)}}
+
             <div class="malartuColumn subGrid">
-              <div class="subColumn smallScrollX">{{date}}</div>
+
+              <div class="subColumn smallScrollX">
+                {{#if (eq object.display_increment "full")}}
+                  {{date}}
+                  -
+                  {{objectData.timeframe.end_date}}
+                {{else}}
+                  {{date}}
+                {{/if}}
+              </div>
+
               {{#each maxRow.nextTo as |nextTo nextToIndex|}}
-                <div class="subColumn smallScrollX">{{date-helper (get (get (get (get (get data.rows maxRowIndex) "values") i) "nextToDate") nextToIndex) (get nextToObjects nextToIndex)}}</div>
-                {{#if (or object.variance nextTo.variance)}}<div class="subColumn smallScrollX">Variance</div>{{/if}}
-                {{#if (or object.variancePercent nextTo.variancePercent)}}<div class="subColumn smallScrollX">Var %</div>{{/if}}
+
+                <div class="subColumn smallScrollX">
+                  {{#if (eq object.display_increment "full")}}
+                    {{date-helper 
+                      (get (get (get (get (get data.rows maxRowIndex) "values") i) "nextToDate") nextToIndex) 
+                      (get nextToObjects nextToIndex)
+                    }}
+                    -
+                    {{date-helper 
+                      (get nextToEndDates nextToIndex) 
+                      (get nextToObjects nextToIndex)
+                    }}
+                  {{else}}
+                    {{date-helper 
+                      (get (get (get (get (get data.rows maxRowIndex) "values") i) "nextToDate") nextToIndex) 
+                      (get nextToObjects nextToIndex)
+                    }}
+                  {{/if}}
+                </div>
+
+                {{#if (or object.variance nextTo.variance)}}
+                  <div class="subColumn smallScrollX">Variance</div>
+                {{/if}}
+
+                {{#if (or object.variancePercent nextTo.variancePercent)}}
+                  <div class="subColumn smallScrollX">Var %</div>
+                {{/if}}
+
               {{/each}}
+
             </div>
+
           {{else}}
-            <div class="malartuColumn">{{date}}</div>
+
+            <div class="malartuColumn">
+              {{date}}
+            </div>
+
           {{/if}}
+
         {{/each}}
+
         {{#if object.rowTotals}}
           <div class="malartuColumn">Total</div>
         {{/if}}
