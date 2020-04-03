@@ -1,9 +1,8 @@
-import DS from 'ember-data';
-import { decamelize } from '@ember/string';
+import ApplicationSerializer from "./application";
 
-export default DS.RESTSerializer.extend({
-  keyForAttribute(key) {
-    return decamelize(key);
+export default ApplicationSerializer.extend({
+  keyForRelationship(key, relationship) {
+    return key + "_id";
   },
 
   normalizeResponse(store, primaryModelClass, payload) {

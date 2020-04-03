@@ -1,11 +1,24 @@
 <div class="Malartu-ApplicationFrame">
-  
-  {{sidebar-nav sideNav=windowView.sidebarNav}}
-  {{nav-bar}}
+  {{#if user.loggedIn}}
 
-  <div class="outlet rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}">
-    {{toast-view}}
-    {{outlet}}
-  </div>
+    {{sidebar-nav sideNav=windowView.sidebarNav}}
+    {{nav-bar}}
+
+    <div class="outlet rightSideNav-{{windowView.rightSideNav}} rightSideSheet-{{windowView.rightSideSheet}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}">
+      {{toast-view}}
+      {{outlet}}
+    </div>
+
+  {{else}}
+
+    {{nav-bar 
+      darkBackground=darkBackground 
+      public=true
+    }}
+    <div class="Malartu-Outlet--public">
+      {{outlet}}
+    </div>
+
+  {{/if}}
 </div>
   

@@ -3,12 +3,14 @@
   class="optionBar"
   contentID=contentID
 }}
-{{malartu-checkbox
-  label="Add page break"
-  helpText="This text will start on a new page when printed"
-  checked=pageBreak
-  onChange=(action "handleBreakCheck")
-}}
+{{#if pageBreakable}}
+  {{malartu-checkbox
+    label="Add page break"
+    helpText="This text will start on a new page when printed"
+    checked=pageBreak
+    onChange=(action "handleBreakCheck")
+  }}
+{{/if}}
 {{text-editor/content-editable
   id=contentID
   handleChange=(action "onChange")

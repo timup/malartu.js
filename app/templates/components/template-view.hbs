@@ -1,0 +1,122 @@
+{{#malartu-layout as |layout|}}
+  {{#if showErrors }}
+    {{#layout.section}}
+      {{#malartu-banner
+        title=(if showWarningAction
+          "Success! Your dashboard has been built"
+          "There was an issue building this template"
+        )
+        status=errorState
+        action=(if showWarningAction
+          (hash
+            text="Go to dashboard"
+            onAction=(transition-to "dashboard/show" dashboard.sid (query-params showTemplateInstructions=true))
+          )
+        )
+      }}
+        {{#malartu-list as |list|}}
+          {{#each errorMessages as |message|}}
+            {{#list.item}}
+              {{message}}
+            {{/list.item}}
+
+            {{#if showWarningAction}}
+              {{#list.item}}
+                {{malartu-link text="Why are some metrics missing?" external=true url="https://help.malartu.co/knowledge/what-does-it-mean-if-metrics-were-not-found"}}
+              {{/list.item}}
+            {{/if}}
+          {{/each}}
+        {{/malartu-list}}
+      {{/malartu-banner}}
+    {{/layout.section}}
+  {{/if}}
+
+  {{#if (and user.user.id (not hasRequiredSchedules))}}
+    {{#layout.section}}
+      {{#malartu-banner
+        title="You need more data to build this template."
+        status="info"
+        action=(hash
+          text="Activate integrations"
+          onAction=(transition-to "schedules")
+        )
+      }}
+        This template requires metrics from integrations that you do not have.  Activate additional integrations to use this template.
+      {{/malartu-banner}}
+    {{/layout.section}}
+  {{/if}}
+
+  {{#layout.section}}
+    {{#malartu-card
+      sectioned=true
+      title="Description"
+    }}
+      {{#malartu-text-container}}
+        {{templateDescription}}
+      {{/malartu-text-container}}
+    {{/malartu-card}}
+  {{/layout.section}}
+
+  {{#layout.section}}
+    {{#malartu-card
+      sectioned=true
+      title="Template walk through"
+    }}
+      {{malartu-video 
+        url=template.videoLink
+      }}
+    {{/malartu-card}}
+  {{/layout.section}}
+
+  {{#layout.section 
+    secondary=true
+  }}
+    {{#malartu-card
+    title="Details"
+      as |card|
+    }}
+      {{#card.section}}
+        {{#each template.integrations as |integration|}}
+          {{#malartu-thumbnail
+            source=(asset-helper integration=integration)
+            size="large"
+            name=(concat integration " thumbnail")
+          }}
+            {{malartu-tooltip
+              text=(integration-display-name integration)
+            }}
+          {{/malartu-thumbnail}}
+        {{/each}}
+      {{/card.section}}
+
+      {{#card.section}}
+        {{#malartu-stack vertical=true}}
+          {{#malartu-link
+            external=true
+            monochrome=true
+            url=template.authorLink
+          }}
+            {{#malartu-stack
+              alignment="center"
+              spacing="tight"
+            }}
+              {{malartu-avatar
+                size="small"
+                initials=(first-letter-helper template.authorName)
+              }}
+              {{#malartu-text-style
+                variation="strong"
+              }}
+                {{template.authorName}}
+              {{/malartu-text-style}}
+            {{/malartu-stack}}
+          {{/malartu-link}}
+
+          <p>
+            {{template.authorDescription}}
+          </p>
+        {{/malartu-stack}}
+      {{/card.section}}
+    {{/malartu-card}}
+  {{/layout.section}}
+{{/malartu-layout}}

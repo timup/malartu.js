@@ -1,5 +1,221 @@
+.Malartu-Templates {
+  height: 100%;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.Malartu-Templates--public {
+  background-color: color("purple", "darker");
+  padding-top: 72px;
+
+  .Malartu-Templates__PageContainer {
+
+    .Malartu-Page {
+      padding: 0 81px;
+    }
+
+    .Malartu-Page-Header {
+      background-color: color("purple", "darker");
+      outline: rem(20px) solid color("purple", "darker");
+      position: sticky;
+      top: 0;
+      z-index: z-index(overlay, $global-elements);
+    }
+
+    .Malartu-Layout__Section--sticky {
+      top: 81px + 20px;
+    }
+  }
+
+  .Malartu-Page-Header__Title {
+    color: color("white");
+  }
+
+  .Malartu-Subheading {
+    color: color("ink", "lightest");
+  }
+
+  .Malartu-OptionList {
+    color: color("white");
+  }
+
+  .Malartu-Templates__EmptyState {
+    color: color("white");
+  }
+}
+
+.Malartu-Templates-Background {
+  background-color: color("purple", "darker");
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+}
+
+.Malartu-Templates__EmptyState {
+  margin: 64px auto 0;
+  text-align: center;
+  z-index: z-index(overlay, $global-elements);
+
+  img {
+    width: 350px;
+  }
+}
+
+.Malartu-Templates__PageContainer {
+
+  .Malartu-Layout__Section--sticky {
+    top: 81px + 20px + 45px;
+  }
+
+  .Malartu-Page-Header {
+    background-color: color("sky", "lighter");
+    outline: rem(20px) solid color("sky", "lighter");
+    position: sticky;
+    top: 45px;
+    z-index: z-index(overlay, $global-elements);
+  }
+}
+
+.Malartu-Templates__Filters {
+  @media #{$medium-and-down} {
+    display: none;
+  }
+}
+
+.Malartu-Template--public {
+  padding-top: 72px;
+}
+
 .Malartu-TemplateItem__details {
   h3 {
     margin-bottom: spacing(tight);
+  }
+}
+
+.Malartu-TemplateInstructions {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: none;
+}
+
+.Malartu-TemplateInstructions__Content,
+.Malartu-TemplateInstructions__Heading {
+  padding: spacing();
+}
+
+.Malartu-TemplateInstructions__Heading {
+  border-bottom: border();
+}
+
+.Malartu-TemplateInstructions__Content {
+  height: 100%;
+  -webkit-overflow-scrolling: touch;
+  overflow-y: auto;
+
+  p {
+    max-width: 348px;
+  }
+}
+
+.Malartu-TemplateInstructions__Video {
+  .Malartu-Video {
+  }
+}
+
+.Malartu-TemplateInstructions__Footer {
+  align-items: center;
+  border-top: border();
+  display: flex;
+  justify-content: space-between;
+  padding: spacing();
+  width: 100%;
+}
+
+.Malartu-TemplateCards {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -(spacing(loose));
+  max-width: 1200px;
+}
+
+.Malartu-TemplateCard {
+  cursor: pointer;
+  flex: 1 1 auto;
+  max-width: calc(100%);
+  padding-bottom: spacing(loose);
+  padding-left: spacing(loose);
+  position: relative;
+  width: calc(100%);
+
+  @include breakpoint-after(800px) {
+    max-width: calc(100% / 2);
+    width: calc(100% / 2);
+  }
+
+  @include breakpoint-after(1200px) {
+    max-width: calc(100% / 3);
+    width: calc(100% / 3);
+  }
+
+  .Malartu-Card {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+
+    .Malartu-Card__Header {
+      .Malartu-Heading {
+        @include truncate;
+        max-width: 100%;
+      }
+      
+    }
+  }
+}
+
+.Malartu-TemplateCard__Media {
+  margin-bottom: -5px;
+
+  img {
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+    width: 100%;
+  }  
+}
+
+@mixin multiLineEllipsis($lineHeight: rem(20px), $lineCount: 4, $bgColor: color("white")){
+  overflow: hidden;
+  position: relative;
+  line-height: $lineHeight;
+  max-height: $lineHeight * $lineCount; 
+  margin-right: -1.2em;
+  padding-right: 1.2em;
+  word-break: break-word;
+
+  &:before {
+    content: '...';
+    position: absolute;
+    right: 8px;
+    bottom: 0;
+  }
+
+  &:after {
+    content: '';
+    position: absolute;
+    right: 8px;
+    width: 1em;
+    height: 1em;
+    margin-top: 0.2em;
+    background: $bgColor;
+  }
+}
+
+.Malartu-TemplateCard__Description {
+  height: 80px;
+  max-width: 100%;
+  
+  p {
+    @include multiLineEllipsis($lineHeight: rem(20px), $lineCount: 4, $bgColor: color("white"));
   }
 }

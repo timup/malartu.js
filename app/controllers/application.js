@@ -7,4 +7,6 @@ export default Controller.extend({
 
   windowView: service(),
 
+  darkBackground: false,
+
 });

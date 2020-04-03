@@ -60,6 +60,8 @@ export default Component.extend({
 
   showPdfModal: false,
 
+  showTemplateInstructionsSheet: false,
+
   pickObjectsPeriod: false,
 
   mode: "view", // view or edit
@@ -70,6 +72,12 @@ export default Component.extend({
     this.fetchDashboard();
     this.set("steps", [{ name: "Browse", url: "/i2/dashboard/elements" }]);
     this.set("dashboardName", this.get("dashboard.name"));
+
+    if (this.get("showTemplateInstructions", true)) {
+      this.get("windowView").open("rightSideSheet");
+      this.set("showTemplateInstructionsSheet", true);
+      this.set("showTemplateInstructions", null);
+    }
   },
 
   willDestroyElement: function() {
@@ -88,25 +96,25 @@ export default Component.extend({
       });
 
       Mousetrap.bind("shift+b", function() {
-        if(editor.mode == "edit") {
+        if (editor.mode == "edit") {
           editor.set("showAddObjectsSheet", !editor.showAddObjectsSheet);
         }
       });
 
       Mousetrap.bind("t a b l e", function() {
-        if(editor.mode == "edit" && editor.showAddObjectsSheet) {
+        if (editor.mode == "edit" && editor.showAddObjectsSheet) {
           editor.send("addTable");
         }
       });
 
       Mousetrap.bind("s h e e t", function() {
-        if(editor.mode == "edit" && editor.showAddObjectsSheet) {
+        if (editor.mode == "edit" && editor.showAddObjectsSheet) {
           editor.send("addSheet");
         }
       });
 
       Mousetrap.bind("t e x t", function() {
-        if(editor.mode == "edit" && editor.showAddObjectsSheet) {
+        if (editor.mode == "edit" && editor.showAddObjectsSheet) {
           editor.send("addText");
         }
       });
@@ -184,7 +192,9 @@ export default Component.extend({
   fetchDashboard: function() {
     let { dashboard } = this.getProperties("dashboard");
 
-    if(dashboard) { this.get("user").set("theme", dashboard.theme); }
+    if (dashboard) {
+      this.get("user").set("theme", dashboard.theme);
+    }
 
     this.get("ajax")
       .request("/i2/dashboards/" + dashboard.sid + "/objects")
@@ -413,6 +423,10 @@ export default Component.extend({
       this.set(field, false);
     },
 
+    handleCloseTemplateInstructions() {
+      this.closeTemplateInstructions();
+    },
+
     confirmDeletion: function() {
       this.set("showDeleteConfirmation", true);
     },
@@ -474,6 +488,7 @@ export default Component.extend({
       this.get("windowView").open("rightSideNav");
       this.set("editingObject", object);
       this.set("showAddObjectsSheet", false);
+      this.closeTemplateInstructions();
     },
 
     getMetrics: function(filter) {
@@ -484,15 +499,20 @@ export default Component.extend({
       this.set("showErrors", false);
     },
 
+    openTemplateInstructionsSheet() {
+      this.set("showTemplateInstructionsSheet", true);
+      this.get("windowView").open("rightSideSheet");
+    },
+
     savePdf() {
       var comp = this;
       this.set("showPdfModal", true);
 
-      later((function() {
+      later(function() {
         comp.createDashboardPdf();
         // Default animation is 1000
         // https://www.chartjs.org/docs/latest/configuration/animations.html#animation-configuration
-      }), 1200);
+      }, 1200);
     },
 
     setName() {
@@ -521,7 +541,7 @@ export default Component.extend({
 
     snapshot: function() {
       let goals = this.get("goals").map(goal => {
-        return goal.toJSON()
+        return goal.toJSON();
       });
 
       let data = {
@@ -617,27 +637,27 @@ export default Component.extend({
     /  Dashboard Intro Shepherd actions
     */
     dashboardIntro() {
-      if(this.mode == "edit") {
-        this.send('toggleMode');
+      if (this.mode == "edit") {
+        this.send("toggleMode");
       }
-      this.set("pop", "dashboardintro")
+      this.set("pop", "dashboardintro");
     },
     afterDashboardIntro() {
-      if(this.mode == "view") {
-        this.send('toggleMode');
+      if (this.mode == "view") {
+        this.send("toggleMode");
       }
-      this.set('pop', 'addblocks');
+      this.set("pop", "addblocks");
     },
     afterToEdit() {
-      let self = this
+      let self = this;
       let objects = self.dashboard.objects || [];
       let object = objects.filter(function(o) {
         return o.kind != "text";
       })[0];
-      self.send('editObject', object.id);
-      later((function() {
-        self.set('pop', 'toggleblockoptions');
-      }), 200);
+      self.send("editObject", object.id);
+      later(function() {
+        self.set("pop", "toggleblockoptions");
+      }, 200);
     }
   },
 
@@ -743,6 +763,11 @@ export default Component.extend({
           self.set("showPdfModal", false);
         }, 1000);
       });
+  },
+
+  closeTemplateInstructions() {
+    this.set("showTemplateInstructionsSheet", false);
+    this.get("windowView").close("rightSideSheet");
   },
 
   scrollToObject: function(id, delay = 200) {

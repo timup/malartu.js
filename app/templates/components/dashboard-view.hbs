@@ -13,7 +13,7 @@
   {{/if}}
 
   {{#if editingObject}}
-    <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
+    <div class="dashboardAddObjects rightSideNav-{{windowView.rightSideNav}} rightSideSheet-{{windowView.rightSideSheet}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}" id="dashboardAddObjects">
       {{dashboard/add-object
         addMetric=(action "addMetric")
         addSheet=(action "addSheet")
@@ -57,6 +57,13 @@
             onAction=(action "dashboardIntro")
           )
         )
+        (if template
+          (hash
+            text="Template instructions"
+            icon="tools_major_monotone"
+            onAction=(action "openTemplateInstructionsSheet")
+          )
+        )
       )
 
       (array
@@ -70,6 +77,13 @@
             text="Guide"
             icon="behavior_major_monotone"
             onAction=(action "dashboardIntro")
+          )
+        )
+        (if template
+          (hash
+            text="Template instructions"
+            icon="tools_major_monotone"
+            onAction=(action "openTemplateInstructionsSheet")
           )
         )
       )
@@ -475,4 +489,17 @@
       onNext=(action (mut pop) "")
     }}
   {{/if}}
+{{/if}}
+
+{{#if template}}
+  {{#malartu-sheet
+    open=showTemplateInstructionsSheet
+    onClose=(action "handleCloseTemplateInstructions")
+  }}
+    {{template-instructions
+      dashboardIntro=(action "dashboardIntro")
+      onClose=(action "handleCloseTemplateInstructions")
+      template=template
+    }}
+  {{/malartu-sheet}}
 {{/if}}

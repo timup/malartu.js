@@ -1,7 +1,9 @@
-import DS from 'ember-data';
+import ApplicationSerializer from "./application";
 
-export default DS.RESTSerializer.extend({
+export default ApplicationSerializer.extend({
+
   normalizeResponse(store, primaryModelClass, payload, id) {
+
     return this._super(...arguments);
   }
 });

@@ -208,6 +208,16 @@
       width: calc(100% - #{$rightSideNavWidth} - #{$sidebarWidth} - #{$subNavWidth});
     }
   }
+
+  &.rightSideSheet-open {
+    width: calc(100% - #{$rightSideSheetWidth} - #{$sidebarWidth});
+    will-change: width;
+    transition: width duration(slow) easing(base);
+
+    &.sidebarSubNav-open {
+      width: calc(100% - #{$rightSideSheetWidth} - #{$sidebarWidth} - #{$subNavWidth});
+    }
+  }
 }
 
 .addObjectSpacer {
@@ -399,5 +409,11 @@
     @include truncate;
     max-width: 150px;
     font-style: italic;
+  }
+}
+
+.Malartu-Outlet--public {
+  .Malartu-Snapshot {
+    padding-top: $topNavHeight;
   }
 }
