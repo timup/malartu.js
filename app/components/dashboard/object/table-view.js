@@ -59,7 +59,7 @@ export default Component.extend(EditableTable, {
         nextTo.forEach(column => {
           let prior = column.prior;
           let days = Math.ceil(moment.duration(period).asDays() * prior);
-          let columnEndDate = moment(endDate).subtract(days, "days").subtract(1, "day");
+          let columnEndDate = moment(endDate).subtract(days, "days");
 
           endDates.push(moment(columnEndDate).format("YYYY-MM-DD"));
         });
