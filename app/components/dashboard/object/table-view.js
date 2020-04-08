@@ -55,13 +55,15 @@ export default Component.extend(EditableTable, {
 
       let endDates = [];
 
-      nextTo.forEach(column => {
-        let prior = column.prior;
-        let days = Math.ceil(moment.duration(period).asDays() * prior);
-        let columnEndDate = moment(endDate).subtract(days, "days");
+      if (nextTo) {
+        nextTo.forEach(column => {
+          let prior = column.prior;
+          let days = Math.ceil(moment.duration(period).asDays() * prior);
+          let columnEndDate = moment(endDate).subtract(days, "days");
 
-        endDates.push(moment(columnEndDate).format("YYYY-MM-DD"));
-      });
+          endDates.push(moment(columnEndDate).format("YYYY-MM-DD"));
+        });
+      }
 
       return endDates;
     }
