@@ -61,7 +61,10 @@ export default Component.extend(EditableTable, {
           let days = Math.ceil(moment.duration(period).asDays() * prior);
           let columnEndDate = moment(endDate)
             .subtract(days, "days")
-            .subtract(1, "day");
+
+          if (!column.budget) {
+            columnEndDate.subtract(1, "day");
+          }
 
           endDates.push(moment(columnEndDate).format("YYYY-MM-DD"));
         });
