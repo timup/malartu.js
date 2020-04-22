@@ -95,16 +95,16 @@ export default Component.extend({
             active: false,
             integrated: true
           },
-          {
-            category: "financial",
-            description:
-              "Connect financial data and accounting information from On Premise QuickBooks.",
-            name: "QuickBooks Enterprise",
-            timeframes: ["monthly", "daily"],
-            uid: "quickbooks_enterprise",
-            active: false,
-            integrated: true
-          },
+          // {
+          //   category: "financial",
+          //   description:
+          //     "Connect financial data and accounting information from On Premise QuickBooks.",
+          //   name: "QuickBooks Enterprise",
+          //   timeframes: ["monthly", "daily"],
+          //   uid: "quickbooks_enterprise",
+          //   active: false,
+          //   integrated: true
+          // },
           {
             category: "financial",
             description: "Connect financial data from Square.",

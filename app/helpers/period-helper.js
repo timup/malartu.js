@@ -19,6 +19,8 @@ export function periodHelper(params, hash) {
     return "Prior Week";
   } else if (period == "last_month") {
     return "Prior Month";
+  } else if (period == "last_2_months") {
+    return "Last 2 Months";
   } else if (period == "last_3_months") {
     return "Last 3 Months";
   } else if (period == "last_6_months") {
