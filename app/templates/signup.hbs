@@ -17,7 +17,7 @@
 
               <input type="password" class="malartu-input full" placeholder="Confirm Password" id="password_confirmation" onkeyup={{action "verify"}}>
 
-              {{malartu-button text=(if loading "Loading..." "Sign Up") onClick=(action "signUp") disabled=true fullWidth=true primary=true}}
+              {{malartu-button text=(if loading "Loading..." "Sign Up") onClick=(action "signUp") disabled=disabled fullWidth=true primary=true}}
             {{/malartu-form-layout}}
           {{/card.section}}
         {{/malartu-card}}
