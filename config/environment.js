@@ -65,9 +65,9 @@ module.exports = function(environment) {
   }
 
   if (deployTarget === 'staging') {
-    ENV.APP.backend = "https://app.staging.malartu.co";
-    ENV.APP.leaf = "https://app.staging.malartu.co";
-    ENV.APP.websockets = "wss://app.staging.malartu.co";
+    ENV.APP.backend = "http://malartu-staging.malartu.co";
+    ENV.APP.leaf = "http://leaf-staging.malartu.co";
+    ENV.APP.websockets = "ws://malartu-staging.malartu.co";
     ENV.APP.stripe_key = "pk_test_X2eRqKhxYMiPDxykfK14Fp9G";
   }
 
