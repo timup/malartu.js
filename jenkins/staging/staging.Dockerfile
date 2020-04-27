@@ -5,6 +5,8 @@ RUN yarn global add ember-cli@3.17.0
 
 WORKDIR /app
 
+ENV DEPLOY_TARGET=${DEPLOY_TARGET}
+
 COPY . /app  
 RUN yarn install
 RUN yarn build
