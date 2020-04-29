@@ -11,6 +11,4 @@ COPY . /app
 RUN yarn install
 RUN yarn build
 
-# reloacte to proper dir
-# COPY /app/dist /app
 CMD /bin/bash
