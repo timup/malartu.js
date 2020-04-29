@@ -220,3 +220,22 @@
     @include multiLineEllipsis($lineHeight: rem(20px), $lineCount: 4, $bgColor: color("white"));
   }
 }
+
+.Malartu-Template__AuthorLink {
+  color: color('ink');
+  text-decoration: none;
+
+  &:hover,
+  &:active {
+    color: color('ink', 'light');
+    text-decoration: none;
+  }
+
+  &-disabled {
+    &:hover,
+    &:active {
+      color: color('ink');
+      text-decoration: none;
+    }
+  }
+}

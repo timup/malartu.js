@@ -99,11 +99,13 @@
 
       {{#card.section}}
         {{#malartu-stack vertical=true}}
-          {{#malartu-link
+          {{!-- {{#malartu-link
             external=true
-            monochrome=true
             url=template.authorLink
-          }}
+          }} --}}
+
+          <a href="{{template.authorLink}}" class="Malartu-Template__AuthorLink {{if template.authorLink "" "Malartu-Template__AuthorLink-disabled"}}">
+
             {{#malartu-stack
               alignment="center"
               spacing="tight"
@@ -118,7 +120,8 @@
                 {{template.authorName}}
               {{/malartu-text-style}}
             {{/malartu-stack}}
-          {{/malartu-link}}
+          </a>
+          {{!-- {{/malartu-link}} --}}
 
           <p>
             {{template.authorDescription}}
