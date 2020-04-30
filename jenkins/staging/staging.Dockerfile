@@ -11,4 +11,4 @@ COPY . /app
 RUN yarn install
 RUN yarn build
 
-CMD /bin/bash
+CMD ["sleep", "infinity"]
