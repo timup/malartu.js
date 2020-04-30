@@ -78,13 +78,13 @@ $containerPadding: 5%;
   z-index: 800;
 
   .MalartuAuthentication__BrandImage {
-    z-index: 1000;
-    top: calc(#{$topNavHeight} + 50px);
-    position: absolute;
-    left: calc(50% - 250px + #{spacing("loose")});
+    // z-index: 1000;
+    // top: calc(#{$topNavHeight} + 50px);
+    // position: absolute;
+    // left: calc(50% - 250px + #{spacing("loose")});
     width: 125px;
     display: block;
-    margin: 0px auto 15px auto;
+    margin: spacing() spacing();
   }
 
   .rendering {

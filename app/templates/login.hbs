@@ -1,13 +1,11 @@
-<div class="logIn">
-  <img src="/assets/images/malartu.png" alt="malartu brand image" class="MalartuAuthentication__BrandImage">
-  <div class="rendering">
-    <form>
+{{#malartu-page}}
+  <div class="logIn">
+    <div class="rendering">
       {{#malartu-layout as |layout|}}
         {{#layout.section}}
+          <img src="/assets/images/malartu.png" alt="malartu brand image" class="MalartuAuthentication__BrandImage">
           {{#malartu-card sectioned=true }}
-
-              {{#malartu-form-layout as |form|}}
-                
+            {{#malartu-form-layout as |form|}}
                 {{malartu-text-field
                   id="email" 
                   label="Email"
@@ -24,22 +22,15 @@
                   type="password"
                 }}
 
-
-                {{!-- <input type="text" class="malartu-input full" placeholder="email" id="email">
-                <input type="password" class="malartu-input full" placeholder="password" id="password"> --}}
-
                 {{malartu-button 
-                  
                   loading=loading
                   text="Login"
                   onClick=(action "login") 
                   submit=true 
-                   
                   fullWidth=true 
                   primary=true
                 }}
-
-              {{/malartu-form-layout}}
+            {{/malartu-form-layout}}
           {{/malartu-card}}
         {{/layout.section}}
 
@@ -58,6 +49,19 @@
           </div>
         {{/layout.section}}
       {{/malartu-layout}}
+    </div>
+  </div>
+{{/malartu-page}}
+
+{{!-- <div class="logIn">
+  <img src="/assets/images/malartu.png" alt="malartu brand image" class="MalartuAuthentication__BrandImage">
+  <div class="rendering">
+    <form>
+      
+        
+
+        
+      
     </form>
   </div>
-</div>
+</div> --}}
