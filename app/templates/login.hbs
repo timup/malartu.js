@@ -1,30 +1,59 @@
 <div class="logIn">
-  <img src="/assets/images/malartu.png" alt="">
+  <img src="/assets/images/malartu.png" alt="malartu brand image" class="MalartuAuthentication__BrandImage">
   <div class="rendering">
     <form>
       {{#malartu-layout as |layout|}}
         {{#layout.section}}
-          {{#malartu-card title="Sign in" as |card|}}
-            {{#card.section}}
-              {{#malartu-form-layout as |form|}}
-                <input type="text" class="malartu-input full" placeholder="email" id="email">
-                <input type="password" class="malartu-input full" placeholder="password" id="password">
+          {{#malartu-card sectioned=true }}
 
-                {{malartu-button text=(if loading "Loading..." "Login") onClick=(action "login") submit=true disabled=loading fullWidth=true primary=true}}
+              {{#malartu-form-layout as |form|}}
+                
+                {{malartu-text-field
+                  id="email" 
+                  label="Email"
+                  type="email"
+                }}
+
+                {{malartu-text-field 
+                  id="password"
+                  label="Password" 
+                  labelAction=(hash
+                    text="Forgot password?"
+                    onAction=(action (mut dummy))
+                  )
+                  type="password"
+                }}
+
+
+                {{!-- <input type="text" class="malartu-input full" placeholder="email" id="email">
+                <input type="password" class="malartu-input full" placeholder="password" id="password"> --}}
+
+                {{malartu-button 
+                  
+                  loading=loading
+                  text="Login"
+                  onClick=(action "login") 
+                  submit=true 
+                   
+                  fullWidth=true 
+                  primary=true
+                }}
+
               {{/malartu-form-layout}}
-            {{/card.section}}
           {{/malartu-card}}
         {{/layout.section}}
 
         {{#layout.section}}
           <div class="footer">
             {{#malartu-text-container spacing="tight"}}
+              
               <div>
                 {{#malartu-text-style variation="subdued"}}
                   Don't have an account?
                   {{malartu-link url="signup" text="Sign up for free" onClick=(transition-to "signup")}}
                 {{/malartu-text-style}}
               </div>
+              
             {{/malartu-text-container}}
           </div>
         {{/layout.section}}
