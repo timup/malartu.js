@@ -1,4 +1,4 @@
 #!/bin/sh
-docker build --squash --compress -t docker.pkg.github.com/malartu-platform/malartu.js/js-staging:latest -f jenkins/staging/staging.Dockerfile .
+docker build --squash --compress -t registry.gitlab.com/malartu-admin/malartu.js/staging:latest  -f jenkins/staging/staging.Dockerfile .
 
-docker push docker.pkg.github.com/malartu-platform/malartu.js/js-staging:latest
+docker push registry.gitlab.com/malartu-admin/malartu.js/staging:latest
