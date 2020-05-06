@@ -1,8 +1,9 @@
 <div class="signUp">
-  <img src="/assets/images/malartu-white.png" alt="malartu brand image" class="MalartuAuthentication__BrandImage">
+  
   <div class="rendering">
     {{#malartu-layout as |layout|}}
       {{#layout.section}}
+        <img src="/assets/images/malartu-white.png" alt="malartu brand image" class="MalartuAuthentication__BrandImage">
         {{#malartu-card sectioned=true}}
             {{#malartu-form-layout as |form|}}
               {{#form.group}}
@@ -67,17 +68,13 @@
         <div class="footer">
           {{#malartu-text-container spacing="tight"}}
             <div>
-              {{#malartu-text-style variation="subdued"}}
-                By creating an account, you agree to the
-                <a href='https://www.malartu.co/terms-conditions/' target="_blank" rel="noopener noreferrer">Terms of Service</a>
-              {{/malartu-text-style}}
+              By creating an account, you agree to the
+              {{malartu-link url="https://www.malartu.co/terms-conditions/" text="Terms of Service" external=true}}
             </div>
 
             <div>
-              {{#malartu-text-style variation="subdued"}}
-                Already have an account?
-                {{malartu-link url="login" text="Sign In" onClick=(transition-to "login")}}
-              {{/malartu-text-style}}
+              Already have an account?
+              {{malartu-link url="login" text="Sign In" onClick=(transition-to "login")}}
             </div>
           {{/malartu-text-container}}
         </div>

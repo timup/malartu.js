@@ -1,7 +1,53 @@
-<div class="logIn">
+{{!-- <div class="logIn">
   <form>
     <img src="/assets/images/malartu.png" alt="">
     <input type="text" class="malartu-input full" placeholder="email" id="email">
     <button type="submit" id="button" class="mbtn green full" {{action "sendInstructions"}}>Send Reset Instructions</button>
   </form>
-</div>
+</div> --}}
+
+{{#malartu-page}}
+  <div class="logIn">
+    <div class="rendering">
+      {{#malartu-layout as |layout|}}
+        {{#layout.section}}
+          <img src="/assets/images/malartu.png" alt="malartu brand image" class="MalartuAuthentication__BrandImage">
+
+          {{#malartu-card sectioned=true }}
+            {{#malartu-form-layout as |form|}}
+                {{malartu-text-field
+                  id="forgotEmail" 
+                  label="Email"
+                  type="email"
+                }}
+
+                {{malartu-button 
+                  loading=loading
+                  text="Send Reset Instructions"
+                  onClick=(action "sendResetInstructions")
+                  submit=true 
+                  fullWidth=true 
+                  primary=true
+                }}
+            {{/malartu-form-layout}}
+          {{/malartu-card}}
+        {{/layout.section}}
+
+        {{#layout.section}}
+          <div class="footer">
+            {{#malartu-text-container spacing="tight"}}
+              
+              <div>
+                {{#malartu-text-style variation="subdued"}}
+                  Don't have an account?
+                  {{malartu-link url="signup" text="Sign up for free" onClick=(transition-to "signup")}}
+                {{/malartu-text-style}}
+              </div>
+              
+            {{/malartu-text-container}}
+          </div>
+        {{/layout.section}}
+      {{/malartu-layout}}
+    </div>
+  </div>
+{{/malartu-page}}
