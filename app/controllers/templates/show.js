@@ -32,33 +32,30 @@ export default Controller.extend({
   hasRequiredSchedules: computed(
     "user.filter",
     "schedules.{value,isRunning}",
-    function() {
-      if (this.get("schedules.isRunning")) {
-        return true;
-      }
+    "model.template.{value,isRunning}",
+    function () {
+      let templateIntegrations = this.get("model.template.value.integrations");
       let activeIntegrations = (this.get("schedules.value") || []).map(
-        schedule => {
+        (schedule) => {
           if (schedule.active) {
             return schedule.integration;
           }
         }
       );
-
-      let compared = [];
-
-      if (this.get("model.template.value.integrations")) {
-        compared = this.get("model.template.value.integrations")
-        .map(function(i) {
-          return activeIntegrations.includes(i);
-        })
-        .uniq();
+      if (templateIntegrations.length) {
+        let compared = [];
+        compared = templateIntegrations
+          .map(function (i) {
+            return activeIntegrations.includes(i);
+          })
+          .uniq();
+        return compared.length == 1 && compared[0];
       }
-  
-      return this.model.template.value.integrations.length == 0 || (compared.length == 1 && compared[0]);
+      return true;
     }
   ),
 
-  userFilter: computed("user.filter", function() {
+  userFilter: computed("user.filter", function () {
     let filter = {};
     if (this.user.filter) {
       let split = this.user.filter.split("=");
@@ -67,18 +64,18 @@ export default Controller.extend({
     return filter;
   }),
 
-  schedules: computed("user.filter", function() {
+  schedules: computed("user.filter", function () {
     return this.get("schedulesTask").perform();
   }),
 
-  schedulesTask: task(function*() {
+  schedulesTask: task(function* () {
     let schedules = yield this.get("ajax")
       .request("/i2/schedules")
       .then(
-        resp => {
+        (resp) => {
           return resp.schedules;
         },
-        e => {
+        (e) => {
           return [];
         }
       );
@@ -92,7 +89,7 @@ export default Controller.extend({
 
     useTemplate() {
       this.buildTemplate();
-    }
+    },
   },
 
   buildTemplate() {
@@ -102,7 +99,7 @@ export default Controller.extend({
     self.set("buildButtonLoading", true);
 
     template.build(this.userFilter).then(
-      function(response) {
+      function (response) {
         self.clearTemplateBuild();
         self.set("templateBuildSuccess", true);
         self.set("templateStatusCode", 201);
@@ -116,12 +113,12 @@ export default Controller.extend({
         } else {
           if (dashboard) {
             self.transitionToRoute("dashboard/show", dashboard.sid, {
-              queryParams: { showTemplateInstructions: "true" }
+              queryParams: { showTemplateInstructions: "true" },
             });
           }
         }
       },
-      function(error) {
+      function (error) {
         self.set("buildModalOpen", true);
         self.handleErrors(error);
         self.clearTemplateBuild();
@@ -153,12 +150,12 @@ export default Controller.extend({
 
   handleWarnings(warnings) {
     let messages = [];
-    let missingMetricErrors = warnings.map(function(warning) {
+    let missingMetricErrors = warnings.map(function (warning) {
       if (warning.error.message === "Missing Metric Error") {
         return warning.error;
       }
     });
-    let missingMetrics = missingMetricErrors.map(function(error) {
+    let missingMetrics = missingMetricErrors.map(function (error) {
       return error.metric.name;
     });
 
@@ -179,11 +176,15 @@ export default Controller.extend({
     this.set("showErrors", true);
   },
 
-  templateBuildTask: task(function*(template, delay = 300) {
+  templateBuildTask: task(function* (template, delay = 300) {
     let self = this;
-    while (!self.templateBuildSuccess && self.templateStatusCode === 424 && self.buildModalOpen) {
+    while (
+      !self.templateBuildSuccess &&
+      self.templateStatusCode === 424 &&
+      self.buildModalOpen
+    ) {
       yield template.build(self.userFilter).then(
-        function(response) {
+        function (response) {
           self.set("templateBuildSuccess", true);
           self.set("templateStatusCode", 201);
 
@@ -191,7 +192,7 @@ export default Controller.extend({
           self.set("dashboard", dashboard);
           self.dashboards.add(dashboard);
         },
-        function(error) {
+        function (error) {
           if (error instanceof TemplateBuildError) {
             return "";
           } else {
@@ -202,5 +203,5 @@ export default Controller.extend({
       yield timeout(delay);
       delay = delay * 1.5;
     }
-  }).cancelOn("deactivate")
+  }).cancelOn("deactivate"),
 });
