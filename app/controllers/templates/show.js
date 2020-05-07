@@ -46,7 +46,7 @@ export default Controller.extend({
 
       let compared = [];
 
-      if (this.get(this.get("model.template.value.integrations"))) {
+      if (this.get("model.template.value.integrations")) {
         compared = this.get("model.template.value.integrations")
         .map(function(i) {
           return activeIntegrations.includes(i);
