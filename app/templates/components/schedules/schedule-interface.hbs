@@ -63,7 +63,14 @@
         day of each month
       {{/if}}
 
+      at 
 
+      <select class="browser-default" onchange={{action "updateTime" value="target.value"}} style="width: 80px; height: 25px; font-size: 14px;display: inline-block">
+        {{#each scheduleTimes as |time|}}
+          <option value={{time.value}} selected={{eq schedule.pull_time time.value}}>{{time.label}}</option>
+        {{/each}}
+      </select>
+      
     </div>
   </div>
 
