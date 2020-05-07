@@ -34,7 +34,14 @@ export default Controller.extend({
     "schedules.{value,isRunning}",
     "model.template.{value,isRunning}",
     function () {
-      let templateIntegrations = this.get("model.template.value.integrations");
+      if (
+        this.get("schedules.isRunning") ||
+        this.get("model.template.isRunning")
+      ) {
+        return true;
+      }
+
+      let templateIntegrations =  this.get("model.template.value.integrations") || [];
       let activeIntegrations = (this.get("schedules.value") || []).map(
         (schedule) => {
           if (schedule.active) {
