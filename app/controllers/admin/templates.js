@@ -15,6 +15,8 @@ export default Controller.extend({
 
   newTemplateDescription: null,
 
+  newTemplateImageUrl: null,
+
   newTemplateKind: "board",
 
   newTemplateName: null,
@@ -79,6 +81,7 @@ export default Controller.extend({
         description: this.get("newTemplateDescription"),
         kind: this.get("newTemplateKind"),
         live: false,
+        image_url: this.get("newTemplateImageUrl"),
         video_link: this.get("newTemplateVideoLink")
       };
       this.get("ajax").post("/i2/admin/templates", {template: data}).then((resp) => {

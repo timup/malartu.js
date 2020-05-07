@@ -58,14 +58,22 @@
   {{/layout.section}}
 
   {{#layout.section}}
-    {{#malartu-card
-      sectioned=true
-      title="Template walk through"
-    }}
-      {{malartu-video 
-        url=template.videoLink
+    {{#if template.imageUrl}}
+      {{#malartu-card
+        sectioned=true
       }}
-    {{/malartu-card}}
+        <img src={{template.imageUrl}} />
+      {{/malartu-card}}
+    {{else}}
+      {{#malartu-card
+        sectioned=true
+        title="Template walk through"
+      }}
+        {{malartu-video 
+          url=template.videoLink
+        }}
+      {{/malartu-card}}
+    {{/if}}
   {{/layout.section}}
 
   {{#layout.section 
@@ -91,11 +99,13 @@
 
       {{#card.section}}
         {{#malartu-stack vertical=true}}
-          {{#malartu-link
+          {{!-- {{#malartu-link
             external=true
-            monochrome=true
             url=template.authorLink
-          }}
+          }} --}}
+
+          <a href="{{template.authorLink}}" class="Malartu-Template__AuthorLink {{if template.authorLink "" "Malartu-Template__AuthorLink-disabled"}}">
+
             {{#malartu-stack
               alignment="center"
               spacing="tight"
@@ -110,7 +120,8 @@
                 {{template.authorName}}
               {{/malartu-text-style}}
             {{/malartu-stack}}
-          {{/malartu-link}}
+          </a>
+          {{!-- {{/malartu-link}} --}}
 
           <p>
             {{template.authorDescription}}

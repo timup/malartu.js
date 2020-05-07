@@ -60,6 +60,12 @@
         }}
 
         {{malartu-text-field
+          label="Thumbnail Image URL"
+          value=viewingTemplate.image_url
+          onBlur=(action "updateTemplate" viewingTemplate.id "image_url")
+        }}
+
+        {{malartu-text-field
           label="Video Link"
           value=viewingTemplate.video_link
           onBlur=(action "updateTemplate" viewingTemplate.id "video_link")
@@ -139,6 +145,12 @@
           )
           value=newTemplateKind
           onChange=(action (mut newTemplateKind))
+        }}
+
+        {{malartu-text-field
+          label="Thumbnail Image URL"
+          value=newTemplateImageUrl
+          onChange=(action (mut newTemplateImageUrl))
         }}
 
         {{malartu-text-field

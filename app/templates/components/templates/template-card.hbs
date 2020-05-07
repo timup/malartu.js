@@ -4,10 +4,14 @@
   {{!-- <div class="Malartu-TemplateCard__Overlay"></div> --}}
 
   <div class="Malartu-TemplateCard__Media">
-    {{#if templateVideoId}}
-      <img src="https://img.youtube.com/vi/{{templateVideoId}}/mqdefault.jpg" alt={{templateMediaAltText}}>
+    {{#if template.imageUrl}}
+      <img src={{template.imageUrl}} alt={{templateMediaAltText}}/>
     {{else}}
-      <img src="https://placehold.it/1600x900" alt={{templateMediaAltText}}/>
+      {{#if templateVideoId}}
+        <img src="https://img.youtube.com/vi/{{templateVideoId}}/mqdefault.jpg" alt={{templateMediaAltText}}>
+      {{else}}
+        <img src="https://placehold.it/1600x900" alt={{templateMediaAltText}}/>
+      {{/if}}
     {{/if}}
   </div>
 
