@@ -22,11 +22,4 @@ jobs:
         with:
           coverageCommand: yarn test
           debug: true
-
-      - name: Send Slack notification
-        uses: 8398a7/action-slack@v2
-        with:
-          status: ${{ job.status }}
-          author_name: Integration Test
-        env: 
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          
