@@ -1,5 +1,6 @@
 import Component from "@ember/component";
 import { computed, set } from "@ember/object";
+import moment from "moment";
 
 export default Component.extend({
   monthlyPull: computed(function() {
@@ -16,6 +17,17 @@ export default Component.extend({
 
   quarterly: computed(function() {
     return this.buildArray(126);
+  }),
+
+  scheduleTimes: computed(function() {
+    let times = [];
+    new Array(24).fill().forEach((element, index) => {
+      times.push({
+        value: moment({ hour: index }).format("HH:mm"),
+        label: moment({ hour: index }).format("hh:mm A")
+      });
+    });
+    return times;
   }),
 
   buildArray: function(max) {
@@ -39,6 +51,14 @@ export default Component.extend({
         }
         this.updateSchedule("pull_schedule");
       }
+    },
+
+    updateTime(value) {
+      let schedule = this.get("schedule");
+
+      set(schedule, "pull_time", value);
+
+      this.updateSchedule("pull_time");
     }
   }
 });
