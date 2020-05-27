@@ -58,22 +58,14 @@
   {{/layout.section}}
 
   {{#layout.section}}
-    {{#if template.imageUrl}}
-      {{#malartu-card
-        sectioned=true
+    {{#malartu-card
+      sectioned=true
+      title="Template walk through"
+    }}
+      {{malartu-video 
+        url=template.videoLink
       }}
-        <img src={{template.imageUrl}} />
-      {{/malartu-card}}
-    {{else}}
-      {{#malartu-card
-        sectioned=true
-        title="Template walk through"
-      }}
-        {{malartu-video 
-          url=template.videoLink
-        }}
-      {{/malartu-card}}
-    {{/if}}
+    {{/malartu-card}}
   {{/layout.section}}
 
   {{#layout.section 
