@@ -8,8 +8,6 @@
 
   {{#malartu-form-layout as |formLayout|}}
   {{#if (not-eq object.kind "text")}}
-    {{!-- <div class="title">Name</div> --}}
-    {{!-- <input type="text" class="malartu-input bottom full" value="{{object.name}}" onchange={{action "setName" value="target.value"}}> --}}
     {{malartu-text-field
       label="Name"
       onBlur=(action "setName")
@@ -17,23 +15,6 @@
     }}
 
     {{#if (and (not-eq object.kind "sheet") (not forecast))}}
-      {{!-- <div class="title">Type</div>
-      <select class="malartu-input bottom full" onchange={{action "setKind" value="target.value"}}>
-        <option value='bar' selected={{eq object.kind 'bar'}}><span>Bar</span></option>
-        {{#if (gt object.rows.length 1)}}
-          <!-- <option value='funnel' selected={{eq object.kind 'funnel'}}><span>Bar Funnel</span></option> -->
-          <option value='stacked' selected={{eq object.kind 'stacked'}}><span>Stacked</span></option>
-        {{/if}}
-        <option value='line' selected={{eq object.kind 'line'}}><span>Line</span></option>
-        {{#if (gt object.rows.length 1)}}
-          <option value='pie' selected={{eq object.kind 'pie'}}><span>Pie</span></option>
-          <option value='scatter' selected={{eq object.kind 'scatter'}}><span>Scatter</span></option>
-        {{else}}
-          <!-- <option value='dial' selected={{eq object.kind 'dial'}}><span>Dial</span></option> -->
-          <option value='number' selected={{eq object.kind 'number'}}><span>Number</span></option>
-        {{/if}}
-        <option value='table' selected={{eq object.kind 'table'}}><span>Table</span></option>
-      </select> --}}
 
       {{malartu-select
         label="Type"
@@ -87,21 +68,6 @@
         onChange=(action "setKind")
       }}
 
-      {{!-- {{malartu-select
-          label="Kind"
-          options=(array
-            (hash
-              label="Board"
-              value="board"
-            )
-            (hash
-              label="Block"
-              value="block"
-            )
-          )
-          value=newTemplateKind
-          onChange=(action (mut newTemplateKind))
-        }} --}}
     {{/if}}
 
       {{#if (or (eq object.kind "table") (eq object.kind "sheet"))}}
@@ -127,14 +93,6 @@
         {{/malartu-button-group}}
       {{/if}}
 
-      {{!-- {{#if (or (eq object.kind "table") (eq object.kind "sheet"))}} --}}
-        {{!-- <div class="optionGroup marginRightLG">
-          <a href="#" class="option" {{action "setField" "alignment" "left"}} style="{{{if (eq object.alignment "left") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "align-left"}}</a>
-          <a href="#" class="option" {{action "setField" "alignment" "center"}} style="{{{if (eq object.alignment "center") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "align-justify"}}</a>
-          <a href="#" class="option" {{action "setField" "alignment" "right"}} style="{{{if (eq object.alignment "right") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "align-right"}}</a>
-        </div> --}}
-      {{!-- {{/if}} --}}
-
       
       {{#if (not-eq object.kind "sheet")}}
 
@@ -159,11 +117,6 @@
           }}
         {{/malartu-button-group}}
 
-        {{!-- <div class="optionGroup marginRightLG">
-          <a href="#" class="option" {{action "setField" "numberType" "number"}} style="{{{if (eq object.numberType "number") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "hashtag"}}</a>
-          <a href="#" class="option" {{action "setField" "numberType" "dollar"}} style="{{{if (eq object.numberType "dollar") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "dollar-sign"}}</a>
-          <a href="#" class="option" {{action "setField" "numberType" "percent"}} style="{{{if (eq object.numberType "percent") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "percent"}}</a>
-        </div> --}}
 
         {{#if (eq object.kind "bar")}}
 
@@ -187,17 +140,7 @@
             {{/malartu-button}}
           {{/malartu-button-group}}
 
-          {{!-- <div class="optionGroup">
-            <a href="#" class="option" {{action "setField" "barType" "bar"}} style="{{{if (eq object.barType "bar") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "chart-bar"}}</a>
-            <a href="#" class="option" {{action "setField" "barType" "horizontalBar"}} style="{{{if (eq object.barType "horizontalBar") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "chart-bar" class="fa-rotate-90 small"}}</a>
-          </div> --}}
         {{else if (eq object.kind "line")}}
-          {{!-- <div class="optionGroup">
-            <a href="#" class="option" {{action "setField" "lineType" "curve"}}>{{fa-icon "chart-line"}}</a>
-            <a href="#" class="option" {{action "setField" "lineType" "curveSolid"}}>{{fa-icon "chart-line" rotate=90}}</a>
-            <a href="#" class="option" {{action "setField" "lineType" "straight"}}>{{fa-icon "chart-line" rotate=180}}</a>
-            <a href="#" class="option" {{action "setField" "lineType" "straightSolid"}}>{{fa-icon "chart-line" rotate=270}}</a>
-          </div> --}}
 
           {{#malartu-button-group 
             fullWidth=true
@@ -243,44 +186,207 @@
 
 
     {{#if (and (not-eq object.kind "number") (not-eq object.kind "pie") (not (gt object.topX 0)))}}
-      <div class="title">Display Increments</div>
-      <select class="malartu-input bottom full" onchange={{action "setIncrement" value="target.value"}}>
-        <option value="day" selected={{eq object.display_increment "day"}}>Day</option>
-        <option value="week" selected={{eq object.display_increment "week"}}>Week</option>
-        <option value="month" selected={{eq object.display_increment "month"}}>Month</option>
-        <option value="quarter" selected={{eq object.display_increment "quarter"}}>Quarter</option>
-        <option value="year" selected={{eq object.display_increment "year"}}>Year</option>
-        <option value="ttm" selected={{eq object.display_increment "ttm"}}>TTM</option>
-        <option value="full" selected={{eq object.display_increment "full"}}>Entire Period</option>
-      </select>
+      {{malartu-select
+        label="Display Increment"
+        options=(array
+          (hash
+            label="Day"
+            value="day"
+          )
+          (hash
+            label="Week"
+            value="week"
+          )
+          (hash
+            label="Month"
+            value="month"
+          )
+          (hash
+            label="Quarter"
+            value="quarter"
+          )
+          (hash
+            label="Year"
+            value="year"
+          )
+          (hash
+            label="TTM"
+            value="ttm"
+          )
+          (hash
+            label="Entire Period"
+            value="full"
+          )
+        )
+        value=object.display_increment
+        onChange=(action "setIncrement")
+      }}
     {{/if}}
 
-    <div class="title">Period</div>
-    <select class="malartu-input bottom full" onchange={{action "setPeriod" value="target.value"}}>
-      <option value="yesterday" selected={{eq object.period "yesterday"}}>{{period-helper period="yesterday"}}</option>
-      <option value="this_week" selected={{eq object.period "this_week"}}>{{period-helper period="this_week"}}</option>
-      <option value="month_to_date" selected={{eq object.period "month_to_date"}}>{{period-helper period="month_to_date"}}</option>
-      <option value="quarter_to_date" selected={{eq object.period "quarter_to_date"}}>{{period-helper period="quarter_to_date"}}</option>
-      <option value="quarter_to_last_month" selected={{eq object.period "quarter_to_last_month"}}>{{period-helper period="quarter_to_last_month"}}</option>
-      <option value="year_to_date" selected={{eq object.period "year_to_date"}}>{{period-helper period="year_to_date"}}</option>
-      <option value="year_to_last_month" selected={{eq object.period "year_to_last_month"}}>{{period-helper period="year_to_last_month"}}</option>
-      <option value="last_week" selected={{eq object.period "last_week"}}>{{period-helper period="last_week"}}</option>
-      <option value="last_month" selected={{eq object.period "last_month"}}>{{period-helper period="last_month"}}</option>      
-      <option value="last_2_months" selected={{eq object.period "last_2_months"}}>{{period-helper period="last_2_months"}}</option>
-      <option value="last_3_months" selected={{eq object.period "last_3_months"}}>{{period-helper period="last_3_months"}}</option>
-      <option value="last_6_months" selected={{eq object.period "last_6_months"}}>{{period-helper period="last_6_months"}}</option>
-      <option value="last_12_months" selected={{eq object.period "last_12_months"}}>{{period-helper period="last_12_months"}}</option>
-      <option value="last_quarter" selected={{eq object.period "last_quarter"}}>{{period-helper period="last_quarter"}}</option>
-      <option value="last_year" selected={{eq object.period "last_year"}}>{{period-helper period="last_year"}}</option>
-      {{#if (or (eq object.display_increment "day") (eq object.display_increment "week"))}}
-        <option value="last_30_days" selected={{eq object.period "last_30_days"}}>{{period-helper period="last_30_days"}}</option>
-        <option value="last_60_days" selected={{eq object.period "last_60_days"}}>{{period-helper period="last_60_days"}}</option>
-        <option value="last_90_days" selected={{eq object.period "last_90_days"}}>{{period-helper period="last_90_days"}}</option>
-        <option value="last_3_years" selected={{eq object.period "last_3_years"}}>{{period-helper period="last_3_years"}}</option>
-      {{/if}}
-      <option value="last_5_years" selected={{eq object.period "last_5_years"}}>{{period-helper period="last_5_years"}}</option>
-      <option value="custom" selected={{showCustomDates}}>Custom</option>
-    </select>
+
+    {{malartu-select
+      label="Period"
+      options=(if (or (eq object.display_increment "day") (eq object.display_increment "week"))
+        (array
+          (hash
+            label="Yesterday"
+            value="yesterday"
+          )
+          (hash
+            label="This Week"
+            value="this_week"
+          )
+          (hash
+            label="Month to Date"
+            value="month_to_date"
+          )
+          (hash
+            label="Quarter to Date"
+            value="quarter_to_date"
+          )
+          (hash
+            label="Quarter to Last Month"
+            value="quarter_to_last_month"
+          )
+          (hash
+            label="Year to Date"
+            value="year_to_date"
+          )
+          (hash
+            label="Year to Last Month"
+            value="year_to_last_month"
+          )
+          (hash
+            label="Last Week"
+            value="last_week"
+          )
+          (hash
+            label="Last Month"
+            value="last_month"
+          )
+          (hash
+            label="Last 2 Months"
+            value="last_2_months"
+          )
+          (hash
+            label="Last 3 Months"
+            value="last_3_months"
+          )
+          (hash
+            label="Last 6 Months"
+            value="last_6_months"
+          )
+          (hash
+            label="Last 12 Months"
+            value="last_12_months"
+          )
+          (hash
+            label="Last Quarter"
+            value="last_quarter"
+          )
+          (hash
+            label="Last Year"
+            value="last_year"
+          )
+          (hash
+            label="Last 30 Days"
+            value="last_30_days"
+          )
+          (hash
+            label="Last 60 Days"
+            value="last_60_days"
+          )
+          (hash
+            label="Last 90 Days"
+            value="last_90_days"
+          )
+          (hash
+            label="Last 3 Years"
+            value="last_3_years"
+          )
+          (hash
+            label="Last 5 Years"
+            value="last_5_years"
+          )
+          (hash
+            label="Custom"
+            value="custom"
+          )
+        )
+        (array
+          (hash
+            label="Yesterday"
+            value="yesterday"
+          )
+          (hash
+            label="This Week"
+            value="this_week"
+          )
+          (hash
+            label="Month to Date"
+            value="month_to_date"
+          )
+          (hash
+            label="Quarter to Date"
+            value="quarter_to_date"
+          )
+          (hash
+            label="Quarter to Last Month"
+            value="quarter_to_last_month"
+          )
+          (hash
+            label="Year to Date"
+            value="year_to_date"
+          )
+          (hash
+            label="Year to Last Month"
+            value="year_to_last_month"
+          )
+          (hash
+            label="Last Week"
+            value="last_week"
+          )
+          (hash
+            label="Last Month"
+            value="last_month"
+          )
+          (hash
+            label="Last 2 Months"
+            value="last_2_months"
+          )
+          (hash
+            label="Last 3 Months"
+            value="last_3_months"
+          )
+          (hash
+            label="Last 6 Months"
+            value="last_6_months"
+          )
+          (hash
+            label="Last 12 Months"
+            value="last_12_months"
+          )
+          (hash
+            label="Last Quarter"
+            value="last_quarter"
+          )
+          (hash
+            label="Last Year"
+            value="last_year"
+          )
+          (hash
+            label="Last 5 Years"
+            value="last_5_years"
+          )
+          (hash
+            label="Custom"
+            value="custom"
+          )
+        )
+      )
+      value=(if showCustomDates "custom" object.period)
+      onChange=(action "setPeriod")
+    }}
 
     {{#if showCustomDates}}
       <div class="customDates">
