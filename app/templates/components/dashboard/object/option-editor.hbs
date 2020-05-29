@@ -1,11 +1,23 @@
 <div class="optionEditor">
-  <h3>Options</h3>
+  {{#malartu-text-container}}
+    {{malartu-heading 
+      text="Options"
+    }}
+    <br />
+  {{/malartu-text-container}}
+
+  {{#malartu-form-layout as |formLayout|}}
   {{#if (not-eq object.kind "text")}}
-    <div class="title">Name</div>
-    <input type="text" class="malartu-input bottom full" value="{{object.name}}" onchange={{action "setName" value="target.value"}}>
+    {{!-- <div class="title">Name</div> --}}
+    {{!-- <input type="text" class="malartu-input bottom full" value="{{object.name}}" onchange={{action "setName" value="target.value"}}> --}}
+    {{malartu-text-field
+      label="Name"
+      onBlur=(action "setName")
+      value=object.name
+    }}
 
     {{#if (and (not-eq object.kind "sheet") (not forecast))}}
-      <div class="title">Type</div>
+      {{!-- <div class="title">Type</div>
       <select class="malartu-input bottom full" onchange={{action "setKind" value="target.value"}}>
         <option value='bar' selected={{eq object.kind 'bar'}}><span>Bar</span></option>
         {{#if (gt object.rows.length 1)}}
@@ -21,36 +33,130 @@
           <option value='number' selected={{eq object.kind 'number'}}><span>Number</span></option>
         {{/if}}
         <option value='table' selected={{eq object.kind 'table'}}><span>Table</span></option>
-      </select>
-    {{/if}}
-    {{#if (or (eq object.kind "table") (eq object.kind "sheet"))}}
-      <div class="optionGroup marginRightLG">
-        <a href="#" class="option" {{action "setField" "alignment" "left"}} style="{{{if (eq object.alignment "left") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "align-left"}}</a>
-        <a href="#" class="option" {{action "setField" "alignment" "center"}} style="{{{if (eq object.alignment "center") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "align-justify"}}</a>
-        <a href="#" class="option" {{action "setField" "alignment" "right"}} style="{{{if (eq object.alignment "right") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "align-right"}}</a>
-      </div>
+      </select> --}}
+
+      {{malartu-select
+        label="Type"
+        options=(if (gt object.rows.length 1)
+          (array
+            (hash
+              label="Bar"
+              value="bar"
+            )
+            (hash
+              label="Stacked Bar"
+              value="stacked"
+            )
+            (hash
+              label="Line"
+              value="line"
+            )
+            (hash
+              label="Pie"
+              value="pie"
+            )
+            (hash
+              label="Scatter"
+              value="scatter"
+            )
+            (hash
+              label="Table"
+              value="table"
+            )
+          )
+          (array
+            (hash
+              label="Bar"
+              value="bar"
+            )
+            (hash
+              label="Line"
+              value="line"
+            )
+            (hash
+              label="Number"
+              value="number"
+            )
+            (hash
+              label="Table"
+              value="table"
+            )
+          )
+        )
+        value=object.kind
+        onChange=(action "setKind")
+      }}
+
+      {{!-- {{malartu-select
+          label="Kind"
+          options=(array
+            (hash
+              label="Board"
+              value="board"
+            )
+            (hash
+              label="Block"
+              value="block"
+            )
+          )
+          value=newTemplateKind
+          onChange=(action (mut newTemplateKind))
+        }} --}}
     {{/if}}
 
-    {{#if (not-eq object.kind "sheet")}}
-      <div class="optionGroup marginRightLG">
-        <a href="#" class="option" {{action "setField" "numberType" "number"}} style="{{{if (eq object.numberType "number") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "hashtag"}}</a>
-        <a href="#" class="option" {{action "setField" "numberType" "dollar"}} style="{{{if (eq object.numberType "dollar") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "dollar-sign"}}</a>
-        <a href="#" class="option" {{action "setField" "numberType" "percent"}} style="{{{if (eq object.numberType "percent") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "percent"}}</a>
-      </div>
-      {{#if (eq object.kind "bar")}}
-        <div class="optionGroup">
-          <a href="#" class="option" {{action "setField" "barType" "bar"}} style="{{{if (eq object.barType "bar") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "chart-bar"}}</a>
-          <a href="#" class="option" {{action "setField" "barType" "horizontalBar"}} style="{{{if (eq object.barType "horizontalBar") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "chart-bar" class="fa-rotate-90 small"}}</a>
+    {{!-- {{#formLayout.group condensed=true}} --}}
+      {{!-- {{#if (or (eq object.kind "table") (eq object.kind "sheet"))}} --}}
+        {{#malartu-button-group 
+          fullWidth=true
+          segmented=true
+        }}
+          {{malartu-button
+            icon="text-alignment-left_major_monotone"
+            onClick=(action "setField" "alignment" "left")
+            pressed=(eq object.alignment "left")
+          }}
+          {{malartu-button
+            icon="text-alignment-center_major_monotone"
+            onClick=(action "setField" "alignment" "center")
+            pressed=(eq object.alignment "center")
+          }}
+          {{malartu-button
+            icon="text-alignment-right_major_monotone"
+            onClick=(action "setField" "alignment" "right")
+            pressed=(eq object.alignment "right")
+          }}
+        {{/malartu-button-group}}
+      {{!-- {{/if}} --}}
+
+      {{!-- {{#if (or (eq object.kind "table") (eq object.kind "sheet"))}} --}}
+        <div class="optionGroup marginRightLG">
+          <a href="#" class="option" {{action "setField" "alignment" "left"}} style="{{{if (eq object.alignment "left") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "align-left"}}</a>
+          <a href="#" class="option" {{action "setField" "alignment" "center"}} style="{{{if (eq object.alignment "center") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "align-justify"}}</a>
+          <a href="#" class="option" {{action "setField" "alignment" "right"}} style="{{{if (eq object.alignment "right") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "align-right"}}</a>
         </div>
-      {{else if (eq object.kind "line")}}
-        <div class="optionGroup">
-          <a href="#" class="option" {{action "setField" "lineType" "curve"}}>{{fa-icon "chart-line"}}</a>
-          <a href="#" class="option" {{action "setField" "lineType" "curveSolid"}}>{{fa-icon "chart-line" rotate=90}}</a>
-          <a href="#" class="option" {{action "setField" "lineType" "straight"}}>{{fa-icon "chart-line" rotate=180}}</a>
-          <a href="#" class="option" {{action "setField" "lineType" "straightSolid"}}>{{fa-icon "chart-line" rotate=270}}</a>
+      {{!-- {{/if}} --}}
+
+      {{#if (not-eq object.kind "sheet")}}
+        <div class="optionGroup marginRightLG">
+          <a href="#" class="option" {{action "setField" "numberType" "number"}} style="{{{if (eq object.numberType "number") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "hashtag"}}</a>
+          <a href="#" class="option" {{action "setField" "numberType" "dollar"}} style="{{{if (eq object.numberType "dollar") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "dollar-sign"}}</a>
+          <a href="#" class="option" {{action "setField" "numberType" "percent"}} style="{{{if (eq object.numberType "percent") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "percent"}}</a>
         </div>
+        {{#if (eq object.kind "bar")}}
+          <div class="optionGroup">
+            <a href="#" class="option" {{action "setField" "barType" "bar"}} style="{{{if (eq object.barType "bar") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "chart-bar"}}</a>
+            <a href="#" class="option" {{action "setField" "barType" "horizontalBar"}} style="{{{if (eq object.barType "horizontalBar") (concat "color:" user.theme.html.primary)}}}">{{fa-icon "chart-bar" class="fa-rotate-90 small"}}</a>
+          </div>
+        {{else if (eq object.kind "line")}}
+          <div class="optionGroup">
+            <a href="#" class="option" {{action "setField" "lineType" "curve"}}>{{fa-icon "chart-line"}}</a>
+            <a href="#" class="option" {{action "setField" "lineType" "curveSolid"}}>{{fa-icon "chart-line" rotate=90}}</a>
+            <a href="#" class="option" {{action "setField" "lineType" "straight"}}>{{fa-icon "chart-line" rotate=180}}</a>
+            <a href="#" class="option" {{action "setField" "lineType" "straightSolid"}}>{{fa-icon "chart-line" rotate=270}}</a>
+          </div>
+        {{/if}}
       {{/if}}
-    {{/if}}
+    {{!-- {{/formLayout.group}} --}}
 
     {{#if (and (not-eq object.kind "number") (not-eq object.kind "pie") (not (gt object.topX 0)))}}
       <div class="title">Display Increments</div>
@@ -516,4 +622,6 @@
       {{/if}}
     </div>
   {{/if}}
+
+  {{/malartu-form-layout}}
 </div>
