@@ -13,11 +13,31 @@
         getMetrics=(action "getMetrics")
       }}
     {{/if}}
-    <button class="done mbtn hover md" style="background-color: {{{user.theme.html.primary}}}" href="#" {{action "done"}}>Done</button>
-    <div class="actions">
-      <a class="mbtn hover white first" href="#" {{action "copyObject"}}>Copy</a>
-      <a class="mbtn hover orange" href="#" {{action "deleteObject"}}>Delete</a>
+
+    <div style="margin-left:8px;">
+      {{malartu-button
+        fullWidth=true
+        onClick=(action "done")
+        primary=true
+        text="Done"
+      }}
+      <br/>
+
+      {{#malartu-button-group
+        fullWidth=true
+      }}
+        {{malartu-button
+          onClick=(action "copyObject")
+          text="Copy"
+        }}
+        {{malartu-button
+          destructive=true
+          onClick=(action "deleteObject")
+          text="Delete"
+        }}
+      {{/malartu-button-group}}
     </div>
+    
 
     <!-- <div class="flipEdit">
       <a href="#" {{action "flipEdit"}}>
