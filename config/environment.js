@@ -73,9 +73,9 @@ module.exports = function(environment) {
 
   if (deployTarget === 'production') {
     // here you can enable a production-specific feature
-    ENV.APP.backend = "https://v2.malartu.co";
-    ENV.APP.leaf = "https://v2.malartu.co";
-    ENV.APP.websockets = "wss://v2.malartu.co";
+    ENV.APP.backend = "https://app.malartu.co";
+    ENV.APP.leaf = "https://leaf.malartu.co";
+    ENV.APP.websockets = "wss://app.malartu.co";
     ENV.APP.stripe_key = "pk_live_5lAPwuWKypZbPo7OO72gvLNq";
   }
 
