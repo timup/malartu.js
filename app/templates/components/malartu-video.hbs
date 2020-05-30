@@ -1,8 +1,12 @@
 {{#unless hideVideo}}
-  {{#if popover}}
-    <script src="https://fast.wistia.com/embed/medias/gwt3i0fjf7.jsonp" async></script>
-    <span class="wistia_embed wistia_async_{{matcher}} popover=true popoverAnimateThumbnail=true">&nbsp;</span>
-  {{else}}
-    <div class="wistia_embed wistia_async_{{matcher}}"></div>
+  {{#if matcher}}
+    {{#if popover}}
+      <script src="https://fast.wistia.com/embed/medias/gwt3i0fjf7.jsonp" async></script>
+      <span class="wistia_embed wistia_async_{{matcher}} popover=true popoverAnimateThumbnail=true">&nbsp;</span>
+    {{else}}
+      <div class="wistia_embed wistia_async_{{matcher}}"></div>
+    {{/if}}
+  {{else if url}}
+    <iframe width={{width}} height={{height}} src={{url}} frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   {{/if}}
 {{/unless}}

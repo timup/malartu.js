@@ -1,0 +1,86 @@
+.MalartuAdmin__TemplateForm {
+  .contentEditable {
+    height: 150px;
+    background-color: white;
+    border: 1px solid $lightgray;
+    border-radius: $borderRadius;
+    max-height: 500px;
+    overflow: auto;
+  }
+  .optionBar {
+    $height: 30px;
+    height: $height;
+    button {
+      border: 1px solid $lightgray;
+      color: $gray;
+      padding: 5px 5px;
+      cursor: pointer; /* Pointer/hand icon */
+      float: left; /* Float the buttons side by side */
+      &:hover {
+        background-color: rgba(200, 200, 200, 0.2);
+      }
+    }
+    position: relative;
+    .linkOptions {
+      display: inline-block;
+      position: absolute;
+      padding: 5px 10px;
+      top: $height;
+      right: 0px;
+      background-color: white;
+      box-shadow: $mdepth-4;
+      button {
+        color: white;
+        float: right;
+      }
+    }
+  }
+  .objectActions {
+    margin: 25px 0px 15px 0px;
+    .copies {
+      background-color: white;
+      border-radius: $borderRadius;
+      a {
+        display: block;
+      }
+      padding: 5px 10px;
+      max-height: 150px;
+      overflow: auto;
+    }
+  }
+
+  .malartuObject.text,
+  .contentEditable {
+    padding: 8px;
+  }
+  .malartuObject,
+  .contentEditable {
+    h1 {
+      font-size: 25px;
+      line-height: 25px;
+    }
+    h2 {
+      font-size: 22px;
+      line-height: 22px;
+    }
+    h3 {
+      font-size: 16px;
+      line-height: 16px;
+    }
+  }
+
+  .permissionView {
+    .top {
+      margin-bottom: 15px;
+    }
+
+    .permission {
+      text-align: center;
+      display: inline-block;
+      margin-right: 10px;
+      select {
+        margin-top: 5px;
+      }
+    }
+  }
+}

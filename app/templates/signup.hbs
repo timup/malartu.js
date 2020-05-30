@@ -1,25 +1,66 @@
 <div class="signUp">
-  <img src="/assets/images/malartu-white.png" alt="">
+  
   <div class="rendering">
     {{#malartu-layout as |layout|}}
       {{#layout.section}}
-        {{#malartu-card title="Create an account" as |card|}}
-          {{#card.section}}
+        <img src="/assets/images/malartu-white.png" alt="malartu brand image" class="MalartuAuthentication__BrandImage">
+        {{#malartu-card sectioned=true}}
             {{#malartu-form-layout as |form|}}
               {{#form.group}}
-                <input type="text" class="malartu-input full" placeholder="First Name" id="first_name" onkeyup={{action "verify"}}><!--
-                --><input type="text" class="malartu-input full" placeholder="Last Name" id="last_name" onkeyup={{action "verify"}}>
+                {{malartu-text-field
+                  id="first_name" 
+                  label="First Name"
+                  type="text"
+                  onChange=(action "verify")
+                }}
+                {{malartu-text-field
+                  id="last_name" 
+                  label="Last Name"
+                  type="text"
+                  onChange=(action "verify")
+                }}
+                {{!-- <input type="text" class="malartu-input full" placeholder="First Name" id="first_name" onkeyup={{action "verify"}}>
+                <input type="text" class="malartu-input full" placeholder="Last Name" id="last_name" onkeyup={{action "verify"}}> --}}
               {{/form.group}}
 
-              <input type="text" class="malartu-input full" value="{{email}}" placeholder="Email" id="email" onkeyup={{action "verify"}} disabled={{gt email.length 3}}>
+              {{malartu-text-field
+                id="email" 
+                label="Email"
+                type="email"
+                onChange=(action "verify")
+                disabled=(gt email.length 3)
+                value=email 
+              }}
 
-              <input type="password" class="malartu-input full" placeholder="Password" id="password" onkeyup={{action "verify"}}>
+              {{!-- <input type="text" class="malartu-input full" value="{{email}}" placeholder="Email" id="email" onkeyup={{action "verify"}} disabled={{gt email.length 3}}> --}}
 
-              <input type="password" class="malartu-input full" placeholder="Confirm Password" id="password_confirmation" onkeyup={{action "verify"}}>
+              {{malartu-text-field 
+                id="password"
+                label="Password" 
+                type="password"
+                onChange=(action "verify")
+              }}
 
-              {{malartu-button text=(if loading "Loading..." "Sign Up") onClick=(action "signUp") disabled=disabled fullWidth=true primary=true}}
+              {{malartu-text-field 
+                id="password_confirmation"
+                label="Confirm Password" 
+                type="password"
+                onChange=(action "verify")
+              }}
+              {{!-- <input type="password" class="malartu-input full" placeholder="Password" id="password" onkeyup={{action "verify"}}> --}}
+
+              {{!-- <input type="password" class="malartu-input full" placeholder="Confirm Password" id="password_confirmation" onkeyup={{action "verify"}}> --}}
+
+              {{malartu-button 
+                text="Sign Up"
+                onClick=(action "signUp") 
+                disabled=disabled 
+                loading=loading
+                fullWidth=true 
+                primary=true
+              }}
+
             {{/malartu-form-layout}}
-          {{/card.section}}
         {{/malartu-card}}
       {{/layout.section}}
 
@@ -27,17 +68,13 @@
         <div class="footer">
           {{#malartu-text-container spacing="tight"}}
             <div>
-              {{#malartu-text-style variation="subdued"}}
-                By creating an account, you agree to the
-                <a href='https://www.malartu.co/terms-conditions/' target="_blank" rel="noopener noreferrer">Terms of Service</a>
-              {{/malartu-text-style}}
+              By creating an account, you agree to the
+              {{malartu-link url="https://www.malartu.co/terms-conditions/" text="Terms of Service" external=true}}
             </div>
 
             <div>
-              {{#malartu-text-style variation="subdued"}}
-                Already have an account?
-                {{malartu-link url="login" text="Sign In" onClick=(transition-to "login")}}
-              {{/malartu-text-style}}
+              Already have an account?
+              {{malartu-link url="login" text="Sign In" onClick=(transition-to "login")}}
             </div>
           {{/malartu-text-container}}
         </div>

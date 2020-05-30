@@ -1,0 +1,23 @@
+{{#malartu-card sectioned=true}}
+  <div class="Malartu-SettingAction">
+    <div class="Malartu-SettingAction__Setting">
+      {{#if hasBlock}}
+        {{yield}}
+      {{else}}
+        {{text}}
+      {{/if}}
+    </div>
+
+    <div class="Malartu-SettingAction__Action">
+      {{#if action}}
+        {{malartu-button
+          text=action.text
+          disabled=action.disabled
+          loading=action.loading
+          primary=enabled
+          onClick=(action "fireAction" action)
+        }}
+      {{/if}}
+    </div>
+  </div>
+{{/malartu-card}}

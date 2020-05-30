@@ -31,31 +31,79 @@
   )
   as |modal|
 }}
-  {{#modal.section}}
-    {{#malartu-text-container spacing="Loose"}}
-      <div>Name <input type="text" class="malartu-input thin" value="{{viewingTemplate.name}}" onchange={{action (action "updateTemplate" viewingTemplate.id "name") value="target.value"}}></div>
-      <div>
-        Description
-        <textarea name="name" rows="5" cols="80" class="malartu-input full" onchange={{action (action "updateTemplate" viewingTemplate.id "description") value="target.value"}}>{{viewingTemplate.description}}</textarea>
-      </div>
-      <div>
-        Live:
-        <select class="malartu-input thin" name="timezone" onchange={{action (action "updateTemplate" viewingTemplate.id "live") value="target.value"}}>
-          <option value=false selected={{not viewingTemplate.live}}>False</option>
-          <option value=true selected={{viewingTemplate.live}}>True</option>
-        </select>
-      </div>
-      <div>
-        {{viewTemplate.kind}}
-      </div>
-      <div>
-        JSON
-        <textarea name="name" rows="5" cols="80" class="malartu-input full" id="templateJSON" onchange={{action (action "updateTemplate" viewingTemplate.id "json") value="target.value"}}>{{jsonView}}</textarea>
-      </div>
-    {{/malartu-text-container}}
-  {{/modal.section}}
-{{/malartu-modal}}
+  <div class="MalartuAdmin__TemplateForm">
+    {{#malartu-setting-toggle
+      enabled=(not viewingTemplate.live)
+      action=(hash
+        text=(if viewingTemplate.live "Disable" "Go live")
+        onAction=(action "updateTemplate" viewingTemplate.id "live" (not viewingTemplate.live))
+      )
+    }}
+      This template is currently
+      {{#malartu-text-style variation="strong"}}
+        {{if viewingTemplate.live "live" "disabled"}}.
+      {{/malartu-text-style}}
+    {{/malartu-setting-toggle}}
 
+    {{#modal.section}}
+      {{#malartu-text-container spacing="Loose"}}
+
+        {{malartu-text-field
+          label="Name"
+          value=viewingTemplate.name
+          onBlur=(action "updateTemplate" viewingTemplate.id "name")
+        }}
+
+        {{text-editor
+          text=viewingTemplate.description
+          handleChange=(action "updateTemplateDescription" viewingTemplate.id)
+        }}
+
+        {{malartu-text-field
+          label="Thumbnail Image URL"
+          value=viewingTemplate.image_url
+          onBlur=(action "updateTemplate" viewingTemplate.id "image_url")
+        }}
+
+        {{malartu-text-field
+          label="Video Link"
+          value=viewingTemplate.video_link
+          onBlur=(action "updateTemplate" viewingTemplate.id "video_link")
+        }}
+
+        {{malartu-text-field
+          label="Author Name"
+          value=viewingTemplate.author_name
+          onBlur=(action "updateTemplate" viewingTemplate.id "author_name")
+        }}
+
+        {{malartu-text-field
+          label="Author Link"
+          value=viewingTemplate.author_link
+          onBlur=(action "updateTemplate" viewingTemplate.id "author_link")
+        }}
+
+        {{malartu-text-field
+          label="Author Description"
+          value=viewingTemplate.author_description
+          onBlur=(action "updateTemplate" viewingTemplate.id "author_description")
+        }}
+
+        <div>
+          {{viewTemplate.kind}}
+        </div>
+
+        {{malartu-text-field
+          label="JSON"
+          multiline=5
+          value=jsonView
+          onBlur=(action "updateTemplate" viewingTemplate.id "json")
+        }}
+      {{/malartu-text-container}}
+    {{/modal.section}}
+  </div>
+  
+{{/malartu-modal}}
 
 {{#malartu-modal
   sectioned=false
@@ -68,20 +116,67 @@
   )
   as |modal|
 }}
-  {{#modal.section}}
-    {{#malartu-text-container spacing="Loose"}}
-      <div>Name <input type="text" class="malartu-input thin" value="{{viewingTemplate.name}}" id="templateName"></div>
-      <div>
-        Description
-        <textarea name="name" rows="5" cols="80" class="malartu-input full" id="templateDescription">{{viewingTemplate.description}}</textarea>
-      </div>
-      <div>
-        Kind:
-        <select class="malartu-input thin" name="kind" id="templateKind">
-          <option value="block">Block</option>
-          <option value="board">Board</option>
-        </select>
-      </div>
-    {{/malartu-text-container}}
-  {{/modal.section}}
+  <div class="MalartuAdmin__TemplateForm">
+    {{#modal.section}}
+      {{#malartu-text-container spacing="Loose"}}
+        
+        {{malartu-text-field
+          label="Name"
+          value=newTemplateName
+          onChange=(action (mut newTemplateName))
+        }}
+
+        {{text-editor
+          text=newTemplateDescription
+          handleChange=(action "setNewTemplateDescription")
+        }}
+
+        {{malartu-select
+          label="Kind"
+          options=(array
+            (hash
+              label="Board"
+              value="board"
+            )
+            (hash
+              label="Block"
+              value="block"
+            )
+          )
+          value=newTemplateKind
+          onChange=(action (mut newTemplateKind))
+        }}
+
+        {{malartu-text-field
+          label="Thumbnail Image URL"
+          value=newTemplateImageUrl
+          onChange=(action (mut newTemplateImageUrl))
+        }}
+
+        {{malartu-text-field
+          label="Video Link"
+          value=newTemplateVideoLink
+          onChange=(action (mut newTemplateVideoLink))
+        }}
+
+        {{malartu-text-field
+          label="Author Name"
+          value=newTemplateAuthorName
+          onChange=(action (mut newTemplateAuthorName))
+        }}
+
+        {{malartu-text-field
+          label="Author Link"
+          value=newTemplateAuthorLink
+          onChange=(action (mut newTemplateAuthorLink))
+        }}
+
+        {{malartu-text-field
+          label="Author Description"
+          value=newTemplateAuthorDescription
+          onChange=(action (mut newTemplateAuthorDescription))
+        }}
+      {{/malartu-text-container}}
+    {{/modal.section}}
+  </div>
 {{/malartu-modal}}

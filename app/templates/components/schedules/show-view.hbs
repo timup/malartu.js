@@ -5,17 +5,21 @@
       onAction=(transition-to "schedules")
     )
   )
-  primaryAction=(if schedule.active
+  primaryAction=(if 
+    schedule.active
     (hash
       text="Deactivate"
       disabled=(not-eq schedule.ownership.type "owned")
       onAction=(action "toggleDeActivate")
     )
-    (hash
-      text=(concat "Activate " schedule.name)
-      disabled=(not-eq schedule.ownership.type "owned")
-      external=true
-      onAction=(action "toggleActivate")
+    (if
+      (not-eq schedule.integration "instagram")
+      (hash
+        text=(concat "Activate " schedule.name)
+        disabled=(not-eq schedule.ownership.type "owned")
+        external=true
+        onAction=(action "toggleActivate")
+      )
     )
   )
   secondaryActions=(array
@@ -110,7 +114,18 @@
       {{#layout.section}}
         {{#malartu-card sectioned=true}}
           <div class="container scheduleView">
-            <img src="{{asset-helper integration=schedule.integration}}" alt="">
+            <MalartuStack @alignment="center" as |stack|>
+              <img 
+                src="{{asset-helper integration=schedule.integration}}" 
+                alt=""
+              >
+
+              {{#if (and (eq schedule.integration "instagram") (not schedule.active))}}
+                <stack.item @fill=true>
+                  <InstagramButton />
+                </stack.item>
+              {{/if}}
+            </MalartuStack>
           </div>
         {{/malartu-card}}
       {{/layout.section}}

@@ -23,7 +23,13 @@ export default Component.extend({
 
   classNameBindings: ['isPlaying'],
 
+  height: "315",
+
   hideVideo: false,
+
+  url: null,
+
+  width: "560",
 
   videoInitialize() {},
 
@@ -37,20 +43,24 @@ export default Component.extend({
     let wistia = get(this, 'wistia');
     let email = get(this, 'email');
     let matcher = get(this, 'matcher');
-    set(this, 'currentMatcher', matcher);
-    wistia.addVideo(matcher, email);
+
+    if (matcher) {
+      set(this, 'currentMatcher', matcher);
+      wistia.addVideo(matcher, email);
+    }
   },
 
   didReceiveAttrs() {
-    assert('You have not passed in a Wistia matcher', get(this, 'matcher'));
     this._super(...arguments);
   },
 
   didUpdateAttrs() {
     let matcher = get(this, 'matcher');
-    if (matcher !== get(this, 'currentMatcher')) {
+
+    if (matcher && matcher !== get(this, 'currentMatcher')) {
       this._rerenderWistiaVideo(matcher);
     }
+    
     this._super(...arguments);
   },
 
@@ -59,11 +69,13 @@ export default Component.extend({
     let wistia = get(this, 'wistia');
     let matcher = get(this, 'matcher');
 
-    wistia.getVideo(matcher).then((video) => {
-      videoInitialize(video, matcher);
-    }).catch((error) => {
-      Logger.log(error.msg);
-    });
+    if (matcher) {
+      wistia.getVideo(matcher).then((video) => {
+        videoInitialize(video, matcher);
+      }).catch((error) => {
+        Logger.log(error.msg);
+      });
+    }
   },
 
   _rerenderWistiaVideo(newMatcher) {

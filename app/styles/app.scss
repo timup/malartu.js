@@ -38,38 +38,48 @@ $ember-basic-dropdown-content-background-color: none;
 @import "tooltip";
 @import "animations/malartu-u";
 
-// @import url(https://fonts.googleapis.com/css?family=Lato:900,700,400,300);
-// $font-primary: 'Lato', sans-serif;
-
 .Malartu-ApplicationFrame {
   display: flex;
   align-items: stretch;
 
   .outlet {
     margin-top: $topNavHeight;
-
     margin-left: $sidebarWidth;
     width: calc(100% - (#{$sidebarWidth}));
 
-    &.sidebarSubNav-open { margin-left: $sidebarWidth + $subNavWidth; width: calc(100% - (#{$sidebarWidth} + #{$subNavWidth})); }
+    &.sidebarSubNav-open {
+      margin-left: $sidebarWidth + $subNavWidth;
+      width: calc(100% - (#{$sidebarWidth} + #{$subNavWidth}));
+    }
 
     // Widths
     &.rightSideNav-open {
-
       width: calc(100% - #{$rightSideNavWidth} - #{$sidebarWidth});
 
       &.sidebarSubNav-open {
-
-        width: calc(100% - #{$rightSideNavWidth} - #{$sidebarWidth} - #{$subNavWidth});
+        width: calc(
+          100% - #{$rightSideNavWidth} - #{$sidebarWidth} - #{$subNavWidth}
+        );
       }
+    }
 
+    &.rightSideSheet-open {
+      width: calc(100% - #{$rightSideSheetWidth} - #{$sidebarWidth});
+      will-change: width;
+      transition: width duration(slow) easing(base);
+
+      &.sidebarSubNav-open {
+        width: calc(
+          100% - #{$rightSideSheetWidth} - #{$sidebarWidth} - #{$subNavWidth}
+        );
+      }
     }
 
     @media #{$small-and-down} {
       margin-left: 0;
       width: 100%;
       &.sidebarNav-open,
-      &.sidebarNav-close  {
+      &.sidebarNav-close {
         margin-left: 0;
         position: absolute;
         width: 100%;
@@ -78,6 +88,9 @@ $ember-basic-dropdown-content-background-color: none;
   }
 }
 
+.Malartu-Outlet--public {
+  width: 100%;
+}
 
 .no-select {
   -webkit-touch-callout: none;
