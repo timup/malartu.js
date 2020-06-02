@@ -53,7 +53,8 @@
   width: 100%;
 }
 
-.Malartu-Templates__EmptyState {
+.Malartu-Templates__EmptyState,
+.Malartu-Templates__LoadingState {
   margin: 64px auto 0;
   text-align: center;
   z-index: z-index(overlay, $global-elements);

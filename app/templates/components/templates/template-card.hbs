@@ -27,27 +27,31 @@
         </div>
       
         {{#if template.integrations}}
-          {{#each template.integrations as |integration|}}
+          {{#malartu-stack}}
+            {{#each template.integrations as |integration|}}
+              {{#malartu-thumbnail
+                source=(asset-helper integration=integration)
+                size="small"
+                name=(concat integration " thumbnail")
+              }}
+                {{malartu-tooltip
+                  text=(integration-display-name integration)
+                }}
+              {{/malartu-thumbnail}}
+            {{/each}}
+          {{/malartu-stack}}
+        {{else}}
+          {{#malartu-stack}}
             {{#malartu-thumbnail
-              source=(asset-helper integration=integration)
+              source=(asset-helper integration="api")
               size="small"
-              name=(concat integration " thumbnail")
+              name="malartu api thumbnail"
             }}
               {{malartu-tooltip
-                text=(integration-display-name integration)
+                text=(integration-display-name "api")
               }}
             {{/malartu-thumbnail}}
-          {{/each}}
-        {{else}}
-          {{#malartu-thumbnail
-            source=(asset-helper integration="api")
-            size="small"
-            name="malartu api thumbnail"
-          }}
-            {{malartu-tooltip
-              text=(integration-display-name "api")
-            }}
-          {{/malartu-thumbnail}}
+          {{/malartu-stack}}
         {{/if}}
 
       {{/malartu-text-container}}
