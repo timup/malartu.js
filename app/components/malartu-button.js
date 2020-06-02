@@ -170,6 +170,16 @@ export default Component.extend({
   plain: false,
 
   /**
+   * Renders a button pressed
+   *
+   * @property pressed
+   * @type {Boolean}
+   * @default false
+   * @public
+   */
+  pressed: false,
+
+  /**
    * Makes `plain` and `outline` Button colors (text, borders, icons) the same as the current text color. Also adds an underline to `plain` Buttons
    *
    * @property monochrome
@@ -330,6 +340,7 @@ export default Component.extend({
     'isDisabled',
     'loading',
     'plain',
+    'pressed',
     'monochrome',
     'size',
     'fullWidth',
@@ -344,6 +355,7 @@ export default Component.extend({
         isDisabled,
         loading,
         plain,
+        pressed,
         monochrome,
         size,
         fullWidth,
@@ -357,6 +369,7 @@ export default Component.extend({
         'isDisabled',
         'loading',
         'plain',
+        'pressed',
         'monochrome',
         'size',
         'fullWidth',
@@ -395,6 +408,10 @@ export default Component.extend({
 
       if (plain) {
         classes.push('Malartu-Button--plain');
+      }
+
+      if (pressed) {
+        classes.push('Malartu-Button--pressed');
       }
 
       if (monochrome) {
