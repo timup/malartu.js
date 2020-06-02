@@ -35,16 +35,13 @@ export default Controller.extend({
     "type",
     function() {
       let self = this;
-      let templates;
-
-      // TODO - abstract this to function
-      if (self.type) {
-        templates = self.store.peekAll("template").filter(function(template) {
-          return template.kind === self.type;
-        });
-      } else {
-        templates = self.get("model.templates.value");
-      }
+      let templates = self.store.peekAll("template").filter(function(template) {
+        if (self.type) {
+          return template.kind === self.type && template.live
+        } else {
+          return template.live
+        }
+      })
 
       // TODO - abstract this to function
       if (self.searchValue) {
