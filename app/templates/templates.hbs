@@ -99,15 +99,21 @@
                 {{templates/template-card template=template}}
               {{/each}}
             {{else}}
-              <div class="Malartu-Templates__EmptyState">
-                {{#malartu-stack
-                  alignment=center
-                  vertical=true
-                }}
-                  <img src={{emptyTemplatesImage}} />
-                  {{malartu-display-text size="small" text="No templates found"}}
-                {{/malartu-stack}}
-              </div>
+              {{#if model.templates.isRunning}}
+                <div class="Malartu-Templates__LoadingState">
+                  {{malartu-spinner size="large" color="inkLightest"}}
+                </div>
+              {{else}}
+                <div class="Malartu-Templates__EmptyState">
+                  {{#malartu-stack
+                    alignment=center
+                    vertical=true
+                  }}
+                    <img src={{emptyTemplatesImage}} />
+                    {{malartu-display-text size="small" text="No templates found"}}
+                  {{/malartu-stack}}
+                </div>
+              {{/if}}
             {{/if}}
           </div>
         {{/layout.section}}
