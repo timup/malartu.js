@@ -16,6 +16,14 @@ export default Component.extend({
 
   user: service(),
 
+  showForecastList: false,
+
+  showBlockOptions: true,
+
+  showColumns: true,
+
+  showRows: true,
+
   environment: computed(function () {
     return config.APP.environment;
   }),
@@ -23,11 +31,6 @@ export default Component.extend({
   singlePeriod: computed("objectData.dates", function () {
     return this.objectData.dates.length <= 1;
   }),
-
-  showForecastList: false,
-  showBlockOptions: true,
-  showColumns: true,
-  showRows: true,
 
   didInsertElement: function () {
     this.set("showCustomDates", this.object.period.includes(","));
