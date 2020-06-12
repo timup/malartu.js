@@ -1,4 +1,4 @@
-{{#malartu-page
+{{!-- {{#malartu-page
   breadcrumbs=(array
     (hash
       content="Integrations"
@@ -41,7 +41,7 @@
   separator=true
   title=(if loading (component "malartu-badge" text="loading") (if user.account.client (concat user.account.name "'s " schedule.name) schedule.name))
   titleMetadata=(component "malartu-badge" text=(if schedule.active "active" "inactive") status=(if schedule.active "success" ""))
-}}
+}} --}}
   {{#if (and schedule.active excelSchedule)}}
     {{schedules/upload-files schedule=schedule updateSchedule=(action "updateField") layout=layout}}
 
@@ -64,6 +64,7 @@
   {{else if schedule.active}}
     {{#malartu-layout as |layout|}}
       {{#layout.section}}
+
         {{#malartu-card sectioned=true}}
           <div class="container scheduleView">
             <img src="{{asset-helper integration=schedule.integration}}" alt="">
@@ -141,7 +142,22 @@
       plain=true
     }}
   {{/malartu-footer-help}}
-{{/malartu-page}}
+
+
+
+
+{{!-- {{/malartu-page}} --}}
+
+
+
+
+
+
+
+
+
+
+
 
 <input type="hidden" value="{{user.filter}}">
 

@@ -1,1 +1,26 @@
-{{schedules/show-view integration=model.integration filter=filter pop=pop connected=connected}}
+<div class="Malartu-Schedule">
+  {{#malartu-page
+    breadcrumbs=(array
+      (hash
+        content="Integrations"
+        onAction=(transition-to "schedules")
+      )
+    )
+    
+    separator=true
+    title="Schedule Show"
+  }}
+    {{!-- {{#malartu-layout as |layout|}}
+      {{#layout.section}}
+        <MalartuCard @sectioned=true>
+          <div class="Malartu-Schedule__Accounts">
+            <img src="{{asset-helper integration=model.integration}}" alt="{{model.integration}} image">
+          </div>
+        </MalartuCard>
+      {{/layout.section}}
+    {{/malartu-layout}} --}}
+
+  {{!-- {{schedules/show-view integration=model.integration filter=filter pop=pop connected=connected}} --}}
+
+  {{/malartu-page}}
+</div>
