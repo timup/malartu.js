@@ -8,7 +8,7 @@
     )
     
     separator=true
-    title="Schedule Show"
+    title=schedule.name
   }}
     {{#malartu-layout as |layout|}}
       {{#layout.section}}
@@ -23,27 +23,37 @@
           </div>
         </MalartuCard>
 
-        <MalartuCard
-          @title="Data Pulls"
-        >
-          {{!-- <MalartuResourceList></MalartuResourceList> --}}
-
-          {{malartu-resource-list
-            items=dataPulls
-            itemComponent="malartu-resource-list/items/data-pull"
-            loading=model.schedule.isRunning
-            resourceName=(hash
-              singular="pull"
-              plural="pulls"
-            )
-            sortValue=sortValue
-            sortOptions=(array
-              (hash label="Newest first" value="DATE_MODIFIED_DESC")
-              (hash label="Oldest first" value="DATE_MODIFIED_ASC")
-            )
-            onSortChange=(action (mut sortValue))
-          }}
-        </MalartuCard>
+        {{#if schedule.active}}
+          <MalartuCard
+            @title="Data Pulls"
+            as |card|
+          >
+            {{!-- <MalartuResourceList></MalartuResourceList> --}}
+            {{#if (or model.dataPulls.isRunning model.dataPulls.value)}}
+              {{malartu-resource-list
+                items=sortedDataPulls
+                itemComponent="malartu-resource-list/items/data-pull"
+                loading=model.dataPulls.isRunning
+                resourceName=(hash
+                  singular="pull"
+                  plural="pulls"
+                )
+                filterControl=""
+                sortValue=sortValue
+                sortOptions=(array
+                  (hash label="Newest first" value="DATE_MODIFIED_DESC")
+                  (hash label="Oldest first" value="DATE_MODIFIED_ASC")
+                )
+                onSortChange=(action (mut sortValue))
+              }}
+            {{else}}
+              <card.section>
+                No valid data pulls for this integration.
+              </card.section>
+            
+            {{/if}}
+          </MalartuCard>
+        {{/if}}
       {{/layout.section}}
     {{/malartu-layout}}
 

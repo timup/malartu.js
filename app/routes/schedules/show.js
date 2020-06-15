@@ -1,7 +1,7 @@
 import Route from "@ember/routing/route";
 import NotLoggedIn from "malartu-frontend/mixins/notloggedin";
 import { inject as service } from "@ember/service";
-import { task, timeout } from "ember-concurrency";
+import { task } from "ember-concurrency";
 // eslint-disable-next-line ember/no-observers
 import { observer } from "@ember/object";
 
@@ -21,7 +21,7 @@ export default Route.extend(NotLoggedIn, {
   userFilterObs: observer("user.filter", function () {
     this.store.unloadAll("schedule");
     this.store.unloadAll("account");
-    this.store.unloadAll("dataPulls");
+    this.store.unloadAll("dataPull");
     this.refresh();
   }),
 
@@ -34,8 +34,6 @@ export default Route.extend(NotLoggedIn, {
     ].includes(integration);
 
     let accounts = [];
-
-    yield timeout(3000);
 
     if (switchable) {
       accounts = yield this.store.findAll("scheduleAccount", {
@@ -61,8 +59,6 @@ export default Route.extend(NotLoggedIn, {
   dataPullsTask: task(function* (integration) {
     let dataPulls = [];
 
-    yield timeout(3000);
-
     dataPulls = yield this.store.findAll("dataPull", {
       adapterOptions: {
         integration: integration,
@@ -71,4 +67,8 @@ export default Route.extend(NotLoggedIn, {
 
     return dataPulls;
   }).cancelOn("deactivate"),
+
+  deactivate() {
+    this.store.unloadAll("dataPull");
+  }
 });

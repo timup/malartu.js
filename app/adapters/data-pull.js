@@ -8,7 +8,7 @@ export default ApplicationAdapter.extend(UrlTemplates, {
 
   user: service(),
 
-  findAllUrlTemplate: "{+host}/schedules/{integration}/pulls{?client_id}",
+  findAllUrlTemplate: "{+host}/schedule_pulls{/integration}{?client_id}",
 
   queryUrlTemplate: "{+host}/{dataPullType}/data_pulls{?query*}",
 

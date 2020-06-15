@@ -7,6 +7,8 @@ export default Controller.extend({
 
   queryParams: ["filter", "pop", "connected"],
 
+  sortValue: "createdAt:ASC",
+
   showScheduleAccounts: computed("model.integration", function () {
     return [
       "facebook_ads",
@@ -16,56 +18,15 @@ export default Controller.extend({
     ].includes(this.model.integration);
   }),
 
-  dataPulls: computed("model.schedule", function () {
-    return [
-      {
-        archived: false,
-        batch: "88aaf0ba-590f-4c67-9a14-223a16c6904a",
-        created_at: "2020-06-13T18:38:03",
-        date: "2020-06-01",
-        id: 214,
-        message: null,
-        schedule_id: 4,
-        status: "enqueued",
-        timeframe: "month",
-        updated_at: "2020-06-13T18:38:03",
-      },
-      {
-        archived: false,
-        batch: "88aaf0ba-590f-4c67-9a14-223a16c6904a",
-        created_at: "2020-06-13T18:38:03",
-        date: "2020-06-02",
-        id: 214,
-        message: null,
-        schedule_id: 4,
-        status: "enqueued",
-        timeframe: "month",
-        updated_at: "2020-06-13T18:38:03",
-      },
-      {
-        archived: false,
-        batch: "88aaf0ba-590f-4c67-9a14-223a16c6904a",
-        created_at: "2020-06-13T18:38:03",
-        date: "2020-06-02",
-        id: 214,
-        message: null,
-        schedule_id: 4,
-        status: "enqueued",
-        timeframe: "month",
-        updated_at: "2020-06-13T18:38:03",
-      },
-      {
-        archived: false,
-        batch: "35705e41-a0e3-4c80-a734-15ec80b44d9b",
-        created_at: "2020-06-13T18:54:17",
-        date: "2020-06-01",
-        id: 50628,
-        message: { stats: { metrics: 121 } },
-        schedule_id: 2,
-        status: "complete",
-        timeframe: "month",
-        updated_at: "2020-06-13T18:54:44",
-      },
-    ];
+  sortedDataPulls: computed("model.dataPulls.isRunning", "sortValue", "user.filter", function () {
+    if (this.model.dataPulls.value) {
+      return this.model.dataPulls.value.sortBy(this.sortValue);
+    } else {
+      return [];
+    }
   }),
+
+  schedule: computed("model.schedule.{isRunning,value}", "user.filter", function () {
+    return this.model.schedule.value
+  })
 });
