@@ -1,25 +1,54 @@
 <div class="Malartu-Schedule">
-  {{#malartu-page
-    breadcrumbs=(array
+  <MalartuPage
+    @breadcrumbs={{array
       (hash
         content="Integrations"
         onAction=(transition-to "schedules")
       )
-    )
-    
-    separator=true
-    title=schedule.name
-  }}
+    }}
+    @primaryAction={{if schedule.active 
+      (hash
+        text="Pull data"
+        onAction=(action "showManualRepull")
+      )
+    }}
+    @secondaryActions={{if schedule.active
+      (array
+        (hash
+          icon="clock_minor"
+          text="Schedule data pulls"
+          onAction=(action "showDataPullSchedule")
+        )
+      )
+    }}
+    @separator=true
+    @title={{schedule.name}}
+  >
     {{#malartu-layout as |layout|}}
       {{#layout.section}}
         <MalartuCard 
           @sectioned=true
         >
           <div class="Malartu-Schedule__Accounts">
-            <img src="{{asset-helper integration=model.integration}}" alt="{{model.integration}} image">
-            {{#if showScheduleAccounts}}
-              Account Switcher here
-            {{/if}}
+            <MalartuStack
+              @alignment=center
+              @spacing=extraLoose
+              as |stack|
+            >
+              <img src="{{asset-helper integration=model.integration}}" alt="{{model.integration}} image">
+              {{#if (and showScheduleAccounts schedule.active)}}
+                <stack.item
+                  @fill=true
+                >
+                  <MalartuSelect 
+                    @label="Select account"
+                    @options={{accountOptions}}
+                    @onChange={{action (mut dummy)}}
+                    @value={{dummy}}
+                  />
+                </stack.item>
+              {{/if}}
+            </MalartuStack>
           </div>
         </MalartuCard>
 
@@ -41,16 +70,15 @@
                 filterControl=""
                 sortValue=sortValue
                 sortOptions=(array
-                  (hash label="Newest first" value="DATE_MODIFIED_DESC")
-                  (hash label="Oldest first" value="DATE_MODIFIED_ASC")
+                  (hash label="Newest first" value="newest")
+                  (hash label="Oldest first" value="oldest")
                 )
                 onSortChange=(action (mut sortValue))
               }}
             {{else}}
               <card.section>
-                No valid data pulls for this integration.
+                No current data pulls for this integration.
               </card.section>
-            
             {{/if}}
           </MalartuCard>
         {{/if}}
@@ -70,5 +98,31 @@
       }}
     {{/malartu-footer-help}}
 
-  {{/malartu-page}}
+  </MalartuPage>
 </div>
+
+{{!-- Data Pull Schedule Modal --}}
+<MalartuModal
+  @open={{showDataPullScheduleModal}}
+  @onClose={{action "closeModal"}}
+  @title="Schedule data pulls"
+  @primaryAction={{hash
+    onAction=(action (mut dummy))
+    text="Save"
+  }}
+>
+  Data Pull Schedule
+</MalartuModal>
+
+{{!-- Manual Repull Modal --}}
+<MalartuModal
+  @open={{showManualRepullModal}}
+  @onClose={{action "closeModal"}}
+  @title="Manually pull data"
+  @primaryAction={{hash
+    onAction=(action (mut dummy))
+    text="Pull"
+  }}
+>
+  Pull data here
+</MalartuModal>
