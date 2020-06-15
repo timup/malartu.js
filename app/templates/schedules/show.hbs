@@ -10,17 +10,55 @@
     separator=true
     title="Schedule Show"
   }}
-    {{!-- {{#malartu-layout as |layout|}}
+    {{#malartu-layout as |layout|}}
       {{#layout.section}}
-        <MalartuCard @sectioned=true>
+        <MalartuCard 
+          @sectioned=true
+        >
           <div class="Malartu-Schedule__Accounts">
             <img src="{{asset-helper integration=model.integration}}" alt="{{model.integration}} image">
+            {{#if showScheduleAccounts}}
+              Account Switcher here
+            {{/if}}
           </div>
         </MalartuCard>
+
+        <MalartuCard
+          @title="Data Pulls"
+        >
+          {{!-- <MalartuResourceList></MalartuResourceList> --}}
+
+          {{malartu-resource-list
+            items=dataPulls
+            itemComponent="malartu-resource-list/items/data-pull"
+            loading=model.schedule.isRunning
+            resourceName=(hash
+              singular="pull"
+              plural="pulls"
+            )
+            sortValue=sortValue
+            sortOptions=(array
+              (hash label="Newest first" value="DATE_MODIFIED_DESC")
+              (hash label="Oldest first" value="DATE_MODIFIED_ASC")
+            )
+            onSortChange=(action (mut sortValue))
+          }}
+        </MalartuCard>
       {{/layout.section}}
-    {{/malartu-layout}} --}}
+    {{/malartu-layout}}
 
   {{!-- {{schedules/show-view integration=model.integration filter=filter pop=pop connected=connected}} --}}
+
+
+    {{#malartu-footer-help}}
+      Learn more about
+      {{malartu-button
+        text="Integrations"
+        url='https://help.malartu.co'
+        external=true
+        plain=true
+      }}
+    {{/malartu-footer-help}}
 
   {{/malartu-page}}
 </div>
