@@ -395,7 +395,6 @@ export default Controller.extend({
       const mappedMetric = mappedData.find(mapping => {
         return mapping.title === metricKey;
       });
-      // debugger;
       mappedMetric.metric.budget = true;
     } else {
       return;

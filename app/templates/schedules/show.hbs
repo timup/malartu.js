@@ -1,1 +1,161 @@
-{{schedules/show-view integration=model.integration filter=filter pop=pop connected=connected}}
+<div class="Malartu-Schedule">
+  <MalartuPage
+    @breadcrumbs={{array
+      (hash
+        content="Integrations"
+        onAction=(transition-to "schedules")
+      )
+    }}
+    @primaryAction={{if schedule.active 
+      (hash
+        text="Pull data"
+        onAction=(action "showManualRepull")
+      )
+    }}
+    @secondaryActions={{if schedule.active
+      (array
+        (hash
+          icon="clock_minor"
+          text="Schedule data pulls"
+          onAction=(action "showDataPullSchedule")
+          disabled=(not schedule.active)
+        )
+      )
+    }}
+    @separator=true
+    @title={{schedule.name}}
+  >
+    {{#malartu-layout as |layout|}}
+      {{#layout.section}}
+        <MalartuCard 
+          @sectioned=true
+        >
+          <div class="Malartu-Schedule__Accounts">
+            <MalartuStack
+              @alignment=center
+              @spacing=extraLoose
+              as |stack|
+            >
+              <img src="{{asset-helper integration=model.integration}}" alt="{{model.integration}} image">
+              {{#if (and showScheduleAccounts schedule.active accounts.length)}}
+                <stack.item
+                  @fill=true
+                >
+                  <MalartuSelect 
+                    @label="Select account"
+                    @options={{accountOptions}}
+                    @onChange={{action (mut dummy)}}
+                    @value={{dummy}}
+                  />
+                </stack.item>
+              {{/if}}
+            </MalartuStack>
+          </div>
+        </MalartuCard>
+
+        {{#if schedule.active}}
+          <MalartuCard
+            @title="Data Pulls"
+            as |card|
+          >
+            {{!-- <MalartuResourceList></MalartuResourceList> --}}
+            {{#if (or model.dataPulls.isRunning model.dataPulls.value)}}
+              {{malartu-resource-list
+                items=sortedDataPulls
+                itemComponent="malartu-resource-list/items/data-pull"
+                loading=model.dataPulls.isRunning
+                resourceName=(hash
+                  singular="pull"
+                  plural="pulls"
+                )
+                filterControl=""
+                sortValue=sortValue
+                sortOptions=(array
+                  (hash label="Newest first" value="newest")
+                  (hash label="Oldest first" value="oldest")
+                )
+                onSortChange=(action (mut sortValue))
+              }}
+            {{else}}
+              <card.section>
+                No current data pulls for this integration.
+              </card.section>
+            {{/if}}
+          </MalartuCard>
+        {{/if}}
+      {{/layout.section}}
+    {{/malartu-layout}}
+
+  {{!-- {{schedules/show-view integration=model.integration filter=filter pop=pop connected=connected}} --}}
+
+
+    {{#malartu-footer-help}}
+      Learn more about
+      {{malartu-button
+        text="Integrations"
+        url='https://help.malartu.co'
+        external=true
+        plain=true
+      }}
+    {{/malartu-footer-help}}
+
+  </MalartuPage>
+</div>
+
+{{!-- Data Pull Schedule Modal --}}
+<MalartuModal
+  @open={{showDataPullScheduleModal}}
+  @onClose={{action "closeModal"}}
+  @title="Schedule data pulls"
+  @primaryAction={{hash
+    onAction=(action (mut dummy))
+    text="Save"
+  }}
+>
+  Data Pull Schedule
+</MalartuModal>
+
+{{!-- Manual Repull Modal --}}
+<MalartuModal
+  @open={{showManualRepullModal}}
+  @onClose={{action "closeModal"}}
+  @sectioned=true
+  @title="Manually pull data"
+  @primaryAction={{hash
+    disabled=(lt manualRepullCount 1)
+    loading=manualRepullLoading
+    onAction=(action "manualRepull")
+    text="Pull"
+  }}
+>
+  <MalartuForm>
+    <MalartuStack 
+      @alignment=center
+      as |stack|
+    >
+      <stack.item
+        @fill=true
+      >
+        <MalartuRangeSlider
+          @label="Select the timeframe to pull"
+          @helpText="The number of {{manualRepullTimeframe}}s prior to today."
+          @min=0
+          @max=100
+          @value={{manualRepullCount}}
+          @onChange={{action (mut manualRepullCount)}}
+          @output=true
+        />
+      </stack.item>
+        
+      <MalartuDisplayText 
+        @text={{manualRepullCount}}
+      />
+      <MalartuSelect 
+        @options={{array (hash label="Days" value="day") (hash label="Months" value="month")}}
+        @onChange={{action (mut manualRepullTimeframe)}}
+        @value={{manualRepullTimeframe}}
+      />
+    </MalartuStack>
+  </MalartuForm>
+  
+</MalartuModal>

@@ -1,0 +1,22 @@
+{{#malartu-resource-list/item
+  accessibilityLabel=accessibilityLabel
+  itemId=item.id
+  onClick=(action (mut dummy))
+}}
+  {{#malartu-stack}}
+    <MalartuTextContainer>
+      <h3>
+        <MalartuTextStyle 
+          @text={{formattedDate}}
+          @variation=strong
+        />
+      </h3>
+      <p>{{item.message}}</p>
+    </MalartuTextContainer>
+    
+
+    <MalartuBadge 
+      @text={{item.status}}
+    />
+  {{/malartu-stack}}
+{{/malartu-resource-list/item}}
