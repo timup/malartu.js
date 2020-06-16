@@ -216,7 +216,6 @@ export default Controller.extend({
     },
 
     setScheduleAccount(accountId) {
-      
       let account = this.store.peekRecord("scheduleAccount", accountId);
 
       if (account) {
@@ -253,12 +252,10 @@ export default Controller.extend({
     var data = {};
     data[field] = this.schedule[field];
     this.get("ajax")
-      .put(
-        "/i2/schedules/" + this.model.integration + this.filterParam(),
-        data
-      )
+      .put("/i2/schedules/" + this.model.integration + this.filterParam(), data)
       .then(
-        response => {
+        (response) => {
+          debugger;
           this.set(this.schedule, field, response.schedule[field]);
         },
         () => {}
