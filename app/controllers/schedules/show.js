@@ -223,8 +223,6 @@ export default Controller.extend({
         this.set(this.schedule.extras, "account", account);
         this.updateSchedule("extras");
       }
-
-      debugger;
     },
 
     showDataPullSchedule() {
