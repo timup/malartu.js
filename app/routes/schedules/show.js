@@ -85,7 +85,7 @@ export default Route.extend(NotLoggedIn, {
       message = `${manualRepullCount} ${manualRepullTimeframe}s`;
 
       this.ajax.post("/i2/schedule_pulls/" + schedule.integration, data).then(
-        (response) => {
+        () => {
           this.get("toast").toast({ message: "Repulling " + message });
           this.controller.set("manualRepullLoading", false);
         },
@@ -97,6 +97,8 @@ export default Route.extend(NotLoggedIn, {
   },
 
   deactivate() {
+    this.store.unloadAll("schedule");
+    this.store.unloadAll("account");
     this.store.unloadAll("dataPull");
     this.controller.set("manualRepullCount", 0);
   },

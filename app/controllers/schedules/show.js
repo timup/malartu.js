@@ -72,7 +72,7 @@ export default Controller.extend({
   ),
 
   schedule: computed(
-    "model.schedule.{isRunning,value}",
+    "model.schedule.{isRunning,value,value.active}",
     "user.filter",
     function () {
       if (this.model.schedule.value) {
