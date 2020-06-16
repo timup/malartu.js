@@ -247,7 +247,7 @@ export default Controller.extend({
   },
 
   updateScheduleAccount(account) {
-    let data = {}
+    let data = {extras: {account: {}}}
     data.extras.account = account;
 
     this.get("ajax")
