@@ -36,7 +36,7 @@
               as |stack|
             >
               <img src="{{asset-helper integration=model.integration}}" alt="{{model.integration}} image">
-              {{#if (and showScheduleAccounts schedule.active)}}
+              {{#if (and showScheduleAccounts schedule.active accounts.length)}}
                 <stack.item
                   @fill=true
                 >
@@ -118,11 +118,43 @@
 <MalartuModal
   @open={{showManualRepullModal}}
   @onClose={{action "closeModal"}}
+  @sectioned=true
   @title="Manually pull data"
   @primaryAction={{hash
-    onAction=(action (mut dummy))
+    disabled=(lt manualRepullCount 1)
+    loading=manualRepullLoading
+    onAction=(action "manualRepull")
     text="Pull"
   }}
 >
-  Pull data here
+  <MalartuForm>
+    <MalartuStack 
+      @alignment=center
+      as |stack|
+    >
+      <stack.item
+        @fill=true
+      >
+        <MalartuRangeSlider
+          @label="Select the timeframe to pull"
+          @helpText="The number of {{manualRepullTimeframe}}s prior to today."
+          @min=0
+          @max=100
+          @value={{manualRepullCount}}
+          @onChange={{action (mut manualRepullCount)}}
+          @output=true
+        />
+      </stack.item>
+        
+      <MalartuDisplayText 
+        @text={{manualRepullCount}}
+      />
+      <MalartuSelect 
+        @options={{array (hash label="Days" value="day") (hash label="Months" value="month")}}
+        @onChange={{action (mut manualRepullTimeframe)}}
+        @value={{manualRepullTimeframe}}
+      />
+    </MalartuStack>
+  </MalartuForm>
+  
 </MalartuModal>

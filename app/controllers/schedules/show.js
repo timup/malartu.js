@@ -9,8 +9,14 @@ export default Controller.extend({
 
   sortValue: "newest",
 
-  accountOptions: computed("model.accounts.{isRunning,value}", function () {
-    return [{ label: "account 1", value: "account 1" }];
+  accountOptions: computed("accounts", function () {
+    if (this.accounts) {
+      return this.accounts.map((account) => {
+        return { label: account.name, value: account.value };
+      });
+    }
+
+    return [];
   }),
 
   // secondaryActions: computed("schedule.active", "user.filter", function () {
@@ -27,6 +33,12 @@ export default Controller.extend({
   //     return [];
   //   }
   // }),
+
+  manualRepullCount: 0,
+
+  manualRepullLoading: false,
+
+  manualRepullTimeframe: "day",
 
   showDataPullScheduleModal: false,
 
@@ -49,9 +61,9 @@ export default Controller.extend({
       let sortedDataPulls = [];
       if (this.model.dataPulls.value) {
         if (this.sortValue == "newest") {
-          sortedDataPulls = this.model.dataPulls.value.sortBy("date");
-        } else {
           sortedDataPulls = this.model.dataPulls.value.sortBy("date").reverse();
+        } else {
+          sortedDataPulls = this.model.dataPulls.value.sortBy("date");
         }
       }
 
@@ -83,6 +95,16 @@ export default Controller.extend({
 
     showManualRepull() {
       this.set("showManualRepullModal", true);
+    },
+
+    manualRepull() {
+      this.send(
+        "requestRepull",
+        this.manualRepullCount,
+        this.manualRepullTimeframe,
+        this.schedule
+      );
+      this.set("manualRepullLoading", true);
     },
   },
 });

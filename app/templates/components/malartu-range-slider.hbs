@@ -1,0 +1,62 @@
+{{#malartu-labelled
+  dataTestLabelled=dataTestRangeSlider
+  id=id
+  label=label
+  error=error
+  action=labelAction
+  labelHidden=labelHidden
+  helpText=helpText
+}}
+  <div
+    data-test-range-slider-wrapper
+    class={{rangeWrapperClassNames}}
+    style={{rangeWrapperStyle}}
+  >
+    {{#if prefix}}
+      <div data-test-range-slider-prefix class="Malartu-RangeSlider__Prefix">
+        {{render-content prefix}}
+      </div>
+    {{/if}}
+
+    <div data-test-range-slider-input-wrapper class="Malartu-RangeSlider__InputWrapper">
+      <input
+        data-test-range-slider-input
+        type="range"
+        class="Malartu-RangeSlider__Input"
+        id={{id}}
+        name={{id}}
+        min={{min}}
+        max={{max}}
+        step={{step}}
+        value={{value}}
+        disabled={{disabled}}
+        oninput={{action "handleChange"}}
+        onfocus={{action onFocus}}
+        onblur={{action onBlur}}
+        aria-valuemin={{min}}
+        aria-valuemax={{max}}
+        aria-valuenow={{value}}
+        aria-invalid={{hasError}}
+        aria-describedby={{ariaDescribedBy}}
+      >
+
+      {{#if shouldShowOutput}}
+        <output
+          data-test-range-slider-output
+          htmlFor={{id}}
+          class="Malartu-RangeSlider__Output"
+        >
+          <div class="Malartu-RangeSlider__OutputBubble">
+            <span class="Malartu-RangeSlider__OutputText">{{value}}</span>
+          </div>
+        </output>
+      {{/if}}
+    </div>
+
+    {{#if suffix}}
+      <div data-test-range-slider-suffix class="Malartu-RangeSlider__Suffix">
+        {{render-content suffix}}
+      </div>
+    {{/if}}
+  </div>
+{{/malartu-labelled}}

@@ -6,13 +6,16 @@ import { task } from "ember-concurrency";
 import { observer } from "@ember/object";
 
 export default Route.extend(NotLoggedIn, {
+  ajax: service(),
+
+  toast: service(),
+
   user: service(),
 
   model: function (params) {
     return {
       integration: params.integration,
       schedule: this.scheduleTask.perform(params.integration),
-      accounts: this.accountsTask.perform(params.integration),
       dataPulls: this.dataPullsTask.perform(params.integration),
     };
   },
@@ -53,6 +56,12 @@ export default Route.extend(NotLoggedIn, {
       },
     });
 
+    if (schedule.active) {
+      let accounts = yield this.accountsTask.perform(schedule.integration);
+
+      this.controller.set("accounts", accounts);
+    }
+
     return schedule;
   }).cancelOn("deactivate"),
 
@@ -68,7 +77,27 @@ export default Route.extend(NotLoggedIn, {
     return dataPulls;
   }).cancelOn("deactivate"),
 
+  actions: {
+    requestRepull(manualRepullCount, manualRepullTimeframe, schedule) {
+      let data, message;
+
+      data = { days: manualRepullCount, timeframe: manualRepullTimeframe };
+      message = `${manualRepullCount} ${manualRepullTimeframe}s`;
+
+      this.ajax.post("/i2/schedule_pulls/" + schedule.integration, data).then(
+        (response) => {
+          this.get("toast").toast({ message: "Repulling " + message });
+          this.controller.set("manualRepullLoading", false);
+        },
+        (error) => {
+          this.get("toast").toast({ response: error });
+        }
+      );
+    },
+  },
+
   deactivate() {
     this.store.unloadAll("dataPull");
-  }
+    this.controller.set("manualRepullCount", 0);
+  },
 });
