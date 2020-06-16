@@ -46,6 +46,8 @@ export default Controller.extend({
 
   showManualRepullModal: false,
 
+  selectedAccount: null,
+
   showScheduleAccounts: computed("model.integration", function () {
     return [
       "facebook_ads",
@@ -217,11 +219,7 @@ export default Controller.extend({
 
     setScheduleAccount(accountId) {
       let account = this.store.peekRecord("scheduleAccount", accountId);
-
-      if (account) {
-        this.set(this.schedule.extras, "account", account);
-        this.updateSchedule("extras");
-      }
+      this.updateScheduleAccount(account);
     },
 
     showDataPullSchedule() {
@@ -246,6 +244,21 @@ export default Controller.extend({
     }
 
     return filter;
+  },
+
+  updateScheduleAccount(account) {
+    let data = {}
+    data.extras.account = account;
+
+    this.get("ajax")
+      .put("/i2/schedules/" + this.model.integration + this.filterParam(), data)
+      .then(
+        (response) => {
+          this.set("selectedAccount", response.schedule.extras.account);
+        },
+        () => {}
+      );
+
   },
 
   updateSchedule(field) {

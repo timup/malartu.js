@@ -60,6 +60,10 @@ export default Route.extend(NotLoggedIn, {
       let accounts = yield this.accountsTask.perform(schedule.integration);
 
       this.controller.set("accounts", accounts);
+
+      if (schedule.extras.account) {
+        this.controller.set("selectedAccount", schedule.extras.account);
+      }
     }
 
     return schedule;

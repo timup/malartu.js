@@ -45,13 +45,13 @@
                 <stack.item
                   @fill=true
                 >
-                  Selected Account: {{schedule.extras.account.name}}
-                  
+                  Selected Account: {{selectedAccount.name}}
+
                   <MalartuSelect 
                     @label="Select account"
                     @options={{accountOptions}}
                     @onChange={{action "setScheduleAccount"}}
-                    @value={{schedule.extras.account.id}}
+                    @value={{selectedAccount.id}}
                   />
                 </stack.item>
               {{/if}}
