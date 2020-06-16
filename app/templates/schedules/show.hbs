@@ -48,8 +48,8 @@
                   <MalartuSelect 
                     @label="Select account"
                     @options={{accountOptions}}
-                    @onChange={{action (mut dummy)}}
-                    @value={{dummy}}
+                    @onChange={{action "setScheduleAccount"}}
+                    @value={{schedule.extras.account.id}}
                   />
                 </stack.item>
               {{/if}}

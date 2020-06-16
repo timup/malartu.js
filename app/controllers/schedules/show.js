@@ -14,7 +14,7 @@ export default Controller.extend({
   accountOptions: computed("accounts", function () {
     if (this.accounts) {
       return this.accounts.map((account) => {
-        return { label: account.name, value: account.value };
+        return { label: account.name, value: account.id };
       });
     }
 
@@ -86,6 +86,22 @@ export default Controller.extend({
   ),
 
   actions: {
+    activateIntegration() {
+      if (!this.activating) {
+        if (this.schedule.integration == "shopify") {
+          this.set("getInfo", true);
+        } else if (this.schedule.integration == "mindbody") {
+          this.set("getMindbodyCredentials", true);
+        } else if (this.schedule.integration == "club_ready") {
+          this.set("getClubReadyCredentials", true);
+        } else {
+          this.set("activating", !this.activating);
+        }
+      } else {
+        this.set("activating", !this.activating);
+      }
+    },
+
     // Used to verify the Information (if applicable) needed before Authentication
     checkInfo() {
       var extras;
@@ -189,14 +205,6 @@ export default Controller.extend({
       }
     },
 
-    showDataPullSchedule() {
-      this.set("showDataPullScheduleModal", true);
-    },
-
-    showManualRepull() {
-      this.set("showManualRepullModal", true);
-    },
-
     manualRepull() {
       this.send(
         "requestRepull",
@@ -207,24 +215,28 @@ export default Controller.extend({
       this.set("manualRepullLoading", true);
     },
 
-    activateIntegration() {
-      if (!this.activating) {
-        if (this.schedule.integration == "shopify") {
-          this.set("getInfo", true);
-        } else if (this.schedule.integration == "mindbody") {
-          this.set("getMindbodyCredentials", true);
-        } else if (this.schedule.integration == "club_ready") {
-          this.set("getClubReadyCredentials", true);
-        } else {
-          this.set("activating", !this.activating);
-        }
-      } else {
-        this.set("activating", !this.activating);
+    setScheduleAccount(accountId) {
+      
+      let account = this.store.peekRecord("scheduleAccount", accountId);
+
+      if (account) {
+        this.set(this.schedule.extras, "account", account);
+        this.updateSchedule("extras");
       }
+
+      debugger;
+    },
+
+    showDataPullSchedule() {
+      this.set("showDataPullScheduleModal", true);
+    },
+
+    showManualRepull() {
+      this.set("showManualRepullModal", true);
     },
   },
 
-  filterParam: function (extras = "") {
+  filterParam(extras = "") {
     var filter = "?";
     if (this.get("filter") && this.get("filter").length > 0) {
       filter = filter + this.get("filter");
@@ -237,5 +249,21 @@ export default Controller.extend({
     }
 
     return filter;
+  },
+
+  updateSchdule(field) {
+    var data = {};
+    data[field] = this.schedule[field];
+    this.get("ajax")
+      .put(
+        "/i2/schedules/" + this.model.integration + this.filterParam(),
+        data
+      )
+      .then(
+        response => {
+          this.set(this.schedule, field, response.schedule[field]);
+        },
+        () => {}
+      );
   },
 });

@@ -46,7 +46,20 @@ export default Route.extend(NotLoggedIn, {
       });
     }
 
-    return accounts;
+    // return accounts;
+
+    return [
+      {
+        id: "98001164",
+        name: "UA-59830618-1 - All Web Site Data (98001164)",
+        webPropertyId: "UA-59830618-1",
+      },
+      {
+        id: "86772002",
+        name: "UA-48422017-4 - All Web Site Data (86772002)",
+        webPropertyId: "UA-48422017-4",
+      },
+    ];
   }).cancelOn("deactivate"),
 
   scheduleTask: task(function* (integration) {
