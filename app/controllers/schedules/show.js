@@ -3,6 +3,8 @@ import { inject as service } from "@ember/service";
 import { computed } from "@ember/object";
 
 export default Controller.extend({
+  ajax: service(),
+
   user: service(),
 
   queryParams: ["filter", "pop", "connected"],
@@ -84,9 +86,107 @@ export default Controller.extend({
   ),
 
   actions: {
+    // Used to verify the Information (if applicable) needed before Authentication
+    checkInfo() {
+      var extras;
+      if (this.schedule.integration == "shopify") {
+        var shop = document.getElementById("shopifyShopName");
+        if (shop && shop.value && shop.value.length > 0) {
+          this.set("activating", "shop::" + shop.value);
+          this.set("getInfo", false);
+        } else {
+          this.get("toast").toast({
+            message: "Please enter your Shopify shop name",
+          });
+        }
+      } else if (this.schedule.integration == "mindbody") {
+        var username = document.getElementById("username");
+        var password = document.getElementById("password");
+        var siteid = document.getElementById("siteid");
+        if (
+          username &&
+          username.value &&
+          username.value.length > 0 &&
+          password &&
+          password.value &&
+          password.value.length > 0 &&
+          siteid &&
+          siteid.value &&
+          siteid.value.length > 0
+        ) {
+          extras =
+            "username::" +
+            username.value +
+            ",password::" +
+            btoa(password.value) +
+            ",siteid::" +
+            siteid.value;
+          this.set("activating", extras);
+          this.set("getMindbodyCredentials", false);
+        } else {
+          this.get("toast").toast({
+            message: "Please enter your MINDBODY username and password",
+          });
+        }
+      } else if (this.schedule.integration == "club_ready") {
+        var token = document.getElementById("token");
+        var storeid = document.getElementById("storeid");
+        if (
+          token &&
+          token.value &&
+          token.value.length > 0 &&
+          storeid &&
+          storeid.value &&
+          storeid.value.length > 0
+        ) {
+          extras = "token::" + token.value + ",store_id::" + storeid.value;
+          this.set("activating", extras);
+          this.set("getClubReadyCredentials", false);
+        } else {
+          this.get("toast").toast({
+            message: "Please enter your ClubReady API Token and Store ID",
+          });
+        }
+      }
+    },
+
+    closeInfo() {
+      this.set("getInfo", false);
+    },
+
     closeModal() {
       this.set("showDataPullScheduleModal", false);
       this.set("showManualRepullModal", false);
+    },
+
+    // Display a modal (if applicable) for information needed before Authentication
+    //   or reloads the schedule when authentication_url is not present ie on disconnect
+    getAuthInfoOrReload() {
+      if (this.activating) {
+        var extras = this.activating;
+        if (extras == true) {
+          extras = "";
+        }
+        // reload when authentication_url is missing
+        this.set("loadingActivation", true);
+        this.get("ajax")
+          .request(
+            "/i2/schedules/" +
+              this.model.integration +
+              this.filterParam(extras) +
+              "&authenticate=true"
+          )
+          .then(
+            (resp) => {
+              window.location = resp.schedule.authentication_url;
+            },
+            () => {
+              this.set("loadingActivation", false);
+            }
+          );
+      } else {
+        this.send("toggleActivate");
+      }
     },
 
     showDataPullSchedule() {
@@ -106,5 +206,36 @@ export default Controller.extend({
       );
       this.set("manualRepullLoading", true);
     },
+
+    activateIntegration() {
+      if (!this.activating) {
+        if (this.schedule.integration == "shopify") {
+          this.set("getInfo", true);
+        } else if (this.schedule.integration == "mindbody") {
+          this.set("getMindbodyCredentials", true);
+        } else if (this.schedule.integration == "club_ready") {
+          this.set("getClubReadyCredentials", true);
+        } else {
+          this.set("activating", !this.activating);
+        }
+      } else {
+        this.set("activating", !this.activating);
+      }
+    },
+  },
+
+  filterParam: function (extras = "") {
+    var filter = "?";
+    if (this.get("filter") && this.get("filter").length > 0) {
+      filter = filter + this.get("filter");
+    }
+    if (this.get("pop") && this.get("pop").length > 0) {
+      filter = filter + "&pop=" + this.get("pop");
+    }
+    if (extras) {
+      filter += "&extras=" + extras;
+    }
+
+    return filter;
   },
 });
