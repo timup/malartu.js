@@ -255,8 +255,8 @@ export default Controller.extend({
       .put("/i2/schedules/" + this.model.integration + this.filterParam(), data)
       .then(
         (response) => {
-          debugger;
           this.set(this.schedule, field, response.schedule[field]);
+          console.log(this.schedule)
         },
         () => {}
       );

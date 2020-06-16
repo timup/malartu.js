@@ -9,6 +9,8 @@ export default Model.extend({
   client_id: attr(),
   customer_id: attr(),
   pull_schedule: attr(),
+  extras: attr(),
+  expires_at: attr(),
 
   client: belongsTo("client")
 });
