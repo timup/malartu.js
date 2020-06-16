@@ -102,5 +102,6 @@ export default Route.extend(NotLoggedIn, {
     this.store.unloadAll("account");
     this.store.unloadAll("dataPull");
     this.controller.set("manualRepullCount", 0);
+    this.controller.set("loadingActivation", false);
   },
 });
