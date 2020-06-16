@@ -249,7 +249,7 @@ export default Controller.extend({
     return filter;
   },
 
-  updateSchdule(field) {
+  updateSchedule(field) {
     var data = {};
     data[field] = this.schedule[field];
     this.get("ajax")

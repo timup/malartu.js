@@ -101,6 +101,7 @@ export default Route.extend(NotLoggedIn, {
         () => {
           this.get("toast").toast({ message: "Repulling " + message });
           this.controller.set("manualRepullLoading", false);
+          this.controller.send("closeModal");
         },
         (error) => {
           this.get("toast").toast({ response: error });
