@@ -247,8 +247,7 @@ export default Controller.extend({
   },
 
   updateScheduleAccount(account) {
-    let data = {extras: {account: {}}}
-    data.extras.account = account;
+    let data = { extras: { account: { id: account.id, name: account.name } } };
 
     this.get("ajax")
       .put("/i2/schedules/" + this.model.integration + this.filterParam(), data)
@@ -258,7 +257,6 @@ export default Controller.extend({
         },
         () => {}
       );
-
   },
 
   updateSchedule(field) {
@@ -269,7 +267,7 @@ export default Controller.extend({
       .then(
         (response) => {
           this.set(this.schedule, field, response.schedule[field]);
-          console.log(this.schedule)
+          console.log(this.schedule);
         },
         () => {}
       );
