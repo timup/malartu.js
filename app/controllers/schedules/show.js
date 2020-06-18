@@ -247,7 +247,16 @@ export default Controller.extend({
   },
 
   updateScheduleAccount(account) {
-    let data = { extras: { account: { id: account.id, name: account.name } } };
+    let data = {
+      extras: {
+        account: {
+          id: account.id,
+          name: account.name,
+          account_id: account.accountId,
+          web_property_id: account.webPropertyId,
+        },
+      },
+    };
 
     this.get("ajax")
       .put("/i2/schedules/" + this.model.integration + this.filterParam(), data)

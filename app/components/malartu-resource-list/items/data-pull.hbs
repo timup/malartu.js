@@ -3,20 +3,20 @@
   itemId=item.id
   onClick=(action (mut dummy))
 }}
-  {{#malartu-stack}}
-    <MalartuTextContainer>
-      <h3>
-        <MalartuTextStyle 
-          @text={{formattedDate}}
-          @variation=strong
-        />
-      </h3>
-      <p>{{item.message}}</p>
-    </MalartuTextContainer>
-    
+<MalartuStack @alignment=center @distribution=fill as |stack|>
+  <stack.item>
+    <h3>
+      <MalartuTextStyle @text={{formattedDate}} @variation=strong />
+    </h3>
+  </stack.item>
 
-    <MalartuBadge 
-      @text={{item.status}}
-    />
-  {{/malartu-stack}}
+  <MalartuBadge @status={{badgeStatus}} @text={{item.status}} />
+
+  <MalartuTextStyle @variation=subdued>{{formattedMessage}}</MalartuTextStyle>
+
+  <MalartuSubheading>
+    Metrics: {{metricCount}}
+  </MalartuSubheading>
+
+</MalartuStack>
 {{/malartu-resource-list/item}}
