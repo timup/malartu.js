@@ -87,14 +87,9 @@ export default Route.extend(NotLoggedIn, {
 
   pollForDataPulls: task(function* (integration) {
     while (true) {
-      // let dataPulls = yield this.dataPullsTask.perform(integration);
-      // this.controller.set("dataPulls", dataPulls);
-
-      // this.refresh();
       yield timeout(5000);
 
       let store = this.store;
-
       let existingDataPullIds = store.peekAll("dataPull").map((dataPull) => {
         return dataPull.id;
       });

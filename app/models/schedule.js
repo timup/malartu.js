@@ -1,4 +1,4 @@
-import DS from 'ember-data';
+import DS from "ember-data";
 
 const { Model, attr, belongsTo } = DS;
 
@@ -11,6 +11,7 @@ export default Model.extend({
   pull_schedule: attr(),
   extras: attr(),
   expires_at: attr(),
+  timeframes: attr(),
 
-  client: belongsTo("client")
+  client: belongsTo("client"),
 });

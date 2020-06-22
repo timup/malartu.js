@@ -21,21 +21,6 @@ export default Controller.extend({
     return [];
   }),
 
-  // secondaryActions: computed("schedule.active", "user.filter", function () {
-  //   if (this.schedule && this.schedule.active) {
-  //     return [
-  //       {
-  //         icon: "note_minor",
-  //         text: "Previous Uploads",
-  //         onAction: this.showDataPullSchedule(),
-  //         disabled: true,
-  //       },
-  //     ];
-  //   } else {
-  //     return [];
-  //   }
-  // }),
-
   manualRepullCount: 0,
 
   manualRepullLoading: false,
@@ -47,6 +32,34 @@ export default Controller.extend({
   showManualRepullModal: false,
 
   selectedAccount: null,
+
+  isDailySchedule: computed("timeframes", function () {
+    return this.timeframes.includes("daily");
+  }),
+
+  isMonthlySchedule: computed("timeframes", function () {
+    return this.timeframes.includes("monthly");
+  }),
+
+  manualPullTimeframeOptions: computed(
+    "isDailySchedule",
+    "isMonthlySchedule",
+    function () {
+      let options = [];
+
+      if (this.isDailySchedule) {
+        options.push({ label: "Days", value: "day" });
+      }
+
+      if (this.isMonthlySchedule) {
+        options.push({ label: "Months", value: "month" });
+      }
+
+      console.log(options);
+
+      return options;
+    }
+  ),
 
   showScheduleAccounts: computed("model.integration", function () {
     return [
@@ -85,6 +98,14 @@ export default Controller.extend({
       } else {
         return { active: true };
       }
+    }
+  ),
+
+  timeframes: computed(
+    "model.schedule.{isRunning,value,value.timeframes}",
+    "schedule",
+    function () {
+      return this.schedule.timeframes;
     }
   ),
 
