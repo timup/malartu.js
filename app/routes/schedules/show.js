@@ -1,7 +1,7 @@
 import Route from "@ember/routing/route";
 import NotLoggedIn from "malartu-frontend/mixins/notloggedin";
 import { inject as service } from "@ember/service";
-import { task } from "ember-concurrency";
+import { task, timeout } from "ember-concurrency";
 // eslint-disable-next-line ember/no-observers
 import { observer } from "@ember/object";
 
@@ -17,6 +17,7 @@ export default Route.extend(NotLoggedIn, {
       integration: params.integration,
       schedule: this.scheduleTask.perform(params.integration),
       dataPulls: this.dataPullsTask.perform(params.integration),
+      polling: this.pollForDataPulls.perform(params.integration),
     };
   },
 
@@ -71,6 +72,7 @@ export default Route.extend(NotLoggedIn, {
 
   dataPullsTask: task(function* (integration) {
     let dataPulls = [];
+    this.store.unloadAll("dataPull");
 
     dataPulls = yield this.store.findAll("dataPull", {
       adapterOptions: {
@@ -78,7 +80,44 @@ export default Route.extend(NotLoggedIn, {
       },
     });
 
+    this.controller.set("dataPulls", dataPulls);
+
     return dataPulls;
+  }).cancelOn("deactivate"),
+
+  pollForDataPulls: task(function* (integration) {
+    while (true) {
+      // let dataPulls = yield this.dataPullsTask.perform(integration);
+      // this.controller.set("dataPulls", dataPulls);
+
+      // this.refresh();
+      yield timeout(5000);
+
+      let store = this.store;
+
+      let existingDataPullIds = store.peekAll("dataPull").map((dataPull) => {
+        return dataPull.id;
+      });
+
+      yield this.get("ajax")
+        .request("/i2/schedule_pulls/" + integration + "?" + this.user.filter)
+        .then(
+          (response) => {
+            let currentDataPullIds = response.dataPulls.map((dataPull) => {
+              return dataPull.id;
+            });
+
+            existingDataPullIds.forEach((existingId) => {
+              if (!currentDataPullIds.includes(parseInt(existingId))) {
+                store.unloadRecord(store.peekRecord("dataPull", existingId));
+              }
+            });
+
+            store.pushPayload(response);
+          },
+          () => {}
+        );
+    }
   }).cancelOn("deactivate"),
 
   actions: {

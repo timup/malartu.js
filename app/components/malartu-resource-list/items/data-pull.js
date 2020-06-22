@@ -13,8 +13,29 @@ export default Component.extend({
     return `data pull`;
   }).readOnly(),
 
+  badgeStatus: computed("item.status", function () {
+    if (this.item.status) {
+      switch (this.item.status) {
+        case "enqueued":
+          return "info";
+        case "complete":
+          return "success";
+        case "failed":
+          return "attention";
+        default:
+          return null;
+      }
+    } else {
+      return null;
+    }
+  }),
+
   formattedDate: computed("item.date", function () {
-    return moment(this.item.date).format("LL");
+    if (this.itemTimeframe === "month") {
+      return moment(this.item.date).format("ll");
+    }
+
+    return moment(this.item.date).format("ll");
   }),
 
   formattedMessage: computed("item.message", function () {
@@ -29,28 +50,23 @@ export default Component.extend({
     return moment(this.item.updated_at).format("lll");
   }),
 
+  isPulling: computed("itemStatus", function () {
+    return this.itemStatus === "enqueued";
+  }),
+
+  itemStatus: computed("item.status", function () {
+    return this.item.status || "enqueued";
+  }),
+
+  itemTimeframe: computed("item.timeframe", function () {
+    return this.item.timeframe;
+  }),
+
   metricCount: computed("item.message", function () {
     if (this.item.message && this.item.message.stats) {
       return this.item.message.stats.metrics;
     } else {
       return 0;
-    }
-  }),
-
-  badgeStatus: computed("item.status", function() {
-    if (this.item.status) {
-      switch (this.item.status) {
-        case "enqueued":
-          return "info";
-        case "complete":
-          return "success";
-          case "failed":
-            return "attention";
-        default:
-          return null;
-      }
-    } else {
-      return null;
     }
   }),
 });

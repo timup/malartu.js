@@ -1,18 +1,29 @@
 {{#malartu-resource-list/item
   accessibilityLabel=accessibilityLabel
   itemId=item.id
-  onClick=(action (mut dummy))
+  shortcutActions=(array
+    (hash
+      text="Re-pull data"
+      onAction=(action (mut dummy))
+    )
+  )
 }}
-<MalartuStack @alignment=center @distribution=fill as |stack|>
+<MalartuStack @alignment=center @spacing=extraLoose as |stack|>
   <stack.item>
-    <h3>
+    <MalartuTextContainer @spacing=tight>
       <MalartuTextStyle @text={{formattedDate}} @variation=strong />
-    </h3>
+
+      <MalartuCaption>
+        <MalartuTextStyle @variation=subdued @text={{formattedMessage}} />
+      </MalartuCaption>
+    </MalartuTextContainer>
   </stack.item>
 
   <MalartuBadge @status={{badgeStatus}} @text={{item.status}} />
 
-  <MalartuTextStyle @variation=subdued>{{formattedMessage}}</MalartuTextStyle>
+  <stack.item>
+
+  </stack.item>
 
   <MalartuSubheading>
     Metrics: {{metricCount}}

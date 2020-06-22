@@ -46,7 +46,7 @@
                   @fill=true
                 >
                   <MalartuSelect 
-                    @label="Select account"
+                    @label="Account"
                     @options={{accountOptions}}
                     @onChange={{action "setScheduleAccount"}}
                     @value={{selectedAccount.id}}
@@ -63,11 +63,11 @@
             as |card|
           >
             {{!-- <MalartuResourceList></MalartuResourceList> --}}
-            {{#if (or model.dataPulls.isRunning model.dataPulls.value)}}
+            {{#if (or model.dataPulls.isRunning dataPulls)}}
               {{malartu-resource-list
                 items=sortedDataPulls
                 itemComponent="malartu-resource-list/items/data-pull"
-                loading=model.dataPulls.isRunning
+                loading=(not model.dataPulls.value)
                 resourceName=(hash
                   singular="pull"
                   plural="pulls"
