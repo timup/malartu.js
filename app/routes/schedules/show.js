@@ -120,7 +120,7 @@ export default Route.extend(NotLoggedIn, {
       let data, message;
 
       if (manualRepullTo && manualRepullFrom) {
-        data = {from: manualRepullFrom, to: manualRepullTo}
+        data = {from: manualRepullFrom, to: manualRepullTo, timeframe: manualRepullTimeframe}
         message = `${manualRepullFrom} to ${manualRepullTo}`
       } else {
         data = { days: manualRepullCount, timeframe: manualRepullTimeframe };

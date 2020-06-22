@@ -276,7 +276,8 @@ export default Controller.extend({
       this.set("manualRepullCount", count);
     },
 
-    handleRepullDate(value) {
+    handleRepullDate(value, timeframe) {
+      this.set("manualRepullTimeframe", timeframe);
       this.set("manualRepullTo", value);
       this.set("manualRepullFrom", value);
       this.send("manualRepull");

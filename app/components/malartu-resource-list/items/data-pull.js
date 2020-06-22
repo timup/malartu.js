@@ -71,8 +71,8 @@ export default Component.extend({
   }),
 
   actions: {
-    handleRepull(date) {
-      this.handleRepullDate(date)
+    handleRepull(date, timeframe) {
+      this.handleRepullDate(date, timeframe)
     }
   }
 });
