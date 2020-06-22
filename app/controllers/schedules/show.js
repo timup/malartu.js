@@ -2,6 +2,8 @@ import Controller from "@ember/controller";
 import { inject as service } from "@ember/service";
 import { computed } from "@ember/object";
 
+import moment from "moment";
+
 export default Controller.extend({
   ajax: service(),
 
@@ -40,6 +42,8 @@ export default Controller.extend({
   selectedAccount: null,
 
   selectedManualPullDates: null,
+
+  today: null,
 
   year: 2020,
 
@@ -118,6 +122,16 @@ export default Controller.extend({
       return this.schedule.timeframes;
     }
   ),
+
+  init() {
+    this._super(...arguments);
+    let now = new Date();
+    this.setProperties({
+      today: now,
+      month: now.getMonth(),
+      year: now.getFullYear(),
+    });
+  },
 
   actions: {
     activateIntegration() {
@@ -243,6 +257,25 @@ export default Controller.extend({
       this.setProperties({ month: month, year: year });
     },
 
+    handleManualPullDatesSelect(selected) {
+      this.set("manualRepullCount", 0);
+      this.set("selectedManualPullDates", selected);
+      if (selected) {
+
+        this.setProperties({
+          manualRepullFrom: moment(selected.start).format("YYYY-MM-DD"),
+          manualRepullTo: moment(selected.end).format("YYYY-MM-DD"),
+        });
+      }
+    },
+
+    handleManualRepullCountChange(count) {
+      this.set("selectedManualPullDates", null);
+      this.set("manualRepullFrom", null);
+      this.set("manualRepullTo", null);
+      this.set("manualRepullCount", count);
+    },
+
     manualRepull() {
       this.send(
         "requestRepull",
@@ -253,6 +286,8 @@ export default Controller.extend({
         this.manualRepullFrom
       );
       this.set("manualRepullLoading", true);
+      this.set("manualRepullCount", 0);
+      this.set("selectedManualPullDates", null);
     },
 
     setScheduleAccount(accountId) {
