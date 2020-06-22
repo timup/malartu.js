@@ -2,6 +2,8 @@ import Controller from "@ember/controller";
 import { inject as service } from "@ember/service";
 import { computed } from "@ember/object";
 
+import moment from "moment";
+
 export default Controller.extend({
   ajax: service(),
 
@@ -21,32 +23,57 @@ export default Controller.extend({
     return [];
   }),
 
-  // secondaryActions: computed("schedule.active", "user.filter", function () {
-  //   if (this.schedule && this.schedule.active) {
-  //     return [
-  //       {
-  //         icon: "note_minor",
-  //         text: "Previous Uploads",
-  //         onAction: this.showDataPullSchedule(),
-  //         disabled: true,
-  //       },
-  //     ];
-  //   } else {
-  //     return [];
-  //   }
-  // }),
-
   manualRepullCount: 0,
+
+  manualRepullFrom: null,
 
   manualRepullLoading: false,
 
   manualRepullTimeframe: "day",
+
+  manualRepullTo: null,
+
+  month: 1,
 
   showDataPullScheduleModal: false,
 
   showManualRepullModal: false,
 
   selectedAccount: null,
+
+  selectedManualPullDates: null,
+
+  today: null,
+
+  year: 2020,
+
+  isDailySchedule: computed("timeframes", function () {
+    return this.timeframes.includes("daily");
+  }),
+
+  isMonthlySchedule: computed("timeframes", function () {
+    return this.timeframes.includes("monthly");
+  }),
+
+  manualPullTimeframeOptions: computed(
+    "isDailySchedule",
+    "isMonthlySchedule",
+    function () {
+      let options = [];
+
+      if (this.isDailySchedule) {
+        options.push({ label: "Days", value: "day" });
+      }
+
+      if (this.isMonthlySchedule) {
+        options.push({ label: "Months", value: "month" });
+      }
+
+      console.log(options);
+
+      return options;
+    }
+  ),
 
   showScheduleAccounts: computed("model.integration", function () {
     return [
@@ -59,15 +86,16 @@ export default Controller.extend({
 
   sortedDataPulls: computed(
     "model.dataPulls.isRunning",
+    "dataPulls.length",
     "sortValue",
     "user.filter",
     function () {
       let sortedDataPulls = [];
-      if (this.model.dataPulls.value) {
+      if (this.dataPulls) {
         if (this.sortValue == "newest") {
-          sortedDataPulls = this.model.dataPulls.value.sortBy("date").reverse();
+          sortedDataPulls = this.dataPulls.sortBy("date").reverse();
         } else {
-          sortedDataPulls = this.model.dataPulls.value.sortBy("date");
+          sortedDataPulls = this.dataPulls.sortBy("date");
         }
       }
 
@@ -86,6 +114,24 @@ export default Controller.extend({
       }
     }
   ),
+
+  timeframes: computed(
+    "model.schedule.{isRunning,value,value.timeframes}",
+    "schedule",
+    function () {
+      return this.schedule.timeframes;
+    }
+  ),
+
+  init() {
+    this._super(...arguments);
+    let now = new Date();
+    this.setProperties({
+      today: now,
+      month: now.getMonth(),
+      year: now.getFullYear(),
+    });
+  },
 
   actions: {
     activateIntegration() {
@@ -207,14 +253,50 @@ export default Controller.extend({
       }
     },
 
+    handleManualPullDatesChange(month, year) {
+      this.setProperties({ month: month, year: year });
+    },
+
+    handleManualPullDatesSelect(selected) {
+      this.set("manualRepullCount", 0);
+      this.set("selectedManualPullDates", selected);
+      if (selected) {
+
+        this.setProperties({
+          manualRepullFrom: moment(selected.start).format("YYYY-MM-DD"),
+          manualRepullTo: moment(selected.end).format("YYYY-MM-DD"),
+        });
+      }
+    },
+
+    handleManualRepullCountChange(count) {
+      this.set("selectedManualPullDates", null);
+      this.set("manualRepullFrom", null);
+      this.set("manualRepullTo", null);
+      this.set("manualRepullCount", count);
+    },
+
+    handleRepullDate(value, timeframe) {
+      this.set("manualRepullTimeframe", timeframe);
+      this.set("manualRepullTo", value);
+      this.set("manualRepullFrom", value);
+      this.send("manualRepull");
+    },
+
     manualRepull() {
       this.send(
         "requestRepull",
         this.manualRepullCount,
         this.manualRepullTimeframe,
-        this.schedule
+        this.schedule,
+        this.manualRepullTo,
+        this.manualRepullFrom
       );
       this.set("manualRepullLoading", true);
+      this.set("manualRepullCount", 0);
+      this.set("selectedManualPullDates", null);
+      this.set("manualRepullFrom", null);
+      this.set("manualRepullTo", null);
     },
 
     setScheduleAccount(accountId) {

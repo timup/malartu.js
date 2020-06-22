@@ -1,0 +1,39 @@
+<div
+  data-test-date-picker-title
+  class="Malartu-DatePicker__Title {{if current "Malartu-DatePicker__Month--current"}}"
+>
+  {{monthDisplayName}} {{year}}
+</div>
+
+<div data-test-date-picker-week-heading role="rowheader" class="Malartu-DatePicker__WeekHeadings">
+  {{#each weekdays as |weekday|}}
+    {{malartu-date-picker/weekday
+      title=weekday.title
+      current=weekday.current
+      label=weekday.label
+    }}
+  {{/each}}
+</div>
+
+{{#each weeks as |week|}}
+  <div data-test-date-picker-week role="row" class="Malartu-DatePicker__Week">
+    {{#each week as |day|}}
+      {{#if day}}
+        {{malartu-date-picker/day
+          day=day
+          focusedDate=focusedDate
+          selectedDates=selected
+          disableDatesBefore=disableDatesBefore
+          disableDatesAfter=disableDatesAfter
+          hoverDate=hoverDate
+          allowRange=allowRange
+          onFocus=(action onFocus)
+          onClick=(action "handleDateClick" day)
+          onHover=(action onHover)
+        }}
+      {{else}}
+        <div data-test-date-picker-day-empty class="Malartu-DatePicker__EmptyDay"></div>
+      {{/if}}
+    {{/each}}
+  </div>
+{{/each}}

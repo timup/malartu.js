@@ -46,7 +46,7 @@
                   @fill=true
                 >
                   <MalartuSelect 
-                    @label="Select account"
+                    @label="Account"
                     @options={{accountOptions}}
                     @onChange={{action "setScheduleAccount"}}
                     @value={{selectedAccount.id}}
@@ -62,12 +62,14 @@
             @title="Data Pulls"
             as |card|
           >
-            {{!-- <MalartuResourceList></MalartuResourceList> --}}
-            {{#if (or model.dataPulls.isRunning model.dataPulls.value)}}
+            {{#if (or model.dataPulls.isRunning dataPulls)}}
               {{malartu-resource-list
                 items=sortedDataPulls
-                itemComponent="malartu-resource-list/items/data-pull"
-                loading=model.dataPulls.isRunning
+                itemComponent=(component 
+                  "malartu-resource-list/items/data-pull" 
+                  handleRepullDate=(action "handleRepullDate")
+                )
+                loading=(not model.dataPulls.value)
                 resourceName=(hash
                   singular="pull"
                   plural="pulls"
@@ -116,7 +118,6 @@
     text="Save"
   }}
 >
-  Data Pull Schedule
 </MalartuModal>
 
 {{!-- Manual Repull Modal --}}
@@ -126,39 +127,62 @@
   @sectioned=true
   @title="Manually pull data"
   @primaryAction={{hash
-    disabled=(lt manualRepullCount 1)
+    disabled=(and (lt manualRepullCount 1) (not selectedManualPullDates))
     loading=manualRepullLoading
     onAction=(action "manualRepull")
     text="Pull"
   }}
 >
   <MalartuForm>
-    <MalartuStack 
-      @alignment=center
-      as |stack|
-    >
-      <stack.item
-        @fill=true
-      >
-        <MalartuRangeSlider
-          @label="Select the timeframe to pull"
-          @helpText="The number of {{manualRepullTimeframe}}s prior to today."
-          @min=0
-          @max=100
-          @value={{manualRepullCount}}
-          @onChange={{action (mut manualRepullCount)}}
+    <MalartuFormLayout>
+      <MalartuLabel @text="Select specific dates" />
+
+        <MalartuDatePicker
+          @disableDatesAfter={{today}}
+          @month={{month}}
+          @year={{year}}
+          @selected={{selectedManualPullDates}}
+          @onChange={{action "handleManualPullDatesSelect"}}
+          @onMonthChange={{action "handleManualPullDatesChange"}}
         />
-      </stack.item>
+
+        <MalartuDisplayText @size="extraSmall"><em>Or</em></MalartuDisplayText>
+
+      <MalartuStack 
+        @alignment=center
+        as |stack|
+      >
+        <stack.item
+          @fill=true
+        >
+          <MalartuRangeSlider
+            @label="Select a range"
+            @helpText="The number of {{manualRepullTimeframe}}s prior to today."
+            @min=0
+            @max=100
+            @value={{manualRepullCount}}
+            @onChange={{action "handleManualRepullCountChange"}}
+          />
+        </stack.item>
         
-      <MalartuDisplayText 
-        @text={{manualRepullCount}}
-      />
-      <MalartuSelect 
-        @options={{array (hash label="Days" value="day") (hash label="Months" value="month")}}
-        @onChange={{action (mut manualRepullTimeframe)}}
-        @value={{manualRepullTimeframe}}
-      />
-    </MalartuStack>
+        {{#if selectedManualPullDates}}
+          <MalartuDisplayText><MalartuTextStyle @variation="subdued">{{manualRepullCount}}</MalartuTextStyle></MalartuDisplayText>
+        {{else}}
+          <MalartuDisplayText 
+            @text={{manualRepullCount}}
+          />
+        {{/if}}
+        <MalartuSelect 
+          @options={{manualPullTimeframeOptions}}
+          @onChange={{action (mut manualRepullTimeframe)}}
+          @value={{manualRepullTimeframe}}
+          @disabled={{selectedManualPullDates}}
+        />
+      </MalartuStack>
+
+      
+    </MalartuFormLayout>
+    
   </MalartuForm>
   
 </MalartuModal>
