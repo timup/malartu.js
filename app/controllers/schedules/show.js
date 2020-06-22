@@ -31,11 +31,17 @@ export default Controller.extend({
 
   manualRepullTo: null,
 
+  month: 1,
+
   showDataPullScheduleModal: false,
 
   showManualRepullModal: false,
 
   selectedAccount: null,
+
+  selectedManualPullDates: null,
+
+  year: 2020,
 
   isDailySchedule: computed("timeframes", function () {
     return this.timeframes.includes("daily");
@@ -231,6 +237,10 @@ export default Controller.extend({
       } else {
         this.send("toggleActivate");
       }
+    },
+
+    handleManualPullDatesChange(month, year) {
+      this.setProperties({ month: month, year: year });
     },
 
     manualRepull() {

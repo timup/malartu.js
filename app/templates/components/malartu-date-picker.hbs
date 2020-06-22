@@ -1,0 +1,49 @@
+<div data-test-date-picker-header class="Malartu-DatePicker__Header">
+  {{malartu-button
+    plain=true
+    icon="arrow-left_minor"
+    accessibilityLabel=previousMonthLabel
+    onClick=(action "handleMonthChangeClick" showPreviousMonth showPreviousYear)
+  }}
+
+  {{malartu-button
+    plain=true
+    icon="arrow-right_minor"
+    accessibilityLabel=nextMonthLabel
+    onClick=(action "handleMonthChangeClick" showNextMonth showNextYear)
+  }}
+</div>
+
+<div data-test-date-picker-month-container class="Malartu-DatePicker__MonthContainer">
+  {{malartu-date-picker/month
+    month=month
+    year=year
+    selected=(malartu-date-picker/derive-range selected)
+    disableDatesBefore=disableDatesBefore
+    disableDatesAfter=disableDatesAfter
+    allowRange=allowRange
+    hoverDate=hoverDate
+    focusedDate=focusDate
+    weekStartsOn=weekStartsOn
+    onChange=(action "handleDateSelection")
+    onFocus=(action (mut focusDate))
+    onHover=(action (mut hoverDate))
+  }}
+
+  {{#if multiMonth}}
+    {{malartu-date-picker/month
+      month=showNextMonth
+      year=showNextYear
+      selected=(malartu-date-picker/derive-range selected)
+      disableDatesBefore=disableDatesBefore
+      disableDatesAfter=disableDatesAfter
+      allowRange=allowRange
+      hoverDate=hoverDate
+      focusedDate=focusDate
+      weekStartsOn=weekStartsOn
+      onChange=(action "handleDateSelection")
+      onFocus=(action (mut focusDate))
+      onHover=(action (mut hoverDate))
+    }}
+  {{/if}}
+</div>

@@ -157,6 +157,15 @@
         @value={{manualRepullTimeframe}}
       />
     </MalartuStack>
+
+    <MalartuDatePicker
+      @month={{month}}
+      @year={{year}}
+      @selected={{selectedManualPullDates}}
+      @multiMonth=true
+      @onChange={{action (mut selectedManualPullDates)}}
+      @onMonthChange={{action "handleManualPullDatesChange"}}
+    />
   </MalartuForm>
   
 </MalartuModal>
