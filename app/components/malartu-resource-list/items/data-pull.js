@@ -69,4 +69,10 @@ export default Component.extend({
       return 0;
     }
   }),
+
+  actions: {
+    handleRepull(date) {
+      this.handleRepullDate(date)
+    }
+  }
 });

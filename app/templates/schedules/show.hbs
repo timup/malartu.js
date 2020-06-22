@@ -65,7 +65,10 @@
             {{#if (or model.dataPulls.isRunning dataPulls)}}
               {{malartu-resource-list
                 items=sortedDataPulls
-                itemComponent="malartu-resource-list/items/data-pull"
+                itemComponent=(component 
+                  "malartu-resource-list/items/data-pull" 
+                  handleRepullDate=(action "handleRepullDate")
+                )
                 loading=(not model.dataPulls.value)
                 resourceName=(hash
                   singular="pull"

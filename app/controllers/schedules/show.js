@@ -276,6 +276,12 @@ export default Controller.extend({
       this.set("manualRepullCount", count);
     },
 
+    handleRepullDate(value) {
+      this.set("manualRepullTo", value);
+      this.set("manualRepullFrom", value);
+      this.send("manualRepull");
+    },
+
     manualRepull() {
       this.send(
         "requestRepull",
@@ -288,6 +294,8 @@ export default Controller.extend({
       this.set("manualRepullLoading", true);
       this.set("manualRepullCount", 0);
       this.set("selectedManualPullDates", null);
+      this.set("manualRepullFrom", null);
+      this.set("manualRepullTo", null);
     },
 
     setScheduleAccount(accountId) {
