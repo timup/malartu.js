@@ -23,9 +23,13 @@ export default Controller.extend({
 
   manualRepullCount: 0,
 
+  manualRepullFrom: null,
+
   manualRepullLoading: false,
 
   manualRepullTimeframe: "day",
+
+  manualRepullTo: null,
 
   showDataPullScheduleModal: false,
 
@@ -234,7 +238,9 @@ export default Controller.extend({
         "requestRepull",
         this.manualRepullCount,
         this.manualRepullTimeframe,
-        this.schedule
+        this.schedule,
+        this.manualRepullTo,
+        this.manualRepullFrom
       );
       this.set("manualRepullLoading", true);
     },

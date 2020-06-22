@@ -116,11 +116,16 @@ export default Route.extend(NotLoggedIn, {
   }).cancelOn("deactivate"),
 
   actions: {
-    requestRepull(manualRepullCount, manualRepullTimeframe, schedule) {
+    requestRepull(manualRepullCount, manualRepullTimeframe, schedule, manualRepullTo, manualRepullFrom) {
       let data, message;
 
-      data = { days: manualRepullCount, timeframe: manualRepullTimeframe };
-      message = `${manualRepullCount} ${manualRepullTimeframe}s`;
+      if (manualRepullTo && manualRepullFrom) {
+        data = {from: manualRepullFrom, to: manualRepullTo}
+        message = `${manualRepullFrom} to ${manualRepullTo}`
+      } else {
+        data = { days: manualRepullCount, timeframe: manualRepullTimeframe };
+        message = `${manualRepullCount} ${manualRepullTimeframe}s`;
+      }
 
       this.ajax.post("/i2/schedule_pulls/" + schedule.integration, data).then(
         () => {
