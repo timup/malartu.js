@@ -284,23 +284,8 @@
   <input type="text" class="malartu-input" id="shopifyShopName" value="{{schedule.extras.shop}}" placeholder="my-shop-name">
   .myshopify.com
 </MalartuModal>
-{{!-- {{#malartu-modal
-  sectioned=false
-  open=getInfo
-  title="Please enter your Shopify Shop Name"
-  onClose=(action "closeInfo")
-  primaryAction=(hash
-    text="Activate"
-    onAction=(action "checkInfo")
-  )
-    as |modal|
-  }}
-    {{#modal.section subdued=true}}
-      <input type="text" class="malartu-input" id="shopifyShopName" value="{{schedule.extras.shop}}" placeholder="my-shop-name">
-      .myshopify.com
-    {{/modal.section}}
-{{/malartu-modal}} --}}
 
+{{!-- Activation modal --}}
 <MalartuModal
   @open={{activating}}
   @title={{concat "Activate " schedule.name}}
@@ -312,31 +297,10 @@
     onAction=(action "getAuthInfoOrReload")
   }}
 >
-  Activating {{schedule.name}} will add <b>${{schedule.units}}</b> to your monthly cost
+  Activating {{schedule.name}} will add <b>${{schedule.units}}</b> to your monthly cost.
 </MalartuModal>
-{{!-- {{#malartu-modal
-  open=activating
-  title=(concat "Activate " schedule.name)
-  onClose=(action "toggleActivate")
-  primaryAction=(hash
-    text=(if loadingActivation "Loading" "Confirm")
-    disabled=loadingActivation
-    onAction=(action "getAuthInfoOrReload")
-  )
-  secondaryActions=(array
-    (hash
-      destructive=true
-      text="Close"
-      onAction=(action "toggleActivate")
-    )
-  )
-    as |modal|
-  }}
-  {{#modal.section subdued=true}}
-    Activating {{schedule.name}} will add <b>${{schedule.units}}</b> to your monthly cost
-  {{/modal.section}}
-{{/malartu-modal}} --}}
 
+{{!-- Deactivation modal --}}
 <MalartuModal
   @open={{showDeactivationModal}}
   @title={{concat "Deactivate " schedule.name}}
