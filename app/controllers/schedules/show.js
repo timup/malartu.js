@@ -1,11 +1,14 @@
 import Controller from "@ember/controller";
 import { inject as service } from "@ember/service";
 import { computed } from "@ember/object";
+import { later } from "@ember/runloop";
 
 import moment from "moment";
 
 export default Controller.extend({
   ajax: service(),
+
+  toast: service(),
 
   user: service(),
 
@@ -13,15 +16,8 @@ export default Controller.extend({
 
   sortValue: "newest",
 
-  accountOptions: computed("accounts", function () {
-    if (this.accounts) {
-      return this.accounts.map((account) => {
-        return { label: account.name, value: account.id };
-      });
-    }
-
-    return [];
-  }),
+  acceptedFileTypes:
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 
   manualRepullCount: 0,
 
@@ -33,7 +29,9 @@ export default Controller.extend({
 
   manualRepullTo: null,
 
-  month: 1,
+  repullYear: 2020,
+
+  repullMonth: 1,
 
   showDataPullScheduleModal: false,
 
@@ -45,7 +43,33 @@ export default Controller.extend({
 
   today: null,
 
-  year: 2020,
+  uploadDate: null,
+
+  uploadMonth: 1,
+
+  uploadStatus: null,
+
+  uploadTimeframe: "day",
+
+  uploadYear: 2020,
+
+  acceptedReports: computed("schedule.integration", function () {
+    switch (this.integration) {
+      case "club_ready_excel":
+        return "Frozen Members, Lost Members, MemberList, New Members, Referrals, and Settlement Summary";
+    }
+    return "";
+  }),
+
+  accountOptions: computed("accounts", function () {
+    if (this.accounts) {
+      return this.accounts.map((account) => {
+        return { label: account.name, value: account.id };
+      });
+    }
+
+    return [];
+  }),
 
   isDailySchedule: computed("timeframes", function () {
     return this.timeframes.includes("daily");
@@ -74,6 +98,8 @@ export default Controller.extend({
       return options;
     }
   ),
+
+  selectedUploadDate: null,
 
   showScheduleAccounts: computed("model.integration", function () {
     return [
@@ -123,13 +149,32 @@ export default Controller.extend({
     }
   ),
 
+  uploadable: computed("model.integration", function () {
+    return (
+      this.schedule && ["club_ready_excel"].includes(this.model.integration)
+    );
+  }),
+
+  uploadParams: computed("timeframe", "date", function () {
+    if (this.timeframe && this.date) {
+      return this.dateDisplay.dateFor(this.date, {
+        display_increment: this.timeframe,
+      });
+    } else {
+      return "";
+    }
+  }),
+
   init() {
     this._super(...arguments);
     let now = new Date();
     this.setProperties({
       today: now,
-      month: now.getMonth(),
-      year: now.getFullYear(),
+      repullMonth: now.getMonth(),
+      repullYear: now.getFullYear(),
+      uploadDate: now,
+      uploadMonth: now.getMonth(),
+      uploadYear: now.getFullYear(),
     });
   },
 
@@ -253,6 +298,31 @@ export default Controller.extend({
       }
     },
 
+    handleFileDrop(files, acceptedFiles, rejectedFiles) {
+      this.set("rejectedFiles", rejectedFiles);
+      this.set("showErrors", rejectedFiles.length > 0);
+      if (acceptedFiles.length) {
+        this.set("uploadStatus", "uploading");
+        let formData = new FormData();
+        for (var i = 0; i < acceptedFiles.length; i++) {
+          let file = acceptedFiles[i];
+          if (file.size < 50000000) {
+            formData.append("file[" + i + "]", file);
+          } else {
+            this.set("showWarnings", true);
+            let message = "File is too large.";
+            if (file.name.includes(".xlsx")) {
+              message += " Try converting your Excel file to a CSV.";
+            }
+            this.set("warningMessage", message);
+          }
+        }
+        formData.append("date", this.uploadDate);
+        formData.append("timeframe", this.uploadTimeframe);
+        this.uploadFile(formData);
+      }
+    },
+
     handleManualPullDatesChange(month, year) {
       this.setProperties({ month: month, year: year });
     },
@@ -261,7 +331,6 @@ export default Controller.extend({
       this.set("manualRepullCount", 0);
       this.set("selectedManualPullDates", selected);
       if (selected) {
-
         this.setProperties({
           manualRepullFrom: moment(selected.start).format("YYYY-MM-DD"),
           manualRepullTo: moment(selected.end).format("YYYY-MM-DD"),
@@ -283,6 +352,10 @@ export default Controller.extend({
       this.send("manualRepull");
     },
 
+    handleUploadDatePickerChange(month, year) {
+      this.setProperties({ uploadMonth: month, uploadYear: year });
+    },
+
     manualRepull() {
       this.send(
         "requestRepull",
@@ -299,6 +372,15 @@ export default Controller.extend({
       this.set("manualRepullTo", null);
     },
 
+    selectUploadDate(selectedDate) {
+      this.set("selectedUploadDate", selectedDate)
+      this.set("uploadDate", moment(selectedDate.start).format("YYYY-MM-DD"));
+    },
+
+    selectUploadTimeframe(timeframe) {
+      this.set("uploadTimeframe", timeframe);
+    },
+
     setScheduleAccount(accountId) {
       let account = this.store.peekRecord("scheduleAccount", accountId);
       this.updateScheduleAccount(account);
@@ -310,6 +392,10 @@ export default Controller.extend({
 
     showManualRepull() {
       this.set("showManualRepullModal", true);
+    },
+
+    timeframeUpdate() {
+      alert("timeframe update!");
     },
   },
 
@@ -351,7 +437,7 @@ export default Controller.extend({
   },
 
   updateSchedule(field) {
-    var data = {};
+    let data = {};
     data[field] = this.schedule[field];
     this.get("ajax")
       .put("/i2/schedules/" + this.model.integration + this.filterParam(), data)
@@ -362,5 +448,26 @@ export default Controller.extend({
         },
         () => {}
       );
+  },
+
+  uploadFile(formData) {
+    let integration = this.model.integration;
+    let controller = this;
+    this.set("uploadStatus", "uploading");
+    this.ajax
+      .file("/i2/schedules/" + integration + "/uploads", formData)
+      .then(function () {
+        controller.toast.toast({ message: "Uploaded!" });
+        controller.set("uploadStatus", "complete");
+        later(function () {
+          controller.toast.toast({
+            message: "Your data is being imported into malartu metrics",
+          });
+        }, 5000);
+      })
+      .catch(function (error) {
+        controller.toast.toast({ response: error });
+        controller.set("status", "error");
+      });
   },
 });

@@ -10,6 +10,7 @@
       (hash
         text="Pull data"
         onAction=(action "showManualRepull")
+        disabled=uploadable
       )
       (hash
         text=(concat "Activate " schedule.name)
@@ -32,30 +33,88 @@
     {{#malartu-layout as |layout|}}
       {{#layout.section}}
         <MalartuCard 
-          @sectioned=true
+          as |card|
         >
-          <div class="Malartu-Schedule__Accounts">
-            <MalartuStack
-              @alignment=center
-              @spacing=extraLoose
-              as |stack|
+          <card.section>
+            <div class="Malartu-Schedule__Accounts">
+              <MalartuStack
+                @alignment=center
+                @spacing=extraLoose
+                as |stack|
+              >
+                <img src="{{asset-helper integration=model.integration}}" alt="{{model.integration}} image">
+                {{#if (and showScheduleAccounts schedule.active accounts.length)}}
+                  <stack.item
+                    @fill=true
+                  >
+                    <MalartuSelect 
+                      @label="Account"
+                      @options={{accountOptions}}
+                      @onChange={{action "setScheduleAccount"}}
+                      @value={{selectedAccount.id}}
+                    />
+                  </stack.item>
+                {{/if}}
+              </MalartuStack>
+            </div>
+          </card.section>
+          
+           {{#if (and schedule.active uploadable)}}
+            <card.section
+              @title="Upload Data"
             >
-              <img src="{{asset-helper integration=model.integration}}" alt="{{model.integration}} image">
-              {{#if (and showScheduleAccounts schedule.active accounts.length)}}
-                <stack.item
-                  @fill=true
-                >
-                  <MalartuSelect 
-                    @label="Account"
-                    @options={{accountOptions}}
-                    @onChange={{action "setScheduleAccount"}}
-                    @value={{selectedAccount.id}}
-                  />
-                </stack.item>
-              {{/if}}
-            </MalartuStack>
-          </div>
+              
+              <MalartuForm>
+                <MalartuFormLayout as |formLayout|>
+                  {{!-- <formLayout.group> --}}
+                    <MalartuSelect 
+                      @label="Period"
+                      @options={{array (hash label="Month" value="month") (hash label="Day" value="day")}}
+                      @onChange={{action "selectUploadTimeframe"}}
+                      @value={{uploadTimeframe}}
+                      @disabled={{lt timeframes.length 1}}
+                    />
+                    <MalartuDatePicker
+                      @disableDatesAfter={{today}}
+                      @month={{uploadMonth}}
+                      @year={{uploadYear}}
+                      @selected={{selectedUploadDate}}
+                      @onChange={{action "selectUploadDate"}}
+                      @onMonthChange={{action "handleUploadDatePickerChange"}}
+                    />
+                  {{!-- </formLayout.group> --}}
+
+                  <MalartuDropZone
+                    @accept={{acceptedFileTypes}}
+                    @allowMultiple=true
+                    @dropOnPage=true
+                    @type="file"
+                    @onDrop={{action "handleFileDrop"}}
+                    as |dropZone|
+                  >
+                    {{#if (eq uploadStatus "uploading")}}
+                      {{#malartu-stack
+                        alignment="center"
+                        distribution="center"
+                      }}
+                        <div style="height:100%;margin-top:50px;">
+                          {{malartu-spinner
+                            accessibilityLabel="uploading document"
+                          }}
+                        </div>
+                      {{/malartu-stack}}
+                    {{else}}
+                      <dropZone.fileUpload @actionTitle="Add reports" />
+                    {{/if}}
+                  </MalartuDropZone>
+
+
+                </MalartuFormLayout>
+              </MalartuForm>
+            </card.section>
+           {{/if}}
         </MalartuCard>
+
 
         {{#if schedule.active}}
           <MalartuCard
@@ -91,6 +150,8 @@
         {{/if}}
       {{/layout.section}}
     {{/malartu-layout}}
+
+
 
   {{!-- {{schedules/show-view integration=model.integration filter=filter pop=pop connected=connected}} --}}
 
