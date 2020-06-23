@@ -23,7 +23,12 @@
           icon="clock_minor"
           text="Schedule data pulls"
           onAction=(action "showDataPullSchedule")
-          disabled=(not schedule.active)
+          disabled=true
+        )
+        (hash
+          icon="circle-minus-outline_minor"
+          text="Deactivate"
+          onAction=(action (mut showDeactivationModal) (not showDeactivationModal))
         )
       )
     }}
@@ -299,6 +304,7 @@
 <MalartuModal
   @open={{activating}}
   @title={{concat "Activate " schedule.name}}
+  @sectioned=true
   @onClose={{action "activateIntegration"}}
   @primaryAction={{hash
     text=(if loadingActivation "Loading" "Confirm")
@@ -330,3 +336,16 @@
     Activating {{schedule.name}} will add <b>${{schedule.units}}</b> to your monthly cost
   {{/modal.section}}
 {{/malartu-modal}} --}}
+
+<MalartuModal
+  @open={{showDeactivationModal}}
+  @title={{concat "Deactivate " schedule.name}}
+  @sectioned=true
+  @onClose={{action (mut showDeactivationModal) (not showDeactivationModal)}}
+  @primaryAction={{hash
+    text="Deactivate"
+    onAction=(action "deactivateIntegration")
+  }}
+>
+  Are you sure that you want to deactivate {{schedule.name}}?
+</MalartuModal>

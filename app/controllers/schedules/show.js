@@ -35,6 +35,8 @@ export default Controller.extend({
 
   showDataPullScheduleModal: false,
 
+  showDeactivationModal: false,
+
   showManualRepullModal: false,
 
   showUploader: false,
@@ -270,6 +272,14 @@ export default Controller.extend({
       this.set("showManualRepullModal", false);
     },
 
+    deactivateIntegration() {
+      this.set("schedule.active", false);
+      this.set("showDeactivationModal", false);
+      
+
+      this.send("removeIntegration", this.schedule, this.filterParam())
+    },
+
     // Display a modal (if applicable) for information needed before Authentication
     //   or reloads the schedule when authentication_url is not present ie on disconnect
     getAuthInfoOrReload() {
@@ -375,7 +385,7 @@ export default Controller.extend({
     },
 
     selectUploadDate(selectedDate) {
-      this.set("selectedUploadDate", selectedDate)
+      this.set("selectedUploadDate", selectedDate);
       this.set("uploadDate", moment(selectedDate.start).format("YYYY-MM-DD"));
     },
 

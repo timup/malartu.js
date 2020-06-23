@@ -138,6 +138,17 @@ export default Route.extend(NotLoggedIn, {
         }
       );
     },
+
+    removeIntegration(schedule, filter) {
+      this.get("ajax")
+        .delete("/i2/schedules/" + schedule.integration + filter)
+        .then(
+          resp => {
+            this.controller.set("schedule", resp.schedule);
+          },
+          () => {}
+        );
+    }
   },
 
   deactivate() {
