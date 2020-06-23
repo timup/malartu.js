@@ -37,6 +37,8 @@ export default Controller.extend({
 
   showManualRepullModal: false,
 
+  showUploader: false,
+
   selectedAccount: null,
 
   selectedManualPullDates: null,
@@ -53,8 +55,8 @@ export default Controller.extend({
 
   uploadYear: 2020,
 
-  acceptedReports: computed("schedule.integration", function () {
-    switch (this.integration) {
+  acceptedReports: computed("model.integration", function () {
+    switch (this.model.integration) {
       case "club_ready_excel":
         return "Frozen Members, Lost Members, MemberList, New Members, Referrals, and Settlement Summary";
     }
