@@ -10,6 +10,7 @@
       (hash
         text="Pull data"
         onAction=(action "showManualRepull")
+        disabled=uploadable
       )
       (hash
         text=(concat "Activate " schedule.name)
@@ -32,56 +33,131 @@
     {{#malartu-layout as |layout|}}
       {{#layout.section}}
         <MalartuCard 
-          @sectioned=true
+          as |card|
         >
-          <div class="Malartu-Schedule__Accounts">
-            <MalartuStack
-              @alignment=center
-              @spacing=extraLoose
-              as |stack|
-            >
-              <img src="{{asset-helper integration=model.integration}}" alt="{{model.integration}} image">
-              {{#if (and showScheduleAccounts schedule.active accounts.length)}}
-                <stack.item
-                  @fill=true
-                >
-                  <MalartuSelect 
-                    @label="Account"
-                    @options={{accountOptions}}
-                    @onChange={{action "setScheduleAccount"}}
-                    @value={{selectedAccount.id}}
-                  />
-                </stack.item>
-              {{/if}}
-            </MalartuStack>
-          </div>
-        </MalartuCard>
+          <card.section>
+            <div class="Malartu-Schedule__Accounts">
+              <MalartuStack
+                @alignment=center
+                @spacing=extraLoose
+                as |stack|
+              >
+                <img src="{{asset-helper integration=model.integration}}" alt="{{model.integration}} image">
+                {{#if (and showScheduleAccounts schedule.active accounts.length)}}
+                  <stack.item
+                    @fill=true
+                  >
+                    <MalartuSelect 
+                      @label="Account"
+                      @options={{accountOptions}}
+                      @onChange={{action "setScheduleAccount"}}
+                      @value={{selectedAccount.id}}
+                    />
+                  </stack.item>
+                {{/if}}
 
-        {{#if schedule.active}}
-          <MalartuCard
-            @title="Data Pulls"
-            as |card|
-          >
-            {{#if (or model.dataPulls.isRunning dataPulls)}}
-              {{malartu-resource-list
-                items=sortedDataPulls
-                itemComponent=(component 
-                  "malartu-resource-list/items/data-pull" 
-                  handleRepullDate=(action "handleRepullDate")
-                )
-                loading=(not model.dataPulls.value)
-                resourceName=(hash
-                  singular="pull"
-                  plural="pulls"
-                )
-                filterControl=""
-                sortValue=sortValue
-                sortOptions=(array
-                  (hash label="Newest first" value="newest")
-                  (hash label="Oldest first" value="oldest")
-                )
-                onSortChange=(action (mut sortValue))
-              }}
+                
+              </MalartuStack>
+            </div>
+            
+          </card.section>
+          
+           {{#if (and schedule.active uploadable)}}
+           <card.section>
+             <MalartuStack @distribution="trailing">
+              <MalartuButton @text="Upload data" @onClick={{action (mut showUploader) (not showUploader)}} />
+             </MalartuStack>
+             
+            <MalartuCollapsible
+              @open={{showUploader}}
+            >
+              
+                <MalartuForm>
+                  <MalartuFormLayout as |formLayout|>
+                    {{!-- <formLayout.group> --}}
+                      <MalartuSelect 
+                        @label="Period"
+                        @options={{array (hash label="Month" value="month") (hash label="Day" value="day")}}
+                        @onChange={{action "selectUploadTimeframe"}}
+                        @value={{uploadTimeframe}}
+                        @disabled={{lt timeframes.length 1}}
+                      />
+
+                      <MalartuDatePicker
+                        @allowRange={{false}}
+                        @disableDatesAfter={{today}}
+                        @month={{uploadMonth}}
+                        @year={{uploadYear}}
+                        @selected={{selectedUploadDate}}
+                        @onChange={{action "selectUploadDate"}}
+                        @onMonthChange={{action "handleUploadDatePickerChange"}}
+                      />
+                    {{!-- </formLayout.group> --}}
+
+
+                    <MalartuTextContainer>
+                      <MalartuTextStyle @variation=strong @text="Accepted reports: " />
+                      {{acceptedReports}}
+                    </MalartuTextContainer>
+
+                    <MalartuDropZone
+                      @accept={{acceptedFileTypes}}
+                      @allowMultiple=true
+                      @dropOnPage=true
+                      @type="file"
+                      @onDrop={{action "handleFileDrop"}}
+                      as |dropZone|
+                    >
+                      {{#if (eq uploadStatus "uploading")}}
+                        {{#malartu-stack
+                          alignment="center"
+                          distribution="center"
+                        }}
+                          <div style="height:100%;margin-top:50px;">
+                            {{malartu-spinner
+                              accessibilityLabel="uploading document"
+                            }}
+                          </div>
+                        {{/malartu-stack}}
+                      {{else}}
+                        <dropZone.fileUpload @actionTitle="Add reports" />
+                      {{/if}}
+                    </MalartuDropZone>
+
+                  </MalartuFormLayout>
+                </MalartuForm>
+                </MalartuCollapsible>
+              </card.section>
+              
+            {{/if}}
+          </MalartuCard>
+
+
+          {{#if schedule.active}}
+            <MalartuCard
+              @title="Data Pulls"
+              as |card|
+            >
+              {{#if (or model.dataPulls.isRunning dataPulls)}}
+                {{malartu-resource-list
+                  items=sortedDataPulls
+                  itemComponent=(component 
+                    "malartu-resource-list/items/data-pull" 
+                    handleRepullDate=(action "handleRepullDate")
+                  )
+                  loading=(not model.dataPulls.value)
+                  resourceName=(hash
+                    singular="pull"
+                    plural="pulls"
+                  )
+                  filterControl=""
+                  sortValue=sortValue
+                  sortOptions=(array
+                    (hash label="Newest first" value="newest")
+                    (hash label="Oldest first" value="oldest")
+                  )
+                  onSortChange=(action (mut sortValue))
+                }}
             {{else}}
               <card.section>
                 No current data pulls for this integration.
@@ -91,6 +167,8 @@
         {{/if}}
       {{/layout.section}}
     {{/malartu-layout}}
+
+
 
   {{!-- {{schedules/show-view integration=model.integration filter=filter pop=pop connected=connected}} --}}
 
