@@ -26,7 +26,7 @@
           disabled=true
         )
         (hash
-          icon="circle-minus-outline_minor"
+          icon="lock_minor"
           text="Deactivate"
           onAction=(action (mut showDeactivationModal) (not showDeactivationModal))
         )
@@ -195,12 +195,104 @@
 <MalartuModal
   @open={{showDataPullScheduleModal}}
   @onClose={{action "closeModal"}}
+  @sectioned=true
   @title="Schedule data pulls"
   @primaryAction={{hash
     onAction=(action (mut dummy))
     text="Save"
   }}
+  as |modal|
 >
+  {{!-- {{#each schedule.pull_schedule as |pull i|}}
+
+    <MalartuSubheading>
+      {{pull.timeframe}}
+    </MalartuSubheading>
+
+    Pull
+      {{#if (eq pull.schedule 'day')}}
+        <Malartu
+
+        <select class="browser-default" id="pulls{{i}}" disabled=true style="width: 50px; height: 25px; font-size: 14px;display: inline-block">
+          <option value="1">1</option>
+        </select>
+
+
+    <div class="pullSchedule">
+    <div>Timeframe: {{pull.timeframe}}</div>
+    <div>
+      Pull
+      {{#if (eq pull.schedule 'day')}}
+        <select class="browser-default" id="pulls{{i}}" disabled=true style="width: 50px; height: 25px; font-size: 14px;display: inline-block">
+          <option value="1">1</option>
+        </select>
+      {{else if (eq pull.schedule 'week')}}
+        <select class="browser-default" id="pulls{{i}}" {{action "change" "pulls" i on="change"}} style="width: 50px; height: 25px; font-size: 14px;display: inline-block">
+          <option value="1" selected={{eq pull.pulls "1"}}>1</option>
+          <option value="2" selected={{eq pull.pulls "2"}}>2</option>
+          <option value="3" selected={{eq pull.pulls "3"}}>3</option>
+          <option value="4" selected={{eq pull.pulls "4"}}>4</option>
+          <option value="5" selected={{eq pull.pulls "5"}}>5</option>
+          <option value="6" selected={{eq pull.pulls "6"}}>6</option>
+          <option value="7" selected={{eq pull.pulls "7"}}>7</option>
+          <option value="8" selected={{eq pull.pulls "8"}}>8</option>
+          <option value="9" selected={{eq pull.pulls "9"}}>9</option>
+          <option value="10" selected={{eq pull.pulls "10"}}>10</option>
+          <option value="11" selected={{eq pull.pulls "11"}}>11</option>
+          <option value="12" selected={{eq pull.pulls "12"}}>12</option>
+          <option value="13" selected={{eq pull.pulls "13"}}>13</option>
+          <option value="14" selected={{eq pull.pulls "14"}}>14</option>
+        </select>
+      {{else if (eq pull.schedule 'month')}}
+        <select class="browser-default" id="pulls{{i}}" {{action "change" "pulls" i on="change"}} style="width: 50px; height: 25px; font-size: 14px;display: inline-block">
+          {{#each monthly as |day|}}
+            <option value="{{day}}" selected={{eq pull.pulls day}}>{{day}}</option>
+          {{/each}}
+        </select>
+      {{/if}}
+
+      {{pull.timeframe}} every
+
+      <select class="browser-default" id="schedule{{i}}" {{action "change" "schedule" i on='change'}} style="width: 150px; height: 25px; font-size: 14px;display: inline-block">
+        <option value="day" selected={{eq pull.schedule 'day'}}>Day</option>
+        <option value="week" selected={{eq pull.schedule 'week'}}>Week</option>
+        <option value="month" selected={{eq pull.schedule 'month'}}>Month</option>
+      </select>
+
+      {{#if (eq pull.schedule 'day')}}
+      {{else if (eq pull.schedule 'week')}}
+        On
+        <select class="browser-default" id="interval{{i}}" {{action "change" "interval" i on='change'}} style="width: 100px; height: 25px; font-size: 14px;display: inline-block">
+          <option value="1" selected={{eq pull.interval 1}}>Monday</option>
+          <option value="2" selected={{eq pull.interval 2}}>Tuesday</option>
+          <option value="3" selected={{eq pull.interval 3}}>Wednesday</option>
+          <option value="4" selected={{eq pull.interval 4}}>Thursday</option>
+          <option value="5" selected={{eq pull.interval 5}}>Friday</option>
+          <option value="6" selected={{eq pull.interval 6}}>Saturday</option>
+          <option value="7" selected={{eq pull.interval 7}}>Sunday</option>
+        </select>
+        of each week
+      {{else if (eq pull.schedule 'month')}}
+        On the
+        <select class="browser-default" id="interval{{i}}" {{action "change" "interval" i on='change'}} style="width: 50px; height: 25px; font-size: 14px;display: inline-block">
+          {{#each monthlyPull as |day|}}
+            <option value="{{day}}" selected={{eq pull.interval day}}>{{day}}</option>
+          {{/each}}
+        </select>
+        day of each month
+      {{/if}}
+
+      at 
+
+      <select class="browser-default" onchange={{action "updateTime" value="target.value"}} style="width: 80px; height: 25px; font-size: 14px;display: inline-block">
+        {{#each scheduleTimes as |time|}}
+          <option value={{time.value}} selected={{eq schedule.pull_time time.value}}>{{time.label}}</option>
+        {{/each}}
+      </select>
+      
+    </div>
+    </div>
+  {{/each}} --}}
 </MalartuModal>
 
 {{!-- Manual Repull Modal --}}

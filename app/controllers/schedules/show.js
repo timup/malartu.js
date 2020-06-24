@@ -451,7 +451,7 @@ export default Controller.extend({
   updateSchedule(field) {
     let data = {};
     data[field] = this.schedule[field];
-    this.get("ajax")
+    this.ajax
       .put("/i2/schedules/" + this.model.integration + this.filterParam(), data)
       .then(
         (response) => {
