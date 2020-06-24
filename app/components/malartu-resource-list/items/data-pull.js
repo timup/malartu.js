@@ -39,11 +39,11 @@ export default Component.extend({
   }),
 
   formattedMessage: computed("item.message", function () {
-    if (this.item.message && this.item.message.stats) {
-      return `Metric count: ${this.metricCount}`;
-    } else {
+    // if (this.item.message && this.item.message.stats) {
+    //   return `Metric count: ${this.metricCount}`;
+    // } else {
       return `Updated: ${this.formattedUpdatedAt}`;
-    }
+    // }
   }),
 
   formattedUpdatedAt: computed("item.updated_at", function () {

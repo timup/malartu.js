@@ -9,6 +9,6 @@ export default Model.extend({
   date: attr("string"),
   timeframe: attr("string"),
   status: attr("string"),
-  message: attr("string"),
+  message: attr(),
   updated_at: attr("string"),
 });
