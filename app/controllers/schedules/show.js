@@ -336,7 +336,7 @@ export default Controller.extend({
     },
 
     handleManualPullDatesChange(month, year) {
-      this.setProperties({ month: month, year: year });
+      this.setProperties({ repullMonth: month, repullYear: year });
     },
 
     handleManualPullDatesSelect(selected) {
