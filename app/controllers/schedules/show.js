@@ -176,7 +176,7 @@ export default Controller.extend({
       today: now,
       repullMonth: now.getMonth(),
       repullYear: now.getFullYear(),
-      uploadDate: now,
+      uploadDate: moment(now).format("YYYY-MM-DD"),
       uploadMonth: now.getMonth(),
       uploadYear: now.getFullYear(),
     });
