@@ -5,15 +5,38 @@ import moment from "moment";
 export default Component.extend({
   schedule: null,
 
+  daysOfWeek: computed(function() {
+    return [
+      {label: "Monday", value: "1"},
+      {label: "Tuesday", value: "2"},
+      {label: "Wednesday", value: "3"},
+      {label: "Thursday", value: "4"},
+      {label: "Friday", value: "5"},
+      {label: "Saturday", value: "6"},
+      {label: "Sunday", value: "7"},
+    ]
+  }),
+
   monthlyPulls: computed(function() {
     let pulls = [];
-    new Array(32).fill().forEach((element, index) => {
+    new Array(46).fill().forEach((element, index) => {
       pulls.push({
         value: `${index + 1}`,
         label: `${index + 1}`
       })
     })
     return pulls;
+  }),
+
+  monthlyIntervalOptions: computed(function() {
+    let options = [];
+    new Array(31).fill().forEach((element, index) => {
+      options.push({
+        value: `${index + 1}`,
+        label: `${index + 1}`
+      })
+    })
+    return options;
   }),
 
   scheduleTimes: computed(function() {
