@@ -409,6 +409,10 @@ export default Controller.extend({
     timeframeUpdate() {
       alert("timeframe update!");
     },
+
+    updateScheduleAction(field) {
+      this.updateSchedule(field);
+    }
   },
 
   filterParam(extras = "") {
