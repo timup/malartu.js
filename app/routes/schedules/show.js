@@ -5,6 +5,8 @@ import { task, timeout } from "ember-concurrency";
 // eslint-disable-next-line ember/no-observers
 import { observer } from "@ember/object";
 
+import ENV from '../../config/environment';
+
 export default Route.extend(NotLoggedIn, {
   ajax: service(),
 
@@ -86,7 +88,7 @@ export default Route.extend(NotLoggedIn, {
   }).cancelOn("deactivate"),
 
   pollForDataPulls: task(function* (integration) {
-    while (true) {
+    while (true && !(ENV.environment == "development")) {
       yield timeout(5000);
 
       let store = this.store;
