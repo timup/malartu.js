@@ -26,7 +26,7 @@ export default Route.extend(NotLoggedIn, {
   // eslint-disable-next-line ember/no-observers
   userFilterObs: observer("user.filter", function () {
     this.store.unloadAll("schedule");
-    this.store.unloadAll("account");
+    this.store.unloadAll("schedule-account");
     this.store.unloadAll("dataPull");
     this.refresh();
   }),
@@ -155,7 +155,7 @@ export default Route.extend(NotLoggedIn, {
 
   deactivate() {
     this.store.unloadAll("schedule");
-    this.store.unloadAll("account");
+    this.store.unloadAll("schedule-account");
     this.store.unloadAll("dataPull");
     this.controller.set("manualRepullCount", 0);
     this.controller.set("loadingActivation", false);
