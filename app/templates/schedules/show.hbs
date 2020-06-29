@@ -178,7 +178,6 @@
 <MalartuModal
   @open={{showDataPullScheduleModal}}
   @onClose={{action "closeModal"}}
-  @sectioned=true
   @title="Schedule data pulls"
   @primaryAction={{hash
     onAction=(action "closeModal")
@@ -186,7 +185,16 @@
   }}
   as |modal|
 >
-  <Schedules::Show::DataPullSchedule @schedule={{schedule}} @updateSchedule={{action "updateScheduleAction"}} />
+  {{#each schedule.pull_schedule as |pull i|}}
+    <modal.section>
+      <Schedules::Show::DataPullSchedule 
+        @schedule={{schedule}} 
+        @pull={{pull}} 
+        @i={{i}} 
+        @updateSchedule={{action "updateScheduleAction"}} 
+      />
+    </modal.section>
+  {{/each}}
 </MalartuModal>
 
 {{!-- Manual Repull Modal --}}
