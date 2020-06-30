@@ -256,7 +256,26 @@
   </MalartuForm>
 </MalartuModal>
 
-{{!-- Authentication info modal --}}
+{{!-- freshbooks authentication info modal --}}
+{{!-- <MalartuModal
+  @sectioned=true
+  @open={{getFreshbooksCredentials}}
+  @title="Activate Freshbooks"
+  @onClose={{action "closeInfo"}}
+  @primaryAction={{hash
+    text="Activate"
+    onAction=(action "checkInfo")
+  }}
+>
+  <MalartuSelect 
+    @label="Account"
+    @options={{accountOptions}}
+    @onChange={{action "setScheduleAccount"}}
+    @value={{selectedAccount.id}}
+  />
+</MalartuModal> --}}
+
+{{!-- shopify authentication info modal --}}
 <MalartuModal
   @sectioned=true
   @open={{getInfo}}

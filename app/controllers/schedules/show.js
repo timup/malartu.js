@@ -19,6 +19,8 @@ export default Controller.extend({
   acceptedFileTypes:
     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 
+  getFreshbooksCredentials: false,
+
   manualRepullCount: 0,
 
   manualRepullFrom: null,
@@ -180,6 +182,14 @@ export default Controller.extend({
       uploadMonth: now.getMonth(),
       uploadYear: now.getFullYear(),
     });
+
+    if (
+      this.accounts &&
+      this.accounts.firstObject &&
+      !this.schedule.extras.account.id
+    ) {
+      this.updateScheduleAccount(this.accounts.firstObject);
+    }
   },
 
   actions: {
@@ -191,6 +201,8 @@ export default Controller.extend({
           this.set("getMindbodyCredentials", true);
         } else if (this.schedule.integration == "club_ready") {
           this.set("getClubReadyCredentials", true);
+        // } else if (this.schedule.integration == "freshbooks") {
+          // this.set("getFreshbooksCredentials", true);
         } else {
           this.set("activating", !this.activating);
         }
@@ -201,7 +213,7 @@ export default Controller.extend({
 
     // Used to verify the Information (if applicable) needed before Authentication
     checkInfo() {
-      var extras;
+      let extras;
       if (this.schedule.integration == "shopify") {
         var shop = document.getElementById("shopifyShopName");
         if (shop && shop.value && shop.value.length > 0) {
@@ -260,11 +272,15 @@ export default Controller.extend({
             message: "Please enter your ClubReady API Token and Store ID",
           });
         }
+      } else if (this.schedule.integration == "freshbooks") {
+        alert("stuff!");
+        this.set("getFreshbooksCredentials", false);
       }
     },
 
     closeInfo() {
       this.set("getInfo", false);
+      this.set("getFreshbooksCredentials", false);
     },
 
     closeModal() {
@@ -275,9 +291,8 @@ export default Controller.extend({
     deactivateIntegration() {
       this.set("schedule.active", false);
       this.set("showDeactivationModal", false);
-      
 
-      this.send("removeIntegration", this.schedule, this.filterParam())
+      this.send("removeIntegration", this.schedule, this.filterParam());
     },
 
     // Display a modal (if applicable) for information needed before Authentication
@@ -412,7 +427,7 @@ export default Controller.extend({
 
     updateScheduleAction(field) {
       this.updateSchedule(field);
-    }
+    },
   },
 
   filterParam(extras = "") {
