@@ -5,7 +5,7 @@ import { task, timeout } from "ember-concurrency";
 // eslint-disable-next-line ember/no-observers
 import { observer } from "@ember/object";
 
-import ENV from '../../config/environment';
+import ENV from "../../config/environment";
 
 export default Route.extend(NotLoggedIn, {
   ajax: service(),
@@ -32,16 +32,11 @@ export default Route.extend(NotLoggedIn, {
   }),
 
   accountsTask: task(function* (integration) {
-    let switchable = [
-      "facebook_ads",
-      "freshbooks",
-      "google_analytics",
-      "instagram",
-    ].includes(integration);
+    let supportsAccounts = this.integrationSupportsAccounts(integration)
 
     let accounts = [];
 
-    if (switchable) {
+    if (supportsAccounts) {
       accounts = yield this.store.findAll("scheduleAccount", {
         adapterOptions: {
           integration: integration,
@@ -66,6 +61,13 @@ export default Route.extend(NotLoggedIn, {
 
       if (schedule.extras.account) {
         this.controller.set("selectedAccount", schedule.extras.account);
+      }
+
+      if (this.integrationSupportsAccounts(schedule.integration) && !schedule.extras.account) {
+        let firstAccount = this.accountsTask.lastComplete.value.firstObject;
+        if (firstAccount) {
+          this.controller.updateScheduleAccount(firstAccount)
+        }
       }
     }
 
@@ -118,12 +120,22 @@ export default Route.extend(NotLoggedIn, {
   }).cancelOn("deactivate"),
 
   actions: {
-    requestRepull(manualRepullCount, manualRepullTimeframe, schedule, manualRepullTo, manualRepullFrom) {
+    requestRepull(
+      manualRepullCount,
+      manualRepullTimeframe,
+      schedule,
+      manualRepullTo,
+      manualRepullFrom
+    ) {
       let data, message;
 
       if (manualRepullTo && manualRepullFrom) {
-        data = {from: manualRepullFrom, to: manualRepullTo, timeframe: manualRepullTimeframe}
-        message = `${manualRepullFrom} to ${manualRepullTo}`
+        data = {
+          from: manualRepullFrom,
+          to: manualRepullTo,
+          timeframe: manualRepullTimeframe,
+        };
+        message = `${manualRepullFrom} to ${manualRepullTo}`;
       } else {
         data = { days: manualRepullCount, timeframe: manualRepullTimeframe };
         message = `${manualRepullCount} ${manualRepullTimeframe}s`;
@@ -145,12 +157,12 @@ export default Route.extend(NotLoggedIn, {
       this.get("ajax")
         .delete("/i2/schedules/" + schedule.integration + filter)
         .then(
-          resp => {
+          (resp) => {
             this.controller.set("schedule", resp.schedule);
           },
           () => {}
         );
-    }
+    },
   },
 
   deactivate() {
@@ -159,5 +171,14 @@ export default Route.extend(NotLoggedIn, {
     this.store.unloadAll("dataPull");
     this.controller.set("manualRepullCount", 0);
     this.controller.set("loadingActivation", false);
+  },
+
+  integrationSupportsAccounts(integration) {
+    return [
+      "facebook_ads",
+      "freshbooks",
+      "google_analytics",
+      "instagram",
+    ].includes(integration);
   },
 });

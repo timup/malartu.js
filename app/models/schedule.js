@@ -10,7 +10,7 @@ export default Model.extend({
   customer_id: attr(),
   pull_schedule: attr(),
   pull_time: attr("string"),
-  extras: attr("string"),
+  extras: attr(),
   expires_at: attr(),
   timeframes: attr(),
   units: attr(),

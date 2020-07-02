@@ -182,14 +182,6 @@ export default Controller.extend({
       uploadMonth: now.getMonth(),
       uploadYear: now.getFullYear(),
     });
-
-    if (
-      this.accounts &&
-      this.accounts.firstObject &&
-      !this.schedule.extras.account.id
-    ) {
-      this.updateScheduleAccount(this.accounts.firstObject);
-    }
   },
 
   actions: {
@@ -462,6 +454,7 @@ export default Controller.extend({
       .then(
         (response) => {
           this.set("selectedAccount", response.schedule.extras.account);
+          this.set("schedule.extras", response.schedule.extras)
         },
         () => {}
       );
