@@ -201,7 +201,6 @@
 <MalartuModal
   @open={{showManualRepullModal}}
   @onClose={{action "closeModal"}}
-  @sectioned=true
   @title="Manually pull data"
   @primaryAction={{hash
     disabled=(and (lt manualRepullCount 1) (not selectedManualPullDates))
@@ -209,51 +208,66 @@
     onAction=(action "manualRepull")
     text="Pull"
   }}
+  as |modal|
 >
-  <MalartuForm>
-    <MalartuFormLayout>
-      <MalartuLabel @text="Select specific dates" />
-        <MalartuDatePicker
-          @disableDatesAfter={{today}}
-          @month={{repullMonth}}
-          @year={{repullYear}}
-          @selected={{selectedManualPullDates}}
-          @onChange={{action "handleManualPullDatesSelect"}}
-          @onMonthChange={{action "handleManualPullDatesChange"}}
-        />
-        <MalartuDisplayText @size="extraSmall"><em>Or</em></MalartuDisplayText>
-      <MalartuStack 
-        @alignment=center
-        as |stack|
-      >
-        <stack.item
-          @fill=true
+  <modal.section>
+    <MalartuSelect 
+      @label="Timeframe"
+      @options={{manualPullTimeframeOptions}}
+      @onChange={{action (mut manualRepullTimeframe)}}
+      @value={{manualRepullTimeframe}}
+      @helpText="Data will be imported by {{manualRepullTimeframe}}."
+    />
+  </modal.section>
+  <modal.section>
+    <MalartuForm>
+      <MalartuFormLayout>
+        
+
+        <MalartuLabel @text="Date range" />
+          <MalartuDatePicker
+            @disableDatesAfter={{today}}
+            @month={{repullMonth}}
+            @year={{repullYear}}
+            @selected={{selectedManualPullDates}}
+            @onChange={{action "handleManualPullDatesSelect"}}
+            @onMonthChange={{action "handleManualPullDatesChange"}}
+          />
+          <MalartuDisplayText @size="extraSmall"><em>Or</em></MalartuDisplayText>
+        <MalartuStack 
+          @alignment=center
+          as |stack|
         >
-          <MalartuRangeSlider
-            @label="Select a range"
-            @helpText="The number of {{manualRepullTimeframe}}s prior to today."
-            @min=0
-            @max=100
-            @value={{manualRepullCount}}
-            @onChange={{action "handleManualRepullCountChange"}}
-          />
-        </stack.item>
-        {{#if selectedManualPullDates}}
-          <MalartuDisplayText><MalartuTextStyle @variation="subdued">{{manualRepullCount}}</MalartuTextStyle></MalartuDisplayText>
-        {{else}}
-          <MalartuDisplayText 
-            @text={{manualRepullCount}}
-          />
-        {{/if}}
-        <MalartuSelect 
-          @options={{manualPullTimeframeOptions}}
-          @onChange={{action (mut manualRepullTimeframe)}}
-          @value={{manualRepullTimeframe}}
-          @disabled={{selectedManualPullDates}}
-        />
-      </MalartuStack>
-    </MalartuFormLayout>
-  </MalartuForm>
+          <stack.item
+            @fill=true
+          >
+            <MalartuRangeSlider
+              @label="Periods prior"
+              @helpText="The number of {{manualRepullTimeframe}}s prior to today."
+              @min=0
+              @max=100
+              @value={{manualRepullCount}}
+              @onChange={{action "handleManualRepullCountChange"}}
+            />
+          </stack.item>
+          {{#if selectedManualPullDates}}
+            <MalartuDisplayText><MalartuTextStyle @variation="subdued">{{manualRepullCount}}</MalartuTextStyle></MalartuDisplayText>
+          {{else}}
+            <MalartuDisplayText 
+              @text={{manualRepullCount}}
+            />
+          {{/if}}
+          {{!-- <MalartuSelect 
+            @options={{manualPullTimeframeOptions}}
+            @onChange={{action (mut manualRepullTimeframe)}}
+            @value={{manualRepullTimeframe}}
+            @disabled={{selectedManualPullDates}}
+          /> --}}
+        </MalartuStack>
+      </MalartuFormLayout>
+    </MalartuForm>
+  </modal.section>
+  
 </MalartuModal>
 
 {{!-- freshbooks authentication info modal --}}
