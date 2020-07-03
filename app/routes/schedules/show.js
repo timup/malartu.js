@@ -64,10 +64,15 @@ export default Route.extend(NotLoggedIn, {
       }
 
       if (this.integrationSupportsAccounts(schedule.integration) && !schedule.extras.account) {
-        let firstAccount = this.accountsTask.lastComplete.value.firstObject;
+        let accounts = this.accountsTask.lastComplete.value;
+        let firstAccount = accounts.firstObject
         if (firstAccount) {
           this.controller.updateScheduleAccount(firstAccount)
         }
+
+        if (accounts.length) {
+          this.controller.set("showAccountSelectBanner", true);
+        } 
       }
     }
 

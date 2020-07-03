@@ -35,6 +35,8 @@ export default Controller.extend({
 
   repullMonth: 1,
 
+  showAccountSelectBanner: false,
+
   showDataPullScheduleModal: false,
 
   showDeactivationModal: false,

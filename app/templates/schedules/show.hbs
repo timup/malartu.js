@@ -51,12 +51,23 @@
                   <stack.item
                     @fill=true
                   >
-                    <MalartuSelect 
-                      @label="Account"
-                      @options={{accountOptions}}
-                      @onChange={{action "setScheduleAccount"}}
-                      @value={{selectedAccount.id}}
-                    />
+                    <MalartuFormLayout>
+                      {{#if showAccountSelectBanner}}
+                        <MalartuBanner 
+                          @text="Please select the account you would like to import data from."
+                          @status="warning" 
+                          @withinContentContainer=true
+                          @onDismiss={{action (mut showAccountSelectBanner) (not showAccountSelectBanner)}}
+                        />
+                      {{/if}}
+                      <MalartuSelect 
+                        @label="Account"
+                        @options={{accountOptions}}
+                        @onChange={{action "setScheduleAccount"}}
+                        @value={{selectedAccount.id}}
+                      />
+                    </MalartuFormLayout>
+                    
                   </stack.item>
                 {{/if}}
               </MalartuStack>
