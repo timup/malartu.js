@@ -6,30 +6,31 @@
           <img src="/assets/images/malartu.png" alt="malartu brand image" class="MalartuAuthentication__BrandImage">
           {{#malartu-card sectioned=true }}
             {{#malartu-form-layout as |form|}}
-                {{malartu-text-field
-                  id="email" 
-                  label="Email"
-                  type="email"
-                }}
+                <MalartuTextField
+                  @id="email" 
+                  @label="Email"
+                  @type="email"
+                />
 
-                {{malartu-text-field 
-                  id="password"
-                  label="Password" 
-                  labelAction=(hash
+                <MalartuTextField
+                  @id="password"
+                  @label="Password" 
+                  @labelAction={{hash
                     text="Forgot password?"
                     onAction=(transition-to "password.forgot")
-                  )
-                  type="password"
-                }}
+                    tabindex="-1"
+                  }}
+                  @type="password"
+                />
 
-                {{malartu-button 
-                  loading=loading
-                  text="Login"
-                  onClick=(action "login") 
-                  submit=true 
-                  fullWidth=true 
-                  primary=true
-                }}
+                <MalartuButton 
+                  @loading={{loading}}
+                  @text="Login"
+                  @onClick={{action "login"}} 
+                  @submit=true 
+                  @fullWidth=true 
+                  @primary=true
+                />
             {{/malartu-form-layout}}
           {{/malartu-card}}
         {{/layout.section}}
