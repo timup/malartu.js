@@ -39,8 +39,8 @@ export default Controller.extend({
   }),
   actions: {
     createCustomer() {
-      var data = {
-        plan: "Base",
+      let data = {
+        plan: "Advisor",
         customer: document.getElementById('orgName').value
       };
 
