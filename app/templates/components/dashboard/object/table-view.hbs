@@ -221,7 +221,7 @@
           {{/each}}
           {{#if object.rowTotals}}
             {{! Row Totals}}
-            {{#if row.metric.metric_id}}
+            {{#if (and row.metric.metric_id (not (eq row.numberType "percent")))}}
               <div class="malartuColumn">
                 {{number-helper (totals-helper row=row data=data for="row") decimals=row.decimalPlaces type=row.numberType}}
               </div>
