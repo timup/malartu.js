@@ -1,113 +1,190 @@
-import Component from '@ember/component';
-import { computed, set } from '@ember/object';
-import { inject as service } from '@ember/service';
+import Component from "@ember/component";
+import { computed, set } from "@ember/object";
+import { inject as service } from "@ember/service";
 
 export default Component.extend({
   ajax: service(),
+
   user: service(),
+
   store: service(),
+
   toast: service(),
-  inviting: true,
+
+  inviting: false,
+
   allowFree: false,
-  allowInviteToggle: true,
-  showPaidWarning: true,
-  didInsertElement: function() {
+
+  allowInviteToggle: false,
+
+  showErrors: false,
+
+  showPaidWarning: false,
+
+  workspaceName: null,
+
+  workspaceNameError: null,
+
+  didInsertElement: function () {
     this.set("newClients", [{}]);
   },
-  trialDays: computed("plans", "planID", function() {
-    if(this.get("plans") && this.get("plans").length > 0){
+
+  integrations: computed(function () {
+    return this.store.findAll("integration");
+  }),
+
+  isValid: computed("workspaceName", function () {
+    if (this.workspaceName) {
+      return true;
+    }
+    return false;
+  }),
+
+  trialDays: computed("plans", "planID", function () {
+    if (this.get("plans") && this.get("plans").length > 0) {
       var id;
-      if(this.get("planID")){
+      if (this.get("planID")) {
         id = this.get("planID");
-      }else{
+      } else {
         id = Number(document.getElementById("newClientPlan").value);
       }
-      var plan = this.get("plans").filter(function(plan) {
+      var plan = this.get("plans").filter(function (plan) {
         return plan.id == id;
       })[0];
       return plan.trial;
-    }else{
+    } else {
       return 0;
     }
   }),
-  integrations: computed(function() {
-    return this.store.findAll("integration");
-  }),
-  inviteAndCreate(client, invite, data, i) {
-    this.get("ajax").post("/i2/invites", {invite: invite}).then((r) => {
-      this.get("ajax").post("/i2/clients", data).then((response) => {
-        this.set("allowed", true);
-        this.clients.pushObject(response.client);
-        this.user.accounts.pushObject(response.client);
-        set(client, "sent", true);
-        // Close only after all are done
-        if(this.latest == i) { this.addClient(response.client); }
-      }, ()=> {
-        this.toast.toast({message: "Could not create "+ client.name});
-      });
-    }, ()=> {
-      this.toast.toast({message: "Could not create "+ client.name});
-    });
-  },
+
   actions: {
     addMoreClients() {
       for (var i = 0; i < 3; i++) {
         this.newClients.pushObject({});
       }
     },
-    createClient: function() {
-      var data;
+
+    createClient: function () {
+      if (!this.isValid) {
+        this.send("handleFieldValidations");
+        return true;
+      }
+
+      let data;
       var trial = document.getElementById("trialDays");
-      if(this.inviting) {
+
+      if (this.inviting) {
         for (var i = 0; i < this.newClients.length; i++) {
           var client = this.newClients[i];
           var inviteData = {
             email: client.email,
             permissions: [
-              {object: "Schedule", id: this.user.customer.id, view: client.integration}
-            ]
+              {
+                object: "Schedule",
+                id: this.user.customer.id,
+                view: client.integration,
+              },
+            ],
           };
           data = {
             name: client.name,
           };
-          if(client.email && client.name && client.integration){
+          if (client.email && client.name && client.integration) {
             this.set("latest", i);
             this.inviteAndCreate(client, inviteData, data, i);
           }
         }
-
-      }else if(trial && this.get("trialDays")) {
+      } else if (trial && this.get("trialDays")) {
         data = {
           name: document.getElementById("newClientName").value,
         };
         data.trial = Number(trial.value);
-        if(data.trial > this.get("trialDays")){
-          this.toast.toast({message: "Trial exceeds the limit"});
-        }else{
-          this.get("ajax").post("/i2/clients", data).then((response) => {
-            this.set("allowed", true);
-            this.clients.pushObject(response.client);
-            this.user.accounts.pushObject(response.client);
-            this.addClient(response.client);
-          }, (e)=> {
-            this.toast.toast({response: e});
-          });
+        if (data.trial > this.get("trialDays")) {
+          this.toast.toast({ message: "Trial exceeds the limit" });
+        } else {
+          this.get("ajax")
+            .post("/i2/clients", data)
+            .then(
+              (response) => {
+                this.set("allowed", true);
+                this.clients.pushObject(response.client);
+                this.user.accounts.pushObject(response.client);
+                this.addClient(response.client);
+              },
+              (e) => {
+                this.toast.toast({ response: e });
+              }
+            );
         }
-      }else{
+      } else {
         data = {
-          name: document.getElementById("newClientName").value,
+          name: this.workspaceName,
         };
-        this.get("ajax").post("/i2/clients", data).then((response) => {
-          this.set("allowed", true);
-          this.clients.pushObject(response.client);
-          this.user.accounts.pushObject(response.client);
-          this.addClient(response.client);
-        }, ()=> {
-        });
+        this.get("ajax")
+          .post("/i2/clients", data)
+          .then(
+            (response) => {
+              this.set("allowed", true);
+              this.clients.pushObject(response.client);
+              this.user.accounts.pushObject(response.client);
+              this.addClient(response.client);
+              this.toast.toast({ message: "Created " + response.client.name });
+            },
+            (error) => {}
+          );
       }
     },
+
     close() {
       this.onClose();
     },
+
+    goToHelpPage() {
+      window.open("https://help.malartu.co/knowledge/what-are-organizations-and-workspaces", "_blank");
+    },
+
+    handleWorkspaceNameChange(value) {
+      this.set("workspaceName", value);
+      this.send("handleFieldValidations");
+    },
+
+    handleFieldValidations() {
+      if (!this.workspaceName) {
+        this.set("workspaceNameError", "Workspace name is required.");
+      } else {
+        this.set("workspaceNameError", null);
+      }
+    },
+  },
+
+  inviteAndCreate(client, invite, data, i) {
+    this.get("ajax")
+      .post("/i2/invites", { invite: invite })
+      .then(
+        (r) => {
+          this.get("ajax")
+            .post("/i2/clients", data)
+            .then(
+              (response) => {
+                this.set("allowed", true);
+                this.clients.pushObject(response.client);
+                this.user.accounts.pushObject(response.client);
+                set(client, "sent", true);
+                // Close only after all are done
+                if (this.latest == i) {
+                  this.addClient(response.client);
+                }
+              },
+              () => {
+                this.toast.toast({
+                  message: "Could not create " + client.name,
+                });
+              }
+            );
+        },
+        () => {
+          this.toast.toast({ message: "Could not create " + client.name });
+        }
+      );
   },
 });
