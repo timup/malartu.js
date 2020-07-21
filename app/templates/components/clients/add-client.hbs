@@ -6,7 +6,7 @@
   sectioned=true
   footer=(component
     "malartu-button"
-    text="Learn more about workspaces"
+    text="Learn more"
     plain=true
     onClick=(action "goToHelpPage")
   )
@@ -50,26 +50,16 @@
     {{/modal.section}}
   {{else}}
 
-      {{!-- <h4>Workspace Details</h4>
-      <input class="malartu-input" id="newClientName" placeholder="Client Name"> --}}
-      <!-- {{#if (gt trialDays 0)}}
-        Trial for <input type="number" class="malartu-input" id="trialDays" value="{{trialDays}}"> days
-      {{/if}} -->
-
     <MalartuForm>
       <MalartuFormLayout>
         <MalartuTextField 
           @label={{"Name"}}
           @helpText={{"Workspaces are how teams organize data sources and boards."}}
-          @onBlur={{action "handleFieldValidations"}}
           @onChange={{action "handleWorkspaceNameChange"}}
           @error={{workspaceNameError}}
         />
       </MalartuFormLayout>
     </MalartuForm>
-    
-
-    
 
     {{#if showPaidWarning}}
       {{#modal.section subdued=true}}
