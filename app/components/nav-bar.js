@@ -11,6 +11,8 @@ export default Component.extend({
 
   windowView: service(),
 
+  darkBackground: true,
+
   helpCenterUrl: "https://help.malartu.co/knowledge/",
 
   public: false,

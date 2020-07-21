@@ -25,8 +25,12 @@
               as |popover|
             }}
               {{#popover.activator}}
-                <a href="#" style="{{{concat "color: " user.theme.html.primary}}}" id="helpcenternav">
-                  {{fa-icon "question-circle" prefix="far"}}&nbsp;Help
+                <a href="#" id="helpcenternav" class="hover">
+                  {{!-- {{fa-icon "question-circle" prefix="far"}} --}}
+                  <MalartuIcon 
+                    @source={{"question-mark_major_monotone"}}
+                    @color={{"white"}}
+                  />
                 </a>
               {{/popover.activator}}
 
@@ -64,7 +68,11 @@
               <div class="count"> {{user.notifications}} </div>
             {{/if}}
             <span style="{{{if (gt user.notifications 0) (concat "color: " user.theme.html.primary)}}}">
-              {{fa-icon "bell" prefix="far"}}
+              {{!-- {{fa-icon "bell" prefix="far"}} --}}
+              <MalartuIcon 
+                @source={{"notification_major_twotone"}}
+                @color={{"white"}}
+              />
             </span>
           {{/link-to}}
 
@@ -74,7 +82,7 @@
           }}
             {{#popover.activator}}
               <a href="#" class="settings hover">
-                {{malartu-avatar
+                {{!-- {{malartu-avatar
                   initials=(if user.user.first_name
                     (first-letter-helper user.user.first_name)
                     (first-letter-helper user.user.email)
@@ -87,7 +95,11 @@
                   <span class="userName hide-on-small-only">
                     {{user.user.first_name}}
                   </span>
-                {{/if}}
+                {{/if}} --}}
+                <MalartuIcon 
+                  @source={{"settings_major_monotone"}}
+                  @color={{"white"}}
+                />
               </a>
             {{/popover.activator}}
 
