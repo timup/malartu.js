@@ -70,96 +70,71 @@
             <span style="{{{if (gt user.notifications 0) (concat "color: " user.theme.html.primary)}}}">
               {{!-- {{fa-icon "bell" prefix="far"}} --}}
               <MalartuIcon 
-                @source={{"notification_major_twotone"}}
+                @source={{"notification_major_monotone"}}
                 @color={{"white"}}
               />
             </span>
           {{/link-to}}
 
-          {{#malartu-popover
-            fullWidth=true
+          <MalartuPopover
+            @fullWidth=true
             as |popover|
-          }}
-            {{#popover.activator}}
+          >
+            <popover.activator>
               <a href="#" class="settings hover">
-                {{!-- {{malartu-avatar
-                  initials=(if user.user.first_name
-                    (first-letter-helper user.user.first_name)
-                    (first-letter-helper user.user.email)
-                  )
-                  name=user.user.first_name
-                  size="small"
-                  source=user.user.logo
-                }}
-                {{#if user.user.first_name}}
-                  <span class="userName hide-on-small-only">
-                    {{user.user.first_name}}
-                  </span>
-                {{/if}} --}}
                 <MalartuIcon 
                   @source={{"settings_major_monotone"}}
                   @color={{"white"}}
                 />
               </a>
-            {{/popover.activator}}
+            </popover.activator>
 
-            {{#popover.content}}
-              {{malartu-action-list
-                sections=(if (media "isSmall")
-                  (array
-                    (hash
-                      title=userDisplayName
-                      items=(array
-                        (hash
-                          text="Help center"
-                          icon="question-mark_major_monotone"
-                          onAction=(action "launch" helpCenterUrl)
-                        )
-                        (hash
-                          text="Notifications"
-                          icon="notification_major_monotone"
-                          onAction=(transition-to "notifications")
-                        )
+            <popover.content>
+              <MalartuActionList 
+                @sections={{array
+                  (hash
+                    title="Your Organization"
+                    items=(array
+                      (hash
+                        text="Organization Settings"
+                        icon="settings_minor"
+                        onAction=(transition-to "settings")
                       )
-                    )
-                    (hash
-                      items=(array
-                        (hash
-                          text="Settings"
-                          icon="settings_minor"
-                          onAction=(action "transitionToSettings")
-                        )
-                        (hash
-                          text="Log out"
-                          icon="log-out_minor"
-                          onAction=(action "logOut")
-                        )
+                      (hash
+                        text="Manage Users"
+                        icon="customers_minor"
+                        onAction=(transition-to "team")
                       )
                     )
                   )
-                  (array
-                    (hash
-                      title=userDisplayName
-                      items=(array
-                        (hash
-                          text="Settings"
-                          icon="settings_minor"
-                          onAction=(action "transitionToSettings")
-                        )
-                        (hash
-                          text="Log out"
-                          icon="log-out_minor"
-                          onAction=(action "logOut")
-                        )
+                  (hash
+                    title="Your Profile"
+                    items=(array
+                      (hash
+                        text="Profile Settings"
+                        icon="profile_minor"
+                        onAction=(action "transitionToSettings")
+                      )
+                      (hash
+                        text="Switch Organization"
+                        icon="refresh_minor"
+                        onAction=(action (mut dummy))
+                        disabled=true
+                      )
+                      (hash
+                        text="Log out"
+                        icon="log-out_minor"
+                        onAction=(action "logOut")
                       )
                     )
                   )
-                )
-                onActionAnyItem=(action "closePopover" popover)
-              }}
-            {{/popover.content}}
-          {{/malartu-popover}}
-          </div>
+                }}
+                @onActionAnyItem={{action "closePopover" popover}}
+              />
+            </popover.content>
+          </MalartuPopover>
+
+        </div>
       {{else}}
         <div class="Malartu-NavBar__Actions {{if darkBackground "Malartu-NavBar__Actions--darkMode"}} rightSide loggedOut">
           {{#malartu-stack
