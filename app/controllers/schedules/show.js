@@ -468,7 +468,7 @@ export default Controller.extend({
 
     if (field === "pull_schedule") {
       this.ajax
-        .post("/i2/schedule_pulls/" + this.model.integration + "/save", data)
+        .post("/i2/pull_schedule/" + this.model.integration + this.filterParam(), data)
         .then(
           (response) => {
             this.set(this.schedule, field, response.schedule[field]);
