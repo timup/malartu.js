@@ -9,7 +9,7 @@
   top: 0px;
   // width: calc(100% - #{$sidebarWidth});
   width: 100%;
-  z-index: z-index(top-bar, $fixed-element-stacking-order);
+  z-index: z-index(nav, $fixed-element-stacking-order);
 
   // &.sidebarSubNav-open {
   // left: $sidebarWidth + $subNavWidth;
@@ -50,6 +50,25 @@
       top: 0;
     }
   }
+
+  .Malartu-NavBar__WorkspacePopover {
+    margin-left: spacing();
+  }
+
+  .Malartu-NavBar__WorkspaceSelect {
+    color: color("white");
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    // height: calc(#{$topNavHeight} - 1px);
+    width: 300px;
+
+    .MalartuNavBar__WorkspaceAvatar {
+      padding-right: spacing();
+    }
+  }
+
+  
 
   .rightSide {
     display: flex;
@@ -267,7 +286,7 @@ body.dragging-element .Malartu-NavBar {
   min-height: 100vh;
   position: fixed;
   width: $sidebarWidth;
-  z-index: z-index(nav, $fixed-element-stacking-order);
+  z-index: z-index(nav-backdrop, $fixed-element-stacking-order);
 
   &.Malartu-SideSubNav--open {
     width: calc(#{$subNavWidth} + #{$sidebarWidth});

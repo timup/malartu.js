@@ -1,13 +1,13 @@
 <nav class="Malartu-NavBar {{if public "Malartu-NavBar--public"}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}">
 
   <div class="Malartu-NavBar__Content">
-    {{#malartu-stack
-      alignment="center"
-      distribution="equalSpacing"
-      wrap=false
+    <MalartuStack
+      @alignment={{"center"}}
+      @distribution={{"equalSpacing"}}
+      @wrap=false
       as |stack|
-    }}
-      {{#stack.item fill=true}}
+    >
+      {{!-- {{#stack.item fill=true}}
         <a href={{if public "https://www.malartu.co" "/dashboard"}} class="brand">
           {{#if (and user.customer.subdomain (gt user.customer.subdomain.length 1) (not-eq user.customer.subdomain "app"))}}
             {{malartu-url-image url=user.customer.subdomain_url errorImage=(asset-helper integration="malartu")}}
@@ -15,9 +15,40 @@
             {{icons/malartu-logo darkBackground=darkBackground height=45}}
           {{/if}}
         </a>
-      {{/stack.item}}
+      {{/stack.item}} --}}
 
       {{#if user.loggedIn}}
+        
+        <stack.item>
+          <div class="Malartu-NavBar__WorkspacePopover">
+          
+            <MalartuPopover
+              @fullWidth=true
+              @sectioned=true
+              as |popover|
+            >
+              <popover.activator>
+                <div class="Malartu-NavBar__WorkspaceSelect">
+                  <div class="MalartuNavBar__WorkspaceAvatar">
+                    <MalartuAvatar 
+                      @initials={{"XX"}}
+                      @name={{"workspace name"}}
+                      @size={{"small"}}
+                      @source={{user.user.logo}}
+                    />
+                  </div>
+                  <MalartuHeading @text={{user.account.name}} />
+                  <MalartuIcon @source={{"caret-down_minor"}} @color={{"white"}} />
+                </div>  
+              </popover.activator>
+              
+              <popover.content>
+                Stuff son
+              </popover.content>
+            </MalartuPopover>
+          </div>
+        </stack.item>
+
         <div class="Malartu-NavBar__Actions rightSide loggedIn">
           {{#if (not (media "isSmall"))}}
             {{#malartu-popover
@@ -168,7 +199,7 @@
           {{/malartu-stack}}
         </div>
       {{/if}}
-    {{/malartu-stack}}
+    </MalartuStack>
   </div>
 </nav>
 
