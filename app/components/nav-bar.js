@@ -9,6 +9,8 @@ export default Component.extend({
 
   user: service(),
 
+  url: service(),
+
   windowView: service(),
 
   addingClient: false,
@@ -50,11 +52,21 @@ export default Component.extend({
     },
 
     logOut: function() {
-      this.get("user").removeSession();
+      this.user.removeSession();
     },
 
     navigateTo(url) {
       window.location.href = url;
+    },
+
+    setAccountFilter: function(filter, popover) {
+      this.user.setAccountFilter(filter);
+      popover.close()
+      if(window.location.pathname.includes('/dashboards/')){
+        this.router.transitionTo('dashboard');
+      }else if(this.url.pop == "goToClient") {
+        this.url.setParam("pop", "goToIntegrations");
+      }
     },
 
     transitionToSettings() {

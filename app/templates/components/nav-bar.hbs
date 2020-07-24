@@ -46,15 +46,14 @@
               
               <popover.content>
                 <ul class="Malartu-ActionList">
-                  {{!-- <MalartuTextContainer>
-                    <MalartuSubheading @text={{"Base Workspaces"}} />
-                  </MalartuTextContainer> --}}
                   <li class="Malartu-ActionList__Section">
                     <p class="Malartu-ActionList__Title">Base Workspaces</p>
-
                     <ul class="Malartu-ActionList__Actions">
                       {{#each user.accounts as |account i|}}
-                        <button class="Malartu-ActionList__Item">
+                        <button 
+                          class="Malartu-ActionList__Item"
+                          onclick={{action "setAccountFilter" (concat "client_id=" account.id) popover}}
+                        >
                           <MalartuStack
                             @alignment={{"center"}}
                             as |stack|
@@ -83,31 +82,24 @@
                             as |stack|
                           >
                             <MalartuIcon
-                              @color={{"inkLight"}}
+                              @color={{"blue"}}
                               @source={{"add_major_monotone"}}
                             />
                             <stack.item>
-                              Add Workspace
+                              <span class="Malartu-Button--plain">Add Workspace</span>
                             </stack.item>
-                            
-                        {{!-- {{#if (view-helper "admin" user.customer.view)}}
-                            <a href="#" class="accountIcon tooltip hover right" id="addWorkspace" {{action "toggleAddClient"}}>
-                              {{malartu-icon source="plus_minor"}}
-                              <div class="tip">Add a new workspace</div>
-                            </a>
-                          {{/if}} --}}
-
-
-
                           </MalartuStack>
                         </button>
                       {{/if}}
                     </ul>
                   </li>
                   
-                  <li class="Malartu-ActionList__Section">
+                  {{!-- <li class="Malartu-ActionList__Section">
                     <ul class="Malartu-ActionList__Actions">
-                      <button class="Malartu-ActionList__Item">
+                      <button 
+                        class="Malartu-ActionList__Item"
+                        disabled=true
+                      >
                         <MalartuStack
                           @alignment={{"center"}}
                           as |stack|
@@ -119,12 +111,10 @@
                           <stack.item>
                             Manage Workspaces
                           </stack.item>
-                          
                         </MalartuStack>
                       </button>
                     </ul>
-                    
-                  </li>
+                  </li> --}}
                 </ul>
               </popover.content>
             </MalartuPopover>
