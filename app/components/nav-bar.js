@@ -11,6 +11,8 @@ export default Component.extend({
 
   windowView: service(),
 
+  addingClient: false,
+
   darkBackground: true,
 
   helpCenterUrl: "https://help.malartu.co/knowledge/",
@@ -57,7 +59,11 @@ export default Component.extend({
 
     transitionToSettings() {
       this.router.transitionTo("user.settings");
-    }
+    },
+
+    toggleAddClient() {
+      this.set("addingClient", !this.addingClient);
+    },
   },
 
   connect: function() {

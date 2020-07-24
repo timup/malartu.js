@@ -72,21 +72,36 @@
                           </MalartuStack>
                         </button>
                       {{/each}}
-                      <button class="Malartu-ActionList__Item">
-                        <MalartuStack
-                          @alignment={{"center"}}
-                          as |stack|
+
+                      {{#if (view-helper "admin" user.customer.view)}}
+                        <button 
+                          class="Malartu-ActionList__Item"
+                          onclick={{action "toggleAddClient"}}
                         >
-                          <MalartuIcon
-                            @color={{"inkLight"}}
-                            @source={{"add_major_monotone"}}
-                          />
-                          <stack.item>
-                            Add Workspace
-                          </stack.item>
-                          
-                        </MalartuStack>
-                      </button>
+                          <MalartuStack
+                            @alignment={{"center"}}
+                            as |stack|
+                          >
+                            <MalartuIcon
+                              @color={{"inkLight"}}
+                              @source={{"add_major_monotone"}}
+                            />
+                            <stack.item>
+                              Add Workspace
+                            </stack.item>
+                            
+                        {{!-- {{#if (view-helper "admin" user.customer.view)}}
+                            <a href="#" class="accountIcon tooltip hover right" id="addWorkspace" {{action "toggleAddClient"}}>
+                              {{malartu-icon source="plus_minor"}}
+                              <div class="tip">Add a new workspace</div>
+                            </a>
+                          {{/if}} --}}
+
+
+
+                          </MalartuStack>
+                        </button>
+                      {{/if}}
                     </ul>
                   </li>
                   
@@ -347,3 +362,16 @@
   {{/modal.section}}
 
 {{/malartu-modal}}
+
+
+{{#if (and user.user.id user.customer.id)}}
+  {{#if user.customer.plan.client}}
+    {{#if addingClient}}
+      {{clients/add-client
+        addClient=(action "toggleAddClient")
+        onClose=(action "toggleAddClient")
+        clients=(array)
+      }}
+    {{/if}}
+  {{/if}}
+{{/if}}
