@@ -7,6 +7,8 @@ export default Component.extend({
 
   user: service(),
 
+  router: service(),
+
   store: service(),
 
   toast: service(),
@@ -128,6 +130,11 @@ export default Component.extend({
               this.clients.pushObject(response.client);
               this.user.accounts.pushObject(response.client);
               this.addClient(response.client);
+              
+              let filter = "client_id=" + response.client.id;
+              this.user.setAccountFilter(filter);
+              this.router.transitionTo('dashboard');
+
               this.toast.toast({ message: "Created " + response.client.name });
             },
             (error) => {}

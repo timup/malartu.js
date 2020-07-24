@@ -1,5 +1,4 @@
 <nav class="Malartu-NavBar {{if public "Malartu-NavBar--public"}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}">
-
   <div class="Malartu-NavBar__Content">
     <MalartuStack
       @alignment={{"center"}}
@@ -7,118 +6,124 @@
       @wrap=false
       as |stack|
     >
-      {{!-- {{#stack.item fill=true}}
-        <a href={{if public "https://www.malartu.co" "/dashboard"}} class="brand">
-          {{#if (and user.customer.subdomain (gt user.customer.subdomain.length 1) (not-eq user.customer.subdomain "app"))}}
-            {{malartu-url-image url=user.customer.subdomain_url errorImage=(asset-helper integration="malartu")}}
-          {{else}}
-            {{icons/malartu-logo darkBackground=darkBackground height=45}}
-          {{/if}}
-        </a>
-      {{/stack.item}} --}}
-
       {{#if user.loggedIn}}
-        
         <stack.item>
-          <div class="Malartu-NavBar__WorkspacePopover">
-          
-            <MalartuPopover
-              @fullHeight=true
-              @fullWidth=true
-              as |popover|
-            >
-              <popover.activator>
-                <div class="Malartu-NavBar__WorkspaceSelect {{if popover.dd.isOpen "Malartu-NavBar__WorkspaceSelect--focus"}}">
-                  <div class="MalartuNavBar__WorkspaceAvatar">
-                    <MalartuAvatar 
-                      @initials={{first-letter-helper user.account.name}}
-                      @name={{user.account.name}}
-                      @size={{"small"}}
-                      @source={{user.account.logo}}
-                    />
-                  </div>
-                  <span class="Malartu-NavBar__WorkspaceName">{{user.account.name}}</span>
-                  <span class="Malartu-NavBar__WorkspaceActivatorIcon">
-                    <MalartuIcon @source={{"caret-down_minor"}} @color={{"white"}} />
-                  </span>
-                </div>  
-              </popover.activator>
-              
-              <popover.content>
-                <ul class="Malartu-ActionList">
-                  <li class="Malartu-ActionList__Section">
-                    <p class="Malartu-ActionList__Title">Base Workspaces</p>
-                    <ul class="Malartu-ActionList__Actions">
-                      {{#each user.accounts as |account i|}}
-                        <button 
-                          class="Malartu-ActionList__Item"
-                          onclick={{action "setAccountFilter" account popover}}
-                        >
-                          <MalartuStack
-                            @alignment={{"center"}}
-                            as |stack|
+          {{#if (gt user.accounts.length 0)}}
+            <div class="Malartu-NavBar__WorkspacePopover">
+              <MalartuPopover
+                @fullHeight=true
+                @fullWidth=true
+                as |popover|
+              >
+                <popover.activator>
+                  <div class="Malartu-NavBar__WorkspaceSelect {{if popover.dd.isOpen "Malartu-NavBar__WorkspaceSelect--focus"}}">
+                    <div class="MalartuNavBar__WorkspaceAvatar">
+                      <MalartuAvatar 
+                        @initials={{first-letter-helper user.account.name}}
+                        @name={{user.account.name}}
+                        @size={{"small"}}
+                        @source={{user.account.logo}}
+                      />
+                    </div>
+                    <span class="Malartu-NavBar__WorkspaceName">{{user.account.name}}</span>
+                    <span class="Malartu-NavBar__WorkspaceActivatorIcon">
+                      <MalartuIcon @source={{"caret-down_minor"}} @color={{"white"}} />
+                    </span>
+                  </div>  
+                </popover.activator>
+                
+                <popover.content>
+                  <ul class="Malartu-ActionList">
+                    <li class="Malartu-ActionList__Section">
+                      <p class="Malartu-ActionList__Title">Base Workspaces</p>
+                      <ul class="Malartu-ActionList__Actions">
+                        {{#each user.accounts as |account i|}}
+                          <button 
+                            class="Malartu-ActionList__Item"
+                            onclick={{action "setAccountFilter" account popover}}
                           >
-                            <MalartuAvatar 
-                              @initials={{first-letter-helper account.name}}
-                              @name={{account.name}}
-                              @size={{"small"}}
-                              @source={{account.logo}}
-                            />
-                            <stack.item>
-                              {{account.name}}
-                            </stack.item>
-                            
-                          </MalartuStack>
-                        </button>
-                      {{/each}}
+                            <MalartuStack
+                              @alignment={{"center"}}
+                              as |stack|
+                            >
+                              <MalartuAvatar 
+                                @initials={{first-letter-helper account.name}}
+                                @name={{account.name}}
+                                @size={{"small"}}
+                                @source={{account.logo}}
+                              />
+                              <stack.item>
+                                {{account.name}}
+                              </stack.item>
+                              
+                            </MalartuStack>
+                          </button>
+                        {{/each}}
 
-                      {{#if (view-helper "admin" user.customer.view)}}
+                        {{#if (view-helper "admin" user.customer.view)}}
+                          <button 
+                            class="Malartu-ActionList__Item"
+                            onclick={{action "toggleAddClient"}}
+                          >
+                            <MalartuStack
+                              @alignment={{"center"}}
+                              as |stack|
+                            >
+                              <MalartuIcon
+                                @color={{"blue"}}
+                                @source={{"add_major_monotone"}}
+                              />
+                              <stack.item>
+                                <span class="Malartu-Button--plain">Add Workspace</span>
+                              </stack.item>
+                            </MalartuStack>
+                          </button>
+                        {{/if}}
+                      </ul>
+                    </li>
+                    
+                    {{!-- <li class="Malartu-ActionList__Section">
+                      <ul class="Malartu-ActionList__Actions">
                         <button 
                           class="Malartu-ActionList__Item"
-                          onclick={{action "toggleAddClient"}}
+                          disabled=true
                         >
                           <MalartuStack
                             @alignment={{"center"}}
                             as |stack|
                           >
                             <MalartuIcon
-                              @color={{"blue"}}
-                              @source={{"add_major_monotone"}}
+                              @color={{"inkLight"}}
+                              @source={{"settings_major_monotone"}}
                             />
                             <stack.item>
-                              <span class="Malartu-Button--plain">Add Workspace</span>
+                              Manage Workspaces
                             </stack.item>
                           </MalartuStack>
                         </button>
-                      {{/if}}
-                    </ul>
-                  </li>
-                  
-                  {{!-- <li class="Malartu-ActionList__Section">
-                    <ul class="Malartu-ActionList__Actions">
-                      <button 
-                        class="Malartu-ActionList__Item"
-                        disabled=true
-                      >
-                        <MalartuStack
-                          @alignment={{"center"}}
-                          as |stack|
-                        >
-                          <MalartuIcon
-                            @color={{"inkLight"}}
-                            @source={{"settings_major_monotone"}}
-                          />
-                          <stack.item>
-                            Manage Workspaces
-                          </stack.item>
-                        </MalartuStack>
-                      </button>
-                    </ul>
-                  </li> --}}
-                </ul>
-              </popover.content>
-            </MalartuPopover>
-          </div>
+                      </ul>
+                    </li> --}}
+                  </ul>
+                </popover.content>
+              </MalartuPopover>
+            </div>
+          {{else}}
+            <div 
+              class="Malartu-NavBar__WorkspaceSelect"
+              onclick={{action "toggleAddClient"}}
+            >
+              <div class="MalartuNavBar__WorkspaceAvatar">
+                <MalartuIcon 
+                  @color={{"white"}}
+                  @source={{"add_major_monotone"}}
+                />
+              </div>
+              <span class="Malartu-NavBar__WorkspaceName">Add Workspace</span>
+              <span class="Malartu-NavBar__WorkspaceActivatorIcon">
+                <MalartuIcon @source={{"caret-down_minor"}} @color={{"white"}} />
+              </span>
+            </div>  
+          {{/if}}
         </stack.item>
 
         <div class="Malartu-NavBar__Actions rightSide loggedIn">

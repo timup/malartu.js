@@ -9,26 +9,23 @@
     <layout.section>
       <div class="Malartu-Home">
         {{#if model.workspaces.isRunning}}
-          <MalartuResourceList
-            @loading={{model.workspaces.isRunning}}
-            @resourceName={{hash
-              singular="workspace"
-              plural="workspaces"
-            }}
-            @items={{model.workspaces}}
-            @itemComponent={{component "malartu-resource-list/items/workspace"}}
-          />
         {{else}}
           {{#if (gt model.workspaces.value.length 1)}}
-            <MalartuResourceList
-              @loading={{model.workspaces.isRunning}}
-              @resourceName={{hash
-                singular="workspace"
-                plural="workspaces"
-              }}
-              @items={{model.workspaces}}
-              @itemComponent={{component "malartu-resource-list/items/workspace"}}
-            />
+            <MalartuCard
+              @title={{"Workspaces"}}
+            >
+              <br>
+              <MalartuResourceList
+                @loading={{model.workspaces.isRunning}}
+                @resourceName={{hash
+                  singular="workspace"
+                  plural="workspaces"
+                }}
+                @items={{filteredWorkspaces}}
+                @itemComponent={{component "malartu-resource-list/items/workspace"}}
+              />
+            </MalartuCard>
+           
           {{else}}
             <MalartuTextContainer>
               <MalartuDisplayText @size={{"large"}} @text={{"Create your first workspace"}} />
