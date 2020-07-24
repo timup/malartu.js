@@ -23,27 +23,94 @@
           <div class="Malartu-NavBar__WorkspacePopover">
           
             <MalartuPopover
+              @fullHeight=true
               @fullWidth=true
-              @sectioned=true
               as |popover|
             >
               <popover.activator>
-                <div class="Malartu-NavBar__WorkspaceSelect">
+                <div class="Malartu-NavBar__WorkspaceSelect {{if popover.dd.isOpen "Malartu-NavBar__WorkspaceSelect--focus"}}">
                   <div class="MalartuNavBar__WorkspaceAvatar">
                     <MalartuAvatar 
-                      @initials={{"XX"}}
-                      @name={{"workspace name"}}
+                      @initials={{"selectedWorkspaceInitials"}}
+                      @name={{"selectedWorkspaceNAme"}}
                       @size={{"small"}}
                       @source={{user.user.logo}}
                     />
                   </div>
-                  <MalartuHeading @text={{user.account.name}} />
-                  <MalartuIcon @source={{"caret-down_minor"}} @color={{"white"}} />
+                  <span class="Malartu-NavBar__WorkspaceName">{{user.account.name}}</span>
+                  <span class="Malartu-NavBar__WorkspaceActivatorIcon">
+                    <MalartuIcon @source={{"caret-down_minor"}} @color={{"white"}} />
+                  </span>
                 </div>  
               </popover.activator>
               
               <popover.content>
-                Stuff son
+                <ul class="Malartu-ActionList">
+                  {{!-- <MalartuTextContainer>
+                    <MalartuSubheading @text={{"Base Workspaces"}} />
+                  </MalartuTextContainer> --}}
+                  <li class="Malartu-ActionList__Section">
+                    <p class="Malartu-ActionList__Title">Base Workspaces</p>
+
+                    <ul class="Malartu-ActionList__Actions">
+                      {{#each user.accounts as |account i|}}
+                        <button class="Malartu-ActionList__Item">
+                          <MalartuStack
+                            @alignment={{"center"}}
+                            as |stack|
+                          >
+                            <MalartuAvatar 
+                              @initials={{first-letter-helper account.name}}
+                              @name={{account.name}}
+                              @size={{"small"}}
+                              @source={{account.logo}}
+                            />
+                            <stack.item>
+                              {{account.name}}
+                            </stack.item>
+                            
+                          </MalartuStack>
+                        </button>
+                      {{/each}}
+                      <button class="Malartu-ActionList__Item">
+                        <MalartuStack
+                          @alignment={{"center"}}
+                          as |stack|
+                        >
+                          <MalartuIcon
+                            @color={{"inkLight"}}
+                            @source={{"add_major_monotone"}}
+                          />
+                          <stack.item>
+                            Add Workspace
+                          </stack.item>
+                          
+                        </MalartuStack>
+                      </button>
+                    </ul>
+                  </li>
+                  
+                  <li class="Malartu-ActionList__Section">
+                    <ul class="Malartu-ActionList__Actions">
+                      <button class="Malartu-ActionList__Item">
+                        <MalartuStack
+                          @alignment={{"center"}}
+                          as |stack|
+                        >
+                          <MalartuIcon
+                            @color={{"inkLight"}}
+                            @source={{"settings_major_monotone"}}
+                          />
+                          <stack.item>
+                            Manage Workspaces
+                          </stack.item>
+                          
+                        </MalartuStack>
+                      </button>
+                    </ul>
+                    
+                  </li>
+                </ul>
               </popover.content>
             </MalartuPopover>
           </div>
@@ -108,6 +175,7 @@
           {{/link-to}}
 
           <MalartuPopover
+            @fullHeight=true
             @fullWidth=true
             as |popover|
           >

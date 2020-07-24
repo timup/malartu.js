@@ -51,25 +51,6 @@
     }
   }
 
-  .Malartu-NavBar__WorkspacePopover {
-    margin-left: spacing();
-  }
-
-  .Malartu-NavBar__WorkspaceSelect {
-    color: color("white");
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    // height: calc(#{$topNavHeight} - 1px);
-    width: 300px;
-
-    .MalartuNavBar__WorkspaceAvatar {
-      padding-right: spacing();
-    }
-  }
-
-  
-
   .rightSide {
     display: flex;
     align-items: center;
@@ -196,6 +177,51 @@
     color: color("white");
   }
 }
+
+.Malartu-NavBar__WorkspacePopover {
+  height: 100%;
+}
+
+.Malartu-NavBar__WorkspaceSelect {
+  color: color("white");
+  display: flex;
+  height: $topNavHeight;
+  align-items: center;
+  justify-content: flex-start;
+  // min-width: 250px;
+  padding-left: spacing();
+
+  .MalartuNavBar__WorkspaceAvatar {
+    padding-right: spacing();
+  }
+
+  &:hover {
+    @include state(hover);
+  }
+
+  // &:focus, &:active {
+  //   @include state(selected);
+  // }
+
+  &.Malartu-NavBar__WorkspaceSelect--focus {
+    @include state(selected);
+
+    &:hover {
+      @include state(selected, hover);
+    }
+  }
+}
+
+.Malartu-NavBar__WorkspaceName {
+  @include text-style-heading;
+}
+
+.Malartu-NavBar__WorkspaceActivatorIcon {
+  // margin-left: auto;
+  margin-left: spacing(tight);
+  margin-right: spacing();
+}
+
 
 body.dragging-element .Malartu-NavBar {
   display: none;
