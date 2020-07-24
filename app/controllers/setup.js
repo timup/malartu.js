@@ -41,7 +41,7 @@ export default Controller.extend({
     createCustomer() {
       let data = {
         plan: "Advisor",
-        customer: document.getElementById('orgName').value
+        customer: this.name
       };
 
       this.get("ajax").post("/i2/customers", data).then((response) => {
