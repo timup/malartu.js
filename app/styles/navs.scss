@@ -213,7 +213,9 @@
 }
 
 .Malartu-NavBar__WorkspaceName {
-  @include text-style-heading;
+  // @include text-style-heading;
+  font-size: rem(16px);
+  line-height: rem(24px);
 }
 
 .Malartu-NavBar__WorkspaceActivatorIcon {

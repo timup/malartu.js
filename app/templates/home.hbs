@@ -1,1 +1,50 @@
 {{outlet}}
+
+<MalartuPage
+  @title={{if (gt model.workspaces.value.length 1) "Welcome back,"}}
+>
+  <MalartuLayout
+    as |layout|
+  >
+    <layout.section>
+      <div class="Malartu-Home">
+        {{#if model.workspaces.isRunning}}
+        {{else}}
+          {{#if (gt model.workspaces.value.length 1)}}
+            <MalartuCard
+              @title={{"Workspaces"}}
+            >
+              <br>
+              <MalartuResourceList
+                @loading={{model.workspaces.isRunning}}
+                @resourceName={{hash
+                  singular="workspace"
+                  plural="workspaces"
+                }}
+                @items={{filteredWorkspaces}}
+                @itemComponent={{component "malartu-resource-list/items/workspace"}}
+              />
+            </MalartuCard>
+           
+          {{else}}
+            <MalartuTextContainer>
+              <MalartuDisplayText @size={{"large"}} @text={{"Create your first workspace"}} />
+              <p class="Malartu-Home__EmptyText">
+                Workspaces are where you can manage different teams (or clients!), data sources, dashboards, and more.
+                Create workspaces for one company or summarize hundreds of companies into one.
+              </p>
+
+              <p class="Malartu-Home__EmptyText">
+                Select <strong>Add Workspace</strong> in the top left corner to begin.
+              </p>
+            </MalartuTextContainer>
+            <MalartuEmptyState
+              @image={{"/assets/images/empty-state/workspaces.svg"}}
+            />
+          {{/if}}
+        {{/if}}
+      </div>
+    </layout.section>
+    
+  </MalartuLayout>
+</MalartuPage>

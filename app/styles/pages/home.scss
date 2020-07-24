@@ -1,0 +1,14 @@
+.Malartu-Home {
+  @include page-content-layout;
+}
+
+.Malartu-Home__EmptyState {
+  
+}
+
+p.Malartu-Home__EmptyText {
+  color: color("ink", "lighter");
+  font-size: rem(16px);
+  line-height: rem(24px);
+  max-width: 480px;
+}
