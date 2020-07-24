@@ -45,11 +45,11 @@ $ember-basic-dropdown-content-background-color: none;
   .outlet {
     margin-top: $topNavHeight;
     margin-left: $sidebarWidth;
-    width: calc(100% - (#{$sidebarWidth}));
+    width: 100%;
 
     &.sidebarSubNav-open {
-      margin-left: $sidebarWidth + $subNavWidth;
-      width: calc(100% - (#{$sidebarWidth} + #{$subNavWidth}));
+      margin-left: $subNavWidth;
+      width: calc(100% - (#{$subNavWidth}));
     }
 
     // Widths
