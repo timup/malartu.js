@@ -31,10 +31,10 @@
                 <div class="Malartu-NavBar__WorkspaceSelect {{if popover.dd.isOpen "Malartu-NavBar__WorkspaceSelect--focus"}}">
                   <div class="MalartuNavBar__WorkspaceAvatar">
                     <MalartuAvatar 
-                      @initials={{"selectedWorkspaceInitials"}}
-                      @name={{"selectedWorkspaceNAme"}}
+                      @initials={{first-letter-helper user.account.name}}
+                      @name={{user.account.name}}
                       @size={{"small"}}
-                      @source={{user.user.logo}}
+                      @source={{user.account.logo}}
                     />
                   </div>
                   <span class="Malartu-NavBar__WorkspaceName">{{user.account.name}}</span>
@@ -52,7 +52,7 @@
                       {{#each user.accounts as |account i|}}
                         <button 
                           class="Malartu-ActionList__Item"
-                          onclick={{action "setAccountFilter" (concat "client_id=" account.id) popover}}
+                          onclick={{action "setAccountFilter" account popover}}
                         >
                           <MalartuStack
                             @alignment={{"center"}}

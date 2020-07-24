@@ -42,6 +42,14 @@ export default Component.extend({
     }
   }),
 
+  didInsertElement() {
+    let accounts = this.user.accounts;
+    let selectedAccount = accounts.find(account => {
+      return account.id == this.user.clientId
+    })
+    this.set("selectedAccount", selectedAccount);
+  },
+
   actions: {
     closePopover(popover) {
       popover.close();
@@ -59,7 +67,11 @@ export default Component.extend({
       window.location.href = url;
     },
 
-    setAccountFilter: function(filter, popover) {
+    setAccountFilter: function(account, popover) {
+
+      let filter = "client_id=" + account.id;
+
+      this.set("selectedAccount", account)
       this.user.setAccountFilter(filter);
       popover.close()
       if(window.location.pathname.includes('/dashboards/')){
