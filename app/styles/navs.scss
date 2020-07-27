@@ -1,20 +1,12 @@
 .Malartu-NavBar {
   background-color: color("ink", "light");
-
   display: flex;
   justify-content: space-between;
   height: $topNavHeight;
   position: fixed;
-  // left: $sidebarWidth;
   top: 0px;
-  // width: calc(100% - #{$sidebarWidth});
   width: 100%;
   z-index: z-index(nav, $fixed-element-stacking-order);
-
-  // &.sidebarSubNav-open {
-  // left: $sidebarWidth + $subNavWidth;
-  // width: calc(100% - #{$sidebarWidth} - #{$subNavWidth});
-  // }
 
   @media #{$small-and-down} {
     &.sidebarNav-open,
@@ -188,7 +180,6 @@
   height: $topNavHeight;
   align-items: center;
   justify-content: flex-start;
-  // min-width: 250px;
   padding-left: spacing();
 
   .MalartuNavBar__WorkspaceAvatar {
@@ -198,10 +189,6 @@
   &:hover {
     @include state(hover);
   }
-
-  // &:focus, &:active {
-  //   @include state(selected);
-  // }
 
   &.Malartu-NavBar__WorkspaceSelect--focus {
     @include state(selected);
@@ -213,13 +200,12 @@
 }
 
 .Malartu-NavBar__WorkspaceName {
-  // @include text-style-heading;
   font-size: rem(16px);
+  font-weight: bold;
   line-height: rem(24px);
 }
 
 .Malartu-NavBar__WorkspaceActivatorIcon {
-  // margin-left: auto;
   margin-left: spacing(tight);
   margin-right: spacing();
 }
@@ -354,7 +340,6 @@ body.dragging-element .Malartu-NavBar {
       text-align: center;
       color: white;
       border: 1px solid $lightergray;
-      // background-color: $background;
       border-radius: $borderRadius;
       box-shadow: $mdepth-4;
       position: relative;
@@ -410,7 +395,6 @@ body.dragging-element .Malartu-NavBar {
   }
   .sidebarSubNav {
     position: fixed;
-    // left: $sidebarWidth;
     top: $topNavHeight;
     height: 100%;
     width: $subNavWidth;
@@ -580,7 +564,6 @@ body.dragging-element .Malartu-NavBar {
   text-align: center;
   color: white;
   border: 1px solid $lightergray;
-  // background-color: $background;
   border-radius: $borderRadius;
   box-shadow: $mdepth-4;
   position: relative;
@@ -588,7 +571,6 @@ body.dragging-element .Malartu-NavBar {
   opacity: 0.8;
 
   img {
-    // border-radius: $borderRadius;
     position: absolute;
     top: 0px;
     left: 0px;
