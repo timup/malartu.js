@@ -181,11 +181,12 @@ export default Controller.extend({
   waitForUserTask: task(function *(response) {
     this.set("override", true);
     yield this.user.setUser();
-    if(response.customer.trial_end_at) {
-      this.router.transitionTo("/?pop=welcome");
-    }else{
-      this.router.transitionTo("/plan?nextRoute="+ encodeURIComponent("dashboard?pop=welcome"));
-    }
+
+    // if(response.customer.trial_end_at) {
+      this.router.transitionTo("home", {queryParams: {newCustomer: true}});
+    // }else{
+    //   this.router.transitionTo("/plan?nextRoute="+ encodeURIComponent("/?pop=welcome"));
+    // }
     return true;
   }),
 });
