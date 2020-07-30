@@ -81,8 +81,13 @@ export default Component.extend({
       }
     },
 
+    transitionToManageUsers() {
+      // this.user.setAccountFilter(null);
+      this.router.transitionTo("team");
+    },
+
     transitionToOrganizationSettings() {
-      this.user.setAccountFilter(null);
+      // this.user.setAccountFilter(null);
       this.router.transitionTo("settings");
     },
 

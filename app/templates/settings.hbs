@@ -3,7 +3,7 @@
   fullWidth=true
 }}
   {{#malartu-layout as |layout|}}
-    {{#if (eq user.filter null)}}
+    {{!-- {{#if (eq user.filter null)}} --}}
       {{! Customer Trial Ending}}
       {{#if (and user.account.trial.on_trial (not user.account.client))}}
         {{#layout.section fullWidth=true}}
@@ -83,7 +83,7 @@
           {{/card.section}}
         {{/malartu-card}}
       {{/layout.section}}
-    {{/if}}
+    {{!-- {{/if}} --}}
 
     {{#if (not user.account.client)}}
       {{#layout.section fullWidth=true}}
