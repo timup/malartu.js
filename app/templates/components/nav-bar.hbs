@@ -207,12 +207,12 @@
                       (hash
                         text="Organization Settings"
                         icon="settings_minor"
-                        onAction=(transition-to "settings")
+                        onAction=(action "transitionToOrganizationSettings")
                       )
                       (hash
                         text="Manage Users"
                         icon="customers_minor"
-                        onAction=(transition-to "team")
+                        onAction=(action "transitionToManageUsers")
                       )
                     )
                   )
@@ -222,7 +222,7 @@
                       (hash
                         text="Profile Settings"
                         icon="profile_minor"
-                        onAction=(action "transitionToSettings")
+                        onAction=(action "transitionToUserSettings")
                       )
                       (hash
                         text="Switch Organization"

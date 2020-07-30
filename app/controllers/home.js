@@ -10,7 +10,7 @@ export default class HomeController extends Controller {
     if (!this.model.workspaces.isRunning) {
       workspaces = this.model.workspaces.value;
     }
-    
+
     return workspaces;
   }
 }

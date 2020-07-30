@@ -130,10 +130,18 @@ export default Component.extend({
               this.clients.pushObject(response.client);
               this.user.accounts.pushObject(response.client);
               this.addClient(response.client);
-              
+
+              let queryParams;
+
+              if (this.clients.length === 1) {
+                queryParams = { pop: "welcome", newCustomer: null };
+              }
+
               let filter = "client_id=" + response.client.id;
               this.user.setAccountFilter(filter);
-              this.router.transitionTo('dashboard');
+              this.router.transitionTo("dashboard", {
+                queryParams: queryParams,
+              });
 
               this.toast.toast({ message: "Created " + response.client.name });
             },
@@ -147,7 +155,10 @@ export default Component.extend({
     },
 
     goToHelpPage() {
-      window.open("https://help.malartu.co/knowledge/what-are-organizations-and-workspaces", "_blank");
+      window.open(
+        "https://help.malartu.co/knowledge/what-are-organizations-and-workspaces",
+        "_blank"
+      );
     },
 
     handleWorkspaceNameChange(value) {

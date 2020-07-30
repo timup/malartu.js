@@ -1,4 +1,4 @@
-{{#if (and (or (and user.customer user.customer.active) (not user.customer.plan)) (not onSetup))}}
+{{#if (and (or (and user.customer user.customer.active) (not user.customer.plan)) (not onSetup) (not newCustomer))}}
   <div class="sidebarSubNav">
     {{!-- <h3 class="smallScrollX">{{user.account.name}}</h3> --}}
 

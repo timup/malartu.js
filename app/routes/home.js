@@ -12,10 +12,6 @@ export default Route.extend(NotLoggedIn, {
     };
   },
 
-  afterModel: function () {
-    // this.transitionTo("dashboard");
-  },
-
   workspacesTask: task(function* () {
     let accounts = [];
 
@@ -23,6 +19,11 @@ export default Route.extend(NotLoggedIn, {
       .request("/i2/me")
       .then((response) => {
         accounts = response.accounts;
+
+        //  dont route to workspaces index until finished
+        if (accounts.length > 0) {
+          this.transitionTo("dashboard");
+        }
       });
 
     return accounts;
