@@ -5,10 +5,15 @@ import { task } from "ember-concurrency";
 
 export default Controller.extend({
   ajax: service(),
+
   random: service(),
+
   timezones: service(),
+
   toast: service(),
+
   user: service(),
+
   actions: {
     addTheme() {
       var colors = this.chart1+","+this.chart2+","+this.chart3+","+this.chart4+","+this.chart5+","+this.chart6+","+this.chart7+","+this.chart8;
@@ -20,13 +25,16 @@ export default Controller.extend({
         this.toast.toast({response: e});
       });
     },
+
     toggleTheme() {
       this.set("addingTheme", !this.addingTheme);
     },
+
     chooseFile: function(id) {
       var input = document.getElementById(id);
       input.click();
     },
+
     updateCustomer: function(field, value) {
       var data = {};
       data[field] = value;
@@ -36,9 +44,11 @@ export default Controller.extend({
         this.get("toast").toast({response: e});
       });
     },
+
     toggleBilling: function() {
       this.set("showBilling", !this.showBilling);
     },
+
     upload: function(target) {
       var formData = new FormData();
       formData.append("file", target.files[0]);
@@ -46,6 +56,7 @@ export default Controller.extend({
         set(this.get("user.customer"), "logo", response.customer.logo+"?"+this.get("random").hex(5));
       });
     },
+
     uploadSubdomain: function(target) {
       var formData = new FormData();
       var file = target.files[0];
@@ -65,9 +76,11 @@ export default Controller.extend({
 
     }
   },
+
   themes: computed(function() {
     return this.themesTask.perform();
   }),
+  
   themesTask: task(function*() {
     let themes = yield this.get("ajax").request("/i2/themes").then((r) => {
       return r.themes;

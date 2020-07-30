@@ -81,7 +81,12 @@ export default Component.extend({
       }
     },
 
-    transitionToSettings() {
+    transitionToOrganizationSettings() {
+      this.user.setAccountFilter(null);
+      this.router.transitionTo("settings");
+    },
+
+    transitionToUserSettings() {
       this.router.transitionTo("user.settings");
     },
 
