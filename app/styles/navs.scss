@@ -61,7 +61,11 @@
 
     .ember-basic-dropdown-trigger[aria-expanded="true"] {
       a {
-        background-color: rgba(222, 222, 222, 0.5);
+        @include state(selected);
+
+        &:hover {
+          @include state(selected, hover);
+        }
       }
     }
 
@@ -172,6 +176,9 @@
 
 .Malartu-NavBar__WorkspacePopover {
   height: 100%;
+  min-width: $subNavWidth;
+  // background-color: color(ink, lighter);
+  // border-right: border(dark);
 }
 
 .Malartu-NavBar__WorkspaceSelect {

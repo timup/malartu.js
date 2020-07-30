@@ -38,6 +38,21 @@ $ember-basic-dropdown-content-background-color: none;
 @import "tooltip";
 @import "animations/malartu-u";
 
+a {
+  text-decoration: none !important;
+  // removes tap active state
+  -webkit-tap-highlight-color: transparent;
+  &.hover:hover{
+    @include state(hover);
+  }
+  &.block { display: block; }
+}
+
+div.hover:hover{ 
+  @include state(hover);
+}
+
+
 .Malartu-ApplicationFrame {
   display: flex;
   align-items: stretch;
