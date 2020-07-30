@@ -186,7 +186,7 @@
   position: fixed;
   top: $topNavHeight;
   left: $sidebarWidth;
-  width: calc(100% - #{$sidebarWidth});
+  width: 100%;
   border-bottom: border();
   box-shadow: shadow(layer);
   padding: spacing() spacing(extra-loose);
@@ -196,26 +196,26 @@
   background-color: white;
 
   &.sidebarSubNav-open {
-    left: $sidebarWidth + $subNavWidth;
-    width: calc(100% - #{$sidebarWidth} - #{$subNavWidth});
+    left: $subNavWidth;
+    width: calc(100% - #{$subNavWidth});
   }
 
   // Widths
   &.rightSideNav-open {
-    width: calc(100% - #{$rightSideNavWidth} - #{$sidebarWidth});
+    width: calc(100% - #{$rightSideNavWidth});
     
     &.sidebarSubNav-open {
-      width: calc(100% - #{$rightSideNavWidth} - #{$sidebarWidth} - #{$subNavWidth});
+      width: calc(100% - #{$rightSideNavWidth} - #{$subNavWidth});
     }
   }
 
   &.rightSideSheet-open {
-    width: calc(100% - #{$rightSideSheetWidth} - #{$sidebarWidth});
+    width: calc(100% - #{$rightSideSheetWidth});
     will-change: width;
     transition: width duration(slow) easing(base);
 
     &.sidebarSubNav-open {
-      width: calc(100% - #{$rightSideSheetWidth} - #{$sidebarWidth} - #{$subNavWidth});
+      width: calc(100% - #{$rightSideSheetWidth} - #{$subNavWidth});
     }
   }
 }
