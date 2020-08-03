@@ -9,7 +9,13 @@ export default Component.extend({
 
   user: service(),
 
+  url: service(),
+
   windowView: service(),
+
+  addingClient: false,
+
+  darkBackground: true,
 
   helpCenterUrl: "https://help.malartu.co/knowledge/",
 
@@ -36,6 +42,14 @@ export default Component.extend({
     }
   }),
 
+  didInsertElement() {
+    let accounts = this.user.accounts;
+    let selectedAccount = accounts.find(account => {
+      return account.id == this.user.clientId
+    })
+    this.set("selectedAccount", selectedAccount);
+  },
+
   actions: {
     closePopover(popover) {
       popover.close();
@@ -46,16 +60,44 @@ export default Component.extend({
     },
 
     logOut: function() {
-      this.get("user").removeSession();
+      this.user.removeSession();
     },
 
     navigateTo(url) {
       window.location.href = url;
     },
 
-    transitionToSettings() {
+    setAccountFilter: function(account, popover) {
+
+      let filter = "client_id=" + account.id;
+
+      this.set("selectedAccount", account)
+      this.user.setAccountFilter(filter);
+      popover.close()
+      if(window.location.pathname.includes('/dashboards/')){
+        this.router.transitionTo('dashboard');
+      }else if(this.url.pop == "goToClient") {
+        this.url.setParam("pop", "goToIntegrations");
+      }
+    },
+
+    transitionToManageUsers() {
+      // this.user.setAccountFilter(null);
+      this.router.transitionTo("team");
+    },
+
+    transitionToOrganizationSettings() {
+      // this.user.setAccountFilter(null);
+      this.router.transitionTo("settings");
+    },
+
+    transitionToUserSettings() {
       this.router.transitionTo("user.settings");
-    }
+    },
+
+    toggleAddClient() {
+      this.set("addingClient", !this.addingClient);
+    },
   },
 
   connect: function() {

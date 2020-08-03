@@ -1,14 +1,18 @@
 import Component from "@ember/component";
 import { inject as service } from "@ember/service";
 import { later } from "@ember/runloop";
-import { computed, set } from "@ember/object";
+import { computed } from "@ember/object";
 import { task } from "ember-concurrency";
 
 export default Component.extend({
   ajax: service(),
+
   router: service(),
+
   toast: service(),
+
   url: service(),
+
   user: service(),
 
   windowView: service(),
@@ -25,6 +29,7 @@ export default Component.extend({
   sideNavOpen: computed("sideNav", function() {
     return this.sideNav === "open" ? true : false;
   }),
+
   sideSubNavOpen: computed("windowView.sidebarSubNav", function() {
     return this.windowView.sidebarSubNav === "open" ? true : false;
   }),
@@ -36,9 +41,11 @@ export default Component.extend({
       })[0];
     }
   }),
+
   plans: computed(function() {
     return this.plansTask.perform();
   }),
+
   plansTask: task(function *() {
     return yield this.get("ajax").request("/i2/plans").then((r) => {
       return r.plans;
@@ -53,6 +60,7 @@ export default Component.extend({
       sideBar.keyBindings();
     }, 2000);
   },
+
   keyBindings: function() {
     var component = this;
     document.addEventListener('keydown', function(e) {
@@ -77,6 +85,7 @@ export default Component.extend({
       }
     });
   },
+
   filteredAccounts: computed("user.accounts.length", "searchValue", function() {
     let self = this;
     let all = [Object.assign({at: 0}, this.user.customer)];
@@ -93,10 +102,12 @@ export default Component.extend({
     }
     return all;
   }),
+
   actions: {
     filterWorkspaces(query) {
       this.set("searchValue", query)
     },
+
     setAccountFilter: function(filter) {
       this.set("searchWorkspaces", false);
       this.get("user").setAccountFilter(filter);
@@ -106,10 +117,13 @@ export default Component.extend({
         this.url.setParam("pop", "goToIntegrations");
       }
     },
+
     setPop: function(value) {
       this.url.setParam("pop", value);
     },
+
     stop: function() { },
+
     toggleMobileNav() {
       if (this.sideNavOpen) {
         this.windowView.close("sidebarNav");
@@ -117,9 +131,11 @@ export default Component.extend({
         this.windowView.open("sidebarNav");
       }
     },
+
     toggleAddClient() {
       this.set("addingClient", !this.addingClient);
     },
+
     updateTo() {
       let planId = this.advisorPlan.id;
       this.set("updateLoading", true);

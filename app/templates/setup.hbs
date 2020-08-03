@@ -10,11 +10,14 @@
 }}
   {{#modal.section}}
     <form>
-      <label for="orgName">Name your Organization:</label>
-      {{input type="text"  class="malartu-input full" value=name placeholder="Name" id="orgName"}}
+
+      <MalartuTextField 
+        @label="Name"
+        @value={{name}}
+        @onChange={{action (mut name)}}
+        @helpText="Your organization is where you manage your team, workspaces, and dashboards."
+      />
+
     </form>
-  {{/modal.section}}
-  {{#modal.section subdued=true}}
-    Your organization is where you manage your team, workspaces, and dashboards.
   {{/modal.section}}
 {{/malartu-modal}}

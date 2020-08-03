@@ -107,7 +107,9 @@
               {{/each}}
             {{else}}
               <div class="malartuColumn">
-                {{number-helper (get rowTotals row.id) type=row.numberType decimals=object.decimalPlaces}}
+                {{#if (not (eq row.numberType "percent"))}}
+                  {{number-helper (get rowTotals row.id) type=row.numberType decimals=object.decimalPlaces}}
+                {{/if}}
               </div>
             {{/if}}
           {{/if}}

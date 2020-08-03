@@ -1,6 +1,6 @@
 {
   "name": "malartu-frontend",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": true,
   "description": "Malartu frontened application",
   "license": "MIT",
@@ -62,6 +62,7 @@
     "ember-export-application-global": "^2.0.1",
     "ember-faker": "^1.5.0",
     "ember-fetch": "^7.0.0",
+    "ember-flatpickr": "^2.16.2",
     "ember-focus-trap": "^0.3.1",
     "ember-inflector": "^3.0.1",
     "ember-invoke-action": "^1.5.1",

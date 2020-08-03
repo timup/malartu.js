@@ -4,21 +4,6 @@ $elementHeaderHeight: 30px; // ie stackedBar
 $marginY: 5px;
 
 $link-color: #039be5 !default;
-a {
-  text-decoration: none !important;
-  // Gets rid of tap active state
-  -webkit-tap-highlight-color: transparent;
-  &.hover:hover{
-    background-color: rgba(222,222,222,0.5);
-  }
-  &.block { display: block; }
-}
-div.hover:hover{ background-color: rgba(222,222,222,0.2); }
-// Deprecating in preference of malartu-link
-//
-// a:link, a:visited {
-//   color: #039be5;
-// }
 
 $mdepth-1: 2px 2px 100px rgba(0, 0, 0, 0.07);
 $mdepth-2: 4px 4px 10px rgba(0, 0, 0, 0.08);
@@ -32,11 +17,11 @@ $zindex2: 100;
 $zindex1: 10; // use if need to make sure seen.
 
 // Navbar
-$topNavHeight: 45px;
+$topNavHeight: 48px;
 $rightSideNavWidth: 250px;
 $rightSideSheetWidth: 380px;
 $sidebarWidth: 55px;
-$subNavWidth: 180px;
+$subNavWidth: 200px;
 
 $background: rgba(255,255,255,0.2);
 

@@ -465,7 +465,19 @@ export default Controller.extend({
   updateSchedule(field) {
     let data = {};
     data[field] = this.schedule[field];
-    this.ajax
+
+    if (field === "pull_schedule") {
+      this.ajax
+        .post("/i2/pull_schedule/" + this.model.integration + this.filterParam(), data)
+        .then(
+          (response) => {
+            this.set(this.schedule, field, response.schedule[field]);
+            console.log(this.schedule);
+          },
+          () => {}
+        );
+    } else {
+      this.ajax
       .put("/i2/schedules/" + this.model.integration + this.filterParam(), data)
       .then(
         (response) => {
@@ -474,6 +486,7 @@ export default Controller.extend({
         },
         () => {}
       );
+    }
   },
 
   uploadFile(formData) {

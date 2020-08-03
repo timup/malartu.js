@@ -1,21 +1,12 @@
 .Malartu-NavBar {
-  background-color: color("white");
-  border-bottom: 1px solid $lightergray;
-  box-shadow: $mdepth-1;
+  background-color: color("ink", "light");
   display: flex;
   justify-content: space-between;
   height: $topNavHeight;
   position: fixed;
-  // padding: 15px 2%; // no padding so other elements don't have to deal with it
-  left: $sidebarWidth;
   top: 0px;
-  width: calc(100% - #{$sidebarWidth});
-  z-index: z-index(top-bar, $fixed-element-stacking-order);
-
-  &.sidebarSubNav-open {
-    left: $sidebarWidth + $subNavWidth;
-    width: calc(100% - #{$sidebarWidth} - #{$subNavWidth});
-  }
+  width: 100%;
+  z-index: z-index(nav, $fixed-element-stacking-order);
 
   @media #{$small-and-down} {
     &.sidebarNav-open,
@@ -34,7 +25,9 @@
 
     svg {
       width: 100px;
-      g path.colored { fill: $lightgray; }
+      g path.colored {
+        fill: $lightgray;
+      }
     }
 
     img {
@@ -50,11 +43,11 @@
     }
   }
 
-  .rightSide{
+  .rightSide {
     display: flex;
     align-items: center;
     float: right;
-    padding-right: spacing(extra-loose);
+    padding-right: spacing();
 
     @media #{$small-and-down} {
       padding-right: 0;
@@ -66,10 +59,13 @@
       }
     }
 
-
-    .ember-basic-dropdown-trigger[aria-expanded=true] {
+    .ember-basic-dropdown-trigger[aria-expanded="true"] {
       a {
-        background-color: rgba(222,222,222,0.5);
+        @include state(selected);
+
+        &:hover {
+          @include state(selected, hover);
+        }
       }
     }
 
@@ -105,12 +101,11 @@
           line-height: 12px;
           color: white;
           text-align: center;
-          z-index: z-index(nav, $fixed-element-stacking-order)
+          z-index: z-index(nav, $fixed-element-stacking-order);
         }
       }
 
       &.settings {
-        color: color("ink", "light");
         display: flex;
         width: auto;
 
@@ -137,7 +132,7 @@
 
   .Malartu-NavBar__Content {
     margin: 0 auto;
-    padding: 0 81px; 
+    padding: 0 81px;
     width: 100%;
 
     a.brand {
@@ -173,6 +168,56 @@
   width: 100%;
 }
 
+.Malartu-NavBar__Actions {
+  a {
+    color: color("white");
+  }
+}
+
+.Malartu-NavBar__WorkspacePopover {
+  height: 100%;
+  min-width: $subNavWidth;
+  // background-color: color(ink, lighter);
+  // border-right: border(dark);
+}
+
+.Malartu-NavBar__WorkspaceSelect {
+  color: color("white");
+  display: flex;
+  height: $topNavHeight;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: spacing();
+
+  .MalartuNavBar__WorkspaceAvatar {
+    padding-right: spacing();
+  }
+
+  &:hover {
+    @include state(hover);
+  }
+
+  &.Malartu-NavBar__WorkspaceSelect--focus {
+    @include state(selected);
+
+    &:hover {
+      @include state(selected, hover);
+    }
+  }
+}
+
+.Malartu-NavBar__WorkspaceName {
+  font-size: rem(16px);
+  font-weight: bold;
+  line-height: rem(24px);
+}
+
+.Malartu-NavBar__WorkspaceActivatorIcon {
+  margin-left: spacing(tight);
+  margin-right: spacing();
+}
+
+
 body.dragging-element .Malartu-NavBar {
   display: none;
 }
@@ -181,7 +226,8 @@ body.dragging-element .Malartu-NavBar {
   background-color: $lightergray;
   z-index: $zindex1;
   position: fixed;
-  top: 0px; right: 0px;
+  top: 0px;
+  right: 0px;
   height: 100%;
   width: $rightSideNavWidth;
   overflow-y: scroll;
@@ -202,7 +248,12 @@ body.dragging-element .Malartu-NavBar {
     margin: 10px 0px;
   }
 
-  .done { display: block; text-align: center; margin: 10px 10px; width: calc(100% - 20px); }
+  .done {
+    display: block;
+    text-align: center;
+    margin: 10px 10px;
+    width: calc(100% - 20px);
+  }
 
   .actions {
     margin: 10px 10px 150px 10px;
@@ -214,39 +265,49 @@ body.dragging-element .Malartu-NavBar {
       display: inline-block;
       margin: 5px 0px;
       text-align: center;
-      &.first { margin-right: 10px; }
+      &.first {
+        margin-right: 10px;
+      }
     }
   }
 
   .optionGroup {
     display: inline-block;
     margin: 0px 0px 0px 0px;
-    &.marginRight { margin: 0px 15px 0px 0px; }
-    &.marginRightLG { margin: 0px 40px 5px 0px; }
+    &.marginRight {
+      margin: 0px 15px 0px 0px;
+    }
+    &.marginRightLG {
+      margin: 0px 40px 5px 0px;
+    }
     a.option {
       vertical-align: top;
       display: inline-block;
       color: $gray;
       margin: 0px 2px;
       font-size: 14px;
-      &.small { font-size: 11px; }
+      &.small {
+        font-size: 11px;
+      }
     }
   }
 }
 
 .rightSideNavBackground {
   position: fixed;
-  top: 0px; left: 0px;
-  background-color: rgba(0,0,0,0.2);
+  top: 0px;
+  left: 0px;
+  background-color: rgba(0, 0, 0, 0.2);
   z-index: $zindex1;
-  width: 100%; height: 100%;
+  width: 100%;
+  height: 100%;
 }
 
 .Malartu-SideNav {
   min-height: 100vh;
   position: fixed;
   width: $sidebarWidth;
-  z-index: z-index(nav, $fixed-element-stacking-order);
+  z-index: z-index(nav-backdrop, $fixed-element-stacking-order);
 
   &.Malartu-SideSubNav--open {
     width: calc(#{$subNavWidth} + #{$sidebarWidth});
@@ -270,7 +331,8 @@ body.dragging-element .Malartu-NavBar {
     width: $sidebarWidth;
     min-height: 100vh;
     position: absolute;
-    left: 0; top: 0;
+    left: 0;
+    top: 0;
     background-color: $lightgray;
     overflow: visible;
     z-index: $zindex1;
@@ -285,38 +347,46 @@ body.dragging-element .Malartu-NavBar {
       text-align: center;
       color: white;
       border: 1px solid $lightergray;
-      // background-color: $background;
       border-radius: $borderRadius;
       box-shadow: $mdepth-4;
       position: relative;
       opacity: 0.5;
 
-      &.noOpacity { opacity: 1; }
+      &.noOpacity {
+        opacity: 1;
+      }
       &.active {
         opacity: 1;
         &:after {
-          content: '';
+          content: "";
           position: absolute;
-          top: -1px; right: 45px;
-          background-color: white;;
-          height: 42px; width: 5px;
+          top: -1px;
+          right: 45px;
+          background-color: white;
+          height: 42px;
+          width: 5px;
         }
       }
       img {
         border-radius: $borderRadius;
         position: absolute;
-        top: 0px; left: 0px;
+        top: 0px;
+        left: 0px;
         width: 100%;
         height: 100%;
       }
       &:hover {
         opacity: 1;
       }
-      .tip { top: 5px;}
+      .tip {
+        top: 5px;
+      }
 
       .Malartu-Icon {
         padding: 10px 0;
-        svg { fill: white; }
+        svg {
+          fill: white;
+        }
         font-size: 20px;
       }
     }
@@ -324,17 +394,19 @@ body.dragging-element .Malartu-NavBar {
       background-color: $green;
     }
     #addWorkspace {
-      svg { height: 20px; max-height: 40px; }
+      svg {
+        height: 20px;
+        max-height: 40px;
+      }
     }
   }
   .sidebarSubNav {
-    position: absolute;
-    left: $sidebarWidth;
-    top: 0px;
+    position: fixed;
+    top: $topNavHeight;
     height: 100%;
     width: $subNavWidth;
     background-color: $lightergray;
-    padding: 0px 0px 5px 0px;
+    padding: spacing(loose) 0px 5px 0px;
     overflow-y: auto;
 
     .group-nav {
@@ -347,10 +419,10 @@ body.dragging-element .Malartu-NavBar {
       margin-bottom: 1.5rem;
 
       .group-title {
-        color: color('ink', 'light');
+        color: color("ink", "light");
 
         &:hover {
-          color: color('ink');
+          color: color("ink");
         }
       }
 
@@ -363,7 +435,7 @@ body.dragging-element .Malartu-NavBar {
         overflow: auto;
 
         &.inset {
-          box-shadow: inset 0 -5px 30px -35px color('ink');
+          box-shadow: inset 0 -5px 30px -35px color("ink");
         }
 
         // Adds a persistent macos style scrollbar
@@ -383,7 +455,7 @@ body.dragging-element .Malartu-NavBar {
     h3 {
       white-space: nowrap;
       overflow-x: auto;
-      overflow-y: hidden;;
+      overflow-y: hidden;
       font-size: calc(#{$topNavHeight} - 30px);
       line-height: calc(#{$topNavHeight} - 30px);
       min-height: calc(#{$topNavHeight} - 30px);
@@ -437,7 +509,7 @@ body.dragging-element .Malartu-NavBar {
 
       svg.rotated {
         transform: rotate(180deg);
-        transition: transform easing() duration('fast');
+        transition: transform easing() duration("fast");
       }
     }
 
@@ -454,10 +526,14 @@ body.dragging-element .Malartu-NavBar {
         border-radius: $borderRadius;
         margin: 5px 10px;
         width: calc(50%);
-        &.long { width: 80%; }
+        &.long {
+          width: 80%;
+        }
         height: 10px;
         background-color: $lightgray;
-        &.mtop { margin-top: 55px; }
+        &.mtop {
+          margin-top: 55px;
+        }
       }
     }
   }
@@ -484,7 +560,6 @@ body.dragging-element .Malartu-NavBar {
       }
     }
   }
-
 }
 
 .media.accountIcon {
@@ -496,7 +571,6 @@ body.dragging-element .Malartu-NavBar {
   text-align: center;
   color: white;
   border: 1px solid $lightergray;
-  // background-color: $background;
   border-radius: $borderRadius;
   box-shadow: $mdepth-4;
   position: relative;
@@ -504,9 +578,9 @@ body.dragging-element .Malartu-NavBar {
   opacity: 0.8;
 
   img {
-    // border-radius: $borderRadius;
     position: absolute;
-    top: 0px; left: 0px;
+    top: 0px;
+    left: 0px;
     width: 100%;
     height: 100%;
   }

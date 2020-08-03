@@ -1,5 +1,5 @@
 {{#if user.loggedIn}}
-  <div class="sidebarNav" style="background-color: {{{user.theme.html.primary}}}">
+  {{!-- <div class="sidebarNav" style="background-color: {{{user.theme.html.primary}}}">
     {{#if user.customer.id}}
       <a href="#" class="accountIcon tooltip right {{if (eq user.filter null) "active"}}" {{action "setAccountFilter" null}} id="mainAccount">
         {{first-letter-helper user.customer.name}}
@@ -60,21 +60,19 @@
         </a>
       {{/if}}
     </div>
-  </div>
+  </div> --}}
 
   {{#if (eq windowView.sidebarSubNav "open")}}
-    {{sidebar/sub-nav section=subSection}}
+    {{sidebar/sub-nav section=subSection newCustomer=newCustomer}}
   {{/if}}
 
-    {{!-- <div class="Malartu-SideNav__MobileToggle {{if (eq sideNav "open") "open" "closed"}}" onclick={{action "toggleMobileNav"}}> --}}
-      {{malartu-button
-        plain=true
-        icon=(if (eq sideNav "open") "mobile-cancel_major_monotone" "mobile-hamburger_major_monotone")
-        class=(concat "Malartu-SideNav__MobileToggle " (if (eq sideNav "open") "open" "closed"))
-        onClick=(action "toggleMobileNav")
-      }}
-      {{!-- {{malartu-icon source="mobile-hamburger_major_monotone" color="white"}} --}}
-    {{!-- </div> --}}
+  {{malartu-button
+    plain=true
+    icon=(if (eq sideNav "open") "mobile-cancel_major_monotone" "mobile-hamburger_major_monotone")
+    class=(concat "Malartu-SideNav__MobileToggle " (if (eq sideNav "open") "open" "closed"))
+    onClick=(action "toggleMobileNav")
+  }}
+      
 
 {{else}}
   <div class="sidebarNav cartoon" style={{{if user.theme.html.primary (concat "background-color:" user.theme.html.primary)}}}>

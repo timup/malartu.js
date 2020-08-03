@@ -103,7 +103,7 @@ export default Component.extend({
    * @default null
    *
    * Currently supports:
-   * { onAction, text, accessibilityLabel }
+   * { onAction, text, accessibilityLabel, tabindex }
    */
   labelAction: null,
 

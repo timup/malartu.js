@@ -12,12 +12,19 @@ export default Service.extend({
   router: service(),
 
   token: null,
+
   secret: null,
+
   loggedIn: false,
+
   loaded: false,
+
   filter: null,
+
   clientId: null,
+
   notifications: 0,
+
   accounts: [],
 
   initializeFromCookie: function() {
@@ -85,6 +92,7 @@ export default Service.extend({
     if (config.APP.environment == "development") {
       console.log(resp);
     }
+
     this.set("account", resp.account);
     // Don't reset accounts unless needed
     if (

@@ -6,13 +6,21 @@ import { task } from 'ember-concurrency';
 
 export default Controller.extend({
   ajax: service(),
+
   router: service(),
+
   toast: service(),
+
   user: service(),
+
   name: "",
+
   step: 0,
+
   steps: ["name", "info", "clients", "goal"],
+
   clientCount: 5,
+  
   clientArray: computed("clientCount", function() {
     var array = [];
     for (var i = 0; i < this.clientCount; i++) {
@@ -21,27 +29,20 @@ export default Controller.extend({
 
     return array;
   }),
+
   existingCustomer: observer("user.account.id", function() {
     if(this.user.account.id && !this.override && this.router.currentRoute.name == "setup"){
       this.toast.toast({message: "You already have a customer setup."});
       this.router.transitionTo('dashboard');
     }
   }),
-  waitForUserTask: task(function *(response) {
-    this.set("override", true);
-    yield this.user.setUser();
-    if(response.customer.trial_end_at) {
-      this.router.transitionTo("/dashboard?pop=welcome");
-    }else{
-      this.router.transitionTo("/plan?nextRoute="+ encodeURIComponent("dashboard?pop=welcome"));
-    }
-    return true;
-  }),
+  
+  
   actions: {
     createCustomer() {
-      var data = {
-        plan: "Base",
-        customer: document.getElementById('orgName').value
+      let data = {
+        plan: "Advisor",
+        customer: this.name
       };
 
       this.get("ajax").post("/i2/customers", data).then((response) => {
@@ -51,8 +52,6 @@ export default Controller.extend({
         this.get("toast").toast({response: e});
       });
     },
-
-
 
 
     addMore: function() {
@@ -177,5 +176,17 @@ export default Controller.extend({
       }
       this.set("valid", valid);
     },
-  }
+  },
+
+  waitForUserTask: task(function *(response) {
+    this.set("override", true);
+    yield this.user.setUser();
+
+    // if(response.customer.trial_end_at) {
+      this.router.transitionTo("home", {queryParams: {newCustomer: true}});
+    // }else{
+    //   this.router.transitionTo("/plan?nextRoute="+ encodeURIComponent("/?pop=welcome"));
+    // }
+    return true;
+  }),
 });

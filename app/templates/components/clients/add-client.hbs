@@ -1,16 +1,18 @@
 {{#malartu-modal
   open=true
-  title="Add a workspace"
-  primaryAction=(hash text="Create" onAction=(action "createClient"))
-  secondaryActions=(array
-    (hash text="Close" onAction=(action "close"))
-  )
+  title="Add workspace"
+  primaryAction=(hash text="Add workspace" onAction=(action "createClient"))
   onClose=(action "close")
+  sectioned=true
+  footer=(component
+    "malartu-button"
+    text="Learn more"
+    plain=true
+    onClick=(action "goToHelpPage")
+  )
   as |modal|
 }}
-  {{#modal.section subdued=true}}
-    Workspaces are how teams organize data sources and boards
-  {{/modal.section}}
+    
   {{#if allowInviteToggle}}
     {{#modal.section}}
       {{malartu-checkbox
@@ -22,6 +24,7 @@
       <a href="https://help.malartu.co/knowledge/what-is-a-shared-data-connection" target="_blank">What is data sharing?</a>
     {{/modal.section}}
   {{/if}}
+
   {{#if inviting}}
     {{#modal.section subdued=true}}
       <b>Client Details</b>
@@ -46,13 +49,18 @@
       {{malartu-button text="Add more Clients" onClick=(action "addMoreClients")}}
     {{/modal.section}}
   {{else}}
-    {{#modal.section}}
-      <h4>Workspace Details</h4>
-      <input class="malartu-input" id="newClientName" placeholder="Client Name">
-      <!-- {{#if (gt trialDays 0)}}
-        Trial for <input type="number" class="malartu-input" id="trialDays" value="{{trialDays}}"> days
-      {{/if}} -->
-    {{/modal.section}}
+
+    <MalartuForm>
+      <MalartuFormLayout>
+        <MalartuTextField 
+          @label={{"Name"}}
+          @helpText={{"Workspaces are how teams organize data sources and boards."}}
+          @onChange={{action "handleWorkspaceNameChange"}}
+          @error={{workspaceNameError}}
+        />
+      </MalartuFormLayout>
+    </MalartuForm>
+
     {{#if showPaidWarning}}
       {{#modal.section subdued=true}}
         {{#malartu-banner
