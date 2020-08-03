@@ -6,7 +6,7 @@
   position: fixed;
   top: 0px;
   width: 100%;
-  z-index: z-index(nav, $fixed-element-stacking-order);
+  z-index: z-index(top-bar, $fixed-element-stacking-order);
 
   @media #{$small-and-down} {
     &.sidebarNav-open,
@@ -179,6 +179,10 @@
   min-width: $subNavWidth;
   // background-color: color(ink, lighter);
   // border-right: border(dark);
+
+  @media #{$small-and-down} {
+    margin-left: rem(44px);
+  }
 }
 
 .Malartu-NavBar__WorkspaceSelect {
@@ -218,14 +222,22 @@
 }
 
 .Malartu-NavBar__CalculatingProgressBar {
-  margin-left: spacing();
+  margin-left: spacing(loose);
   width: 320px;
+
+  @media #{$small-and-down} {
+    display: none;
+  }
 }
 
 .Malartu-NavBar__CalculatingCaption {
   @include text-style-caption;
   color: color("sky", "dark");
   font-weight: 600;
+
+  @media #{$small-and-down} {
+    display: none;
+  }
 }
 
 body.dragging-element .Malartu-NavBar {
@@ -316,12 +328,12 @@ body.dragging-element .Malartu-NavBar {
 .Malartu-SideNav {
   min-height: 100vh;
   position: fixed;
-  width: $sidebarWidth;
+  width: $subNavWidth;
   z-index: z-index(nav-backdrop, $fixed-element-stacking-order);
 
-  &.Malartu-SideSubNav--open {
-    width: calc(#{$subNavWidth} + #{$sidebarWidth});
-  }
+  // &.Malartu-SideSubNav--open {
+  //   width: $;
+  // }
 
   @media #{$small-and-down} {
     &.Malartu-SideNav--open {
@@ -554,19 +566,26 @@ body.dragging-element .Malartu-NavBar {
 
   @media #{$small-and-down} {
     .Malartu-SideNav__MobileToggle {
+      // background-color: rgba($color: color(sky), $alpha: 0.7);
       display: flex;
       margin: spacing(extra-tight);
-      position: absolute;
-      right: -8px;
+      position: fixed;
+      right: -44px;
+      // top: 44px;
       z-index: z-index(nav, $fixed-element-stacking-order);
 
-      &.closed {
-        transform: translateX(36px);
+      &.open {
+        transform: translateX(-200px);
         transition: transform duration() easing();
       }
 
-      &.open {
-        right: 0px;
+      &.closed {
+        transform: translateX(0px);
+        transition: transform duration() easing();
+      }
+
+      &:hover {
+        @include state(hover);
       }
     }
   }
