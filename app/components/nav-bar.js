@@ -16,8 +16,12 @@ export default Component.extend({
   addingClient: false,
 
   darkBackground: true,
+  
+  dataCalculating: false,
 
   helpCenterUrl: "https://help.malartu.co/knowledge/",
+
+  loadingInProgress: false,
 
   public: false,
 
@@ -29,6 +33,10 @@ export default Component.extend({
     Mousetrap.bind("shift+s", function() {
       self.set("showShortcuts", !self.showShortcuts);
     });
+  }),
+
+  calculatingProgress: computed(function() {
+    return 45;
   }),
 
   userDisplayName: computed("user.user.{firstName,lastName,email}", function() {

@@ -217,6 +217,16 @@
   margin-right: spacing();
 }
 
+.Malartu-NavBar__CalculatingProgressBar {
+  margin-left: spacing();
+  width: 320px;
+}
+
+.Malartu-NavBar__CalculatingCaption {
+  @include text-style-caption;
+  color: color("sky", "dark");
+  font-weight: 600;
+}
 
 body.dragging-element .Malartu-NavBar {
   display: none;
