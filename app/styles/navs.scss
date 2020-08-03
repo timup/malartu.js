@@ -424,7 +424,7 @@ body.dragging-element .Malartu-NavBar {
   }
   .sidebarSubNav {
     position: fixed;
-    top: $topNavHeight;
+    top: $topNavHeight + 1px;
     height: 100%;
     width: $subNavWidth;
     background-color: $lightergray;
