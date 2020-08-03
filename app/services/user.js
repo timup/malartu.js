@@ -43,7 +43,10 @@ export default Service.extend({
     this.setKeys(atob(user.token), atob(user.secret));
     this.set("customer_id", user.email);
     this.set("customer_id", user.customer_id);
-    this.setUser();
+    this.setUser().then(() => {
+
+      this.setAccountFilter("client_id=" + this.accounts.firstObject.id)
+    });
   },
 
   setUser: function() {

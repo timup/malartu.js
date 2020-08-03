@@ -86,7 +86,7 @@
     {{!-- {{/if}} --}}
 
     {{#if (not user.account.client)}}
-      {{#layout.section fullWidth=true}}
+      {{!-- {{#layout.section fullWidth=true}}
         {{#malartu-card
           title=(concat "Current Plan: " model.plan.name)
           sectioned=false
@@ -137,7 +137,7 @@
             </small>
           {{/card.section}}
         {{/malartu-card}}
-      {{/layout.section}}
+      {{/layout.section}} --}}
     {{/if}}
 
     {{#layout.section fullWidth=true}}

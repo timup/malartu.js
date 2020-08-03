@@ -37,7 +37,6 @@ export default Controller.extend({
     }
   }),
   
-  
   actions: {
     createCustomer() {
       let data = {
@@ -53,10 +52,10 @@ export default Controller.extend({
       });
     },
 
-
     addMore: function() {
       this.set("clientCount", this.clientCount + 5);
     },
+
     next: function() {
       var valid = true;
       var nextStep = this.step + 1;
@@ -140,6 +139,7 @@ export default Controller.extend({
         this.get('toast').toast({message: message});
       }
     },
+    
     valid: function() {
       var valid = true;
       if(this.step == 0) {

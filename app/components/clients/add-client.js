@@ -133,7 +133,7 @@ export default Component.extend({
 
               let queryParams;
 
-              if (this.clients.length === 1) {
+              if (this.user.accounts.length === 1) {
                 queryParams = { pop: "welcome", newCustomer: null };
               }
 
