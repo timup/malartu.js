@@ -4,7 +4,7 @@
     fullWidth=true
   }}
     {{#malartu-layout as |layout|}}
-      {{#if user.account.client}}
+      {{!-- {{#if user.account.client}}
         {{malartu-empty-state
           heading="Invite new users to this workspace from your admin organization"
           image="/assets/images/empty-state/invite.svg"
@@ -14,7 +14,7 @@
             onAction=(action "clearAccountFilter")
           )
         }}
-      {{else}}
+      {{else}} --}}
         {{#layout.section fullWidth=true}}
           {{#malartu-card title="Add User Information" as |card|}}
             {{#card.section}}
@@ -28,11 +28,11 @@
           {{#malartu-card title="Select organization access" as |card|}}
             {{#card.section}}
               <ul class="Malartu-OptionList__Options"  aria-multiselectable="">
-                <li aria-selected="" class="Malartu-OptionList-Option ember-view" {{action "add" (if user.account.client "Client" "Customer") user.account.id}}>
+                <li aria-selected="" class="Malartu-OptionList-Option ember-view" {{action "add" "Customer" user.customer.id}}>
                   <label for="16" class="Malartu-OptionList-Option__Label">
                     <div class="Malartu-OptionList-Option__Checkbox">
                       <div  class="Malartu-OptionList-Checkbox Malartu-OptionList-Checkbox--active ember-view">
-                        <input class="Malartu-OptionList-Checkbox__Input" type="checkbox" checked={{array-contains permissionString (concat (if user.account.client "Client" "Customer") user.account.id)}}>
+                        <input class="Malartu-OptionList-Checkbox__Input" type="checkbox" checked={{array-contains permissionString (concat "Customer" user.customer.id)}}>
                         <div class="Malartu-OptionList-Checkbox__Backdrop"></div>
                         <div class="Malartu-OptionList-Checkbox__Icon">
                           <span  class="Malartu-Icon ember-view">
@@ -42,9 +42,9 @@
                       </div>
                     </div>
 
-                    {{user.account.name}}
+                    {{user.customer.name}}
 
-                    {{#if (array-contains permissionString (concat (if user.account.client "Client" "Customer") user.account.id))}}
+                    {{#if (array-contains permissionString (concat "Customer" user.customer.id))}}
                       <select class="malartu-input Malartu-OptionList-Select" id="customerLevel" {{action "prevent" bubbles=false}}>
                         <option value="read">Read</option>
                         <option value="write">Write</option>
@@ -61,7 +61,7 @@
 
         {{! Organization Dashboards }}
         {{#layout.section oneHalf=true}}
-          {{#malartu-card title=(concat "Select " user.account.name " dashboard access") as |card|}}
+          {{#malartu-card title=(concat "Select " user.customer.name " dashboard access") as |card|}}
             {{#card.section}}
               {{#each dashboards.owned as |dashboard|}}
                 <ul class="Malartu-OptionList__Options"  aria-multiselectable="">
@@ -97,7 +97,7 @@
         {{/layout.section}}
 
         {{! Only show the other account when given access to the top account }}
-        {{#if (and (not user.account.client) (gt user.accounts.length 0) (array-contains permissionString (concat "Customer" user.account.id)))}}
+        {{!-- {{#if (and (not user.account.client) (gt user.accounts.length 0) (array-contains permissionString (concat "Customer" user.account.id)))}} --}}
           {{#layout.section fullWidth=true}}
             {{#malartu-card title="Select workspace access" as |card|}}
               {{#card.section}}
@@ -133,7 +133,7 @@
               {{/card.section}}
             {{/malartu-card}}
           {{/layout.section}}
-        {{/if}}
+        {{!-- {{/if}} --}}
 
         {{#each user.accounts as |account|}}
           {{#if (and (array-contains permissionString (concat "Client" account.id)) (filter-helper dashboards.dashboards field="filter" value=(concat "client_id=" account.id)))}}
@@ -180,7 +180,7 @@
             {{malartu-button onClick=(action "invite") disabled=(eq permissions.length 0) text="Send Invite" primary=true}}
           </div>
         {{/layout.section}}
-      {{/if}}
+      {{!-- {{/if}} --}}
     {{/malartu-layout}}
 
     {{#malartu-footer-help}}

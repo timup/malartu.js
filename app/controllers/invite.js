@@ -4,15 +4,21 @@ import { computed } from '@ember/object';
 
 export default Controller.extend({
   ajax: service(),
+
   dashboards: service(),
+
   user: service(),
+
   toast: service(),
+
   permissions: [],
+
   permissionString: computed("permissions.length", function() {
     return this.get("permissions").map(function(p) {
       return p.object+p.id;
     });
   }),
+
   actions: {
     add: function(object, id) {
       var contains = this.get("permissions").map(function(p) {
@@ -31,6 +37,7 @@ export default Controller.extend({
         this.get("permissions").pushObject({id: id, object: object});
       }
     },
+
     invite: function() {
       var email = document.getElementById("email").value;
       if(email && email.length > 1 && this.validateEmail(email)){
@@ -61,14 +68,17 @@ export default Controller.extend({
         this.get('toast').toast({message: "Email must be valid"});
       }
     },
+
     clearAccountFilter: function() {
       this.user.setAccountFilter(null);
     },
+
     // Prevent Propagation
     prevent: function() { },
   },
+
   validateEmail: function(email) {
     var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
     return re.test(String(email).toLowerCase());
-}
+  }
 });

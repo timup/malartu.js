@@ -164,17 +164,17 @@ export default Controller.extend({
     },
 
     goToInvites: function() {
-      if(this.user.account.client) {
-        if(this.showAccountInvite){
-          this.user.setAccountFilter(null);
-          this.router.transitionTo("invite");
-          this.set("showAccountInvite", false);
-        }else{
-          this.set("showAccountInvite", true);
-        }
-      }else{
+      // if(this.user.account.client) {
+      //   if(this.showAccountInvite){
+      //     this.user.setAccountFilter(null);
+      //     this.router.transitionTo("invite");
+      //     this.set("showAccountInvite", false);
+      //   }else{
+      //     this.set("showAccountInvite", true);
+      //   }
+      // }else{
         this.router.transitionTo("invite");
-      }
+      // }
     },
 
     setClientPermission: function(email, client, view) {
