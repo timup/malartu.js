@@ -17,7 +17,7 @@ export default Component.extend({
 
   darkBackground: true,
   
-  dataCalculating: true,
+  dataCalculating: false,
 
   helpCenterUrl: "https://help.malartu.co/knowledge/",
 

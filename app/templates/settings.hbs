@@ -85,8 +85,8 @@
       {{/layout.section}}
     {{!-- {{/if}} --}}
 
-    {{#if (not user.account.client)}}
-      {{!-- {{#layout.section fullWidth=true}}
+    {{!-- {{#if (not user.account.client)}} --}}
+      {{#layout.section fullWidth=true}}
         {{#malartu-card
           title=(concat "Current Plan: " model.plan.name)
           sectioned=false
@@ -137,8 +137,8 @@
             </small>
           {{/card.section}}
         {{/malartu-card}}
-      {{/layout.section}} --}}
-    {{/if}}
+      {{/layout.section}}
+    {{!-- {{/if}} --}}
 
     {{#layout.section fullWidth=true}}
       {{#malartu-card title="Stats" as |card|}}
