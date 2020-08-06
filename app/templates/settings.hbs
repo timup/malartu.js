@@ -149,22 +149,10 @@
     {{!-- {{/if}} --}}
 
     <layout.section>
-      {{!-- <MalartuCard
-        @sectioned={{true}}
-        @title={{"Workspaces"}}
-      > --}}
-        {{!-- {{command-center
-                      clients=clients.value
-                      plans=plans.value
-                      openClientID=clientID
-                    }} --}}
-
-        <CommandCenter 
-          @clients={{clients.value}} 
-          @plans={{plans.value}}
-          @openClientID={{null}}
-        />
-      {{!-- </MalartuCard> --}}
+      <CommandCenter 
+        @clients={{clients.value}} 
+        @plans={{plans.value}}
+      />
     </layout.section>
     
   {{/malartu-layout}}
