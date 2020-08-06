@@ -98,10 +98,13 @@
                   fullWidth=true
                 }}
                   {{#if clients.isFinished}}
+
                     {{command-center
                       clients=clients.value
                       plans=plans.value
-                      openClientID=clientID}}
+                      openClientID=clientID
+                    }}
+
                   {{/if}}
                 {{/layout.section}}
               {{/if}}

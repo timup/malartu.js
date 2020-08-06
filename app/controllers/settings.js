@@ -77,11 +77,38 @@ export default Controller.extend({
     }
   },
 
+  clients: computed(function() {
+    return this.clientsTask.perform();
+  }),
+
+  clientsTask: task(function *() {
+    this.ajax.set("filter", null)
+    return yield this.ajax.request("/i2/clients").then((response) => {
+      return response.clients;
+    }, ()=> {
+      return [];
+    });
+  }),
+
+  plans: computed("user.account.id", function() {
+    return this.plansTask.perform();
+  }),
+
+  plansTask: task(function *() {
+    this.ajax.set("filter", null)
+    return yield this.get("ajax").request("/i2/client/plans").then((response) => {
+      return response.plans;
+    }, ()=> {
+      return [];
+    });
+  }),
+
   themes: computed(function() {
     return this.themesTask.perform();
   }),
   
   themesTask: task(function*() {
+    this.ajax.set("filter", null)
     let themes = yield this.get("ajax").request("/i2/themes").then((r) => {
       return r.themes;
     }, ()=> {
