@@ -20,6 +20,14 @@
       {{/if}}
 
       {{#layout.section fullWidth=true}}
+        {{#malartu-card title="Stats" as |card|}}
+          {{#card.section}}
+            {{settings/stat-view}}
+          {{/card.section}}
+        {{/malartu-card}}
+      {{/layout.section}}
+
+      {{#layout.section fullWidth=true}}
         {{#malartu-card title="Settings" as |card|}}
           {{#card.section}}
             <div class="userSettings">
@@ -140,32 +148,33 @@
       {{/layout.section}}
     {{!-- {{/if}} --}}
 
-    {{#layout.section fullWidth=true}}
-      {{#malartu-card title="Stats" as |card|}}
-        {{#card.section}}
-          {{settings/stat-view}}
-        {{/card.section}}
-      {{/malartu-card}}
-    {{/layout.section}}
+    <layout.section>
+      <CommandCenter 
+        @clients={{clients.value}} 
+        @plans={{plans.value}}
+      />
+    </layout.section>
+    
   {{/malartu-layout}}
 
-  {{#malartu-modal
-    sectioned=false
-    title="Update Billing"
-    onClose=(action "toggleBilling")
-    open=showBilling
-    as |modal|
-  }}
-    {{#modal.section
-      subdued=true
-    }}
-      {{stripe-checkout
-        checkoutCall="Save"
-        completedCheckout=(action "toggleBilling")
-      }}
-    {{/modal.section}}
-  {{/malartu-modal}}
 {{/malartu-page}}
+
+{{#malartu-modal
+  sectioned=false
+  title="Update Billing"
+  onClose=(action "toggleBilling")
+  open=showBilling
+  as |modal|
+}}
+  {{#modal.section
+    subdued=true
+  }}
+    {{stripe-checkout
+      checkoutCall="Save"
+      completedCheckout=(action "toggleBilling")
+    }}
+  {{/modal.section}}
+{{/malartu-modal}}
 
 {{#malartu-modal
   sectioned=false
