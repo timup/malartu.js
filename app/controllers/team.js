@@ -46,13 +46,13 @@ export default Controller.extend({
 
   permissionsTask: task(function*() {
     this.store.unloadAll("permission")
-    if(this.user.account && this.user.account.client){
-      let permissions = yield this.store.findAll("permission", { adapterOptions: { prefix: `/clients/${this.user.account.id}/` } });
-      return permissions;
-    }else{
+    // if(this.user.account && this.user.account.client){
+    //   let permissions = yield this.store.findAll("permission", { adapterOptions: { prefix: `/clients/${this.user.account.id}/` } });
+    //   return permissions;
+    // }else{
       let permissions = yield this.store.findAll("permission", { adapterOptions: { prefix: '/customer/' } });
       return permissions;
-    }
+    // }
   }).cancelOn("deactivate"),
 
   filteredPermissions: computed(
