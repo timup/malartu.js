@@ -7,9 +7,9 @@ export default ApplicationAdapter.extend(UrlTemplates, {
   findAllUrlTemplate: "{+host}/invites{?client_id}",
 
   // eslint-disable-next-line ember/avoid-leaking-state-in-ember-objects
-  urlSegments: {
-    client_id: function() {
-      return this.user.clientId;
-    }
-  }
+  // urlSegments: {
+  //   client_id: function() {
+  //     return this.user.clientId;
+  //   }
+  // }
 });

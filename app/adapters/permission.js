@@ -17,9 +17,9 @@ export default ApplicationAdapter.extend(UrlTemplates, {
         return query.dashboardSid;
       }
     },
-    client_id: function() {
-      return this.get("user.clientId");
-    }
+    // client_id: function() {
+    //   return this.get("user.clientId");
+    // }
   },
 
   // existing implementation without UrlTemplates to support
