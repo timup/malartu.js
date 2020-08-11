@@ -315,9 +315,9 @@
   .myshopify.com
 </MalartuModal>
 
-{{!-- Activation modal --}}
-<MalartuModal
-  @open={{activating}}
+{{!-- Activation price modal --}}
+{{!-- <MalartuModal
+  @open={{false}}
   @title={{concat "Activate " schedule.name}}
   @sectioned=true
   @onClose={{action "activateIntegration"}}
@@ -328,7 +328,7 @@
   }}
 >
   Activating {{schedule.name}} will add <b>${{schedule.units}}</b> to your monthly cost.
-</MalartuModal>
+</MalartuModal> --}}
 
 {{!-- Deactivation modal --}}
 <MalartuModal

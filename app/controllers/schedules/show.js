@@ -203,6 +203,8 @@ export default Controller.extend({
       } else {
         this.set("activating", !this.activating);
       }
+
+      this.send("getAuthInfoOrReload")
     },
 
     // Used to verify the Information (if applicable) needed before Authentication
