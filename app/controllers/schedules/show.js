@@ -8,7 +8,11 @@ import moment from "moment";
 export default Controller.extend({
   ajax: service(),
 
+  router: service(),
+
   toast: service(),
+
+  url: service(),
 
   user: service(),
 
@@ -67,6 +71,15 @@ export default Controller.extend({
         return "Frozen Members, Lost Members, MemberList, New Members, Referrals, and Settlement Summary";
     }
     return "";
+  }),
+
+  accountsSchedule: computed("schedule.integration", function() {
+    return (
+      this.schedule &&
+      ["facebook_ads", "freshbooks", "google_analytics", "instagram"].includes(
+        this.schedule.integration
+      )
+    );
   }),
 
   accountOptions: computed("accounts", function () {
@@ -321,6 +334,12 @@ export default Controller.extend({
       }
     },
 
+    goToTemplates: function() {
+      this.router.transitionTo("templates", {
+        queryParams: { query: this.schedule.name }
+      });
+    },
+
     handleFileDrop(files, acceptedFiles, rejectedFiles) {
       this.set("rejectedFiles", rejectedFiles);
       this.set("showErrors", rejectedFiles.length > 0);
@@ -393,6 +412,10 @@ export default Controller.extend({
       this.set("selectedManualPullDates", null);
       this.set("manualRepullFrom", null);
       this.set("manualRepullTo", null);
+    },
+
+    removeParam: function(key) {
+      this.url.removeParam(key);
     },
 
     selectUploadDate(selectedDate) {

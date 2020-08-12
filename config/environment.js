@@ -49,7 +49,7 @@ module.exports = function(environment) {
     ENV.APP.leaf = "http://localhost:3000";
     ENV.APP.websockets = "ws://localhost:4000";
 
-    ENV.APP.stripe_key = "pk_test_xcPJjgDhAsOSc0dUDRT2XIax";
+    ENV.APP.stripe_key = "pk_test_X2eRqKhxYMiPDxykfK14Fp9G";
   }
 
   if (environment === 'test') {

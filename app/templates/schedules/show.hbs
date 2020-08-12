@@ -234,7 +234,6 @@
     <MalartuForm>
       <MalartuFormLayout>
         
-
         <MalartuLabel @text="Date range" />
           <MalartuDatePicker
             @disableDatesAfter={{today}}
@@ -343,3 +342,74 @@
 >
   Are you sure that you want to deactivate {{schedule.name}}?
 </MalartuModal>
+
+<MalartuModal
+  @title={{"Success! Now pick a template"}}
+  @open={{and (eq url.pop "templates") (or (not accountsSchedule) scheudle.extras.account.id)}}
+  @onClose={{action "removeParam" "pop"}}
+  @primaryAction={{hash 
+    text="Go to template library" 
+    onAction=(action "goToTemplates")
+  }}
+  as |modal|
+>
+  <modal.section>
+    <MalartuTextContainer>
+      Build your first board using a {{schedule.name}} template.
+    </MalartuTextContainer>
+
+    <br />
+    <MalartuList
+      @type={{"icon"}}
+    >
+      <MalartuList::IconItem
+        @text={{"Connect this data source"}}
+        @icon={{"circle-tick-outline_minor"}}
+        @color={{"green"}} 
+      />
+      <MalartuList::IconItem
+        @text={{"Authenticate from the data source page"}}
+        @icon={{"circle-tick-outline_minor"}}
+        @color={{"green"}} 
+      />
+      <MalartuList::IconItem
+        @text={{"Choose a template to start with"}}
+        @icon={{"circle-tick-outline_minor"}}
+        @color={{"yellow"}} 
+      />
+    </MalartuList>
+    
+  </modal.section>
+</MalartuModal>
+
+
+
+
+
+{{!-- {{#malartu-modal
+  title="Success! Now pick a template"
+  open=(and
+    (eq url.pop "templates")
+    (or (not accountsSchedule) schedule.extras.account.id)
+  )
+  onClose=(action "removeParam" "pop")
+  primaryAction=(hash
+    text="Go to template library"
+    onAction=(action "goToTemplates")
+  )
+  as |modal|
+}}
+  {{#modal.section}}
+    {{#malartu-text-container}}
+      Build your first board using a {{schedule.name}} template
+    {{/malartu-text-container}}
+  {{/modal.section}}
+
+  {{#modal.section subdued=true}}
+    {{#malartu-list type="icon" as |list|}}
+      {{malartu-list/icon-item text="Connect this data source" icon="circle-tick-outline_minor" color="green"}}
+      {{malartu-list/icon-item text="Authenticate from the data source page" icon="circle-tick-outline_minor" color="green"}}
+      {{malartu-list/icon-item text="Choose a template to start with" icon="circle-minus-outline_minor" color="yellow"}}
+    {{/malartu-list}}
+  {{/modal.section}}
+{{/malartu-modal}} --}}
