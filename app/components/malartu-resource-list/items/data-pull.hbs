@@ -1,33 +1,34 @@
-{{#malartu-resource-list/item
-  accessibilityLabel=accessibilityLabel
-  itemId=item.id
-  shortcutActions=(array
+<MalartuResourceList::Item
+  @accessibilityLabel={{accessibilityLabel}}
+  @itemId={{item.id}}
+  @shortcutActions={{array
     (hash
       text="Re-pull data"
       onAction=(action "handleRepull" item.date item.timeframe)
     )
-  )
-}}
-<MalartuStack @alignment=center @spacing=extraLoose as |stack|>
-  <stack.item>
-    <MalartuTextContainer @spacing=tight>
-      <MalartuTextStyle @text={{formattedDate}} @variation=strong />
+  }}
+>
+  <MalartuStack @alignment=center @spacing=extraLoose as |stack|>
+    <stack.item>
+      <MalartuTextContainer @spacing=tight>
+        <MalartuTextStyle @text={{formattedDate}} @variation=strong />
 
-      <MalartuCaption>
-        <MalartuTextStyle @variation=subdued @text={{formattedMessage}} />
-      </MalartuCaption>
-    </MalartuTextContainer>
-  </stack.item>
+        <MalartuCaption>
+          <MalartuTextStyle @variation=subdued @text={{formattedMessage}} />
+        </MalartuCaption>
+      </MalartuTextContainer>
+    </stack.item>
 
-  <MalartuBadge @status={{badgeStatus}} @text={{item.status}} />
+    <MalartuBadge 
+      @status={{if badgeStatus badgeStatus "new"}} 
+      @text={{if item.status item.status "initialized"}} 
+    />
 
-  <stack.item>
+    <stack.item></stack.item>
 
-  </stack.item>
+    <MalartuSubheading>
+      Metrics: {{metricCount}}
+    </MalartuSubheading>
 
-  <MalartuSubheading>
-    Metrics: {{metricCount}}
-  </MalartuSubheading>
-
-</MalartuStack>
-{{/malartu-resource-list/item}}
+  </MalartuStack>
+</MalartuResourceList::Item>
