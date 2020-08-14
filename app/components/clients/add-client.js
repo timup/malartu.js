@@ -13,11 +13,13 @@ export default Component.extend({
 
   toast: service(),
 
-  inviting: false,
-
   allowFree: false,
 
   allowInviteToggle: false,
+
+  inviting: false,
+
+  loading: false,
 
   showErrors: false,
 
@@ -104,6 +106,7 @@ export default Component.extend({
         if (data.trial > this.get("trialDays")) {
           this.toast.toast({ message: "Trial exceeds the limit" });
         } else {
+          this.set("loading", true);
           this.get("ajax")
             .post("/i2/clients", data)
             .then(
@@ -122,6 +125,7 @@ export default Component.extend({
         data = {
           name: this.workspaceName,
         };
+        this.set("loading", true);
         this.get("ajax")
           .post("/i2/clients", data)
           .then(

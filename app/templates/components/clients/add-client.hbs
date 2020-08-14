@@ -1,7 +1,11 @@
 {{#malartu-modal
   open=true
   title="Add workspace"
-  primaryAction=(hash text="Add workspace" onAction=(action "createClient"))
+  primaryAction=(hash 
+    text="Add workspace" 
+    onAction=(action "createClient")
+    loading=loading
+  )
   onClose=(action "close")
   sectioned=true
   footer=(component

@@ -13,6 +13,8 @@ export default Controller.extend({
 
   user: service(),
 
+  loading: false,
+
   name: "",
 
   step: 0,
@@ -40,9 +42,11 @@ export default Controller.extend({
   actions: {
     createCustomer() {
       let data = {
-        plan: "Advisor",
+        plan: "Essential",
         customer: this.name
       };
+
+      this.set("loading", true);
 
       this.get("ajax").post("/i2/customers", data).then((response) => {
         this.waitForUserTask.perform(response);
