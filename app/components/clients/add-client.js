@@ -46,6 +46,9 @@ export default Component.extend({
 
   trialDays: computed("plans", "planID", function () {
     if (this.get("plans") && this.get("plans").length > 0) {
+
+      debugger;
+
       var id;
       if (this.get("planID")) {
         id = this.get("planID");

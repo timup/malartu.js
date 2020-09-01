@@ -1,8 +1,10 @@
 {{#malartu-page
   title="Settings"
-  fullWidth=true
+  fullWidth=false
 }}
-  {{#malartu-layout as |layout|}}
+  {{#malartu-layout 
+    as |layout|
+  }}
     {{!-- {{#if (eq user.filter null)}} --}}
       {{! Customer Trial Ending}}
       {{#if (and user.account.trial.on_trial (not user.account.client))}}
@@ -166,9 +168,7 @@
   open=showBilling
   as |modal|
 }}
-  {{#modal.section
-    subdued=true
-  }}
+  {{#modal.section}}
     {{stripe-checkout
       checkoutCall="Save"
       completedCheckout=(action "toggleBilling")
