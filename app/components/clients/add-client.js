@@ -150,6 +150,7 @@ export default Component.extend({
       } else {
         data = {
           name: this.workspaceName,
+          requires_upgrade: this.requiresUpgrade
         };
         this.set("loading", true);
         this.get("ajax")
