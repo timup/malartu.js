@@ -16,14 +16,11 @@
       {{/if}}
       <br>
       <!-- Active Customer -->
-      &nbsp; &nbsp; &nbsp; Active: {{#if (not model.customer.stripe_id)}}
+      &nbsp; &nbsp; &nbsp; Active:
         <select class="malartu-input" id="planID" onchange={{action "setCustomerActive" value="target.value"}}>
           <option value="true" selected={{model.customer.active}}>True</option>
           <option value="false" selected={{not model.customer.active}}>False</option>
         </select>
-      {{else}}
-        {{model.customer.active}}
-      {{/if}}
       <br>
       &nbsp; &nbsp; &nbsp; Client: {{model.customer.plan.client}}<br>
       &nbsp; &nbsp; &nbsp; Consolidate: {{model.customer.plan.consolidate}}
