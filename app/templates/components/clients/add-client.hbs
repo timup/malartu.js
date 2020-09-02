@@ -1,10 +1,17 @@
 {{#malartu-modal
   open=true
   title="Add workspace"
-  primaryAction=(hash 
-    text="Add workspace" 
-    onAction=(action "createClient")
-    loading=loading
+  primaryAction=(if (and requiresUpgrade (not confirmingUpgrade)) 
+    (hash 
+      text="Add workspace" 
+      onAction=(action "handleUpgradeWarning")
+      loading=loading
+    )
+    (hash 
+      text=(if (and requiresUpgrade (not confirmingUpgrade)) "Add workspace" "Confirm upgrade")
+      onAction=(action "createClient")
+      loading=loading
+    )
   )
   onClose=(action "close")
   sectioned=true
@@ -64,6 +71,24 @@
         />
       </MalartuFormLayout>
     </MalartuForm>
+
+    <MalartuCollapsible
+      @open={{showUpgradeWarning}}
+    >
+      <br />
+      <MalartuBanner
+        @status={{"warning"}}
+        @title={{"Plan upgrade required"}}
+        @action={{hash
+          text="View plans & pricing"
+          onAction=(action "openPricingPage")
+        }}
+      >
+        You are currently on the <strong>{{planName}}</strong> plan.  
+        Adding another workspace will upgrade your plan to <strong>Advisor</strong>. 
+        Please confirm this upgrade.
+      </MalartuBanner>
+    </MalartuCollapsible>
 
     {{#if showPaidWarning}}
       {{#modal.section subdued=true}}

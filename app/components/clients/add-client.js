@@ -17,6 +17,8 @@ export default Component.extend({
 
   allowInviteToggle: false,
 
+  confirmingUpgrade: false,
+
   inviting: false,
 
   loading: false,
@@ -44,11 +46,28 @@ export default Component.extend({
     return false;
   }),
 
+  planName: computed(function () {
+    return this.user.customer.plan.name;
+  }),
+
+  requiresUpgrade: computed("planName", "workspaceCount", function () {
+    if (this.planName === "Essential" && this.workspaceCount === 1) {
+      return true;
+    }
+
+    return false;
+  }),
+
+  showUpgradeWarning: computed(
+    "requiresUpgrade",
+    "confirmingUpgrade",
+    function () {
+      return this.requiresUpgrade && this.confirmingUpgrade;
+    }
+  ),
+
   trialDays: computed("plans", "planID", function () {
     if (this.get("plans") && this.get("plans").length > 0) {
-
-      debugger;
-
       var id;
       if (this.get("planID")) {
         id = this.get("planID");
@@ -62,6 +81,10 @@ export default Component.extend({
     } else {
       return 0;
     }
+  }),
+
+  workspaceCount: computed(function() {
+    return this.user.accounts.length;
   }),
 
   actions: {
@@ -127,6 +150,7 @@ export default Component.extend({
       } else {
         data = {
           name: this.workspaceName,
+          requires_upgrade: this.requiresUpgrade
         };
         this.set("loading", true);
         this.get("ajax")
@@ -168,11 +192,6 @@ export default Component.extend({
       );
     },
 
-    handleWorkspaceNameChange(value) {
-      this.set("workspaceName", value);
-      this.send("handleFieldValidations");
-    },
-
     handleFieldValidations() {
       if (!this.workspaceName) {
         this.set("workspaceNameError", "Workspace name is required.");
@@ -180,6 +199,22 @@ export default Component.extend({
         this.set("workspaceNameError", null);
       }
     },
+
+    handleUpgradeWarning() {
+      this.set("confirmingUpgrade", true);
+    },
+
+    handleWorkspaceNameChange(value) {
+      this.set("workspaceName", value);
+      this.send("handleFieldValidations");
+    },
+
+    openPricingPage() {
+      window.open(
+        "https://malartu.co/pricing",
+        "_blank"
+      );
+    }
   },
 
   inviteAndCreate(client, invite, data, i) {
