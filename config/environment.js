@@ -35,21 +35,11 @@ module.exports = function(environment) {
   ENV.APP.environment = deployTarget || "development";
 
   if (environment === 'development') {
-    // ENV.APP.LOG_RESOLVER = true;
-    // ENV.APP.LOG_ACTIVE_GENERATION = true;
-    // ENV.APP.LOG_TRANSITIONS = true;
-    // ENV.APP.LOG_TRANSITIONS_INTERNAL = true;
-    // ENV.APP.LOG_VIEW_LOOKUPS = true;
-
-    // ENV.APP.backend = "https://app.staging.malartu.co";
-    // ENV.APP.leaf = "https://app.staging.malartu.co";
-    // ENV.APP.websockets = "wss://app.staging.malartu.co";
-
     ENV.APP.backend = "http://localhost:4000";
     ENV.APP.leaf = "http://localhost:3000";
     ENV.APP.websockets = "ws://localhost:4000";
-
     ENV.APP.stripe_key = "pk_test_X2eRqKhxYMiPDxykfK14Fp9G";
+    ENV.APP.appsignal_key = "4611949c-088e-42a6-88d4-88731420298d";
   }
 
   if (environment === 'test') {
@@ -73,7 +63,6 @@ module.exports = function(environment) {
   }
 
   if (deployTarget === 'production') {
-    // here you can enable a production-specific feature
     ENV.APP.backend = "https://backend.malartu.co";
     ENV.APP.leaf = "https://leaf.malartu.co";
     ENV.APP.websockets = "wss://backend.malartu.co";
