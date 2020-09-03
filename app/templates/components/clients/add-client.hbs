@@ -8,7 +8,7 @@
       loading=loading
     )
     (hash 
-      text=(if (and requiresUpgrade (not confirmingUpgrade)) "Add workspace" "Confirm upgrade")
+      text=(if (and (not requiresUpgrade) (not confirmingUpgrade)) "Add workspace" "Confirm upgrade")
       onAction=(action "createClient")
       loading=loading
     )
