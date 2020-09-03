@@ -69,6 +69,7 @@ module.exports = function(environment) {
     ENV.APP.leaf = "https://leaf-staging.malartu.co";
     ENV.APP.websockets = "wss://app-staging.malartu.co";
     ENV.APP.stripe_key = "pk_test_X2eRqKhxYMiPDxykfK14Fp9G";
+    ENV.APP.appsignal_key = "4611949c-088e-42a6-88d4-88731420298d";
   }
 
   if (deployTarget === 'production') {
