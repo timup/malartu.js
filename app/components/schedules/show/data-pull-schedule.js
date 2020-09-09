@@ -3,7 +3,7 @@ import { computed, set } from "@ember/object";
 import moment from "moment";
 
 export default Component.extend({
-  schedule: null,
+  updatePullTimeTrigger: false,
 
   daysOfWeek: computed(function () {
     return [
@@ -50,17 +50,20 @@ export default Component.extend({
     return times;
   }),
 
-  selectedPullTime: computed("schedule", function () {
-    if (this.schedule.pull_time) {
-      return this.schedule.pull_time;
-    } else {
-      let randomHour = Math.floor(Math.random() * 23);
-      // let randomMinute = [0,10,20,30,40,50][Math.floor(Math.random() * 5)]
-      let selected = moment({ hour: randomHour }).format("HH:mm");
-      console.log(selected)
-      return selected;
+  selectedPullTime: computed(
+    "schedule.pull_time,updatePullTimeTrigger",
+    function () {
+      if (this.schedule.pull_time) {
+        console.log(this.schedule.pull_time)
+        return this.schedule.pull_time;
+      } else {
+        let randomHour = Math.floor(Math.random() * 23);
+        // let randomMinute = [0,10,20,30,40,50][Math.floor(Math.random() * 5)]
+        let selected = moment({ hour: randomHour }).format("HH:mm");
+        return selected;
+      }
     }
-  }),
+  ),
 
   weeklyPulls: computed(function () {
     let pulls = [];
@@ -84,6 +87,8 @@ export default Component.extend({
     updateTime(value) {
       let schedule = this.schedule;
       set(schedule, "pull_time", value);
+      this.notifyPropertyChange("selectedPullTime");
+      this.toggleProperty("updatePullTimeTrigger");
       this.updateSchedule("pull_time");
     },
   },

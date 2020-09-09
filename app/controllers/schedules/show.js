@@ -73,7 +73,7 @@ export default Controller.extend({
     return "";
   }),
 
-  accountsSchedule: computed("schedule.integration", function() {
+  accountsSchedule: computed("schedule.integration", function () {
     return (
       this.schedule &&
       ["facebook_ads", "freshbooks", "google_analytics", "instagram"].includes(
@@ -208,7 +208,7 @@ export default Controller.extend({
           this.set("getMindbodyCredentials", true);
         } else if (this.schedule.integration == "club_ready") {
           this.set("getClubReadyCredentials", true);
-        // } else if (this.schedule.integration == "freshbooks") {
+          // } else if (this.schedule.integration == "freshbooks") {
           // this.set("getFreshbooksCredentials", true);
         } else {
           this.set("activating", !this.activating);
@@ -217,7 +217,7 @@ export default Controller.extend({
         this.set("activating", !this.activating);
       }
 
-      this.send("getAuthInfoOrReload")
+      this.send("getAuthInfoOrReload");
     },
 
     // Used to verify the Information (if applicable) needed before Authentication
@@ -334,9 +334,9 @@ export default Controller.extend({
       }
     },
 
-    goToTemplates: function() {
+    goToTemplates: function () {
       this.router.transitionTo("templates", {
-        queryParams: { query: this.schedule.name }
+        queryParams: { query: this.schedule.name },
       });
     },
 
@@ -414,7 +414,7 @@ export default Controller.extend({
       this.set("manualRepullTo", null);
     },
 
-    removeParam: function(key) {
+    removeParam: function (key) {
       this.url.removeParam(key);
     },
 
@@ -481,7 +481,7 @@ export default Controller.extend({
       .then(
         (response) => {
           this.set("selectedAccount", response.schedule.extras.account);
-          this.set("schedule.extras", response.schedule.extras)
+          this.set("schedule.extras", response.schedule.extras);
         },
         () => {}
       );
@@ -491,9 +491,12 @@ export default Controller.extend({
     let data = {};
     data[field] = this.schedule[field];
 
-    if (field === "pull_schedule") {
+    if (field === "pull_schedule" || field === "pull_time") {
       this.ajax
-        .post("/i2/pull_schedule/" + this.model.integration + this.filterParam(), data)
+        .post(
+          "/i2/pull_schedule/" + this.model.integration + this.filterParam(),
+          data
+        )
         .then(
           (response) => {
             this.set(this.schedule, field, response.schedule[field]);
@@ -503,14 +506,17 @@ export default Controller.extend({
         );
     } else {
       this.ajax
-      .put("/i2/schedules/" + this.model.integration + this.filterParam(), data)
-      .then(
-        (response) => {
-          this.set(this.schedule, field, response.schedule[field]);
-          console.log(this.schedule);
-        },
-        () => {}
-      );
+        .put(
+          "/i2/schedules/" + this.model.integration + this.filterParam(),
+          data
+        )
+        .then(
+          (response) => {
+            this.set(this.schedule, field, response.schedule[field]);
+            console.log(this.schedule);
+          },
+          () => {}
+        );
     }
   },
 
