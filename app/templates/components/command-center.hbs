@@ -34,7 +34,23 @@
                 <td>{{if client.active "Active" "Deactivated"}}</td>
                 <td class="{{if (gte client.integrations client.limits.integrations) "in-orange"}}">{{client.integrations}}</td>
                 <td>{{if client.trial_end_at (concat "Ends: " (time-helper client.trial_end_at)) "N/A"}}</td>
-                <td><a href="#" {{action "showSettings" client}}>{{fa-icon "ellipsis-h" class="in-gray"}}</a></td>
+                <td>
+                  <MalartuButton
+                    @text={{"Edit"}}
+                    @plain={{true}}
+                    @size={{"slim"}}
+                    @onClick={{action "showSettings" client}}
+                  /> 
+                </td>
+                <td>
+                  <MalartuButton
+                    @text={{"Clear cache"}}
+                    @plain={{true}}
+                    @loading={{cacheDeleteLoading}}
+                    @size={{"slim"}}
+                    @onClick={{action "clearCache" client}}
+                  /> 
+                </td>
               </tr>
             {{/each}}
           {{else}}
