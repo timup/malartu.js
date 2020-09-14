@@ -68,7 +68,7 @@ export default Component.extend({
 
   dashboard: {},
 
-  didInsertElement: function() {
+  didInsertElement: function () {
     this.fetchDashboard();
     this.set("steps", [{ name: "Browse", url: "/i2/dashboard/elements" }]);
     this.set("dashboardName", this.get("dashboard.name"));
@@ -80,7 +80,7 @@ export default Component.extend({
     }
   },
 
-  willDestroyElement: function() {
+  willDestroyElement: function () {
     Mousetrap.unbind("shift+e");
     Mousetrap.unbind("shift+b");
     Mousetrap.unbind("t a b l e");
@@ -88,32 +88,36 @@ export default Component.extend({
     Mousetrap.unbind("t e x t");
   },
 
-  shortCuts: computed("view", function() {
+  cacheTime: computed("dashboard.cached", function () {
+    return moment(this.dashboard.cachedAt).format("lll");
+  }),
+
+  shortCuts: computed("view", function () {
     var editor = this;
     if (this.viewService.canView("write", this.view)) {
-      Mousetrap.bind("shift+e", function() {
+      Mousetrap.bind("shift+e", function () {
         editor.send("toggleMode");
       });
 
-      Mousetrap.bind("shift+b", function() {
+      Mousetrap.bind("shift+b", function () {
         if (editor.mode == "edit") {
           editor.set("showAddObjectsSheet", !editor.showAddObjectsSheet);
         }
       });
 
-      Mousetrap.bind("t a b l e", function() {
+      Mousetrap.bind("t a b l e", function () {
         if (editor.mode == "edit" && editor.showAddObjectsSheet) {
           editor.send("addTable");
         }
       });
 
-      Mousetrap.bind("s h e e t", function() {
+      Mousetrap.bind("s h e e t", function () {
         if (editor.mode == "edit" && editor.showAddObjectsSheet) {
           editor.send("addSheet");
         }
       });
 
-      Mousetrap.bind("t e x t", function() {
+      Mousetrap.bind("t e x t", function () {
         if (editor.mode == "edit" && editor.showAddObjectsSheet) {
           editor.send("addText");
         }
@@ -122,11 +126,11 @@ export default Component.extend({
     return "";
   }),
 
-  dashboardChange: observer("sid", function() {
+  dashboardChange: observer("sid", function () {
     this.fetchDashboard();
   }),
 
-  brandImage: computed("user.account", function() {
+  brandImage: computed("user.account", function () {
     let image;
     if (this.user.account) {
       image = this.user.account.logo;
@@ -136,48 +140,48 @@ export default Component.extend({
 
   coverPageArt,
 
-  coverPageArtStyle: computed("coverPageArt", "theme", function() {
+  coverPageArtStyle: computed("coverPageArt", "theme", function () {
     return Ember.String.htmlSafe(`
       background-image: url("${this.coverPageArt}");
     `);
   }),
 
-  reportFooterDisclaimer: computed("user", function() {
+  reportFooterDisclaimer: computed("user", function () {
     let accountName = this.get("user.account.name");
     let dateNow = this.get("dateNow");
 
     return `Prepared for ${accountName} - ${dateNow}`;
   }),
 
-  hasAdminPermissions: computed("view", function() {
+  hasAdminPermissions: computed("view", function () {
     let permission = this.get("viewService").canView("admin", this.get("view"));
     return permission;
   }),
 
-  hasWritePermissions: computed("view", function() {
+  hasWritePermissions: computed("view", function () {
     let permission = this.get("viewService").canView("write", this.get("view"));
     return permission;
   }),
 
-  theme: computed("user.theme", function() {
+  theme: computed("user.theme", function () {
     if (this.user && this.user.theme) {
       return {
         primary: this.user.theme.primary || "5d9d3c",
         secondary: this.user.theme.secondary || "88bf4a",
-        tertiary: this.user.theme.tertiary || null
+        tertiary: this.user.theme.tertiary || null,
       };
     } else {
       return {
         primary: "5d9d3c",
         secondary: "88bf4a",
-        tertiary: null
+        tertiary: null,
       };
     }
   }),
 
-  stepsBy: computed("steps.length", "editingObject.id", function() {
+  stepsBy: computed("steps.length", "editingObject.id", function () {
     if (this.editingObject) {
-      var steps = this.steps.filter(function(step) {
+      var steps = this.steps.filter(function (step) {
         return step.name != "Browse";
       });
       if (steps.length > 0) {
@@ -189,7 +193,7 @@ export default Component.extend({
     }
   }),
 
-  fetchDashboard: function() {
+  fetchDashboard: function () {
     let { dashboard } = this.getProperties("dashboard");
 
     if (dashboard) {
@@ -199,8 +203,10 @@ export default Component.extend({
     this.get("ajax")
       .request("/i2/dashboards/" + dashboard.sid + "/objects")
       .then(
-        response => {
+        (response) => {
           set(this.get("dashboard"), "objects", response.objects);
+          set(this.get("dashboard"), "cached", response.cached);
+          set(this.get("dashboard"), "cachedAt", response.cached_at);
           this.set("loaded", true);
           this.getAllMetrics();
         },
@@ -210,14 +216,14 @@ export default Component.extend({
       );
   },
 
-  getAllMetrics: function() {
+  getAllMetrics: function () {
     var comp = this;
-    this.dashboard.objects.map(function(object) {
+    this.dashboard.objects.map(function (object) {
       comp.getMetrics(object.id);
     });
   },
 
-  getMetrics: function(filter = "", retry = 0) {
+  getMetrics: function (filter = "", retry = 0) {
     var params = "";
     if (filter && filter.length > 1) {
       params = "ids=" + filter;
@@ -227,11 +233,11 @@ export default Component.extend({
         "/i2/dashboards/" + this.get("dashboard.sid") + "/metrics?" + params
       )
       .then(
-        response => {
+        (response) => {
           if (this.dashboardData) {
             for (var i = 0; i < response.data.length; i++) {
               var data = response.data[i];
-              var current = this.dashboardData.filter(function(d) {
+              var current = this.dashboardData.filter(function (d) {
                 return d.id == data.id;
               })[0];
               if (current) {
@@ -243,7 +249,7 @@ export default Component.extend({
             this.set("dashboardData", response.data);
           }
         },
-        e => {
+        (e) => {
           if (e.status == 504 && retry < 5) {
             this.getMetrics(filter, retry + 1);
           }
@@ -252,13 +258,17 @@ export default Component.extend({
   },
 
   actions: {
-    addMetric: function(element, extras) {
+    addMetric: function (element, extras) {
       var metric = Object.assign({}, element);
       metric.metric_id = metric.id;
 
       if (metric.column && metric.column.length > 1) {
         set(metric, "name", metric.name + " - " + metric.column);
-      }else if (metric.filter && metric.filter.length > 1 && !metric.user_defined) {
+      } else if (
+        metric.filter &&
+        metric.filter.length > 1 &&
+        !metric.user_defined
+      ) {
         set(metric, "name", metric.name + " - " + metric.filter);
       }
 
@@ -278,8 +288,8 @@ export default Component.extend({
         this.get("ajax")
           .put(base + "/cells/" + rowID + "/" + columnID, { metric: metric })
           .then(
-            response => {
-              var object = this.get("dashboard.objects").filter(function(o) {
+            (response) => {
+              var object = this.get("dashboard.objects").filter(function (o) {
                 return o.id == response.object.id;
               })[0];
               this.getMetrics(this.get("editingCell.objectID")); // fetch object
@@ -287,7 +297,7 @@ export default Component.extend({
                 set(object, "cells", response.object.cells);
               }
             },
-            e => {
+            (e) => {
               this.get("toast").toast({ response: e });
             }
           );
@@ -303,16 +313,16 @@ export default Component.extend({
         this.get("ajax")
           .post(base + "/rows", { row: row })
           .then(
-            r => {
+            (r) => {
               this.get("editingObject.rows").pushObject(
                 r.object.rows[r.object.rows.length - 1]
               );
               this.getMetrics(this.get("editingObject.id")); // fetch object
               this.get("toast").toast({
-                message: "Added to " + this.editingObject.name
+                message: "Added to " + this.editingObject.name,
               });
             },
-            e => {
+            (e) => {
               this.get("toast").toast({ response: e });
             }
           );
@@ -322,7 +332,7 @@ export default Component.extend({
         this.get("ajax")
           .post("/i2/dashboards/" + sid + "/objects", params)
           .then(
-            response => {
+            (response) => {
               var object = response.object;
               this.get("dashboard.objects").pushObject(object);
               this.set("editingObject", object);
@@ -331,7 +341,7 @@ export default Component.extend({
               this.scrollToObject(this.editingObject.id);
               this.get("toast").toast({ message: "Added to Dashboard" });
             },
-            error => {
+            (error) => {
               console.warn(error);
             }
           );
@@ -339,18 +349,18 @@ export default Component.extend({
       this.set("editingCell", null);
     },
 
-    asTemplate: function() {
+    asTemplate: function () {
       this.get("ajax")
         .request("/i2/dashboards/" + this.dashboard.sid + "/objects/template")
         .then(
-          r => {},
-          e => {
+          (r) => {},
+          (e) => {
             this.get("toast").toast({ response: e });
           }
         );
     },
 
-    addSheet: function() {
+    addSheet: function () {
       var sid = this.get("dashboard.sid");
       var params = {
         object: {
@@ -358,61 +368,61 @@ export default Component.extend({
           rows: [],
           name: "",
           kind: "sheet",
-          display_increment: "year"
-        }
+          display_increment: "year",
+        },
       };
       this.get("ajax")
         .post("/i2/dashboards/" + sid + "/objects", params)
         .then(
-          response => {
+          (response) => {
             var object = response.object;
             this.get("dashboard.objects").pushObject(object);
             this.set("editingObject", object);
             this.scrollToObject(object.id);
             this.get("toast").toast({ message: "Sheet added to dashboard" });
           },
-          error => {
+          (error) => {
             console.warn(error);
           }
         );
       this.set("editingCell", null);
     },
 
-    addTable: function() {
+    addTable: function () {
       var sid = this.get("dashboard.sid");
       var params = { object: { rows: [], name: "", kind: "table" } };
       this.get("ajax")
         .post("/i2/dashboards/" + sid + "/objects", params)
         .then(
-          response => {
+          (response) => {
             var object = response.object;
             this.get("dashboard.objects").pushObject(object);
             this.set("editingObject", object);
             this.scrollToObject(object.id);
             this.get("toast").toast({ message: "Table added to dashboard" });
           },
-          error => {
+          (error) => {
             console.warn(error);
           }
         );
       this.set("editingCell", null);
     },
 
-    addText: function() {
+    addText: function () {
       var sid = this.get("dashboard.sid");
       var params = { object: { kind: "text" } };
       this.get("ajax")
         .post("/i2/dashboards/" + sid + "/objects", params)
         .then(
-          response => {
+          (response) => {
             var object = response.object;
             this.get("dashboard.objects").pushObject(object);
             this.scrollToObject(object.id);
             this.get("toast").toast({
-              message: "Text block added to dashboard"
+              message: "Text block added to dashboard",
             });
           },
-          error => {
+          (error) => {
             console.warn(error);
           }
         );
@@ -427,29 +437,29 @@ export default Component.extend({
       this.closeTemplateInstructions();
     },
 
-    confirmDeletion: function() {
+    confirmDeletion: function () {
       this.set("showDeleteConfirmation", true);
     },
 
-    copyDashboard: function() {
+    copyDashboard: function () {
       var sid = this.get("dashboard.sid");
       this.get("ajax")
         .post("/i2/dashboards/" + sid + "/copy")
         .then(
-          response => {
+          (response) => {
             this.get("dashboards").add(response.dashboard);
             this.get("router").transitionTo(
               "dashboard/show",
               response.dashboard.sid
             );
           },
-          e => {
+          (e) => {
             this.get("toast").toast({ response: e });
           }
         );
     },
 
-    delete: function() {
+    delete: function () {
       if (this.deleteName == this.dashboard.name) {
         var sid = this.get("dashboard.sid");
         this.get("ajax")
@@ -457,12 +467,12 @@ export default Component.extend({
           .then(
             () => {
               this.get("toast").toast({
-                message: "Deleted " + this.deleteName
+                message: "Deleted " + this.deleteName,
               });
               this.get("dashboards").remove(this.get("dashboard"));
               this.get("router").transitionTo("dashboard");
             },
-            error => {
+            (error) => {
               console.warn(error);
             }
           );
@@ -471,18 +481,18 @@ export default Component.extend({
       }
     },
 
-    doneEditingObject: function() {
+    doneEditingObject: function () {
       this.set("editingObject", null);
       this.get("windowView").close("rightSideNav");
     },
 
-    editCell: function(cellRef) {
+    editCell: function (cellRef) {
       this.set("editingCell", cellRef);
       this.get("windowView").close("rightSideNav");
     },
 
-    editObject: function(id) {
-      var object = this.get("dashboard.objects").filter(function(o) {
+    editObject: function (id) {
+      var object = this.get("dashboard.objects").filter(function (o) {
         return id == o.id;
       })[0];
       this.get("windowView").open("rightSideNav");
@@ -491,11 +501,11 @@ export default Component.extend({
       this.closeTemplateInstructions();
     },
 
-    getMetrics: function(filter) {
+    getMetrics: function (filter) {
       this.getMetrics(filter);
     },
 
-    hideErrors: function() {
+    hideErrors: function () {
       this.set("showErrors", false);
     },
 
@@ -508,7 +518,7 @@ export default Component.extend({
       var comp = this;
       this.set("showPdfModal", true);
 
-      later(function() {
+      later(function () {
         comp.createDashboardPdf();
         // Default animation is 1000
         // https://www.chartjs.org/docs/latest/configuration/animations.html#animation-configuration
@@ -521,7 +531,7 @@ export default Component.extend({
         this.get("ajax")
           .put("/i2/dashboards/" + this.get("dashboard.sid"), { name: name })
           .then(
-            response => {
+            (response) => {
               set(this.get("dashboard"), "name", name);
               this.get("dashboards").update(
                 this.get("dashboard"),
@@ -539,21 +549,21 @@ export default Component.extend({
       this.set("showAddObjectsSheet", true);
     },
 
-    snapshot: function() {
-      let goals = this.get("goals").map(goal => {
+    snapshot: function () {
+      let goals = this.get("goals").map((goal) => {
         return goal.toJSON();
       });
 
       let data = {
         data: this.get("dashboardData"),
         goals: goals,
-        objects: this.get("dashboard.objects")
+        objects: this.get("dashboard.objects"),
       };
 
       this.get("ajax")
         .post("/i2/dashboards/" + this.get("dashboard.sid") + "/snapshot", data)
         .then(
-          response => {
+          (response) => {
             this.get("router").transitionTo(
               "/dashboards/" +
                 this.get("dashboard.sid") +
@@ -561,13 +571,13 @@ export default Component.extend({
                 response.snapshot.sid
             );
           },
-          error => {
+          (error) => {
             console.log(error);
           }
         );
     },
 
-    toggleMode: function() {
+    toggleMode: function () {
       var mode = "view";
       if (this.get("mode") == "view") {
         mode = "edit";
@@ -578,15 +588,15 @@ export default Component.extend({
       this.get("spacer").setHeight();
     },
 
-    togglePermissions: function() {
+    togglePermissions: function () {
       this.set("showPermissions", !this.get("showPermissions"));
     },
 
-    toggleSnapshots: function() {
+    toggleSnapshots: function () {
       this.set("showSnapshots", !this.get("showSnapshots"));
     },
 
-    scrollToObject: function(id, delay) {
+    scrollToObject: function (id, delay) {
       this.scrollToObject(id, delay);
     },
 
@@ -610,11 +620,11 @@ export default Component.extend({
           () => {
             this.set("pickObjectsPeriod", false);
             this.toast.toast({ message: "Updated. Refreshing your screen.." });
-            later(function() {
+            later(function () {
               window.location.reload();
             }, 800);
           },
-          e => {
+          (e) => {
             this.get("toast").toast({ response: e });
           }
         );
@@ -651,14 +661,14 @@ export default Component.extend({
     afterToEdit() {
       let self = this;
       let objects = self.dashboard.objects || [];
-      let object = objects.filter(function(o) {
+      let object = objects.filter(function (o) {
         return o.kind != "text";
       })[0];
       self.send("editObject", object.id);
-      later(function() {
+      later(function () {
         self.set("pop", "toggleblockoptions");
       }, 200);
-    }
+    },
   },
 
   createDashboardPdf() {
@@ -675,20 +685,20 @@ export default Component.extend({
       margin: [0.5, 0.375, 0.5, 0.375],
       filename: `${self.dashboard.name} - ${self.user.account.name}.pdf`,
       pagebreak: {
-        mode: ["legacy"]
+        mode: ["legacy"],
       },
       image: { type: "jpeg" },
       html2canvas: {
         useCORS: true,
         width: this.pdfPageWidth,
         // height: this.pdfPageHeight,
-        scale: pdfScale
+        scale: pdfScale,
       },
       jsPDF: {
         unit: "in",
         format: "letter",
-        orientation: "landscape"
-      }
+        orientation: "landscape",
+      },
     };
 
     let pdfPromise = html2pdf()
@@ -696,7 +706,7 @@ export default Component.extend({
       .from(dashboard)
       .toPdf()
       .get("pdf")
-      .then(function(pdf) {
+      .then(function (pdf) {
         let totalPages = pdf.internal.getNumberOfPages();
 
         for (var i = 1; i <= totalPages; i++) {
@@ -729,7 +739,7 @@ export default Component.extend({
           );
         }
       })
-      .catch(function(error) {
+      .catch(function (error) {
         console.log(error);
         self.set("showErrors", true);
       })
@@ -740,7 +750,7 @@ export default Component.extend({
 
     let progressMultiplier = 0.7;
 
-    let progressInterval = setInterval(function() {
+    let progressInterval = setInterval(function () {
       let progress =
         (pdfPromise.progress.val / pdfPromise.progress.n) *
         100 *
@@ -759,7 +769,7 @@ export default Component.extend({
         self.set("pdfProgress", progress);
         clearInterval(progressInterval);
 
-        setTimeout(function() {
+        setTimeout(function () {
           self.set("showPdfModal", false);
         }, 1000);
       });
@@ -770,8 +780,8 @@ export default Component.extend({
     this.get("windowView").close("rightSideSheet");
   },
 
-  scrollToObject: function(id, delay = 200) {
-    later(function() {
+  scrollToObject: function (id, delay = 200) {
+    later(function () {
       var element = document.getElementById(id);
       if (element) {
         element.scrollIntoView();
@@ -779,11 +789,11 @@ export default Component.extend({
     }, delay);
   },
 
-  sortObjectsObserver: observer("dashboard.objects", "mode", function() {
+  sortObjectsObserver: observer("dashboard.objects", "mode", function () {
     this.sortObjects();
   }),
 
-  sortObjects: function() {
+  sortObjects: function () {
     var sid = this.get("dashboard.sid");
     var objectRows = document.getElementById("objectGrid");
     var editor = this;
@@ -792,7 +802,7 @@ export default Component.extend({
         animation: 150,
         sort: true,
         handle: ".poisitioning",
-        onUpdate: function() {
+        onUpdate: function () {
           var rows = document.getElementsByClassName("malartuObject");
           var batch = [];
           for (var i = 0; i < rows.length; i++) {
@@ -804,21 +814,21 @@ export default Component.extend({
             .get("ajax")
             .put("/i2/dashboards/" + sid + "/objects", data)
             .then(
-              response => {
+              (response) => {
                 // set(editor.get("object"), "rows", response.object.rows);
               },
               () => {}
             );
         },
-        onStart: function() {
+        onStart: function () {
           document.body.classList.add("dragging-element");
           editor.set("moving", true);
         },
-        onEnd: function() {
+        onEnd: function () {
           document.body.classList.remove("dragging-element");
           editor.set("moving", false);
-        }
+        },
       });
     }
-  }
+  },
 });

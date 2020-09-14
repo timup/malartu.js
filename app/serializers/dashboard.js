@@ -6,8 +6,10 @@ export default ApplicationSerializer.extend({
   },
 
   normalizeResponse(store, primaryModelClass, payload) {
-    let { theme, view } = payload;
+    let { cached, cachedAt, theme, view } = payload;
 
+    payload.dashboard.cached = cached;
+    payload.dashboard.cachedAt = cachedAt;
     payload.dashboard.theme = theme;
     payload.dashboard.view = view;
 
