@@ -52,6 +52,16 @@ export default Component.extend({
   text: null,
 
   /**
+   * The content to display inside the badge tooltip.
+   * 
+   * @property text
+   * @type {String}
+   * @default: null
+   * @public
+   */
+  tooltip: null,
+
+  /**
    * Set the color of the badge for the given status.
    *
    * @property status

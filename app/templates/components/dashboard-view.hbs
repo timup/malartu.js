@@ -29,6 +29,13 @@
 {{#malartu-page
   fullWidth=true
   title=(if (eq mode "edit") (concat "Editing " dashboard.name) dashboard.name)
+  titleMetadata=(if dashboard.cached (component
+    "malartu-badge"
+    text="cached"
+    tooltip=(concat "Dashboard last cached " cacheTime)
+    size="small"
+    status="info"
+  ))
   primaryAction=(if hasWritePermissions
     (hash
       text=(if (eq mode "edit") "View" "Edit")

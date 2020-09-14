@@ -11,5 +11,7 @@ export default Model.extend({
   updatedAt: attr("date"),
   theme: attr(),
   view: attr(),
+  cached: attr("boolean"),
+  cachedAt: attr("date"),
   template: belongsTo("template")
 });
