@@ -115,12 +115,17 @@ export default Component.extend({
     });
     socket.connect();
 
-    const channel = socket.channel(`notifications:${this.user.user.id}`);
-    channel.join().receive("ok", () => {});
+    const notificationsChannel = socket.channel(`notifications:${this.user.user.id}`);
+    notificationsChannel.join().receive("ok", () => {
 
-    channel.on("notification", response => {
+    });
+
+    notificationsChannel.on("notification", () => {
       component.user.addNotification(1);
     });
+
+
+
   },
 
   replaceUserLogo: function() {
