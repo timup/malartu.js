@@ -16,7 +16,7 @@ export default Component.extend({
   addingClient: false,
 
   darkBackground: true,
-  
+
   dataCalculating: false,
 
   helpCenterUrl: "https://help.malartu.co/knowledge/",
@@ -25,36 +25,43 @@ export default Component.extend({
 
   public: false,
 
+  recalculatingProgress: 0,
+
+  recalculatingStatus: "Initializing",
+
   tagName: "",
 
-  userObserver: observer("user.user.id", function() {
+  userObserver: observer("user.user.id", function () {
     this.connect();
     let self = this;
-    Mousetrap.bind("shift+s", function() {
+    Mousetrap.bind("shift+s", function () {
       self.set("showShortcuts", !self.showShortcuts);
     });
   }),
 
-  calculatingProgress: computed(function() {
-    return 45;
+  dataCalculating: computed(function () {
+    return !this.recalculatingProgress == 100;
   }),
 
-  userDisplayName: computed("user.user.{firstName,lastName,email}", function() {
-    let user = this.user.user;
-    if (user.firstName && user.lastName) {
-      return `${user.firstName} ${user.lastName}`;
-    } else if (user.firstName && !user.lastName) {
-      return user.firstName;
-    } else {
-      return user.email;
+  userDisplayName: computed(
+    "user.user.{firstName,lastName,email}",
+    function () {
+      let user = this.user.user;
+      if (user.firstName && user.lastName) {
+        return `${user.firstName} ${user.lastName}`;
+      } else if (user.firstName && !user.lastName) {
+        return user.firstName;
+      } else {
+        return user.email;
+      }
     }
-  }),
+  ),
 
   didInsertElement() {
     let accounts = this.user.accounts;
-    let selectedAccount = accounts.find(account => {
-      return account.id == this.user.clientId
-    })
+    let selectedAccount = accounts.find((account) => {
+      return account.id == this.user.clientId;
+    });
     this.set("selectedAccount", selectedAccount);
   },
 
@@ -67,7 +74,7 @@ export default Component.extend({
       window.open(url);
     },
 
-    logOut: function() {
+    logOut: function () {
       this.user.removeSession();
     },
 
@@ -75,16 +82,15 @@ export default Component.extend({
       window.location.href = url;
     },
 
-    setAccountFilter: function(account, popover) {
-
+    setAccountFilter: function (account, popover) {
       let filter = "client_id=" + account.id;
 
-      this.set("selectedAccount", account)
+      this.set("selectedAccount", account);
       this.user.setAccountFilter(filter);
-      popover.close()
-      if(window.location.pathname.includes('/dashboards/')){
-        this.router.transitionTo('dashboard');
-      }else if(this.url.pop == "goToClient") {
+      popover.close();
+      if (window.location.pathname.includes("/dashboards/")) {
+        this.router.transitionTo("dashboard");
+      } else if (this.url.pop == "goToClient") {
         this.url.setParam("pop", "goToIntegrations");
       }
     },
@@ -108,23 +114,62 @@ export default Component.extend({
     },
   },
 
-  connect: function() {
+  connect: function () {
     const component = this;
     const socket = new Socket(config.APP.websockets + "/socket", {
-      params: { token: this.user.user.id }
+      params: { token: this.user.user.id },
     });
     socket.connect();
 
-    const channel = socket.channel(`notifications:${this.user.user.id}`);
-    channel.join().receive("ok", () => {});
-
-    channel.on("notification", response => {
+    const notificationsChannel = socket.channel(
+      `notifications:${this.user.user.id}`
+    );
+    notificationsChannel.join().receive("ok", () => {});
+    notificationsChannel.on("notification", () => {
       component.user.addNotification(1);
+    });
+
+    const pullProgressChannel = socket.channel(
+      `pull_progress:${this.user.user.id}`
+    );
+
+    pullProgressChannel.join().receive("ok", () => {
+      console.log("subscribed to pull progress channel");
+    });
+    pullProgressChannel.on("progress", (payload) => {
+      this.handleProgressUpdate(payload.progress);
     });
   },
 
-  replaceUserLogo: function() {
+  handleProgressUpdate(progress) {
+    this.set("dataCalculating", true);
+    this.set("recalculatingStatus", "Recalculating data");
+    this.set("recalculatingProgress", progress);
+
+    switch (progress) {
+      case 100:
+        setTimeout(() => {
+          this.completeProgress();
+        }, 200);
+        break;
+      default:
+        break;
+    }
+    
+    console.log("progress update: ", progress);
+  },
+
+  completeProgress() {
+    this.set("recalculatingStatus", "Recalculation complete");
+
+    setTimeout(() => {
+      this.set("dataCalculating", false);
+      this.set("recalculatingStatus", "Initializing");
+    }, 800);
+  },
+
+  replaceUserLogo: function () {
     var logo = document.getElementById("userLogo");
     logo.src = "/assets/images/Malartu-U.png";
-  }
+  },
 });
