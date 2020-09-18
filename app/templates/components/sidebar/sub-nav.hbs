@@ -17,7 +17,7 @@
             {{/each}}
           </div>
         {{/if}}
-        {{#if (gt dashboards.shared.length 0)}}
+        {{!-- {{#if (gt dashboards.shared.length 0)}}
           {{#malartu-subheading tagName="h4" class="group-title"}}
             Shared with Me
           {{/malartu-subheading}}
@@ -26,7 +26,7 @@
               {{#link-to "dashboard/show" dashboard.sid class="hover link"}}{{dashboard.name}}{{/link-to}}
             {{/each}}
           </div>
-        {{/if}}
+        {{/if}} --}}
         {{#if (and user.customer.id (not-eq environment "production"))}}
           {{#malartu-subheading tagName="h4" class="group-title"}}
             Forecasts <a href="#" {{action "createDashboard" true}} class="hover">{{fa-icon "plus-circle"}}</a>
