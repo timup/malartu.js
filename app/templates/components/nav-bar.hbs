@@ -116,7 +116,7 @@
                 <stack.item>
                   <div class="Malartu-NavBar__CalculatingProgressBar">
                     <MalartuProgressBar 
-                      @progress={{calculatingProgress}}
+                      @progress={{recalculatingProgress}}
                       @size={{"small"}}
                     />
                     
@@ -130,7 +130,7 @@
                 {{/if}}
 
                 <div class="Malartu-NavBar__CalculatingCaption">
-                  Recalculating Data
+                 {{recalculatingStatus}}
                 </div>
               {{/if}}
             </MalartuStack>
