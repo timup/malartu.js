@@ -128,9 +128,9 @@ export default Component.extend({
     notificationsChannel.on("notification", () => {
       component.user.addNotification(1);
     });
-
+    
     const pullProgressChannel = socket.channel(
-      `pull_progress:${this.user.user.id}`
+      `pull_progress:${this.user.clientId}`
     );
 
     pullProgressChannel.join().receive("ok", () => {
