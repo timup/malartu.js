@@ -112,16 +112,19 @@
                 </MalartuPopover>
               </div>
 
-              {{#if dataCalculating}}
+              {{!-- {{#if dataCalculating}} --}}
                 <stack.item>
                   <div class="Malartu-NavBar__CalculatingProgressBar">
                     <MalartuProgressBar 
                       @progress={{recalculatingProgress}}
                       @size={{"small"}}
                     />
-                    
                   </div>
                 </stack.item>
+
+                <div class="Malartu-NavBar__CalculatingCaption">
+                  {{recalculatingProgress}}%
+                </div>
 
                 {{#if loadingInProgress}}
                   <MalartuSpinner
@@ -132,7 +135,7 @@
                 <div class="Malartu-NavBar__CalculatingCaption">
                  {{recalculatingStatus}}
                 </div>
-              {{/if}}
+              {{!-- {{/if}} --}}
             </MalartuStack>
             
           {{else}}
