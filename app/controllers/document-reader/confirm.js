@@ -113,6 +113,9 @@ export default Controller.extend({
       if (valid) {
         // map to metrics in mappedData
         this.mapRowDataToMetrics();
+
+        console.log(this.mappedData)
+
         // profit
         this.ajax
           .post(`/i2/documents/${this.model.id}`, { data: this.mappedData })
