@@ -35,6 +35,16 @@
     @title={{schedule.name}}
   >
     {{#malartu-layout as |layout|}}
+
+      {{#if authenticationExpired}}
+        {{#layout.section}}
+          <MalartuBanner
+            @text={{concat "Your connection to " schedule.name " has expired.  Please reactivate to import data."}}
+            @status={{"warning"}}
+          />
+        {{/layout.section}}
+      {{/if}}
+
       {{#layout.section}}
         <MalartuCard 
           as |card|
