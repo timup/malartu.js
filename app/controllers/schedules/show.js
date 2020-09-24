@@ -92,6 +92,14 @@ export default Controller.extend({
     return [];
   }),
 
+  authenticationExpired: computed("schedule.active", function () {
+    let now = new Date();
+    let expiresAt = Date.parse(this.schedule.expires_at);
+    let expired = expiresAt < now;
+
+    return !this.schedule.active && this.schedule.token && expired;
+  }),
+
   isDailySchedule: computed("timeframes", function () {
     return this.timeframes.includes("daily");
   }),

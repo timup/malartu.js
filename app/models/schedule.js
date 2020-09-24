@@ -14,6 +14,7 @@ export default Model.extend({
   expires_at: attr(),
   timeframes: attr(),
   units: attr(),
+  token: attr(),
 
   client: belongsTo("client"),
 });
