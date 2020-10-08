@@ -142,12 +142,14 @@ export default Component.extend({
   },
 
   handleProgressUpdate(progress) {
+    let progressInt = Math.ceil(progress);
+
     this.set("dataCalculating", true);
     this.set("recalculatingStatus", "Recalculating data");
-    this.set("recalculatingProgress", progress);
+    this.set("recalculatingProgress", progressInt);
 
-    switch (progress) {
-      case 100:
+    switch (progressInt >= 100) {
+      case true:
         setTimeout(() => {
           this.completeProgress();
         }, 200);
@@ -156,7 +158,7 @@ export default Component.extend({
         break;
     }
     
-    console.log("progress update: ", progress);
+    console.log("progress update: ", progressInt);
   },
 
   completeProgress() {
