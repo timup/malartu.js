@@ -148,7 +148,7 @@ export default Component.extend({
     this.set("recalculatingStatus", "Recalculating data");
     this.set("recalculatingProgress", progressInt);
 
-    switch (progressInt >= 100) {
+    switch (progress >= 100) {
       case true:
         setTimeout(() => {
           this.completeProgress();
