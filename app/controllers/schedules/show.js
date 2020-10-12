@@ -25,6 +25,8 @@ export default Controller.extend({
 
   getFreshbooksCredentials: false,
 
+  getMindbodyCredentials: false,
+
   manualRepullCount: 0,
 
   manualRepullFrom: null,
@@ -213,6 +215,7 @@ export default Controller.extend({
         if (this.schedule.integration == "shopify") {
           this.set("getInfo", true);
         } else if (this.schedule.integration == "mindbody") {
+          console.log("activate mindbody")
           this.set("getMindbodyCredentials", true);
         } else if (this.schedule.integration == "club_ready") {
           this.set("getClubReadyCredentials", true);
