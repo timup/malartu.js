@@ -1,19 +1,30 @@
 import Component from "@ember/component";
 import { inject as service } from "@ember/service";
-import { observer } from "@ember/object";
+import { computed, observer } from "@ember/object";
 import config from "malartu-frontend/config/environment";
 
 export default Component.extend({
   ajax: service(),
+
   router: service(),
+
   url: service(),
+
   user: service(),
+
   bar: "schedule",
+
   loading: true,
+
   showingRequestModal: false,
+
   clientChange: observer("user.filter", "filter", function () {
     this.fetchSchedules();
   }),
+
+  developmentFeature: computed(function() {
+    return config.APP.environment == "development" || config.APP.environment == "staging";
+  }), 
 
   actions: {
     closeModal() {
@@ -254,12 +265,12 @@ export default Component.extend({
           },
           {
             category: "operational",
-            description: "Connect business management data from MINDBODY.",
-            name: "MINDBODY",
+            description: "Connect business management data from Mindbody.",
+            name: "Mindbody",
             timeframes: ["daily"],
             uid: "mindbody",
             active: false,
-            integrated: config.APP.environment == "development",
+            integrated: this.developmentFeature,
           },
           {
             category: "financial",
