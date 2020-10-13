@@ -215,7 +215,6 @@ export default Controller.extend({
         if (this.schedule.integration == "shopify") {
           this.set("getInfo", true);
         } else if (this.schedule.integration == "mindbody") {
-          console.log("activate mindbody")
           this.set("getMindbodyCredentials", true);
         } else if (this.schedule.integration == "club_ready") {
           this.set("getClubReadyCredentials", true);
@@ -223,12 +222,14 @@ export default Controller.extend({
           // this.set("getFreshbooksCredentials", true);
         } else {
           this.set("activating", !this.activating);
+          this.send("getAuthInfoOrReload");
         }
       } else {
         this.set("activating", !this.activating);
+        this.send("getAuthInfoOrReload");
       }
 
-      this.send("getAuthInfoOrReload");
+      // this.send("getAuthInfoOrReload");
     },
 
     // Used to verify the Information (if applicable) needed before Authentication
@@ -296,6 +297,8 @@ export default Controller.extend({
         alert("stuff!");
         this.set("getFreshbooksCredentials", false);
       }
+
+      this.send("getAuthInfoOrReload");
     },
 
     closeInfo() {
@@ -318,6 +321,7 @@ export default Controller.extend({
     // Display a modal (if applicable) for information needed before Authentication
     //   or reloads the schedule when authentication_url is not present ie on disconnect
     getAuthInfoOrReload() {
+      console.log("getting auth info or reloading")
       if (this.activating) {
         var extras = this.activating;
         if (extras == true) {
