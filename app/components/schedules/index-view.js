@@ -270,7 +270,7 @@ export default Component.extend({
             timeframes: ["daily"],
             uid: "mindbody",
             active: false,
-            integrated: this.developmentFeature,
+            integrated: true,
           },
           {
             category: "financial",
