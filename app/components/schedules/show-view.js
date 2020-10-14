@@ -308,7 +308,7 @@ export default Component.extend({
           this.set("getMindbodyCredentials", false);
         } else {
           this.get("toast").toast({
-            message: "Please enter your MINDBODY username and password"
+            message: "Please enter your Mindbody username and password"
           });
         }
       } else if (this.schedule.integration == "club_ready") {

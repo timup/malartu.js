@@ -25,6 +25,8 @@ export default Controller.extend({
 
   getFreshbooksCredentials: false,
 
+  getMindbodyCredentials: false,
+
   manualRepullCount: 0,
 
   manualRepullFrom: null,
@@ -220,12 +222,14 @@ export default Controller.extend({
           // this.set("getFreshbooksCredentials", true);
         } else {
           this.set("activating", !this.activating);
+          this.send("getAuthInfoOrReload");
         }
       } else {
         this.set("activating", !this.activating);
+        this.send("getAuthInfoOrReload");
       }
 
-      this.send("getAuthInfoOrReload");
+      // this.send("getAuthInfoOrReload");
     },
 
     // Used to verify the Information (if applicable) needed before Authentication
@@ -267,7 +271,7 @@ export default Controller.extend({
           this.set("getMindbodyCredentials", false);
         } else {
           this.get("toast").toast({
-            message: "Please enter your MINDBODY username and password",
+            message: "Please enter your Mindbody username and password",
           });
         }
       } else if (this.schedule.integration == "club_ready") {
@@ -293,6 +297,8 @@ export default Controller.extend({
         alert("stuff!");
         this.set("getFreshbooksCredentials", false);
       }
+
+      this.send("getAuthInfoOrReload");
     },
 
     closeInfo() {
@@ -315,6 +321,7 @@ export default Controller.extend({
     // Display a modal (if applicable) for information needed before Authentication
     //   or reloads the schedule when authentication_url is not present ie on disconnect
     getAuthInfoOrReload() {
+      console.log("getting auth info or reloading")
       if (this.activating) {
         var extras = this.activating;
         if (extras == true) {

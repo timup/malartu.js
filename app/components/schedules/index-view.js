@@ -1,18 +1,30 @@
 import Component from "@ember/component";
 import { inject as service } from "@ember/service";
-import { observer } from "@ember/object";
+import { computed, observer } from "@ember/object";
+import config from "malartu-frontend/config/environment";
 
 export default Component.extend({
   ajax: service(),
+
   router: service(),
+
   url: service(),
+
   user: service(),
+
   bar: "schedule",
+
   loading: true,
+
   showingRequestModal: false,
-  clientChange: observer("user.filter", "filter", function() {
+
+  clientChange: observer("user.filter", "filter", function () {
     this.fetchSchedules();
   }),
+
+  developmentFeature: computed(function() {
+    return config.APP.environment == "development" || config.APP.environment == "staging";
+  }), 
 
   actions: {
     closeModal() {
@@ -20,10 +32,10 @@ export default Component.extend({
     },
     moveToSchedule(uid) {
       var params = "";
-      if(this.url.pop && this.url.pop.length > 0){
-        params = "?pop="+this.url.pop;
+      if (this.url.pop && this.url.pop.length > 0) {
+        params = "?pop=" + this.url.pop;
       }
-      this.router.transitionTo("/schedules/"+uid+params);
+      this.router.transitionTo("/schedules/" + uid + params);
     },
     setParam(key, value) {
       this.url.setParam(key, value);
@@ -32,19 +44,19 @@ export default Component.extend({
       this.set("showingRequestModal", true);
     },
     goTo() {
-      if(this.user.customer.plan.client){
+      if (this.user.customer.plan.client) {
         this.user.setAccountFilter(null);
         this.router.transitionTo("/dashboard?clientID=" + this.user.account.id);
-      }else{
+      } else {
         this.router.transitionTo("settings");
       }
     },
   },
 
-  didInsertElement: function() {
+  didInsertElement: function () {
     this.fetchSchedules();
   },
-  fetchSchedules: function() {
+  fetchSchedules: function () {
     var filter = "";
     if (this.get("filter") && this.get("filter").length > 0) {
       filter = "?" + this.get("filter");
@@ -61,7 +73,7 @@ export default Component.extend({
             timeframes: ["daily"],
             uid: "google_analytics",
             active: false,
-            integrated: true
+            integrated: true,
           },
           {
             category: "user_customer",
@@ -71,8 +83,8 @@ export default Component.extend({
             timeframes: ["daily"],
             uid: "shopify",
             active: false,
-            integrated: true
-          }
+            integrated: true,
+          },
         ],
         Financial: [
           {
@@ -83,7 +95,7 @@ export default Component.extend({
             timeframes: ["monthly", "daily"],
             uid: "freshbooks",
             active: false,
-            integrated: true
+            integrated: true,
           },
           {
             category: "financial",
@@ -93,7 +105,7 @@ export default Component.extend({
             timeframes: ["monthly", "daily"],
             uid: "quickbooks",
             active: false,
-            integrated: true
+            integrated: true,
           },
           // {
           //   category: "financial",
@@ -112,7 +124,7 @@ export default Component.extend({
             timeframes: ["daily"],
             uid: "square",
             active: false,
-            integrated: true
+            integrated: true,
           },
           {
             category: "financial",
@@ -121,7 +133,7 @@ export default Component.extend({
             timeframes: ["daily"],
             uid: "stripe",
             active: false,
-            integrated: true
+            integrated: true,
           },
           {
             category: "financial",
@@ -131,8 +143,8 @@ export default Component.extend({
             timeframes: ["monthly", "daily"],
             uid: "xero",
             active: false,
-            integrated: true
-          }
+            integrated: true,
+          },
         ],
         Sales: [
           // {
@@ -151,7 +163,7 @@ export default Component.extend({
             timeframes: ["monthly", "daily", "quarterly"],
             uid: "salesloft",
             active: false,
-            integrated: true
+            integrated: true,
           },
           // {
           //   category: "sales",
@@ -173,7 +185,7 @@ export default Component.extend({
             uid: "facebook_ads",
             active: false,
             integrated: true,
-            beta: true
+            beta: true,
           },
           {
             category: "marketing",
@@ -183,7 +195,7 @@ export default Component.extend({
             uid: "instagram",
             active: false,
             integrated: true,
-            beta: true
+            beta: true,
           },
           // {
           //   category: "marketing",
@@ -210,7 +222,7 @@ export default Component.extend({
             timeframes: ["daily"],
             uid: "mailchimp",
             active: false,
-            integrated: true
+            integrated: true,
           },
           // {
           //   category: "marketing",
@@ -225,13 +237,12 @@ export default Component.extend({
         Operational: [
           {
             category: "operational",
-            description:
-              "Connect business management data from ClubReady.",
+            description: "Connect business management data from ClubReady.",
             name: "ClubReady",
             timeframes: ["monthly"],
             uid: "club_ready_excel",
             active: false,
-            integrated: true
+            integrated: true,
           },
           {
             category: "operational",
@@ -241,37 +252,36 @@ export default Component.extend({
             timeframes: ["monthly"],
             uid: "harvest",
             active: false,
-            integrated: true
+            integrated: true,
           },
           {
             category: "operational",
-            description:
-              "Connect sales and marketing data from Hubspot.",
+            description: "Connect sales and marketing data from Hubspot.",
             name: "Hubspot",
             timeframes: ["daily"],
             uid: "hubspot",
             active: false,
-            integrated: true
+            integrated: true,
           },
           {
             category: "operational",
-            description:
-              "Connect business management data from MINDBODY.",
-            name: "MINDBODY",
+            description: "Connect business management data from Mindbody.",
+            name: "Mindbody",
             timeframes: ["daily"],
             uid: "mindbody",
             active: false,
-            integrated: false
+            integrated: true,
           },
           {
             category: "financial",
-            description: "Connect time tracking, payroll, and project data from TSheets.",
+            description:
+              "Connect time tracking, payroll, and project data from TSheets.",
             name: "TSheets",
             timeframes: ["daily"],
             uid: "tsheets",
             active: false,
-            integrated: true
-          }
+            integrated: true,
+          },
         ],
         "Everything Else": [
           {
@@ -281,7 +291,7 @@ export default Component.extend({
             timeframes: ["monthly", "daily", "quarterly"],
             uid: "api",
             active: false,
-            integrated: false
+            integrated: false,
           },
           {
             category: "misc",
@@ -290,23 +300,29 @@ export default Component.extend({
             timeframes: ["monthly", "daily", "quarterly"],
             uid: "zapier",
             active: false,
-            integrated: false
-          }
-        ]
-      }
+            integrated: false,
+          },
+        ],
+      },
     };
 
-    this.get("ajax").request("/i2/schedules"+filter).then((resp) => {
-      this.set("schedules", resp.schedules);
-      var active = resp.schedules.filter(function(s) { return s.active; });
-      this.set("activeSchedules", active.mapBy("integration"));
-      this.set("limited", resp.limited);
+    this.get("ajax")
+      .request("/i2/schedules" + filter)
+      .then(
+        (resp) => {
+          this.set("schedules", resp.schedules);
+          var active = resp.schedules.filter(function (s) {
+            return s.active;
+          });
+          this.set("activeSchedules", active.mapBy("integration"));
+          this.set("limited", resp.limited);
 
-      this.set("loading", false)
+          this.set("loading", false);
 
-      // using stubbed data
-      this.set("integrationGroups", stubbedResponse.integrations);
-    }, ()=> {
-    });
-  }
+          // using stubbed data
+          this.set("integrationGroups", stubbedResponse.integrations);
+        },
+        () => {}
+      );
+  },
 });
