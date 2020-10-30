@@ -239,21 +239,24 @@
             <popover.content>
               <MalartuActionList 
                 @sections={{array
-                  (hash
-                    title="Your Organization"
-                    items=(array
-                      (hash
-                        text="Organization Settings"
-                        icon="settings_minor"
-                        onAction=(action "transitionToOrganizationSettings")
-                      )
-                      (hash
-                        text="Manage Users"
-                        icon="customers_minor"
-                        onAction=(action "transitionToManageUsers")
+                  (if (view-helper "admin" user.customer.view)
+                    (hash
+                      title="Your Organization"
+                      items=(array
+                        (hash
+                          text="Organization Settings"
+                          icon="settings_minor"
+                          onAction=(action "transitionToOrganizationSettings")
+                        )
+                        (hash
+                          text="Manage Users"
+                          icon="customers_minor"
+                          onAction=(action "transitionToManageUsers")
+                        )
                       )
                     )
                   )
+                  
                   (hash
                     title="Your Profile"
                     items=(array
