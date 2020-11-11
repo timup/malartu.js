@@ -26,12 +26,13 @@ export default Component.extend({
    * @type {Array}
    */
   availableWorkspaces: computed("viewSettingFor", function () {
-
-    let workspaces = this.clients.filter(client => {
-      return client.id != this.viewSettingFor.id
-    }).map((client) => {
-      return { label: client.name, value: `client_id=${client.id}` };
-    });
+    let workspaces = this.clients
+      .filter((client) => {
+        return client.id != this.viewSettingFor.id;
+      })
+      .map((client) => {
+        return { label: client.name, value: `client_id=${client.id}` };
+      });
 
     return [{ label: "None", value: null }, ...workspaces];
   }).readOnly(),
@@ -135,7 +136,11 @@ export default Component.extend({
         data.plan_id = Number(this.updates.plan_id);
       }
       if (this.updates.filter) {
-        data.filter = this.updates.filter;
+        if (this.updates.filter == "None") {
+          data.filter = "";
+        } else {
+          data.filter = this.updates.filter;
+        }
       }
       this.set("savingClient", true);
       this.get("ajax")
@@ -158,7 +163,7 @@ export default Component.extend({
 
     updateClient: function (clientID, field, value) {
       if (field == "filter") {
-        set(this.viewSettingFor, "filter", value)
+        set(this.viewSettingFor, "filter", value);
       }
       set(this.updates, field, value);
     },
