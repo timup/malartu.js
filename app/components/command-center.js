@@ -1,6 +1,6 @@
 import Component from "@ember/component";
 import { inject as service } from "@ember/service";
-import { set } from "@ember/object";
+import { computed, set } from "@ember/object";
 
 export default Component.extend({
   ajax: service(),
@@ -18,6 +18,33 @@ export default Component.extend({
   allowed: false,
 
   cacheDeleteLoading: false,
+
+  /**
+   * workspaces available to the organization
+   * @property availableWorkspaces
+   * @private
+   * @type {Array}
+   */
+  availableWorkspaces: computed("viewSettingFor", function () {
+
+    let workspaces = this.clients.filter(client => {
+      return client.id != this.viewSettingFor.id
+    }).map((client) => {
+      return { label: client.name, value: `client_id=${client.id}` };
+    });
+
+    return [{ label: "None", value: null }, ...workspaces];
+  }).readOnly(),
+
+  // /**
+  //  * filter on the client being edited
+  //  * @property selectedParentWorkspaces
+  //  * @private
+  //  * @type {String}
+  //  */
+  // selectedParentWorkspace: computed("viewSettingFor.filter", function () {
+  //   return this.viewSettingFor.filter;
+  // }),
 
   didInsertElement() {
     if (this.openClientID) {
@@ -62,7 +89,9 @@ export default Component.extend({
         .then(
           () => {
             this.set("cacheDeleteLoading", false);
-            this.get("toast").toast({ message: `Cleared cache for ${client.name}` });
+            this.get("toast").toast({
+              message: `Cleared cache for ${client.name}`,
+            });
           },
           () => {}
         );
@@ -105,6 +134,9 @@ export default Component.extend({
       if (this.updates.plan_id) {
         data.plan_id = Number(this.updates.plan_id);
       }
+      if (this.updates.filter) {
+        data.filter = this.updates.filter;
+      }
       this.set("savingClient", true);
       this.get("ajax")
         .put("/i2/clients/" + this.viewSettingFor.id, data)
@@ -114,6 +146,7 @@ export default Component.extend({
             set(this.viewSettingFor, "timezone", r.client.timezone);
             set(this.viewSettingFor, "week", r.client.week);
             set(this.viewSettingFor, "plan_id", r.client.plan_id);
+            set(this.viewSettingFor, "filter", r.client.filter);
             this.set("savingClient", false);
             this.showSettings(null);
           },
@@ -124,6 +157,9 @@ export default Component.extend({
     },
 
     updateClient: function (clientID, field, value) {
+      if (field == "filter") {
+        set(this.viewSettingFor, "filter", value)
+      }
       set(this.updates, field, value);
     },
 

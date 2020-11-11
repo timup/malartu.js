@@ -106,7 +106,7 @@
   )
   as |modal|
 }}
-  {{#modal.section subdued=true}}
+  {{#modal.section}}
     {{#malartu-text-container spacing="Loose"}}
       <div>Name <input type="text" class="malartu-input thin" value="{{viewSettingFor.name}}" onchange={{action (action "updateClient" viewSettingFor.id "name") value="target.value"}}></div>
       <div>
@@ -125,6 +125,15 @@
           <option value=2 selected={{eq viewSettingFor.week 2}}>Saturday to Friday</option>
         </select>
       </div>
+
+      {{#if (view-helper 'admin' user.account.view)}}
+        <MalartuSelect
+          @label={{"Parent Workspace"}}
+          @options={{availableWorkspaces}}
+          @onChange={{action "updateClient" viewSettingFor.id "filter"}}
+          @value={{viewSettingFor.filter}}
+        />
+      {{/if}}
 
       {{#if viewSettingFor.active}}
         {{#if (and updates.plan_id (not-eq updates.plan_id viewSettingFor.plan_id))}}
