@@ -37,15 +37,31 @@ export default Component.extend({
     return [{ label: "None", value: null }, ...workspaces];
   }).readOnly(),
 
-  // /**
-  //  * filter on the client being edited
-  //  * @property selectedParentWorkspaces
-  //  * @private
-  //  * @type {String}
-  //  */
-  // selectedParentWorkspace: computed("viewSettingFor.filter", function () {
-  //   return this.viewSettingFor.filter;
-  // }),
+  /**
+   * timezones available to the workspace
+   * @property timezoneOptions
+   * @private
+   * @type {Array}
+   */
+  timezoneOptions: computed(function () {
+    return this.timezones.all.map((timezone) => {
+      return {label: timezone, value: timezone}
+    });
+  }).readOnly(),
+
+  /**
+   * week options available to the workspace
+   * @property weekOptions
+   * @private
+   * @type {Array}
+   */
+  weekOptions: computed(function () {
+    return [
+      {label: "Monday to Sunday", value: 0},
+      {label: "Sunday to Saturday", value: 1},
+      {label: "Saturday to Friday", value: 2},
+    ]
+  }).readOnly(),
 
   didInsertElement() {
     if (this.openClientID) {
