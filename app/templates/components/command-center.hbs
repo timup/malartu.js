@@ -106,25 +106,37 @@
   )
   as |modal|
 }}
-  {{#modal.section subdued=true}}
+  {{#modal.section}}
     {{#malartu-text-container spacing="Loose"}}
-      <div>Name <input type="text" class="malartu-input thin" value="{{viewSettingFor.name}}" onchange={{action (action "updateClient" viewSettingFor.id "name") value="target.value"}}></div>
-      <div>
-        Timezone:
-        <select class="malartu-input thin w150" name="timezone" onchange={{action (action "updateClient" viewSettingFor.id "timezone") value="target.value"}}>
-          {{#each timezones.all as |timezone|}}
-            <option value="{{timezone}}" selected={{eq viewSettingFor.timezone timezone}}>{{timezone}}</option>
-          {{/each}}
-        </select>
-      </div>
-      <div>
-        Week:
-        <select class="malartu-input thin" name="timezone" onchange={{action (action "updateClient" viewSettingFor.id "week") value="target.value"}}>
-          <option value=0 selected={{eq viewSettingFor.week 0}}>Monday to Sunday</option>
-          <option value=1 selected={{eq viewSettingFor.week 1}}>Sunday to Saturday</option>
-          <option value=2 selected={{eq viewSettingFor.week 2}}>Saturday to Friday</option>
-        </select>
-      </div>
+     
+      <MalartuTextField
+        @label={{"Name"}}
+        @onChange={{action "updateClient" viewSettingFor.id "name"}}
+        @value={{viewSettingFor.name}}
+      />
+
+      <MalartuSelect
+        @label={{"Timezone"}}
+        @options={{timezoneOptions}}
+        @onChange={{action "updateClient" viewSettingFor.id "timezone"}}
+        @value={{viewSettingFor.timezone}}
+      />
+
+      <MalartuSelect
+        @label={{"Week"}}
+        @options={{weekOptions}}
+        @onChange={{action "updateClient" viewSettingFor.id "week"}}
+        @value={{viewSettingFor.week}}
+      />
+
+      {{#if (view-helper 'admin' user.account.view)}}
+        <MalartuSelect
+          @label={{"Parent Workspace"}}
+          @options={{availableWorkspaces}}
+          @onChange={{action "updateClient" viewSettingFor.id "filter"}}
+          @value={{viewSettingFor.filter}}
+        />
+      {{/if}}
 
       {{#if viewSettingFor.active}}
         {{#if (and updates.plan_id (not-eq updates.plan_id viewSettingFor.plan_id))}}

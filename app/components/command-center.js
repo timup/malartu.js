@@ -1,6 +1,6 @@
 import Component from "@ember/component";
 import { inject as service } from "@ember/service";
-import { set } from "@ember/object";
+import { computed, set } from "@ember/object";
 
 export default Component.extend({
   ajax: service(),
@@ -18,6 +18,50 @@ export default Component.extend({
   allowed: false,
 
   cacheDeleteLoading: false,
+
+  /**
+   * workspaces available to the organization
+   * @property availableWorkspaces
+   * @private
+   * @type {Array}
+   */
+  availableWorkspaces: computed("viewSettingFor", function () {
+    let workspaces = this.clients
+      .filter((client) => {
+        return client.id != this.viewSettingFor.id;
+      })
+      .map((client) => {
+        return { label: client.name, value: `client_id=${client.id}` };
+      });
+
+    return [{ label: "None", value: null }, ...workspaces];
+  }).readOnly(),
+
+  /**
+   * timezones available to the workspace
+   * @property timezoneOptions
+   * @private
+   * @type {Array}
+   */
+  timezoneOptions: computed(function () {
+    return this.timezones.all.map((timezone) => {
+      return {label: timezone, value: timezone}
+    });
+  }).readOnly(),
+
+  /**
+   * week options available to the workspace
+   * @property weekOptions
+   * @private
+   * @type {Array}
+   */
+  weekOptions: computed(function () {
+    return [
+      {label: "Monday to Sunday", value: 0},
+      {label: "Sunday to Saturday", value: 1},
+      {label: "Saturday to Friday", value: 2},
+    ]
+  }).readOnly(),
 
   didInsertElement() {
     if (this.openClientID) {
@@ -62,7 +106,9 @@ export default Component.extend({
         .then(
           () => {
             this.set("cacheDeleteLoading", false);
-            this.get("toast").toast({ message: `Cleared cache for ${client.name}` });
+            this.get("toast").toast({
+              message: `Cleared cache for ${client.name}`,
+            });
           },
           () => {}
         );
@@ -105,6 +151,13 @@ export default Component.extend({
       if (this.updates.plan_id) {
         data.plan_id = Number(this.updates.plan_id);
       }
+      if (this.updates.filter) {
+        if (this.updates.filter == "None") {
+          data.filter = "";
+        } else {
+          data.filter = this.updates.filter;
+        }
+      }
       this.set("savingClient", true);
       this.get("ajax")
         .put("/i2/clients/" + this.viewSettingFor.id, data)
@@ -114,6 +167,7 @@ export default Component.extend({
             set(this.viewSettingFor, "timezone", r.client.timezone);
             set(this.viewSettingFor, "week", r.client.week);
             set(this.viewSettingFor, "plan_id", r.client.plan_id);
+            set(this.viewSettingFor, "filter", r.client.filter);
             this.set("savingClient", false);
             this.showSettings(null);
           },
@@ -124,6 +178,9 @@ export default Component.extend({
     },
 
     updateClient: function (clientID, field, value) {
+      if (field == "filter") {
+        set(this.viewSettingFor, "filter", value);
+      }
       set(this.updates, field, value);
     },
 
