@@ -5,7 +5,10 @@
         {{#layout.section}}
           <img src="/assets/images/malartu.png" alt="malartu brand image" class="MalartuAuthentication__BrandImage">
           {{#malartu-card sectioned=true }}
-            {{#malartu-form-layout as |form|}}
+            <MalartuForm
+              @onSubmit={{action "login"}}
+            >
+              {{#malartu-form-layout as |form|}}
                 <MalartuTextField
                   @id="email" 
                   @label="Email"
@@ -26,12 +29,13 @@
                 <MalartuButton 
                   @loading={{loading}}
                   @text="Login"
-                  @onClick={{action "login"}} 
                   @submit=true 
                   @fullWidth=true 
                   @primary=true
                 />
-            {{/malartu-form-layout}}
+              {{/malartu-form-layout}}
+            </MalartuForm>
+            
           {{/malartu-card}}
         {{/layout.section}}
 
@@ -53,16 +57,3 @@
     </div>
   </div>
 {{/malartu-page}}
-
-{{!-- <div class="logIn">
-  <img src="/assets/images/malartu.png" alt="malartu brand image" class="MalartuAuthentication__BrandImage">
-  <div class="rendering">
-    <form>
-      
-        
-
-        
-      
-    </form>
-  </div>
-</div> --}}
