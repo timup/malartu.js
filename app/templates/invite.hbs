@@ -24,8 +24,12 @@
         {{/layout.section}}
 
         {{! Organization Level Access }}
-        {{#layout.section oneHalf=true}}
-          {{#malartu-card title="Select organization access" as |card|}}
+        {{#layout.section}}
+          {{#malartu-card 
+            sectioned=false
+            title="Select organization access" 
+            as |card|
+          }}
             {{#card.section}}
               <ul class="Malartu-OptionList__Options"  aria-multiselectable="">
                 <li aria-selected="" class="Malartu-OptionList-Option ember-view" {{action "add" "Customer" user.customer.id}}>
@@ -46,6 +50,7 @@
 
                     {{#if (array-contains permissionString (concat "Customer" user.customer.id))}}
                       <select class="malartu-input Malartu-OptionList-Select" id="customerLevel" {{action "prevent" bubbles=false}}>
+                        <option value="read">Member</option>
                         <option value="read">Read</option>
                         <option value="write">Write</option>
                         <option value="admin">Admin</option>
@@ -60,7 +65,7 @@
 
 
         {{! Organization Dashboards }}
-        {{#layout.section oneHalf=true}}
+        {{!-- {{#layout.section oneHalf=true}}
           {{#malartu-card title=(concat "Select " user.customer.name " dashboard access") as |card|}}
             {{#card.section}}
               {{#each dashboards.owned as |dashboard|}}
@@ -94,10 +99,10 @@
               {{/each}}
             {{/card.section}}
           {{/malartu-card}}
-        {{/layout.section}}
+        {{/layout.section}} --}}
 
         {{! Only show the other account when given access to the top account }}
-        {{!-- {{#if (and (not user.account.client) (gt user.accounts.length 0) (array-contains permissionString (concat "Customer" user.account.id)))}} --}}
+        {{#if (and (gt user.accounts.length 0) (array-contains permissionString (concat "Customer" user.account.customer_id)))}}
           {{#layout.section fullWidth=true}}
             {{#malartu-card title="Select workspace access" as |card|}}
               {{#card.section}}
@@ -133,11 +138,11 @@
               {{/card.section}}
             {{/malartu-card}}
           {{/layout.section}}
-        {{!-- {{/if}} --}}
+        {{/if}}
 
         {{#each user.accounts as |account|}}
           {{#if (and (array-contains permissionString (concat "Client" account.id)) (filter-helper dashboards.dashboards field="filter" value=(concat "client_id=" account.id)))}}
-            {{#layout.section oneThird=true}}
+            {{#layout.section}}
               {{#malartu-card title=(concat "Select dashboard access for workspace " account.name) as |card|}}
                 {{#card.section}}
                   {{#each (filter-helper dashboards.dashboards field="filter" value=(concat "client_id=" account.id)) as |dashboard|}}

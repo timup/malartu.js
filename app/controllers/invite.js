@@ -69,10 +69,6 @@ export default Controller.extend({
       }
     },
 
-    clearAccountFilter: function() {
-      this.user.setAccountFilter(null);
-    },
-
     // Prevent Propagation
     prevent: function() { },
   },
