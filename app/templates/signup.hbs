@@ -5,6 +5,9 @@
       {{#layout.section}}
         <img src="/assets/images/malartu-white.png" alt="malartu brand image" class="MalartuAuthentication__BrandImage">
         {{#malartu-card sectioned=true}}
+          <MalartuForm
+            @onSubmit={{action "signUp"}}
+          >
             {{#malartu-form-layout as |form|}}
               {{#form.group}}
                 {{malartu-text-field
@@ -19,8 +22,6 @@
                   type="text"
                   onChange=(action "verify")
                 }}
-                {{!-- <input type="text" class="malartu-input full" placeholder="First Name" id="first_name" onkeyup={{action "verify"}}>
-                <input type="text" class="malartu-input full" placeholder="Last Name" id="last_name" onkeyup={{action "verify"}}> --}}
               {{/form.group}}
 
               {{malartu-text-field
@@ -31,8 +32,6 @@
                 disabled=(gt email.length 3)
                 value=email 
               }}
-
-              {{!-- <input type="text" class="malartu-input full" value="{{email}}" placeholder="Email" id="email" onkeyup={{action "verify"}} disabled={{gt email.length 3}}> --}}
 
               {{malartu-text-field 
                 id="password"
@@ -47,13 +46,10 @@
                 type="password"
                 onChange=(action "verify")
               }}
-              {{!-- <input type="password" class="malartu-input full" placeholder="Password" id="password" onkeyup={{action "verify"}}> --}}
-
-              {{!-- <input type="password" class="malartu-input full" placeholder="Confirm Password" id="password_confirmation" onkeyup={{action "verify"}}> --}}
 
               {{malartu-button 
                 text="Sign Up"
-                onClick=(action "signUp") 
+                submit=true
                 disabled=disabled 
                 loading=loading
                 fullWidth=true 
@@ -61,6 +57,7 @@
               }}
 
             {{/malartu-form-layout}}
+          </MalartuForm>
         {{/malartu-card}}
       {{/layout.section}}
 
