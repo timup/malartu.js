@@ -65,7 +65,7 @@
           {{/malartu-collapsible}}
         </div>
 
-        <a class="hover link dropdown" onclick={{action "handleTemplatesClick"}}>
+        {{!-- <a class="hover link dropdown" onclick={{action "handleTemplatesClick"}}>
           {{#malartu-stack
             alignment="center"
             distribution="equalSpacing"
@@ -82,9 +82,14 @@
           open=templatesMenuOpen
         }}
           {{#link-to route="templates" query=(hash type="board") class="hover link sub-link"}}Boards{{/link-to}}
-          {{!-- {{#link-to route="templates" query=(hash type="block") class="hover link sub-link"}}Blocks{{/link-to}} --}}
-          {{!-- {{#link-to route="templates" query=(hash type="metric") class="hover link sub-link"}}Metrics{{/link-to}} --}}
-        {{/malartu-collapsible}}
+          {{#link-to route="templates" query=(hash type="block") class="hover link sub-link"}}Blocks{{/link-to}}
+          {{#link-to route="templates" query=(hash type="metric") class="hover link sub-link"}}Metrics{{/link-to}}
+        {{/malartu-collapsible}} --}}
+
+        {{#link-to route="templates" class="hover link"}}
+          {{fa-icon "window-restore"}} &nbsp;
+          Templates
+        {{/link-to}}
 
         <a class="hover link dropdown" onclick={{action "handleMetricsClick"}}>
           {{#malartu-stack
@@ -107,7 +112,7 @@
           {{/if}}
           {{#link-to "metrics.show" "custom" class="hover link sub-link"}}Custom{{/link-to}}
           {{#link-to "groupings" class="hover link sub-link"}}Groupings{{/link-to}}
-          {{#link-to "metrics.show" "user_defined" class="hover link sub-link"}}User-Defined{{/link-to}}
+          {{#link-to "metrics.show" "user_defined" class="hover link sub-link"}}User Defined{{/link-to}}
         {{/malartu-collapsible}}
 
 
