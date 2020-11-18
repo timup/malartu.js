@@ -4,8 +4,9 @@
     {{#malartu-text-style variation=goalVariation}}
       {{number-helper number type=object.numberType decimals=object.decimalPlaces}}
     {{/malartu-text-style}}
+
     {{#if object.variancePercent}}
-      <div class="variance {{if (lte variance 0) "in-gray"}}" style="{{{if (gt variance 0) (concat "color: " user.theme.html.primary)}}}">
+      <div class="variance">
         {{#if (lt variance 0)}}
           {{fa-icon "caret-down"}}
         {{else}}

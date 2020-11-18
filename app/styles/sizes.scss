@@ -5,12 +5,14 @@
       height: 300px;
       position: relative;
       overflow: hidden;
+
       .number {
         text-align: center;
         position: absolute;
-
         width: 100%;
+
         .variance {
+          color: $gray;
           padding-top: 25px;
           display: inline-block;
           font-size: 12px;
@@ -28,9 +30,12 @@
           top: calc(50% - 20px);
         }
       }
+
       .nextTo {
         position: absolute;
-        bottom: 5px; left: 5px;
+        bottom: 5px;
+        left: 5px;
+
         .label {
           font-size: 11px;
           color: $gray;
@@ -39,7 +44,7 @@
 
       .goal {
         position: absolute;
-        bottom: 5px; 
+        bottom: 5px;
         right: 5px;
         text-align: right;
 
@@ -50,26 +55,51 @@
       }
     }
     @media #{$large-and-up} {
-      &.size-1 .numberView .number { font-size: 40px; top: calc(50% - 20px); }
+      &.size-1 .numberView .number {
+        font-size: 40px;
+        top: calc(50% - 20px);
+      }
     }
-    .malartu-u-animation { margin: 100px auto; }
+    .malartu-u-animation {
+      margin: 100px auto;
+    }
     min-height: 25px;
     display: inline-block;
     float: left;
     // 5px -2x margin
     // 1px -2x border
-    &.size-1 { width: calc(33.3% - 10px - 2px);; }
-    &.size-2 { width: calc(50% - 10px - 2px); }
-    &.size-3 { width: calc(66.66% - 10px - 2px); }
-    &.size-4, .table { width: calc(100% - 10px - 2px); }
-    &.table, &.sheet {
-      &.size-5, .table { width: calc(100% - 10px - 2px); }
+    &.size-1 {
+      width: calc(33.3% - 10px - 2px);
     }
-    &.bar, &.line, &.number, &.stacked, &.pie, &.scatter {
+    &.size-2 {
+      width: calc(50% - 10px - 2px);
+    }
+    &.size-3 {
+      width: calc(66.66% - 10px - 2px);
+    }
+    &.size-4,
+    .table {
+      width: calc(100% - 10px - 2px);
+    }
+    &.table,
+    &.sheet {
+      &.size-5,
+      .table {
+        width: calc(100% - 10px - 2px);
+      }
+    }
+    &.bar,
+    &.line,
+    &.number,
+    &.stacked,
+    &.pie,
+    &.scatter {
       &.size-5 {
         width: calc(100% - 10px - 2px);
         height: 500px;
-        .malartu-u-animation { margin: 175px auto; }
+        .malartu-u-animation {
+          margin: 175px auto;
+        }
       }
     }
 
@@ -86,66 +116,91 @@
       min-height: 32px;
     }
 
-
-
     margin: 5px;
     border: 1px solid $lightergray;
     border-radius: $borderRadius;
 
-    h4 { font-size: 14px; margin: spacing("extra-tight") spacing("tight") 0px spacing("tight"); text-align: left; min-height: 20px; }
+    h4 {
+      font-size: 14px;
+      margin: spacing("extra-tight") spacing("tight") 0px spacing("tight");
+      text-align: left;
+      min-height: 20px;
+    }
     .displayPeriod {
-      font-size: 10px; color: $gray;
+      font-size: 10px;
+      color: $gray;
       line-height: 10px;
       text-align: left;
       margin: 0px spacing("tight") spacing("extra-tight") spacing("tight");
     }
     position: relative;
 
-    &.mode-edit{
+    &.mode-edit {
       border-bottom-left-radius: 0px;
       &.editingObject {
         z-index: $zindex1;
       }
     }
 
-    .actions, .edit {
+    .actions,
+    .edit {
       position: absolute;
       font-size: 14px;
-      a { display: inline-block; color: black; margin: 2px 5px; cursor: pointer; }
+      a {
+        display: inline-block;
+        color: black;
+        margin: 2px 5px;
+        cursor: pointer;
+      }
     }
-    .edit { top: 5px; right: 10px; }
+    .edit {
+      top: 5px;
+      right: 10px;
+    }
     .actions {
       background-color: white;
-      top: 100%; left: -1px;
+      top: 100%;
+      left: -1px;
       padding: 2px 8px;
       border: 1px solid $lightergray;
       border-top: 0px;
       border-bottom-right-radius: $borderRadius;
       border-bottom-left-radius: $borderRadius;
-      .poisitioning, .sizes { display: inline-block; }
-      .sizes { margin-left: 5px; }
+      .poisitioning,
+      .sizes {
+        display: inline-block;
+      }
+      .sizes {
+        margin-left: 5px;
+      }
       display: none;
       z-index: $zindex2;
     }
-    &:hover { .actions { display: block; }}
+    &:hover {
+      .actions {
+        display: block;
+      }
+    }
     .info {
       position: absolute;
-      top: spacing(tight); right: spacing(tight);
+      top: spacing(tight);
+      right: spacing(tight);
 
-      .ember-basic-dropdown-trigger[aria-expanded=true] {
+      .ember-basic-dropdown-trigger[aria-expanded="true"] {
         button {
           @include state(active);
         }
       }
 
       a {
-        display: block;;
+        display: block;
         font-size: 12px;
         color: $gray;
       }
       .infoList {
         position: absolute;
-        top: 100%; right: 0px;
+        top: 100%;
+        right: 0px;
         width: 200px;
         background-color: white;
         border: 1px solid $lightgray;
