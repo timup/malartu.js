@@ -1,3 +1,4 @@
+import { on } from '@ember/object/evented';
 import Service from "@ember/service";
 import { inject as service } from "@ember/service";
 import config from "malartu-frontend/config/environment";
@@ -27,7 +28,7 @@ export default Service.extend({
 
   accounts: [],
 
-  initializeFromCookie: function() {
+  initializeFromCookie: on("init", function() {
     this.setKeys(
       this.fetchCookie("malartuToken"),
       this.fetchCookie("malartuSecret")
@@ -37,7 +38,7 @@ export default Service.extend({
     if (!this.verified) {
       this.setUser();
     }
-  }.on("init"),
+  }),
 
   logIn: function(user) {
     this.setKeys(atob(user.token), atob(user.secret));
