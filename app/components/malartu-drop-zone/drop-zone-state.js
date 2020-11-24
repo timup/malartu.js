@@ -51,12 +51,12 @@ export default EmberObject.extend({
   numFiles: 0,
 
   overlayText: computed('type', function() {
-    let type = this.get('type');
+    let type = this.type;
     return get(dropZone, `overlayText${capitalize(type)}`);
   }),
 
   errorOverlayText: computed('type', function() {
-    let type = this.get('type');
+    let type = this.type;
     return get(dropZone, `errorOverlayText${capitalize(type)}`);
   }),
 });

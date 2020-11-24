@@ -39,7 +39,7 @@ export default Component.extend({
    * @type {String}
    */
   listType: computed('type', function() {
-    let type = this.get('type');
+    let type = this.type;
     if (allowedListTypes.indexOf(type) === -1) {
       type = defaultListType;
     }
@@ -57,7 +57,7 @@ export default Component.extend({
   listElementClass: computed('listType', function() {
     let classNames = ['Malartu-List'];
 
-    let type = this.get('listType');
+    let type = this.listType;
     classNames.push(`Malartu-List--type${classify(type)}`);
 
     return classNames.join(' ');

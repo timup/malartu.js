@@ -217,7 +217,7 @@ export default Component.extend({
         this.object.showDataLabels || this.object.showAxisLabels
           ? [ChartAnnotation, ChartDataLabels]
           : [ChartAnnotation],
-      type: this.chartJSType(this.get("object"), this.get("object")),
+      type: this.chartJSType(this.object, this.object),
       data: {
         labels: labels,
         datasets: datasets
@@ -391,7 +391,7 @@ export default Component.extend({
   },
 
   goalAnnotationOptions() {
-    const goal = this.get("goal");
+    const goal = this.goal;
     const showGoal = this.get("object.showGoal");
 
     let labelOptions = {

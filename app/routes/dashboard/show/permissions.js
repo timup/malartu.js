@@ -11,8 +11,8 @@ export default Route.extend(NotLoggedIn, {
     return {
       dashboard: this.modelFor("dashboard/show"),
       dashboardSid: dashboardSid,
-      permissions: this.get("permissionsTask").perform(dashboardSid),
-      users: this.get("usersTask").perform()
+      permissions: this.permissionsTask.perform(dashboardSid),
+      users: this.usersTask.perform()
     };
   },
 
@@ -24,7 +24,7 @@ export default Route.extend(NotLoggedIn, {
   }).cancelOn("deactivate"),
 
   usersTask: task(function*() {
-    let users = yield this.get("ajax")
+    let users = yield this.ajax
       .request("/i2/users")
       .then(
         response => {

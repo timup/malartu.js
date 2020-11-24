@@ -64,17 +64,17 @@ export default Component.extend({
   },
   // Submit the form with the token ID.
   stripeTokenHandler: function(token) {
-    var data = { stripeToken: token.id, price: this.get("expectedPrice") };
+    var data = { stripeToken: token.id, price: this.expectedPrice };
     var email = document.getElementById("email");
     if(email) { data.email = email.value; }
     var checkout = this;
-    this.get("ajax").put("/i2/customer", data).then((response) => {
-      this.get("toast").toast({message: "Complete!"});
+    this.ajax.put("/i2/customer", data).then((response) => {
+      this.toast.toast({message: "Complete!"});
       this.completedCheckout(response);
       document.getElementById('stripeCheckout').disabled = false;
       document.getElementById('stripeCheckout').innerHTML = checkout.checkoutCall;
     }, (error)=> {
-      this.get("toast").toast({error: error});
+      this.toast.toast({error: error});
       document.getElementById('stripeCheckout').disabled = false;
       document.getElementById('stripeCheckout').innerHTML = checkout.checkoutCall;
     });
@@ -84,7 +84,7 @@ export default Component.extend({
       var checkout = this;
       document.getElementById('stripeCheckout').disabled = true;
       document.getElementById('stripeCheckout').innerHTML = "Loading...";
-      this.get("stripe").createToken(this.get("card")).then(function(result) {
+      this.stripe.createToken(this.card).then(function(result) {
         if (result.error) {
           // Inform the user if there was an error.
           var errorElement = document.getElementById('card-errors');

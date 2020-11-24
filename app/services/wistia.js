@@ -35,13 +35,13 @@ export default Service.extend({
 
   clearCurrentlyPlaying(video) {
     let hashedId = video.hashedId();
-    if (get(this, 'currentlyPlaying') === hashedId) {
+    if (this.currentlyPlaying === hashedId) {
       set(this, 'currentlyPlaying', null);
     }
   },
 
   getCurrentlyPlaying() {
-    return get(this, 'currentlyPlaying');
+    return this.currentlyPlaying;
   },
 
   getVideo(matcher) {

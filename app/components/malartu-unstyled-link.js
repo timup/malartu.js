@@ -107,10 +107,10 @@ export default Component.extend({
   }),
 
   target: computed('external', function() {
-    return this.get('external') ? '_blank' : null;
+    return this.external ? '_blank' : null;
   }).readOnly(),
 
   rel: computed('external', function() {
-    return this.get('external') ? 'noopener noreferrer' : null;
+    return this.external ? 'noopener noreferrer' : null;
   }).readOnly(),
 });

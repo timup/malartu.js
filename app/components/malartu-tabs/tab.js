@@ -55,7 +55,7 @@ export default Component.extend({
   onClick() {},
 
   tabClass: computed("selected", function() {
-    let selected = this.get("selected");
+    let selected = this.selected;
 
     return selected
       ? "Malartu-Tabs__Tab Malartu-Tabs__Tab--selected"

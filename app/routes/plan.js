@@ -5,7 +5,7 @@ export default Route.extend({
   ajax: service(),
   
   model: function() {
-    return this.get("ajax").request("/i2/customer/cost").then((response) => {
+    return this.ajax.request("/i2/customer/cost").then((response) => {
       return response;
     }, ()=> {
     });

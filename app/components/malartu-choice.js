@@ -94,7 +94,7 @@ export default Component.extend({
    * @private
    */
   shouldRenderError: computed('error', function() {
-    let error = this.get('error');
+    let error = this.error;
 
     return error && typeof error !== 'boolean';
   }),
@@ -103,6 +103,6 @@ export default Component.extend({
    * @private
    */
   helpTextId: computed('inputId', function() {
-    return `${this.get('inputId')}HelpText`;
+    return `${this.inputId}HelpText`;
   }).readOnly(),
 });

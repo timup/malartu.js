@@ -11,7 +11,7 @@ export default Controller.extend({
         name: document.getElementById("customerName").value,
         plan_id: document.getElementById("planID").value,
       };
-      this.get("ajax").post("/i2/admin/customers", data).then(() => {
+      this.ajax.post("/i2/admin/customers", data).then(() => {
         this.send('filterBy', null);
       }, ()=> {
       });
@@ -19,7 +19,7 @@ export default Controller.extend({
     filterBy: function(filter) {
       var string = ""
       if(filter) { string = filter; }
-      this.get("ajax").request("/i2/admin/customers?filter="+string).then((response) => {
+      this.ajax.request("/i2/admin/customers?filter="+string).then((response) => {
         this.set("customers", response.customers);
       }, ()=> {
       });
@@ -52,7 +52,7 @@ export default Controller.extend({
     }
   ),
   getPlans: function() {
-    this.get("ajax").request("/i2/plans").then((response) => {
+    this.ajax.request("/i2/plans").then((response) => {
       this.set("plans", response.plans);
     }, ()=> {
     });

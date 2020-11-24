@@ -204,7 +204,7 @@ export default Component.extend({
    * @private
    */
   rangeWrapperClassNames: computed("error", "disabled", function () {
-    let { error, disabled } = this.getProperties("error", "disabled");
+    let { error, disabled } = this;
     let classNames = ["Malartu-RangeSlider"];
 
     if (error) {
@@ -231,12 +231,7 @@ export default Component.extend({
     "value",
     "sliderProgress",
     function () {
-      let { min, max, value: current, sliderProgress } = this.getProperties(
-        "min",
-        "max",
-        "value",
-        "sliderProgress"
-      );
+      let { min, max, value: current, sliderProgress } = this;
       let styleProps = assign(
         { min, max, current },
         {
@@ -266,7 +261,7 @@ export default Component.extend({
    * @private
    */
   sliderProgress: computed("min", "max", "value", function () {
-    let { min, max, value } = this.getProperties("min", "max", "value");
+    let { min, max, value } = this;
     return ((value - min) * 100) / (max - min);
   }).readOnly(),
 
@@ -278,7 +273,7 @@ export default Component.extend({
    * @private
    */
   hasError: computed("error", function () {
-    return Boolean(this.get("error")).toString();
+    return Boolean(this.error).toString();
   }).readOnly(),
 
   /**
@@ -289,7 +284,7 @@ export default Component.extend({
    * @private
    */
   ariaDescribedBy: computed("error", "helpText", function () {
-    let { error, helpText, id } = this.getProperties("error", "helpText", "id");
+    let { error, helpText, id } = this;
     let describedBy = [];
 
     if (error) {
@@ -311,15 +306,15 @@ export default Component.extend({
    * @private
    */
   shouldShowOutput: computed("disabled", "output", function () {
-    let { disabled, output } = this.getProperties("disabled", "output");
+    let { disabled, output } = this;
     return !disabled && output;
   }).readOnly(),
 
   actions: {
     handleChange(event) {
-      this.get("onChange")(
+      this.onChange(
         parseFloat(event.currentTarget.value),
-        this.get("id")
+        this.id
       );
     },
   },

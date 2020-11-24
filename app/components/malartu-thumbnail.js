@@ -52,7 +52,7 @@ export default Component.extend({
    * @private
    */
   sizeClass: computed('size', function() {
-    let size = this.get('size');
+    let size = this.size;
     if (allowedSizes.indexOf(size) === -1) {
       size = defaultSize;
       warn(

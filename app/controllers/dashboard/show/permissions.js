@@ -14,10 +14,10 @@ export default Controller.extend({
 
   searchFilterUsers: task(function *() {
     yield timeout(800);
-    this.get('filteredUsersTask').perform();
+    this.filteredUsersTask.perform();
   }).restartable(),
   filteredUsersTask: task(function*() {
-    return yield this.get("ajax").request("/i2/users?filter="+(this.searchValue || "").toLowerCase())
+    return yield this.ajax.request("/i2/users?filter="+(this.searchValue || "").toLowerCase())
       .then(
         response => {
           this.set("searchedUsers", response.users);
@@ -58,7 +58,7 @@ export default Controller.extend({
     }
   }),
   pendingInvitesTask: task(function*(id) {
-    return yield this.get("ajax").request("/i2/invites?only=dashboard&dashboard_id="+id).then((response) => {
+    return yield this.ajax.request("/i2/invites?only=dashboard&dashboard_id="+id).then((response) => {
       return response.invites;
     }, ()=> {
       return [];
@@ -68,7 +68,7 @@ export default Controller.extend({
   actions: {
     addUser() {
       let user = this.filteredUsers[0];
-      this.get("ajax")
+      this.ajax
         .post(
           "/i2/dashboards/" + this.get("model.dashboardSid") + "/permissions",
           {
@@ -79,10 +79,10 @@ export default Controller.extend({
         .then(
           () => {
             this.get("model.permissions.value").update();
-            this.get("toast").toast({ message: `${user.value} added to dashboard` });
+            this.toast.toast({ message: `${user.value} added to dashboard` });
           },
           error => {
-            this.get("toast").toast({ response: error });
+            this.toast.toast({ response: error });
           }
         );
     },
@@ -100,7 +100,7 @@ export default Controller.extend({
         ]
       };
 
-      this.get("ajax").post("/i2/invites", {invite: data}).then((r) => {
+      this.ajax.post("/i2/invites", {invite: data}).then((r) => {
         this.toast.toast({message: "We sent your invite to "+email});
         this.pendingInvites.value.unshiftObject(r.invite)
       }, (e)=> {

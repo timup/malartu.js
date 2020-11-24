@@ -14,7 +14,7 @@ export default Component.extend({
   itemId: null,
 
   accessibilityLabel: computed("createdAt", function() {
-    return `View snapshot from ${this.get("createdAt")}`;
+    return `View snapshot from ${this.createdAt}`;
   }).readOnly(),
 
   createdAt: computed("item.createdAt", function() {

@@ -13,10 +13,10 @@ export default Route.extend(AdminOnly, {
     if(p.filterBy && p.filterID) {
       filter = "filter_by="+p.filterBy+"&filter_id="+p.filterID;
     }
-    return this.get("ajax").request("/i2/admin/clients?"+filter).then((response) => {
+    return this.ajax.request("/i2/admin/clients?"+filter).then((response) => {
       return response;
     }, (e)=> {
-      this.get("toast").toast({response: e});
+      this.toast.toast({response: e});
       return {clients: []};
     });
   }

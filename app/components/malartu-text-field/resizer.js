@@ -74,7 +74,7 @@ export default Component.extend(
     'data-test-text-field-resizer': true,
 
     finalContents: computed('contents', function() {
-      let contents = this.get('contents');
+      let contents = this.contents;
 
       contents = contents
         ? `${contents.replace(REPLACE_REGEX, replaceEntity)}<br>`
@@ -84,7 +84,7 @@ export default Component.extend(
     }).readOnly(),
 
     contentsForMinimumLines: computed('minimumLines', function() {
-      let minimumLines = this.get('minimumLines');
+      let minimumLines = this.minimumLines;
       let content = '';
 
       for (let line = 0; line < minimumLines; line++) {
@@ -106,10 +106,7 @@ export default Component.extend(
       let contentHeight = contentNode.offsetHeight;
       let minimumHeight = minimumLinesNode.offsetHeight;
       let newHeight = Math.max(contentHeight, minimumHeight);
-      let { currentHeight, onHeightChange } = this.getProperties(
-        'currentHeight',
-        'onHeightChange'
-      );
+      let { currentHeight, onHeightChange } = this;
 
       if (newHeight !== currentHeight) {
         this.scheduleTask('actions', () => {

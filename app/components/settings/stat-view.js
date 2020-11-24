@@ -15,7 +15,7 @@ export default Component.extend({
   },
 
   fetchStats: function() {
-    this.get("ajax").request("/i2/customer/stats").then((response) => {
+    this.ajax.request("/i2/customer/stats").then((response) => {
       this.set("stats", response);
     }, ()=> {
     });

@@ -296,12 +296,7 @@ export default Component.extend(ContextBoundEventListenersMixin, {
     'state.error',
     'sizeClass',
     function() {
-      let { outline, isDragging, state, sizeClass } = this.getProperties(
-        'outline',
-        'isDragging',
-        'state',
-        'sizeClass'
-      );
+      let { outline, isDragging, state, sizeClass } = this;
 
       let classNames = ['Malartu-DropZone', sizeClass];
       let error = state.get('error');
@@ -329,7 +324,7 @@ export default Component.extend(ContextBoundEventListenersMixin, {
   }).readOnly(),
 
   ariaDisabled: computed('disabled', function() {
-    return isPresent(this.get('disabled')) ? 'true' : null;
+    return isPresent(this.disabled) ? 'true' : null;
   }).readOnly(),
 
   sizeClass: computed('state.size', function() {
@@ -339,7 +334,7 @@ export default Component.extend(ContextBoundEventListenersMixin, {
 
   showDragOverlay: computed('isDragging', 'state.error', 'overlay', function() {
     let error = this.get('state.error');
-    let { isDragging, overlay } = this.getProperties('isDragging', 'overlay');
+    let { isDragging, overlay } = this;
 
     return isDragging && !error && overlay;
   }).readOnly(),
@@ -358,14 +353,7 @@ export default Component.extend(ContextBoundEventListenersMixin, {
       onDropRejected,
       allowMultiple,
       state,
-    } = this.getProperties(
-      'disabled',
-      'onDrop',
-      'onDropAccepted',
-      'onDropRejected',
-      'allowMultiple',
-      'state'
-    );
+    } = this;
     let numFiles = state.get('numFiles');
 
     if (disabled || (!allowMultiple && numFiles > 0)) {
@@ -401,12 +389,7 @@ export default Component.extend(ContextBoundEventListenersMixin, {
     event.preventDefault();
     event.stopPropagation();
 
-    let { disabled, onDragEnter, allowMultiple, state } = this.getProperties(
-      'disabled',
-      'onDragEnter',
-      'allowMultiple',
-      'state'
-    );
+    let { disabled, onDragEnter, allowMultiple, state } = this;
 
     if (disabled || (!allowMultiple && state.get('numFiles') > 0)) {
       return;
@@ -435,12 +418,7 @@ export default Component.extend(ContextBoundEventListenersMixin, {
     event.preventDefault();
     event.stopPropagation();
 
-    let { disabled, onDragOver, allowMultiple, state } = this.getProperties(
-      'disabled',
-      'onDragOver',
-      'allowMultiple',
-      'state'
-    );
+    let { disabled, onDragOver, allowMultiple, state } = this;
 
     if (disabled || (!allowMultiple && state.get('numFiles') > 0)) {
       return;
@@ -460,13 +438,7 @@ export default Component.extend(ContextBoundEventListenersMixin, {
       allowMultiple,
       dropNode,
       state,
-    } = this.getProperties(
-      'disabled',
-      'onDragLeave',
-      'allowMultiple',
-      'dropNode',
-      'state'
-    );
+    } = this;
 
     if (disabled || (!allowMultiple && state.get('numFiles') > 0)) {
       return;
@@ -492,7 +464,7 @@ export default Component.extend(ContextBoundEventListenersMixin, {
     throttle(
       this,
       function() {
-        let node = this.get('node');
+        let node = this.node;
         let size = this.get('state.size');
         let width = getRectForNode(node).width;
 
@@ -511,11 +483,7 @@ export default Component.extend(ContextBoundEventListenersMixin, {
   },
 
   getValidatedFiles(files) {
-    let { accept, allowMultiple, customValidator } = this.getProperties(
-      'accept',
-      'allowMultiple',
-      'customValidator'
-    );
+    let { accept, allowMultiple, customValidator } = this;
 
     let acceptedFiles = [];
     let rejectedFiles = [];
@@ -546,7 +514,7 @@ export default Component.extend(ContextBoundEventListenersMixin, {
   },
 
   setupEvents() {
-    let dropNode = this.get('dropNode');
+    let dropNode = this.dropNode;
     if (isNone(dropNode)) {
       return;
     }
@@ -560,7 +528,7 @@ export default Component.extend(ContextBoundEventListenersMixin, {
   },
 
   setNode() {
-    let dropOnPage = this.get('dropOnPage');
+    let dropOnPage = this.dropOnPage;
     let dropzoneContainer = this.element.querySelector('.Malartu-DropZone');
 
     this.setProperties({
@@ -572,30 +540,28 @@ export default Component.extend(ContextBoundEventListenersMixin, {
   },
 
   getDerivedStateFromProps() {
-    let { id, error, type, overlayText, errorOverlayText } = this.get(
-      'state'
-    ).getProperties('id', 'error', 'type', 'overlayText', 'errorOverlayText');
+    let { id, error, type, overlayText, errorOverlayText } = this.state;
 
-    let newId = this.get('id') || guidFor(this);
+    let newId = this.id || guidFor(this);
     if (id !== null && id !== newId) {
       this.set('state.id', newId);
     }
 
-    if (error !== this.get('error')) {
-      this.set('state.error', this.get('error'));
+    if (error !== this.error) {
+      this.set('state.error', this.error);
     }
 
-    let newType = this.get('type');
+    let newType = this.type;
     if (isPresent(newType) && newType !== type) {
       this.set('state.type', newType);
     }
 
-    let newOverlayText = this.get('overlayText');
+    let newOverlayText = this.overlayText;
     if (isPresent(newOverlayText) && newOverlayText !== overlayText) {
       this.set('state.overlayText', newOverlayText);
     }
 
-    let newErrorOverlayText = this.get('errorOverlayText');
+    let newErrorOverlayText = this.errorOverlayText;
     if (
       isPresent(newErrorOverlayText) &&
       newErrorOverlayText !== errorOverlayText
@@ -605,7 +571,7 @@ export default Component.extend(ContextBoundEventListenersMixin, {
   },
 
   open() {
-    let fileInputNode = this.get('fileInputNode');
+    let fileInputNode = this.fileInputNode;
 
     if (isNone(fileInputNode)) {
       return;
@@ -617,7 +583,7 @@ export default Component.extend(ContextBoundEventListenersMixin, {
   triggerFileDialog() {
     this.open();
 
-    let close = this.get('onFileDialogClose');
+    let close = this.onFileDialogClose;
 
     if (close) {
       scheduleOnce('afterRender', close);
@@ -641,10 +607,10 @@ export default Component.extend(ContextBoundEventListenersMixin, {
     this._super(...arguments);
 
     this.setNode();
-    this.set('state.error', this.get('error'));
+    this.set('state.error', this.error);
     this.setupEvents();
 
-    if (this.get('openFileDialog')) {
+    if (this.openFileDialog) {
       this.triggerFileDialog();
     }
   },
@@ -652,18 +618,14 @@ export default Component.extend(ContextBoundEventListenersMixin, {
   didUpdateAttrs() {
     this._super(...arguments);
 
-    if (this.get('openFileDialog')) {
+    if (this.openFileDialog) {
       this.triggerFileDialog();
     }
   },
 
   actions: {
     handleClick(event) {
-      let { onClick, disabled, allowMultiple } = this.getProperties(
-        'onClick',
-        'disabled',
-        'allowMultiple'
-      );
+      let { onClick, disabled, allowMultiple } = this;
       let numFiles = this.get('state.numFiles');
 
       if (disabled || (!allowMultiple && numFiles > 0)) {

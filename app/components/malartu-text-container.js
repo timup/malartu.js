@@ -43,7 +43,7 @@ export default Component.extend({
    * @private
    */
   spacingClass: computed('spacing', function() {
-    let spacing = this.get('spacing');
+    let spacing = this.spacing;
     if (allowedSpacings.indexOf(spacing) > -1) {
       return `Malartu-TextContainer--spacing${classify(spacing)}`;
     }

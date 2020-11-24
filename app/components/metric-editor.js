@@ -136,7 +136,7 @@ export default Component.extend({
         this.editingMetric.formula.pushObject(metric);
       }
 
-      this.get("toast").toast({
+      this.toast.toast({
         message: `${metric.name} added to formula`
       });
     },
@@ -167,7 +167,7 @@ export default Component.extend({
         });
       }
       this.send("stopAdding");
-      this.get("toast").toast({
+      this.toast.toast({
         message: `${number} added to formula`
       });
     },
@@ -178,16 +178,16 @@ export default Component.extend({
         name: operator
       });
       this.send("stopAdding");
-      this.get("toast").toast({
+      this.toast.toast({
         message: `Operator added to formula`
       });
     },
 
     addFunction: function(func) {
       if (this.get("editingMetric.function") == func) {
-        set(this.get("editingMetric"), "function", "eval");
+        set(this.editingMetric, "function", "eval");
       } else {
-        set(this.get("editingMetric"), "function", func);
+        set(this.editingMetric, "function", func);
         if (func == "if") {
           this.setIf();
         }
@@ -307,14 +307,14 @@ export default Component.extend({
   saveCustom: function() {
     if (this.editingMetric.function && this.editingMetric.function == "if") {
       if (!this.ifMetric || !this.ifMetric.name) {
-        this.get("toast").toast({
+        this.toast.toast({
           message: "You must select a metric to compare"
         });
         return false;
       }
       var formula = [this.ifMetric];
       if (!this.ifSteps || this.ifSteps.length == 0) {
-        this.get("toast").toast({ message: "You must add If tests" });
+        this.toast.toast({ message: "You must add If tests" });
         return false;
       }
       for (var i = 0; i < this.ifSteps.length; i++) {
@@ -324,7 +324,7 @@ export default Component.extend({
           !step.operator.name ||
           step.operator.name.length == 0
         ) {
-          this.get("toast").toast({
+          this.toast.toast({
             message: "Step " + (i + 1) + " must have an operator"
           });
           return false;
@@ -334,13 +334,13 @@ export default Component.extend({
           !step.compared.name ||
           step.compared.name.length == 0
         ) {
-          this.get("toast").toast({
+          this.toast.toast({
             message: "Step " + (i + 1) + " must have an compared metric/number"
           });
           return false;
         }
         if (!step.return || !step.return.name || step.return.name.length == 0) {
-          this.get("toast").toast({
+          this.toast.toast({
             message: "Step " + (i + 1) + " must have an return value"
           });
           return false;
@@ -354,41 +354,41 @@ export default Component.extend({
 
 
     if (this.phantom) {
-      this.get("ajax")
-        .post("/i2/custom_metrics/validate", this.get("editingMetric"))
+      this.ajax
+        .post("/i2/custom_metrics/validate", this.editingMetric)
         .then(
           (response) => {
             this.savedMetric(response.custom_metric);
           },
           e => {
-            this.get("toast").toast({ response: e });
+            this.toast.toast({ response: e });
           }
         );
     }else{
       this.set("editingMetric.name", document.getElementById("CMname").value);
       if (this.get("editingMetric.id")) {
-        this.get("ajax")
+        this.ajax
           .put(
             "/i2/custom_metrics/" + this.get("editingMetric.id"),
-            this.get("editingMetric")
+            this.editingMetric
           )
           .then(
             () => {
               this.stopEditing();
             },
             e => {
-              this.get("toast").toast({ response: e });
+              this.toast.toast({ response: e });
             }
           );
       } else {
-        this.get("ajax")
-          .post("/i2/custom_metrics", this.get("editingMetric"))
+        this.ajax
+          .post("/i2/custom_metrics", this.editingMetric)
           .then(
             () => {
               this.stopEditing();
             },
             e => {
-              this.get("toast").toast({ response: e });
+              this.toast.toast({ response: e });
             }
           );
       }
@@ -401,7 +401,7 @@ export default Component.extend({
       aggregate: document.getElementById("aggregate").value
     };
     if (this.get("editingMetric.id")) {
-      this.get("ajax")
+      this.ajax
         .put("/i2/user_defined_metrics/" + this.get("editingMetric.id"), params)
         .then(
           () => {
@@ -410,7 +410,7 @@ export default Component.extend({
           () => {}
         );
     } else {
-      this.get("ajax")
+      this.ajax
         .post("/i2/user_defined_metrics", params)
         .then(
           () => {

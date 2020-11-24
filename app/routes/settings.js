@@ -5,7 +5,7 @@ import NotLoggedIn from "malartu-frontend/mixins/notloggedin";
 export default Route.extend(NotLoggedIn, {
   ajax: service(),
   model: function () {
-    return this.get("ajax")
+    return this.ajax
       .request("/i2/customer/cost")
       .then(
         (r) => {

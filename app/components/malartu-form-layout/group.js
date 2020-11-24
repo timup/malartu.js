@@ -69,19 +69,19 @@ export default Component.extend({
   'data-test-form-layout-group': true,
 
   titleID: computed('title', function() {
-    if (isBlank(this.get('title'))) {
+    if (isBlank(this.title)) {
       return;
     }
 
-    return idVariation(this.get('elementId'), 'Title');
+    return idVariation(this.elementId, 'Title');
   }).readOnly(),
 
   helpTextID: computed('helpText', function() {
-    if (isBlank(this.get('helpText'))) {
+    if (isBlank(this.helpText)) {
       return;
     }
 
-    return helpTextId(this.get('elementId'));
+    return helpTextId(this.elementId);
   }).readOnly(),
 
   didRender() {

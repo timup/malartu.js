@@ -104,7 +104,7 @@ export default Component.extend({
 
   add(plural) {
     var sid = this.get("dashboard.sid");
-    return this.get("ajax")
+    return this.ajax
       .post(
         "/i2/dashboards/" +
           sid +
@@ -115,7 +115,7 @@ export default Component.extend({
       )
       .then(
         (response) => {
-          set(this.get("object"), plural, response.object[plural]);
+          set(this.object, plural, response.object[plural]);
           return response;
         },
         () => {}
@@ -132,7 +132,7 @@ export default Component.extend({
         this.get("dashboard.sid") +
         "/objects/" +
         this.get("object.id");
-      this.get("ajax")
+      this.ajax
         .post(base + "/rows", { row: row })
         .then(
           (r) => {
@@ -141,7 +141,7 @@ export default Component.extend({
             );
           },
           (e) => {
-            this.get("toast").toast({ response: e });
+            this.toast.toast({ response: e });
           }
         );
     },
@@ -189,14 +189,14 @@ export default Component.extend({
       } else {
         cell = this.object.rows[0];
       }
-      this.get("ajax")
+      this.ajax
         .request("/i2/metrics/" + cell.metric.metric_id + "/copies")
         .then(
           (r) => {
             this.set("copies", r.metrics);
           },
           (e) => {
-            this.get("toast").toast({ response: e });
+            this.toast.toast({ response: e });
           }
         );
     },
@@ -205,7 +205,7 @@ export default Component.extend({
         return true;
       } else {
         var sid = this.get("dashboard.sid");
-        this.get("ajax")
+        this.ajax
           .delete(
             "/i2/dashboards/" +
               sid +
@@ -221,7 +221,7 @@ export default Component.extend({
               })[0];
               if (column) {
                 this.get("object.columns").removeObject(column);
-                this.set("object.updated", this.get("random").hex(10));
+                this.set("object.updated", this.random.hex(10));
               }
             },
             () => {}
@@ -233,7 +233,7 @@ export default Component.extend({
         return true;
       } else {
         var sid = this.get("dashboard.sid");
-        this.get("ajax")
+        this.ajax
           .delete(
             "/i2/dashboards/" +
               sid +
@@ -249,7 +249,7 @@ export default Component.extend({
               })[0];
               if (row) {
                 this.get("object.rows").removeObject(row);
-                this.set("object.updated", this.get("random").hex(10));
+                this.set("object.updated", this.random.hex(10));
               }
             },
             () => {}
@@ -276,7 +276,7 @@ export default Component.extend({
     copyRowFor: function (row, name) {
       var sid = this.get("dashboard.sid");
       var component = this;
-      this.get("ajax")
+      this.ajax
         .post(
           "/i2/dashboards/" +
             sid +
@@ -316,12 +316,12 @@ export default Component.extend({
                   this.saveField("cells", component.object.cells);
                 },
                 (e) => {
-                  this.get("toast").toast({ response: e });
+                  this.toast.toast({ response: e });
                 }
               );
           },
           (e) => {
-            this.get("toast").toast({ response: e });
+            this.toast.toast({ response: e });
           }
         );
     },
@@ -332,7 +332,7 @@ export default Component.extend({
       dup.name = name;
       dup.id = null;
       dup.rows = [];
-      this.get("ajax")
+      this.ajax
         .post(
           "/i2/dashboards/" +
             sid +
@@ -362,12 +362,12 @@ export default Component.extend({
                   this.getMetrics(this.get("editingObject.id")); // fetch object
                 },
                 (e) => {
-                  this.get("toast").toast({ response: e });
+                  this.toast.toast({ response: e });
                 }
               );
           },
           (e) => {
-            this.get("toast").toast({ response: e });
+            this.toast.toast({ response: e });
           }
         );
     },
@@ -410,7 +410,7 @@ export default Component.extend({
     ];
     var bincr = this.get("object.display_increment");
     var bperiod = this.get("object.period");
-    this.get("ajax")
+    this.ajax
       .put("/i2/dashboards/" + sid + "/objects/" + this.get("object.id"), data)
       .then(
         (response) => {
@@ -424,9 +424,9 @@ export default Component.extend({
           }
           // Update Variance fields from source
           if (["budget", "prior"].includes(field)) {
-            set(this.get("object"), "variance", response.object.variance);
+            set(this.object, "variance", response.object.variance);
             set(
-              this.get("object"),
+              this.object,
               "variancePercent",
               response.object.variancePercent
             );
@@ -447,7 +447,7 @@ export default Component.extend({
           }
 
           // Set the object value
-          set(this.get("object"), field, response.object[field]);
+          set(this.object, field, response.object[field]);
 
           // TODO - need to diff old object with new object...
           // multiple fields could change, as in the case
@@ -456,13 +456,13 @@ export default Component.extend({
           // this is a hacky fix for now on period change
           if (field === "period") {
             set(
-              this.get("object"),
+              this.object,
               "display_increment",
               response.object["display_increment"]
             );
           }
 
-          this.set("object.updated", this.get("random").hex(10));
+          this.set("object.updated", this.random.hex(10));
         },
         () => {}
       );
@@ -476,7 +476,7 @@ export default Component.extend({
     directional = this.get("object." + type + "s").filter(function (r) {
       return r.id == id;
     })[0];
-    return this.get("ajax")
+    return this.ajax
       .put(
         "/i2/dashboards/" +
           sid +
@@ -494,7 +494,7 @@ export default Component.extend({
             set(directional, field, value);
           }
           if (["budget", "prior"].includes(field)) {
-            set(this.get("object"), "cells", resp.object.cells);
+            set(this.object, "cells", resp.object.cells);
             this.getMetrics(this.object.id); // fetch updated metrics for object
           }
 
@@ -507,7 +507,7 @@ export default Component.extend({
             "showGoal",
           ];
           if (overrides.includes(field)) {
-            set(this.get("object"), "updated", this.get("random").hex(10));
+            set(this.object, "updated", this.random.hex(10));
           }
           return resp;
         },

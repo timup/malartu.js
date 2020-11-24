@@ -75,14 +75,14 @@ export default Component.extend({
    * @private
    */
   elementTagName: computed('variation', function() {
-    return variationElement(this.get('variation'));
+    return variationElement(this.variation);
   }).readOnly(),
 
   /**
    * @private
    */
   textStyleClasses: computed('variation', 'classes', function() {
-    let { variation, classes } = this.getProperties('variation', 'classes');
+    let { variation, classes } = this;
     if (Object.keys(variationValue).includes(variation)) {
       classes = `Malartu-TextStyle--variation${classify(variation)} ${classes}`;
     }

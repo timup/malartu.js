@@ -58,8 +58,8 @@ export default Component.extend({
   },
   fetchSchedules: function () {
     var filter = "";
-    if (this.get("filter") && this.get("filter").length > 0) {
-      filter = "?" + this.get("filter");
+    if (this.filter && this.filter.length > 0) {
+      filter = "?" + this.filter;
     }
 
     let stubbedResponse = {
@@ -306,7 +306,7 @@ export default Component.extend({
       },
     };
 
-    this.get("ajax")
+    this.ajax
       .request("/i2/schedules" + filter)
       .then(
         (resp) => {

@@ -10,7 +10,7 @@ export default Route.extend({
 
   model: function() {
     return {
-      templates: this.get("templatesTask").perform()
+      templates: this.templatesTask.perform()
     };
   },
 

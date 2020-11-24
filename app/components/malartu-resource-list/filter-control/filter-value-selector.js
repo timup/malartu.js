@@ -56,7 +56,7 @@ export default Component.extend({
   FilterType,
 
   showOperatorOptions: computed('filter.{type,operatorText}', function() {
-    let filter = this.get('filter');
+    let filter = this.filter;
     let type = get(filter, 'type');
     let operatorText = get(filter, 'operatorText');
 
@@ -71,7 +71,7 @@ export default Component.extend({
     'filter.{label,operatorText}',
     'filterKey',
     function() {
-      let { filter, filterKey } = this.getProperties('filter', 'filterKey');
+      let { filter, filterKey } = this;
 
       return {
         componentName: 'malartu-select',
@@ -93,11 +93,7 @@ export default Component.extend({
   }).readOnly(),
 
   handleOperatorOptionChange(operatorKey) {
-    let { value, onChange, onFilterKeyChange } = this.getProperties(
-      'value',
-      'onChange',
-      'onFilterKeyChange'
-    );
+    let { value, onChange, onFilterKeyChange } = this;
     onFilterKeyChange(operatorKey);
 
     if (!value) {
@@ -110,7 +106,7 @@ export default Component.extend({
   didInsertElement() {
     this._super(...arguments);
 
-    let filter = this.get('filter');
+    let filter = this.filter;
     let { operatorText, type } = filter;
 
     if (

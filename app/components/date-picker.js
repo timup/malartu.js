@@ -25,7 +25,7 @@ export default Component.extend({
     }
   }),
   didInsertElement: function() {
-    var id = this.get('inputID');
+    var id = this.inputID;
     var picker = new Pikaday({
       field: document.getElementById(id),
       format: "YYYY-MM-DD",

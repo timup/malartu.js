@@ -14,14 +14,14 @@ export default Controller.extend({
         user: {
           password: password.value,
           password_confirmation: passwordC.value,
-          reset_password_token: this.get('reset_password_token')
+          reset_password_token: this.reset_password_token
         }
       };
-      this.get("ajax").put("/leaf/password/reset", data, true).then((r) => {
-        this.get('toast').toast({message: "Reset your password."});
+      this.ajax.put("/leaf/password/reset", data, true).then((r) => {
+        this.toast.toast({message: "Reset your password."});
         this.transitionToRoute("login");
       }, (e)=> {
-        this.get("toast").toast({response: e});
+        this.toast.toast({response: e});
       });
     },
     verify: function() {

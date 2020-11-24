@@ -8,8 +8,8 @@ export default Component.extend({
   tagName: "",
 
   customMetric: computed("metric", function() {
-    var metric = this.get("metric");
-    return this.get("customMetrics").filter(function(m) {
+    var metric = this.metric;
+    return this.customMetrics.filter(function(m) {
       return m.id == metric.id;
     })[0];
   }),

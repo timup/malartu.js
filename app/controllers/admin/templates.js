@@ -44,11 +44,11 @@ export default Controller.extend({
       data[name] = value;
 
       if(name == "json") { data[name] = JSON.parse(value); }
-      this.get("ajax").put("/i2/admin/templates/"+id, {template: data}).then(() => {
+      this.ajax.put("/i2/admin/templates/"+id, {template: data}).then(() => {
         if(name == "json") { value = JSON.parse(value); }
         set(this.viewingTemplate, name, value);
       }, (e)=> {
-        this.get("toast").toast({response: e});
+        this.toast.toast({response: e});
       });
     },
 
@@ -56,11 +56,11 @@ export default Controller.extend({
       let data = {};
       data.description = value;
 
-      this.get("ajax").put("/i2/admin/templates/"+id, {template: data}).then(() => {
+      this.ajax.put("/i2/admin/templates/"+id, {template: data}).then(() => {
         if(name == "json") { value = JSON.parse(value); }
         set(this.viewingTemplate, name, value);
       }, (e)=> {
-        this.get("toast").toast({response: e});
+        this.toast.toast({response: e});
       });
     },
 
@@ -74,21 +74,21 @@ export default Controller.extend({
 
     create: function() {
       var data = {
-        author_description: this.get("newTemplateAuthorDescription"),
-        author_link: this.get("newTemplateAuthorLink"),
-        author_name: this.get("newTemplateAuthorName"),
-        name: this.get("newTemplateName"),
-        description: this.get("newTemplateDescription"),
-        kind: this.get("newTemplateKind"),
+        author_description: this.newTemplateAuthorDescription,
+        author_link: this.newTemplateAuthorLink,
+        author_name: this.newTemplateAuthorName,
+        name: this.newTemplateName,
+        description: this.newTemplateDescription,
+        kind: this.newTemplateKind,
         live: false,
-        image_url: this.get("newTemplateImageUrl"),
-        video_link: this.get("newTemplateVideoLink")
+        image_url: this.newTemplateImageUrl,
+        video_link: this.newTemplateVideoLink
       };
-      this.get("ajax").post("/i2/admin/templates", {template: data}).then((resp) => {
+      this.ajax.post("/i2/admin/templates", {template: data}).then((resp) => {
         this.model.templates.pushObject(resp.template);
         this.set("creating", false);
       }, (e)=> {
-        this.get("toast").toast({response: e});
+        this.toast.toast({response: e});
       });
     },
   },

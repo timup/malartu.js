@@ -32,11 +32,11 @@ export default Controller.extend({
 
   alerts: computed("user.filter", function() {
     this.store.unloadAll("alert");
-    return this.get("alertsTask").perform();
+    return this.alertsTask.perform();
   }),
   goals: computed("user.filter", function() {
     this.store.unloadAll("goal");
-    return this.get("goalsTask").perform();
+    return this.goalsTask.perform();
   }),
   alertsTask: task(function*() {
     let alerts = yield this.store.findAll("alert");
@@ -54,7 +54,7 @@ export default Controller.extend({
     },
 
     deleteGoals() {
-      this.get("selectedItems").forEach(goalId => {
+      this.selectedItems.forEach(goalId => {
         this.deleteGoal(goalId);
       });
     },
@@ -128,7 +128,7 @@ export default Controller.extend({
     goal
       .destroyRecord()
       .then(() => {
-        this.get("selectedItems").removeObject(goalId);
+        this.selectedItems.removeObject(goalId);
       })
       .catch(error => {
         goal.rollbackAttributes();
@@ -139,10 +139,10 @@ export default Controller.extend({
   addMetricWarning(metric) {
     let warning = `${metric.name} was not added, a goal for this metric already exists.`;
 
-    if (this.get("addedMetricWarnings") === null) {
+    if (this.addedMetricWarnings === null) {
       this.set("addedMetricWarnings", A([warning]));
     } else {
-      this.get("addedMetricWarnings").pushObject(warning);
+      this.addedMetricWarnings.pushObject(warning);
     }
     this.set("showWarningBanner", true);
   },

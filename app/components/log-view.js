@@ -14,7 +14,7 @@ export default Component.extend({
     this.fetchLogs();
   }),
   rows: computed("logs.length", "viewing", function() {
-    return this.get("logs").slice(0, this.get("viewing")).map(function(log) {
+    return this.logs.slice(0, this.viewing).map(function(log) {
       var icon = "user";
       if(log.action == "viewed") { icon = "eye"; }
       if(log.action == "updated") { icon = "pen"; }
@@ -24,7 +24,7 @@ export default Component.extend({
     });
   }),
   fetchLogs: function() {
-    this.get("ajax").request(this.url).then((response) => {
+    this.ajax.request(this.url).then((response) => {
       this.set("logs", response.logs);
       var viewing = 5;
       if(response.logs.length < viewing) { viewing = response.logs.length; }
@@ -34,7 +34,7 @@ export default Component.extend({
   },
   actions: {
     showMore: function() {
-      this.set("viewing", this.get("viewing") + 20);
+      this.set("viewing", this.viewing + 20);
     },
   },
 });

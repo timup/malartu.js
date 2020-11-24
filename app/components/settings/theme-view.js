@@ -7,8 +7,8 @@ export default Component.extend({
   user: service(),
   actions: {
     updateTheme: function(themeID) {
-      this.get("ajax").put("/i2/customer", {theme_id: themeID}).then((response) => {
-        set(this.get("user"), "theme", response.customer.theme);
+      this.ajax.put("/i2/customer", {theme_id: themeID}).then((response) => {
+        set(this.user, "theme", response.customer.theme);
       }, ()=> {
       });
     },

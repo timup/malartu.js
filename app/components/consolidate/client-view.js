@@ -30,7 +30,7 @@ export default Component.extend({
     "reloadSort",
     "customMetrics.length",
     function() {
-      var cms = this.get("customMetrics") || [];
+      var cms = this.customMetrics || [];
       return cms
         .filter(function(cm) {
           return cm.topLevel;
@@ -44,9 +44,9 @@ export default Component.extend({
     "allMetrics",
     "reloadUnmapped",
     function() {
-      if (this.get("customMetrics")) {
+      if (this.customMetrics) {
 
-        var inFormula = this.get("customMetrics").flatMap(function(cm) {
+        var inFormula = this.customMetrics.flatMap(function(cm) {
           return cm.formula
             .filter(function(m) {
               return m.type == "metric";
@@ -56,7 +56,7 @@ export default Component.extend({
             });
         });
 
-        var unmapped = (this.get("allMetrics") || []).filter(function(m) {
+        var unmapped = (this.allMetrics || []).filter(function(m) {
           return !inFormula.includes("metric:" + m.id);
         });
 
@@ -68,8 +68,8 @@ export default Component.extend({
   ),
 
   unmappedMetricsList: computed("unmapped", function() {
-    let metrics = this.get("allMetrics").filter(metric => {
-      let unmapped = this.get("unmapped");
+    let metrics = this.allMetrics.filter(metric => {
+      let unmapped = this.unmapped;
       if (unmapped.includes(metric)) {
         return true;
       }
@@ -83,7 +83,7 @@ export default Component.extend({
   }),
 
   didInsertElement: function() {
-    this.get("ajax")
+    this.ajax
       .request("/i2/schedules?client_id=" + this.get("client.id"))
       .then(
         response => {
@@ -100,15 +100,15 @@ export default Component.extend({
               "client_id=" +
               this.get("client.id") +
               "&report=" +
-              this.get("filter");
+              this.filter;
             this.set("steps", [
               {
-                name: this.get("filter"),
+                name: this.filter,
                 url: "/i2/" + schedule.integration + "/metrics?" + params
               }
             ]);
             this.set("schedule", schedule);
-            this.get("ajax")
+            this.ajax
               .request("/i2/" + schedule.integration + "/all?" + params)
               .then(
                 resp => {
@@ -123,9 +123,9 @@ export default Component.extend({
   },
 
   editNextMetric() {
-    let customMetric = this.get("editingCustomMetric");
-    let currentIndex = this.get("sortedCustomMetrics").indexOf(customMetric);
-    let nextMetric = this.get("sortedCustomMetrics").objectAt(currentIndex + 1);
+    let customMetric = this.editingCustomMetric;
+    let currentIndex = this.sortedCustomMetrics.indexOf(customMetric);
+    let nextMetric = this.sortedCustomMetrics.objectAt(currentIndex + 1);
 
     if (nextMetric) {
       this.setEditingCM(nextMetric);
@@ -136,24 +136,24 @@ export default Component.extend({
     addMetric: function(metric) {
       let addedMetric = Array.isArray(metric) ? metric[0] : metric;
 
-      if (this.get("editingCustomMetric")) {
+      if (this.editingCustomMetric) {
         this.updateCustomMetric(
-          this.get("editingCustomMetric"),
-          this.get("client"),
+          this.editingCustomMetric,
+          this.client,
           addedMetric
         );
         this.editNextMetric();
       } else {
-        this.get("toast").toast({message: "Adding " + addedMetric.name + " to the consolidation."})
-        this.addAsCustomMetric(addedMetric, this.get("index"));
+        this.toast.toast({message: "Adding " + addedMetric.name + " to the consolidation."})
+        this.addAsCustomMetric(addedMetric, this.index);
       }
     },
 
     editMetricFor: function(customMetric) {
-      this.forClient(this.get("client"));
+      this.forClient(this.client);
       this.setEditingCM(customMetric);
       if (!this.steps || this.steps.length <= 0) {
-        this.get("toast").toast({
+        this.toast.toast({
           message: "Clients need an active schedule to consolidate data"
         });
       }
@@ -185,20 +185,20 @@ export default Component.extend({
     },
 
     transitionToClientSchedule(client, integration) {
-      this.get("toast").toast({
+      this.toast.toast({
         message: "Switching to " + client.name
       });
       later(() => {
-        this.get("user").setAccountFilter("client_id=" + client.id);
-        this.get("router").transitionTo("schedules/show", integration);
+        this.user.setAccountFilter("client_id=" + client.id);
+        this.router.transitionTo("schedules/show", integration);
       }, 600);
     },
 
     toggleUnmappedMetrics: function() {
-      this.forClient(this.get("client"));
-      this.set("showUnmapped", !this.get("showUnmapped"));
+      this.forClient(this.client);
+      this.set("showUnmapped", !this.showUnmapped);
       if (!this.steps || this.steps.length <= 0) {
-        this.get("toast").toast({
+        this.toast.toast({
           message: "Clients need an active schedule to consolidate data"
         });
       }

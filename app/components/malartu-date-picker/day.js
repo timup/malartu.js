@@ -101,13 +101,7 @@ export default Component.extend({
         isDateToday,
         inHoveringRange,
         inRange,
-      } = this.getProperties(
-        'selected',
-        'disabled',
-        'isDateToday',
-        'inHoveringRange',
-        'inRange'
-      );
+      } = this;
 
       if (selected) {
         classNames.push('Malartu-DatePicker__Day--selected');
@@ -130,30 +124,30 @@ export default Component.extend({
   ).readOnly(),
 
   date: computed('day', function() {
-    let day = this.get('day');
+    let day = this.day;
     return day.getDate();
   }).readOnly(),
 
   isDateToday: computed('day', function() {
-    let day = this.get('day');
+    let day = this.day;
     return isSameDay(new Date(), day);
   }).readOnly(),
 
   focused: computed('focusedDate', 'day', function() {
-    let { focusedDate, day } = this.getProperties('focusedDate', 'day');
+    let { focusedDate, day } = this;
 
     return focusedDate != null && isSameDay(day, focusedDate);
   }).readOnly(),
 
   selected: computed('selectedDates', 'day', function() {
-    let { selectedDates, day } = this.getProperties('selectedDates', 'day');
+    let { selectedDates, day } = this;
 
     return selectedDates != null && dateIsSelected(day, selectedDates);
   }).readOnly(),
 
   inRange: computed('selectedDates', 'day', function() {
-    let selectedDates = this.get('selectedDates');
-    let day = this.get('day');
+    let selectedDates = this.selectedDates;
+    let day = this.day;
     return selectedDates != null && dateIsInRange(day, selectedDates);
   }).readOnly(),
 
@@ -162,11 +156,7 @@ export default Component.extend({
     'disableDatesBefore',
     'disableDatesAfter',
     function() {
-      let { day, disableDatesBefore, disableDatesAfter } = this.getProperties(
-        'day',
-        'disableDatesBefore',
-        'disableDatesAfter'
-      );
+      let { day, disableDatesBefore, disableDatesAfter } = this;
 
       return (
         (disableDatesBefore && isDateBefore(day, disableDatesBefore)) ||
@@ -176,10 +166,10 @@ export default Component.extend({
   ).readOnly(),
 
   ariaLabel: computed('day', 'isDateToday', 'date', function() {
-    let isDateToday = this.get('isDateToday');
-    let day = this.get('day');
+    let isDateToday = this.isDateToday;
+    let day = this.day;
     let month = monthsArray[day.getMonth()];
-    let date = this.get('date');
+    let date = this.date;
     let year = day.getFullYear();
 
     return `${isDateToday ? 'Today ' : ''}${month} ${date} ${year}`;
@@ -198,13 +188,7 @@ export default Component.extend({
         disabled,
         date,
         isDateToday,
-      } = this.getProperties(
-        'focused',
-        'selected',
-        'disabled',
-        'date',
-        'isDateToday'
-      );
+      } = this;
 
       return (focused || selected || isDateToday || date === 1) && !disabled
         ? 0
@@ -218,16 +202,13 @@ export default Component.extend({
     'hoverDate',
     'allowRange',
     function() {
-      let { day, allowRange } = this.getProperties('day', 'allowRange');
+      let { day, allowRange } = this;
 
       if (!allowRange || day === null) {
         return false;
       }
 
-      let { selectedDates = {}, hoverDate } = this.getProperties(
-        'selectedDates',
-        'hoverDate'
-      );
+      let { selectedDates = {}, hoverDate } = this;
 
       const { start, end } = selectedDates;
 
@@ -236,6 +217,6 @@ export default Component.extend({
   ).readOnly(),
 
   dataTestDatePickerDate: computed('day', function() {
-    return this.get('day').toISOString();
+    return this.day.toISOString();
   }).readOnly(),
 });

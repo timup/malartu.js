@@ -6,14 +6,14 @@ export default Component.extend({
   user: service(),
   tagName: "",
   customMetric: computed("metric", function() {
-    var metric = this.get("metric");
-    return this.get("customMetrics").filter(function(m) {
+    var metric = this.metric;
+    return this.customMetrics.filter(function(m) {
       return m.id == metric.id;
     })[0];
   }),
   seletedInEditing: computed("editing.length", function() {
-    var metric = this.get("metric");
-    return this.get("editing").filter(function(m) {
+    var metric = this.metric;
+    return this.editing.filter(function(m) {
       return m.type == metric.type && m.id == metric.id;
     }).length > 0;
   }),

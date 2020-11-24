@@ -137,28 +137,21 @@ export default Component.extend({
     let thisMonth = now.getMonth();
     let thisYear = now.getFullYear();
 
-    return thisMonth === this.get('month') && thisYear === this.get('year');
+    return thisMonth === this.month && thisYear === this.year;
   }).readOnly(),
 
   monthDisplayName: computed('month', function() {
-    return monthsArray[this.get('month')];
+    return monthsArray[this.month];
   }).readOnly(),
 
   weeks: computed('month', 'year', 'weekStartsOn', function() {
-    let { month, year, weekStartsOn } = this.getProperties(
-      'month',
-      'year',
-      'weekStartsOn'
-    );
+    let { month, year, weekStartsOn } = this;
 
     return getWeeksForMonth(month, year, weekStartsOn);
   }).readOnly(),
 
   weekdays: computed('current', 'weekStartsOn', function() {
-    let { current, weekStartsOn } = this.getProperties(
-      'current',
-      'weekStartsOn'
-    );
+    let { current, weekStartsOn } = this;
     let day = new Date().getDay();
 
     return getWeekdaysOrdered(weekStartsOn).map((weekday, i) => {
@@ -172,9 +165,9 @@ export default Component.extend({
 
   actions: {
     handleDateClick(day) {
-      let range = getNewRange(this.get('selected'), day);
+      let range = getNewRange(this.selected, day);
 
-      this.get('onChange')(range);
+      this.onChange(range);
     },
   },
 });

@@ -5,7 +5,7 @@ export default Component.extend({
   ajax: service(),
   newOrgDisabled: true,
   didInsertElement: function() {
-    this.get("ajax").request("/i2/plans/"+this.get("id")).then((response) => {
+    this.ajax.request("/i2/plans/"+this.id).then((response) => {
       this.set("plan", response.plan);
       this.set("customer", response.customer);
     }, ()=> {
@@ -21,7 +21,7 @@ export default Component.extend({
     startNewAccountOnTrial: function() {
       var name = document.getElementById("newOrgID").value;
       var data = { customer: { name: name } };
-      this.get("ajax").put("/i2/plans/"+this.get("id"), data).then((response) => {
+      this.ajax.put("/i2/plans/"+this.id, data).then((response) => {
         window.location.reload();
       }, ()=> {
       });

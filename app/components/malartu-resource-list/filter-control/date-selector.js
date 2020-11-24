@@ -188,17 +188,17 @@ export default Component.extend({
   dateOptionTypes: computed(function() {
     return {
       past: [
-        ...this.get('datePastOptions'),
-        ...this.get('dateComparatorOptions'),
+        ...this.datePastOptions,
+        ...this.dateComparatorOptions,
       ],
       future: [
-        ...this.get('dateFutureOptions'),
-        ...this.get('dateComparatorOptions'),
+        ...this.dateFutureOptions,
+        ...this.dateComparatorOptions,
       ],
       full: [
-        ...this.get('datePastOptions'),
-        ...this.get('dateFutureOptions'),
-        ...this.get('dateComparatorOptions'),
+        ...this.datePastOptions,
+        ...this.dateFutureOptions,
+        ...this.dateComparatorOptions,
       ],
     };
   }).readOnly(),
@@ -208,10 +208,7 @@ export default Component.extend({
   }).readOnly(),
 
   dateTextFieldValue: computed('userInputDate', 'selectedDate', function() {
-    const { userInputDate, selectedDate } = this.getProperties(
-      'userInputDate',
-      'selectedDate'
-    );
+    const { userInputDate, selectedDate } = this;
 
     if (!userInputDate && !selectedDate) {
       return undefined;
@@ -237,12 +234,7 @@ export default Component.extend({
         filterKey,
         filterMinKey,
         filterMaxKey,
-      } = this.getProperties(
-        'filterValue',
-        'filterKey',
-        'filterMinKey',
-        'filterMaxKey'
-      );
+      } = this;
 
       return getDateFilterOption(
         filterValue,
@@ -254,7 +246,7 @@ export default Component.extend({
   ).readOnly(),
 
   showDatePredicate: computed('dateFilterOption', function() {
-    let dateFilterOption = this.get('dateFilterOption');
+    let dateFilterOption = this.dateFilterOption;
 
     return (
       dateFilterOption === DateFilterOption.OnOrBefore ||
@@ -263,7 +255,7 @@ export default Component.extend({
   }).readOnly(),
 
   dateOptions: computed('dateOptionType', function() {
-    let dateOptionType = this.get('dateOptionType') || 'full';
+    let dateOptionType = this.dateOptionType || 'full';
 
     return this.get(`dateOptionTypes.${dateOptionType}`);
   }).readOnly(),
@@ -276,14 +268,7 @@ export default Component.extend({
       filterMaxKey,
       initialConsumerFilterKey,
       selectedDate,
-    } = this.getProperties(
-      'onFilterValueChange',
-      'onFilterKeyChange',
-      'filterMinKey',
-      'filterMaxKey',
-      'initialConsumerFilterKey',
-      'selectedDate'
-    );
+    } = this;
 
     if (!initialConsumerFilterKey) {
       return;
@@ -314,10 +299,7 @@ export default Component.extend({
   },
 
   handleDateFieldChange(value) {
-    let { onFilterValueChange, userInputDateError } = this.getProperties(
-      'onFilterValueChange',
-      'userInputDateError'
-    );
+    let { onFilterValueChange, userInputDateError } = this;
 
     if (value.length === 0) {
       this.set('selectedDate', undefined);
@@ -332,10 +314,7 @@ export default Component.extend({
   },
 
   handleDateBlur() {
-    let { onFilterValueChange, dateTextFieldValue } = this.getProperties(
-      'onFilterValueChange',
-      'dateTextFieldValue'
-    );
+    let { onFilterValueChange, dateTextFieldValue } = this;
 
     if (!dateTextFieldValue || !isValidDate(dateTextFieldValue)) {
       this.setProperties({
@@ -347,7 +326,7 @@ export default Component.extend({
       return;
     }
 
-    let userInputDate = this.get('userInputDate');
+    let userInputDate = this.userInputDate;
     if (!userInputDate) {
       return;
     }
@@ -367,10 +346,7 @@ export default Component.extend({
   },
 
   handleDateChanged() {
-    let { onFilterValueChange, selectedDate } = this.getProperties(
-      'onFilterValueChange',
-      'selectedDate'
-    );
+    let { onFilterValueChange, selectedDate } = this;
 
     if (!selectedDate) {
       return;
@@ -402,9 +378,9 @@ export default Component.extend({
     this._super(...arguments);
 
     this.setProperties({
-      datePickerMonth: this.get('now').getMonth(),
-      datePickerYear: this.get('now').getYear(),
-      initialConsumerFilterKey: this.get('filterKey'),
+      datePickerMonth: this.now.getMonth(),
+      datePickerYear: this.now.getYear(),
+      initialConsumerFilterKey: this.filterKey,
     });
   },
 });

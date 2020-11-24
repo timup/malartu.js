@@ -132,7 +132,7 @@ export default Component.extend({
   hasDismiss: bool('onDismiss').readOnly(),
 
   role: computed('status', function() {
-    let status = this.get('status');
+    let status = this.status;
     if (status === 'warning' || status === 'critical') {
       return 'alert';
     }
@@ -141,12 +141,12 @@ export default Component.extend({
   }).readOnly(),
 
   iconName: computed('icon', 'status', function() {
-    let icon = this.get('icon');
+    let icon = this.icon;
     if (isPresent(icon)) {
       return icon;
     }
 
-    let status = this.get('status');
+    let status = this.status;
     if (isBlank(status) || !supportedStatuses.includes(status)) {
       status = 'default';
     }
@@ -155,7 +155,7 @@ export default Component.extend({
   }).readOnly(),
 
   iconColor: computed('status', function() {
-    let status = this.get('status');
+    let status = this.status;
     if (isBlank(status) || !supportedStatuses.includes(status)) {
       status = 'default';
     }
@@ -164,7 +164,7 @@ export default Component.extend({
   }).readOnly(),
 
   headingId: computed('title', function() {
-    if (isBlank(this.get('title'))) {
+    if (isBlank(this.title)) {
       return;
     }
 
@@ -172,7 +172,7 @@ export default Component.extend({
   }).readOnly(),
 
   statusClass: computed('status', function() {
-    let status = this.get('status');
+    let status = this.status;
     if (isBlank(status) || !supportedStatuses.includes(status)) {
       return;
     }

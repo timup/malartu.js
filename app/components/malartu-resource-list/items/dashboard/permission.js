@@ -12,7 +12,7 @@ export default Component.extend({
   itemId: null,
 
   accessibilityLabel: computed("userName", function() {
-    return `View details for ${this.get("userName")}`;
+    return `View details for ${this.userName}`;
   }).readOnly(),
 
   userName: computed("item.name", function() {
@@ -26,13 +26,13 @@ export default Component.extend({
 
   actions: {
     handleUpdatePermission(value) {
-      let id = this.get("itemId");
+      let id = this.itemId;
       this.updatePermission(id, value);
     },
 
     delete() {
       this.item.destroyRecord({
-        adapterOptions: { dashboardSid: this.get("dashboardSid") }
+        adapterOptions: { dashboardSid: this.dashboardSid }
       });
     }
   }

@@ -37,7 +37,7 @@ export default Component.extend({
    * @private
    */
   showSecondaryActions: computed('secondaryActions', function() {
-    return isArray(this.get('secondaryActions'));
+    return isArray(this.secondaryActions);
   }).readOnly(),
 
   actions: {

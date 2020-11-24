@@ -188,7 +188,7 @@ export default Component.extend(EditableTable, {
 
   actions: {
     dropdown(rowID) {
-      var row = this.get("objectRows").filter(function(r) {
+      var row = this.objectRows.filter(function(r) {
         return r.id == rowID;
       })[0];
       set(row, "showChildren", !row.showChildren);

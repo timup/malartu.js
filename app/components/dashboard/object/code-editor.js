@@ -7,7 +7,7 @@ export default Component.extend({
   random: service(),
   toast: service(),
   json: computed("object", function() {
-    return JSON.stringify(this.get("object"), null, 2);
+    return JSON.stringify(this.object, null, 2);
   }),
   actions: {
     setJSON: function(text) {
@@ -20,7 +20,7 @@ export default Component.extend({
         }
       }
       var sid = this.get("dashboard.sid");
-      this.get('ajax').put('/i2/dashboards/'+sid+'/objects/'+this.get("object.id"), {object: changes}).then((response) => {
+      this.ajax.put('/i2/dashboards/'+sid+'/objects/'+this.get("object.id"), {object: changes}).then((response) => {
         for (var i = 0; i < Object.keys(json).length; i++) {
           var key = Object.keys(json)[i];
           if(json[key] != this.object[key]) {
@@ -30,7 +30,7 @@ export default Component.extend({
         }
         this.set("object.updated", this.random.hex(10));
       }, (e)=> {
-        this.get('toast').toast({response: e});
+        this.toast.toast({response: e});
       });
     },
   }

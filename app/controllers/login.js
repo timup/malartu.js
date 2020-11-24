@@ -19,7 +19,7 @@ export default Controller.extend({
       var password = document.getElementById("password");
       if (email && password) {
         this.set("loading", true);
-        this.get("ajax")
+        this.ajax
           .post(
             "/leaf/users/sign_in",
             { user: { email: email.value, password: password.value } },
@@ -27,10 +27,10 @@ export default Controller.extend({
           )
           .then(
             (response) => {
-              this.get("user").logIn(response.user);
+              this.user.logIn(response.user);
               this.set("loading", false);
-              if (this.get("to")) {
-                this.transitionToRoute(this.get("to"));
+              if (this.to) {
+                this.transitionToRoute(this.to);
               } else {
                 this.transitionToRoute("dashboard");
               }

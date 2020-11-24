@@ -21,7 +21,7 @@ export default Controller.extend({
 
   invites: computed("user.account.{id,client}", function() {
     if(this.user.user && this.user.user.id){
-      return this.get("invitesTask").perform();
+      return this.invitesTask.perform();
     }else {
       return {};
     }
@@ -38,7 +38,7 @@ export default Controller.extend({
 
   permissions: computed("user.account.{id,client}", function() {
     if(this.user.user && this.user.user.id){
-      return this.get("permissionsTask").perform();
+      return this.permissionsTask.perform();
     }else {
       return {};
     }
@@ -78,16 +78,16 @@ export default Controller.extend({
 
   actions: {
     addUser: function(user) {
-      this.get("ajax")
+      this.ajax
         .post("/i2/customer/permissions", { email: user.email, view: "read" })
         .then(
           response => {
             var permission = response.permission;
             permission.email = user.email;
-            this.get("permissions").pushObject(permission);
+            this.permissions.pushObject(permission);
           },
           e => {
-            this.get("toast").toast({ response: e });
+            this.toast.toast({ response: e });
           }
         );
     },
@@ -104,10 +104,10 @@ export default Controller.extend({
         if (permission) {
           this.set("showingEditUserModal", true);
           this.set("editingPermission", permission);
-          var current = this.get("dashboardsService")
+          var current = this.dashboardsService
             .get("owned")
             .mapBy("id");
-          this.get("ajax")
+          this.ajax
             .request("/i2/team/" + permission.forId)
             .then(
               response => {
@@ -152,7 +152,7 @@ export default Controller.extend({
 
     findUsers: function(value) {
       if (value.length > 4) {
-        this.get("ajax")
+        this.ajax
           .request("/i2/users?filter=" + value)
           .then(
             response => {
@@ -209,7 +209,7 @@ export default Controller.extend({
 
   setPermission: function(url, email, permission, view, object) {
     if (permission && permission.id && view == "none") {
-      this.get("ajax")
+      this.ajax
         .delete(url + "/" + permission.id)
         .then(
           () => {
@@ -219,11 +219,11 @@ export default Controller.extend({
             set(permission, "id", null);
           },
           e => {
-            this.get("toast").toast({ response: e });
+            this.toast.toast({ response: e });
           }
         );
     } else if (permission && permission.id) {
-      return this.get("ajax")
+      return this.ajax
         .put(url + "/" + permission.id, { view: view })
         .then(
           response => {
@@ -233,16 +233,16 @@ export default Controller.extend({
             set(permission, "view", response.permission.view);
           },
           e => {
-            this.get("toast").toast({ response: e });
+            this.toast.toast({ response: e });
           }
         );
     } else {
-      return this.get("ajax")
+      return this.ajax
         .post(url, { email: email, view: view })
         .then(
           () => {},
           e => {
-            this.get("toast").toast({ response: e });
+            this.toast.toast({ response: e });
           }
         );
     }

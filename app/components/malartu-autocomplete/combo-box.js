@@ -125,35 +125,32 @@ export default Component.extend({
   selectedIndex: -1,
 
   selectedOptions: computed("selected.[]", function() {
-    return this.get("selected");
+    return this.selected;
   }),
 
   actions: {
     handleBlur() {},
 
     handleClick() {
-      const { popoverActive } = this.getProperties("popoverActive");
+      const { popoverActive } = this;
       !popoverActive && this.set("popoverActive", true);
     },
 
     handleFocus() {},
 
     handlePopoverClose() {
-      const { popoverActive } = this.getProperties("popoverActive");
+      const { popoverActive } = this;
       popoverActive && this.set("popoverActive", false);
     },
 
     handlePopoverOpen(popover) {
-      const { popoverActive } = this.getProperties("popoverActive");
+      const { popoverActive } = this;
       !popoverActive && this.set("popoverActive", true);
       this.set("popover", popover);
     },
 
     selectOptions(selected) {
-      const { onSelect, allowMultiple } = this.getProperties(
-        "onSelect",
-        "allowMultiple"
-      );
+      const { onSelect, allowMultiple } = this;
 
       selected && onSelect(selected);
 
@@ -166,10 +163,7 @@ export default Component.extend({
   },
 
   handleSelection(newSelected) {
-    const { selected, allowMultiple } = this.getProperties(
-      "selected",
-      "allowMultiple"
-    );
+    const { selected, allowMultiple } = this;
     let newlySelectedOptions = selected;
 
     if (selected.includes(newSelected)) {

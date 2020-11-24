@@ -15,7 +15,7 @@ export default Controller.extend({
     return this.alertScheduleTask.perform();
   }),
   alertScheduleTask: task(function*() {
-    return yield this.get("ajax").request("/i2/alert_schedule").then((r) => {
+    return yield this.ajax.request("/i2/alert_schedule").then((r) => {
       return r.alert_schedule;
     }, ()=> {
       return {};
@@ -165,7 +165,7 @@ export default Controller.extend({
   },
   saveAlertSchedule() {
     this.set("saveButtonLoading", true);
-    this.get("ajax").put("/i2/alert_schedule", {alert_schedule: this.alertSchedule.value}).then(() => {
+    this.ajax.put("/i2/alert_schedule", {alert_schedule: this.alertSchedule.value}).then(() => {
       this.set("saveButtonLoading", false);
       this.send("closeModal");
     }, (e)=> {

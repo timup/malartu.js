@@ -17,7 +17,7 @@ export default Controller.extend({
   actions: {
     addTheme() {
       var colors = this.chart1+","+this.chart2+","+this.chart3+","+this.chart4+","+this.chart5+","+this.chart6+","+this.chart7+","+this.chart8;
-      this.get("ajax").post("/i2/themes", {theme: {colors: colors}}).then((resp) => {
+      this.ajax.post("/i2/themes", {theme: {colors: colors}}).then((resp) => {
         this.themes.value.pushObject(resp.theme);
         this.set("addingTheme", false);
         this.toast.toast({message: "Created Theme"});
@@ -38,10 +38,10 @@ export default Controller.extend({
     updateCustomer: function(field, value) {
       var data = {};
       data[field] = value;
-      this.get("ajax").put("/i2/customer", data).then(() => {
+      this.ajax.put("/i2/customer", data).then(() => {
         set(this.user.customer, field, value);
       }, (e)=> {
-        this.get("toast").toast({response: e});
+        this.toast.toast({response: e});
       });
     },
 
@@ -53,7 +53,7 @@ export default Controller.extend({
       var formData = new FormData();
       formData.append("file", target.files[0]);
       this.ajax.file("/i2/customer/logo", formData).then(response => {
-        set(this.get("user.customer"), "logo", response.customer.logo+"?"+this.get("random").hex(5));
+        set(this.get("user.customer"), "logo", response.customer.logo+"?"+this.random.hex(5));
       });
     },
 
@@ -96,7 +96,7 @@ export default Controller.extend({
 
   plansTask: task(function *() {
     this.ajax.set("filter", null)
-    return yield this.get("ajax").request("/i2/client/plans").then((response) => {
+    return yield this.ajax.request("/i2/client/plans").then((response) => {
       return response.plans;
     }, ()=> {
       return [];
@@ -109,7 +109,7 @@ export default Controller.extend({
   
   themesTask: task(function*() {
     this.ajax.set("filter", null)
-    let themes = yield this.get("ajax").request("/i2/themes").then((r) => {
+    let themes = yield this.ajax.request("/i2/themes").then((r) => {
       return r.themes;
     }, ()=> {
       return [];

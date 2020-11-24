@@ -93,7 +93,7 @@ export default Component.extend(SvgHandling, {
    * @type {string}
    */
   colorClass: computed('color', function() {
-    let color = this.get('color');
+    let color = this.color;
 
     if (isEmpty(color)) {
       return null;
@@ -110,7 +110,7 @@ export default Component.extend(SvgHandling, {
    * @type {boolean}
    */
   isColored: computed('color', function() {
-    let color = this.get('color');
+    let color = this.color;
 
     if (isEmpty(color)) {
       return false;
@@ -127,7 +127,7 @@ export default Component.extend(SvgHandling, {
    * @type {string}
    */
   iconSource: computed('sourcePath', 'source', function() {
-    let source = this.get('source');
+    let source = this.source;
     // source =
     //   source.indexOf('/') === -1
     //     ? `${this.get('sourcePath')}/${source}`

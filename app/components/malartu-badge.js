@@ -105,7 +105,7 @@ export default Component.extend({
    * @private
    */
   progressDescription: computed('progress', function() {
-    const progress = this.get('progress');
+    const progress = this.progress;
     if (isBlank(progress) || progress === 'default') {
       return null;
     }
@@ -117,7 +117,7 @@ export default Component.extend({
    * @private
    */
   progressClass: computed('progress', function() {
-    const progress = this.get('progress');
+    const progress = this.progress;
     if (isBlank(progress) || progress === 'default') {
       return null;
     }
@@ -129,7 +129,7 @@ export default Component.extend({
    * @private
    */
   sizeClass: computed('size', function() {
-    const size = this.get('size');
+    const size = this.size;
     if (isPresent(size) && size !== DEFAULT_SIZE) {
       return `Malartu-Badge--size${classify(size)}`;
     }
@@ -141,7 +141,7 @@ export default Component.extend({
    * @private
    */
   statusDescription: computed('status', function() {
-    const status = this.get('status');
+    const status = this.status;
     if (isBlank(status) || status === 'default') {
       return null;
     }
@@ -153,7 +153,7 @@ export default Component.extend({
    * @private
    */
   statusClass: computed('status', function() {
-    const status = this.get('status');
+    const status = this.status;
     if (isBlank(status) || status === 'default') {
       return null;
     }

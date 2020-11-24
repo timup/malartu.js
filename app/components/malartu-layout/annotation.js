@@ -35,7 +35,7 @@ export default Component.extend({
    * @private
    */
   hasStringDescription: computed('description', function() {
-    let description = this.get('description');
+    let description = this.description;
     return typeof description === 'string';
   }).readOnly(),
 });

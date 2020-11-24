@@ -34,7 +34,7 @@ export default Service.extend({
     );
     this.isLoggedIn();
     this.setAccoutFromCookies();
-    if (!this.get("verified")) {
+    if (!this.verified) {
       this.setUser();
     }
   }.on("init"),
@@ -50,9 +50,9 @@ export default Service.extend({
   },
 
   setUser: function() {
-    let heap = this.get("heap");
+    let heap = this.heap;
 
-    return this.get("ajax")
+    return this.ajax
       .request("/i2/me")
       .then(
         resp => {
@@ -67,7 +67,7 @@ export default Service.extend({
               !window.location.href.includes("/admin/") &&
               !window.location.href.includes("/setup")
             ) {
-              this.get("router").transitionTo("plan");
+              this.router.transitionTo("plan");
             }
           } else if (e.status == 401) {
             this.deleteCookie("malartuToken");
@@ -88,7 +88,7 @@ export default Service.extend({
   },
 
   addNotification: function(value) {
-    this.set("notifications", this.get("notifications") + value);
+    this.set("notifications", this.notifications + value);
   },
 
   userAttrs: function(resp) {
@@ -136,7 +136,7 @@ export default Service.extend({
   },
 
   isLoggedIn: function() {
-    if (this.get("token") && this.get("secret")) {
+    if (this.token && this.secret) {
       this.set("loggedIn", true);
     } else {
       this.set("loggedIn", false);
@@ -144,7 +144,7 @@ export default Service.extend({
   },
 
   removeSession: function() {
-    this.get("ajax")
+    this.ajax
       .delete("/i2/me")
       .then(
         r => {
@@ -161,7 +161,7 @@ export default Service.extend({
   },
 
   setAccountFilter: function(filter) {
-    this.get("ajax").set("filter", filter);
+    this.ajax.set("filter", filter);
     this.set("filter", filter);
     if (filter) {
       let clientId = filter.replace("client_id=", "");
@@ -172,7 +172,7 @@ export default Service.extend({
       this.deleteCookie("accountFilter");
     }
     this.setUser();
-    this.get("dashboards").refresh();
+    this.dashboards.refresh();
   },
 
   setAccoutFromCookies: function() {
@@ -181,7 +181,7 @@ export default Service.extend({
       this.set("filter", filter);
       let clientId = filter.replace("client_id=", "");
       this.set("clientId", clientId);
-      this.get("ajax").set("filter", filter);
+      this.ajax.set("filter", filter);
     }
   },
 
@@ -205,8 +205,8 @@ export default Service.extend({
   },
 
   stringFilter: function() {
-    if (this.get("filter")) {
-      return this.get("filter");
+    if (this.filter) {
+      return this.filter;
     } else {
       return "";
     }

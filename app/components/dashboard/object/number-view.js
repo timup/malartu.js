@@ -20,7 +20,7 @@ export default Component.extend({
   }),
 
   goalVariation: computed("number", "goal", function() {
-    const { goal, number } = this.getProperties("goal", "number");
+    const { goal, number } = this;
     if (!goal) {
       return null;
     }
@@ -45,15 +45,15 @@ export default Component.extend({
   }),
 
   number: computed("objectData", function() {
-    if (this.get("objectData").rows && this.get("objectData").rows.length > 0) {
-      var row = this.get("objectData").rows[0];
+    if (this.objectData.rows && this.objectData.rows.length > 0) {
+      var row = this.objectData.rows[0];
       return row.values[0].value;
     }
   }),
 
   nextTo: computed("objectData", function() {
-    if (this.get("objectData").rows && this.get("objectData").rows.length > 0) {
-      var row = this.get("objectData").rows[0];
+    if (this.objectData.rows && this.objectData.rows.length > 0) {
+      var row = this.objectData.rows[0];
       if(row.nextTo){
         return row.values[0].nextTo[0];
       }else{
@@ -64,7 +64,7 @@ export default Component.extend({
 
   variance: computed("number", "nextTo", function() {
     var variance =
-      ((this.get("number") - this.get("nextTo")) / this.get("nextTo")) * 100;
+      ((this.number - this.nextTo) / this.nextTo) * 100;
     if (isFinite(variance)) {
       return Math.round(variance * 100) / 100;
     } else {
@@ -73,8 +73,8 @@ export default Component.extend({
   }),
 
   nextToLabel: computed("objectData", function() {
-    if (this.get("objectData").rows && this.get("objectData").rows.length > 0) {
-      var row = this.get("objectData").rows[0];
+    if (this.objectData.rows && this.objectData.rows.length > 0) {
+      var row = this.objectData.rows[0];
       if(row.nextTo && row.nextTo[0]){
         if(row.nextTo[0].budget){
           return "Budget";

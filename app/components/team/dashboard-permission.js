@@ -7,7 +7,7 @@ export default Component.extend({
   user: service(),
   toast: service(),
   didInsertElement: function() {
-    this.get("ajax").request("/i2/dashboards/"+this.get("dashboard.sid")+"/permissions").then((response) => {
+    this.ajax.request("/i2/dashboards/"+this.get("dashboard.sid")+"/permissions").then((response) => {
       this.set("permissions", response.permissions);
       this.set("otherTeam", response.rest_of_team);
     }, ()=> {

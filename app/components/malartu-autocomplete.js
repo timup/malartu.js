@@ -100,10 +100,10 @@ export default Component.extend({
   onSelect() {},
 
   conditionalOptions: computed("loading", "options", function() {
-    if (this.get("loading")) {
+    if (this.loading) {
       return [];
     } else {
-      return this.get("options");
+      return this.options;
     }
   }),
 

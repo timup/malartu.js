@@ -20,7 +20,7 @@ export default Component.extend({
   icon: null,
 
   spinnerColor: computed('primary', 'destructive', function() {
-    let { primary, destructive } = this.getProperties('primary', 'destructive');
+    let { primary, destructive } = this;
     return primary || destructive ? 'white' : 'inkLightest';
   }).readOnly(),
 });

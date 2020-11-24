@@ -120,7 +120,7 @@ export default Component.extend({
    * @type {string}
    */
   colorClass: computed('color', function() {
-    let color = this.get('color');
+    let color = this.color;
 
     if (isEmpty(color)) {
       return null;
@@ -137,7 +137,7 @@ export default Component.extend({
    * @type {boolean}
    */
   isColored: computed('color', function() {
-    let color = this.get('color');
+    let color = this.color;
 
     if (isEmpty(color)) {
       return false;

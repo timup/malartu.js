@@ -102,11 +102,11 @@ export default Controller.extend({
   },
 
   schedules: computed("user.filter", function() {
-    return this.get("schedulesTask").perform();
+    return this.schedulesTask.perform();
   }),
 
   schedulesTask: task(function*() {
-    let schedules = yield this.get("ajax")
+    let schedules = yield this.ajax
       .request("/i2/schedules")
       .then(
         resp => {

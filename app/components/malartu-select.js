@@ -198,7 +198,7 @@ export default Component.extend({
    */
   // eslint disable
   _id: computed('id', function() {
-    return this.get('id') || guidFor(this);
+    return this.id || guidFor(this);
   }).readOnly(),
 
   /**
@@ -211,11 +211,11 @@ export default Component.extend({
   className: computed('error', 'disabled', function() {
     let classNames = ['Malartu-Select'];
 
-    if (this.get('error')) {
+    if (this.error) {
       classNames.push('Malartu-Select--error');
     }
 
-    if (this.get('disabled')) {
+    if (this.disabled) {
       classNames.push('Malartu-Select--disabled');
     }
 
@@ -230,11 +230,7 @@ export default Component.extend({
    * @private
    */
   describedBy: computed('error', 'helpText', function() {
-    let { error, helpText, _id: id } = this.getProperties(
-      'error',
-      'helpText',
-      '_id'
-    );
+    let { error, helpText, _id: id } = this;
     let describedBy = [];
 
     if (helpText) {
@@ -256,11 +252,11 @@ export default Component.extend({
    * @private
    */
   normalizedOptions: computed('options.[]', 'placeholder', function() {
-    let options = this.get('options') || [];
+    let options = this.options || [];
 
     let normalizedOptions = options.map(normalizeOption);
 
-    let placeholder = this.get('placeholder');
+    let placeholder = this.placeholder;
     if (placeholder) {
       normalizedOptions = [
         {
@@ -286,10 +282,7 @@ export default Component.extend({
     'normalizedOptions.@each.value',
     'value',
     function() {
-      let { normalizedOptions: options, value } = this.getProperties(
-        'normalizedOptions',
-        'value'
-      );
+      let { normalizedOptions: options, value } = this;
       let flatOptions = flattenOptions(options);
       let selectedOption = flatOptions.find((option) => value === option.value);
 
@@ -304,7 +297,7 @@ export default Component.extend({
 
   actions: {
     handleChange(e) {
-      this.onChange(e.currentTarget.value, this.get('_id'));
+      this.onChange(e.currentTarget.value, this._id);
     },
   },
 });

@@ -16,8 +16,8 @@ export default Route.extend({
 
   model(params) {
     return {
-      clients: this.get("clientsTask").perform(),
-      consolidation: this.get("consolidationTask").perform(
+      clients: this.clientsTask.perform(),
+      consolidation: this.consolidationTask.perform(
         params.consolidation_id
       )
     };
@@ -46,7 +46,7 @@ export default Route.extend({
     if (!consolidation) {
       this.transitionTo("consolidations");
     } else {
-      let customMetrics = yield this.get("customMetricsTask").perform(
+      let customMetrics = yield this.customMetricsTask.perform(
         consolidation
       );
 

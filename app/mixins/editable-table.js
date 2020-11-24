@@ -173,7 +173,7 @@ export default Mixin.create({
   saveUpdates: task(function *() {
     var updates = this.updates;
     yield timeout(2000);
-    this.get('sendUpdates').perform(updates);
+    this.sendUpdates.perform(updates);
   }).restartable(),
   sendUpdates: task(function *(updates) {
     // Set the timeframe

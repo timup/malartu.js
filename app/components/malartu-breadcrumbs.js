@@ -43,7 +43,7 @@ export default Component.extend({
    * @type {Object}
    */
   breadcrumb: computed('breadcrumbs.[]', function() {
-    let breadcrumbs = this.get('breadcrumbs') || [];
+    let breadcrumbs = this.breadcrumbs || [];
     let breadcrumbsCount = get(breadcrumbs, 'length');
     return breadcrumbsCount && breadcrumbsCount > 0
       ? breadcrumbs[breadcrumbsCount - 1]

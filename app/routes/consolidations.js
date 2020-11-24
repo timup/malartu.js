@@ -4,7 +4,7 @@ import { task } from "ember-concurrency";
 export default Route.extend({
   model() {
     return {
-      consolidations: this.get("consolidationsTask").perform()
+      consolidations: this.consolidationsTask.perform()
     };
   },
 

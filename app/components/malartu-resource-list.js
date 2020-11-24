@@ -291,7 +291,7 @@ export default Component.extend(
      * List of item/id tuples needed for rendering items
      */
     itemsWithId: computed("items.[]", "idForItem", function() {
-      let { items, idForItem } = this.getProperties("items", "idForItem");
+      let { items, idForItem } = this;
       items = items || [];
       idForItem = idForItem || defaultIdForItem;
 
@@ -299,7 +299,7 @@ export default Component.extend(
         return {
           item,
           id: idForItem(item, index),
-          onClick: item.onClick || this.get("onItemClick")
+          onClick: item.onClick || this.onItemClick
         };
       });
     }).readOnly(),
@@ -309,11 +309,7 @@ export default Component.extend(
       "sortOptions.length",
       "alternateTool",
       function() {
-        let { selectable, sortOptions, alternateTool } = this.getProperties(
-          "selectable",
-          "sortOptions",
-          "alternateTool"
-        );
+        let { selectable, sortOptions, alternateTool } = this;
         return (
           selectable || (sortOptions && sortOptions.length > 0) || alternateTool
         );
@@ -324,10 +320,7 @@ export default Component.extend(
       "promotedBulkActions.length",
       "bulkActions.length",
       function() {
-        let { promotedBulkActions, bulkActions } = this.getProperties(
-          "promotedBulkActions",
-          "bulkActions"
-        );
+        let { promotedBulkActions, bulkActions } = this;
         return Boolean(
           (promotedBulkActions && promotedBulkActions.length > 0) ||
             (bulkActions && bulkActions.length > 0)
@@ -339,10 +332,7 @@ export default Component.extend(
       "selectedItems.length",
       "items.length",
       function() {
-        let { selectedItems, items } = this.getProperties(
-          "selectedItems",
-          "items"
-        );
+        let { selectedItems, items } = this;
         let selectState = "indeterminate";
         if (
           !selectedItems ||
@@ -365,12 +355,8 @@ export default Component.extend(
       "items.length",
       "loading",
       function() {
-        let { resourceName, items, loading } = this.getProperties(
-          "resourceName",
-          "items",
-          "loading"
-        );
-        resourceName = resourceName || this.get("defaultResourceName");
+        let { resourceName, items, loading } = this;
+        resourceName = resourceName || this.defaultResourceName;
 
         let itemsCount = items.length;
         let resource =
@@ -388,10 +374,7 @@ export default Component.extend(
       "selectedItems.length",
       "items.length",
       function() {
-        let { selectedItems, items } = this.getProperties(
-          "selectedItems",
-          "items"
-        );
+        let { selectedItems, items } = this;
         selectedItems = selectedItems || [];
 
         let selectedItemsCount =
@@ -408,12 +391,8 @@ export default Component.extend(
       "selectedItems.length",
       "items.length",
       function() {
-        let { resourceName, selectedItems, items } = this.getProperties(
-          "resourceName",
-          "selectedItems",
-          "items"
-        );
-        resourceName = resourceName || this.get("defaultResourceName");
+        let { resourceName, selectedItems, items } = this;
+        resourceName = resourceName || this.defaultResourceName;
         selectedItems = selectedItems || [];
 
         let selectedItemsCount = selectedItems.length;
@@ -443,15 +422,10 @@ export default Component.extend(
           selectedItems,
           items,
           resourceName
-        } = this.getProperties(
-          "hasMoreItems",
-          "selectedItems",
-          "items",
-          "resourceName"
-        );
-        resourceName = resourceName || this.get("defaultResourceName");
+        } = this;
+        resourceName = resourceName || this.defaultResourceName;
 
-        if (!this.get("selectable") || !hasMoreItems) {
+        if (!this.selectable || !hasMoreItems) {
           return;
         }
 
@@ -475,15 +449,10 @@ export default Component.extend(
           selectedItems,
           items,
           resourceName
-        } = this.getProperties(
-          "hasMoreItems",
-          "selectedItems",
-          "items",
-          "resourceName"
-        );
-        resourceName = resourceName || this.get("defaultResourceName");
+        } = this;
+        resourceName = resourceName || this.defaultResourceName;
 
-        if (!this.get("selectable") || !hasMoreItems) {
+        if (!this.selectable || !hasMoreItems) {
           return;
         }
 
@@ -504,7 +473,7 @@ export default Component.extend(
 
     emptySearchResultTitle: computed("resourceName.plural", function() {
       let resourceName =
-        this.get("resourceName") || this.get("defaultResourceName");
+        this.resourceName || this.defaultResourceName;
 
       return `No ${get(resourceName, "plural")} found`;
     }).readOnly(),
@@ -514,18 +483,14 @@ export default Component.extend(
       "itemsExist",
       "loading",
       function() {
-        let { filterControl, itemsExist, loading } = this.getProperties(
-          "filterControl",
-          "itemsExist",
-          "loading"
-        );
+        let { filterControl, itemsExist, loading } = this;
 
         return filterControl && !itemsExist && !loading;
       }
     ).readOnly(),
 
     spinnerStyle: computed("loadingPosition", function() {
-      let loadingPosition = this.get("loadingPosition");
+      let loadingPosition = this.loadingPosition;
       let defaultTopPadding = 8;
       let topPadding =
         loadingPosition > 0 ? loadingPosition : defaultTopPadding;
@@ -549,14 +514,8 @@ export default Component.extend(
           loading,
           selectMode,
           selectable
-        } = this.getProperties(
-          "selectedItems",
-          "resourceName",
-          "loading",
-          "selectMode",
-          "selectable"
-        );
-        resourceName = resourceName || this.get("defaultResourceName");
+        } = this;
+        resourceName = resourceName || this.defaultResourceName;
         return {
           selectable,
           selectedItems,
@@ -580,14 +539,11 @@ export default Component.extend(
       // is only rendered when `selectable` is truthy. We handle
       // that by bombing out of this handler when that condition
       // is met rather than dynamically managing event listeners.
-      if (!this.get("selectable")) {
+      if (!this.selectable) {
         return;
       }
 
-      let { selectedItems, selectMode } = this.getProperties(
-        "selectedItems",
-        "selectMode"
-      );
+      let { selectedItems, selectMode } = this;
 
       if (
         selectedItems &&
@@ -600,7 +556,7 @@ export default Component.extend(
     },
 
     setLoadingPosition() {
-      let listNode = this.get("listNode");
+      let listNode = this.listNode;
 
       if (listNode != null) {
         if (typeof window === "undefined") {
@@ -635,12 +591,7 @@ export default Component.extend(
         selectedItems,
         items,
         idForItem
-      } = this.getProperties(
-        "onSelectionChange",
-        "selectedItems",
-        "items",
-        "idForItem"
-      );
+      } = this;
       idForItem = idForItem || defaultIdForItem;
 
       let newlySelectedItems =
@@ -659,12 +610,7 @@ export default Component.extend(
         selectedItems,
         items,
         idForItem
-      } = this.getProperties(
-        "onSelectionChange",
-        "selectedItems",
-        "items",
-        "idForItem"
-      );
+      } = this;
       idForItem = idForItem || defaultIdForItem;
 
       if (selectedItems == null || onSelectionChange == null) {
@@ -694,7 +640,7 @@ export default Component.extend(
     },
 
     handleSelectMode(selectMode) {
-      let onSelectionChange = this.get("onSelectionChange");
+      let onSelectionChange = this.onSelectionChange;
       this.set("selectMode", selectMode);
       if (!selectMode && onSelectionChange) {
         onSelectionChange([]);
@@ -707,12 +653,7 @@ export default Component.extend(
         selectedItems,
         items,
         idForItem
-      } = this.getProperties(
-        "onSelectionChange",
-        "selectedItems",
-        "items",
-        "idForItem"
-      );
+      } = this;
       idForItem = idForItem || defaultIdForItem;
 
       let newlySelectedItems = [];
@@ -744,7 +685,7 @@ export default Component.extend(
     setListNode() {
       let listNode =
         document.querySelector(
-          `#${this.get("wrapperId")} ul.Malartu-ResourceList`
+          `#${this.wrapperId} ul.Malartu-ResourceList`
         ) || null;
       this.set("listNode", listNode);
     },
@@ -752,7 +693,7 @@ export default Component.extend(
     init() {
       this._super(...arguments);
 
-      let selectedItems = this.get("selectedItems");
+      let selectedItems = this.selectedItems;
       this.setProperties({
         defaultResourceName: {
           singular: "item",
@@ -767,15 +708,12 @@ export default Component.extend(
 
       assert(
         "malartu-frontend::malartu-resource-list - itemComponent must be a component name or definition",
-        this.get("itemComponent")
+        this.itemComponent
       );
 
       // This logic is in the React implementation's
       // `componentWillReceiveProps` hook.
-      let { selectedItems, previousSelectedItems } = this.getProperties(
-        "selectedItems",
-        "previousSelectedItems"
-      );
+      let { selectedItems, previousSelectedItems } = this;
 
       if (
         previousSelectedItems &&
@@ -798,10 +736,7 @@ export default Component.extend(
       //    this.forceUpdate(); -> triggers rerender of component.
       //  }
 
-      let { loading, previousLoading } = this.getProperties(
-        "loading",
-        "previousLoading"
-      );
+      let { loading, previousLoading } = this;
 
       if (loading && !previousLoading) {
         this.setLoadingPosition();
@@ -818,7 +753,7 @@ export default Component.extend(
 
       this.addEventListener(window, "resize", this.handleResize);
 
-      if (this.get("loading")) {
+      if (this.loading) {
         this.setLoadingPosition();
       }
     },

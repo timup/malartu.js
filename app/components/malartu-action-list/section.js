@@ -39,7 +39,7 @@ export default Component.extend({
   actionRole: null,
 
   sectionRole: computed('actionRole', function() {
-    return this.get('actionRole') === 'option' ? 'presentation' : undefined;
+    return this.actionRole === 'option' ? 'presentation' : undefined;
   }).readOnly(),
 
   actions: {

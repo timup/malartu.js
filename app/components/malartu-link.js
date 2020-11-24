@@ -68,11 +68,11 @@ export default Component.extend({
   linkClass: computed('class', function() {
     let linkClasses = ['Malartu-Link'];
 
-    if (this.get('monochrome')) {
+    if (this.monochrome) {
       linkClasses.push('Malartu-Link--monochrome');
     }
 
-    const externalClasses = this.get('class');
+    const externalClasses = this['class'];
     if (externalClasses) {
       linkClasses.push(externalClasses);
     }

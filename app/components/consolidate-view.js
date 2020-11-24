@@ -128,7 +128,7 @@ export default Component.extend(
     table: elementLookup(".Malartu-Consolidate__Table").readOnly(),
 
     isGrouping: computed("mode", function() {
-      return this.get("mode") === "grouping";
+      return this.mode === "grouping";
     }),
 
     sortedCustomMetrics: computed(
@@ -136,7 +136,7 @@ export default Component.extend(
       "customMetrics.{[],@each}",
       "customMetrics.@each.{topLevel,order}",
       function() {
-        var cms = this.get("customMetrics") || [];
+        var cms = this.customMetrics || [];
         return cms
           .filter(function(cm) {
             return cm.topLevel;
@@ -150,8 +150,8 @@ export default Component.extend(
       "customMetrics.{[],@each}",
       "customMetrics.@each.{topLevel,order}",
       function() {
-        let topLevelOrders = this.get("customMetrics")
-          ? this.get("customMetrics")
+        let topLevelOrders = this.customMetrics
+          ? this.customMetrics
               .filter(metric => {
                 return metric.topLevel;
               })
@@ -169,7 +169,7 @@ export default Component.extend(
       "customMetrics.{[],@each}",
       "customMetrics.@each.{topLevel,order}",
       function() {
-        let topLevelOrders = this.get("customMetrics")
+        let topLevelOrders = this.customMetrics
           .filter(metric => {
             return metric.topLevel;
           })
@@ -183,7 +183,7 @@ export default Component.extend(
           topLevelOrders.length === uniqueOrders.size
         );
 
-        console.log("order: ", this.get("order"))
+        console.log("order: ", this.order)
 
         return topLevelOrders.length === uniqueOrders.size;
       }
@@ -197,11 +197,7 @@ export default Component.extend(
     },
 
     calculateColumnVisibilityData(collapsed) {
-      let { table, scrollContainer, dataTable } = this.getProperties(
-        "table",
-        "scrollContainer",
-        "dataTable"
-      );
+      let { table, scrollContainer, dataTable } = this;
       if (collapsed && table && scrollContainer && dataTable) {
         let headerCells = table.querySelectorAll("[data-malartu-header-cell]");
         let collapsedHeaderCells = Array.from(headerCells).slice(1);
@@ -240,10 +236,7 @@ export default Component.extend(
     },
 
     debouncedHandleResize() {
-      let { table, scrollContainer } = this.getProperties(
-        "table",
-        "scrollContainer"
-      );
+      let { table, scrollContainer } = this;
 
       let collapsed = false;
 
@@ -272,9 +265,9 @@ export default Component.extend(
     },
 
     resetScrollPosition() {
-      let scrollContainer = this.get("scrollContainer");
+      let scrollContainer = this.scrollContainer;
       if (scrollContainer) {
-        let { left, top } = this.get("preservedScrollPosition");
+        let { left, top } = this.preservedScrollPosition;
         if (left) {
           scrollContainer.scrollLeft = left;
         }
@@ -289,11 +282,11 @@ export default Component.extend(
     },
 
     scrollListener() {
-      if (this.get("isDestroying") || this.get("isDestroyed")) {
+      if (this.isDestroying || this.isDestroyed) {
         return;
       }
       this.setProperties(
-        this.calculateColumnVisibilityData(this.get("collapsed"))
+        this.calculateColumnVisibilityData(this.collapsed)
       );
     },
 
@@ -315,22 +308,22 @@ export default Component.extend(
 
     didUpdateAttributes() {
       this._super(...arguments);
-      if (isEqual(this.get("oldAttrs"), this.get("attrs"))) {
+      if (isEqual(this.oldAttrs, this.attrs)) {
         return;
       }
       this.handleResize();
-      this.set("oldAttrs", this.get("attrs"));
+      this.set("oldAttrs", this.attrs);
     },
 
     actions: {
       addAsCustomMetric: function(metric, index) {
-        var last = this.get("sortedCustomMetrics").sortBy("order")[
-          this.get("sortedCustomMetrics").length - 1
+        var last = this.sortedCustomMetrics.sortBy("order")[
+          this.sortedCustomMetrics.length - 1
         ] || { order: 0 };
         var formula = [];
-        for (var i = 0; i < this.get("clients").length; i++) {
+        for (var i = 0; i < this.clients.length; i++) {
           if (index == i) {
-            var client = this.get("clients").objectAt(i);
+            var client = this.clients.objectAt(i);
             formula.pushObject({
               id: metric.id,
               name: client.name + " " + metric.name,
@@ -353,12 +346,12 @@ export default Component.extend(
       },
 
       addClient: function() {
-        this.set("addingClient", !this.get("addingClient"));
+        this.set("addingClient", !this.addingClient);
       },
 
       createCustomMetric: function() {
-        var last = this.get("sortedCustomMetrics").sortBy("order")[
-          this.get("sortedCustomMetrics").length - 1
+        var last = this.sortedCustomMetrics.sortBy("order")[
+          this.sortedCustomMetrics.length - 1
         ] || { order: 0 };
         var customMetric = {
           name: "",
@@ -371,7 +364,7 @@ export default Component.extend(
 
       forClient: function(client) {
         this.set("editingClient", client);
-        this.get("spacer").setHeight();
+        this.spacer.setHeight();
       },
 
       // Move Editing metrics into metric
@@ -388,34 +381,34 @@ export default Component.extend(
           );
         }
         // Move To
-        this.get("grouping").moveTo(
+        this.grouping.moveTo(
           metric,
-          this.get("editing"),
-          this.get("customMetrics"),
-          "consolidate=" + this.get("filter")
+          this.editing,
+          this.customMetrics,
+          "consolidate=" + this.filter
         );
-        this.set("reloadSort", this.get("random").hex(10));
+        this.set("reloadSort", this.random.hex(10));
         this.set("editing", []);
 
         popover.close();
       },
 
       moveDown: function(metric) {
-        this.get("grouping").moveDown(
+        this.grouping.moveDown(
           metric,
-          this.get("sortedCustomMetrics"),
-          "consolidate=" + this.get("filter")
+          this.sortedCustomMetrics,
+          "consolidate=" + this.filter
         );
-        this.set("reloadSort", this.get("random").hex(10));
+        this.set("reloadSort", this.random.hex(10));
       },
 
       moveUp: function(metric) {
-        this.get("grouping").moveUp(
+        this.grouping.moveUp(
           metric,
-          this.get("sortedCustomMetrics"),
-          "consolidate=" + this.get("filter")
+          this.sortedCustomMetrics,
+          "consolidate=" + this.filter
         );
-        this.set("reloadSort", this.get("random").hex(10));
+        this.set("reloadSort", this.random.hex(10));
       },
 
       navigateTable(direction) {
@@ -424,12 +417,7 @@ export default Component.extend(
           previousColumn,
           fixedColumnWidth,
           scrollContainer
-        } = this.getProperties(
-          "currentColumn",
-          "previousColumn",
-          "fixedColumnWidth",
-          "scrollContainer"
-        );
+        } = this;
 
         if (!currentColumn || !previousColumn || !fixedColumnWidth) {
           return;
@@ -443,26 +431,26 @@ export default Component.extend(
 
           // TODO: use run loop instead of `requestAnimationFrame` here?
           requestAnimationFrame(() => {
-            if (this.get("isDestroying") || this.get("isDestroyed")) {
+            if (this.isDestroying || this.isDestroyed) {
               return;
             }
 
             this.setProperties(
-              this.calculateColumnVisibilityData(this.get("collapsed"))
+              this.calculateColumnVisibilityData(this.collapsed)
             );
           });
         }
       },
 
       removeCustomMetric: function(customMetric) {
-        let didCancel = this.get("grouping").delete(customMetric);
+        let didCancel = this.grouping.delete(customMetric);
 
         if (!didCancel) {
-          let index = this.get("customMetrics").indexOf(customMetric);
+          let index = this.customMetrics.indexOf(customMetric);
           let shift = 0;
 
           customMetric.formula.forEach((formulaMetric, index) => {
-            let metric = this.get("customMetrics").find(metric => {
+            let metric = this.customMetrics.find(metric => {
               return Number(metric.id) === Number(formulaMetric.id);
             });
 
@@ -474,10 +462,10 @@ export default Component.extend(
             }
           });
 
-          this.get("customMetrics").removeObject(customMetric);
+          this.customMetrics.removeObject(customMetric);
 
-          if (!this.get("uniqueOrdering")) {
-            let shiftedMetrics = this.get("customMetrics").slice(index + shift);
+          if (!this.uniqueOrdering) {
+            let shiftedMetrics = this.customMetrics.slice(index + shift);
 
             shiftedMetrics.forEach(metric => {
               set(metric, "order", metric.order + shift);
@@ -491,24 +479,24 @@ export default Component.extend(
       },
 
       toggleGroupTitles: function() {
-        this.set("showGroupTitles", !this.get("showGroupTitles"));
+        this.set("showGroupTitles", !this.showGroupTitles);
       },
 
       toggleMetricEditing: function(metric) {
-        var included = this.get("editing").filter(function(m) {
+        var included = this.editing.filter(function(m) {
           return m.id == metric.id && m.type == metric.type;
         })[0];
         if (included) {
-          this.get("editing").removeObject(included);
+          this.editing.removeObject(included);
         } else {
-          this.get("editing").pushObject(metric);
+          this.editing.pushObject(metric);
         }
       },
 
       updateCustomMetric: function(customMetric, forClient, metric) {
         var formula = [];
-        for (var i = 0; i < this.get("clients").length; i++) {
-          var client = this.get("clients").objectAt(i);
+        for (var i = 0; i < this.clients.length; i++) {
+          var client = this.clients.objectAt(i);
           if (client.id == forClient.id) {
             formula.pushObject({
               id: Number(metric.id),
@@ -558,12 +546,12 @@ export default Component.extend(
           };
         }
 
-        this.get("ajax")
+        this.ajax
           .put(
             "/i2/custom_metrics/" +
               customMetric.id +
               "?consolidate=" +
-              this.get("filter"),
+              this.filter,
             data
           )
           .then(
@@ -580,9 +568,9 @@ export default Component.extend(
     },
 
     create: function(customMetric) {
-      this.get("ajax")
+      this.ajax
         .post(
-          "/i2/custom_metrics?consolidate=" + this.get("filter"),
+          "/i2/custom_metrics?consolidate=" + this.filter,
           customMetric
         )
         .then(
@@ -592,18 +580,18 @@ export default Component.extend(
             this.store.pushPayload("customMetric", {
               customMetric: customMetric
             });
-            this.get("customMetrics").pushObject(customMetric);
+            this.customMetrics.pushObject(customMetric);
           },
           () => {}
         );
     },
 
     save: function(customMetric) {
-      this.get("grouping").save(
+      this.grouping.save(
         customMetric,
-        "consolidate=" + this.get("filter")
+        "consolidate=" + this.filter
       );
-      this.set("reloadUnmapped", this.get("random").hex(10));
+      this.set("reloadUnmapped", this.random.hex(10));
       // this.get("ajax").put("/i2/custom_metrics/"+customMetric.id+"?, customMetric).then((response) => {
       //   set(customMetric, "formula", response.custom_metric.formula);
       //   set(customMetric, "formulaString", response.custom_metric.formulaString);

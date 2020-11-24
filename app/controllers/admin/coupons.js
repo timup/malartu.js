@@ -19,7 +19,7 @@ export default Controller.extend({
     });
   }),
   couponsTask: task(function*() {
-    return yield this.get("ajax").request("/i2/admin/coupons").then((r) => {
+    return yield this.ajax.request("/i2/admin/coupons").then((r) => {
       return r.coupons;
     }, ()=> {
       return [];
@@ -39,20 +39,20 @@ export default Controller.extend({
         }
       };
       if(this.coupon && this.coupon.id) {
-        this.get("ajax").put("/i2/admin/coupons/"+this.coupon.id, data).then(() => {
+        this.ajax.put("/i2/admin/coupons/"+this.coupon.id, data).then(() => {
           this.set("coupon", {});
           this.set("viewingId", null);
         }, (e)=> {
-          this.get("toast").toast({response: e});
+          this.toast.toast({response: e});
         });
       } else {
-        this.get("ajax").post("/i2/admin/coupons", data).then((r) => {
+        this.ajax.post("/i2/admin/coupons", data).then((r) => {
           set(r.coupon, 'redeemed_by', []);
           this.coupons.value.pushObject(r.coupon);
           this.set("coupon", {});
           this.set("viewingId", null);
         }, (e)=> {
-          this.get("toast").toast({response: e});
+          this.toast.toast({response: e});
         });
       }
 

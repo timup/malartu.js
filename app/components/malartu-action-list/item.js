@@ -132,7 +132,7 @@ export default Component.extend({
   }),
 
   imageBackgroundStyle: computed('image', function() {
-    let url = this.get('image');
+    let url = this.image;
     return url ? htmlSafe(`background-image: url(${url})`) : '';
   }).readOnly(),
 });

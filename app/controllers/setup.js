@@ -48,11 +48,11 @@ export default Controller.extend({
 
       this.set("loading", true);
 
-      this.get("ajax").post("/i2/customers", data).then((response) => {
+      this.ajax.post("/i2/customers", data).then((response) => {
         this.waitForUserTask.perform(response);
       }, (e)=> {
         this.set("override", false);
-        this.get("toast").toast({response: e});
+        this.toast.toast({response: e});
       });
     },
 
@@ -127,7 +127,7 @@ export default Controller.extend({
             clients: this.clients
           };
           this.set("override", true);
-          this.get("ajax").post("/i2/customers", data).then((response) => {
+          this.ajax.post("/i2/customers", data).then((response) => {
             this.user.setUser();
             if(response.customer.trial_end_at) {
               this.router.transitionTo("/dashboard?pop=welcome");
@@ -136,11 +136,11 @@ export default Controller.extend({
             }
           }, (e)=> {
             this.set("override", false);
-            this.get("toast").toast({response: e});
+            this.toast.toast({response: e});
           });
         }
       }else{
-        this.get('toast').toast({message: message});
+        this.toast.toast({message: message});
       }
     },
     

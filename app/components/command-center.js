@@ -77,22 +77,22 @@ export default Component.extend({
 
   actions: {
     addClient: function () {
-      this.set("addingClient", !this.get("addingClient"));
+      this.set("addingClient", !this.addingClient);
     },
 
     activate: function (client) {
       if (!confirm("Are you sure? This will affect your billing amount.")) {
         return true;
       } else {
-        this.get("ajax")
+        this.ajax
           .put("/i2/clients/" + client.id, { active: true })
           .then(
             () => {
               set(client, "active", true);
-              this.get("toast").toast({ message: "Activated!" });
+              this.toast.toast({ message: "Activated!" });
             },
             (e) => {
-              this.get("toast").toast({ response: e });
+              this.toast.toast({ response: e });
             }
           );
       }
@@ -101,12 +101,12 @@ export default Component.extend({
     clearCache: function (client) {
       this.set("cacheDeleteLoading", true);
 
-      this.get("ajax")
+      this.ajax
         .delete("/i2/results/" + client.id)
         .then(
           () => {
             this.set("cacheDeleteLoading", false);
-            this.get("toast").toast({
+            this.toast.toast({
               message: `Cleared cache for ${client.name}`,
             });
           },
@@ -123,15 +123,15 @@ export default Component.extend({
       if (!confirm("Are you sure?")) {
         return true;
       } else {
-        this.get("ajax")
+        this.ajax
           .put("/i2/clients/" + client.id, { active: false })
           .then(
             () => {
               set(client, "active", false);
-              this.get("toast").toast({ message: "Deactivated" });
+              this.toast.toast({ message: "Deactivated" });
             },
             (e) => {
-              this.get("toast").toast({ response: e });
+              this.toast.toast({ response: e });
             }
           );
       }
@@ -159,7 +159,7 @@ export default Component.extend({
         }
       }
       this.set("savingClient", true);
-      this.get("ajax")
+      this.ajax
         .put("/i2/clients/" + this.viewSettingFor.id, data)
         .then(
           (r) => {
@@ -172,7 +172,7 @@ export default Component.extend({
             this.showSettings(null);
           },
           (e) => {
-            this.get("toast").toast({ response: e });
+            this.toast.toast({ response: e });
           }
         );
     },
@@ -194,7 +194,7 @@ export default Component.extend({
           set(
             client,
             "logo",
-            response.client.logo + "?" + this.get("random").hex(5)
+            response.client.logo + "?" + this.random.hex(5)
           );
         });
     },

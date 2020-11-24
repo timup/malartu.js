@@ -5,7 +5,7 @@ import { inject as service } from '@ember/service';
 export default Component.extend({
   ajax: service(),
   data: computed("objectData", "object.cells.@each", function() {
-    return this.get("objectData");
+    return this.objectData;
   }),
   increments: computed("objectData", function() {
     var number = 1;
@@ -109,14 +109,14 @@ export default Component.extend({
         var cell = this.object.cells.filter(function(c) {
           return c.row_id == row.id && c.column_id == column.id;
         })[0];
-        this.get("ajax")
+        this.ajax
           .delete(base + "/cells/" + row.id + "/" + column.id)
           .then(() => {
             this.object.cells.removeObject(cell);
             this.set("editingCell", null);
           },
           e => {
-            this.get("toast").toast({ response: e });
+            this.toast.toast({ response: e });
           });
       }
     }

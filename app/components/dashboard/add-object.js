@@ -20,7 +20,7 @@ export default Component.extend({
     this.set("step", latestStep);
     this.setSpacerHeight();
     if(!this.elements || this.elements.length == 0){
-      this.get("ajax").request(latestStep.url).then((response) => {
+      this.ajax.request(latestStep.url).then((response) => {
         var elements = this.elementsFrom(response);
         this.set("elements", elements);
         latestStep.elements = elements;
@@ -46,7 +46,7 @@ export default Component.extend({
   actions: {
     stepBackTo: function(index) {
       this.removeSearch();
-      var steps = this.get("steps").splice(0, index+1);
+      var steps = this.steps.splice(0, index+1);
       var step = steps[steps.length - 1];
       this.set("elements", step.elements);
       this.set("step", step);
@@ -61,13 +61,13 @@ export default Component.extend({
       if(element.url){
         var url = element.url;
         url = this.withParams(url);
-        this.get("ajax").request(url).then((response) => {
+        this.ajax.request(url).then((response) => {
           var elements = this.elementsFrom(response);
           var step = element;
           step.url= url;
           step.elements= elements;
           this.set("step", step);
-          this.get("steps").pushObject(step);
+          this.steps.pushObject(step);
           this.set("elements", elements);
           this.setSpacerHeight();
         }, ()=> {
@@ -93,7 +93,7 @@ export default Component.extend({
       this.removeSearch();
       var addObject = this;
       var url = this.withParams("/i2/"+element.integration+"/reports");
-      this.get("ajax").request(url).then((response) => {
+      this.ajax.request(url).then((response) => {
         var elements = response.reports.map(function(report) {
           return {
             name: report.name,
@@ -106,7 +106,7 @@ export default Component.extend({
         });
         var step = {name: element.name, url: addObject.withParams(element.url), elements: elements};
         this.set("step", step);
-        this.get("steps").pushObject(step);
+        this.steps.pushObject(step);
         this.set("elements", elements);
         this.setSpacerHeight();
       }, ()=> {
@@ -118,15 +118,15 @@ export default Component.extend({
       if(element.kind == "section" && !override){
         if(element.filter) { params = params +"&filter="+element.filter; }
         element.url = this.withParams("/i2/"+element.source+"/metrics?"+params);
-        this.get("ajax").request(element.url).then((response) => {
+        this.ajax.request(element.url).then((response) => {
           var step = {name: element.name, url: element.url, elements: response.metrics};
           this.set("step", step);
-          this.get("steps").pushObject(step);
+          this.steps.pushObject(step);
           this.set("elements", response.metrics);
           this.removeSearch();
           this.setSpacerHeight();
         }, (e)=> {
-          this.get('toast').toast({response: e});
+          this.toast.toast({response: e});
         });
       }else{
         this.addMetric(element, this.stepKeys());
@@ -135,7 +135,7 @@ export default Component.extend({
     stepIntoMetric: function(element, override = false) {
       this.removeSearch();
       if(element.custom){
-        this.get("ajax").request("/i2/custom_metrics/"+element.id).then((response) => {
+        this.ajax.request("/i2/custom_metrics/"+element.id).then((response) => {
           var elements = response.custom_metric.formula.reject(function(t) {
             return t.type == "number" || t.type == "operator";
           }).map(function(f) {
@@ -154,18 +154,18 @@ export default Component.extend({
           });
           var step = {url: "/i2/custom_metrics/"+element.id, name: element.name, elements: elements};
           this.set("step", step);
-          this.get("steps").pushObject(step);
+          this.steps.pushObject(step);
           this.set("elements", elements);
           this.setSpacerHeight();
         }, (e)=> {
-          this.get("toast").toast({response: e});
+          this.toast.toast({response: e});
         });
       }
     },
     filterReportBy: function(element, filter) {
       var url = this.withParams("/i2/"+element.source+"/columns?report="+element.name);
       if(filter) { url = url+"&filter="+filter; }
-      this.get("ajax").request(url).then((response) => {
+      this.ajax.request(url).then((response) => {
         var elements = response.columns.map(function(column) {
           var u = element.url;
           if(filter) { u = u+"&filter="+filter; }
@@ -184,12 +184,12 @@ export default Component.extend({
           step.elements = elements;
           // step.url = url;
           this.set("step", step);
-          this.get("steps").pushObject(step);
+          this.steps.pushObject(step);
           this.set("elements", elements);
           this.setSpacerHeight();
         }
       }, (e)=> {
-        this.get("toast").toast({response: e});
+        this.toast.toast({response: e});
       });
     },
     startEditor: function(element) {
@@ -215,7 +215,7 @@ export default Component.extend({
     },
     // Filters
     showFilters: function(id) {
-      if(this.get("viewingFiltersFor") == id) {
+      if(this.viewingFiltersFor == id) {
         this.set("viewingFiltersFor", null);
       }else{
         this.set("viewingFiltersFor", id);
@@ -227,11 +227,11 @@ export default Component.extend({
       var copy = {};
       copy = Object.assign(copy, element);
       copy.id = null;
-      this.get("ajax").post("/i2/custom_metrics", copy).then((response) => {
-        this.get("elements").pushObject(response.custom_metric);
+      this.ajax.post("/i2/custom_metrics", copy).then((response) => {
+        this.elements.pushObject(response.custom_metric);
         this.send("startEditor", response.custom_metric);
       }, (e)=> {
-        this.get("toast").toast({response: e});
+        this.toast.toast({response: e});
       });
     },
     deleteMetric: function(element) {
@@ -243,18 +243,18 @@ export default Component.extend({
           path = "/i2/user_defined_metrics/"+element.id;
         }
 
-        this.get("ajax").delete(path).then(() => {
-          this.get("elements").removeObject(element);
+        this.ajax.delete(path).then(() => {
+          this.elements.removeObject(element);
         }, (e)=> {
-          this.get("toast").toast({response: e});
+          this.toast.toast({response: e});
         });
       }
     },
   },
   refresh: function() {
-    var steps = this.get("steps");
+    var steps = this.steps;
     var step = steps[steps.length - 1];
-    this.get("ajax").request(step.url).then((response) => {
+    this.ajax.request(step.url).then((response) => {
       var elements = this.elementsFrom(response);
       set(step, "elements", elements);
       this.set("elements", elements);
@@ -297,7 +297,7 @@ export default Component.extend({
       var char = "?";
       if(url.includes("?")) { char = "&"; }
       // Take any step filter before global filter
-      var filter = this.stepFilter || this.get("filter");
+      var filter = this.stepFilter || this.filter;
       return url+char+filter;
     } else {
       return "";

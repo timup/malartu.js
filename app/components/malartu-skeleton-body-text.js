@@ -27,7 +27,7 @@ export default Component.extend({
    * @type {Array}
    */
   dummyLines: computed('lines', function() {
-    let lines = parseInt(this.get('lines'));
+    let lines = parseInt(this.lines);
     if (isNaN(lines)) {
       lines = defaultLines;
     }

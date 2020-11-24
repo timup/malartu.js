@@ -16,10 +16,7 @@ export default Component.extend({
   actions: {
     setFocusedNode(node) {
       this.set("focusedNode", node);
-      const { focusedNode, focused } = this.getProperties(
-        "focusedNode",
-        "focused"
-      );
+      const { focusedNode, focused } = this;
 
       if (focusedNode && focusedNode instanceof HTMLElement && focused) {
         focusedNode.focus();

@@ -8,7 +8,7 @@ export default Route.extend(notLoggedIn, {
 
   model(params) {
     return {
-      alerts: this.get("alertsTask").perform(params.id)
+      alerts: this.alertsTask.perform(params.id)
     };
   },
 

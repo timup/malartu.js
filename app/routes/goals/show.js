@@ -8,9 +8,9 @@ export default Route.extend({
 
   model(params) {
     return { 
-      goal: this.get("goalTask").perform(params.goal_id),
-      alerts: this.get("alertsTask").perform(params.goal_id),
-      previousValue: this.get("previousValueTask").perform(params.goal_id)
+      goal: this.goalTask.perform(params.goal_id),
+      alerts: this.alertsTask.perform(params.goal_id),
+      previousValue: this.previousValueTask.perform(params.goal_id)
     };
   },
 

@@ -25,7 +25,7 @@ export default Controller.extend({
       this.transitionToRoute("goals.show");
     },
     deleteAlerts() {
-      this.get("selectedItems").forEach(alertId => {
+      this.selectedItems.forEach(alertId => {
         this.deleteAlert(alertId);
       });
     },
@@ -38,9 +38,9 @@ export default Controller.extend({
     this.set('addButtonLoading', true);
 
     let alert = this.store.createRecord("alert", {
-      name: this.get("newAlertName"),
-      delivery: this.get("newAlertDestination"),
-      identifier: this.get("newAlertIdentifier"),
+      name: this.newAlertName,
+      delivery: this.newAlertDestination,
+      identifier: this.newAlertIdentifier,
       goal: this.get("model.goal.value")
     });
 
@@ -48,7 +48,7 @@ export default Controller.extend({
       .save()
       .then(() => {
         this.resetAlertForm()
-        this.get("toast").toast({ message: "Alert created" });
+        this.toast.toast({ message: "Alert created" });
       })
       .catch(error => {
         this.set('addButtonLoading', false);
@@ -63,7 +63,7 @@ export default Controller.extend({
     alert
       .destroyRecord()
       .then(() => {
-        this.get("selectedItems").removeObject(alertId);
+        this.selectedItems.removeObject(alertId);
         // this.get("toast").toast({ message: "Alert deleted" });
       })
       .catch(error => {

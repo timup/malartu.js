@@ -168,11 +168,7 @@ export default Component.extend({
    * @type {Boolean}
    */
   hasImage: computed('source', 'customer', 'hasError', function() {
-    let { source, customer, hasError } = this.getProperties(
-      'source',
-      'customer',
-      'hasError'
-    );
+    let { source, customer, hasError } = this;
 
     return (source || customer) && !hasError;
   }).readOnly(),
@@ -184,11 +180,7 @@ export default Component.extend({
    * @type {String}
    */
   label: computed('accessibilityLabel', 'name', 'initials', function() {
-    let { accessibilityLabel, name, initials } = this.getProperties(
-      'accessibilityLabel',
-      'name',
-      'initials'
-    );
+    let { accessibilityLabel, name, initials } = this;
 
     if (accessibilityLabel) {
       return accessibilityLabel;
@@ -212,7 +204,7 @@ export default Component.extend({
    * @type {String}
    */
   styleClass: computed('nameString', function() {
-    let nameString = this.get('nameString');
+    let nameString = this.nameString;
     let styleIndex = isEmpty(nameString)
       ? 0
       : nameString.charCodeAt(0) % styleClasses.length;
@@ -228,7 +220,7 @@ export default Component.extend({
    * @type {String}
    */
   sizeClass: computed('size', function() {
-    let size = this.get('size');
+    let size = this.size;
     if (allowedSizes.indexOf(size) === -1) {
       size = defaultSize;
     }
@@ -255,15 +247,15 @@ export default Component.extend({
    * @type {String}
    */
   customerImageSource: computed('customer', 'nameString', function() {
-    if (!this.get('customer')) {
+    if (!this.customer) {
       return null;
     }
 
-    let nameString = this.get('nameString');
+    let nameString = this.nameString;
     let avatarIndex = isEmpty(nameString)
       ? 0
       : nameString.charCodeAt(0) % avatarImages.length;
-    return `${this.get('avatarSourcePath')}/avatar-${++avatarIndex}.svg`;
+    return `${this.avatarSourcePath}/avatar-${++avatarIndex}.svg`;
   }).readOnly(),
 
   /**
@@ -273,7 +265,7 @@ export default Component.extend({
    * @type {Boolean}
    */
   shouldShowInitials: computed('initials', 'hasImage', function() {
-    let { initials, hasImage } = this.getProperties('initials', 'hasImage');
+    let { initials, hasImage } = this;
     return initials && !hasImage;
   }).readOnly(),
 
@@ -284,10 +276,7 @@ export default Component.extend({
    * @type {Boolean}
    */
   shouldShowImage: computed('finalSource', 'hasError', function() {
-    let { finalSource, hasError } = this.getProperties(
-      'finalSource',
-      'hasError'
-    );
+    let { finalSource, hasError } = this;
     return finalSource && !hasError;
   }).readOnly(),
 

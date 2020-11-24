@@ -144,10 +144,7 @@ export default Component.extend(
         let {
           promotedActions,
           numberOfPromotedActionsToRender,
-        } = this.getProperties(
-          'promotedActions',
-          'numberOfPromotedActionsToRender'
-        );
+        } = this;
 
         if (promotedActions && numberOfPromotedActionsToRender > 0) {
           return promotedActions.slice(0, numberOfPromotedActionsToRender);
@@ -172,14 +169,7 @@ export default Component.extend(
           measuring,
           addedMoreActionsWidthForMeasuring,
           promotedActionsWidths,
-        } = this.getProperties(
-          'promotedActions',
-          'containerWidth',
-          'bulkActionsWidth',
-          'measuring',
-          'addedMoreActionsWidthForMeasuring',
-          'promotedActionsWidths'
-        );
+        } = this;
 
         if (!promotedActions) {
           return 0;
@@ -211,10 +201,7 @@ export default Component.extend(
     ),
 
     hasActions: computed('promotedActions', 'actionsCollection', function() {
-      let { promotedActions, actionsCollection } = this.getProperties(
-        'promotedActions',
-        'actionsCollection'
-      );
+      let { promotedActions, actionsCollection } = this;
 
       return Boolean(
         (promotedActions && promotedActions.length > 0) ||
@@ -229,10 +216,7 @@ export default Component.extend(
         let {
           promotedActions,
           numberOfPromotedActionsToRender,
-        } = this.getProperties(
-          'promotedActions',
-          'numberOfPromotedActionsToRender'
-        );
+        } = this;
 
         if (
           promotedActions &&
@@ -254,11 +238,7 @@ export default Component.extend(
           promotedActions,
           numberOfPromotedActionsToRender,
           measuring,
-        } = this.getProperties(
-          'promotedActions',
-          'numberOfPromotedActionsToRender',
-          'measuring'
-        );
+        } = this;
 
         if (
           !promotedActions ||
@@ -282,11 +262,7 @@ export default Component.extend(
           actionSections,
           rolledInPromotedActions,
           measuring,
-        } = this.getProperties(
-          'actionSections',
-          'rolledInPromotedActions',
-          'measuring'
-        );
+        } = this;
 
         return Boolean(
           actionSections || rolledInPromotedActions.length > 0 || measuring
@@ -295,7 +271,7 @@ export default Component.extend(
     ),
 
     actionSections: computed('actionsCollection.[]', function() {
-      let actionsCollection = this.get('actionsCollection');
+      let actionsCollection = this.actionsCollection;
 
       if (!actionsCollection || actionsCollection.length === 0) {
         return null;
@@ -315,10 +291,7 @@ export default Component.extend(
       'rolledInPromotedActions',
       function() {
         let combinedActions = [];
-        let { actionSections, rolledInPromotedActions } = this.getProperties(
-          'actionSections',
-          'rolledInPromotedActions'
-        );
+        let { actionSections, rolledInPromotedActions } = this;
 
         let rolledInPromotedActionsHasLength =
           rolledInPromotedActions.length > 0;
@@ -379,7 +352,7 @@ export default Component.extend(
     },
 
     addResizeEventListener() {
-      let largeScreenGroupNode = this.get('largeScreenButtonsNode');
+      let largeScreenGroupNode = this.largeScreenButtonsNode;
 
       if (largeScreenGroupNode) {
         this.addEventListener(
@@ -393,7 +366,7 @@ export default Component.extend(
     didInsertElement() {
       this._super(...arguments);
 
-      let promotedActions = this.get('promotedActions');
+      let promotedActions = this.promotedActions;
 
       if (promotedActions && promotedActions.length > MAX_PROMOTED_ACTIONS) {
         warn(
@@ -417,13 +390,7 @@ export default Component.extend(
         moreActionsNode,
         addedMoreActionsWidthForMeasuring,
         largeScreenButtonsNode,
-      } = this.getProperties(
-        'actionsCollection',
-        'promotedActions',
-        'moreActionsNode',
-        'addedMoreActionsWidthForMeasuring',
-        'largeScreenButtonsNode'
-      );
+      } = this;
 
       if (promotedActions && !actionsCollection && moreActionsNode) {
         addedMoreActionsWidthForMeasuring = moreActionsNode.getBoundingClientRect()
@@ -445,14 +412,14 @@ export default Component.extend(
 
     actions: {
       setSelectMode(val) {
-        this.get('onSelectModeToggle')(val);
+        this.onSelectModeToggle(val);
       },
 
       handleMeasurement(width) {
-        let measuring = this.get('measuring');
+        let measuring = this.measuring;
 
         if (measuring) {
-          this.get('promotedActionsWidths').pushObject(width);
+          this.promotedActionsWidths.pushObject(width);
         }
       },
     },
