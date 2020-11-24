@@ -1,10 +1,9 @@
 import Component from '@ember/component';
 import { computed } from '@ember/object';
-import { isBlank, isNone } from '@ember/utils';
+import { isBlank, isNone, isEqual } from '@ember/utils';
 import { htmlSafe } from '@ember/string';
 import { scheduleOnce } from '@ember/runloop';
 import { assign } from '@ember/polyfills';
-import { isEqual } from '@ember/utils';
 import ContextBoundEventListenersMixin from 'ember-lifeline/mixins/dom';
 import ContextBoundTasksMixin from 'ember-lifeline/mixins/run';
 import layout from '../templates/components/malartu-data-table';

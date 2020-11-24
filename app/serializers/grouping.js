@@ -1,7 +1,7 @@
-import DS from 'ember-data';
+import RESTSerializer from '@ember-data/serializer/rest';
 import { v4 } from 'uuid';
 
-export default DS.RESTSerializer.extend({
+export default RESTSerializer.extend({
   normalizeResponse(store, primaryModelClass, payload, id) {
     payload.groupings = payload.sections;
     delete payload.sections;

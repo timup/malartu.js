@@ -1,6 +1,5 @@
-import Service from '@ember/service';
+import Service, { inject as service } from '@ember/service';
 import { computed } from '@ember/object';
-import { inject as service } from '@ember/service';
 
 export default Service.extend({
   random: service(),

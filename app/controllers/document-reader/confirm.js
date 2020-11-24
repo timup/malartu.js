@@ -1,6 +1,5 @@
-import Controller from "@ember/controller";
+import Controller, { inject as controller } from "@ember/controller";
 import { inject as service } from "@ember/service";
-import { inject as controller } from "@ember/controller";
 import { computed } from "@ember/object";
 import { A } from "@ember/array";
 import { later } from "@ember/runloop";

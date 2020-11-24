@@ -1,7 +1,6 @@
-import Service from "@ember/service";
+import Model from '@ember-data/model';
+import Service, { inject as service } from "@ember/service";
 import { set } from "@ember/object";
-import { inject as service } from "@ember/service";
-import DS from 'ember-data';
 
 export default Service.extend({
   ajax: service(),
@@ -57,7 +56,7 @@ export default Service.extend({
         if (exiting.length == 0) {
           // Have to do this because ember data does not include the
           // ID when the object is "serialized"
-          if (toAdd instanceof DS.Model) {
+          if (toAdd instanceof Model) {
             toAdd = {id: parseInt(toAdd.id), ...toAdd.toJSON()}
           }
           metric.formula.pushObject(toAdd);

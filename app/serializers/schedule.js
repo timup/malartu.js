@@ -1,6 +1,6 @@
-import DS from 'ember-data';
+import RESTSerializer from '@ember-data/serializer/rest';
 
-export default DS.RESTSerializer.extend({
+export default RESTSerializer.extend({
   normalizeResponse(store, primaryModelClass, payload, id) {
     delete payload.integrations
     delete payload.limited

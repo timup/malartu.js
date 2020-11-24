@@ -1,6 +1,5 @@
 import { on } from '@ember/object/evented';
-import Service from "@ember/service";
-import { inject as service } from "@ember/service";
+import Service, { inject as service } from "@ember/service";
 import config from "malartu-frontend/config/environment";
 
 export default Service.extend({

@@ -1,7 +1,5 @@
-import DS from "ember-data";
+import Model, { hasMany, attr } from '@ember-data/model';
 import { memberAction } from "ember-api-actions";
-
-const { Model, attr, hasMany } = DS;
 
 export default Model.extend({
   authorDescription: attr("string"),
