@@ -1,0 +1,13 @@
+<MalartuResourceList::Item
+  @accessibilityLabel={{accessibilityLabel}}
+  @itemId={{item.id}}
+  @item={{item}}
+>
+  <MalartuStack @alignment=center @spacing=extraLoose as |stack|>
+    <stack.item>
+      <MalartuTextContainer @spacing=tight>
+        <MalartuTextStyle @text={{item.name}} @variation=strong />
+      </MalartuTextContainer>
+    </stack.item>
+  </MalartuStack>
+</MalartuResourceList::Item>

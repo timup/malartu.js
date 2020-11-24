@@ -1,12 +1,30 @@
-{{#if isIndex}}
-  <MalartuPage
-    @title="Metrics"
-  >
-    <MalartuLayout>
-      
-    </MalartuLayout>
-  </MalartuPage>
+<MalartuPage
+  @title="Metrics"
+  @fullWidth=true
+>
+  <MalartuLayout as |layout|>
+    <layout.section>
+      <MalartuCard 
+        @title={{"All Metrics"}}
+      >
+        <MalartuResourceList
+          @resourceName={{hash
+            singular="metric"
+            plural="metrics"
+          }}
+          @items={{this.filteredMetrics}}
+          @itemComponent={{component "malartu-resource-list/items/metric"}}
+          @selectedItems={{selectedItems}}
+          @onSelectionChange={{action (mut selectedItems)}}
+          @promotedBulkActions={{array (hash content="Edit metrics" onAction=(action (mut dummy)))}}
+          @filterControl={{component "malartu-resource-list/filter-control"
+            searchValue=this.searchValue
+            onSearchChange=(action "filterMetrics")
+          }}
+        />
+      </MalartuCard>
+    </layout.section>
+  </MalartuLayout>
+</MalartuPage>
 
-{{else}}
-  {{outlet}}
-{{/if}}
+{{outlet}}
