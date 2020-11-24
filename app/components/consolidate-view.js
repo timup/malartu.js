@@ -8,7 +8,10 @@ import { assign } from "@ember/polyfills";
 import ContextBoundEventListenersMixin from "ember-lifeline/mixins/dom";
 import ContextBoundTasksMixin from "ember-lifeline/mixins/run";
 
-import { measureColumn, getPrevAndCurrentColumns } from "../utils/data-table";
+import {
+  measureColumn,
+  getPrevAndCurrentColumns
+} from "../utils/data-table";
 
 function elementLookup(selector) {
   return computed(function() {

@@ -4,7 +4,10 @@ import { equal } from '@ember/object/computed';
 import { isBlank } from '@ember/utils';
 import { classify } from '@ember/string';
 import layout from '../templates/components/malartu-stack';
-import { wrapChildren, rejectNodesByClassName } from '../utils/dom';
+import {
+  wrapChildren,
+  rejectNodesByClassName
+} from '../utils/dom';
 
 /**
  * Malartu stack component.

@@ -3,7 +3,10 @@ import layout from '../../templates/components/malartu-form-layout/group';
 import { isBlank } from '@ember/utils';
 import { computed } from '@ember/object';
 import { idVariation, helpTextId } from '../../utils/id';
-import { wrapChildren, rejectNodesByClassName } from '../../utils/dom';
+import {
+  wrapChildren,
+  rejectNodesByClassName
+} from '../../utils/dom';
 
 export default Component.extend({
   attributeBindings: [

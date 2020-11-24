@@ -8,7 +8,10 @@ import { isEqual } from '@ember/utils';
 import ContextBoundEventListenersMixin from 'ember-lifeline/mixins/dom';
 import ContextBoundTasksMixin from 'ember-lifeline/mixins/run';
 import layout from '../templates/components/malartu-data-table';
-import { measureColumn, getPrevAndCurrentColumns } from '../utils/data-table';
+import {
+  measureColumn,
+  getPrevAndCurrentColumns
+} from '../utils/data-table';
 
 function elementLookup(selector) {
   return computed(function() {

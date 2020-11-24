@@ -8,7 +8,11 @@ import { isPresent } from '@ember/utils';
 import { getCode } from 'ember-keyboard';
 import layout from '../templates/components/malartu-text-field';
 import { normalizeAutoCompleteProperty } from '../utils/normalize-auto-complete';
-import { runTask, cancelTask, runDisposables } from 'ember-lifeline';
+import {
+  runTask,
+  cancelTask,
+  runDisposables
+} from 'ember-lifeline';
 
 /**
  * Returns the length of decimal places in a number

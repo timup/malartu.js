@@ -1,3 +1,4 @@
+import { htmlSafe } from '@ember/template';
 import Component from "@ember/component";
 import { inject as service } from "@ember/service";
 import { computed, observer, set } from "@ember/object";
@@ -141,7 +142,7 @@ export default Component.extend({
   coverPageArt,
 
   coverPageArtStyle: computed("coverPageArt", "theme", function () {
-    return Ember.String.htmlSafe(`
+    return htmlSafe(`
       background-image: url("${this.coverPageArt}");
     `);
   }),
