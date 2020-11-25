@@ -1,6 +1,7 @@
 <MalartuPage
   @title="Metrics"
   @fullWidth=true
+  @separator=true
 >
   <MalartuLayout as |layout|>
     <layout.section>
@@ -13,7 +14,10 @@
             plural="metrics"
           }}
           @items={{this.filteredMetrics}}
-          @itemComponent={{component "malartu-resource-list/items/metric"}}
+          @itemComponent={{component 
+            "malartu-resource-list/items/metric"
+            handleMetricClick=(action "handleMetricClick")
+          }}
           @selectedItems={{selectedItems}}
           @onSelectionChange={{action (mut selectedItems)}}
           @promotedBulkActions={{array (hash content="Edit metrics" onAction=(action (mut dummy)))}}
@@ -27,4 +31,4 @@
   </MalartuLayout>
 </MalartuPage>
 
-{{outlet}}
+{{!-- {{outlet}} --}}

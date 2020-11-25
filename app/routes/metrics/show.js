@@ -1,7 +1,12 @@
-import Route from '@ember/routing/route';
+import Route from "@ember/routing/route";
 
-export default Route.extend({
-  model(m) {
-    return {type: m.type};
-  }
-});
+export default class MetricsShowRoute extends Route {
+
+  // If you do not define a model hook for a route, it will default to using Ember Data 
+  // to look up the record, as shown below:
+
+  // model(params) {
+  // return this.store.findRecord('metric', params.metric_id);
+  // }
+
+}

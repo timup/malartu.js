@@ -8,25 +8,33 @@ export default class MetricsController extends Controller {
   get filteredMetrics() {
     if (this.searchValue) {
       let self = this;
-      return this.model.metrics.filter(function(metric) {
+      return this.model.metrics.filter(function (metric) {
         let filter = metric.name
           .toLowerCase()
-          .includes(self.searchValue.toLowerCase())
+          .includes(self.searchValue.toLowerCase());
 
-        return filter
+        return filter;
       });
     } else {
-      return this.model.metrics
+      return this.model.metrics;
     }
   }
 
   @action
-  filterMetrics(query) { 
+  filterMetrics(query) {
     if (query.length > 2) {
-      set(this, 'searchValue', query);
+      set(this, "searchValue", query);
     } else {
-      if (query === "") {this.set("searchValue", query);}
+      if (query === "") {
+        this.set("searchValue", query);
+      }
       return;
     }
+  }
+
+  @action
+  handleMetricClick(metric_id) {
+    console.log("clicked: ", metric_id)
+    this.transitionToRoute("metrics/show", metric_id);
   }
 }

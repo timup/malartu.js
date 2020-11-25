@@ -5,17 +5,17 @@ import { inject as service } from '@ember/service';
 
 export default Controller.extend({
   
-  user: service(),
+  // user: service(),
 
-  show: true,
+  // show: true,
 
-  isIndex: false,
+  // isIndex: false,
 
-  accountChange: observer("user.filter", function() {
-    let self = this;
-    self.set("show", false);
-    later((function() {
-      self.set("show", true);
-    }), 100);
-  })
+  // accountChange: observer("user.filter", function() {
+  //   let self = this;
+  //   self.set("show", false);
+  //   later((function() {
+  //     self.set("show", true);
+  //   }), 100);
+  // })
 });

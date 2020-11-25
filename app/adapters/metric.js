@@ -6,6 +6,8 @@ export default ApplicationAdapter.extend({
 
   findAllUrlTemplate: "{+host}/metrics{?client_id}",
 
+  findRecordUrlTemplate: "{+host}/metrics{/id}{?client_id}",
+
   // eslint-disable-next-line ember/avoid-leaking-state-in-ember-objects
   urlSegments: {
     client_id: function() {
