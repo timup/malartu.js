@@ -2,8 +2,6 @@ import Controller from "@ember/controller";
 import { action, computed, set } from "@ember/object";
 
 export default class MetricsController extends Controller {
-  isIndex = true;
-
   @computed("model.metrics", "searchValue")
   get filteredMetrics() {
     if (this.searchValue) {
@@ -34,7 +32,6 @@ export default class MetricsController extends Controller {
 
   @action
   handleMetricClick(metric_id) {
-    console.log("clicked: ", metric_id)
     this.transitionToRoute("metrics/show", metric_id);
   }
 }

@@ -1,4 +1,54 @@
-{{#malartu-page
+<MalartuPage
+  @title={{this.model.name}}
+  @breadcrumbs={{array 
+    (hash
+      content="All metrics"
+      onAction=(transition-to "metrics")
+    )
+  }}
+>
+  <MalartuLayout as |layout|>
+    {{!-- for banner placement --}}
+    {{!-- <layout.section></layout.section> --}}
+
+    <layout.section>
+      <MalartuCard
+        @sectioned=true
+      >
+        <MalartuForm>
+          <MalartuFormLayout>
+            <MalartuTextField 
+              @label={{"Name"}}
+              @value={{this.model.name}}
+              @onChange={{action (mut this.model.name)}}
+              @error={{metricNameError}}
+            />
+
+            <MalartuTextField 
+              @label={{"Description"}}
+              @value={{this.model.description}}
+              @onChange={{action (mut this.model.description)}}
+              @error={{metricDescriptionError}}
+              @multiline={{4}}
+            />
+          </MalartuFormLayout>
+        </MalartuForm>
+      </MalartuCard>
+    </layout.section>
+
+    <layout.section>
+      <MalartuPageActions
+        @primaryAction={{hash
+          text="Save"
+          onAction=(action "saveMetric")
+        }}
+      />
+    </layout.section>
+  </MalartuLayout>
+</MalartuPage>
+
+
+{{!-- {{#malartu-page
   title=this.model.name
 }}
   {{#malartu-card
@@ -34,4 +84,4 @@
   {{/malartu-card}}
 {{/malartu-page}}
 
-<input type="hidden" name="" value="{{user.filter}}">
+<input type="hidden" name="" value="{{user.filter}}"> --}}

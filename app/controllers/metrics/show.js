@@ -1,21 +1,42 @@
-import Controller from '@ember/controller';
-import { observer } from '@ember/object';
-import { later } from '@ember/runloop';
-import { inject as service } from '@ember/service';
+import Controller from "@ember/controller";
+import { action, set } from "@ember/object";
+import { later } from "@ember/runloop";
+import { inject as service } from "@ember/service";
 
-export default Controller.extend({
-  
-  // user: service(),
+export default class MetricsController extends Controller {
+  @service toast;
 
-  // show: true,
+  @action
+  saveMetric() {
+    if (this.model.validate()) {
+      this.model
+        .save()
+        .then(() => {
+          this.transitionToRoute("metrics");
+          this.toast.toast({ message: `Saved metric ${this.model.name}` });
+        })
+        .catch(this.handleErrors());
+    } else {
+      this.handleErrors();
+      this.model.rollbackAttributes();
+    }
+  }
 
-  // isIndex: false,
+  handleErrors() {
+    console.log(`handling ${this.model.get("errors.name").length} errors`);
 
-  // accountChange: observer("user.filter", function() {
-  //   let self = this;
-  //   self.set("show", false);
-  //   later((function() {
-  //     self.set("show", true);
-  //   }), 100);
-  // })
-});
+    if (this.model.get("errors.name").length > 0) {
+      let error = this.model
+        .get("errors.name")
+        .map((error) => {
+          return this.formatErrors(error);
+        })
+        .join(", ");
+      set(this, "metricNameError", error);
+    }
+  }
+
+  formatErrors(error) {
+    return error.attribute.capitalize() + " " + error.message.join();
+  }
+}
