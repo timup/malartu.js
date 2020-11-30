@@ -94,9 +94,10 @@ Router.map(function() {
   this.route("login");
 
   this.route("metrics", function() {
-    // this.route("show", { path: "/:type" });
+    // this.route('edit');
   });
   this.route("metrics/show", { path: "metrics/:metric_id" });
+  this.route("metrics/edit", { path: "metrics/edit" });
 
   this.route("notifications");
 

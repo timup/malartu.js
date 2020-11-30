@@ -1,5 +1,5 @@
 <MalartuPage
-  @title={{this.model.name}}
+  @title={{this.model.metric.name}}
   @breadcrumbs={{array 
     (hash
       content="All metrics"
@@ -14,25 +14,37 @@
     <layout.section>
       <MalartuCard
         @sectioned=true
+        @title={{"Details"}}
       >
         <MalartuForm>
           <MalartuFormLayout>
             <MalartuTextField 
               @label={{"Name"}}
-              @value={{this.model.name}}
-              @onChange={{action (mut this.model.name)}}
+              @value={{this.model.metric.name}}
+              @onChange={{action (mut this.model.metric.name)}}
               @error={{metricNameError}}
             />
 
             <MalartuTextField 
               @label={{"Description"}}
-              @value={{this.model.description}}
-              @onChange={{action (mut this.model.description)}}
+              @value={{this.model.metric.description}}
+              @onChange={{action (mut this.model.metric.description)}}
               @error={{metricDescriptionError}}
               @multiline={{4}}
             />
           </MalartuFormLayout>
         </MalartuForm>
+      </MalartuCard>
+    </layout.section>
+
+    <layout.section>
+      <MalartuCard
+        @sectioned=true
+        @title={{"Data"}}
+      >
+        {{#each this.data as |datum|}}
+          <p>{{datum.value}}</p>
+        {{/each}}
       </MalartuCard>
     </layout.section>
 

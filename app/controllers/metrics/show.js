@@ -1,32 +1,46 @@
 import Controller from "@ember/controller";
-import { action, set } from "@ember/object";
+import { action, computed, set } from "@ember/object";
 import { later } from "@ember/runloop";
 import { inject as service } from "@ember/service";
 
 export default class MetricsController extends Controller {
   @service toast;
 
+  @computed("model.metric")
+  get metric() {
+    return this.model.metric.content;
+  } 
+
+  @computed("model.data")
+  get data() {
+    return this.model.data;
+  }
+
   @action
   saveMetric() {
-    if (this.model.validate()) {
-      this.model
+    let metric = this.metric;
+
+    if (metric.validate()) {
+      metric
         .save()
         .then(() => {
           this.transitionToRoute("metrics");
-          this.toast.toast({ message: `Saved metric ${this.model.name}` });
+          this.toast.toast({
+            message: `Saved metric ${metric.name}`,
+          });
         })
-        .catch(this.handleErrors());
+        .catch(this.handleMetricErrors());
     } else {
-      this.handleErrors();
-      this.model.rollbackAttributes();
+      this.handleMetricErrors();
+      metric.rollbackAttributes();
     }
   }
 
-  handleErrors() {
-    console.log(`handling ${this.model.get("errors.name").length} errors`);
+  handleMetricErrors() {
+    let metric = this.metric;
 
-    if (this.model.get("errors.name").length > 0) {
-      let error = this.model
+    if (metric.get("errors.name").length > 0) {
+      let error = metric
         .get("errors.name")
         .map((error) => {
           return this.formatErrors(error);
