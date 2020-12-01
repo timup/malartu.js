@@ -8,6 +8,8 @@ export default class DatumModel extends Model.extend(Validator) {
 
   @attr timeframe;
 
+  @attr metric_id;
+
   @belongsTo('metric') metric;
 
   validations = {

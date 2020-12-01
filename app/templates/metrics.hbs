@@ -1,6 +1,7 @@
 <MalartuPage
   @title="Metrics"
   @separator=true
+  
 >
   <MalartuLayout as |layout|>
     <layout.section>
@@ -12,16 +13,21 @@
             singular="metric"
             plural="metrics"
           }}
-          @items={{this.filteredMetrics}}
+          @items={{filteredMetrics}}
           @itemComponent={{component 
             "malartu-resource-list/items/metric"
             handleMetricClick=(action "handleMetricClick")
           }}
-          @selectedItems={{selectedItems}}
-          @onSelectionChange={{action (mut selectedItems)}}
-          @promotedBulkActions={{array (hash content="Edit metrics" onAction=(action (mut dummy)))}}
+          @selectedItems={{selectedMetrics}}
+          @onSelectionChange={{action (mut selectedMetrics)}}
+          @promotedBulkActions={{array 
+            (hash 
+              content="Edit metrics" 
+              onAction=(action "bulkMetricEdit" selectedMetrics)
+            )
+          }}
           @filterControl={{component "malartu-resource-list/filter-control"
-            searchValue=this.searchValue
+            searchValue=searchValue
             onSearchChange=(action "filterMetrics")
           }}
         />
@@ -29,5 +35,3 @@
     </layout.section>
   </MalartuLayout>
 </MalartuPage>
-
-{{!-- {{outlet}} --}}

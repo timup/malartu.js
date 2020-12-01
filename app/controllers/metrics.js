@@ -2,6 +2,8 @@ import Controller from "@ember/controller";
 import { action, computed, set } from "@ember/object";
 
 export default class MetricsController extends Controller {
+  selectedMetrics = [];
+
   @computed("model.metrics", "searchValue")
   get filteredMetrics() {
     if (this.searchValue) {
@@ -16,6 +18,14 @@ export default class MetricsController extends Controller {
     } else {
       return this.model.metrics;
     }
+  }
+
+  @action
+  bulkMetricEdit(selectedMetrics, event) {
+    console.log(selectedMetrics)
+    this.transitionToRoute("metrics/edit", {
+      queryParams: { metricIds: selectedMetrics },
+    });
   }
 
   @action

@@ -1,0 +1,25 @@
+<div class="Malartu-DataTable">
+  {{!-- <div class="Malartu-DataTable__ScrollContainer"> --}}
+    <table class="Malartu-DataTable__Table">
+      <thead>
+        <tr>
+          <MalartuDataTable::Heading
+            @heading={{"Metric"}}
+          />
+          <MalartuDataTable::Heading
+            @heading={{selectedDateString}}
+          />
+        </tr>
+      </thead>
+      <tbody>
+        {{#each @metrics as |metric|}}
+          <UserDefinedMetrics::TableEditor::MetricRow
+            @metric={{metric}}
+            @date={{@selectedDate.start}}
+            @data={{metric.data}}
+          />
+        {{/each}}
+      </tbody>
+    </table>
+  {{!-- </div> --}}
+</div>

@@ -1,6 +1,5 @@
 import Controller from "@ember/controller";
 import { action, computed, set } from "@ember/object";
-import { later } from "@ember/runloop";
 import { inject as service } from "@ember/service";
 
 export default class MetricsController extends Controller {
@@ -9,11 +8,17 @@ export default class MetricsController extends Controller {
   @computed("model.metric")
   get metric() {
     return this.model.metric.content;
-  } 
+  }
 
-  @computed("model.data")
+  @computed("model.data.isFulfilled", "model.metric.isFulfilled")
   get data() {
-    return this.model.data;
+    if (this.model.data.isFulfilled && this.model.metric.isFulfilled) {
+      return this.model.data.filter((datum) => {
+        return datum.metric_id == this.metric.id;
+      });
+    } else {
+      return [];
+    }
   }
 
   @action

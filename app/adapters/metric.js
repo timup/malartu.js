@@ -14,8 +14,4 @@ export default ApplicationAdapter.extend({
       return this.user.clientId;
     }
   },
-
-  urlForFindBelongsTo(id, modelName, snapshot) {
-    debugger;
-  }
 });
