@@ -77,7 +77,7 @@ export default Component.extend({
   }).readOnly(),
 
   filterOptions: computed('filters.@each.{key,label}', function() {
-    return this.get('filters').map(({ key, label }) => ({
+    return this.filters.map(({ key, label }) => ({
       value: key,
       label,
     }));
@@ -85,13 +85,13 @@ export default Component.extend({
 
   handleButtonFocus(...args) {
     let event = args[0];
-    if (!this.get('node') && event) {
+    if (!this.node && event) {
       this.set('node', event.target);
     }
   },
 
   handleFilterKeyChange(filterKey) {
-    let filters = this.get('filters');
+    let filters = this.filters;
 
     let foundFilter = filters.find((filter) => {
       let minKey = get(filter, 'minKey');
@@ -128,18 +128,15 @@ export default Component.extend({
   },
 
   handleAddFilter(popover) {
-    let { onAddFilter, selectedFilterKey } = this.getProperties(
-      'onAddFilter',
-      'selectedFilterKey'
-    );
+    let { onAddFilter, selectedFilterKey } = this;
 
-    if (!onAddFilter || !this.get('canAddFilter') || !selectedFilterKey) {
+    if (!onAddFilter || !this.canAddFilter || !selectedFilterKey) {
       return;
     }
 
     onAddFilter({
       key: selectedFilterKey,
-      value: this.get('selectedFilterValue') || '',
+      value: this.selectedFilterValue || '',
     });
     this.setProperties({
       selectedFilter: undefined,
@@ -148,7 +145,7 @@ export default Component.extend({
 
     popover.close();
 
-    let node = this.get('node');
+    let node = this.node;
     if (node != null) {
       node.focus();
     }

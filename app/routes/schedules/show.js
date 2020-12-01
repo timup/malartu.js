@@ -103,7 +103,7 @@ export default Route.extend(NotLoggedIn, {
         return dataPull.id;
       });
 
-      yield this.get("ajax")
+      yield this.ajax
         .request("/i2/schedule_pulls/" + integration + "?" + this.user.filter)
         .then(
           (response) => {
@@ -148,18 +148,18 @@ export default Route.extend(NotLoggedIn, {
 
       this.ajax.post("/i2/schedule_pulls/" + schedule.integration, data).then(
         () => {
-          this.get("toast").toast({ message: "Repulling " + message });
+          this.toast.toast({ message: "Repulling " + message });
           this.controller.set("manualRepullLoading", false);
           this.controller.send("closeModal");
         },
         (error) => {
-          this.get("toast").toast({ response: error });
+          this.toast.toast({ response: error });
         }
       );
     },
 
     removeIntegration(schedule, filter) {
-      this.get("ajax")
+      this.ajax
         .delete("/i2/schedules/" + schedule.integration + filter)
         .then(
           (resp) => {

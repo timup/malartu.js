@@ -30,7 +30,7 @@ export default Component.extend({
    * @property actionTitle
    */
   actionTitle: computed('type', function() {
-    let type = this.get('type');
+    let type = this.type;
     return fileUploadStrings[`actionTitle${classify(type)}`];
   }),
 
@@ -43,7 +43,7 @@ export default Component.extend({
    * @property actionHint
    */
   actionHint: computed('type', function() {
-    let type = this.get('type');
+    let type = this.type;
     return fileUploadStrings[`actionHint${classify(type)}`];
   }),
 
@@ -59,7 +59,7 @@ export default Component.extend({
 
   imageClasses: computed('size', function() {
     let classes = ['Malartu-DropZone-FileUpload__Image'];
-    let size = this.get('size');
+    let size = this.size;
     if (['extraLarge', 'large'].includes(size)) {
       classes.push(`Malartu-DropZone-FileUpload--size${classify(size)}`);
     }

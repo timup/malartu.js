@@ -14,13 +14,13 @@ export default Component.extend({
     this.fetchLogs();
   }),
   fetchLogs: function() {
-    this.get("ajax").request("/i2/logs?class="+this.get("class")+"&action="+this.get("action")).then((response) => {
+    this.ajax.request("/i2/logs?class="+this["class"]+"&action="+this.action).then((response) => {
       this.set("logs", response.logs);
     }, ()=> {
     });
   },
   stats: computed("logs.length", function() {
-    var logs = this.get("logs");
+    var logs = this.logs;
     var grouped = this.groupByUser(logs);
     grouped = Object.keys(grouped).map(function(key) {
       return {user: key, count: grouped[key].length, logs: grouped[key]};

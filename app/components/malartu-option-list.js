@@ -122,11 +122,7 @@ export default Component.extend({
    * @private
    */
   normalizedOptions: computed('options.[]', 'sections.[]', 'title', function() {
-    let { options, sections, title } = this.getProperties(
-      'options',
-      'sections',
-      'title'
-    );
+    let { options, sections, title } = this;
     return createNormalizedOptions(options, sections, title);
   }).readOnly(),
 
@@ -137,12 +133,7 @@ export default Component.extend({
         onChange,
         allowMultiple,
         normalizedOptions,
-      } = this.getProperties(
-        'selected',
-        'onChange',
-        'allowMultiple',
-        'normalizedOptions'
-      );
+      } = this;
       selected = selected || [];
       let selectedValue =
         normalizedOptions[sectionIndex].options[optionIndex].value;

@@ -46,14 +46,14 @@ export default Controller.extend({
         last_name: document.getElementById("last_name").value,
       };
       this.set("loading", true);
-      this.get("ajax")
+      this.ajax
         .post("/leaf/users", { user: data }, true)
         .then(
           (response) => {
-            this.get("user").logIn(response.user);
+            this.user.logIn(response.user);
             this.set("loading", false);
-            if (this.get("to")) {
-              this.transitionToRoute(this.get("to"));
+            if (this.to) {
+              this.transitionToRoute(this.to);
             } else if (response.user.customer_id) {
               this.transitionToRoute("dashboard");
             } else {
@@ -62,7 +62,7 @@ export default Controller.extend({
           },
           (e) => {
             this.set("loading", false);
-            this.get("toast").toast({ response: e });
+            this.toast.toast({ response: e });
           }
         );
     },

@@ -1,7 +1,6 @@
-import Service from "@ember/service";
+import Model from '@ember-data/model';
+import Service, { inject as service } from "@ember/service";
 import { set } from "@ember/object";
-import { inject as service } from "@ember/service";
-import DS from 'ember-data';
 
 export default Service.extend({
   ajax: service(),
@@ -57,7 +56,7 @@ export default Service.extend({
         if (exiting.length == 0) {
           // Have to do this because ember data does not include the
           // ID when the object is "serialized"
-          if (toAdd instanceof DS.Model) {
+          if (toAdd instanceof Model) {
             toAdd = {id: parseInt(toAdd.id), ...toAdd.toJSON()}
           }
           metric.formula.pushObject(toAdd);
@@ -156,12 +155,12 @@ export default Service.extend({
     if (!confirm("Are you sure? This action can not be undone.")) {
       return true;
     } else {
-      this.get("ajax")
+      this.ajax
         .delete("/i2/custom_metrics/" + metric.id + "?" + filter, metric)
         .then(
           () => {},
           e => {
-            this.get("toast").toast({ response: e });
+            this.toast.toast({ response: e });
           }
         );
     }
@@ -171,7 +170,7 @@ export default Service.extend({
   // customMetrics - Custom Metrics to save
   // filter - filter to apply to Custom Metrics
   save: function(customMetric, filter) {
-    this.get("ajax")
+    this.ajax
       .put("/i2/custom_metrics/" + customMetric.id + "?" + filter, customMetric)
       .then(
         response => {
@@ -183,7 +182,7 @@ export default Service.extend({
               response.custom_metric.formulaString
             );
           }
-          this.set("reloadUnmapped", this.get("random").hex(10));
+          this.set("reloadUnmapped", this.random.hex(10));
         },
         () => {}
       );

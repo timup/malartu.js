@@ -20,11 +20,11 @@ export default Helper.extend({
         })[0];
         if(values){
           var value = values[field];
-          var number = this.get("numberStyle").numberWithDecimals(value, decimals);
+          var number = this.numberStyle.numberWithDecimals(value, decimals);
           if(type == "percent"){
-            number = this.get("numberStyle").numberWithDecimals(value * 100, decimals);
+            number = this.numberStyle.numberWithDecimals(value * 100, decimals);
           }
-          return this.get("numberStyle").numberWithFormat(number, type);
+          return this.numberStyle.numberWithFormat(number, type);
         }
       }
     }

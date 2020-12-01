@@ -1,14 +1,16 @@
 import Component from '@ember/component';
 import { computed } from '@ember/object';
-import { isBlank, isNone } from '@ember/utils';
+import { isBlank, isNone, isEqual } from '@ember/utils';
 import { htmlSafe } from '@ember/string';
 import { scheduleOnce } from '@ember/runloop';
 import { assign } from '@ember/polyfills';
-import { isEqual } from '@ember/utils';
 import ContextBoundEventListenersMixin from 'ember-lifeline/mixins/dom';
 import ContextBoundTasksMixin from 'ember-lifeline/mixins/run';
 import layout from '../templates/components/malartu-data-table';
-import { measureColumn, getPrevAndCurrentColumns } from '../utils/data-table';
+import {
+  measureColumn,
+  getPrevAndCurrentColumns
+} from '../utils/data-table';
 
 function elementLookup(selector) {
   return computed(function() {
@@ -271,7 +273,7 @@ export default Component.extend(
      * @private
      */
     scrollContainerStyle: computed('footerContent', 'heights.[]', function() {
-      if (isBlank(this.get('footerContent'))) {
+      if (isBlank(this.footerContent)) {
         return null;
       }
 
@@ -279,10 +281,10 @@ export default Component.extend(
     }).readOnly(),
 
     resetScrollPosition() {
-      let scrollContainer = this.get('scrollContainer');
+      let scrollContainer = this.scrollContainer;
 
       if (scrollContainer) {
-        let { left, top } = this.get('preservedScrollPosition');
+        let { left, top } = this.preservedScrollPosition;
 
         if (left) {
           scrollContainer.scrollLeft = left;
@@ -301,11 +303,7 @@ export default Component.extend(
     },
 
     calculateColumnVisibilityData(collapsed) {
-      let { table, scrollContainer, dataTable } = this.getProperties(
-        'table',
-        'scrollContainer',
-        'dataTable'
-      );
+      let { table, scrollContainer, dataTable } = this;
 
       if (collapsed && table && scrollContainer && dataTable) {
         let headerCells = table.querySelectorAll('[data-malartu-header-cell]');
@@ -360,12 +358,7 @@ export default Component.extend(
         truncate,
         table,
         scrollContainer,
-      } = this.getProperties(
-        'footerContent',
-        'truncate',
-        'table',
-        'scrollContainer'
-      );
+      } = this;
 
       let collapsed = false;
 
@@ -392,22 +385,17 @@ export default Component.extend(
     },
 
     scrollListener() {
-      if (this.get('isDestroying') || this.get('isDestroyed')) {
+      if (this.isDestroying || this.isDestroyed) {
         return;
       }
 
       this.setProperties(
-        this.calculateColumnVisibilityData(this.get('collapsed'))
+        this.calculateColumnVisibilityData(this.collapsed)
       );
     },
 
     tallestCellHeights() {
-      let { footerContent, truncate, heights, table } = this.getProperties(
-        'footerContent',
-        'truncate',
-        'heights',
-        'table'
-      );
+      let { footerContent, truncate, heights, table } = this;
 
       if (table) {
         let rows = Array.from(table.getElementsByTagName('tr'));
@@ -457,13 +445,13 @@ export default Component.extend(
     didUpdateAttrs() {
       this._super(...arguments);
 
-      if (isEqual(this.get('oldAttrs'), this.get('attrs'))) {
+      if (isEqual(this.oldAttrs, this.attrs)) {
         return;
       }
 
       this.handleResize();
 
-      this.set('oldAttrs', this.get('attrs'));
+      this.set('oldAttrs', this.attrs);
     },
 
     actions: {
@@ -473,12 +461,7 @@ export default Component.extend(
           previousColumn,
           fixedColumnWidth,
           scrollContainer,
-        } = this.getProperties(
-          'currentColumn',
-          'previousColumn',
-          'fixedColumnWidth',
-          'scrollContainer'
-        );
+        } = this;
 
         if (!currentColumn || !previousColumn || !fixedColumnWidth) {
           return;
@@ -492,12 +475,12 @@ export default Component.extend(
 
           // TODO: use run loop instead of `requestAnimationFrame` here?
           requestAnimationFrame(() => {
-            if (this.get('isDestroying') || this.get('isDestroyed')) {
+            if (this.isDestroying || this.isDestroyed) {
               return;
             }
 
             this.setProperties(
-              this.calculateColumnVisibilityData(this.get('collapsed'))
+              this.calculateColumnVisibilityData(this.collapsed)
             );
           });
         }
@@ -512,15 +495,7 @@ export default Component.extend(
           sortDirection,
           sortedColumnIndex,
           scrollContainer,
-        } = this.getProperties(
-          'onSort',
-          'truncate',
-          'defaultSortDirection',
-          'initialSortColumnIndex',
-          'sortDirection',
-          'sortedColumnIndex',
-          'scrollContainer'
-        );
+        } = this;
         sortDirection = sortDirection || defaultSortDirection;
         sortedColumnIndex = isNone(sortedColumnIndex)
           ? initialSortColumnIndex

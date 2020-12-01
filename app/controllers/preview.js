@@ -36,7 +36,7 @@ export default Controller.extend({
   }),
   actions: {
     send: function(action) {
-      this.get("ajax").post("/i2/upsell", { action: action });
+      this.ajax.post("/i2/upsell", { action: action });
     },
   },
 });

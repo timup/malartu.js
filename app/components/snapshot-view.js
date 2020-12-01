@@ -1,7 +1,6 @@
 import Component from "@ember/component";
 import { inject as service } from "@ember/service";
-import { computed } from "@ember/object";
-import { set } from "@ember/object";
+import { computed, set } from "@ember/object";
 import moment from "moment";
 
 export default Component.extend({
@@ -20,7 +19,7 @@ export default Component.extend({
   }),
 
   didInsertElement: function() {
-    this.get("ajax")
+    this.ajax
       .request(
         "/i2/dashboards/" +
           this.get("model.sid") +
@@ -32,7 +31,7 @@ export default Component.extend({
           this.set("snapshot", response.snapshot);
           this.set("goals", response.snapshot.goals);
           this.set("view", response.view);
-          this.get("user").set("theme", response.theme);
+          this.user.set("theme", response.theme);
           if (this.user && this.user.customer) {
             set(this.user.customer, "subdomain", response.customer.subdomain);
           } else {
@@ -56,11 +55,11 @@ export default Component.extend({
           this.get("model.sid") +
           "/snapshots/" +
           this.get("model.id");
-        this.get("ajax")
+        this.ajax
           .delete(path)
           .then(
             () => {
-              this.get("router").transitionTo(
+              this.router.transitionTo(
                 "/dashboards/" + this.get("model.sid")
               );
             },
@@ -74,7 +73,7 @@ export default Component.extend({
         this.get("model.sid") +
         "/snapshots/" +
         this.get("model.id");
-      this.get("ajax")
+      this.ajax
         .put(path, { snapshot: { public: isPublic } })
         .then(
           response => {
@@ -82,8 +81,8 @@ export default Component.extend({
             if (response.snapshot.public) {
               state = "public";
             }
-            set(this.get("snapshot"), "public", response.snapshot.public);
-            this.get("toast").toast({ message: "Made " + state });
+            set(this.snapshot, "public", response.snapshot.public);
+            this.toast.toast({ message: "Made " + state });
           },
           () => {}
         );

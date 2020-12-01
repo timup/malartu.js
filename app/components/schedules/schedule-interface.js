@@ -54,7 +54,7 @@ export default Component.extend({
     },
 
     updateTime(value) {
-      let schedule = this.get("schedule");
+      let schedule = this.schedule;
 
       set(schedule, "pull_time", value);
 

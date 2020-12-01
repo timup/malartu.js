@@ -67,14 +67,14 @@ export default Component.extend({
   ),
 
   trialDays: computed("plans", "planID", function () {
-    if (this.get("plans") && this.get("plans").length > 0) {
+    if (this.plans && this.plans.length > 0) {
       var id;
-      if (this.get("planID")) {
-        id = this.get("planID");
+      if (this.planID) {
+        id = this.planID;
       } else {
         id = Number(document.getElementById("newClientPlan").value);
       }
-      var plan = this.get("plans").filter(function (plan) {
+      var plan = this.plans.filter(function (plan) {
         return plan.id == id;
       })[0];
       return plan.trial;
@@ -124,16 +124,16 @@ export default Component.extend({
             this.inviteAndCreate(client, inviteData, data, i);
           }
         }
-      } else if (trial && this.get("trialDays")) {
+      } else if (trial && this.trialDays) {
         data = {
           name: document.getElementById("newClientName").value,
         };
         data.trial = Number(trial.value);
-        if (data.trial > this.get("trialDays")) {
+        if (data.trial > this.trialDays) {
           this.toast.toast({ message: "Trial exceeds the limit" });
         } else {
           this.set("loading", true);
-          this.get("ajax")
+          this.ajax
             .post("/i2/clients", data)
             .then(
               (response) => {
@@ -153,7 +153,7 @@ export default Component.extend({
           requires_upgrade: this.requiresUpgrade
         };
         this.set("loading", true);
-        this.get("ajax")
+        this.ajax
           .post("/i2/clients", data)
           .then(
             (response) => {
@@ -218,11 +218,11 @@ export default Component.extend({
   },
 
   inviteAndCreate(client, invite, data, i) {
-    this.get("ajax")
+    this.ajax
       .post("/i2/invites", { invite: invite })
       .then(
         (r) => {
-          this.get("ajax")
+          this.ajax
             .post("/i2/clients", data)
             .then(
               (response) => {

@@ -13,10 +13,10 @@ export default Controller.extend({
       if(notification){
         this.user.setAccountFilter(notification.filter);
         this.transitionToRoute(notification.url);
-        this.get("ajax").delete("/i2/notifications/"+notification.id).then(() => {
+        this.ajax.delete("/i2/notifications/"+notification.id).then(() => {
           this.user.addNotification(-1);
         }, (e)=> {
-          this.get("toast").toast({response: e});
+          this.toast.toast({response: e});
         });
       }
     },

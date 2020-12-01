@@ -88,7 +88,7 @@ export default Component.extend({
       }
     },
     toggleInfo: function() {
-      this.set("showInfo", !this.get("showInfo"));
+      this.set("showInfo", !this.showInfo);
     }
   },
 
@@ -97,11 +97,11 @@ export default Component.extend({
     var object = {};
     object[field] = value;
     var data = { object: object };
-    this.get("ajax")
+    this.ajax
       .put("/i2/dashboards/" + sid + "/objects/" + this.get("object.id"), data)
       .then(
         response => {
-          set(this.get("object"), field, response.object[field]);
+          set(this.object, field, response.object[field]);
         },
         () => {}
       );

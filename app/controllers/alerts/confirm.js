@@ -11,7 +11,7 @@ export default Controller.extend({
   }),
   confirmTask: task(function*() {
     let params = this.router.currentRoute.params;
-    return yield this.get("ajax").put("/i2/goals/"+params.goal_id+"/alerts/"+params.id, {confirmed: true}).then((r) => {
+    return yield this.ajax.put("/i2/goals/"+params.goal_id+"/alerts/"+params.id, {confirmed: true}).then((r) => {
       return r;
     }, ()=> {
       return [];

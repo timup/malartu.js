@@ -32,8 +32,8 @@ export default Component.extend({
 
   actions: {
     toggle: function() {
-      this.set("dropdown", !this.get("dropdown"));
-      if (this.get("dropdown")) {
+      this.set("dropdown", !this.dropdown);
+      if (this.dropdown) {
         var t = this;
         later(function() {
           t.listener();
@@ -51,7 +51,7 @@ export default Component.extend({
 
     numberTo: function(i) {
       var max = 365;
-      if (this.get("timeframe") == "month") {
+      if (this.timeframe == "month") {
         max = 15;
       }
       if (i <= max && i >= 1) {
@@ -77,8 +77,8 @@ export default Component.extend({
 
     requestRepull: function() {
       var data, message;
-      if (this.get("pickBy") == "days") {
-        data = { days: this.get("current"), timeframe: this.get("timeframe") };
+      if (this.pickBy == "days") {
+        data = { days: this.current, timeframe: this.timeframe };
         message = this.current + " " + this.timeframe + "s";
       } else {
         data = {
@@ -91,11 +91,11 @@ export default Component.extend({
           document.getElementById("pullEnd").value;
       }
       var filter = "";
-      if (this.get("filter") && this.get("filter").length > 0) {
-        filter = "?" + this.get("filter");
+      if (this.filter && this.filter.length > 0) {
+        filter = "?" + this.filter;
       }
 
-      this.get("ajax")
+      this.ajax
         .post(
           "/i2/schedules/" +
             this.get("schedule.integration") +
@@ -105,10 +105,10 @@ export default Component.extend({
         )
         .then(
           response => {
-            this.get("toast").toast({ message: "Repulling " + message });
+            this.toast.toast({ message: "Repulling " + message });
           },
           e => {
-            this.get("toast").toast({ response: e });
+            this.toast.toast({ response: e });
           }
         );
     },
@@ -116,7 +116,7 @@ export default Component.extend({
     timeframeUpdate: function() {
       var timeframe = document.getElementById("timeframe").value;
       this.set("timeframe", timeframe);
-      this.send("numberTo", this.get("current"));
+      this.send("numberTo", this.current);
     }
   },
 

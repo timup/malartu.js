@@ -10,14 +10,14 @@ export default Service.extend({
 
   request: function(path, params = {}, leaf = false) {
     var ajax = this;
-    var url = this.get("url");
-    if(leaf) { url = this.get("leaf"); }
-    if(this.get("filter")){
+    var url = this.url;
+    if(leaf) { url = this.leaf; }
+    if(this.filter){
       var char = "?";
       if(path.includes("?")) { char = "&"; }
-      var split = this.get("filter").split("=");
+      var split = this.filter.split("=");
       if(!path.includes(split[0]+"=")){
-        path = path + char + this.get("filter");
+        path = path + char + this.filter;
       }
     }
 
@@ -43,15 +43,15 @@ export default Service.extend({
 
   post: function(path, params = {}, leaf = false) {
     var ajax = this;
-    var url = this.get("url");
+    var url = this.url;
 
-    if (leaf) { url = this.get("leaf"); }
+    if (leaf) { url = this.leaf; }
 
     params = JSON.stringify(params);
     params = JSON.parse(params);
 
-    if(this.get("filter")){
-      var filter = this.get("filter").split("=");
+    if(this.filter){
+      var filter = this.filter.split("=");
       if(filter.length == 2){
         params[filter[0]] = filter[1];
       }
@@ -77,15 +77,15 @@ export default Service.extend({
 
   put: function(path, params = {}, leaf = false) {
     var ajax = this;
-    var url = this.get("url");
+    var url = this.url;
 
-    if(leaf) { url = this.get("leaf"); }
+    if(leaf) { url = this.leaf; }
 
     params = JSON.stringify(params);
     params = JSON.parse(params);
 
-    if(this.get("filter")){
-      var filter = this.get("filter").split("=");
+    if(this.filter){
+      var filter = this.filter.split("=");
       if(filter.length == 2){
         params[filter[0]] = filter[1];
       }
@@ -110,14 +110,14 @@ export default Service.extend({
 
   delete: function(path, params = {}, leaf = false) {
     var ajax = this;
-    var url = this.get("url");
-    if(leaf) { url = this.get("leaf"); }
+    var url = this.url;
+    if(leaf) { url = this.leaf; }
 
     params = JSON.stringify(params);
     params = JSON.parse(params);
 
-    if(this.get("filter")){
-      var filter = this.get("filter").split("=");
+    if(this.filter){
+      var filter = this.filter.split("=");
       if(filter.length == 2){
         params[filter[0]] = filter[1];
       }
@@ -147,14 +147,14 @@ export default Service.extend({
 
   file: function(path, form, leaf = false) {
     var ajax = this;
-    var url = this.get("url");
-    if(leaf) { url = this.get("leaf"); }
-    if(this.get("filter")){
+    var url = this.url;
+    if(leaf) { url = this.leaf; }
+    if(this.filter){
       var char = "?";
       if(path.includes("?")) { char = "&"; }
-      var split = this.get("filter").split("=");
+      var split = this.filter.split("=");
       if(!path.includes(split[0]+"=")){
-        path = path + char + this.get("filter");
+        path = path + char + this.filter;
       }
     }
 

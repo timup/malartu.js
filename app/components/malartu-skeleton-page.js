@@ -136,7 +136,7 @@ export default Component.extend({
    * @type {Boolean}
    */
   hasTitle: computed('title', function() {
-    return this.get('title') !== null;
+    return this.title !== null;
   }).readOnly(),
 
   /**
@@ -147,7 +147,7 @@ export default Component.extend({
    * @type {Array}
    */
   dummySecondaryActions: computed('secondaryActions', function() {
-    let secondaryActions = parseInt(this.get('secondaryActions'));
+    let secondaryActions = parseInt(this.secondaryActions);
     if (isNaN(secondaryActions)) {
       return null;
     }

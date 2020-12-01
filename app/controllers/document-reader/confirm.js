@@ -1,6 +1,5 @@
-import Controller from "@ember/controller";
+import Controller, { inject as controller } from "@ember/controller";
 import { inject as service } from "@ember/service";
-import { inject as controller } from "@ember/controller";
 import { computed } from "@ember/object";
 import { A } from "@ember/array";
 import { later } from "@ember/runloop";
@@ -45,13 +44,13 @@ export default Controller.extend({
 
   actions: {
     addMetric(metric) {
-      const rows = this.get("rows");
+      const rows = this.rows;
       const row = rows.objectAt(this.editingRowIndex);
 
       if (row) {
         const metricKey = row.firstObject;
         // 1. add metric to mapped data
-        let newMappedData = this.get("mappedData") || A([]);
+        let newMappedData = this.mappedData || A([]);
         let mappedMetric = {
           data: [],
           metric: {
@@ -186,9 +185,9 @@ export default Controller.extend({
       // unselect any editing rows
       this.controller.unselectEditedRow();
       // mark the editing target
-      this.get("controller").setEditingTarget(target.element);
+      this.controller.setEditingTarget(target.element);
       // open the metric browser
-      this.get("parentController").send("selectMetric");
+      this.parentController.send("selectMetric");
       // set row as selected
       const row = this.controller.getEditingRowElement();
       this.controller.selectRow(row);
@@ -201,7 +200,7 @@ export default Controller.extend({
 
   columnContentTypes: computed("dates", function() {
     let metricColumnTypes = ["text", "text", "numeric", "numeric"];
-    let dateColumnTypes = this.get("dates").map(() => {
+    let dateColumnTypes = this.dates.map(() => {
       return "numeric";
     });
     return metricColumnTypes.concat(dateColumnTypes);
@@ -209,7 +208,7 @@ export default Controller.extend({
 
   editableColumns: computed("dates", function() {
     let metricEditableColumns = [false, false, false, false];
-    let dateEditableColumns = this.get("dates").map(() => {
+    let dateEditableColumns = this.dates.map(() => {
       return true;
     });
     return metricEditableColumns.concat(dateEditableColumns);
@@ -217,11 +216,11 @@ export default Controller.extend({
 
   headings: computed("dates", function() {
     let metricColumns = ["Title", "", "Map to metric", "Budget"];
-    return metricColumns.concat(this.get("dates"));
+    return metricColumns.concat(this.dates);
   }),
 
   rowsArray: computed("rows.[]", function() {
-    return this.buildRowsArray(this.get("rows"));
+    return this.buildRowsArray(this.rows);
   }),
 
   sizeInKb: computed("model.size", function() {
@@ -257,10 +256,10 @@ export default Controller.extend({
   buildRowsArray(rows) {
     const self = this;
     if (
-      this.get("dates") &&
+      this.dates &&
       rows.length &&
       rows.firstObject.length >=
-        this.get("dates").length + (this.get("addedColumns") + 1)
+        this.dates.length + (this.addedColumns + 1)
     ) {
       // prevents adding of additional columns on refresh
       return rows;
@@ -300,7 +299,7 @@ export default Controller.extend({
     if (suggestedMetric.mapped) {
       mappedMetric = suggestedMetric.mapped;
       // add suggested to mappedData
-      let newMappedData = this.get("mappedData") || A([]);
+      let newMappedData = this.mappedData || A([]);
       let newMappedMetric = {
         data: [],
         metric: mappedMetric,

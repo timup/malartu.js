@@ -41,7 +41,7 @@
       style={{style}}
       onclick={{action onClick}}
     >
-      {{#if editing}}
+      {{!-- {{#if editing}} --}}
         {{malartu-text-field 
           focused=editing
           label=text
@@ -51,9 +51,9 @@
           hideSpinner=true
           onBlur=(action "handleCellBlur" this)
         }}
-      {{else}}
+      {{!-- {{else}}
         {{render-content text}}
-      {{/if}}
+      {{/if}} --}}
     </td>
   {{else}}
     <td

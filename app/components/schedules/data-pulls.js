@@ -14,8 +14,8 @@ export default Component.extend({
     var data;
     if(from && to) { data = "from="+from+"&to="+to; }
     var filter = "";
-    if(this.get("filter") && this.get("filter").length > 0) { filter = "&"+this.get("filter"); }
-    return this.get("ajax").request("/i2/schedules/"+this.get("schedule.integration")+"/pulls?"+data+filter).then((response) => {
+    if(this.filter && this.filter.length > 0) { filter = "&"+this.filter; }
+    return this.ajax.request("/i2/schedules/"+this.get("schedule.integration")+"/pulls?"+data+filter).then((response) => {
       this.set("pulls", response.pulls);
       this.set('to', response.to);
       this.set('from', response.from);
@@ -25,11 +25,11 @@ export default Component.extend({
   actions: {
     updatedFrom: function() {
       var value = document.getElementById("dataPullFrom").value;
-      this.fetchPulls(value, this.get("to"));
+      this.fetchPulls(value, this.to);
     },
     updatedTo: function() {
       var value = document.getElementById("dataPullTo").value;
-      this.fetchPulls(this.get("from"), value);
+      this.fetchPulls(this.from, value);
     },
   }
 });

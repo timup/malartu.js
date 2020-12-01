@@ -93,7 +93,7 @@ export default Component.extend({
    * @private
    */
   height: computed('truncate', 'heights.[]', function() {
-    return !this.get('truncate') ? this.get('heights.firstObject') : undefined;
+    return !this.truncate ? this.get('heights.firstObject') : undefined;
   }).readOnly(),
 
   /**
@@ -102,6 +102,6 @@ export default Component.extend({
    * @private
    */
   direction: computed('isSorted', 'sortDirection', function() {
-    return this.get('isSorted') ? this.get('sortDirection') : 'none';
+    return this.isSorted ? this.sortDirection : 'none';
   }).readOnly(),
 });

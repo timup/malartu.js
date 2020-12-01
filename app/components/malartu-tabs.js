@@ -71,36 +71,36 @@ export default Component.extend({
   tabToFocus: -1,
 
   disclosureActivatorVisible: computed("visibleTabs", "tabs", function() {
-    return this.get("visibleTabs").length < this.get("tabs").length;
+    return this.visibleTabs.length < this.tabs.length;
   }),
 
   disclosureTabs: computed("hiddenTabs", function() {
-    return this.get("hiddenTabs").map(tabIndex => {
-      return this.get("tabs")[tabIndex];
+    return this.hiddenTabs.map(tabIndex => {
+      return this.tabs[tabIndex];
     });
   }),
 
   hiddenTabToFocus: computed("tabToFocus", function() {
-    let hiddenTabs = this.get("hiddenTabs") || [];
-    return hiddenTabs.indexOf(this.get("tabToFocus"));
+    let hiddenTabs = this.hiddenTabs || [];
+    return hiddenTabs.indexOf(this.tabToFocus);
   }),
 
   tabsToRender: computed("visibleTabs", function() {
-    return this.get("visibleTabs")
+    return this.visibleTabs
       .sort((tabA, tabB) => tabA - tabB)
       .map(tabIndex => {
-        return this.get("tabs")[tabIndex];
+        return this.tabs[tabIndex];
       });
   }),
 
   init() {
     this._super(...arguments);
     const { visibleTabs, hiddenTabs } = this.getVisibleAndHiddenTabIndices(
-      this.get("tabs") || [],
-      this.get("selected"),
-      this.get("disclosureWidth"),
-      this.get("tabWidths") || [],
-      this.get("containerWidth")
+      this.tabs || [],
+      this.selected,
+      this.disclosureWidth,
+      this.tabWidths || [],
+      this.containerWidth
     );
     this.setProperties({ visibleTabs: visibleTabs, hiddenTabs: hiddenTabs });
   },
@@ -130,7 +130,7 @@ export default Component.extend({
     },
 
     handleFocus(event) {
-      const { selected, tabs } = this.getProperties("selected", "tabs");
+      const { selected, tabs } = this;
 
       // If we are explicitly focusing a non-selected tab, this focuses it
       const target = event.target;
@@ -183,12 +183,7 @@ export default Component.extend({
         visibleTabs,
         hiddenTabs,
         showDisclosure
-      } = this.getProperties(
-        "tabToFocus",
-        "visibleTabs",
-        "hiddenTabs",
-        "showDisclosure"
-      );
+      } = this;
       const key = event.key;
       const tabsArrayInOrder = showDisclosure
         ? visibleTabs.concat(hiddenTabs)
@@ -216,11 +211,7 @@ export default Component.extend({
     },
 
     handleMeasurement(measurements) {
-      const { tabs, tabToFocus, selected } = this.getProperties(
-        "tabs",
-        "tabToFocus",
-        "selected"
-      );
+      const { tabs, tabToFocus, selected } = this;
       const {
         hiddenTabWidths: tabWidths,
         containerWidth,
@@ -246,7 +237,7 @@ export default Component.extend({
     },
 
     handleTabClick(id) {
-      const { tabs, onSelect } = this.getProperties("tabs", "onSelect");
+      const { tabs, onSelect } = this;
       const tab = tabs.find(aTab => aTab.id === id);
 
       if (tab == null) {

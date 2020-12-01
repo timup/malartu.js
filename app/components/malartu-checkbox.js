@@ -157,14 +157,14 @@ export default Component.extend({
    * @private
    */
   isChecked: computed('isIndeterminate', 'checked', function() {
-    return !this.get('isIndeterminate') && Boolean(this.get('checked'));
+    return !this.isIndeterminate && Boolean(this.checked);
   }).readOnly(),
 
   /**
    * @private
    */
   checkedState: computed('isIndeterminate', 'isChecked', function() {
-    return this.get('isIndeterminate') ? 'mixed' : `${this.get('isChecked')}`;
+    return this.isIndeterminate ? 'mixed' : `${this.isChecked}`;
   }).readOnly(),
 
   /**
@@ -173,7 +173,7 @@ export default Component.extend({
   checkboxClasses: computed('isIndeterminate', function() {
     let classNames = ['Malartu-Checkbox__Input'];
 
-    if (this.get('isIndeterminate')) {
+    if (this.isIndeterminate) {
       classNames.push('Malartu-Checkbox__Input--indeterminate');
     }
 
@@ -184,7 +184,7 @@ export default Component.extend({
    * @private
    */
   _id: computed('inputId', function() {
-    return this.get('inputId') || `malartu-checkbox-${guidFor(this)}`;
+    return this.inputId || `malartu-checkbox-${guidFor(this)}`;
   }).readOnly(),
 
   /**
@@ -192,14 +192,14 @@ export default Component.extend({
    */
   describedBy: computed('error', 'helpText', '_id', function() {
     let describedBy = [];
-    const { error, helpText } = this.getProperties('error', 'helpText');
+    const { error, helpText } = this;
 
     if (error) {
-      describedBy.push(`${this.get('_id')}Error`);
+      describedBy.push(`${this._id}Error`);
     }
 
     if (helpText) {
-      describedBy.push(`${this.get('_id')}HelpText`);
+      describedBy.push(`${this._id}HelpText`);
     }
 
     return describedBy.length ? describedBy.join(' ') : undefined;
@@ -210,7 +210,7 @@ export default Component.extend({
 
     deprecate(
       'Passing an explicit `labelComponent` to `malartu-checkbox` is deprecated - pass the component as `label` instead',
-      !this.get('labelComponent'),
+      !this.labelComponent,
       {
         id: 'malartu-checkbox.label-component',
         until: '0.0.1',
@@ -220,11 +220,7 @@ export default Component.extend({
 
   actions: {
     handleChange(event) {
-      let { onChange, inputId, checked } = this.getProperties(
-        'onChange',
-        'inputId',
-        'checked'
-      );
+      let { onChange, inputId, checked } = this;
       if (onChange == null) {
         return;
       }

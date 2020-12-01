@@ -1,6 +1,6 @@
-import DS from "ember-data";
+import JSONSerializer from '@ember-data/serializer/json';
 
-export default DS.JSONSerializer.extend({
+export default JSONSerializer.extend({
   normalizeResponse(store, primaryModelClass, payload, id) {
     let { extension, name, sid, size } = payload.document;
 

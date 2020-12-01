@@ -14,14 +14,14 @@ export default Controller.extend({
   permissions: [],
 
   permissionString: computed("permissions.length", function () {
-    return this.get("permissions").map(function (p) {
+    return this.permissions.map(function (p) {
       return p.object + p.id;
     });
   }),
 
   actions: {
     add: function (object, id) {
-      var contains = this.get("permissions")
+      var contains = this.permissions
         .map(function (p) {
           return p.object + p.id;
         })
@@ -30,20 +30,20 @@ export default Controller.extend({
         if (object == "Customer") {
           this.set("permissions", []);
         } else {
-          var permission = this.get("permissions").filter(function (p) {
+          var permission = this.permissions.filter(function (p) {
             return p.object == object && p.id == id;
           })[0];
-          this.get("permissions").removeObject(permission);
+          this.permissions.removeObject(permission);
         }
       } else {
-        this.get("permissions").pushObject({ id: id, object: object });
+        this.permissions.pushObject({ id: id, object: object });
       }
     },
 
     invite: function () {
       var email = document.getElementById("email").value;
       if (email && email.length > 1 && this.validateEmail(email)) {
-        var permissions = this.get("permissions").map(function (permission) {
+        var permissions = this.permissions.map(function (permission) {
           var field;
           if (permission.object == "Customer") {
             field = "customerLevel";
@@ -64,19 +64,19 @@ export default Controller.extend({
             permissions: permissions,
           },
         };
-        this.get("ajax")
+        this.ajax
           .post("/i2/invites", data)
           .then(
             () => {
-              this.get("toast").toast({ message: "Invite sent" });
+              this.toast.toast({ message: "Invite sent" });
               this.transitionToRoute("dashboard");
             },
             (e) => {
-              this.get("toast").toast({ response: e });
+              this.toast.toast({ response: e });
             }
           );
       } else {
-        this.get("toast").toast({ message: "Email must be valid" });
+        this.toast.toast({ message: "Email must be valid" });
       }
     },
 

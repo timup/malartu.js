@@ -1,8 +1,8 @@
-import DS from "ember-data";
+import RESTSerializer, { EmbeddedRecordsMixin } from '@ember-data/serializer/rest';
 import { decamelize } from "@ember/string";
 import { merge } from '@ember/polyfills';
 
-export default DS.RESTSerializer.extend(DS.EmbeddedRecordsMixin, {
+export default RESTSerializer.extend(EmbeddedRecordsMixin, {
 
   attrs: {
     alerts: { embedded: "always" }

@@ -11,28 +11,28 @@ export default Component.extend({
   user: service(),
 
   seletedInEditing: computed("editing.length", function() {
-    var metric = this.get("metric");
-    return this.get("editing").filter(function(m) {
+    var metric = this.metric;
+    return this.editing.filter(function(m) {
       return m.type == metric.type && m.id == metric.id;
     }).length > 0;
   }),
 
   customMetric: computed("metric", function() {
-    var metric = this.get("metric");
-    return this.get("customMetrics").filter(function(m) {
+    var metric = this.metric;
+    return this.customMetrics.filter(function(m) {
       return m.id == metric.id;
     })[0];
   }),
 
   actions: {
     moveDown: function(metric, currentIndex) {
-      this.get("grouping").moveDownWithinFormula(metric, this.get("customMetric"), currentIndex, "consolidate="+this.get("filter"));
+      this.grouping.moveDownWithinFormula(metric, this.customMetric, currentIndex, "consolidate="+this.filter);
     },
     moveUp: function(metric, currentIndex) {
-      this.get("grouping").moveUpWithinFormula(metric, this.get("customMetric"), currentIndex, "consolidate="+this.get("filter"));
+      this.grouping.moveUpWithinFormula(metric, this.customMetric, currentIndex, "consolidate="+this.filter);
     },
     removeCustomMetricWithin: function(customMetric, parentID) {
-      this.get("grouping").deleteWithin(this.get("customMetric"), customMetric, "consolidate="+this.get("filter"));
+      this.grouping.deleteWithin(this.customMetric, customMetric, "consolidate="+this.filter);
     },
     removeCustomMetric: function (customMetric) {
       this.removeCustomMetric(customMetric);

@@ -17,7 +17,7 @@ export default Route.extend(NotLoggedIn, {
 
   model(params) {
     return {
-      grouping: this.get("groupingTask").perform(params.grouping_id)
+      grouping: this.groupingTask.perform(params.grouping_id)
     };
   },
 
@@ -42,7 +42,7 @@ export default Route.extend(NotLoggedIn, {
     if (!grouping) {
       this.transitionTo("groupings");
     } else {
-      let customMetrics = yield this.get("customMetricsTask").perform(grouping);
+      let customMetrics = yield this.customMetricsTask.perform(grouping);
 
       grouping.set("customMetrics", customMetrics);
       this.controllerFor("groupings/show").set(

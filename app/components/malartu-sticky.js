@@ -80,8 +80,8 @@ export default Component.extend({
    * @private
    */
   placeHolderNode: computed(function() {
-    return this.get('element').querySelector(
-      `#${this.get('placeHolderNodeId')}`
+    return this.element.querySelector(
+      `#${this.placeHolderNodeId}`
     );
   }),
 
@@ -91,11 +91,11 @@ export default Component.extend({
    * @private
    */
   stickyNode: computed(function() {
-    return this.get('element').querySelector(`#${this.get('stickyNodeId')}`);
+    return this.element.querySelector(`#${this.stickyNodeId}`);
   }),
 
   handlePositioning(stick, top = 0, left = 0, width = 0) {
-    let isSticky = this.get('isSticky');
+    let isSticky = this.isSticky;
 
     if ((stick && !isSticky) || (!stick && isSticky)) {
       this.adjustPlaceHolderNode(stick);
@@ -112,10 +112,7 @@ export default Component.extend({
   },
 
   adjustPlaceHolderNode(add) {
-    let { placeHolderNode, stickyNode } = this.getProperties(
-      'placeHolderNode',
-      'stickyNode'
-    );
+    let { placeHolderNode, stickyNode } = this;
     if (placeHolderNode && stickyNode) {
       placeHolderNode.style.paddingBottom = add
         ? `${getRectForNode(stickyNode).height}px`
@@ -126,7 +123,7 @@ export default Component.extend({
   didInsertElement() {
     this._super(...arguments);
 
-    let stickyManager = this.get('stickyManager');
+    let stickyManager = this.stickyManager;
 
     let {
       stickyNode,
@@ -134,13 +131,7 @@ export default Component.extend({
       offset,
       boundingElement,
       disableWhenStacked,
-    } = this.getProperties(
-      'stickyNode',
-      'placeHolderNode',
-      'offset',
-      'boundingElement',
-      'disableWhenStacked'
-    );
+    } = this;
     stickyManager.registerStickyItem({
       stickyNode,
       placeHolderNode,
@@ -155,7 +146,7 @@ export default Component.extend({
   willDestroyElement() {
     this._super(...arguments);
 
-    let stickyManager = this.get('stickyManager');
-    stickyManager.unregisterStickyItem(this.get('stickyNode'));
+    let stickyManager = this.stickyManager;
+    stickyManager.unregisterStickyItem(this.stickyNode);
   },
 });

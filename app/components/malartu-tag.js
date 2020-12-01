@@ -75,7 +75,7 @@ export default Component.extend({
    * @default null
    */
   buttonLabel: computed('tagText', function() {
-    return `Remove ${this.get('tagText')}`;
+    return `Remove ${this.tagText}`;
   }).readOnly(),
 
   updateTagText() {

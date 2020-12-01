@@ -18,9 +18,9 @@ export default Component.extend({
   forecast: false,
 
   objectData: computed("dashboardData.length", function() {
-    if (this.get("dashboardData")) {
+    if (this.dashboardData) {
       var objectID = this.get("object.id");
-      return this.get("dashboardData").filter(function(d) {
+      return this.dashboardData.filter(function(d) {
         return d.id == objectID;
       })[0];
     } else {
@@ -52,22 +52,22 @@ export default Component.extend({
       document.onkeyup = null;
     },
     copyObject: function() {
-      this.set("pickDashboard", !this.get("pickDashboard"));
+      this.set("pickDashboard", !this.pickDashboard);
     },
     copyObjectTo: function(selected) {
       var dashboard = selected;
       var object = {};
       object.id = null;
-      object = Object.assign(object, this.get("object"));
-      this.get("ajax")
+      object = Object.assign(object, this.object);
+      this.ajax
         .post("/i2/dashboards/" + dashboard + "/objects", { object: object })
         .then(
           response => {
             this.doneEditingObject();
-            this.get("toast").toast({ message: "Copied Object" });
+            this.toast.toast({ message: "Copied Object" });
             if (this.get("dashboard.sid") == dashboard) {
               // TODO: move to object
-              this.get("objects").pushObject(response.object);
+              this.objects.pushObject(response.object);
               this.getMetrics(this.get(response.object.id)); // fetch metrics
               this.scrollToObject(response.object.id, 200);
             } else {
@@ -76,7 +76,7 @@ export default Component.extend({
             }
           },
           e => {
-            this.get("toast").toast({ response: e });
+            this.toast.toast({ response: e });
           }
         );
     },
@@ -84,7 +84,7 @@ export default Component.extend({
       if (!confirm("Are you sure? This action can not be undone")) {
         return true;
       } else {
-        this.get("ajax")
+        this.ajax
           .delete(
             "/i2/dashboards/" +
               this.get("dashboard.sid") +
@@ -101,7 +101,7 @@ export default Component.extend({
       }
     },
     flipEdit: function() {
-      if (this.get("view") == "options") {
+      if (this.view == "options") {
         this.set("view", "JSON");
       } else {
         this.set("view", "options");

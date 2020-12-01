@@ -47,7 +47,7 @@ export default Component.extend({
   }),
 
   plansTask: task(function *() {
-    return yield this.get("ajax").request("/i2/plans").then((r) => {
+    return yield this.ajax.request("/i2/plans").then((r) => {
       return r.plans;
     }, ()=> {
       return {};
@@ -110,7 +110,7 @@ export default Component.extend({
 
     setAccountFilter: function(filter) {
       this.set("searchWorkspaces", false);
-      this.get("user").setAccountFilter(filter);
+      this.user.setAccountFilter(filter);
       if(window.location.pathname.includes('/dashboards/')){
         this.router.transitionTo('dashboard');
       }else if(this.url.pop == "goToClient") {
@@ -139,7 +139,7 @@ export default Component.extend({
     updateTo() {
       let planId = this.advisorPlan.id;
       this.set("updateLoading", true);
-      this.get("ajax").put("/i2/customer", {plan_id: planId}).then((r) => {
+      this.ajax.put("/i2/customer", {plan_id: planId}).then((r) => {
         this.set("updateLoading", false);
         if(r.customer.active){
           this.toast.toast({message: "Updated to workspaces!"});
@@ -152,7 +152,7 @@ export default Component.extend({
         }
       }, (e)=> {
         this.set("updateLoading", false);
-        this.get("toast").toast({response: e});
+        this.toast.toast({response: e});
       });
     }
   },

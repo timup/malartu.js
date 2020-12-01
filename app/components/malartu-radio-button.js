@@ -127,14 +127,14 @@ export default Component.extend({
    * @private
    */
   _id: computed('inputId', function() {
-    return this.get('inputId') || `malartu-radio-button-${guidFor(this)}`;
+    return this.inputId || `malartu-radio-button-${guidFor(this)}`;
   }).readOnly(),
 
   /**
    * @private
    */
   describedBy: computed('helpText', '_id', function() {
-    const helpText = this.get('helpText');
-    return helpText ? `${this.get('_id')}HelpText` : null;
+    const helpText = this.helpText;
+    return helpText ? `${this._id}HelpText` : null;
   }).readOnly(),
 });

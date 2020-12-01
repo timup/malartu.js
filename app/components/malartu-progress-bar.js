@@ -45,7 +45,7 @@ export default Component.extend({
    * @private
    */
   sizeClass: computed('size', function() {
-    let size = this.get('size');
+    let size = this.size;
     if (allowedSizes.indexOf(size) === -1) {
       size = defaultSize;
     }
@@ -57,7 +57,7 @@ export default Component.extend({
    * @private
    */
   parsedProgress: computed('progress', function() {
-    let progress = this.get('progress');
+    let progress = this.progress;
     let parsedProgress;
 
     if (typeof progress !== 'number') {
@@ -79,7 +79,7 @@ export default Component.extend({
    * @private
    */
   progressStyle: computed('parsedProgress', function() {
-    let parsedProgress = this.get('parsedProgress');
+    let parsedProgress = this.parsedProgress;
     if (isPresent(parsedProgress)) {
       return htmlSafe(`width: ${parsedProgress}%;`);
     }

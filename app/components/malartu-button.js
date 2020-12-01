@@ -326,7 +326,7 @@ export default Component.extend({
   isDisabled: or('disabled', 'loading').readOnly(),
 
   isIconOnly: computed('icon', 'text', function() {
-    let { icon, text } = this.getProperties('icon', 'text');
+    let { icon, text } = this;
 
     return icon && text == null;
   }).readOnly(),
@@ -360,21 +360,7 @@ export default Component.extend({
         size,
         fullWidth,
         isIconOnly,
-      } = this.getProperties(
-        'class',
-        'autofocus',
-        'primary',
-        'outline',
-        'destructive',
-        'isDisabled',
-        'loading',
-        'plain',
-        'pressed',
-        'monochrome',
-        'size',
-        'fullWidth',
-        'isIconOnly'
-      );
+      } = this;
       let classes = ['Malartu-Button'];
 
       if (isPresent(externalClasses)) {
@@ -438,16 +424,16 @@ export default Component.extend({
   ).readOnly(),
 
   type: computed('submit', function() {
-    return this.get('submit') === true ? 'submit' : 'button';
+    return this.submit === true ? 'submit' : 'button';
   }).readOnly(),
 
   ariaExpandedValue: computed('ariaExpanded', function() {
-    let ariaExpanded = this.get('ariaExpanded');
+    let ariaExpanded = this.ariaExpanded;
     return isPresent(ariaExpanded) ? String(ariaExpanded) : null;
   }).readOnly(),
 
   ariaPressedValue: computed('ariaPressed', function() {
-    let ariaPressed = this.get('ariaPressed');
+    let ariaPressed = this.ariaPressed;
     return isPresent(ariaPressed) ? String(ariaPressed) : null;
   }).readOnly(),
 

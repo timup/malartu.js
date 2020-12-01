@@ -90,6 +90,6 @@ export default Component.extend({
   click: mapEventToAction('onAction'),
 
   isIconOnly: computed('text', 'icon', function() {
-    return this.get('icon') && isBlank(this.get('text'));
+    return this.icon && isBlank(this.text);
   }).readOnly(),
 });

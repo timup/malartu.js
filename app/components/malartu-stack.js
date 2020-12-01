@@ -4,7 +4,10 @@ import { equal } from '@ember/object/computed';
 import { isBlank } from '@ember/utils';
 import { classify } from '@ember/string';
 import layout from '../templates/components/malartu-stack';
-import { wrapChildren, rejectNodesByClassName } from '../utils/dom';
+import {
+  wrapChildren,
+  rejectNodesByClassName
+} from '../utils/dom';
 
 /**
  * Malartu stack component.
@@ -93,7 +96,7 @@ export default Component.extend({
    * @private
    */
   spacingClassName: computed('spacing', function() {
-    const spacing = this.get('spacing');
+    const spacing = this.spacing;
     if (isBlank(spacing)) {
       return null;
     }
@@ -105,7 +108,7 @@ export default Component.extend({
    * @private
    */
   alignmentClassName: computed('alignment', function() {
-    const alignment = this.get('alignment');
+    const alignment = this.alignment;
     if (isBlank(alignment)) {
       return null;
     }
@@ -117,7 +120,7 @@ export default Component.extend({
    * @private
    */
   distributionClassName: computed('distribution', function() {
-    const distribution = this.get('distribution');
+    const distribution = this.distribution;
     if (isBlank(distribution) || distribution === 'baseline') {
       return null;
     }

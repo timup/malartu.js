@@ -30,10 +30,10 @@ export default Controller.extend({
     }
   }),
   dashboard: computed("model.sid", function() {
-    return this.get("urlTask").perform("/i2/dashboards/"+this.model.sid);
+    return this.urlTask.perform("/i2/dashboards/"+this.model.sid);
   }),
   objects: computed("model.sid", function() {
-    return this.get("urlTask").perform("/i2/dashboards/"+this.model.sid+"/objects");
+    return this.urlTask.perform("/i2/dashboards/"+this.model.sid+"/objects");
   }),
   objectsObserver: observer("objects.isFinished", function() {
     this.send("getMetrics");
@@ -54,7 +54,7 @@ export default Controller.extend({
       metric.metric_id = metric.id;
       var row = { name: element.name, metric: metric, id: this.random.hex(), formula: element.formulaString || null };
       if(this.editingObject.id) {
-        this.get("ajax")
+        this.ajax
           .post("/i2/dashboards/"+ this.model.sid + "/objects/" + this.editingObject.id + "/rows", { row: row })
           .then(
             r => {
@@ -65,7 +65,7 @@ export default Controller.extend({
               });
             },
             e => {
-              this.get("toast").toast({ response: e });
+              this.toast.toast({ response: e });
             }
           );
       }
@@ -73,7 +73,7 @@ export default Controller.extend({
     addObject() {
       var sid = this.model.sid;
       var params = { object: { rows: [], name: "", display_increment: "month", period: "year_to_date", size: 4 } };
-      this.get("ajax")
+      this.ajax
         .post("/i2/dashboards/" + sid + "/objects", params)
         .then(
           response => {
@@ -97,11 +97,11 @@ export default Controller.extend({
     delete() {
       if (this.deleteName == this.dashboard.value.dashboard.name) {
         var sid = this.dashboard.value.dashboard.sid;
-        this.get("ajax")
+        this.ajax
           .delete("/i2/dashboards/" + sid)
           .then(
             () => {
-              this.get("toast").toast({
+              this.toast.toast({
                 message: "Deleted " + this.deleteName
               });
               this.dashboards.remove(this.dashboard.value.dashboard);
@@ -113,7 +113,7 @@ export default Controller.extend({
             }
           );
       } else {
-        this.get("toast").toast({ message: "Please type the correct name" });
+        this.toast.toast({ message: "Please type the correct name" });
       }
     },
 
@@ -122,7 +122,7 @@ export default Controller.extend({
         return id == o.id;
       })[0];
       this.set("editingObject", object);
-      this.get("windowView").open("rightSideNav");
+      this.windowView.open("rightSideNav");
     },
     editRowFormula(objectId, id) {
       var object = this.objects.value.objects.filter(function(o) {
@@ -139,7 +139,7 @@ export default Controller.extend({
         };
         row.objectId = objectId;
         if (row.formula && row.formula.length > 1) {
-          this.get("ajax").post("/i2/custom_metrics/object", {filter: this.user.filter, custom_metric: {formula: row.formula}}).then((response) => {
+          this.ajax.post("/i2/custom_metrics/object", {filter: this.user.filter, custom_metric: {formula: row.formula}}).then((response) => {
             phantomMetric = response.custom_metric;
             this.set("editingRowFormula", row);
             this.set("phantomMetric", phantomMetric);
@@ -156,7 +156,7 @@ export default Controller.extend({
 
     doneEditingObject() {
       this.set("editingObject", null);
-      this.get("windowView").close("rightSideNav");
+      this.windowView.close("rightSideNav");
       this.spacer.setHeight();
     },
 
@@ -165,7 +165,7 @@ export default Controller.extend({
       if (filter && filter.length > 1) {
         params = "ids=" + filter;
       }
-      this.get("ajax")
+      this.ajax
         .request(
           "/i2/dashboards/" + this.model.sid + "/metrics?" + params
         )
@@ -195,7 +195,7 @@ export default Controller.extend({
     },
 
     saveFormula(metric) {
-      this.get("ajax")
+      this.ajax
         .put(
           "/i2/dashboards/"+ this.model.sid + "/objects/" +
             this.editingRowFormula.objectId + "/rows/"+ this.editingRowFormula.id,
@@ -209,7 +209,7 @@ export default Controller.extend({
             this.spacer.setHeight();
           },
           e => {
-            this.get("toast").toast({ response: e });
+            this.toast.toast({ response: e });
           }
         );
     },
@@ -227,7 +227,7 @@ export default Controller.extend({
     setName(name) {
       var dashboard = this.dashboard.value.dashboard;
       if (dashboard.name != name) {
-        this.get("ajax")
+        this.ajax
           .put("/i2/dashboards/" + dashboard.sid, { name: name })
           .then(
             response => {

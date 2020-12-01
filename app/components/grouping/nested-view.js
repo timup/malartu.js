@@ -10,17 +10,15 @@ export default Component.extend({
   user: service(),
 
   seletedInEditing: computed("editing.length", function() {
-    var metric = this.get("metric");
-    return (
-      this.get("editing").filter(function(m) {
-        return m.type == metric.type && m.id == metric.id;
-      }).length > 0
-    );
+    var metric = this.metric;
+    return this.editing.filter(function(m) {
+      return m.type == metric.type && m.id == metric.id;
+    }).length > 0;
   }),
 
   customMetric: computed("metric", function() {
-    var metric = this.get("metric");
-    return this.get("customMetrics").filter(function(m) {
+    var metric = this.metric;
+    return this.customMetrics.filter(function(m) {
       return m.id == metric.id;
     })[0];
   }),
@@ -28,12 +26,12 @@ export default Component.extend({
   actions: {
     updateName: function(metric, event) {
       set(metric, "name", event.target.value);
-      this.get("grouping").save(metric, "grouping=" + this.get("section.name"));
+      this.grouping.save(metric, "grouping=" + this.get("section.name"));
     },
 
     delete: function(metric) {
-      this.get("grouping").deleteWithin(
-        this.get("customMetric"),
+      this.grouping.deleteWithin(
+        this.customMetric,
         metric,
         "grouping=" + this.get("section.name")
       );
@@ -52,18 +50,18 @@ export default Component.extend({
     },
 
     moveDown: function(metric, currentIndex) {
-      this.get("grouping").moveDownWithinFormula(
+      this.grouping.moveDownWithinFormula(
         metric,
-        this.get("customMetric"),
+        this.customMetric,
         currentIndex,
         "grouping=" + this.get("section.name")
       );
     },
 
     moveUp: function(metric, currentIndex) {
-      this.get("grouping").moveUpWithinFormula(
+      this.grouping.moveUpWithinFormula(
         metric,
-        this.get("customMetric"),
+        this.customMetric,
         currentIndex,
         "grouping=" + this.get("section.name")
       );

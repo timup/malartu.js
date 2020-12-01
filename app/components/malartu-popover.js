@@ -143,7 +143,7 @@ export default Component.extend({
     // return null for anything other than those values and let
     // ember-basic-dropdown use its default value.
     get() {
-      let preferredPosition = this.get('preferredPosition');
+      let preferredPosition = this.preferredPosition;
 
       if (preferredPosition === ABOVE || preferredPosition === BELOW) {
         return preferredPosition;
@@ -219,7 +219,7 @@ export default Component.extend({
       // Check to see if `preferredPosition` is set to `mostSpace`
       // onOpen, since user could have scrolled vertically since
       // the time the component originally rendered.
-      let preferredPosition = this.get('preferredPosition');
+      let preferredPosition = this.preferredPosition;
 
       if (preferredPosition === 'mostSpace') {
         this.set('verticalPosition', this.getMostVerticalSpace());

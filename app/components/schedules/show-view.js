@@ -48,14 +48,14 @@ export default Component.extend({
   }),
 
   sharesTask: task(function*() {
-    let ajax = yield this.get("ajax")
+    let ajax = yield this.ajax
       .request("/i2/schedules/" + this.schedule.integration + "/shares")
       .then(
         r => {
           return r.shares;
         },
         e => {
-          this.get("toast").toast({ response: e });
+          this.toast.toast({ response: e });
         }
       );
     return ajax;
@@ -85,9 +85,9 @@ export default Component.extend({
     if (this.connected) {
       params = "&connected=true";
     }
-    this.get("ajax")
+    this.ajax
       .request(
-        "/i2/schedules/" + this.get("integration") + this.filterParam() + params
+        "/i2/schedules/" + this.integration + this.filterParam() + params
       )
       .then(
         resp => {
@@ -104,8 +104,8 @@ export default Component.extend({
     },
 
     deactivate: function() {
-      this.get("ajax")
-        .delete("/i2/schedules/" + this.get("integration") + this.filterParam())
+      this.ajax
+        .delete("/i2/schedules/" + this.integration + this.filterParam())
         .then(
           resp => {
             this.set("schedule", resp.schedule);
@@ -133,7 +133,7 @@ export default Component.extend({
     },
 
     openBar: function(bar) {
-      if (this.get("bar") == bar) {
+      if (this.bar == bar) {
         this.set("bar", null);
       } else {
         this.set("bar", bar);
@@ -149,7 +149,7 @@ export default Component.extend({
 
     shareTo() {
       if (this.selectedShare) {
-        this.get("ajax")
+        this.ajax
           .post("/i2/schedules/" + this.schedule.integration + "/shares", {
             customer_id: this.selectedShare
           })
@@ -199,7 +199,7 @@ export default Component.extend({
         var share = this.shares.value.filter(function(s) {
           return s.id == id;
         })[0];
-        this.get("ajax")
+        this.ajax
           .delete(
             "/i2/schedules/" + this.schedule.integration + "/shares/" + id
           )
@@ -221,7 +221,7 @@ export default Component.extend({
       if (share) {
         var data = {};
         data[field] = value;
-        this.get("ajax")
+        this.ajax
           .put("/i2/schedules/" + this.schedule.integration + "/shares/" + id, {
             share: data
           })
@@ -238,10 +238,10 @@ export default Component.extend({
 
     updateField: function(field) {
       var data = {};
-      data[field] = this.get("schedule")[field];
-      this.get("ajax")
+      data[field] = this.schedule[field];
+      this.ajax
         .put(
-          "/i2/schedules/" + this.get("integration") + this.filterParam(),
+          "/i2/schedules/" + this.integration + this.filterParam(),
           data
         )
         .then(
@@ -278,7 +278,7 @@ export default Component.extend({
           this.set("activating", "shop::" + shop.value);
           this.set("getInfo", false);
         } else {
-          this.get("toast").toast({
+          this.toast.toast({
             message: "Please enter your Shopify shop name"
           });
         }
@@ -307,7 +307,7 @@ export default Component.extend({
           this.set("activating", extras);
           this.set("getMindbodyCredentials", false);
         } else {
-          this.get("toast").toast({
+          this.toast.toast({
             message: "Please enter your Mindbody username and password"
           });
         }
@@ -326,7 +326,7 @@ export default Component.extend({
           this.set("activating", extras);
           this.set("getClubReadyCredentials", false);
         } else {
-          this.get("toast").toast({
+          this.toast.toast({
             message: "Please enter your ClubReady API Token and Store ID"
           });
         }
@@ -343,7 +343,7 @@ export default Component.extend({
         }
         // reload when authentication_url is missing
         this.set("loadingActivation", true);
-        this.get("ajax")
+        this.ajax
           .request(
             "/i2/schedules/" +
               this.integration +
@@ -370,11 +370,11 @@ export default Component.extend({
 
   filterParam: function(extras = "") {
     var filter = "?";
-    if (this.get("filter") && this.get("filter").length > 0) {
-      filter = filter + this.get("filter");
+    if (this.filter && this.filter.length > 0) {
+      filter = filter + this.filter;
     }
-    if (this.get("pop") && this.get("pop").length > 0) {
-      filter = filter + "&pop=" + this.get("pop");
+    if (this.pop && this.pop.length > 0) {
+      filter = filter + "&pop=" + this.pop;
     }
     if (extras) {
       filter += "&extras=" + extras;
@@ -390,7 +390,7 @@ export default Component.extend({
   }).restartable(),
 
   searchHTTPTask: task(function*(value) {
-    yield this.get("ajax")
+    yield this.ajax
       .request(
         "/i2/schedules/" +
           this.schedule.integration +

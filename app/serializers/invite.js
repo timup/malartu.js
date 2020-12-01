@@ -1,7 +1,7 @@
-import DS from 'ember-data';
+import RESTSerializer from '@ember-data/serializer/rest';
 import { decamelize } from '@ember/string';
 
-export default DS.RESTSerializer.extend({
+export default RESTSerializer.extend({
   normalizeResponse(store, primaryModelClass, payload, id) {
     return this._super(...arguments);
   },

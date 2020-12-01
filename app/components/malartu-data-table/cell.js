@@ -185,17 +185,7 @@ export default Component.extend({
         contentType,
         sorted,
         sortable,
-      } = this.getProperties(
-        'editable',
-        'fixed',
-        'truncate',
-        'header',
-        'total',
-        'footer',
-        'contentType',
-        'sorted',
-        'sortable'
-      );
+      } = this;
 
       if (editable) {
         classNames.push('Malartu-DataTable__Cell--editable');
@@ -243,7 +233,7 @@ export default Component.extend({
    * @private
    */
   headerClassNames: computed('header', 'contentType', function() {
-    let { header, contentType } = this.getProperties('header', 'contentType');
+    let { header, contentType } = this;
 
     if (isNone(header)) {
       return;
@@ -264,7 +254,7 @@ export default Component.extend({
    * @private
    */
   style: computed('height', function() {
-    let height = this.get('height');
+    let height = this.height;
     return height ? htmlSafe(`height: ${height}px`) : undefined;
   }).readOnly(),
 
@@ -278,11 +268,7 @@ export default Component.extend({
     'sortDirection',
     'defaultSortDirection',
     function() {
-      let { sorted, sortDirection, defaultSortDirection } = this.getProperties(
-        'sorted',
-        'sortDirection',
-        'defaultSortDirection'
-      );
+      let { sorted, sortDirection, defaultSortDirection } = this;
 
       return sorted ? sortDirection : defaultSortDirection;
     }
@@ -294,7 +280,7 @@ export default Component.extend({
    * @private
    */
   source: computed('direction', function() {
-    return `caret-${this.get('direction') === 'ascending' ? 'up' : 'down'}`;
+    return `caret-${this.direction === 'ascending' ? 'up' : 'down'}`;
   }).readOnly(),
 
   /**
@@ -303,7 +289,7 @@ export default Component.extend({
    * @private
    */
   oppositeDirection: computed('sortDirection', function() {
-    return this.get('sortDirection') === 'ascending'
+    return this.sortDirection === 'ascending'
       ? 'descending'
       : 'ascending';
   }).readOnly(),
@@ -318,11 +304,7 @@ export default Component.extend({
     'oppositeDirection',
     'direction',
     function() {
-      let { sorted, oppositeDirection, direction } = this.getProperties(
-        'sorted',
-        'oppositeDirection',
-        'direction'
-      );
+      let { sorted, oppositeDirection, direction } = this;
 
       return `sort by ${sorted ? oppositeDirection : direction}`;
     }

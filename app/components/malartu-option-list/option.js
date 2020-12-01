@@ -116,12 +116,7 @@ export default Component.extend({
 
   actions: {
     handleClick() {
-      let { onClick, section, index, disabled } = this.getProperties(
-        'onClick',
-        'section',
-        'index',
-        'disabled'
-      );
+      let { onClick, section, index, disabled } = this;
 
       if (disabled) {
         return;

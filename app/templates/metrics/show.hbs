@@ -1,5 +1,67 @@
-{{#malartu-page
-  title=(if (eq model.type "custom") "Custom Metric" "User Defined Metrics")
+<MalartuPage
+  @title={{this.model.metric.name}}
+  @breadcrumbs={{array 
+    (hash
+      content="All metrics"
+      onAction=(transition-to "metrics")
+    )
+  }}
+>
+  <MalartuLayout as |layout|>
+    {{!-- for banner placement --}}
+    {{!-- <layout.section></layout.section> --}}
+
+    <layout.section>
+      <MalartuCard
+        @sectioned=true
+        @title={{"Details"}}
+      >
+        <MalartuForm>
+          <MalartuFormLayout>
+            <MalartuTextField 
+              @label={{"Name"}}
+              @value={{this.model.metric.name}}
+              @onChange={{action (mut this.model.metric.name)}}
+              @error={{metricNameError}}
+            />
+
+            <MalartuTextField 
+              @label={{"Description"}}
+              @value={{this.model.metric.description}}
+              @onChange={{action (mut this.model.metric.description)}}
+              @error={{metricDescriptionError}}
+              @multiline={{4}}
+            />
+          </MalartuFormLayout>
+        </MalartuForm>
+      </MalartuCard>
+    </layout.section>
+
+    <layout.section>
+      <MalartuCard
+        @sectioned=true
+        @title={{"Data"}}
+      >
+        {{#each this.data as |datum|}}
+          <p>{{datum.value}}</p>
+        {{/each}}
+      </MalartuCard>
+    </layout.section>
+
+    <layout.section>
+      <MalartuPageActions
+        @primaryAction={{hash
+          text="Save"
+          onAction=(action "saveMetric")
+        }}
+      />
+    </layout.section>
+  </MalartuLayout>
+</MalartuPage>
+
+
+{{!-- {{#malartu-page
+  title=this.model.name
 }}
   {{#malartu-card
     sectioned=true
@@ -34,4 +96,4 @@
   {{/malartu-card}}
 {{/malartu-page}}
 
-<input type="hidden" name="" value="{{user.filter}}">
+<input type="hidden" name="" value="{{user.filter}}"> --}}

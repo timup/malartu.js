@@ -1,6 +1,9 @@
 import Component from '@ember/component';
 import layout from '../templates/components/malartu-button-group';
-import { wrapChildren, rejectNodesByClassName } from '../utils/dom';
+import {
+  wrapChildren,
+  rejectNodesByClassName
+} from '../utils/dom';
 
 /**
  * Malartu button group component.

@@ -15,7 +15,7 @@ export default Route.extend(NotLoggedIn, {
   workspacesTask: task(function* () {
     let accounts = [];
 
-    yield this.get("ajax")
+    yield this.ajax
       .request("/i2/me")
       .then((response) => {
         accounts = response.accounts;

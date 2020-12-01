@@ -94,11 +94,7 @@ export default Component.extend({
     'heights.[]',
     'footerContent',
     function() {
-      let { totals, heights, footerContent } = this.getProperties(
-        'totals',
-        'heights',
-        'footerContent'
-      );
+      let { totals, heights, footerContent } = this;
       let bodyCellHeights = isPresent(totals)
         ? heights.slice(2)
         : heights.slice(1);

@@ -2,9 +2,8 @@ import Component from '@ember/component';
 import { computed, get } from '@ember/object';
 import { readOnly } from '@ember/object/computed';
 import layout from '../../templates/components/malartu-resource-list/item';
-import { context } from '../malartu-resource-list';
+import { context, SELECT_ALL_ITEMS } from '../malartu-resource-list';
 import { computedIdVariation } from '../../utils/id';
-import { SELECT_ALL_ITEMS } from '../malartu-resource-list';
 
 export default Component.extend(context.ConsumerMixin, {
   attributeBindings: ['url:data-href'],
@@ -138,7 +137,7 @@ export default Component.extend(context.ConsumerMixin, {
   ).readOnly(),
 
   isSelected: computed('itemId', 'context.selectedItems', function() {
-    let { itemId, context } = this.getProperties('itemId', 'context');
+    let { itemId, context } = this;
     let selectedItems = get(context, 'selectedItems');
     return (
       selectedItems &&
@@ -198,11 +197,11 @@ export default Component.extend(context.ConsumerMixin, {
 
   handleLargerSelectionArea(event) {
     stopPropagation(event);
-    this.handleSelection(!this.get('isSelected'));
+    this.handleSelection(!this.isSelected);
   },
 
   handleSelection(value) {
-    let { itemId, context } = this.getProperties('itemId', 'context');
+    let { itemId, context } = this;
     let onSelectionChange = get(context, 'onSelectionChange');
     if (itemId == null || onSelectionChange == null) {
       return;
@@ -215,13 +214,7 @@ export default Component.extend(context.ConsumerMixin, {
   },
 
   handleClick(event) {
-    let { itemId, onClick, url, selectMode, element } = this.getProperties(
-      'itemId',
-      'onClick',
-      'url',
-      'selectMode',
-      'element'
-    );
+    let { itemId, onClick, url, selectMode, element } = this;
     let { ctrlKey, metaKey } = event;
     let anchor = element && element.querySelector('a');
     
@@ -249,7 +242,7 @@ export default Component.extend(context.ConsumerMixin, {
   },
 
   handleKeypress(event) {
-    let { onClick, selectMode } = this.getProperties('onClick', 'selectMode');
+    let { onClick, selectMode } = this;
     let { key } = event;
 
     if (onClick && key === 'Enter' && !selectMode) {
@@ -258,7 +251,7 @@ export default Component.extend(context.ConsumerMixin, {
   },
 
   compareEventNode(event) {
-    return this.get('onClick')
+    return this.onClick
       ? event.target === this.element
       : event.target.tagName.toLowerCase() === 'a';
   },

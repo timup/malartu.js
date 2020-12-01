@@ -15,7 +15,7 @@ export default Route.extend(NotLoggedIn, {
 
   model() {
     return {
-      groupings: this.get("groupingsTask").perform()
+      groupings: this.groupingsTask.perform()
     };
   },
 

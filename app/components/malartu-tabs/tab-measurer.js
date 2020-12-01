@@ -9,7 +9,7 @@ export default Component.extend(ResizeAware, {
     // this replicates react ref behavior... sort of
     this.set(
       "containerNode",
-      this.element.querySelector("#containerNode-" + this.get("elementId"))
+      this.element.querySelector("#containerNode-" + this.elementId)
     );
     this.setMeasurements();
   },
@@ -19,7 +19,7 @@ export default Component.extend(ResizeAware, {
   },
 
   setMeasurements() {
-    let containerNode = this.get("containerNode");
+    let containerNode = this.containerNode;
 
     if (!containerNode) {
       return;

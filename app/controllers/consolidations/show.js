@@ -165,14 +165,14 @@ export default Controller.extend({
 
       // Build Objects
       this.set("building", true);
-      this.get("ajax")
+      this.ajax
         .post("/i2/dashboards/" + dashboard + "/objects", {
           object: objects[0]
         })
         .then(
           () => {
             if (objects[1]) {
-              this.get("ajax")
+              this.ajax
                 .post("/i2/dashboards/" + dashboard + "/objects", {
                   object: objects[1]
                 })
@@ -203,7 +203,7 @@ export default Controller.extend({
   },
 
   inOrder() {
-    let customMetrics = this.get("customMetrics");
+    let customMetrics = this.customMetrics;
 
     let topLevel = customMetrics
       .filter(function(m) {
@@ -227,7 +227,7 @@ export default Controller.extend({
 
   metricsFor(metric, ordered) {
     let self = this;
-    let customMetrics = this.get("customMetrics").sort();
+    let customMetrics = this.customMetrics.sort();
     var allCustom = metric.formula
       .map(function(f) {
         return f.type == "custom";

@@ -1,5 +1,4 @@
-import Service from '@ember/service';
-import { inject as service } from '@ember/service';
+import Service, { inject as service } from '@ember/service';
 import { later } from '@ember/runloop';
 
 export default Service.extend({
@@ -7,7 +6,7 @@ export default Service.extend({
   toasts: [],
   toast: function(toast) {
     var defaultDelay = 3000; // ms
-    var id = this.get("random").hex(20);
+    var id = this.random.hex(20);
     if(toast.response){
       var response = toast.response;
       console.log("TODO: Report", response);
@@ -29,16 +28,16 @@ export default Service.extend({
         id: id
       };
     }
-    this.get("toasts").unshiftObject(toast);
+    this.toasts.unshiftObject(toast);
     var service = this;
     later((function() {
       service.removeToast(id);
     }), toast.delay || defaultDelay);
   },
   removeToast: function(id) {
-    var toast = this.get("toasts").filter(function(t) {
+    var toast = this.toasts.filter(function(t) {
       return t.id == id;
     })[0];
-    if(toast){ this.get("toasts").removeObject(toast); }
+    if(toast){ this.toasts.removeObject(toast); }
   },
 });

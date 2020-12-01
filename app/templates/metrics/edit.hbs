@@ -1,0 +1,79 @@
+<MalartuPage
+  @title={{"Edit Metrics"}}
+  @separator=true
+  @breadcrumbs={{array 
+    (hash
+      content="All metrics"
+      onAction=(transition-to "metrics")
+    )
+  }}
+>
+  <MalartuLayout as |layout|>
+    <layout.annotatedSection
+      @title={{"Select a date"}}
+      @description={{"This form works best when there is a date selected to show data for."}}
+    >
+      <MalartuCard
+        @sectioned=true
+      >
+        <MalartuDatePicker
+          @allowRange={{false}}
+          @month={{this.month}}
+          @year={{this.year}}
+          @selected={{this.selected}}
+          @onChange={{action (mut selected)}}
+          @onMonthChange={{action "handleDatePickerChange"}}
+        />
+      </MalartuCard>
+    </layout.annotatedSection>
+    <layout.section>
+      <MalartuCard 
+        @title={{concat "Data on " this.selectedDateString}}
+        @sectioned=true
+      >
+        <UserDefinedMetrics::TableEditor 
+          @metrics={{this.model.metrics}}
+          @selectedDate={{this.selected}}
+        />
+
+        {{!-- <div class="Malartu-DataTable">
+          <div class="Malartu-DataTable__ScrollContainer">
+            <table class="Malartu-DataTable__Table">
+              <thead>
+                <tr>
+                  <MalartuDataTable::Heading
+                    @heading={{"Title"}}
+                    @headingIndex=0
+                  />
+                  <MalartuDataTable::Heading
+                    @heading={{"[[SELECTED DATE]]"}}
+                    @headingIndex=1
+                  />
+                </tr>
+              </thead>
+              <tbody>
+                {{#each this.model.metrics as |metric|}}
+                  <tr class='Malartu-DataTable__TableRow'>
+                    <MalartuDataTable::Cell
+                      @text={{metric.name}}
+                    />
+                    {{#each }}
+                  </tr>
+                {{/each}}
+              </tbody>
+            </table>
+          </div>
+        </div> --}}
+      </MalartuCard>
+    </layout.section>
+
+    <layout.section>
+      <MalartuPageActions
+        @primaryAction={{hash
+          text="Save"
+          onAction=(action (mut dummy))
+        }}
+      />
+    </layout.section>
+  </MalartuLayout>
+</MalartuPage>

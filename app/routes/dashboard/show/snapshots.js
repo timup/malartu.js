@@ -6,7 +6,7 @@ export default Route.extend(NotLoggedIn, {
   model: function() {
     let dashboardSid = this.modelFor("dashboard/show").sid;
     return {
-      snapshots: this.get('snapshotsTask').perform(dashboardSid),
+      snapshots: this.snapshotsTask.perform(dashboardSid),
       dashboardSid: dashboardSid
     };
   },

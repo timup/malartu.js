@@ -11,7 +11,7 @@ export default Component.extend({
   }),
 
   accountTask: task(function* () {
-    return yield this.get("ajax")
+    return yield this.ajax
       .request("/i2/schedules/" + this.schedule.integration + "/accounts")
       .then(
         (r) => {

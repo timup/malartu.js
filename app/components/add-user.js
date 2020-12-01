@@ -13,7 +13,7 @@ export default Component.extend({
     },
     search: function(value) {
       var component = this;
-      var rid = this.get("random").hex(5);
+      var rid = this.random.hex(5);
       component.set("rid", rid);
       later((function() {
         component.findUsers(value, rid);
@@ -21,14 +21,14 @@ export default Component.extend({
     },
   },
   findUsers: function(value, rid) {
-    if(this.get("rid") == rid){
+    if(this.rid == rid){
       if(value.length > 3) {
         var path = "users";
-        if(this.get("admin")) { path = "admins"; }
-        this.get("ajax").request("/i2/"+path+"?filter="+value).then((response) => {
+        if(this.admin) { path = "admins"; }
+        this.ajax.request("/i2/"+path+"?filter="+value).then((response) => {
           this.set("users", response.users);
         }, (e)=> {
-          this.get('toast').toast({response: e});
+          this.toast.toast({response: e});
         });
       }
     }

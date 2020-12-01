@@ -33,7 +33,7 @@ export default Component.extend({
     this._super(...arguments);
     assert(
       '[malartu-inline-error] Missing required `fieldID` param!',
-      this.get('fieldID')
+      this.fieldID
     );
   },
 });

@@ -1,7 +1,7 @@
-import DS from 'ember-data';
+import RESTSerializer from '@ember-data/serializer/rest';
 import { decamelize } from '@ember/string';
 
-export default DS.RESTSerializer.extend({
+export default RESTSerializer.extend({
   keyForAttribute(key) {
     return decamelize(key);
   },

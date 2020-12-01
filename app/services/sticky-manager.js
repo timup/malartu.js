@@ -29,11 +29,11 @@ export default Service.extend(ContextBoundEventListenersMixin, {
   container: null,
 
   registerStickyItem(stickyItem) {
-    this.get('stickyItems').push(stickyItem);
+    this.stickyItems.push(stickyItem);
   },
 
   unregisterStickyItem(nodeToRemove) {
-    let stickyItems = this.get('stickyItems');
+    let stickyItems = this.stickyItems;
     let nodeIndex = stickyItems.findIndex(
       ({ stickyNode }) => nodeToRemove === stickyNode
     );
@@ -48,7 +48,7 @@ export default Service.extend(ContextBoundEventListenersMixin, {
   },
 
   removeScrollListener() {
-    let container = this.get('container');
+    let container = this.container;
     if (container) {
       this.removeEventListener(container, 'scroll', this.handleScroll);
       this.removeEventListener(window, 'resize', this.handleResize);
@@ -64,12 +64,12 @@ export default Service.extend(ContextBoundEventListenersMixin, {
   },
 
   manageStickyItems() {
-    let stickyItems = this.get('stickyItems');
+    let stickyItems = this.stickyItems;
     if (stickyItems.length <= 0) {
       return;
     }
 
-    let container = this.get('container');
+    let container = this.container;
     let scrollTop = scrollTopFor(container);
     let containerTop = getRectForNode(container).top;
 
@@ -152,11 +152,11 @@ export default Service.extend(ContextBoundEventListenersMixin, {
   },
 
   addStuckItem(stickyItem) {
-    this.get('stuckItems').push(stickyItem);
+    this.stuckItems.push(stickyItem);
   },
 
   removeStuckItem(stickyItem) {
-    let stuckItems = this.get('stuckItems');
+    let stuckItems = this.stuckItems;
     let { stickyNode: nodeToRemove } = stickyItem;
     let nodeIndex = stuckItems.findIndex(
       ({ stickyNode }) => nodeToRemove === stickyNode
@@ -165,7 +165,7 @@ export default Service.extend(ContextBoundEventListenersMixin, {
   },
 
   getOffset(node) {
-    let stuckItems = this.get('stuckItems');
+    let stuckItems = this.stuckItems;
     let stuckNodesLength = stuckItems.get('length');
     if (stuckNodesLength === 0) {
       return 0;
@@ -192,7 +192,7 @@ export default Service.extend(ContextBoundEventListenersMixin, {
   },
 
   isNodeStuck(node) {
-    let nodeFound = this.get('stuckItems').findIndex(
+    let nodeFound = this.stuckItems.findIndex(
       ({ stickyNode }) => node === stickyNode
     );
 
@@ -208,7 +208,7 @@ export default Service.extend(ContextBoundEventListenersMixin, {
      * This default value is here to recreate this behaviour without having to
      * implement `AppProvider`.
      */
-    let container = this.get('container') || document;
+    let container = this.container || document;
     if (container) {
       this.setContainer(container);
     }

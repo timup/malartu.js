@@ -137,7 +137,7 @@ export default Component.extend({
   shouldRenderPrimaryActionAsPrimary: computed(
     'primaryAction.primary',
     function() {
-      let primaryAction = this.get('primaryAction');
+      let primaryAction = this.primaryAction;
 
       return (
         primaryAction &&
@@ -150,15 +150,15 @@ export default Component.extend({
     'secondaryActions.length',
     'actionGroups.length',
     function() {
-      let secondaryActions = this.get('secondaryActions') || [];
-      let actionGroups = this.get('actionGroups') || [];
+      let secondaryActions = this.secondaryActions || [];
+      let actionGroups = this.actionGroups || [];
 
       return secondaryActions.length + actionGroups.length >= 1;
     }
   ).readOnly(),
 
   actionGroupsAsActionListSections: computed('actionGroups.[]', function() {
-    let actionGroups = this.get('actionGroups') || [];
+    let actionGroups = this.actionGroups || [];
     return actionGroups.map(({ title, actions }) => {
       return { title, items: actions };
     });

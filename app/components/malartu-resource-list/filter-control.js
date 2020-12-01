@@ -88,10 +88,7 @@ export default Component.extend(context.ConsumerMixin, {
     'additionalAction.{text,accessibilityLabel,url,external,destructive,icon,loading,onAction}',
     'context.selectMode',
     function() {
-      let { additionalAction, context } = this.getProperties(
-        'additionalAction',
-        'context'
-      );
+      let { additionalAction, context } = this;
       if (!additionalAction) {
         return null;
       }
@@ -120,7 +117,7 @@ export default Component.extend(context.ConsumerMixin, {
    * @private
    */
   appliedFiltersForRender: computed('appliedFilters.[]', function() {
-    let appliedFilters = this.get('appliedFilters') || [];
+    let appliedFilters = this.appliedFilters || [];
     return appliedFilters.map((appliedFilter) => {
       let appliedFilterForRender = JSON.parse(JSON.stringify(appliedFilter));
       appliedFilterForRender.label = this.getFilterLabel(appliedFilter);
@@ -135,10 +132,7 @@ export default Component.extend(context.ConsumerMixin, {
   }).readOnly(),
 
   handleAddFilter(newFilter) {
-    let { onFiltersChange, appliedFilters } = this.getProperties(
-      'onFiltersChange',
-      'appliedFilters'
-    );
+    let { onFiltersChange, appliedFilters } = this;
     appliedFilters = appliedFilters || [];
 
     if (!onFiltersChange) {
@@ -160,10 +154,7 @@ export default Component.extend(context.ConsumerMixin, {
 
   handleRemoveFilter(filter) {
     let filterId = idFromFilter(filter);
-    let { onFiltersChange, appliedFilters } = this.getProperties(
-      'onFiltersChange',
-      'appliedFilters'
-    );
+    let { onFiltersChange, appliedFilters } = this;
     appliedFilters = appliedFilters || [];
 
     if (!onFiltersChange) {
@@ -193,7 +184,7 @@ export default Component.extend(context.ConsumerMixin, {
       return label;
     }
 
-    let filters = this.get('filters') || [];
+    let filters = this.filters || [];
 
     let filter = filters.find((filter) => {
       let minKey = get(filter, 'minKey');

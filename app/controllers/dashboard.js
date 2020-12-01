@@ -21,7 +21,7 @@ export default Controller.extend({
   queryParams: ["clientID", "pop"],
 
   integrationLimited: observer("user.account.id", "user.filter", function () {
-    this.get("ajax")
+    this.ajax
       .request("/i2/schedules")
       .then(
         (resp) => {
@@ -54,7 +54,7 @@ export default Controller.extend({
   }),
 
   connectedSchedulesTask: task(function* () {
-    return yield this.get("ajax")
+    return yield this.ajax
       .request("/i2/schedules")
       .then(
         (response) => {
@@ -75,7 +75,7 @@ export default Controller.extend({
   // }),
 
   pendingScheduleInvitesTask: task(function* (extra) {
-    return yield this.get("ajax")
+    return yield this.ajax
       .request("/i2/invite/pending?filter=Schedule&" + extra)
       .then(
         (r) => {
@@ -104,7 +104,7 @@ export default Controller.extend({
   }),
 
   clientsTask: task(function* () {
-    return yield this.get("ajax")
+    return yield this.ajax
       .request("/i2/clients")
       .then(
         (response) => {
@@ -121,7 +121,7 @@ export default Controller.extend({
   }),
 
   plansTask: task(function* () {
-    return yield this.get("ajax")
+    return yield this.ajax
       .request("/i2/client/plans")
       .then(
         (response) => {
@@ -134,7 +134,7 @@ export default Controller.extend({
   }),
 
   scheduleSharesTask: task(function* () {
-    let shares = yield this.get("ajax")
+    let shares = yield this.ajax
       .request("/i2/shares")
       .then(
         (r) => {
@@ -160,7 +160,7 @@ export default Controller.extend({
           this.assigningShare.schedule.integration +
           "/shares/" +
           this.assigningShare.id;
-        this.get("ajax")
+        this.ajax
           .put(url, { share: { client_id: this.assigningShareTo } })
           .then(
             (r) => {
@@ -173,7 +173,7 @@ export default Controller.extend({
               this.set("assigningShareTo", null);
             },
             (e) => {
-              this.get("toast").toast({ response: e });
+              this.toast.toast({ response: e });
             }
           );
       }

@@ -13,16 +13,16 @@ export default Controller.extend({
       input.click();
     },
     toggleChangingPassword: function() {
-      this.set("changingPassword", !this.get("changingPassword"));
+      this.set("changingPassword", !this.changingPassword);
     },
     updateField: function(field, value) {
       var data = {};
       data[field] = value;
-      this.get("ajax").put("/leaf/users", { user: data }, true).then(() => {
+      this.ajax.put("/leaf/users", { user: data }, true).then(() => {
         set(this.get("user.user"), field, value);
-        this.get('toast').toast({message: "Updated"});
+        this.toast.toast({message: "Updated"});
       }, (e)=> {
-        this.get("toast").toast({response: e});
+        this.toast.toast({response: e});
       });
     },
     updatePassword: function() {
@@ -35,11 +35,11 @@ export default Controller.extend({
         data.password && data.password.length > 0 &&
         data.password_confirmation && data.password_confirmation.length > 0
       ) {
-        this.get("ajax").put("/leaf/users", { user: data }, true).then(() => {
-          this.get('toast').toast({message: "Updated"});
+        this.ajax.put("/leaf/users", { user: data }, true).then(() => {
+          this.toast.toast({message: "Updated"});
           this.set("changingPassword", false);
         }, (e)=> {
-          this.get("toast").toast({response: e});
+          this.toast.toast({response: e});
         });
       }else{
 
@@ -50,7 +50,7 @@ export default Controller.extend({
       formData.append("file", target.files[0]);
 
       this.ajax.file("/i2/user/logo", formData).then(response => {
-        set(this.get("user.user"), "logo", response.user.logo+"?"+this.get("random").hex(5));
+        set(this.get("user.user"), "logo", response.user.logo+"?"+this.random.hex(5));
       });
     }
   }

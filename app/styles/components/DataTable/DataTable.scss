@@ -131,6 +131,10 @@ $breakpoint: 768px;
   border-top: 0;
 }
 
+.Malartu-DataTable__Cell--editable {
+  cursor: pointer;
+}
+
 .Malartu-DataTable__Cell--sortable {
   cursor: pointer;
 

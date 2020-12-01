@@ -15,7 +15,7 @@ export default Service.extend({
   checkForHeap() {
     try {
       run(() => set(this, "_heap", window && window.heap));
-      if (!get(this, "_heap")) {
+      if (!this._heap) {
         run.later(this, "checkForHeap", 500);
       }
     } catch (e) {
@@ -25,7 +25,7 @@ export default Service.extend({
 
   track(...args) {
     try {
-      get(this, "_heap").track(args);
+      this._heap.track(args);
     } catch (e) {
       assert("Heap track event failed!");
     }
@@ -33,7 +33,7 @@ export default Service.extend({
 
   addUserProperties(userProperties = {}) {
     try {
-      get(this, "_heap").addUserProperties(userProperties);
+      this._heap.addUserProperties(userProperties);
     } catch (e) {
       assert("Heap addUserProperties failed!");
     }
@@ -41,7 +41,7 @@ export default Service.extend({
 
   addEventProperties(eventProperties = {}) {
     try {
-      get(this, "_heap").addEventProperties(eventProperties);
+      this._heap.addEventProperties(eventProperties);
     } catch (e) {
       assert("Heap addEventProperties failed!");
     }
@@ -49,7 +49,7 @@ export default Service.extend({
 
   removeEventProperties(eventProperty) {
     try {
-      get(this, "_heap").removeEventProperty(eventProperty);
+      this._heap.removeEventProperty(eventProperty);
     } catch (e) {
       assert("Heap removeEventProperty failed!");
     }
@@ -57,7 +57,7 @@ export default Service.extend({
 
   clearEventProperties() {
     try {
-      get(this, "_heap").clearEventProperties();
+      this._heap.clearEventProperties();
     } catch (e) {
       assert("Heap clearEventProperties failed!");
     }
@@ -66,7 +66,7 @@ export default Service.extend({
   identify(id) {
     if (config.APP.environment == "production") {
       try {
-        get(this, "_heap").identify(id);
+        this._heap.identify(id);
       } catch (e) {
         assert("Heap identify event failed!");
       }

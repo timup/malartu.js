@@ -5,8 +5,8 @@ import NotLoggedIn from 'malartu-frontend/mixins/notloggedin';
 export default Route.extend(NotLoggedIn, {
   model: function(params) {
     return {
-      dashboard: this.get("dashboardTask").perform(params.sid),
-      goals: this.get("goalsTask").perform(),
+      dashboard: this.dashboardTask.perform(params.sid),
+      goals: this.goalsTask.perform(),
       sid: params.sid
     };
   },
@@ -15,7 +15,7 @@ export default Route.extend(NotLoggedIn, {
     let dashboard = yield this.store.queryRecord('dashboard', { dashboardSid: dashboardSid });
 
     if (dashboard) {
-      let template = yield this.get("templateTask").perform(dashboard)
+      let template = yield this.templateTask.perform(dashboard)
 
       if (template) {
         this.controller.set("template", template);

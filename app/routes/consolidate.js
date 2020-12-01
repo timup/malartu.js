@@ -11,8 +11,8 @@ export default Route.extend({
 
   model() {
     return {
-      clients: this.get("clientsTask").perform(),
-      consolidations: this.get("consolidationsTask").perform()
+      clients: this.clientsTask.perform(),
+      consolidations: this.consolidationsTask.perform()
     };
   },
 
@@ -36,7 +36,7 @@ export default Route.extend({
       { name: "Balance Sheet", value: "BalanceSheet" }
     ];
 
-    yield this.get("customMetricsTask").perform(consolidations);
+    yield this.customMetricsTask.perform(consolidations);
 
     return consolidations;
   }).cancelOn("deactivate"),

@@ -1,6 +1,5 @@
-import Controller from "@ember/controller";
+import Controller, { inject as controller } from "@ember/controller";
 import { inject as service } from "@ember/service";
-import { inject as controller } from "@ember/controller";
 import { later } from '@ember/runloop';
 
 export default Controller.extend({

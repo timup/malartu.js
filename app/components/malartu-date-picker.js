@@ -100,7 +100,7 @@ export default Component.extend({
    * @type {Boolean}
    */
   allowRange: computed('selected', function() {
-    let selected = this.get('selected');
+    let selected = this.selected;
 
     return selected !== null && !(selected instanceof Date);
   }),
@@ -132,40 +132,37 @@ export default Component.extend({
   'data-test-date-picker': true,
 
   showNextYear: computed('month', 'year', function() {
-    let { month, year } = this.getProperties('month', 'year');
+    let { month, year } = this;
 
     return getNextDisplayYear(month, year);
   }).readOnly(),
 
   showNextMonth: computed('month', function() {
-    return getNextDisplayMonth(this.get('month'));
+    return getNextDisplayMonth(this.month);
   }).readOnly(),
 
   showNextToNextYear: computed('showNextMonth', 'showNextYear', function() {
-    let { showNextMonth, showNextYear } = this.getProperties(
-      'showNextMonth',
-      'showNextYear'
-    );
+    let { showNextMonth, showNextYear } = this;
 
     return getNextDisplayYear(showNextMonth, showNextYear);
   }).readOnly(),
 
   showNextToNextMonth: computed('showNextMonth', function() {
-    return getNextDisplayMonth(this.get('showNextMonth'));
+    return getNextDisplayMonth(this.showNextMonth);
   }).readOnly(),
 
   showPreviousYear: computed('month', 'year', function() {
-    let { month, year } = this.getProperties('month', 'year');
+    let { month, year } = this;
 
     return getPreviousDisplayYear(month, year);
   }).readOnly(),
 
   showPreviousMonth: computed('month', function() {
-    return getPreviousDisplayMonth(this.get('month'));
+    return getPreviousDisplayMonth(this.month);
   }).readOnly(),
 
   previousMonthName: computed('showPreviousMonth', function() {
-    return monthsArray[this.get('showPreviousMonth')];
+    return monthsArray[this.showPreviousMonth];
   }).readOnly(),
 
   nextMonth: computed(
@@ -177,11 +174,7 @@ export default Component.extend({
         multiMonth,
         showNextToNextMonth,
         showNextMonth,
-      } = this.getProperties(
-        'multiMonth',
-        'showNextToNextMonth',
-        'showNextMonth'
-      );
+      } = this;
 
       return multiMonth
         ? monthsArray[showNextToNextMonth]
@@ -194,11 +187,7 @@ export default Component.extend({
     'showNextToNextYear',
     'showNextYear',
     function() {
-      let { multiMonth, showNextToNextYear, showNextYear } = this.getProperties(
-        'multiMonth',
-        'showNextToNextYear',
-        'showNextYear'
-      );
+      let { multiMonth, showNextToNextYear, showNextYear } = this;
 
       return multiMonth ? showNextToNextYear : showNextYear;
     }
@@ -208,18 +197,16 @@ export default Component.extend({
     'previousMonthName',
     'showPreviousYear',
     function() {
-      return `Show previous month, ${this.get('previousMonthName')} ${this.get(
-        'showPreviousYear'
-      )}`;
+      return `Show previous month, ${this.previousMonthName} ${this.showPreviousYear}`;
     }
   ).readOnly(),
 
   nextMonthLabel: computed('nextMonth', 'nextYear', function() {
-    return `Show next month, ${this.get('nextMonth')} ${this.get('nextYear')}`;
+    return `Show next month, ${this.nextMonth} ${this.nextYear}`;
   }).readOnly(),
 
   setFocusDateAndHandleMonthChange(date) {
-    this.get('onMonthChange')(date.getMonth(), date.getFullYear());
+    this.onMonthChange(date.getMonth(), date.getFullYear());
 
     this.setProperties({
       hoverDate: date,
@@ -263,12 +250,7 @@ export default Component.extend({
       disableDatesAfter,
       focusDate,
       selected,
-    } = this.getProperties(
-      'disableDatesBefore',
-      'disableDatesAfter',
-      'focusDate',
-      'selected'
-    );
+    } = this;
 
     let range = deriveRange(selected);
     let focusedDate = focusDate || (range && range.start);
@@ -339,8 +321,8 @@ export default Component.extend({
   didReceiveAttrs() {
     this._super(...arguments);
 
-    let previousSelected = this.get('_previousSelected');
-    let selected = this.get('selected');
+    let previousSelected = this._previousSelected;
+    let selected = this.selected;
 
     if (
       previousSelected &&
@@ -359,11 +341,11 @@ export default Component.extend({
         focusDate: new Date(endDate),
       });
 
-      this.get('onChange')(dateRange);
+      this.onChange(dateRange);
     },
 
     handleMonthChangeClick(month, year) {
-      this.get('onMonthChange')(month, year);
+      this.onMonthChange(month, year);
 
       this.set('focusDate', null);
     },

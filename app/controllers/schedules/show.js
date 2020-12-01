@@ -241,7 +241,7 @@ export default Controller.extend({
           this.set("activating", "shop::" + shop.value);
           this.set("getInfo", false);
         } else {
-          this.get("toast").toast({
+          this.toast.toast({
             message: "Please enter your Shopify shop name",
           });
         }
@@ -270,7 +270,7 @@ export default Controller.extend({
           this.set("activating", extras);
           this.set("getMindbodyCredentials", false);
         } else {
-          this.get("toast").toast({
+          this.toast.toast({
             message: "Please enter your Mindbody username and password",
           });
         }
@@ -289,7 +289,7 @@ export default Controller.extend({
           this.set("activating", extras);
           this.set("getClubReadyCredentials", false);
         } else {
-          this.get("toast").toast({
+          this.toast.toast({
             message: "Please enter your ClubReady API Token and Store ID",
           });
         }
@@ -329,7 +329,7 @@ export default Controller.extend({
         }
         // reload when authentication_url is missing
         this.set("loadingActivation", true);
-        this.get("ajax")
+        this.ajax
           .request(
             "/i2/schedules/" +
               this.model.integration +
@@ -466,11 +466,11 @@ export default Controller.extend({
 
   filterParam(extras = "") {
     var filter = "?";
-    if (this.get("filter") && this.get("filter").length > 0) {
-      filter = filter + this.get("filter");
+    if (this.filter && this.filter.length > 0) {
+      filter = filter + this.filter;
     }
-    if (this.get("pop") && this.get("pop").length > 0) {
-      filter = filter + "&pop=" + this.get("pop");
+    if (this.pop && this.pop.length > 0) {
+      filter = filter + "&pop=" + this.pop;
     }
     if (extras) {
       filter += "&extras=" + extras;
@@ -491,7 +491,7 @@ export default Controller.extend({
       },
     };
 
-    this.get("ajax")
+    this.ajax
       .put("/i2/schedules/" + this.model.integration + this.filterParam(), data)
       .then(
         (response) => {

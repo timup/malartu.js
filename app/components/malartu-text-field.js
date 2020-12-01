@@ -3,12 +3,15 @@ import { guidFor } from '@ember/object/internals';
 import { computed } from '@ember/object';
 import { bool } from '@ember/object/computed';
 import { htmlSafe } from '@ember/string';
-import { typeOf } from '@ember/utils';
-import { isPresent } from '@ember/utils';
+import { typeOf, isPresent } from '@ember/utils';
 import { getCode } from 'ember-keyboard';
 import layout from '../templates/components/malartu-text-field';
 import { normalizeAutoCompleteProperty } from '../utils/normalize-auto-complete';
-import { runTask, cancelTask, runDisposables } from 'ember-lifeline';
+import {
+  runTask,
+  cancelTask,
+  runDisposables
+} from 'ember-lifeline';
 
 /**
  * Returns the length of decimal places in a number
@@ -426,14 +429,7 @@ export default Component.extend({
         error,
         multiline,
         focus,
-      } = this.getProperties(
-        'normalizedValue',
-        'disabled',
-        'readOnly',
-        'error',
-        'multiline',
-        'focus'
-      );
+      } = this;
       let classes = ['Malartu-TextField'];
 
       if (normalizedValue) {
@@ -466,7 +462,7 @@ export default Component.extend({
 
   inputClassName: computed('suffix', function() {
     let classes = ['Malartu-TextField__Input'];
-    if (this.get('suffix')) {
+    if (this.suffix) {
       classes.push('Malartu-TextField__Input--suffixed');
     }
 
@@ -474,7 +470,7 @@ export default Component.extend({
   }).readOnly(),
 
   ariaDescribedBy: computed('error', 'helpText', 'id', function() {
-    let { error, helpText, id } = this.getProperties('error', 'helpText', 'id');
+    let { error, helpText, id } = this;
     let describedBy = [];
 
     if (error) {
@@ -489,7 +485,7 @@ export default Component.extend({
   }).readOnly(),
 
   ariaLabelledBy: computed('id', function() {
-    let { id, prefix, suffix } = this.getProperties('id', 'prefix', 'suffix');
+    let { id, prefix, suffix } = this;
     let labelledBy = [`${id}Label`];
 
     if (prefix) {
@@ -504,31 +500,31 @@ export default Component.extend({
   }).readOnly(),
 
   inputType: computed('type', function() {
-    let type = this.get('type');
+    let type = this.type;
 
     return type === 'currency' ? 'text' : type;
   }).readOnly(),
 
   minimumLines: computed('multiline', function() {
-    let multiline = this.get('multiline');
+    let multiline = this.multiline;
 
     return typeOf(multiline) === 'number' ? multiline : 1;
   }).readOnly(),
 
   heightStyle: computed('height', 'multiline', function() {
-    let { height, multiline } = this.getProperties('height', 'multiline');
+    let { height, multiline } = this;
 
     return height && multiline ? htmlSafe(`height: ${height}px`) : null;
   }).readOnly(),
 
   shouldShowSpinner: computed('disabled', 'inputType', function() {
-    let { inputType, disabled, hideSpinner } = this.getProperties('inputType', 'disabled', 'hideSpinner');
+    let { inputType, disabled, hideSpinner } = this;
 
     return inputType === 'number' && !disabled && !hideSpinner;
   }).readOnly(),
 
   normalizedValue: computed('value', function() {
-    let value = this.get('value');
+    let value = this.value;
     return value != null ? value : '';
   }).readOnly(),
 
@@ -537,10 +533,7 @@ export default Component.extend({
   }).readOnly(),
 
   characterCountLabel: computed('maxLength', 'characterCount', function() {
-    let { maxLength, characterCount } = this.getProperties(
-      'maxLength',
-      'characterCount'
-    );
+    let { maxLength, characterCount } = this;
 
     return maxLength
       ? `${characterCount} characters of ${maxLength} used`
@@ -550,7 +543,7 @@ export default Component.extend({
   characterCountClassName: computed('multiline', function() {
     let classNames = ['Malartu-TextField__CharacterCount'];
 
-    if (this.get('multiline')) {
+    if (this.multiline) {
       classNames.push('Malartu-TextField__AlignFieldBottom');
     }
 
@@ -558,20 +551,17 @@ export default Component.extend({
   }).readOnly(),
 
   characterCountText: computed('maxLength', 'characterCount', function() {
-    let { maxLength, characterCount } = this.getProperties(
-      'maxLength',
-      'characterCount'
-    );
+    let { maxLength, characterCount } = this;
 
     return !maxLength ? characterCount : `${characterCount}/${maxLength}`;
   }).readOnly(),
 
   focus: computed('focused', function() {
-    return this.get('focused') || false;
+    return this.focused || false;
   }),
 
   setInput() {
-    this.set('input', document.querySelector(`[id='${this.get('id')}']`));
+    this.set('input', document.querySelector(`[id='${this.id}']`));
   },
 
   handleButtonPress(onChange) {
@@ -599,7 +589,7 @@ export default Component.extend({
   init() {
     this._super(...arguments);
 
-    let id = this.get('id');
+    let id = this.id;
     id = id || `TextField-${guidFor(this)}`;
 
     this.setProperties({
@@ -613,21 +603,17 @@ export default Component.extend({
 
     this.setInput();
 
-    if (!this.get('focused')) {
+    if (!this.focused) {
       return;
     }
 
-    this.get('input').focus();
+    this.input.focus();
   },
 
   didUpdateAttrs() {
     this._super(...arguments);
 
-    let { wasFocused, focused, input } = this.getProperties(
-      'wasFocused',
-      'focused',
-      'input'
-    );
+    let { wasFocused, focused, input } = this;
 
     if (!wasFocused && focused) {
       input.focus();
@@ -645,14 +631,7 @@ export default Component.extend({
 
   actions: {
     handleNumberChange(steps) {
-      let { id, onChange, value, step, min, max } = this.getProperties(
-        'id',
-        'onChange',
-        'value',
-        'step',
-        'min',
-        'max'
-      );
+      let { id, onChange, value, step, min, max } = this;
 
       step = step || 1;
       min = isPresent(min) ? min : -Infinity;
@@ -677,7 +656,7 @@ export default Component.extend({
     },
 
     handleChange(event) {
-      this.get('onChange')(event.target.value, this.get('id'));
+      this.onChange(event.target.value, this.id);
     },
 
     handleFocus() {
@@ -689,13 +668,13 @@ export default Component.extend({
     },
 
     handleClick() {
-      let input = this.get('input');
+      let input = this.input;
       input.focus();
     },
 
     handleKeyPress(event) {
       let { key } = event;
-      let type = this.get('type');
+      let type = this.type;
       let numbersSpec = /[\d.eE+-]$/;
 
       if (

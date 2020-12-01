@@ -49,7 +49,7 @@ export default Component.extend({
    * @private
    */
   contentType: computed('total', 'index', function() {
-    let { total, index } = this.getProperties('total', 'index');
+    let { total, index } = this;
 
     if (total !== '' && index > 0) {
       return 'numeric';

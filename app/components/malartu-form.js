@@ -121,10 +121,7 @@ export default Component.extend({
   autoCompleteInputs: normalizeAutoCompleteProperty('autoComplete'),
 
   submit(event) {
-    let { preventDefault = true, onSubmit } = this.getProperties(
-      'preventDefault',
-      'onSubmit'
-    );
+    let { preventDefault = true, onSubmit } = this;
 
     if (!preventDefault) {
       return;

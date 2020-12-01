@@ -70,7 +70,7 @@ export default Controller.extend({
         .destroyRecord()
         .then(() => {
           this.transitionToRoute("goals");
-          this.get("toast").toast({ message: "Goal deleted" });
+          this.toast.toast({ message: "Goal deleted" });
         })
         .catch(error => {
           console.log(error);
@@ -138,11 +138,7 @@ export default Controller.extend({
   },
 
   goalIsValid() {
-    let { nameError, greenError, redError } = this.getProperties(
-      "nameError",
-      "greenError",
-      "redError"
-    );
+    let { nameError, greenError, redError } = this;
 
     if (nameError || greenError || redError) {
       return false;

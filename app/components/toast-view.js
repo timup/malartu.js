@@ -7,13 +7,13 @@ export default Component.extend({
   random: service(),
   actions: {
     toastIt: function() {
-      this.get("toast").toast({
-        message: this.get("random").hex(20),
+      this.toast.toast({
+        message: this.random.hex(20),
         expires: 5000
       });
     },
     removeToast: function(id) {
-      this.get("toast").removeToast(id);
+      this.toast.removeToast(id);
     },
   }
 });

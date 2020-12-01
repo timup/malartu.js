@@ -1,0 +1,37 @@
+<MalartuPage
+  @title="Metrics"
+  @separator=true
+  
+>
+  <MalartuLayout as |layout|>
+    <layout.section>
+      <MalartuCard 
+        @title={{"All Metrics"}}
+      >
+        <MalartuResourceList
+          @resourceName={{hash
+            singular="metric"
+            plural="metrics"
+          }}
+          @items={{filteredMetrics}}
+          @itemComponent={{component 
+            "malartu-resource-list/items/metric"
+            handleMetricClick=(action "handleMetricClick")
+          }}
+          @selectedItems={{selectedMetrics}}
+          @onSelectionChange={{action (mut selectedMetrics)}}
+          @promotedBulkActions={{array 
+            (hash 
+              content="Edit metrics" 
+              onAction=(action "bulkMetricEdit" selectedMetrics)
+            )
+          }}
+          @filterControl={{component "malartu-resource-list/filter-control"
+            searchValue=searchValue
+            onSearchChange=(action "filterMetrics")
+          }}
+        />
+      </MalartuCard>
+    </layout.section>
+  </MalartuLayout>
+</MalartuPage>

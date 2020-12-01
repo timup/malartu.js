@@ -54,7 +54,7 @@ export default Component.extend({
    * @private
    */
   sizeClassName: computed('size', function() {
-    const size = this.get('size');
+    const size = this.size;
     return `Malartu-DisplayText--size${classify(size)}`;
   }).readOnly(),
 });

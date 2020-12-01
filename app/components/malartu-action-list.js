@@ -66,12 +66,12 @@ export default Component.extend({
   finalSections: computed('items', 'sections.[]', function() {
     let finalSections = [];
 
-    let items = this.get('items');
+    let items = this.items;
     if (isPresent(items)) {
       finalSections.push({ items });
     }
 
-    let sections = this.get('sections') || [];
+    let sections = this.sections || [];
     assert(
       `malartu-frontend::malartu-action-list - sections must be an array, you passed ${sections}`,
       isArray(sections)

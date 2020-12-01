@@ -34,15 +34,15 @@ export default Component.extend({
   videoInitialize() {},
 
   isPlaying: computed('matcher', function() {
-    let wistia = get(this, 'wistia');
-    return wistia.getCurrentlyPlaying() === get(this, 'matcher');
+    let wistia = this.wistia;
+    return wistia.getCurrentlyPlaying() === this.matcher;
   }),
 
   init() {
     this._super(...arguments);
-    let wistia = get(this, 'wistia');
-    let email = get(this, 'email');
-    let matcher = get(this, 'matcher');
+    let wistia = this.wistia;
+    let email = this.email;
+    let matcher = this.matcher;
 
     if (matcher) {
       set(this, 'currentMatcher', matcher);
@@ -55,9 +55,9 @@ export default Component.extend({
   },
 
   didUpdateAttrs() {
-    let matcher = get(this, 'matcher');
+    let matcher = this.matcher;
 
-    if (matcher && matcher !== get(this, 'currentMatcher')) {
+    if (matcher && matcher !== this.currentMatcher) {
       this._rerenderWistiaVideo(matcher);
     }
     
@@ -65,9 +65,9 @@ export default Component.extend({
   },
 
   didRender() {
-    let videoInitialize = get(this, 'videoInitialize');
-    let wistia = get(this, 'wistia');
-    let matcher = get(this, 'matcher');
+    let videoInitialize = this.videoInitialize;
+    let wistia = this.wistia;
+    let matcher = this.matcher;
 
     if (matcher) {
       wistia.getVideo(matcher).then((video) => {

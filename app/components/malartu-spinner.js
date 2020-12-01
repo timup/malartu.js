@@ -54,7 +54,7 @@ export default Component.extend({
    * @private
    */
   normalizedColor: computed('color', function() {
-    let color = this.get('color');
+    let color = this.color;
     return allowedColors.includes(color) ? color : defaultColor;
   }).readOnly(),
 
@@ -62,9 +62,9 @@ export default Component.extend({
    * @private
    */
   normalizedSize: computed('size', 'normalizedColor', function() {
-    let size = this.get('size');
+    let size = this.size;
     if (allowedSizes.includes(size)) {
-      return colorsForLargeSpinner.includes(this.get('normalizedColor'))
+      return colorsForLargeSpinner.includes(this.normalizedColor)
         ? size
         : 'small';
     }
@@ -76,7 +76,7 @@ export default Component.extend({
    * @private
    */
   spinnerSVG: computed('normalizedSize', function() {
-    let size = this.get('normalizedSize') === 'large' ? 'large' : 'small';
+    let size = this.normalizedSize === 'large' ? 'large' : 'small';
     return spinnerSVGSources[size];
   }).readOnly(),
 
@@ -86,8 +86,8 @@ export default Component.extend({
   spinnerClass: computed('normalizedSize', function() {
     return [
       'Malartu-Spinner',
-      `Malartu-Spinner--color${classify(this.get('normalizedColor'))}`,
-      `Malartu-Spinner--size${classify(this.get('normalizedSize'))}`,
+      `Malartu-Spinner--color${classify(this.normalizedColor)}`,
+      `Malartu-Spinner--size${classify(this.normalizedSize)}`,
     ].join(' ');
   }).readOnly(),
 });

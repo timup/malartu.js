@@ -30,16 +30,16 @@ export default Component.extend({
 
   actions: {
     createDashboard: function (forecast = false) {
-      this.get("ajax")
+      this.ajax
         .post("/i2/dashboards", { forecast: forecast })
         .then(
           (response) => {
-            this.get("dashboards").add(response.dashboard);
+            this.dashboards.add(response.dashboard);
             var route = "dashboard";
             if (forecast) {
               route = "forecasts";
             }
-            this.get("router").transitionTo(
+            this.router.transitionTo(
               route + "/show",
               response.dashboard.sid
             );
