@@ -1,6 +1,8 @@
-import RESTSerializer, { EmbeddedRecordsMixin } from '@ember-data/serializer/rest';
+import RESTSerializer, {
+  EmbeddedRecordsMixin
+} from '@ember-data/serializer/rest';
 import { decamelize } from "@ember/string";
-import { merge } from '@ember/polyfills';
+import { assign } from '@ember/polyfills';
 
 export default RESTSerializer.extend(EmbeddedRecordsMixin, {
 
@@ -17,10 +19,10 @@ export default RESTSerializer.extend(EmbeddedRecordsMixin, {
 
     let goalData = hash.goal;
     delete hash.goal;
-    merge(hash, goalData);
+    assign(hash, goalData);
     
     if (record.adapterOptions) {
-      merge(hash, record.adapterOptions);
+      assign(hash, record.adapterOptions);
     }
   }
 });

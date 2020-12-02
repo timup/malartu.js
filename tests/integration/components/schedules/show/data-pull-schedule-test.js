@@ -12,7 +12,7 @@ module('Integration | Component | schedules/show/data-pull-schedule', function(h
 
     await render(hbs`<Schedules::Show::DataPullSchedule />`);
 
-    assert.equal(this.element.textContent.trim(), '');
+    assert.dom(this.element).hasText('');
 
     // Template block usage:
     await render(hbs`
@@ -21,6 +21,6 @@ module('Integration | Component | schedules/show/data-pull-schedule', function(h
       </Schedules::Show::DataPullSchedule>
     `);
 
-    assert.equal(this.element.textContent.trim(), 'template block text');
+    assert.dom(this.element).hasText('template block text');
   });
 });

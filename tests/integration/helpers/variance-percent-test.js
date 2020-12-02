@@ -12,6 +12,6 @@ module('Integration | Helper | variance-percent', function(hooks) {
 
     await render(hbs`{{variance-percent inputValue}}`);
 
-    assert.equal(this.element.textContent.trim(), '1234');
+    assert.dom(this.element).hasText('1234');
   });
 });

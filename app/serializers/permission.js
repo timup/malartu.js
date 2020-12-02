@@ -1,6 +1,6 @@
 import RESTSerializer from '@ember-data/serializer/rest';
 import { decamelize } from '@ember/string';
-import { merge } from '@ember/polyfills';
+import { assign } from '@ember/polyfills';
 
 export default RESTSerializer.extend({
 
@@ -17,6 +17,6 @@ export default RESTSerializer.extend({
 
     let permissionData = hash.permission;
     delete hash.permission;
-    merge(hash, permissionData);
+    assign(hash, permissionData);
   }
 });
