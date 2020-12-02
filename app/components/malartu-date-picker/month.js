@@ -149,17 +149,11 @@ export default class MalartuDatePickerMonth extends Component {
 
   @action
   handleDateClick(day) {
-    
-
-    // debugger;
-
-    // if (!this.allowRange) {
-    //   this.onChange(day);
-    // } else {
+    if (this.noRange) {
+      this.onChange(day);
+    } else {
       let range = getNewRange(this.selected, day);
       this.onChange(range);
-    // }
-
-    
+    }
   }
 }

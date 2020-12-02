@@ -98,6 +98,20 @@ export default class MalartuDatePicker extends Component {
   }
 
   /**
+   * Disable range selection
+   * 
+   * this property was added for Malartu, 
+   * to fix buggy range disabling behavior.
+   * When updating this component, make sure this attr
+   * is carried over. [NOTE]
+   *
+   * @type {Boolean}
+   * @default false
+   * @public
+   */
+  noRange = false;
+
+  /**
    * Callback when date is selected
    *
    * @type {Function}
@@ -284,10 +298,8 @@ export default class MalartuDatePicker extends Component {
   }
 
   @action
-  handleSelectedUpdate(element, [selected]) {
-    // let { _previousSelected: previousSelected, selected } = this;
-
-    debugger;
+  handleSelectedUpdate(element, [update, arg2]) {
+    let { _previousSelected: previousSelected, selected } = this;
   
     if (
       previousSelected &&

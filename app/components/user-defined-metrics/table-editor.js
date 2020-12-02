@@ -3,14 +3,10 @@ import { action, computed, set } from "@ember/object";
 
 
 export default class UserDefinedMetricsTableEditorComponent extends Component {
-  cellHeight = 20;
+  cellHeight = 96;
 
   @computed("args.selectedDate")
   get selectedDateString() {
-    if (this.args.selectedDate instanceof Date) {
-      return new Date(this.args.selectedDate).toDateString();
-    } else {
-      return new Date(this.args.selectedDate.start).toDateString();
-    }
+    return new Date(this.args.selectedDate).toDateString();
   }
 }

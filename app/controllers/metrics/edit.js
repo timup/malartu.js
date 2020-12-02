@@ -4,24 +4,15 @@ import { inject as service } from "@ember/service";
 import moment from "moment";
 
 export default class MetricsEditController extends Controller {
-  month = 1;
+  month = new Date().getUTCMonth();
 
-  year = 2020;
+  year = new Date().getUTCFullYear();
 
-  selected = null;
+  selected = new Date();
 
   @computed("selected")
   get selectedDateString() {
-    if (this.selected instanceof Date) {
-      return new Date().toDateString();
-    } else {
-      return new Date(this.selected.start).toDateString();
-    }
-  }
-
-  @action
-  handleSelectDate(date) {
-    console.log(date);
+    return new Date(this.selected).toDateString();
   }
 
   @action
@@ -34,7 +25,6 @@ export default class MetricsEditController extends Controller {
 
   @action
   handleCellChange(metric, datum, value) {
-
     if (datum) {
       datum.value = value;
     } else {
@@ -46,6 +36,5 @@ export default class MetricsEditController extends Controller {
         user_defined: true,
       });
     }
-    
   }
 }

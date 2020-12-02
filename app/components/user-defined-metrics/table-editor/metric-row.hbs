@@ -1,11 +1,11 @@
 <tr class='Malartu-DataTable__TableRow'>
   <MalartuDataTable::Cell
     @text={{@metric.name}}
-    @height={{cellHeight}}
+    @height={{@cellHeight}}
   />
   <MalartuDataTable::Cell
     @text={{datum.value}}
-    @height={{cellHeight}}
+    @height={{@cellHeight}}
     @editable=true
     @onCellChange={{fn @onCellChange datum}}
   />

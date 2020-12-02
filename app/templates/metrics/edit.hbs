@@ -17,7 +17,7 @@
         @sectioned=true
       >
         <MalartuDatePicker
-          @allowRange={{false}}
+          @noRange={{true}}
           @month={{this.month}}
           @year={{this.year}}
           @selected={{this.selected}}
@@ -26,19 +26,35 @@
         />
       </MalartuCard>
     </layout.annotatedSection>
-    {{!-- <layout.section>
-      <MalartuCard 
-        @title={{concat "Data on " this.selectedDateString}}
-        @sectioned=true
-      >
-        <UserDefinedMetrics::TableEditor 
-          @metrics={{this.model.metrics}}
-          @selectedDate={{this.selected}}
-          @onCellChange={{action "handleCellChange"}}
-        />
-      </MalartuCard>
-    </layout.section>
-
+    
+    {{#if this.selected}}
+      <layout.section>
+        
+        <MalartuCard 
+          @title={{concat "Data on " this.selectedDateString}}
+          @sectioned=true
+        >
+          <UserDefinedMetrics::TableEditor 
+            @metrics={{this.model.metrics}}
+            @selectedDate={{this.selected}}
+            @onCellChange={{action "handleCellChange"}}
+          />
+        </MalartuCard>
+      </layout.section>
+    {{else}}
+      <layout.section>
+        <MalartuCard 
+          @title={{concat "Data on "}}
+          @sectioned=true
+        >
+          <UserDefinedMetrics::TableEditor 
+            @metrics={{this.model.metrics}}
+            @selectedDate={{this.selected}}
+            @onCellChange={{action "handleCellChange"}}
+          />
+        </MalartuCard>
+      </layout.section>
+    {{/if}}
     <layout.section>
       <MalartuPageActions
         @primaryAction={{hash
@@ -46,6 +62,6 @@
           onAction=(action (mut dummy))
         }}
       />
-    </layout.section> --}}
+    </layout.section>
   </MalartuLayout>
 </MalartuPage>
