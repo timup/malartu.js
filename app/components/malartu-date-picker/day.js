@@ -1,5 +1,6 @@
 import Component from '@ember/component';
 import { computed } from '@ember/object';
+import { tagName, layout as templateLayout } from '@ember-decorators/component';
 import layout from '../../templates/components/malartu-date-picker/day';
 import {
   monthsArray,
@@ -10,213 +11,168 @@ import {
   isDateAfter,
 } from '../../utils/dates';
 
-export default Component.extend({
-  tagName: '',
-
-  layout,
-
+@tagName('')
+@templateLayout(layout)
+export default class MalartuDatePickerDay extends Component {
   /**
-   * @property focusedDate
-   * @public
    * @type {Date}
    * @default null
+   * @public
    */
-  focusedDate: null,
+  focusedDate = null;
 
   /**
-   * @property day
-   * @public
    * @type {Date}
    * @default null
+   * @public
    */
-  day: null,
+  day = null;
 
   /**
-   * @property selectedDates
-   * @public
    * @type {Object}
    * @default null
+   * @public
    */
-  selectedDates: null,
+  selectedDates = null;
 
   /**
-   * @property disableDatesBefore
-   * @public
    * @type {Date}
    * @default null
+   * @public
    */
-  disableDatesBefore: null,
+  disableDatesBefore = null;
 
   /**
-   * @property disableDatesAfter
-   * @public
    * @type {Date}
    * @default null
+   * @public
    */
-  disableDatesAfter: null,
+  disableDatesAfter = null;
 
   /**
-   * @property allowRange
-   * @public
    * @type {Boolean}
    * @default false
+   * @public
    */
-  allowRange: false,
+  allowRange = false;
 
   /**
-   * @property onClick
-   * @public
    * @type {Function}
    * @default noop
+   * @public
    */
-  onClick(/* day */) {},
+  onClick /* day */() {}
 
   /**
-   * @property onHover
-   * @public
    * @type {Function}
    * @default noop
+   * @public
    */
-  onHover(/* day */) {},
+  onHover /* day */() {}
 
   /**
-   * @property onFocus
-   * @public
    * @type {Function}
    * @default noop
+   * @public
    */
-  onFocus(/* day */) {},
+  onFocus /* day */() {}
 
-  dayButtonClasses: computed(
-    'selected',
-    'disabled',
-    'isDateToday',
-    'inHoveringRange',
-    'inRange',
-    function() {
-      let classNames = ['Malartu-DatePicker__Day'];
-      let {
-        selected,
-        disabled,
-        isDateToday,
-        inHoveringRange,
-        inRange,
-      } = this;
+  @computed('selected', 'disabled', 'isDateToday', 'inHoveringRange', 'inRange')
+  get dayButtonClasses() {
+    let cssClasses = ['Malartu-DatePicker__Day'];
+    let { selected, disabled, isDateToday, inHoveringRange, inRange } = this;
 
-      if (selected) {
-        classNames.push('Malartu-DatePicker__Day--selected');
-      }
-
-      if (disabled) {
-        classNames.push('Malartu-DatePicker__Day--disabled');
-      }
-
-      if (isDateToday) {
-        classNames.push('Malartu-DatePicker__Day--today');
-      }
-
-      if (inHoveringRange || inRange) {
-        classNames.push('Malartu-DatePicker__Day--inRange');
-      }
-
-      return classNames.join(' ');
+    if (selected) {
+      cssClasses.push('Malartu-DatePicker__Day--selected');
     }
-  ).readOnly(),
 
-  date: computed('day', function() {
-    let day = this.day;
-    return day.getDate();
-  }).readOnly(),
+    if (disabled) {
+      cssClasses.push('Malartu-DatePicker__Day--disabled');
+    }
 
-  isDateToday: computed('day', function() {
-    let day = this.day;
-    return isSameDay(new Date(), day);
-  }).readOnly(),
+    if (isDateToday) {
+      cssClasses.push('Malartu-DatePicker__Day--today');
+    }
 
-  focused: computed('focusedDate', 'day', function() {
+    if (inHoveringRange || inRange) {
+      cssClasses.push('Malartu-DatePicker__Day--inRange');
+    }
+
+    return cssClasses.join(' ');
+  }
+
+  @computed('day')
+  get date() {
+    return this.day.getDate();
+  }
+
+  @computed('day')
+  get isDateToday() {
+    return isSameDay(new Date(), this.day);
+  }
+
+  @computed('focusedDate', 'day')
+  get focused() {
     let { focusedDate, day } = this;
-
     return focusedDate != null && isSameDay(day, focusedDate);
-  }).readOnly(),
+  }
 
-  selected: computed('selectedDates', 'day', function() {
+  @computed('selectedDates', 'day')
+  get selected() {
     let { selectedDates, day } = this;
-
     return selectedDates != null && dateIsSelected(day, selectedDates);
-  }).readOnly(),
+  }
 
-  inRange: computed('selectedDates', 'day', function() {
-    let selectedDates = this.selectedDates;
-    let day = this.day;
+  @computed('selectedDates', 'day')
+  get inRange() {
+    let { selectedDates, day } = this;
     return selectedDates != null && dateIsInRange(day, selectedDates);
-  }).readOnly(),
+  }
 
-  disabled: computed(
-    'day',
-    'disableDatesBefore',
-    'disableDatesAfter',
-    function() {
-      let { day, disableDatesBefore, disableDatesAfter } = this;
+  @computed('day', 'disableDatesBefore', 'disableDatesAfter')
+  get disabled() {
+    let { day, disableDatesBefore, disableDatesAfter } = this;
 
-      return (
-        (disableDatesBefore && isDateBefore(day, disableDatesBefore)) ||
-        (disableDatesAfter && isDateAfter(day, disableDatesAfter))
-      );
-    }
-  ).readOnly(),
+    return (
+      (disableDatesBefore && isDateBefore(day, disableDatesBefore)) ||
+      (disableDatesAfter && isDateAfter(day, disableDatesAfter))
+    );
+  }
 
-  ariaLabel: computed('day', 'isDateToday', 'date', function() {
-    let isDateToday = this.isDateToday;
-    let day = this.day;
+  @computed('day', 'isDateToday', 'date')
+  get ariaLabel() {
+    let { isDateToday, day, date } = this;
     let month = monthsArray[day.getMonth()];
-    let date = this.date;
     let year = day.getFullYear();
 
     return `${isDateToday ? 'Today ' : ''}${month} ${date} ${year}`;
-  }).readOnly(),
+  }
 
-  tabIndex: computed(
-    'focused',
-    'selected',
-    'disabled',
-    'date',
-    'isDateToday',
-    function() {
-      let {
-        focused,
-        selected,
-        disabled,
-        date,
-        isDateToday,
-      } = this;
+  @computed('focused', 'selected', 'disabled', 'date', 'isDateToday')
+  get tabIndex() {
+    let { focused, selected, disabled, date, isDateToday } = this;
 
-      return (focused || selected || isDateToday || date === 1) && !disabled
-        ? 0
-        : -1;
+    return (focused || selected || isDateToday || date === 1) && !disabled
+      ? 0
+      : -1;
+  }
+
+  @computed('day', 'selectedDates', 'hoverDate', 'allowRange')
+  get inHoveringRange() {
+    let { day, allowRange } = this;
+
+    if (!allowRange || day === null) {
+      return false;
     }
-  ).readOnly(),
 
-  inHoveringRange: computed(
-    'day',
-    'selectedDates',
-    'hoverDate',
-    'allowRange',
-    function() {
-      let { day, allowRange } = this;
+    let { selectedDates = {}, hoverDate } = this;
+    const { start, end } = selectedDates;
 
-      if (!allowRange || day === null) {
-        return false;
-      }
+    return isSameDay(start, end) && day > start && day <= hoverDate;
+  }
 
-      let { selectedDates = {}, hoverDate } = this;
-
-      const { start, end } = selectedDates;
-
-      return isSameDay(start, end) && day > start && day <= hoverDate;
-    }
-  ).readOnly(),
-
-  dataTestDatePickerDate: computed('day', function() {
+  @computed('day')
+  get dataTestDatePickerDate() {
     return this.day.toISOString();
-  }).readOnly(),
-});
+  }
+}

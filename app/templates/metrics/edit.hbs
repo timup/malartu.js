@@ -26,7 +26,7 @@
         />
       </MalartuCard>
     </layout.annotatedSection>
-    <layout.section>
+    {{!-- <layout.section>
       <MalartuCard 
         @title={{concat "Data on " this.selectedDateString}}
         @sectioned=true
@@ -36,35 +36,6 @@
           @selectedDate={{this.selected}}
           @onCellChange={{action "handleCellChange"}}
         />
-
-        {{!-- <div class="Malartu-DataTable">
-          <div class="Malartu-DataTable__ScrollContainer">
-            <table class="Malartu-DataTable__Table">
-              <thead>
-                <tr>
-                  <MalartuDataTable::Heading
-                    @heading={{"Title"}}
-                    @headingIndex=0
-                  />
-                  <MalartuDataTable::Heading
-                    @heading={{"[[SELECTED DATE]]"}}
-                    @headingIndex=1
-                  />
-                </tr>
-              </thead>
-              <tbody>
-                {{#each this.model.metrics as |metric|}}
-                  <tr class='Malartu-DataTable__TableRow'>
-                    <MalartuDataTable::Cell
-                      @text={{metric.name}}
-                    />
-                    {{#each }}
-                  </tr>
-                {{/each}}
-              </tbody>
-            </table>
-          </div>
-        </div> --}}
       </MalartuCard>
     </layout.section>
 
@@ -75,6 +46,6 @@
           onAction=(action (mut dummy))
         }}
       />
-    </layout.section>
+    </layout.section> --}}
   </MalartuLayout>
 </MalartuPage>

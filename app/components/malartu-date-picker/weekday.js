@@ -1,38 +1,30 @@
 import Component from '@ember/component';
+import { tagName, layout as templateLayout } from '@ember-decorators/component';
 import layout from '../../templates/components/malartu-date-picker/weekday';
+import deprecateClassArgument from '../../utils/deprecate-class-argument';
 
-export default Component.extend({
-  attributeBindings: ['label:aria-label'],
-
-  classNames: ['Malartu-DatePicker__Weekday'],
-
-  classNameBindings: ['current:Malartu-DatePicker__Weekday--current'],
-
-  layout,
-
+@deprecateClassArgument
+@tagName('')
+@templateLayout(layout)
+export default class MalartuDatePickerWeekday extends Component {
   /**
-   * @property label
-   * @public
    * @type {String}
    * @default null
+   * @public
    */
-  label: null,
+  label = null;
 
   /**
-   * @property title
-   * @public
    * @type {String}
    * @default null
+   * @public
    */
-  title: null,
+  title = null;
 
   /**
-   * @property current
-   * @public
    * @type {Boolean}
    * @default false
+   * @public
    */
-  current: false,
-
-  'data-test-date-picker-weekday': true,
-});
+  current = false;
+}

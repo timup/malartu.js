@@ -8,8 +8,8 @@ export default class UserDefinedMetricsTableEditorMetricRowComponent extends Com
 
     let self = this;
     let datum = this.args.data.find((datum) => {
-      console.log("datum date:",  new Date(datum.date).toDateString());
-      console.log("selected date:", new Date(self.args.date).toDateString());
+      // console.log("datum date:",  new Date(datum.date).toDateString());
+      // console.log("selected date:", new Date(self.args.date).toDateString());
 
       return (
         new Date(datum.date).toDateString() == new Date(self.args.date).toDateString()

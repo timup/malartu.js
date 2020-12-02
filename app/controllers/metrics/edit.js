@@ -4,11 +4,11 @@ import { inject as service } from "@ember/service";
 import moment from "moment";
 
 export default class MetricsEditController extends Controller {
-  month = new Date().getUTCMonth();
+  month = 1;
 
-  year = new Date().getUTCFullYear();
+  year = 2020;
 
-  selected = { start: new Date() };
+  selected = null;
 
   @computed("selected")
   get selectedDateString() {

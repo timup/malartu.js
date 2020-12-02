@@ -1,8 +1,9 @@
-import Component from '@ember/component';
-import { computed } from '@ember/object';
-import { isNone } from '@ember/utils';
-import { deriveRange } from '../helpers/malartu-date-picker/derive-range';
-import layout from '../templates/components/malartu-date-picker';
+import { action, computed } from "@ember/object";
+import Component from "@ember/component";
+import { isNone } from "@ember/utils";
+import { tagName, layout as templateLayout } from "@ember-decorators/component";
+import { deriveRange } from "../helpers/malartu-date-picker/derive-range";
+import layout from "../templates/components/malartu-date-picker";
 import {
   monthsArray,
   isDateAfter,
@@ -13,199 +14,168 @@ import {
   getPreviousDisplayMonth,
   weekdays,
   isSameDay,
-} from '../utils/dates';
+} from "../utils/dates";
+import deprecateClassArgument from "../utils/deprecate-class-argument";
 
 const weekStartsOn = weekdays.Sunday;
 
-export default Component.extend({
-  classNames: ['Malartu-DatePicker'],
-
-  layout,
-
+@deprecateClassArgument
+@tagName("")
+@templateLayout(layout)
+export default class MalartuDatePicker extends Component {
   /**
    * The selected date or range of dates
    *
-   * @property selected
-   * @public
    * @type {Date | Object}
    * @default null
+   * @public
    */
-  selected: null,
+  selected = null;
 
   /**
    * The month to show
    *
-   * @property month
-   * @public
    * @type {Number}
    * @default null
+   * @public
    */
-  month: null,
+  month = null;
 
   /**
    * The year to show
    *
-   * @property year
-   * @public
    * @type {Number}
    * @default null
+   * @public
    */
-  year: null,
+  year = null;
 
   /**
    * Disable selecting dates before this date
    *
-   * @property disableDatesBefore
-   * @public
    * @type {Date}
    * @default null
+   * @public
    */
-  disableDatesBefore: null,
+  disableDatesBefore = null;
 
   /**
    * Disable selecting dates after this
    *
-   * @property disableDatesAfter
-   * @public
    * @type {Date}
    * @default null
+   * @public
    */
-  disableDatesAfter: null,
+  disableDatesAfter = null;
 
   /**
    * The selection can span multiple months
    *
-   * @property multiMonth
-   * @public
    * @type {Boolean}
    * @default false
+   * @public
    */
-  multiMonth: false,
+  multiMonth = false;
 
   /**
    * First day of week. Sunday by default
    *
-   * @property weekStartsOn
-   * @public
    * @type {String}
    * @default 'Sunday'
+   * @public
    */
-  weekStartsOn,
+  weekStartsOn = weekStartsOn;
 
   /**
    * Allow a range of dates to be selected
    *
-   * @property allowRange
-   * @public
    * @type {Boolean}
+   * @public
    */
-  allowRange: computed('selected', function() {
-    let selected = this.selected;
-
-    // debugger
-
-    return selected !== null && !(selected instanceof Date);
-  }),
+  @computed("selected")
+  get allowRange() {
+    return this.selected !== null && !(this.selected instanceof Date);
+  }
 
   /**
    * Callback when date is selected
    *
-   * @property title
-   * @public
    * @type {Function}
    * @default noop
+   * @public
    */
-  onChange(/* dateRange */) {},
+  onChange /* dateRange */() {}
 
   /**
    * Callback when month is changed
    *
-   * @property onMonthChange
-   * @public
    * @type {Function}
    * @default noop
+   * @public
    */
-  onMonthChange(/* month, year */) {},
+  onMonthChange /* month, year */() {}
 
-  hoverDate: null,
+  hoverDate = null;
+  focusDate = null;
 
-  focusDate: null,
+  @computed("month", "year")
+  get showNextYear() {
+    return getNextDisplayYear(this.month, this.year);
+  }
 
-  'data-test-date-picker': true,
-
-  showNextYear: computed('month', 'year', function() {
-    let { month, year } = this;
-
-    return getNextDisplayYear(month, year);
-  }).readOnly(),
-
-  showNextMonth: computed('month', function() {
+  @computed("month")
+  get showNextMonth() {
     return getNextDisplayMonth(this.month);
-  }).readOnly(),
+  }
 
-  showNextToNextYear: computed('showNextMonth', 'showNextYear', function() {
-    let { showNextMonth, showNextYear } = this;
+  @computed("showNextMonth", "showNextYear")
+  get showNextToNextYear() {
+    return getNextDisplayYear(this.showNextMonth, this.showNextYear);
+  }
 
-    return getNextDisplayYear(showNextMonth, showNextYear);
-  }).readOnly(),
-
-  showNextToNextMonth: computed('showNextMonth', function() {
+  @computed("showNextMonth")
+  get showNextToNextMonth() {
     return getNextDisplayMonth(this.showNextMonth);
-  }).readOnly(),
+  }
 
-  showPreviousYear: computed('month', 'year', function() {
-    let { month, year } = this;
+  @computed("month", "year")
+  get showPreviousYear() {
+    return getPreviousDisplayYear(this.month, this.year);
+  }
 
-    return getPreviousDisplayYear(month, year);
-  }).readOnly(),
-
-  showPreviousMonth: computed('month', function() {
+  @computed("month")
+  get showPreviousMonth() {
     return getPreviousDisplayMonth(this.month);
-  }).readOnly(),
+  }
 
-  previousMonthName: computed('showPreviousMonth', function() {
+  @computed("showPreviousMonth")
+  get previousMonthName() {
     return monthsArray[this.showPreviousMonth];
-  }).readOnly(),
+  }
 
-  nextMonth: computed(
-    'multiMonth',
-    'showNextToNextMonth',
-    'showNextMonth',
-    function() {
-      let {
-        multiMonth,
-        showNextToNextMonth,
-        showNextMonth,
-      } = this;
+  @computed("multiMonth", "showNextToNextMonth", "showNextMonth")
+  get nextMonth() {
+    let { multiMonth, showNextToNextMonth, showNextMonth } = this;
 
-      return multiMonth
-        ? monthsArray[showNextToNextMonth]
-        : monthsArray[showNextMonth];
-    }
-  ).readOnly(),
+    return multiMonth
+      ? monthsArray[showNextToNextMonth]
+      : monthsArray[showNextMonth];
+  }
 
-  nextYear: computed(
-    'multiMonth',
-    'showNextToNextYear',
-    'showNextYear',
-    function() {
-      let { multiMonth, showNextToNextYear, showNextYear } = this;
+  @computed("multiMonth", "showNextToNextYear", "showNextYear")
+  get nextYear() {
+    return this.multiMonth ? this.showNextToNextYear : this.showNextYear;
+  }
 
-      return multiMonth ? showNextToNextYear : showNextYear;
-    }
-  ).readOnly(),
+  @computed("previousMonthName", "showPreviousYear")
+  get previousMonthLabel() {
+    return `Show previous month, ${this.previousMonthName} ${this.showPreviousYear}`;
+  }
 
-  previousMonthLabel: computed(
-    'previousMonthName',
-    'showPreviousYear',
-    function() {
-      return `Show previous month, ${this.previousMonthName} ${this.showPreviousYear}`;
-    }
-  ).readOnly(),
-
-  nextMonthLabel: computed('nextMonth', 'nextYear', function() {
+  @computed("nextMonth", "nextYear")
+  get nextMonthLabel() {
     return `Show next month, ${this.nextMonth} ${this.nextYear}`;
-  }).readOnly(),
+  }
 
   setFocusDateAndHandleMonthChange(date) {
     this.onMonthChange(date.getMonth(), date.getFullYear());
@@ -214,15 +184,15 @@ export default Component.extend({
       hoverDate: date,
       focusDate: date,
     });
-  },
+  }
 
   handleFocus(date) {
-    this.set('focusDate', date);
-  },
+    this.set("focusDate", date);
+  }
 
   resetFocus() {
-    this.set('focusDate', null);
-  },
+    this.set("focusDate", null);
+  }
 
   isSameSelectedDate(previousSelection, currentSelection) {
     if (previousSelection == null || currentSelection == null) {
@@ -241,19 +211,11 @@ export default Component.extend({
       isSameDay(previousSelection.start, currentSelection.start) &&
       isSameDay(previousSelection.end, currentSelection.end)
     );
-  },
+  }
 
-  /**
-   * Events
-   */
-  keyUp({ key }) {
-    let {
-      disableDatesBefore,
-      disableDatesAfter,
-      focusDate,
-      selected,
-    } = this;
-
+  @action
+  handleKeyUp({ key }) {
+    let { disableDatesBefore, disableDatesAfter, focusDate, selected } = this;
     let range = deriveRange(selected);
     let focusedDate = focusDate || (range && range.start);
 
@@ -261,7 +223,7 @@ export default Component.extend({
       return;
     }
 
-    if (key === 'ArrowUp') {
+    if (key === "ArrowUp") {
       let previousWeek = new Date(focusedDate);
 
       previousWeek.setDate(focusedDate.getDate() - 7);
@@ -273,7 +235,7 @@ export default Component.extend({
       }
     }
 
-    if (key === 'ArrowDown') {
+    if (key === "ArrowDown") {
       let nextWeek = new Date(focusedDate);
 
       nextWeek.setDate(focusedDate.getDate() + 7);
@@ -283,7 +245,7 @@ export default Component.extend({
       }
     }
 
-    if (key === 'ArrowRight') {
+    if (key === "ArrowRight") {
       let tomorrow = new Date(focusedDate);
 
       tomorrow.setDate(focusedDate.getDate() + 1);
@@ -293,7 +255,7 @@ export default Component.extend({
       }
     }
 
-    if (key === 'ArrowLeft') {
+    if (key === "ArrowLeft") {
       let yesterday = new Date(focusedDate);
 
       yesterday.setDate(focusedDate.getDate() - 1);
@@ -304,52 +266,52 @@ export default Component.extend({
         this.setFocusDateAndHandleMonthChange(yesterday);
       }
     }
-  },
+  }
 
-  keyDown(e) {
+  @action
+  handleKeyDown(e) {
     let { key } = e;
 
     if (
-      key === 'ArrowUp' ||
-      key === 'ArrowDown' ||
-      key === 'ArrowLeft' ||
-      key === 'ArrowRight'
+      key === "ArrowUp" ||
+      key === "ArrowDown" ||
+      key === "ArrowLeft" ||
+      key === "ArrowRight"
     ) {
       e.preventDefault();
       e.stopPropagation();
     }
-  },
+  }
 
-  didReceiveAttrs() {
-    this._super(...arguments);
+  @action
+  handleSelectedUpdate(element, [selected]) {
+    // let { _previousSelected: previousSelected, selected } = this;
 
-    let previousSelected = this._previousSelected;
-    let selected = this.selected;
-
+    debugger;
+  
     if (
       previousSelected &&
       !this.isSameSelectedDate(previousSelected, selected)
     ) {
       this.resetFocus();
     }
-  },
+  }
 
-  actions: {
-    handleDateSelection(dateRange) {
-      let { end: endDate } = dateRange;
+  @action
+  handleDateSelection(dateRange) {
+    let { end: endDate } = dateRange;
 
-      this.setProperties({
-        hoverDate: endDate,
-        focusDate: new Date(endDate),
-      });
+    this.setProperties({
+      hoverDate: endDate,
+      focusDate: new Date(endDate),
+    });
 
-      this.onChange(dateRange);
-    },
+    this.onChange(dateRange);
+  }
 
-    handleMonthChangeClick(month, year) {
-      this.onMonthChange(month, year);
-
-      this.set('focusDate', null);
-    },
-  },
-});
+  @action
+  handleMonthChangeClick(month, year) {
+    this.onMonthChange(month, year);
+    this.set("focusDate", null);
+  }
+}

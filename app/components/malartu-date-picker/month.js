@@ -1,6 +1,7 @@
 import Component from '@ember/component';
+import { action, computed } from '@ember/object';
+import { tagName, layout as templateLayout } from '@ember-decorators/component';
 import layout from '../../templates/components/malartu-date-picker/month';
-import { computed } from '@ember/object';
 import {
   monthsArray,
   getWeeksForMonth,
@@ -8,149 +9,132 @@ import {
   abbreviationForWeekday,
   getWeekdaysOrdered,
 } from '../../utils/dates';
+import deprecateClassArgument from '../../utils/deprecate-class-argument';
 
-export default Component.extend({
-  attributeBindings: ['role'],
-
-  classNames: ['Malartu-DatePicker__Month'],
-
-  layout,
-
+@deprecateClassArgument
+@tagName('')
+@templateLayout(layout)
+export default class MalartuDatePickerMonth extends Component {
   /**
-   * @property focusedDate
-   * @public
    * @type {Date}
    * @default null
+   * @public
    */
-  focusedDate: null,
+  focusedDate = null;
 
   /**
-   * @property selected
-   * @public
    * @type {Object}
    * @default null
+   * @public
    */
-  selected: null,
+  selected = null;
 
   /**
-   * @property hoverDate
-   * @public
    * @type {Date}
    * @default null
+   * @public
    */
-  hoverDate: null,
+  hoverDate = null;
 
   /**
-   * @property month
-   * @public
    * @type {Number}
    * @default null
+   * @public
    */
-  month: null,
+  month = null;
 
   /**
-   * @property year
-   * @public
    * @type {Number}
    * @default null
+   * @public
    */
-  year: null,
+  year = null;
 
   /**
-   * @property disableDatesBefore
-   * @public
    * @type {Date}
    * @default null
+   * @public
    */
-  disableDatesBefore: null,
+  disableDatesBefore = null;
 
   /**
-   * @property disableDatesAfter
-   * @public
    * @type {Date}
    * @default null
+   * @public
    */
-  disableDatesAfter: null,
+  disableDatesAfter = null;
 
   /**
-   * @property allowRange
-   * @public
    * @type {Boolean}
    * @default false
+   * @public
    */
-  allowRange: false,
+  allowRange = false;
 
   /**
-   * @property weekStartsOn
-   * @public
    * @type {String}
    * @default null
+   * @public
    */
-  weekStartsOn: null,
+  weekStartsOn = null;
 
   /**
-   * @property onChange
-   * @public
    * @type {Function}
    * @default noop
+   * @public
    */
-  onChange(/* dateRange */) {},
+  onChange /* dateRange */() {}
 
   /**
-   * @property onHover
-   * @public
    * @type {Function}
    * @default noop
+   * @public
    */
-  onHover(/* hoverEnd */) {},
+  onHover /* hoverEnd */() {}
 
   /**
-   * @property onFocus
-   * @public
    * @type {Function}
    * @default noop
+   * @public
    */
-  onFocus(/* date */) {},
+  onFocus /* date */() {}
 
   /**
-   * @property monthName
-   * @public
    * @type {Function}
    * @default noop
+   * @public
    */
-  monthName(/* month */) {},
+  monthName /* month */() {}
 
   /**
-   * @property weekdayName
-   * @public
    * @type {Function}
    * @default noop
+   * @public
    */
-  weekdayName(/* weekday */) {},
+  weekdayName /* weekday */() {}
 
-  role: 'grid',
-
-  'data-test-date-picker-month': true,
-
-  current: computed('month', 'year', function() {
+  @computed('month', 'year')
+  get current() {
     let now = new Date();
     let thisMonth = now.getMonth();
     let thisYear = now.getFullYear();
 
     return thisMonth === this.month && thisYear === this.year;
-  }).readOnly(),
+  }
 
-  monthDisplayName: computed('month', function() {
+  @computed('month')
+  get monthDisplayName() {
     return monthsArray[this.month];
-  }).readOnly(),
+  }
 
-  weeks: computed('month', 'year', 'weekStartsOn', function() {
+  @computed('month', 'year', 'weekStartsOn')
+  get weeks() {
     let { month, year, weekStartsOn } = this;
-
     return getWeeksForMonth(month, year, weekStartsOn);
-  }).readOnly(),
+  }
 
-  weekdays: computed('current', 'weekStartsOn', function() {
+  @computed('current', 'weekStartsOn')
+  get weekdays() {
     let { current, weekStartsOn } = this;
     let day = new Date().getDay();
 
@@ -161,13 +145,21 @@ export default Component.extend({
         label: weekday,
       };
     });
-  }).readOnly(),
+  }
 
-  actions: {
-    handleDateClick(day) {
+  @action
+  handleDateClick(day) {
+    
+
+    // debugger;
+
+    // if (!this.allowRange) {
+    //   this.onChange(day);
+    // } else {
       let range = getNewRange(this.selected, day);
-
       this.onChange(range);
-    },
-  },
-});
+    // }
+
+    
+  }
+}

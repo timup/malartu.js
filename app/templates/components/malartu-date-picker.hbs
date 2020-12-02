@@ -1,49 +1,59 @@
-<div data-test-date-picker-header class="Malartu-DatePicker__Header">
-  {{malartu-button
-    plain=true
-    icon="arrow-left_minor"
-    accessibilityLabel=previousMonthLabel
-    onClick=(action "handleMonthChangeClick" showPreviousMonth showPreviousYear)
-  }}
+{{!-- template-lint-disable no-invalid-interactive --}}
+<div
+  class="Malartu-DatePicker {{@class}}"
+  data-test-date-picker
+  ...attributes
+  {{did-update this.handleSelectedUpdate @selected}}
+  {{on "keyup" this.handleKeyUp}}
+  {{on "keydown" this.handleKeyDown}}
+>
+  <div data-test-date-picker-header class="Malartu-DatePicker__Header">
+    <MalartuButton
+      @plain={{true}}
+      @icon="arrow-left_minor"
+      @accessibilityLabel={{this.previousMonthLabel}}
+      @onClick={{fn this.handleMonthChangeClick this.showPreviousMonth this.showPreviousYear}}
+    />
 
-  {{malartu-button
-    plain=true
-    icon="arrow-right_minor"
-    accessibilityLabel=nextMonthLabel
-    onClick=(action "handleMonthChangeClick" showNextMonth showNextYear)
-  }}
-</div>
+    <MalartuButton
+      @plain={{true}}
+      @icon="arrow-right_minor"
+      @accessibilityLabel={{this.nextMonthLabel}}
+      @onClick={{fn this.handleMonthChangeClick this.showNextMonth this.showNextYear}}
+    />
+  </div>
 
-<div data-test-date-picker-month-container class="Malartu-DatePicker__MonthContainer">
-  {{malartu-date-picker/month
-    month=month
-    year=year
-    selected=(malartu-date-picker/derive-range selected)
-    disableDatesBefore=disableDatesBefore
-    disableDatesAfter=disableDatesAfter
-    allowRange=allowRange
-    hoverDate=hoverDate
-    focusedDate=focusDate
-    weekStartsOn=weekStartsOn
-    onChange=(action "handleDateSelection")
-    onFocus=(action (mut focusDate))
-    onHover=(action (mut hoverDate))
-  }}
+  <div data-test-date-picker-month-container class="Malartu-DatePicker__MonthContainer">
+    <MalartuDatePicker::Month
+      @month={{@month}}
+      @year={{@year}}
+      @selected={{malartu-date-picker/derive-range @selected}}
+      @disableDatesBefore={{@disableDatesBefore}}
+      @disableDatesAfter={{@disableDatesAfter}}
+      @allowRange={{this.allowRange}}
+      @hoverDate={{this.hoverDate}}
+      @focusedDate={{this.focusDate}}
+      @weekStartsOn={{this.weekStartsOn}}
+      @onChange={{this.handleDateSelection}}
+      @onFocus={{fn (mut this.focusDate)}}
+      @onHover={{fn (mut this.hoverDate)}}
+    />
 
-  {{#if multiMonth}}
-    {{malartu-date-picker/month
-      month=showNextMonth
-      year=showNextYear
-      selected=(malartu-date-picker/derive-range selected)
-      disableDatesBefore=disableDatesBefore
-      disableDatesAfter=disableDatesAfter
-      allowRange=allowRange
-      hoverDate=hoverDate
-      focusedDate=focusDate
-      weekStartsOn=weekStartsOn
-      onChange=(action "handleDateSelection")
-      onFocus=(action (mut focusDate))
-      onHover=(action (mut hoverDate))
-    }}
-  {{/if}}
+    {{#if @multiMonth}}
+      <MalartuDatePicker::Month
+        @month={{this.showNextMonth}}
+        @year={{this.showNextYear}}
+        @selected={{malartu-date-picker/derive-range @selected}}
+        @disableDatesBefore={{@disableDatesBefore}}
+        @disableDatesAfter={{@disableDatesAfter}}
+        @allowRange={{this.allowRange}}
+        @hoverDate={{this.hoverDate}}
+        @focusedDate={{this.focusDate}}
+        @weekStartsOn={{this.weekStartsOn}}
+        @onChange={{fn this.handleDateSelection}}
+        @onFocus={{fn (mut this.focusDate)}}
+        @onHover={{fn (mut this.hoverDate)}}
+      />
+    {{/if}}
+  </div>
 </div>
