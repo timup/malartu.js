@@ -34,6 +34,7 @@
         <UserDefinedMetrics::TableEditor 
           @metrics={{this.model.metrics}}
           @selectedDate={{this.selected}}
+          @onCellChange={{action "handleCellChange"}}
         />
 
         {{!-- <div class="Malartu-DataTable">

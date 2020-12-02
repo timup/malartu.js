@@ -1,26 +1,28 @@
-import Model, { attr, belongsTo } from '@ember-data/model';
+import Model, { attr, belongsTo } from "@ember-data/model";
 import Validator from "ember-model-validator/mixins/object-validator";
 
 export default class DatumModel extends Model.extend(Validator) {
-  @attr value;
+  @attr("string") value;
 
-  @attr date;
+  @attr("string") date;
 
-  @attr timeframe;
+  @attr("string") timeframe;
 
-  @attr metric_id;
+  @attr("string") metric_id;
 
-  @belongsTo('metric') metric;
+  @attr("boolean") user_defined;
+
+  @belongsTo("metric") metric;
 
   validations = {
     value: {
-      presence: true
+      presence: true,
     },
     date: {
-      presence: true
+      presence: true,
     },
     tiimeframe: {
-      presence: true
-    }
+      presence: true,
+    },
   };
 }

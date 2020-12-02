@@ -1,6 +1,7 @@
 import Component from "@glimmer/component";
 import { action, computed, set } from "@ember/object";
 
+
 export default class UserDefinedMetricsTableEditorComponent extends Component {
   cellHeight = 20;
 

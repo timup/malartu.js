@@ -3,7 +3,7 @@ import { action, computed, set } from "@ember/object";
 
 export default class UserDefinedMetricsTableEditorMetricRowComponent extends Component {
 
-  @computed("args.date")
+  @computed("args.date", "args.data", "args.metric")
   get datum() {
 
     let self = this;
@@ -18,4 +18,9 @@ export default class UserDefinedMetricsTableEditorMetricRowComponent extends Com
 
     return datum;
   }
+
+  // @action
+  // handleCellChange(args, datum) {
+  //   this.args.onCellChange(args, datum)
+  // }
 }

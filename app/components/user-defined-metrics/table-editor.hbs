@@ -17,6 +17,7 @@
             @metric={{metric}}
             @date={{@selectedDate.start}}
             @data={{metric.data}}
+            @onCellChange={{fn @onCellChange metric}}
           />
         {{/each}}
       </tbody>

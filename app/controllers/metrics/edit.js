@@ -1,13 +1,23 @@
 import Controller from "@ember/controller";
 import { action, computed, set } from "@ember/object";
 import { inject as service } from "@ember/service";
+import moment from "moment";
 
 export default class MetricsEditController extends Controller {
-  month = 10;
+  month = new Date().getUTCMonth();
 
-  year = 2020;
+  year = new Date().getUTCFullYear();
 
-  selected = new Date();
+  selected = { start: new Date() };
+
+  @computed("selected")
+  get selectedDateString() {
+    if (this.selected instanceof Date) {
+      return new Date().toDateString();
+    } else {
+      return new Date(this.selected.start).toDateString();
+    }
+  }
 
   @action
   handleSelectDate(date) {
@@ -22,13 +32,20 @@ export default class MetricsEditController extends Controller {
     });
   }
 
-  @computed("selected")
-  get selectedDateString() {
+  @action
+  handleCellChange(metric, datum, value) {
 
-    if (this.selected instanceof Date) {
-      return new Date().toDateString();
+    if (datum) {
+      datum.value = value;
     } else {
-      return new Date(this.selected.start).toDateString();
+      let date = moment(this.selected.start).format("YYYY-MM-DD");
+      let datum = this.store.createRecord("datum", {
+        value: value,
+        metric_id: metric.id,
+        date: date,
+        user_defined: true,
+      });
     }
+    
   }
 }

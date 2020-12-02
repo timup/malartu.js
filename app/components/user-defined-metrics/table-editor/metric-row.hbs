@@ -5,7 +5,8 @@
   />
   <MalartuDataTable::Cell
     @text={{datum.value}}
-    @editable=true
     @height={{cellHeight}}
+    @editable=true
+    @onCellChange={{fn @onCellChange datum}}
   />
 </tr>

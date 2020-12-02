@@ -102,6 +102,8 @@ export default Component.extend({
   allowRange: computed('selected', function() {
     let selected = this.selected;
 
+    // debugger
+
     return selected !== null && !(selected instanceof Date);
   }),
 
