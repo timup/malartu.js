@@ -1,13 +1,17 @@
-<div class="Malartu-DataTable">
+<div class="Malartu-UserDefinedMetrics-TableEditor Malartu-DataTable">
   {{!-- <div class="Malartu-DataTable__ScrollContainer"> --}}
     <table class="Malartu-DataTable__Table">
       <thead>
         <tr>
           <MalartuDataTable::Heading
+            @contentTypes={{array "text" "numeric"}}
             @heading={{"Metric"}}
+            @headingIndex=0
           />
           <MalartuDataTable::Heading
+            @contentTypes={{array "text" "numeric"}}
             @heading={{selectedDateString}}
+            @headingIndex=1
           />
         </tr>
       </thead>
@@ -16,7 +20,7 @@
           <UserDefinedMetrics::TableEditor::MetricRow
             @cellHeight={{this.cellHeight}}
             @metric={{metric}}
-            @date={{@selectedDate.start}}
+            @date={{@selectedDate}}
             @data={{metric.data}}
             @onCellChange={{fn @onCellChange metric}}
           />
