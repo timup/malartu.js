@@ -1,6 +1,6 @@
-import config from "./config/environment";
-import { inject as service } from "@ember/service";
 import EmberRouterScroll from "ember-router-scroll";
+import { inject as service } from "@ember/service";
+import config from 'malartu-frontend/config/environment';
 
 export default class Router extends EmberRouterScroll {
   location = config.locationType;
