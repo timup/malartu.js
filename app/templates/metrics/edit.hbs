@@ -59,7 +59,8 @@
       <MalartuPageActions
         @primaryAction={{hash
           text="Save"
-          onAction=(action (mut dummy))
+          loading=this.loading
+          onAction=(action "saveMetrics")
         }}
       />
     </layout.section>

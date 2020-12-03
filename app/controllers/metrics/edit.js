@@ -10,6 +10,10 @@ export default class MetricsEditController extends Controller {
 
   selected = new Date();
 
+  loading = false;
+
+  @service toast
+
   @computed("selected")
   get selectedDateLabel() {
     return new Date(this.selected).toDateString();
@@ -17,7 +21,7 @@ export default class MetricsEditController extends Controller {
 
   @computed("selected")
   get selectedDateString() {
-    return moment(this.selected.start).format("YYYY-MM-DD");
+    return moment(this.selected).format("YYYY-MM-DD");
   }
 
   @action
@@ -33,18 +37,47 @@ export default class MetricsEditController extends Controller {
     if (datum) {
       datum.value = value;
     } else {
-      this.createOrUpdateDatum(metric, value)
+      this.createDatum(metric, value);
     }
   }
 
+  @action
+  saveMetrics() {
+    let promises = [];
+
+    set(this, "loading", true)
+
+    this.model.metrics.forEach((metric) => {
+      let dirtyData = metric.data.filter((datum) => {
+        return datum.hasDirtyAttributes;
+      });
+
+      dirtyData.forEach((datum) => {
+        let promise = datum.save();
+        console.log(promise)
+        promises.push(promise)
+      });
+    });
+
+    Promise.all(promises).then(value => {
+      set(this, "loading", false)
+      this.toast.toast({message: "Successfully updated data."})
+      this.transitionToRoute("metrics")
+    }).catch((error) => {
+      this.toast.toast({message: "Failed to update data. Please try again."})
+      this.transitionToRoute("metrics")
+    })
+  }
+
   createDatum(metric, value) {
-    let date = this.selectedDateString
+    let date = this.selectedDateString;
 
     metric.data.createRecord({
       value: value,
       metric_id: metric.id,
       date: date,
       user_defined: true,
+      timeframe: "day",
     });
   }
 }
