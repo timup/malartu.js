@@ -16,12 +16,11 @@
         </tr>
       </thead>
       <tbody>
-        {{#each @metrics as |metric|}}
+        {{#each this.metrics as |metric|}}
           <UserDefinedMetrics::TableEditor::MetricRow
             @cellHeight={{this.cellHeight}}
             @metric={{metric}}
             @date={{@selectedDate}}
-            @data={{metric.data}}
             @onCellChange={{fn @onCellChange metric}}
           />
         {{/each}}

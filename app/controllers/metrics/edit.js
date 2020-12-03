@@ -11,8 +11,13 @@ export default class MetricsEditController extends Controller {
   selected = new Date();
 
   @computed("selected")
-  get selectedDateString() {
+  get selectedDateLabel() {
     return new Date(this.selected).toDateString();
+  }
+
+  @computed("selected")
+  get selectedDateString() {
+    return moment(this.selected.start).format("YYYY-MM-DD");
   }
 
   @action
@@ -28,13 +33,18 @@ export default class MetricsEditController extends Controller {
     if (datum) {
       datum.value = value;
     } else {
-      let date = moment(this.selected.start).format("YYYY-MM-DD");
-      let datum = this.store.createRecord("datum", {
-        value: value,
-        metric_id: metric.id,
-        date: date,
-        user_defined: true,
-      });
+      this.createOrUpdateDatum(metric, value)
     }
+  }
+
+  createDatum(metric, value) {
+    let date = this.selectedDateString
+
+    metric.data.createRecord({
+      value: value,
+      metric_id: metric.id,
+      date: date,
+      user_defined: true,
+    });
   }
 }
