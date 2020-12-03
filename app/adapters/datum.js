@@ -4,7 +4,7 @@ import { inject as service } from '@ember/service';
 export default ApplicationAdapter.extend({
   user: service(),
 
-  urlTemplate: "{+host}/metrics{/metric_id}/data{?client_id}",
+  urlTemplate: "{+host}/metrics{/metric_id}/data{/id}{?client_id}",
 
   queryUrlTemplate: '{+host}/data{?query*}{&client_id}',
 
