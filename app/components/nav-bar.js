@@ -93,6 +93,8 @@ export default Component.extend({
       } else if (this.url.pop == "goToClient") {
         this.url.setParam("pop", "goToIntegrations");
       }
+
+      this.refreshRoute()
     },
 
     transitionToManageUsers() {

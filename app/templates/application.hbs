@@ -2,7 +2,13 @@
   {{#if user.loggedIn}}
 
     {{sidebar-nav sideNav=windowView.sidebarNav newCustomer=newCustomer}}
-    {{nav-bar}}
+    {{!-- {{nav-bar
+      refreshRoute=(action "refreshRouteModel")
+    }} --}}
+
+    <NavBar
+      @refreshRoute={{action "handleRefresh"}}
+    />
 
     <div class="outlet rightSideNav-{{windowView.rightSideNav}} rightSideSheet-{{windowView.rightSideSheet}} sidebarNav-{{windowView.sidebarNav}} sidebarSubNav-{{windowView.sidebarSubNav}}">
       {{toast-view}}

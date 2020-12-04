@@ -26,7 +26,7 @@
     "@fortawesome/free-solid-svg-icons": "^5.9.0",
     "@glimmer/component": "^1.0.2",
     "@glimmer/tracking": "^1.0.2",
-    "babel-eslint": "^10.1.0",
+    "babel-eslint": "^8.0.0",
     "broccoli-asset-rev": "^2.4.5",
     "ember-api-actions": "^0.2.8",
     "ember-array-contains-helper": "^2.0.0",

@@ -1,6 +1,7 @@
 import Route from "@ember/routing/route";
+import {action} from "@ember/object"
 
-export default Route.extend({
+export default class ApplicationRoute extends Route {
   model() {
     this.store.pushPayload({
       consolidations: [
@@ -17,4 +18,10 @@ export default Route.extend({
       ]
     });
   }
-});
+
+  @action
+  refreshRoute() {
+    console.log("refreshing route")
+    this.refresh()
+  }
+}

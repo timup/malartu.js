@@ -11,4 +11,9 @@ export default Controller.extend({
 
   darkBackground: true,
 
+  actions: {
+    handleRefresh() {
+      this.send("refreshRoute");
+    }
+  }
 });
