@@ -64,33 +64,7 @@
             {{#link-to "schedules" (query-params filter=null pop=(if (eq url.pop "goToIntegrations") "connectSource")) class="hover link sub-link"}}Integrations{{/link-to}}
             {{#link-to "document-reader" class="hover link sub-link"}}Document Reader{{/link-to}}
           {{/malartu-collapsible}}
-        </div>
-
-        {{!-- <a class="hover link dropdown" onclick={{action "handleTemplatesClick"}}>
-          {{#malartu-stack
-            alignment="center"
-            distribution="equalSpacing"
-            as |stack|
-          }}
-            {{#stack.item}}
-              {{fa-icon "window-restore"}}
-              &nbsp; Templates
-            {{/stack.item}}
-            {{fa-icon "caret-down" class="rotatable"}}
-          {{/malartu-stack}}
-        </a>
-        {{#malartu-collapsible
-          open=templatesMenuOpen
-        }}
-          {{#link-to route="templates" query=(hash type="board") class="hover link sub-link"}}Boards{{/link-to}}
-          {{#link-to route="templates" query=(hash type="block") class="hover link sub-link"}}Blocks{{/link-to}}
-          {{#link-to route="templates" query=(hash type="metric") class="hover link sub-link"}}Metrics{{/link-to}}
-        {{/malartu-collapsible}} --}}
-
-        {{#link-to route="templates" class="hover link"}}
-          {{fa-icon "window-restore"}} &nbsp;
-          Templates
-        {{/link-to}}
+        </div> 
 
         <a class="hover link dropdown" onclick={{action "handleMetricsClick"}}>
           {{#malartu-stack
@@ -116,6 +90,32 @@
           {{#link-to "groupings" class="hover link sub-link"}}Groupings{{/link-to}}
           {{!-- {{#link-to "metrics.show" "user_defined" class="hover link sub-link"}}User Defined{{/link-to}} --}}
         {{/malartu-collapsible}}
+
+        {{#link-to route="templates" class="hover link"}}
+          {{fa-icon "window-restore"}} &nbsp;
+          Templates
+        {{/link-to}}
+
+         {{!-- <a class="hover link dropdown" onclick={{action "handleTemplatesClick"}}>
+          {{#malartu-stack
+            alignment="center"
+            distribution="equalSpacing"
+            as |stack|
+          }}
+            {{#stack.item}}
+              {{fa-icon "window-restore"}}
+              &nbsp; Templates
+            {{/stack.item}}
+            {{fa-icon "caret-down" class="rotatable"}}
+          {{/malartu-stack}}
+        </a>
+        {{#malartu-collapsible
+          open=templatesMenuOpen
+        }}
+          {{#link-to route="templates" query=(hash type="board") class="hover link sub-link"}}Boards{{/link-to}}
+          {{#link-to route="templates" query=(hash type="block") class="hover link sub-link"}}Blocks{{/link-to}}
+          {{#link-to route="templates" query=(hash type="metric") class="hover link sub-link"}}Metrics{{/link-to}}
+        {{/malartu-collapsible}} --}}
 
 
         {{#if (view-helper "admin" user.account.view)}}

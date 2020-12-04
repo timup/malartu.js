@@ -9,6 +9,10 @@ export default class MetricsShowRoute extends Route {
   };
 
   model(params) {
+    if (!params.metricIds) {
+      this.transitionTo("metrics");
+    }
+
     let metrics = this.store.query("metric", { metric_ids: params.metricIds });
     let data = this.store.query("datum", { metric_ids: params.metricIds });
 
