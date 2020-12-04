@@ -14,6 +14,11 @@ export default class MetricsEditController extends Controller {
 
   @service toast
 
+  @computed("model.metrics")
+  get metrics() {
+    return this.model.metrics;
+  }
+
   @computed("selected")
   get selectedDateLabel() {
     return new Date(this.selected).toDateString();

@@ -2,9 +2,6 @@
   {{#if user.loggedIn}}
 
     {{sidebar-nav sideNav=windowView.sidebarNav newCustomer=newCustomer}}
-    {{!-- {{nav-bar
-      refreshRoute=(action "refreshRouteModel")
-    }} --}}
 
     <NavBar
       @refreshRoute={{action "handleRefresh"}}

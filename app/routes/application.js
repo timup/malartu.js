@@ -1,5 +1,5 @@
 import Route from "@ember/routing/route";
-import {action} from "@ember/object"
+import { action } from "@ember/object";
 
 export default class ApplicationRoute extends Route {
   model() {
@@ -8,20 +8,19 @@ export default class ApplicationRoute extends Route {
         {
           id: 1,
           name: "Profit And Loss",
-          value: "ProfitAndLoss"
+          value: "ProfitAndLoss",
         },
         {
           id: 2,
           name: "Balance Sheet",
-          value: "BalanceSheet"
-        }
-      ]
+          value: "BalanceSheet",
+        },
+      ],
     });
   }
 
   @action
   refreshRoute() {
-    console.log("refreshing route")
-    this.refresh()
+    this.refresh();
   }
 }

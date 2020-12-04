@@ -1,14 +1,10 @@
 import Route from "@ember/routing/route";
 import RSVP from "rsvp";
-import { computed } from "@ember/object";
-import { observes } from "@ember-decorators/object";
-import { inject as service } from "@ember/service";
 
 export default class MetricsRoute extends Route {
-  @service user;
-
   beforeModel() {
     this.store.unloadAll("metric");
+    this.store.unloadAll("datum");
   }
 
   model() {

@@ -1,6 +1,5 @@
 import Route from "@ember/routing/route";
-// import { action, computed } from "@ember/object";
-// import { inject as service } from "@ember/service";
+import RSVP from "rsvp";
 
 export default class MetricsShowRoute extends Route {
   queryParams = {
@@ -9,34 +8,21 @@ export default class MetricsShowRoute extends Route {
     },
   };
 
-  // @service user;
-
   model(params) {
     let metrics = this.store.query("metric", { metric_ids: params.metricIds });
     let data = this.store.query("datum", { metric_ids: params.metricIds });
 
-    return {
+    return RSVP.hash({
       metrics: metrics,
       data: data,
-    };
+    });
   }
 
-  // @computed("user.filter")
-  // get workspaceObserver() {
-  //   this.transitionTo("metrics")
-  // }
-
-  // @action
-  // willTransition(transition) {
-  //   if (this.controller.userHasEnteredData &&
-  //       !confirm('Are you sure you want to abandon progress?')) {
-  //     transition.abort();
-  //   } else {
-  //     // Bubble the `willTransition` action so that
-  //     // parent routes can decide whether or not to abort.
-  //     return true;
-  //   }
-  // }
+  afterModel(model) {
+    if (model.metrics.get("length") == 0) {
+      this.transitionTo("metrics");
+    }
+  }
 
   resetController(controller, isExiting, transition) {
     if (isExiting && transition.targetName !== "error") {

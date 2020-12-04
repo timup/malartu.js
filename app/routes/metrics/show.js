@@ -12,10 +12,6 @@ export default class MetricsShowRoute extends Route {
   // }
 
   model(params) {
-    // return this.store.findRecord("metric", params.metric_id, {
-    //   include: "data",
-    // });
-
     let metric = this.store.findRecord("metric", params.metric_id);
     let data = this.store.findAll("datum", {
       adapterOptions: { metric_id: params.metric_id },
