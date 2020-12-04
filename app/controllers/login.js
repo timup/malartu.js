@@ -13,7 +13,7 @@ export default Controller.extend({
   actions: {
     login: function () {
 
-      console.log("logging in")
+      // console.log("logging in")
 
       var email = document.getElementById("email");
       var password = document.getElementById("password");

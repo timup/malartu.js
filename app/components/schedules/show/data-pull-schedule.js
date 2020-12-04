@@ -54,7 +54,7 @@ export default Component.extend({
     "schedule.pull_time,updatePullTimeTrigger",
     function () {
       if (this.schedule.pull_time) {
-        console.log(this.schedule.pull_time)
+        // console.log(this.schedule.pull_time)
         return this.schedule.pull_time;
       } else {
         let randomHour = Math.floor(Math.random() * 23);

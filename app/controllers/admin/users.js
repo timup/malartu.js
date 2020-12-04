@@ -15,13 +15,13 @@ export default Controller.extend({
     }
   },
   filteredUsers: computed(
-    "model.users.@each",
+    "model.users.[]",
     "filter",
     "searchValue",
     function() {
       let self = this;
       let users = this.model.users;
-      console.log(this.model);
+
       if (self.searchValue) {
         let query = self.searchValue.toLowerCase();
         return users.filter(function(user) {

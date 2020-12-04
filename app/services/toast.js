@@ -1,43 +1,52 @@
-import Service, { inject as service } from '@ember/service';
-import { later } from '@ember/runloop';
+import Service, { inject as service } from "@ember/service";
+import { later } from "@ember/runloop";
 
 export default Service.extend({
   random: service(),
+
   toasts: [],
-  toast: function(toast) {
+  
+  toast: function (toast) {
     var defaultDelay = 3000; // ms
     var id = this.random.hex(20);
-    if(toast.response){
+    if (toast.response) {
       var response = toast.response;
       console.log("TODO: Report", response);
       var error = "Something went wrong";
-      if(response.body && response.body.error){
+
+      if (response.body && response.body.error) {
         error = response.body.error;
-      }else if(response.error) {
+      } else if (response.error) {
         error = response.error;
       }
+
       toast = {
         message: error,
         delay: defaultDelay,
-        id: id
+        id: id,
       };
-    }else{
+    } else {
       toast = {
         message: toast.message || "",
         delay: toast.delay || defaultDelay,
-        id: id
+        id: id,
       };
     }
+
     this.toasts.unshiftObject(toast);
+
     var service = this;
-    later((function() {
+
+    later(function () {
       service.removeToast(id);
-    }), toast.delay || defaultDelay);
+    }, toast.delay || defaultDelay);
   },
-  removeToast: function(id) {
-    var toast = this.toasts.filter(function(t) {
+  removeToast: function (id) {
+    var toast = this.toasts.filter(function (t) {
       return t.id == id;
     })[0];
-    if(toast){ this.toasts.removeObject(toast); }
+    if (toast) {
+      this.toasts.removeObject(toast);
+    }
   },
 });

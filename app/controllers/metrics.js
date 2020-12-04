@@ -22,7 +22,6 @@ export default class MetricsController extends Controller {
 
   @action
   bulkMetricEdit(selectedMetrics, event) {
-    console.log(selectedMetrics);
     this.transitionToRoute("metrics/edit", {
       queryParams: { metricIds: selectedMetrics },
     });

@@ -59,7 +59,6 @@ export default class MetricsEditController extends Controller {
 
       dirtyData.forEach((datum) => {
         let promise = datum.save();
-        console.log(promise)
         promises.push(promise)
       });
     });

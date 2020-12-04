@@ -136,7 +136,7 @@ export default Component.extend({
     );
 
     pullProgressChannel.join().receive("ok", () => {
-      console.log(`subscribed to channel pull_progress:${this.user.clientId}`);
+      // console.log(`subscribed to channel pull_progress:${this.user.clientId}`);
     });
     pullProgressChannel.on("progress", (payload) => {
       this.handleProgressUpdate(payload.progress);
@@ -160,7 +160,7 @@ export default Component.extend({
         break;
     }
     
-    console.log("progress update: ", progressInt);
+    // console.log("progress update: ", progressInt);
   },
 
   completeProgress() {

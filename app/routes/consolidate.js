@@ -17,7 +17,6 @@ export default Route.extend({
   },
 
   userFilterObs: observer("user.filter", function() {
-    console.log("filter: ", this.get("user.filter"))
     this.store.unloadAll('client');
     this.refresh()
   }),
