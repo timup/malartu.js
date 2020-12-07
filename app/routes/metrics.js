@@ -9,7 +9,7 @@ export default class MetricsRoute extends Route {
 
   model() {
     return RSVP.hash({
-      metrics: this.store.findAll("metric"),
+      metrics: this.store.findAll("metric")
     });
   }
 

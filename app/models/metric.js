@@ -2,9 +2,11 @@ import Model, { attr, hasMany } from "@ember-data/model";
 import Validator from "ember-model-validator/mixins/object-validator";
 
 export default class MetricModel extends Model.extend(Validator) {
-  @attr name;
+  @attr("string") name;
 
-  @attr description;
+  @attr("string") description;
+
+  @attr("string") aggregate;
 
   @hasMany("datum") data;
 

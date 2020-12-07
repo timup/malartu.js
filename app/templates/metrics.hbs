@@ -1,7 +1,10 @@
 <MalartuPage
   @title="Metrics"
   @separator=true
-  
+  @primaryAction={{hash
+    text="Add Metric"
+    onAction=(action "handleAddMetric")
+  }}
 >
   <MalartuLayout as |layout|>
     <layout.section>
@@ -35,3 +38,41 @@
     </layout.section>
   </MalartuLayout>
 </MalartuPage>
+
+<MalartuModal
+  @open={{isAddingMetric}}
+  @onClose={{action "closeAddMetricModal"}}
+  @title="Add metric"
+  @primaryAction={{hash
+    onAction=(action "saveNewMetric")
+    text="Save"
+  }}
+  as |modal|
+>
+  <modal.section>
+    <MalartuForm>
+      <MalartuFormLayout>
+        <MalartuTextField 
+          @label={{"Name"}}
+          @value={{this.newMetric.name}}
+          @onChange={{action (mut newMetric.name)}}
+          @error={{newMetricNameError}}
+        />
+
+        <MalartuSelect
+          @label={{"Aggregate"}}
+          @options={{this.aggregateOptions}}
+          @onChange={{fn (mut this.newMetric.aggregate)}}
+          @value={{this.newMetric.aggregate}}
+        />
+
+        <MalartuTextField 
+          @label={{"Description"}}
+          @value={{this.newMetric.description}}
+          @onChange={{action (mut newMetric.description)}}
+          @multiline={{4}}
+        />
+      </MalartuFormLayout>
+    </MalartuForm>
+  </modal.section>
+</MalartuModal>

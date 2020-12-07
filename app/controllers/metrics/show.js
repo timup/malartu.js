@@ -7,7 +7,7 @@ export default class MetricsController extends Controller {
 
   @computed("model.metric")
   get metric() {
-    return this.model.metric.content;
+    return this.model.metric;
   }
 
   @computed("model.data.isFulfilled", "model.metric.isFulfilled")
@@ -34,7 +34,9 @@ export default class MetricsController extends Controller {
             message: `Saved metric ${metric.name}`,
           });
         })
-        .catch(this.handleMetricErrors());
+        .catch(() => {
+          this.handleMetricErrors()
+        });
     } else {
       this.handleMetricErrors();
       metric.rollbackAttributes();
