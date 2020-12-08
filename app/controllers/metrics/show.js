@@ -5,6 +5,12 @@ import { inject as service } from "@ember/service";
 export default class MetricsController extends Controller {
   @service toast;
 
+  aggregateOptions = [
+    { label: "Last", value: "last" },
+    { label: "Sum", value: "sum" },
+    { label: "Average", value: "average" },
+  ];
+
   @computed("model.metric")
   get metric() {
     return this.model.metric;

@@ -25,6 +25,13 @@
               @error={{metricNameError}}
             />
 
+            <MalartuSelect
+              @label={{"Aggregate"}}
+              @options={{this.aggregateOptions}}
+              @onChange={{fn (mut this.model.metric.aggregate)}}
+              @value={{this.model.metric.aggregate}}
+            />
+
             <MalartuTextField 
               @label={{"Description"}}
               @value={{this.model.metric.description}}
@@ -58,42 +65,3 @@
     </layout.section>
   </MalartuLayout>
 </MalartuPage>
-
-
-{{!-- {{#malartu-page
-  title=this.model.name
-}}
-  {{#malartu-card
-    sectioned=true
-  }}
-    <div class="addObjectsScrollable">
-      {{#if show}}
-        {{#if (eq model.type "custom")}}
-          {{dashboard/add-object
-            standalone=true
-            steps=(array
-              (hash
-                name="Custom Metric"
-                type="block"
-                url="/i2/custom_metrics"
-              )
-            )
-          }}
-        {{else if (eq model.type "user_defined")}}
-          {{dashboard/add-object
-            standalone=true
-            steps=(array
-              (hash
-                name="User Defined Metric"
-                type="block"
-                url="/i2/user_defined_metrics"
-              )
-            )
-          }}
-        {{/if}}
-      {{/if}}
-    </div>
-  {{/malartu-card}}
-{{/malartu-page}}
-
-<input type="hidden" name="" value="{{user.filter}}"> --}}
