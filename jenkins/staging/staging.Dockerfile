@@ -6,7 +6,7 @@ ENV DEPLOY_TARGET=staging
 
 RUN echo $DEPLOY_TARGET
 
-RUN yarn global add ember-cli@3.17.0
+RUN yarn global add ember-cli@3.23.0
 
 WORKDIR /app
 
