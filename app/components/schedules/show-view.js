@@ -74,7 +74,7 @@ export default Component.extend({
   accountsSchedule: computed("schedule.integration", function() {
     return (
       this.schedule &&
-      ["facebook_ads", "freshbooks", "google_analytics", "instagram"].includes(
+      ["facebook_ads", "freshbooks", "google_analytics", "instagram", "xero"].includes(
         this.schedule.integration
       )
     );

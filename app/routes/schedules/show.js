@@ -184,6 +184,7 @@ export default Route.extend(NotLoggedIn, {
       "freshbooks",
       "google_analytics",
       "instagram",
+      "xero"
     ].includes(integration);
   },
 });
