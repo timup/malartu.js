@@ -138,6 +138,7 @@ export default Controller.extend({
       "freshbooks",
       "google_analytics",
       "instagram",
+      "xero"
     ].includes(this.model.integration);
   }),
 
